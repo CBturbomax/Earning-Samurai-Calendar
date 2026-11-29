@@ -8380,6 +8380,10 @@ function openModal(k, dt) {
   document.getElementById('mdFin').innerHTML =
     finBlock(m, code) + (m === 'jp' ? monthlyBlock(code) : '');
   document.getElementById('mdBack').hidden = false;
+  // 새 회사는 늘 맨 위에서 — 앞 회사를 내려 보던 자리에서 시작하던 것(회원님 11/29). 그림이 늦게 차도 한 번 더.
+  const mdEl = document.querySelector('#mdBack .md');
+  mdEl.scrollTop = 0;
+  requestAnimationFrame(() => { mdEl.scrollTop = 0; });
 }
 
 /* ── 실적 시계열 ──────────────────────────────────────────────
