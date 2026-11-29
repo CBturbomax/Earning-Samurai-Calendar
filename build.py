@@ -6970,9 +6970,9 @@ body.ph .md .ms { font-size:15px; }
 
 <nav class="samurai-nav" aria-label="어닝사무라이 메뉴">
   <a href="./" aria-current="page">실적 캘린더</a>
+  <a href="#mnMeta">일본 월매출</a>
   <a href="#bdMeta">시장 현황판</a>
   <a href="#scrMeta">실적 스크리너</a>
-  <a href="#mnMeta">일본 월매출</a>
   <a href="japan-exports/">일본 수출</a>
   <a href="us-trade/#export">미국 수출</a>
   <a href="us-trade/#import">미국 수입</a>
@@ -7009,25 +7009,7 @@ body.ph .md .ms { font-size:15px; }
 <div class="tools">
 </div>
 
-<h2><span class="n">2</span>🧭 시장 현황판 <span class="meta" id="bdMeta"></span></h2>
-<div class="board" id="board"></div>
-
-<h2><span class="n">3</span>📈 실적 스크리너 <span class="meta" id="scrMeta"></span></h2>
-<div class="tools scrtools">
-  <span class="scrpre" id="scrPre"></span>
-  <select id="scrMkt"><option value="">미국·일본·홍콩</option><option value="us">미국</option><option value="jp">일본</option><option value="hk">홍콩</option></select>
-  <select id="scrCap">
-    <option value="0">시총 가리지 않기</option><option value="0.5" selected>5,000억원 이상</option>
-    <option value="1">1조원 이상</option><option value="3">3조원 이상</option><option value="10">10조원 이상</option>
-  </select>
-  <label class="chk"><input type="checkbox" id="scrSec">업종별로 묶기</label>
-  <label class="chk" title="전년 기저가 낮아 성장률이 부풀려진 종목을 뺍니다"><input type="checkbox" id="scrBase">YoY +200%↑ 제외</label>
-  <label class="chk" title="최근 1년 안에 큰 인수로 매출이 뛴 회사(미국, SEC 확인)를 뺍니다"><input type="checkbox" id="scrAcq">인수 효과 빼기</label>
-  <details class="scrsecs" id="scrSecs"><summary id="scrSecSum">업종 고르기</summary><div id="scrSecList"></div></details>
-</div>
-<div class="scrwrap" id="scr"></div>
-
-<h2><span class="n">4</span>🇯🇵 일본 월매출 <span class="meta" id="mnMeta"></span></h2>
+<h2><span class="n">2</span>🇯🇵 일본 월매출 <span class="meta" id="mnMeta"></span></h2>
 <div class="tools">
   <input type="search" id="mnQ" placeholder="회사·코드 검색 — 뷰셀 / 7685 / 라운드원" autocomplete="off">
   <select id="mnCap">
@@ -7045,6 +7027,24 @@ body.ph .md .ms { font-size:15px; }
   <select id="mnSort" aria-label="월매출 정렬"><option value="cap">시총 큰 순</option><option value="cap-asc">시총 작은 순</option><option value="month" disabled>월 제목을 눌러 정렬</option><option value="name">기업명 순</option><option value="coverage">수집 개월 순</option></select>
 </div>
 <div id="mnList"></div>
+
+<h2><span class="n">3</span>🧭 시장 현황판 <span class="meta" id="bdMeta"></span></h2>
+<div class="board" id="board"></div>
+
+<h2><span class="n">4</span>📈 실적 스크리너 <span class="meta" id="scrMeta"></span></h2>
+<div class="tools scrtools">
+  <span class="scrpre" id="scrPre"></span>
+  <select id="scrMkt"><option value="">미국·일본·홍콩</option><option value="us">미국</option><option value="jp">일본</option><option value="hk">홍콩</option></select>
+  <select id="scrCap">
+    <option value="0">시총 가리지 않기</option><option value="0.5" selected>5,000억원 이상</option>
+    <option value="1">1조원 이상</option><option value="3">3조원 이상</option><option value="10">10조원 이상</option>
+  </select>
+  <label class="chk"><input type="checkbox" id="scrSec">업종별로 묶기</label>
+  <label class="chk" title="전년 기저가 낮아 성장률이 부풀려진 종목을 뺍니다"><input type="checkbox" id="scrBase">YoY +200%↑ 제외</label>
+  <label class="chk" title="최근 1년 안에 큰 인수로 매출이 뛴 회사(미국, SEC 확인)를 뺍니다"><input type="checkbox" id="scrAcq">인수 효과 빼기</label>
+  <details class="scrsecs" id="scrSecs"><summary id="scrSecSum">업종 고르기</summary><div id="scrSecList"></div></details>
+</div>
+<div class="scrwrap" id="scr"></div>
 
 <h2><span class="n">5</span>테마별 주요 종목 실적발표일 <span class="meta" id="gMeta"></span></h2>
 <div id="groups"></div>
