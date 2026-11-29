@@ -6866,18 +6866,19 @@ svg.bars rect.b:hover { fill:var(--a3); }
 
 /* ── 폰 모드(body.ph, 회원님 11/28 docs/intent/phone-search.md) ─────────────
    화면은 폰에서도 1440 으로 그린다(위 '폰에서도 PC 화면 그대로'). 그 위에 돋보기·검색·상세창만
-   폰 크기로 띄운다 — transform:scale 로 키워 '보이는 화면'(visualViewport) 한 장에 맞춘다. 값은 phFit() 이 잰다.
-   **zoom 을 쓰지 말 것** — 아이폰 사파리는 zoom 을 글자에 일부만 먹여 회사 이름·값·그래프 글씨가 깨알이고 dt·표만 컸다(11/29 회원님 캡처).
-   사파리의 글자 자동 키우기(text-size-adjust)도 이 층에서는 끈다 — 1440 화면이라 덩어리마다 제멋대로 키웠다.
+   폰 크기로 띄운다 — zoom 으로 키워 '보이는 화면'(visualViewport) 한 장에 맞춘다. 값은 phFit() 이 잰다.
+   **transform:scale 은 쓰지 말 것** — 사파리는 작게 그린 그림을 늘려 붙여 흐려진다(11/29 회원님 캡처).
+   zoom 만 쓰면 사파리의 글자 자동 키우기(text-size-adjust)가 덩어리마다 제멋대로 키워 깨알·큰 글씨가 섞였다(11/29) —
+   폰 층이 열려 있는 동안 html 에 phopen 을 달아 화면 전체의 자동 키우기를 끈다(층 안만 끄면 사파리가 안 듣는다).
    --phz 배율 · --phx/--phy/--phvw/--phvh 보이는 화면의 자리(CSS px) · --phw/--phh 폰 크기 안쪽 폭·높이 */
 .phlayer { display:none; }
-body.ph .phlayer, body.ph .mdback { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+html.phopen, html.phopen body, body.ph .phlayer, body.ph .mdback { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 body.ph .phlayer { display:flex; position:fixed; inset:auto; left:var(--phx); top:var(--phy);
   width:var(--phvw); height:var(--phvh); pointer-events:none; z-index:45;
   align-items:flex-start; justify-content:flex-start; }
 body.ph .phlayer.phfabl { align-items:flex-end; justify-content:flex-end; }
-body.ph .phlayer > * { pointer-events:auto; flex:none; transform:scale(var(--phz)); transform-origin:0 0; }
-body.ph .phlayer.phfabl > * { transform-origin:100% 100%; margin:0 calc(18px * var(--phz)) calc(22px * var(--phz)) 0; }
+body.ph .phlayer > * { pointer-events:auto; flex:none; zoom:var(--phz); }
+body.ph .phlayer.phfabl > * { margin:0 18px 22px 0; }
 .phfab { width:60px; height:60px; border-radius:50%; border:1px solid var(--line);
   background:var(--panel); color:var(--fg); font-size:28px; box-shadow:0 4px 16px rgba(0,0,0,.5); cursor:pointer; }
 body.ph .phlayer.phfind { z-index:55; }
@@ -6897,7 +6898,7 @@ body.ph .phlayer.phfind[hidden], .phlayer[hidden] { display:none; }
 .phx { display:none; }
 body.ph .mdback { inset:auto; left:var(--phx); top:var(--phy); width:var(--phvw); height:var(--phvh);
   padding:0; align-items:flex-start; justify-content:flex-start; }
-body.ph .md { transform:scale(var(--phz)); transform-origin:0 0; flex:none; width:var(--phw); height:var(--phh);
+body.ph .md { zoom:var(--phz); flex:none; width:var(--phw); height:var(--phh);
   max-width:none; max-height:none; border-radius:0; border:0; padding:12px 14px 40px; box-sizing:border-box;
   -webkit-overflow-scrolling:touch; }
 body.ph .md .phx { display:block; position:sticky; top:0; float:right; z-index:2; margin:0 0 6px 8px; }
@@ -10045,8 +10046,12 @@ function phDraw() {
           '<span class="fqd">' + r[0] + (dd === 0 ? ' · 오늘' : dd > 0 ? ' · D-' + dd : ' · ' + (-dd) + '일 전') + '</span></div>';
       }).join('');
 }
-function phOpenFind() { phFit(); phFindL.hidden = false; phq.value = ''; phDraw(); phq.focus(); }
-function phCloseFind() { phFindL.hidden = true; phq.blur(); }
+function phOpenSet() {     // 폰 층(검색·상세창)이 하나라도 열려 있으면 화면 전체의 사파리 글자 자동 키우기를 끈다
+  const open = !phFindL.hidden || !document.getElementById('mdBack').hidden;
+  document.documentElement.classList.toggle('phopen', PH && open);
+}
+function phOpenFind() { phFit(); phFindL.hidden = false; phOpenSet(); phq.value = ''; phDraw(); phq.focus(); }
+function phCloseFind() { phFindL.hidden = true; phOpenSet(); phq.blur(); }
 /* 표(연간 표 등)가 폰 폭보다 넓으면 표째로 줄여 한눈에 — 옆으로 밀지 않게. 그래프는 CSS 가 폭에 맞춘다. */
 const PH_TXT = 1.5;      // 폰에서 그래프 안 글씨 배율(회원님 11/28 "글자 크기만 더 키울 수 있나")
 function phFitWide(root) {
@@ -10060,16 +10065,9 @@ function phFitWide(root) {
   root.querySelectorAll('.fcwrap').forEach(b => {
     const t = b.firstElementChild;
     if (!t) return;
-    // zoom 대신 transform(사파리가 zoom 을 글자에 제대로 안 먹인다). 줄인 만큼 상자 높이도 줄인다.
-    t.style.transform = ''; b.style.height = ''; b.style.overflow = '';
+    t.style.zoom = '';                                    // transform 은 사파리에서 흐려진다 — zoom
     const need = t.scrollWidth, have = b.parentElement.clientWidth;
-    if (need > have && have > 0) {
-      const k = have / need;
-      t.style.transformOrigin = '0 0';
-      t.style.transform = 'scale(' + k.toFixed(3) + ')';
-      b.style.overflow = 'hidden';
-      b.style.height = Math.ceil(t.offsetHeight * k) + 2 + 'px';
-    }
+    if (need > have && have > 0) t.style.zoom = (have / need).toFixed(3);
   });
 }
 if (PH) {
@@ -10093,7 +10091,7 @@ if (PH) {
   let phT = 0;
   new MutationObserver(() => { cancelAnimationFrame(phT); phT = requestAnimationFrame(() => phFitWide(mdFin)); })
     .observe(mdFin, { childList: true, subtree: true });
-  new MutationObserver(() => { if (!document.getElementById('mdBack').hidden) { phFit(); document.querySelector('#mdBack .md').scrollTop = 0; } })
+  new MutationObserver(() => { phOpenSet(); if (!document.getElementById('mdBack').hidden) { phFit(); document.querySelector('#mdBack .md').scrollTop = 0; } })
     .observe(document.getElementById('mdBack'), { attributes: true, attributeFilter: ['hidden'] });
 }
 
