@@ -6866,14 +6866,19 @@ svg.bars rect.b:hover { fill:var(--a3); }
 
 /* ── 폰 모드(body.ph, 회원님 11/28 docs/intent/phone-search.md) ─────────────
    화면은 폰에서도 1440 으로 그린다(위 '폰에서도 PC 화면 그대로'). 그 위에 돋보기·검색·상세창만
-   폰 크기로 띄운다 — zoom 으로 키워 '보이는 화면'(visualViewport) 한 장에 맞춘다. 값은 phFit() 이 잰다.
+   폰 크기로 띄운다 — transform:scale 로 키워 '보이는 화면'(visualViewport) 한 장에 맞춘다. 값은 phFit() 이 잰다.
+   **zoom 을 쓰지 말 것** — 아이폰 사파리는 zoom 을 글자에 일부만 먹여 회사 이름·값·그래프 글씨가 깨알이고 dt·표만 컸다(11/29 회원님 캡처).
+   사파리의 글자 자동 키우기(text-size-adjust)도 이 층에서는 끈다 — 1440 화면이라 덩어리마다 제멋대로 키웠다.
    --phz 배율 · --phx/--phy/--phvw/--phvh 보이는 화면의 자리(CSS px) · --phw/--phh 폰 크기 안쪽 폭·높이 */
 .phlayer { display:none; }
+body.ph .phlayer, body.ph .mdback { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 body.ph .phlayer { display:flex; position:fixed; inset:auto; left:var(--phx); top:var(--phy);
-  width:var(--phvw); height:var(--phvh); pointer-events:none; z-index:45; }
+  width:var(--phvw); height:var(--phvh); pointer-events:none; z-index:45;
+  align-items:flex-start; justify-content:flex-start; }
 body.ph .phlayer.phfabl { align-items:flex-end; justify-content:flex-end; }
-body.ph .phlayer > * { pointer-events:auto; zoom:var(--phz); }
-.phfab { width:60px; height:60px; margin:0 18px 22px 0; border-radius:50%; border:1px solid var(--line);
+body.ph .phlayer > * { pointer-events:auto; flex:none; transform:scale(var(--phz)); transform-origin:0 0; }
+body.ph .phlayer.phfabl > * { transform-origin:100% 100%; margin:0 calc(18px * var(--phz)) calc(22px * var(--phz)) 0; }
+.phfab { width:60px; height:60px; border-radius:50%; border:1px solid var(--line);
   background:var(--panel); color:var(--fg); font-size:28px; box-shadow:0 4px 16px rgba(0,0,0,.5); cursor:pointer; }
 body.ph .phlayer.phfind { z-index:55; }
 body.ph .phlayer.phfind[hidden], .phlayer[hidden] { display:none; }
@@ -6892,8 +6897,9 @@ body.ph .phlayer.phfind[hidden], .phlayer[hidden] { display:none; }
 .phx { display:none; }
 body.ph .mdback { inset:auto; left:var(--phx); top:var(--phy); width:var(--phvw); height:var(--phvh);
   padding:0; align-items:flex-start; justify-content:flex-start; }
-body.ph .md { zoom:var(--phz); width:var(--phw); height:var(--phh); max-width:none; max-height:none;
-  border-radius:0; border:0; padding:12px 14px 40px; box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+body.ph .md { transform:scale(var(--phz)); transform-origin:0 0; flex:none; width:var(--phw); height:var(--phh);
+  max-width:none; max-height:none; border-radius:0; border:0; padding:12px 14px 40px; box-sizing:border-box;
+  -webkit-overflow-scrolling:touch; }
 body.ph .md .phx { display:block; position:sticky; top:0; float:right; z-index:2; margin:0 0 6px 8px; }
 body.ph .md .mt { font-size:22px; }
 /* 그래프·표는 폰 폭에 딱 맞춰 한눈에(텔레그램 그림처럼) — 옆으로 밀지 않는다(회원님 11/28 "한눈에 보고 싶다"). */
@@ -10054,9 +10060,16 @@ function phFitWide(root) {
   root.querySelectorAll('.fcwrap').forEach(b => {
     const t = b.firstElementChild;
     if (!t) return;
-    t.style.zoom = '';
+    // zoom 대신 transform(사파리가 zoom 을 글자에 제대로 안 먹인다). 줄인 만큼 상자 높이도 줄인다.
+    t.style.transform = ''; b.style.height = ''; b.style.overflow = '';
     const need = t.scrollWidth, have = b.parentElement.clientWidth;
-    if (need > have && have > 0) t.style.zoom = (have / need).toFixed(3);
+    if (need > have && have > 0) {
+      const k = have / need;
+      t.style.transformOrigin = '0 0';
+      t.style.transform = 'scale(' + k.toFixed(3) + ')';
+      b.style.overflow = 'hidden';
+      b.style.height = Math.ceil(t.offsetHeight * k) + 2 + 'px';
+    }
   });
 }
 if (PH) {
