@@ -6207,18 +6207,27 @@ __FLAGCSS__
 .mnscrollhint { color:#b4c9e5; font-size:14px; margin:0 0 12px; }
 .mnnews { display:flex; align-items:center; gap:6px 12px; flex-wrap:wrap; border:1px solid #33465f; border-left:3px solid #e8b04a; border-radius:8px; background:#101b2a; padding:7px 12px; margin:0 0 14px; font-size:13px; color:#b1c3d9; }
 .mnnews > b { color:#e8b04a; white-space:nowrap; }
-/* 🔥 달리는 회사 — 월매출 YoY 가 세게 지속되거나 가속하는 곳(회원님 11/29) */
-.mnhot { border:1px solid #5a3a2e; border-left:3px solid #ff7a45; border-radius:8px; background:#1c1512; padding:10px 12px; margin:0 0 14px; }
-.mnhot > b { color:#ff9a6b; font-size:15px; }
-.mnhot > small { color:#a8927f; margin-left:8px; }
-.mnhot .mnhl { display:flex; flex-wrap:wrap; gap:6px 8px; margin-top:8px; }
-.mnhot button { display:inline-flex; align-items:center; gap:6px; background:#2a1d17; border:1px solid #4a3328; border-radius:6px;
-  padding:5px 9px; font:inherit; font-size:14px; color:#f2e4da; cursor:pointer; }
-.mnhot button:hover { border-color:#ff7a45; }
-.mnhot .mnhk { font-size:11px; font-weight:800; padding:1px 5px; border-radius:4px; }
-.mnhot .mnhk.keep { background:#7a2e1c; color:#ffd2bf; }
-.mnhot .mnhk.acc { background:#6b4a10; color:#ffe2a3; }
-.mnhot .mnhy { font-size:12px; color:#ffb08f; font-variant-numeric:tabular-nums; }
+/* 월매출 모멘텀 — YoY 가 세게 지속되거나 가속하는 회사(회원님 11/29). 금융 단말기처럼 차분하게:
+   이모지·색 태그 없이 줄마다 [회사 · 한 줄 근거] [6개월 막대] [최신 YoY]. 첫 판이 "AI 냄새 난다"고 해서 다시 그렸다. */
+.mnhot { margin:0 0 16px; border:1px solid var(--line); border-radius:10px; background:var(--panel); overflow:hidden; }
+.mnhot-h { display:flex; align-items:baseline; gap:14px; padding:12px 16px 11px; border-bottom:1px solid var(--line); }
+.mnhot-h b { font-size:15px; font-weight:700; color:var(--fg); letter-spacing:.01em; }
+.mnhot-h .c { font-size:12.5px; color:var(--mute); font-variant-numeric:tabular-nums; }
+.mnhot-h .c em { font-style:normal; color:var(--fg); font-weight:600; }
+.mnhot-h .r { margin-left:auto; font-size:12px; color:var(--mute); }
+.mnhot-g { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); margin:0 -1px -1px 0; }
+.mnhot-r { display:grid; grid-template-columns:minmax(0, 1fr) 92px 62px; align-items:center; gap:14px; padding:9px 16px;
+  background:none; border:0; border-right:1px solid var(--line); border-bottom:1px solid var(--line);
+  text-align:left; font:inherit; color:var(--fg); cursor:pointer; }
+.mnhot-r:hover { background:rgba(255,255,255,.035); }
+.mnhot-r .nm { min-width:0; }
+.mnhot-r .n { display:block; font-size:14px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.mnhot-r .n small { margin-left:6px; font-size:11.5px; font-weight:400; color:var(--mute); font-variant-numeric:tabular-nums; }
+.mnhot-r .why { display:block; margin-top:2px; font-size:11.5px; color:var(--mute); }
+.mnhot-r .why i { font-style:normal; color:#d9a25b; }
+.mnhot-r svg { display:block; width:92px; height:26px; }
+.mnhot-r .v { text-align:right; font-size:15px; font-weight:700; font-variant-numeric:tabular-nums; color:#ff8f87; }
+.mnhot-r .v.dn { color:#5fcfb2; }
 .mnnews button { background:none; border:0; padding:0; font:inherit; color:#dce7f5; cursor:pointer; white-space:nowrap; }
 .mnnews button:hover { text-decoration:underline; }
 .mnnews .mnnewsd { color:#8ea3bd; margin-right:4px; }
@@ -7894,16 +7903,43 @@ function mnHot(list, months) {
     const avg = a => a.reduce((n, v) => n + v, 0) / a.length;
     const keep = l3.every(v => v >= HOT_KEEP);
     const acc = !p3.some(v => v === null) && avg(l3) >= HOT_ACC_MIN && avg(l3) - avg(p3) >= HOT_ACC && l3[2] > 0;
-    if (keep || acc) hits.push({ x, seq, keep, acc });
+    // 몇 달째 +15%↑ 인지는 6개월 창이 아니라 가진 기록 전부에서 센다(끊긴 달에서 멈춘다).
+    let streak = 0;
+    for (let k = L; ; k--) { const v = mnHeatValue(x.series.get(mnPeriod(k))); if (v === null || v < HOT_KEEP) break; streak++; }
+    if (keep || acc) hits.push({ x, seq, keep, acc, streak });
   }
   if (!hits.length) return '';
   hits.sort((a, b) => b.x.cap - a.x.cap);
-  return '<div class="mnhot"><b>🔥 달리는 회사 ' + hits.length + '</b><small>지속: 최근 3개월 YoY 모두 +' + HOT_KEEP +
-    '% 이상 · 가속: 최근 3개월 평균 +' + HOT_ACC_MIN + '% 이상이면서 앞 3개월보다 ' + HOT_ACC + '%p↑ · 숫자는 최근 6개월 YoY(%) · 시총 큰 순</small><div class="mnhl">' +
-    hits.map(h => '<button data-mcode="' + esc(h.x.code) + '" title="' + esc(h.x.ko + ' (' + h.x.code + ')') + '">' +
-      (h.keep ? '<span class="mnhk keep">지속</span>' : '') + (h.acc ? '<span class="mnhk acc">가속</span>' : '') +
-      esc(h.x.ko) + ' <span class="mnhy">' + h.seq.map(v => v === null ? '·' : (v > 0 ? '+' : '') + Math.round(v)).join(' ') + '</span></button>').join('') +
-    '</div></div>';
+  const fmt = v => (v > 0 ? '+' : '') + Math.round(v);
+  // 6개월 막대 — 0 선을 가운데에 두고 위(증가)·아래(감소). 최신 달만 진하게.
+  const spark = seq => {
+    const W = 92, H = 26, bw = 11, gap = (W - bw * 6) / 5;
+    const top = Math.max(10, ...seq.map(v => Math.abs(v || 0)));
+    const neg = seq.some(v => v !== null && v < 0);              // 마이너스가 없으면 바닥 기준으로 꽉 차게
+    const mid = neg ? H / 2 : H - 1, sc = ((neg ? H / 2 : H) - 2) / top;
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true"><line x1="0" x2="' + W + '" y1="' + mid + '" y2="' + mid + '" stroke="#3a4552" stroke-width="1"/>' +
+      seq.map((v, i) => {
+        if (v === null) return '';
+        const h = Math.max(1.5, Math.abs(v) * sc), x = i * (bw + gap);
+        return '<rect x="' + x.toFixed(1) + '" y="' + (v >= 0 ? mid - h : mid).toFixed(1) + '" width="' + bw + '" height="' + h.toFixed(1) +
+          '" rx="1.5" fill="' + (v >= 0 ? '#ff8f87' : '#5fcfb2') + '" opacity="' + (i === 5 ? 1 : .45) + '"/>';
+      }).join('') + '</svg>';
+  };
+  const nKeep = hits.filter(h => h.keep).length, nAcc = hits.filter(h => h.acc && !h.keep).length;
+  return '<div class="mnhot"><div class="mnhot-h"><b>월매출 모멘텀</b>' +
+    '<span class="c"><em>' + hits.length + '</em>개사 · 강세 지속 ' + nKeep + ' · 가속 ' + nAcc + '</span>' +
+    '<span class="r">강세 지속: 3개월 연속 YoY +' + HOT_KEEP + '% 이상 · 가속: 최근 3개월 평균 +' + HOT_ACC_MIN + '% 이상, 직전 3개월보다 ' + HOT_ACC + '%p↑ · 막대는 최근 6개월 YoY</span></div>' +
+    '<div class="mnhot-g">' + hits.map(h => {
+      const s6 = h.seq, last = s6[5];
+      const streak = h.streak;
+      const a3 = (s6[3] + s6[4] + s6[5]) / 3, p3 = (s6[0] + s6[1] + s6[2]) / 3;
+      const why = h.keep ? '<i>강세 지속</i> ' + streak + '개월째 +' + HOT_KEEP + '%↑'
+                         : '<i>가속</i> 3개월 평균 ' + fmt(a3) + '% (직전 ' + fmt(p3) + '%)';
+      const tip = h.x.ko + ' (' + h.x.code + ') · 최근 6개월 YoY ' + s6.map(v => v === null ? '—' : fmt(v) + '%').join(' / ');
+      return '<button class="mnhot-r" data-mcode="' + esc(h.x.code) + '" title="' + esc(tip) + '">' +
+        '<span class="nm"><span class="n">' + esc(h.x.ko) + '<small>' + esc(h.x.code) + '</small></span><span class="why">' + why + '</span></span>' +
+        spark(s6) + '<span class="v' + (last < 0 ? ' dn' : '') + '">' + fmt(last) + '%</span></button>';
+    }).join('') + '</div></div>';
 }
 /* 최근 업데이트 알리미 — 공식 발표일이 확인된 줄만, 최신 5건. 필터와 무관하게
    '방금 누가 냈나'를 보여 준다. 발표일 모르는 줄은 순서를 못 매기므로 뺀다. */
