@@ -7053,49 +7053,7 @@ body.ph .md .ms { font-size:15px; }
 <div class="chartbox" id="dailyChartScroll" tabindex="0" role="region" aria-label="일자별 발표 건수, 좌우로 스크롤"><svg class="bars" id="bars" viewBox="0 0 360 280"
      preserveAspectRatio="xMinYMid meet" role="img" aria-label="날짜별 발표 건수 막대 차트"></svg></div>
 
-<h2><span class="n">7</span>전체 종목 표</h2>
-<div class="tools">
-  <input type="search" id="q" placeholder="한글·원문·영문·코드 검색 — 엔비디아 / NVDA / 소니 / ソニー / 텐센트 / 00700" autocomplete="off">
-  <select id="fSector"><option value="">전체 업종</option></select>
-  <select id="fMarket"><option value="">전체 거래소</option></select>
-  <select id="fKind"><option value="">전체 분기</option></select>
-  <label class="chk"><input type="checkbox" id="tBig">주목종목만</label>
-  <label class="chk"><input type="checkbox" id="tFuture">오늘 이후만</label>
-  <span class="count" id="tCnt"></span>
-</div>
-<div class="scroll">
-  <table id="tAll">
-    <thead><tr>
-      <th data-k="0">발표일<span class="ar">▾</span></th>
-      <th data-k="9">시장<span class="ar">▾</span></th>
-      <th data-k="1">코드<span class="ar">▾</span></th>
-      <th data-k="2">회사명<span class="ar">▾</span></th>
-      <th data-k="7">원문<span class="ar">▾</span></th>
-      <th data-k="10">시각<span class="ar">▾</span></th>
-      <th data-k="4">분기<span class="ar">▾</span></th>
-      <th data-k="3">결산기<span class="ar">▾</span></th>
-      <th data-k="5">업종<span class="ar">▾</span></th>
-      <th data-k="6">거래소<span class="ar">▾</span></th>
-    </tr></thead>
-    <tbody id="tBody"></tbody>
-  </table>
-</div>
-
-<div class="foot">
-  <span id="srcLink"></span>
-  __TLNOTE__ 일본 지명·인명 한자는 훈독이라(小田原=오다와라) 기계 변환이 틀릴 수 있습니다.
-  점선이 그어진 이름이 기계 변환분이고, 마우스를 올리면 원문이 뜹니다.
-  캘린더의 <b>원문 보기</b> 체크로 통째로 바꿔 볼 수도 있습니다.<br>
-  발표일은 예정일이며 회사 사정으로 바뀔 수 있습니다.
-  발표 시각은 <b>미국만</b> 원본에 있습니다(장전 BMO / 장후 AMC).
-  일본은 대부분 장 마감 후 15시 전후, 홍콩은 이사회 당일 장 마감 후 공시입니다.<br>
-  날짜는 각 시장의 <b>현지 날짜</b>입니다. 미국 장후 발표는 한국 시각으로 다음 날 새벽이 됩니다.<br>
-  <span class="fl fl-hk" role="img" aria-label="홍콩"></span> 홍콩만 성격이 다릅니다. 미국·일본은 회사가 미리 신고한 <b>발표 예정일</b>이지만,
-  홍콩은 그 제도가 약하고 거래소가 내던 이사회 캘린더도 없어져서
-  <b>이미 공시된 실적</b>을 모읍니다. 즉 홍콩 탭에는 앞으로의 예정이 아니라
-  지나간 발표가 실립니다.<br>
-  <span id="gapNote"></span>
-</div>
+<!-- 7 전체 종목 표 · 맨 아래 출처·설명 글은 지웠다(회원님 11/29 "이런 거 다 없애버려"). 그리는 코드는 요소가 없으면 그냥 넘어간다. -->
 </div>
 
 <div class="mdback" id="mdBack" hidden>
@@ -8243,6 +8201,7 @@ function renderBars() {
 /* ── 전체 표 ──────────────────────────────────────────────── */
 let sortKey = 0, sortDir = 1;
 function renderTable() {
+  if (!document.getElementById('tBody')) return;          // 전체 종목 표는 지웠다(11/29)
   const q = document.getElementById('q').value.trim().toLowerCase();
   const fs = document.getElementById('fSector').value;
   const fm = document.getElementById('fMarket').value;
@@ -9622,6 +9581,7 @@ document.querySelectorAll('#tAll thead th[data-k]').forEach(th => {
 /* 업종·거래소·분기 후보는 지금 보고 있는 시장의 데이터에서 뽑는다.
    일본 업종 36종을 미국 탭에서 고르게 두면 아무것도 안 걸린다. */
 function fillFilters() {
+  if (!document.getElementById('fSector')) return;        // 전체 종목 표는 지웠다(11/29)
   const opts = i => [...new Set(VIEW.map(r => r[i]).filter(Boolean))].sort();
   for (const [id, arr, all] of [['fSector', opts(5), '전체 업종'],
                                 ['fMarket', opts(6), '전체 거래소'],
@@ -9634,7 +9594,7 @@ function fillFilters() {
   }
 }
 for (const id of ['fSector','fMarket','fKind'])
-  document.getElementById(id).onchange = renderTable;
+  if (document.getElementById(id)) document.getElementById(id).onchange = renderTable;
 
 /* 규모 필터는 캘린더·표에 함께 걸리므로 전체를 다시 그린다. */
 capSel.onchange = () => { expanded.clear(); renderAll(); };
@@ -9657,8 +9617,8 @@ function capReport() {
     '종목 · 시총 미수집이라 통과 ' + (thru[m] ? thru[m].size : 0) + '종목').join(' / ');
 }
 function renderCapNote() {}
-document.getElementById('q').oninput = renderTable;
-for (const id of ['tBig','tFuture']) document.getElementById(id).onchange = renderTable;
+if (document.getElementById('q')) document.getElementById('q').oninput = renderTable;
+for (const id of ['tBig','tFuture']) if (document.getElementById(id)) document.getElementById(id).onchange = renderTable;
 /* 한국 시간으로 보면 미국 장후 발표가 다음 날 칸으로 옮겨간다.
    날짜 묶음 자체가 달라지므로 다시 자른 뒤 전부 그린다. */
 document.getElementById('kstToggle').onchange = e => {
@@ -9731,6 +9691,7 @@ function renderCards() {
 /* 수집 구간에 구멍이 있으면 숨기지 않고 적는다. 빈 칸이 '발표가 없는 날'인지
    '아직 못 받은 날'인지 구분되지 않으면 캘린더를 믿을 수 없다. */
 function renderFoot() {
+  if (!document.getElementById('srcLink')) return;        // 맨 아래 출처·설명 글은 지웠다(11/29)
   document.getElementById('srcLink').innerHTML =
     '출처 ' + D.sources.map(s => FL(s.mkt) + ' ' + esc(s.name) +
       ' <a href="' + esc(s.url) + '" target="_blank" rel="noopener">↗</a>').join(' · ') +
