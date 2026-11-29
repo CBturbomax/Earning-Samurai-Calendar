@@ -6207,6 +6207,18 @@ __FLAGCSS__
 .mnscrollhint { color:#b4c9e5; font-size:14px; margin:0 0 12px; }
 .mnnews { display:flex; align-items:center; gap:6px 12px; flex-wrap:wrap; border:1px solid #33465f; border-left:3px solid #e8b04a; border-radius:8px; background:#101b2a; padding:7px 12px; margin:0 0 14px; font-size:13px; color:#b1c3d9; }
 .mnnews > b { color:#e8b04a; white-space:nowrap; }
+/* 🔥 달리는 회사 — 월매출 YoY 가 세게 지속되거나 가속하는 곳(회원님 11/29) */
+.mnhot { border:1px solid #5a3a2e; border-left:3px solid #ff7a45; border-radius:8px; background:#1c1512; padding:10px 12px; margin:0 0 14px; }
+.mnhot > b { color:#ff9a6b; font-size:15px; }
+.mnhot > small { color:#a8927f; margin-left:8px; }
+.mnhot .mnhl { display:flex; flex-wrap:wrap; gap:6px 8px; margin-top:8px; }
+.mnhot button { display:inline-flex; align-items:center; gap:6px; background:#2a1d17; border:1px solid #4a3328; border-radius:6px;
+  padding:5px 9px; font:inherit; font-size:14px; color:#f2e4da; cursor:pointer; }
+.mnhot button:hover { border-color:#ff7a45; }
+.mnhot .mnhk { font-size:11px; font-weight:800; padding:1px 5px; border-radius:4px; }
+.mnhot .mnhk.keep { background:#7a2e1c; color:#ffd2bf; }
+.mnhot .mnhk.acc { background:#6b4a10; color:#ffe2a3; }
+.mnhot .mnhy { font-size:12px; color:#ffb08f; font-variant-numeric:tabular-nums; }
 .mnnews button { background:none; border:0; padding:0; font:inherit; color:#dce7f5; cursor:pointer; white-space:nowrap; }
 .mnnews button:hover { text-decoration:underline; }
 .mnnews .mnnewsd { color:#8ea3bd; margin-right:4px; }
@@ -7863,6 +7875,36 @@ function mnHeatReason(code, period) {
   const row = (n.m || []).find(r => r[0] === period);
   return row && row[1] != null ? '매출액은 있으나 전년동월비 미수집' : '이 달의 전년동월비 미수집';
 }
+/* 🔥 달리는 회사(회원님 11/29) — 최근 3개월 YoY 가 모두 +15% 이상(지속)이거나,
+   최근 3개월 평균이 +5% 이상이면서 그 앞 3개월 평균보다 5%p 넘게 높고 최신 달이 플러스(가속) —
+   마이너스에서 겨우 0 이 된 회사(오쇼푸드 -6→0)까지 '가속'에 들던 것을 뺐다.
+   최신 달이 최근 3개월 안이고 6개월이 끊김 없이 있는 회사만 — 오래된 숫자로 달린다고 하지 않는다. 시총 큰 순. */
+const HOT_KEEP = 15, HOT_ACC = 5, HOT_ACC_MIN = 5;
+function mnHot(list, months) {
+  const hits = [];
+  for (const x of list) {
+    const ks = [...x.series.keys()].filter(p => mnHeatValue(x.series.get(p)) !== null).sort();
+    if (ks.length < 3) continue;
+    const last = ks[ks.length - 1];
+    if (last < months[months.length - 3]) continue;               // 최근 석 달 안에 낸 회사만
+    const L = MN_KEY(last), seq = [];
+    for (let k = L - 5; k <= L; k++) seq.push(mnHeatValue(x.series.get(mnPeriod(k))));
+    const l3 = seq.slice(3), p3 = seq.slice(0, 3);
+    if (l3.some(v => v === null)) continue;
+    const avg = a => a.reduce((n, v) => n + v, 0) / a.length;
+    const keep = l3.every(v => v >= HOT_KEEP);
+    const acc = !p3.some(v => v === null) && avg(l3) >= HOT_ACC_MIN && avg(l3) - avg(p3) >= HOT_ACC && l3[2] > 0;
+    if (keep || acc) hits.push({ x, seq, keep, acc });
+  }
+  if (!hits.length) return '';
+  hits.sort((a, b) => b.x.cap - a.x.cap);
+  return '<div class="mnhot"><b>🔥 달리는 회사 ' + hits.length + '</b><small>지속: 최근 3개월 YoY 모두 +' + HOT_KEEP +
+    '% 이상 · 가속: 최근 3개월 평균 +' + HOT_ACC_MIN + '% 이상이면서 앞 3개월보다 ' + HOT_ACC + '%p↑ · 숫자는 최근 6개월 YoY(%) · 시총 큰 순</small><div class="mnhl">' +
+    hits.map(h => '<button data-mcode="' + esc(h.x.code) + '" title="' + esc(h.x.ko + ' (' + h.x.code + ')') + '">' +
+      (h.keep ? '<span class="mnhk keep">지속</span>' : '') + (h.acc ? '<span class="mnhk acc">가속</span>' : '') +
+      esc(h.x.ko) + ' <span class="mnhy">' + h.seq.map(v => v === null ? '·' : (v > 0 ? '+' : '') + Math.round(v)).join(' ') + '</span></button>').join('') +
+    '</div></div>';
+}
 /* 최근 업데이트 알리미 — 공식 발표일이 확인된 줄만, 최신 5건. 필터와 무관하게
    '방금 누가 냈나'를 보여 준다. 발표일 모르는 줄은 순서를 못 매기므로 뺀다. */
 function mnRecentNews(byCode) {
@@ -7939,6 +7981,7 @@ function renderMonthly() {
     '개 수치</b> · 기간 완전 수집 <b>' + full + '사</b></span>' +
     '<span><span class="mnup">■ 매출 증가</span>　<span class="mndown">■ 매출 감소</span>　빈칸 클릭: 수집 상태</span></div>';
   html += mnRecentNews(byCode);
+  html += mnHot(list, months);
   if (!list.length) { host.innerHTML = html + '<div class="mnempty">조건에 맞는 월매출 종목이 없습니다.</div>'; return; }
   if (mnView === 'audit') {
     html += '<div class="mnboard"><table class="mnaudit"><thead><tr><th>기업</th><th>수집 개월</th><th>비교 기준</th><th>수치 출처</th><th>미수집 월</th><th>최근 원자료</th></tr></thead><tbody>';
