@@ -6216,17 +6216,15 @@ __FLAGCSS__
 .mnhot-h .c em { font-style:normal; color:var(--a3); font-weight:800; }
 .mnhot-h .r { flex-basis:100%; font-size:14px; color:var(--mute); }
 .mnhot-g { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); margin:0 -1px -1px 0; }
-.mnhot-r { display:grid; grid-template-columns:minmax(0, 1fr) 112px 76px; align-items:center; gap:16px; padding:13px 20px;
+.mnhot-r { display:grid; grid-template-columns:minmax(0, 1fr) auto; align-items:baseline; gap:4px 12px; padding:12px 20px 10px;
   background:none; border:0; border-right:1px solid var(--line); border-bottom:1px solid var(--line);
   text-align:left; font:inherit; color:var(--fg); cursor:pointer; }
 .mnhot-r:hover { background:rgba(255,176,32,.06); }
-.mnhot-r .nm { min-width:0; }
-.mnhot-r .n { display:block; font-size:18px; font-weight:700; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.mnhot-r .n { min-width:0; font-size:18px; font-weight:700; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .mnhot-r .n small { margin-left:7px; font-size:14px; font-weight:500; color:var(--mute); font-variant-numeric:tabular-nums; }
-.mnhot-r .why { display:block; margin-top:3px; font-size:14.5px; color:#c3ced8; font-variant-numeric:tabular-nums;
-  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.mnhot-r .why i { font-style:normal; font-weight:700; color:var(--a3); margin-right:4px; }
-.mnhot-r svg { display:block; width:112px; height:32px; }
+.mnhot-r .n i { margin-left:8px; font-style:normal; font-size:13px; font-weight:700; color:var(--a3); }
+.mnhot-r svg { grid-column:1 / -1; display:block; width:100%; height:auto; margin-top:4px; }
+.mnhot-r svg text { font-family:inherit; font-variant-numeric:tabular-nums; }
 .mnhot-r .v { text-align:right; font-size:21px; font-weight:800; font-variant-numeric:tabular-nums; color:var(--a1); }
 .mnhot-r .v.dn { color:var(--ok); }
 .mnnews button { background:none; border:0; padding:0; font:inherit; color:#dce7f5; cursor:pointer; white-space:nowrap; }
@@ -7904,42 +7902,41 @@ function mnHot(list, months) {
     const avg = a => a.reduce((n, v) => n + v, 0) / a.length;
     const keep = l3.every(v => v >= HOT_KEEP);
     const acc = !p3.some(v => v === null) && avg(l3) >= HOT_ACC_MIN && avg(l3) - avg(p3) >= HOT_ACC && l3[2] > 0;
-    // 몇 달째 +15%↑ 인지는 6개월 창이 아니라 가진 기록 전부에서 센다(끊긴 달에서 멈춘다).
-    let streak = 0;
-    for (let k = L; ; k--) { const v = mnHeatValue(x.series.get(mnPeriod(k))); if (v === null || v < HOT_KEEP) break; streak++; }
-    if (keep || acc) hits.push({ x, seq, keep, acc, streak });
+    if (keep || acc) hits.push({ x, seq, keep, acc, L });
   }
   if (!hits.length) return '';
   hits.sort((a, b) => b.x.cap - a.x.cap);
   const fmt = v => (v > 0 ? '+' : '') + Math.round(v);
-  // 6개월 막대 — 0 선을 가운데에 두고 위(증가)·아래(감소). 최신 달만 진하게.
-  const spark = seq => {
-    const W = 112, H = 32, bw = 14, gap = (W - bw * 6) / 5;
+  // 6개월 막대 + 막대마다 YoY 숫자와 달(회원님 11/29: "몇 개월째보다 막대마다 +15% +7%"). 최신 달만 진하게.
+  // 마이너스가 있으면 0 선을 가운데에, 없으면 바닥에.
+  const spark = (seq, L) => {
+    const W = 360, BH = 34, H = 70, cw = W / 6, bw = 30;
     const top = Math.max(10, ...seq.map(v => Math.abs(v || 0)));
-    const neg = seq.some(v => v !== null && v < 0);              // 마이너스가 없으면 바닥 기준으로 꽉 차게
-    const mid = neg ? H / 2 : H - 1, sc = ((neg ? H / 2 : H) - 2) / top;
+    const neg = seq.some(v => v !== null && v < 0);
+    const mid = neg ? BH / 2 : BH - 1, sc = ((neg ? BH / 2 : BH) - 2) / top;
     return '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true"><line x1="0" x2="' + W + '" y1="' + mid + '" y2="' + mid + '" stroke="#33414d" stroke-width="1"/>' +
       seq.map((v, i) => {
-        if (v === null) return '';
-        const h = Math.max(1.5, Math.abs(v) * sc), x = i * (bw + gap);
-        return '<rect x="' + x.toFixed(1) + '" y="' + (v >= 0 ? mid - h : mid).toFixed(1) + '" width="' + bw + '" height="' + h.toFixed(1) +
-          '" rx="2" fill="' + (v >= 0 ? '#F0435A' : '#7FD1A4') + '" opacity="' + (i === 5 ? 1 : .42) + '"/>';
+        const cx = cw * i + cw / 2, on = i === 5, mon = (+mnPeriod(L - 5 + i).slice(5)) + '월';
+        let out = '<text x="' + cx.toFixed(1) + '" y="' + (H - 2) + '" text-anchor="middle" font-size="12" fill="#7d8e9c">' + mon + '</text>';
+        if (v === null) return out + '<text x="' + cx.toFixed(1) + '" y="' + (BH + 18) + '" text-anchor="middle" font-size="15" fill="#5c6b78">—</text>';
+        const h = Math.max(2, Math.abs(v) * sc);
+        out += '<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + (v >= 0 ? mid - h : mid).toFixed(1) + '" width="' + bw + '" height="' + h.toFixed(1) +
+          '" rx="2.5" fill="' + (v >= 0 ? '#F0435A' : '#7FD1A4') + '" opacity="' + (on ? 1 : .42) + '"/>';
+        return out + '<text x="' + cx.toFixed(1) + '" y="' + (BH + 18) + '" text-anchor="middle" font-size="15" font-weight="' + (on ? 800 : 600) +
+          '" fill="' + (v >= 0 ? (on ? '#ff5d71' : '#e3a1a9') : (on ? '#7FD1A4' : '#9fcfb7')) + '">' + fmt(v) + '%</text>';
       }).join('') + '</svg>';
   };
   const nKeep = hits.filter(h => h.keep).length, nAcc = hits.filter(h => h.acc && !h.keep).length;
   return '<div class="mnhot"><div class="mnhot-h"><b>월매출 모멘텀</b>' +
     '<span class="c"><em>' + hits.length + '</em>개사 · 강세 지속 ' + nKeep + ' · 가속 ' + nAcc + '</span>' +
-    '<span class="r">강세 지속: 3개월 연속 YoY +' + HOT_KEEP + '% 이상 · 가속: 최근 3개월 평균 +' + HOT_ACC_MIN + '% 이상, 직전 3개월보다 ' + HOT_ACC + '%p↑ · 막대는 최근 6개월 YoY</span></div>' +
+    '<span class="r">강세 지속: 3개월 연속 YoY +' + HOT_KEEP + '% 이상 · 가속: 최근 3개월 평균 +' + HOT_ACC_MIN + '% 이상, 직전 3개월보다 ' + HOT_ACC + '%p↑ · 막대·숫자는 최근 6개월 YoY</span></div>' +
     '<div class="mnhot-g">' + hits.map(h => {
       const s6 = h.seq, last = s6[5];
-      const streak = h.streak;
-      const a3 = (s6[3] + s6[4] + s6[5]) / 3, p3 = (s6[0] + s6[1] + s6[2]) / 3;
-      const why = h.keep ? '<i>강세 지속</i> ' + streak + '개월째 +' + HOT_KEEP + '%↑'
-                         : '<i>가속</i> 3개월 평균 ' + fmt(p3) + '% → ' + fmt(a3) + '%';
+      const tag = h.keep ? '강세 지속' : '가속';
       const tip = h.x.ko + ' (' + h.x.code + ') · 최근 6개월 YoY ' + s6.map(v => v === null ? '—' : fmt(v) + '%').join(' / ');
       return '<button class="mnhot-r" data-mcode="' + esc(h.x.code) + '" title="' + esc(tip) + '">' +
-        '<span class="nm"><span class="n">' + esc(h.x.ko) + '<small>' + esc(h.x.code) + '</small></span><span class="why">' + why + '</span></span>' +
-        spark(s6) + '<span class="v' + (last < 0 ? ' dn' : '') + '">' + fmt(last) + '%</span></button>';
+        '<span class="n">' + esc(h.x.ko) + '<small>' + esc(h.x.code) + '</small><i>' + tag + '</i></span>' +
+        '<span class="v' + (last < 0 ? ' dn' : '') + '">' + fmt(last) + '%</span>' + spark(s6, h.L) + '</button>';
     }).join('') + '</div></div>';
 }
 /* 최근 업데이트 알리미 — 공식 발표일이 확인된 줄만, 최신 5건. 필터와 무관하게
