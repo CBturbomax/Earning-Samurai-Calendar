@@ -6209,25 +6209,26 @@ __FLAGCSS__
 .mnnews > b { color:#e8b04a; white-space:nowrap; }
 /* 월매출 모멘텀 — YoY 가 세게 지속되거나 가속하는 회사(회원님 11/29). 금융 단말기처럼 차분하게:
    이모지·색 태그 없이 줄마다 [회사 · 한 줄 근거] [6개월 막대] [최신 YoY]. 첫 판이 "AI 냄새 난다"고 해서 다시 그렸다. */
-.mnhot { margin:0 0 16px; border:1px solid var(--line); border-radius:10px; background:var(--panel); overflow:hidden; }
-.mnhot-h { display:flex; align-items:baseline; gap:14px; padding:12px 16px 11px; border-bottom:1px solid var(--line); }
-.mnhot-h b { font-size:15px; font-weight:700; color:var(--fg); letter-spacing:.01em; }
-.mnhot-h .c { font-size:12.5px; color:var(--mute); font-variant-numeric:tabular-nums; }
-.mnhot-h .c em { font-style:normal; color:var(--fg); font-weight:600; }
-.mnhot-h .r { margin-left:auto; font-size:12px; color:var(--mute); }
+.mnhot { margin:0 0 18px; border:1px solid var(--line); border-left:4px solid var(--a3); border-radius:10px; background:var(--panel); overflow:hidden; }
+.mnhot-h { display:flex; align-items:baseline; flex-wrap:wrap; gap:6px 16px; padding:14px 20px 12px; border-bottom:1px solid var(--line); }
+.mnhot-h b { font-size:20px; font-weight:800; color:var(--fg); }
+.mnhot-h .c { font-size:16px; color:var(--mute); font-variant-numeric:tabular-nums; }
+.mnhot-h .c em { font-style:normal; color:var(--a3); font-weight:800; }
+.mnhot-h .r { flex-basis:100%; font-size:14px; color:var(--mute); }
 .mnhot-g { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); margin:0 -1px -1px 0; }
-.mnhot-r { display:grid; grid-template-columns:minmax(0, 1fr) 92px 62px; align-items:center; gap:14px; padding:9px 16px;
+.mnhot-r { display:grid; grid-template-columns:minmax(0, 1fr) 112px 76px; align-items:center; gap:16px; padding:13px 20px;
   background:none; border:0; border-right:1px solid var(--line); border-bottom:1px solid var(--line);
   text-align:left; font:inherit; color:var(--fg); cursor:pointer; }
-.mnhot-r:hover { background:rgba(255,255,255,.035); }
+.mnhot-r:hover { background:rgba(255,176,32,.06); }
 .mnhot-r .nm { min-width:0; }
-.mnhot-r .n { display:block; font-size:14px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.mnhot-r .n small { margin-left:6px; font-size:11.5px; font-weight:400; color:var(--mute); font-variant-numeric:tabular-nums; }
-.mnhot-r .why { display:block; margin-top:2px; font-size:11.5px; color:var(--mute); }
-.mnhot-r .why i { font-style:normal; color:#d9a25b; }
-.mnhot-r svg { display:block; width:92px; height:26px; }
-.mnhot-r .v { text-align:right; font-size:15px; font-weight:700; font-variant-numeric:tabular-nums; color:#ff8f87; }
-.mnhot-r .v.dn { color:#5fcfb2; }
+.mnhot-r .n { display:block; font-size:18px; font-weight:700; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.mnhot-r .n small { margin-left:7px; font-size:14px; font-weight:500; color:var(--mute); font-variant-numeric:tabular-nums; }
+.mnhot-r .why { display:block; margin-top:3px; font-size:14.5px; color:#c3ced8; font-variant-numeric:tabular-nums;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.mnhot-r .why i { font-style:normal; font-weight:700; color:var(--a3); margin-right:4px; }
+.mnhot-r svg { display:block; width:112px; height:32px; }
+.mnhot-r .v { text-align:right; font-size:21px; font-weight:800; font-variant-numeric:tabular-nums; color:var(--a1); }
+.mnhot-r .v.dn { color:var(--ok); }
 .mnnews button { background:none; border:0; padding:0; font:inherit; color:#dce7f5; cursor:pointer; white-space:nowrap; }
 .mnnews button:hover { text-decoration:underline; }
 .mnnews .mnnewsd { color:#8ea3bd; margin-right:4px; }
@@ -7913,16 +7914,16 @@ function mnHot(list, months) {
   const fmt = v => (v > 0 ? '+' : '') + Math.round(v);
   // 6개월 막대 — 0 선을 가운데에 두고 위(증가)·아래(감소). 최신 달만 진하게.
   const spark = seq => {
-    const W = 92, H = 26, bw = 11, gap = (W - bw * 6) / 5;
+    const W = 112, H = 32, bw = 14, gap = (W - bw * 6) / 5;
     const top = Math.max(10, ...seq.map(v => Math.abs(v || 0)));
     const neg = seq.some(v => v !== null && v < 0);              // 마이너스가 없으면 바닥 기준으로 꽉 차게
     const mid = neg ? H / 2 : H - 1, sc = ((neg ? H / 2 : H) - 2) / top;
-    return '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true"><line x1="0" x2="' + W + '" y1="' + mid + '" y2="' + mid + '" stroke="#3a4552" stroke-width="1"/>' +
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true"><line x1="0" x2="' + W + '" y1="' + mid + '" y2="' + mid + '" stroke="#33414d" stroke-width="1"/>' +
       seq.map((v, i) => {
         if (v === null) return '';
         const h = Math.max(1.5, Math.abs(v) * sc), x = i * (bw + gap);
         return '<rect x="' + x.toFixed(1) + '" y="' + (v >= 0 ? mid - h : mid).toFixed(1) + '" width="' + bw + '" height="' + h.toFixed(1) +
-          '" rx="1.5" fill="' + (v >= 0 ? '#ff8f87' : '#5fcfb2') + '" opacity="' + (i === 5 ? 1 : .45) + '"/>';
+          '" rx="2" fill="' + (v >= 0 ? '#F0435A' : '#7FD1A4') + '" opacity="' + (i === 5 ? 1 : .42) + '"/>';
       }).join('') + '</svg>';
   };
   const nKeep = hits.filter(h => h.keep).length, nAcc = hits.filter(h => h.acc && !h.keep).length;
@@ -7934,7 +7935,7 @@ function mnHot(list, months) {
       const streak = h.streak;
       const a3 = (s6[3] + s6[4] + s6[5]) / 3, p3 = (s6[0] + s6[1] + s6[2]) / 3;
       const why = h.keep ? '<i>강세 지속</i> ' + streak + '개월째 +' + HOT_KEEP + '%↑'
-                         : '<i>가속</i> 3개월 평균 ' + fmt(a3) + '% (직전 ' + fmt(p3) + '%)';
+                         : '<i>가속</i> 3개월 평균 ' + fmt(p3) + '% → ' + fmt(a3) + '%';
       const tip = h.x.ko + ' (' + h.x.code + ') · 최근 6개월 YoY ' + s6.map(v => v === null ? '—' : fmt(v) + '%').join(' / ');
       return '<button class="mnhot-r" data-mcode="' + esc(h.x.code) + '" title="' + esc(tip) + '">' +
         '<span class="nm"><span class="n">' + esc(h.x.ko) + '<small>' + esc(h.x.code) + '</small></span><span class="why">' + why + '</span></span>' +
