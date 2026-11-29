@@ -6210,22 +6210,23 @@ __FLAGCSS__
 /* 월매출 모멘텀 — YoY 가 세게 지속되거나 가속하는 회사(회원님 11/29). 금융 단말기처럼 차분하게:
    이모지·색 태그 없이 줄마다 [회사 · 한 줄 근거] [6개월 막대] [최신 YoY]. 첫 판이 "AI 냄새 난다"고 해서 다시 그렸다. */
 .mnhot { margin:0 0 18px; border:1px solid var(--line); border-left:4px solid var(--a3); border-radius:10px; background:var(--panel); overflow:hidden; }
-.mnhot-h { display:flex; align-items:baseline; flex-wrap:wrap; gap:6px 16px; padding:14px 20px 12px; border-bottom:1px solid var(--line); }
-.mnhot-h b { font-size:20px; font-weight:800; color:var(--fg); }
-.mnhot-h .c { font-size:16px; color:var(--mute); font-variant-numeric:tabular-nums; }
+.mnhot-h { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 14px; padding:10px 16px 9px; border-bottom:1px solid var(--line); }
+.mnhot-h b { font-size:17px; font-weight:800; color:var(--fg); }
+.mnhot-h .c { font-size:14px; color:var(--mute); font-variant-numeric:tabular-nums; }
 .mnhot-h .c em { font-style:normal; color:var(--a3); font-weight:800; }
-.mnhot-h .r { flex-basis:100%; font-size:14px; color:var(--mute); }
+.mnhot-h .r { margin-left:auto; font-size:12.5px; color:var(--mute); }
 .mnhot-g { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); margin:0 -1px -1px 0; }
-.mnhot-r { display:grid; grid-template-columns:minmax(0, 1fr) auto; align-items:baseline; gap:4px 12px; padding:12px 20px 10px;
+.mnhot-r { display:grid; grid-template-columns:150px minmax(0, 1fr) 58px; align-items:center; gap:12px; padding:7px 16px;
   background:none; border:0; border-right:1px solid var(--line); border-bottom:1px solid var(--line);
   text-align:left; font:inherit; color:var(--fg); cursor:pointer; }
 .mnhot-r:hover { background:rgba(255,176,32,.06); }
-.mnhot-r .n { min-width:0; font-size:18px; font-weight:700; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.mnhot-r .n small { margin-left:7px; font-size:14px; font-weight:500; color:var(--mute); font-variant-numeric:tabular-nums; }
-.mnhot-r .n i { margin-left:8px; font-style:normal; font-size:13px; font-weight:700; color:var(--a3); }
-.mnhot-r svg { grid-column:1 / -1; display:block; width:100%; height:auto; margin-top:4px; }
+.mnhot-r .nm { min-width:0; line-height:1.25; }
+.mnhot-r .n { display:block; font-size:15.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.mnhot-r .s { display:block; font-size:12px; color:var(--mute); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.mnhot-r .s i { font-style:normal; font-weight:700; color:var(--a3); margin-left:6px; }
+.mnhot-r svg { display:block; width:100%; max-width:220px; height:auto; justify-self:center; }
 .mnhot-r svg text { font-family:inherit; font-variant-numeric:tabular-nums; }
-.mnhot-r .v { text-align:right; font-size:21px; font-weight:800; font-variant-numeric:tabular-nums; color:var(--a1); }
+.mnhot-r .v { text-align:right; font-size:17px; font-weight:800; font-variant-numeric:tabular-nums; color:var(--a1); }
 .mnhot-r .v.dn { color:var(--ok); }
 .mnnews button { background:none; border:0; padding:0; font:inherit; color:#dce7f5; cursor:pointer; white-space:nowrap; }
 .mnnews button:hover { text-decoration:underline; }
@@ -7910,33 +7911,33 @@ function mnHot(list, months) {
   // 6개월 막대 + 막대마다 YoY 숫자와 달(회원님 11/29: "몇 개월째보다 막대마다 +15% +7%"). 최신 달만 진하게.
   // 마이너스가 있으면 0 선을 가운데에, 없으면 바닥에.
   const spark = (seq, L) => {
-    const W = 360, BH = 34, H = 70, cw = W / 6, bw = 30;
+    const W = 200, BH = 14, H = 33, cw = W / 6, bw = 14;   // 화면 폭과 거의 1:1 — 숫자가 찌그러지지 않게
     const top = Math.max(10, ...seq.map(v => Math.abs(v || 0)));
     const neg = seq.some(v => v !== null && v < 0);
-    const mid = neg ? BH / 2 : BH - 1, sc = ((neg ? BH / 2 : BH) - 2) / top;
-    return '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true"><line x1="0" x2="' + W + '" y1="' + mid + '" y2="' + mid + '" stroke="#33414d" stroke-width="1"/>' +
+    const mid = neg ? BH / 2 : BH, sc = ((neg ? BH / 2 : BH) - 1) / top;
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">' +
       seq.map((v, i) => {
-        const cx = cw * i + cw / 2, on = i === 5, mon = (+mnPeriod(L - 5 + i).slice(5)) + '월';
-        let out = '<text x="' + cx.toFixed(1) + '" y="' + (H - 2) + '" text-anchor="middle" font-size="12" fill="#7d8e9c">' + mon + '</text>';
-        if (v === null) return out + '<text x="' + cx.toFixed(1) + '" y="' + (BH + 18) + '" text-anchor="middle" font-size="15" fill="#5c6b78">—</text>';
-        const h = Math.max(2, Math.abs(v) * sc);
-        out += '<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + (v >= 0 ? mid - h : mid).toFixed(1) + '" width="' + bw + '" height="' + h.toFixed(1) +
-          '" rx="2.5" fill="' + (v >= 0 ? '#F0435A' : '#7FD1A4') + '" opacity="' + (on ? 1 : .42) + '"/>';
-        return out + '<text x="' + cx.toFixed(1) + '" y="' + (BH + 18) + '" text-anchor="middle" font-size="15" font-weight="' + (on ? 800 : 600) +
-          '" fill="' + (v >= 0 ? (on ? '#ff5d71' : '#e3a1a9') : (on ? '#7FD1A4' : '#9fcfb7')) + '">' + fmt(v) + '%</text>';
+        const cx = cw * i + cw / 2, on = i === 5;
+        const tip = '<title>' + mnPeriod(L - 5 + i) + ' ' + (v === null ? '—' : fmt(v) + '%') + '</title>';
+        if (v === null) return '<text x="' + cx.toFixed(1) + '" y="' + (H - 3) + '" text-anchor="middle" font-size="12" fill="#5c6b78">—' + tip + '</text>';
+        const h = Math.max(1.5, Math.abs(v) * sc);
+        return '<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + (v >= 0 ? mid - h : mid).toFixed(1) + '" width="' + bw + '" height="' + h.toFixed(1) +
+          '" rx="1.5" fill="' + (v >= 0 ? '#F0435A' : '#7FD1A4') + '" opacity="' + (on ? .95 : .38) + '">' + tip + '</rect>' +
+          '<text x="' + cx.toFixed(1) + '" y="' + (H - 3) + '" text-anchor="middle" font-size="13" font-weight="' + (on ? 700 : 500) +
+          '" fill="' + (v >= 0 ? (on ? '#ff6b7d' : '#b98b92') : (on ? '#7FD1A4' : '#86a89a')) + '">' + fmt(v) + '</text>';   // % 는 머리말에
       }).join('') + '</svg>';
   };
   const nKeep = hits.filter(h => h.keep).length, nAcc = hits.filter(h => h.acc && !h.keep).length;
   return '<div class="mnhot"><div class="mnhot-h"><b>월매출 모멘텀</b>' +
     '<span class="c"><em>' + hits.length + '</em>개사 · 강세 지속 ' + nKeep + ' · 가속 ' + nAcc + '</span>' +
-    '<span class="r">강세 지속: 3개월 연속 YoY +' + HOT_KEEP + '% 이상 · 가속: 최근 3개월 평균 +' + HOT_ACC_MIN + '% 이상, 직전 3개월보다 ' + HOT_ACC + '%p↑ · 막대·숫자는 최근 6개월 YoY</span></div>' +
+    '<span class="r">강세 지속: 3개월 연속 YoY +' + HOT_KEEP + '% 이상 · 가속: 최근 3개월 평균 +' + HOT_ACC_MIN + '% 이상, 직전 3개월보다 ' + HOT_ACC + '%p↑ · 막대·숫자는 최근 6개월 YoY(%)</span></div>' +
     '<div class="mnhot-g">' + hits.map(h => {
       const s6 = h.seq, last = s6[5];
       const tag = h.keep ? '강세 지속' : '가속';
       const tip = h.x.ko + ' (' + h.x.code + ') · 최근 6개월 YoY ' + s6.map(v => v === null ? '—' : fmt(v) + '%').join(' / ');
       return '<button class="mnhot-r" data-mcode="' + esc(h.x.code) + '" title="' + esc(tip) + '">' +
-        '<span class="n">' + esc(h.x.ko) + '<small>' + esc(h.x.code) + '</small><i>' + tag + '</i></span>' +
-        '<span class="v' + (last < 0 ? ' dn' : '') + '">' + fmt(last) + '%</span>' + spark(s6, h.L) + '</button>';
+        '<span class="nm"><span class="n">' + esc(h.x.ko) + '</span><span class="s">' + esc(h.x.code) + '<i>' + tag + '</i></span></span>' +
+        spark(s6, h.L) + '<span class="v' + (last < 0 ? ' dn' : '') + '">' + fmt(last) + '%</span></button>';
     }).join('') + '</div></div>';
 }
 /* 최근 업데이트 알리미 — 공식 발표일이 확인된 줄만, 최신 5건. 필터와 무관하게
