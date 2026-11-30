@@ -131,3 +131,6 @@ MRK·PFE…) · 홍콩 대형 6곳. 그대로 빼는 것 — 미국 413곳 · �
    다른 큰 것: H 65 · S(알림 기록 5천 건) 24 · JH 22 · GD 13MB. 켤 때 지난 공시 다시 훑기로 잠깐 anon 1.2GB 까지 튄다.
    (같은 날 이어서) file 240MB 중 203MB 는 데이터 폴더가 아니라 크로미움·AI 요약(node) 프로그램 파일 캐시로 보여 `drop_file_cache` 에 ~/.cache/ms-playwright ·
    /usr/local/lib/node_modules · /usr/lib/node_modules 의 1MB 넘는 파일도 넣었다. 다시 잰 값: python 392→343MB, _FIN 75→16MB.
+⑩ 파일 캐시의 정체(11/30 /api/memx cachedMB): **Claude Code 실행 파일 280MB**(단일 실행 파일) — AI 요약 때마다 통째로 페이지 캐시에 올라갔다.
+   이제 AI(claude·codex)가 끝날 때마다, 그림 크로미움이 끝날 때마다 그 폴더의 큰 파일을 `posix_fadvise(DONTNEED)`(`brief.drop_bin_cache`). 다음 호출은 디스크에서 다시 읽는다.
+   알림 기록(events.json, 5천 건·약 10MB)은 한 건마다 통째로 다시 쓰던 것을 20초 묶음으로(`Store.flush`, 꺼질 때 on_term 이 바로 쓴다).
