@@ -4035,9 +4035,15 @@ def drop_file_cache():
     서버가 알림 기록·장부를 자주 다시 써서 쌓인다. 파일 내용은 그대로(디스크에 있다), 다음에 읽을 때 디스크에서 다시 읽을 뿐."""
     if not hasattr(os, "posix_fadvise"):
         return
-    for root in (DATA, ROOT / "data"):
+    # 크로미움·AI 요약(node) 프로그램 파일도 — 알림 때 띄우면 읽힌 채 캐시에 남는다(11/30: file 240MB 중 inactive 203MB 가 데이터 폴더가 아니었다).
+    # 프로그램 폴더는 수천 개라 1MB 넘는 파일만.
+    roots = [(DATA, 0), (ROOT / "data", 0), (Path.home() / ".cache" / "ms-playwright", 1 << 20),
+             (Path("/usr/local/lib/node_modules"), 1 << 20), (Path("/usr/lib/node_modules"), 1 << 20)]
+    for root, min_size in roots:
+        if not root.exists():
+            continue
         try:
-            files = [f for f in root.rglob("*") if f.is_file()]
+            files = [f for f in root.rglob("*") if f.is_file() and (not min_size or f.stat().st_size >= min_size)]
         except OSError:
             continue
         for f in files:
