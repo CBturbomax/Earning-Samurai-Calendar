@@ -241,6 +241,9 @@ class History:
             self.ind = ind
             self.ts = time.time()
         shot.reload()
+        import gc
+        gc.collect()
+        malloc_trim()
         log(f"이력 새로: 종목 {len(self.rows_by_key):,} · 실적 {len(self.D.get('fin', {})):,}")
 
     def row(self, key, day=None):
@@ -3942,7 +3945,29 @@ def mem_report():
         rss = re.search(r"^VmRSS:\s*(\d+)", st, re.M)
         if name and rss:
             out[name.group(1).strip()] += int(rss.group(1)) // 1024
-    return dict(out.most_common(8))
+    out = dict(out.most_common(8))
+    # 컨테이너 전체(cgroup) — anon = 프로그램이 쓰는 것, file = 디스크 파일 캐시. Railway RAM 그래프(1GB)와 python(577MB)이
+    # 달랐다(11/30) — 그 차이가 파일 캐시인지 여기서 본다.
+    for f in ("/sys/fs/cgroup/memory.stat", "/sys/fs/cgroup/memory/memory.stat"):
+        try:
+            st = dict(ln.split()[:2] for ln in Path(f).read_text().splitlines() if ln.strip())
+        except (OSError, ValueError):
+            continue
+        for k, name in (("anon", "cg_anon"), ("file", "cg_file"), ("rss", "cg_rss"), ("cache", "cg_cache")):
+            if k in st:
+                out[name] = int(st[k]) // (1 << 20)
+        break
+    return out
+
+
+def malloc_trim():
+    """glibc 가 풀어 둔 메모리를 운영체제에 돌려준다. 10분마다 사이트 데이터(수십 MB)를 받아 풀고 버리는데
+    glibc 는 그 자리를 쥐고 있어 python 이 하루 새 308→577MB 로 불었다(11/28→30). 받을 때마다 부른다."""
+    try:
+        import ctypes
+        ctypes.CDLL("libc.so.6").malloc_trim(0)
+    except Exception:                                            # noqa: BLE001 — glibc 가 아니면 그냥 넘어간다
+        pass
 
 
 _GZ = {}                                                         # 주소 -> (몸통 해시, 압축본) — 같은 10MB 를 매번 다시 압축하지 않게
