@@ -29,6 +29,7 @@ import os
 import pickle
 import queue
 import re
+import shutil
 import subprocess
 import sys
 import threading
@@ -4017,7 +4018,66 @@ def mem_detail():
             break
         except (OSError, ValueError):
             continue
-    return {"topMB": top, "cgMB": cg, "gcObjects": len(gc.get_objects()), "threads": threading.active_count()}
+    # 파일 캐시가 어떤 파일인지 — fincore(util-linux)로 캐시에 올라온 양이 큰 파일 15개(11/30: file 282MB 가 안 줄었다)
+    cached = []
+    if not shutil.which("fincore"):                              # 없으면 mincore 를 직접(ctypes) 부른다
+        try:
+            cached = _mincore_scan([DATA, ROOT, Path.home() / ".cache", Path("/usr/local/lib"), Path("/usr/lib"), Path("/tmp")])
+        except Exception:                                        # noqa: BLE001
+            cached = []
+    else:
+        cands = []
+        for root in (DATA, ROOT, Path.home() / ".cache", Path("/usr/local/lib"), Path("/usr/lib"), Path("/tmp")):
+            try:
+                cands += [str(f) for f in root.rglob("*") if f.is_file() and f.stat().st_size >= (256 << 10)]
+            except OSError:
+                pass
+        for i in range(0, len(cands), 400):
+            try:
+                r = subprocess.run(["fincore", "-b", "-n", "-o", "RES,FILE"] + cands[i:i + 400], capture_output=True, text=True, timeout=60)
+            except Exception:                                    # noqa: BLE001
+                break
+            for ln in r.stdout.splitlines():
+                parts = ln.strip().split(None, 1)
+                if len(parts) == 2 and parts[0].isdigit() and int(parts[0]) > 0:
+                    cached.append((int(parts[0]), parts[1]))
+        cached.sort(reverse=True)
+    return {"topMB": top, "cgMB": cg, "gcObjects": len(gc.get_objects()), "threads": threading.active_count(),
+            "cachedMB": [[round(b / 1e6, 1), f] for b, f in cached[:15]], "cachedTotalMB": round(sum(b for b, _ in cached) / 1e6)}
+
+
+def _mincore_scan(roots, min_size=256 << 10):
+    """파일마다 페이지 캐시에 올라온 바이트 — mmap + mincore(2). fincore 가 없는 이미지용."""
+    import ctypes
+    import mmap
+    libc = ctypes.CDLL("libc.so.6", use_errno=True)
+    libc.mincore.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.c_void_p]
+    pg = mmap.PAGESIZE
+    out = []
+    for root in roots:
+        try:
+            files = [f for f in root.rglob("*") if f.is_file() and f.stat().st_size >= min_size]
+        except OSError:
+            continue
+        for f in files:
+            try:
+                size = f.stat().st_size
+                with open(f, "rb") as fh:
+                    mm = mmap.mmap(fh.fileno(), size, access=mmap.ACCESS_COPY)   # ctypes 가 버퍼를 잡으려면 쓰기 가능해야(사본 매핑 — 파일은 안 바뀐다)
+                    try:
+                        n = (size + pg - 1) // pg
+                        vec = (ctypes.c_ubyte * n)()
+                        buf = (ctypes.c_char * size).from_buffer(mm)
+                        if libc.mincore(ctypes.addressof(buf), size, vec) == 0:
+                            res = sum(1 for b in vec if b & 1) * pg
+                            if res:
+                                out.append((res, str(f)))
+                        del buf
+                    finally:
+                        mm.close()
+            except (OSError, ValueError, BufferError, TypeError):
+                continue
+    return sorted(out, reverse=True)
 
 
 def malloc_trim():
