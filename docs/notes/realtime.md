@@ -122,3 +122,6 @@ MRK·PFE…) · 홍콩 대형 6곳. 그대로 빼는 것 — 미국 413곳 · �
    옛 스냅샷 `guidance_hist_jp.json`(1MB)은 `Guide.get` 이 부를 때마다 통째로 읽던 것을 한 번만. 예비 그림 `charts`(matplotlib 47MB)는 쓸 때만 import.
    Dockerfile `MALLOC_ARENA_MAX=2`(스레드 스무 개 넘게 — glibc 메모리 구역이 부풀지 않게). 시험: 장부 읽기·쓰기·API·파일이 예전과 같음.
 ⑦ **2시간마다 과거 메우기(`fill_loop`)는 기본 꺼짐**(회원님 11/28: 발표 때 업데이트만, 원하는 회사만 그때). 켜기 `FILL_LOOP=1`. 회사 지정 명령은 그대로.
+⑧ 메모리가 하루 새 308→577MB(Railway 그래프 0.5→1GB)로 늘던 것(11/30): 진짜 새는 것은 아니다 — 10번 다시 받아도 살아 있는 python 객체는 65MB 그대로,
+옛 payload 를 붙잡는 곳도 없음(gc.get_referrers 로 확인). 10분마다 수십 MB 를 풀고 버리는 사이 파이썬·glibc 가 빈자리를 OS 에 안 돌려준 것.
+받을 때마다 `gc.collect()` + `malloc_trim(0)`. `/health` memMB 에 cgroup `cg_anon`(프로그램)·`cg_file`(파일 캐시)를 같이 싣는다 — 그래프와 python 의 차이를 본다.
