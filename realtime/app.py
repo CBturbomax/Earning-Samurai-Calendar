@@ -315,8 +315,23 @@ class Store:
             self._save()
 
     def _save(self):
+        """모아서 20초에 한 번 쓴다 — 한 건마다 5천 건(약 10MB)을 통째로 다시 써서, 몰리는 시간엔 수백 번 10MB 글을 만들고
+        버렸다(메모리 부풀기·파일 캐시, 11/30). 꺼질 때는 on_term 이 flush() 로 바로 쓴다. 잠금(self.lock) 안에서 불린다."""
+        self._dirty = True
+        if getattr(self, "_timer", None) is None:
+            self._timer = threading.Timer(20, self.flush)
+            self._timer.daemon = True
+            self._timer.start()
+
+    def flush(self):
+        with self.lock:
+            self._timer = None
+            if not getattr(self, "_dirty", False):
+                return
+            self._dirty = False
+            body = json.dumps(self.events, ensure_ascii=False)
         tmp = self.path.with_suffix(".tmp")
-        tmp.write_text(json.dumps(self.events, ensure_ascii=False))
+        tmp.write_text(body)
         tmp.replace(self.path)
 
     def broadcast(self, ev):
@@ -3580,6 +3595,10 @@ def on_term(*_):
     try:
         with JH_LOCK:
             JH_PATH.write_text(jh_dump())
+    except Exception:                                            # noqa: BLE001
+        pass
+    try:
+        S.flush()                                                # 모아 두던 알림 기록(20초 묶음)을 바로 쓴다
     except Exception:                                            # noqa: BLE001
         pass
     os._exit(0)
