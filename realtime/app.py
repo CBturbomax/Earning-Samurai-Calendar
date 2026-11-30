@@ -3960,6 +3960,52 @@ def mem_report():
     return out
 
 
+def mem_detail():
+    """진단: 모듈 전역마다 깊은 크기(MB, 대략) 상위 20 + cgroup memory.stat 의 파일 캐시 쪼개기(11/30 — 켜자마자 python 382MB·파일 캐시 260MB 의 정체)."""
+    import gc
+    seen, out = set(), {}
+
+    def deep(o):
+        tot, stack = 0, [o]
+        while stack:
+            x = stack.pop()
+            if id(x) in seen:
+                continue
+            seen.add(id(x))
+            try:
+                tot += sys.getsizeof(x)
+            except TypeError:
+                continue
+            if isinstance(x, dict):
+                stack.extend(x.keys()); stack.extend(x.values())
+            elif isinstance(x, (list, tuple, set, frozenset)):
+                stack.extend(x)
+            elif isinstance(x, pack.Packed):
+                stack.append(x._raw)
+            elif hasattr(x, "__dict__") and not isinstance(x, type) and not callable(x) and type(x).__module__ not in ("builtins",):
+                stack.append(vars(x))
+        return tot
+    mods = {"app": sys.modules[__name__], "shot": shot, "brief": brief, "pack": pack}
+    for mn in ("scrape_fin_jp", "scrape_live_us", "pr_table", "scrape_fin", "scrape_hk", "markets"):
+        if mn in sys.modules:
+            mods[mn] = sys.modules[mn]
+    for mn, m in mods.items():
+        for k, v in list(vars(m).items()):
+            if k.startswith("__") or isinstance(v, type) or callable(v) or type(v).__name__ == "module":
+                continue
+            out[mn + "." + k] = deep(v)
+    top = dict(sorted(((k, round(v / 1e6, 1)) for k, v in out.items()), key=lambda kv: -kv[1])[:20])
+    cg = {}
+    for f in ("/sys/fs/cgroup/memory.stat", "/sys/fs/cgroup/memory/memory.stat"):
+        try:
+            st = dict(ln.split()[:2] for ln in Path(f).read_text().splitlines() if ln.strip())
+            cg = {k: int(st[k]) >> 20 for k in ("anon", "file", "active_file", "inactive_file", "file_mapped", "file_dirty", "shmem", "slab", "kernel_stack", "sock") if k in st}
+            break
+        except (OSError, ValueError):
+            continue
+    return {"topMB": top, "cgMB": cg, "gcObjects": len(gc.get_objects()), "threads": threading.active_count()}
+
+
 def malloc_trim():
     """glibc 가 풀어 둔 메모리를 운영체제에 돌려준다. 10분마다 사이트 데이터(수십 MB)를 받아 풀고 버리는데
     glibc 는 그 자리를 쥐고 있어 python 이 하루 새 308→577MB 로 불었다(11/28→30). 받을 때마다 부른다."""
@@ -4103,6 +4149,9 @@ class Handler(BaseHTTPRequestHandler):
         elif path == "/api/log":                                 # 진단 — 최근 로그 300줄(토큰 같은 비밀은 안 찍는다)
             self.head(ctype="text/plain; charset=utf-8")
             self.wfile.write("\n".join(LOGS).encode())
+        elif path == "/api/memx":                                # 진단 — 무엇이 메모리를 먹나(11/30)
+            self.head()
+            self.wfile.write(json.dumps(mem_detail(), ensure_ascii=False).encode())
         elif path == "/api/stats":
             self.head()
             self.wfile.write(json.dumps(stats(), ensure_ascii=False).encode())
