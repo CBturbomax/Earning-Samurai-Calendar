@@ -259,6 +259,12 @@ def _worker(get_src):
         try:
             with sync_playwright() as pw:
                 box["pngs"] = _shoot(pw, get_src, ev, gh)
+            # 크로미움 실행 파일(수백 MB)이 페이지 캐시에 남지 않게 — Railway 가 메모리로 센다(11/30, brief.drop_bin_cache 와 같은 까닭)
+            try:
+                import brief
+                threading.Thread(target=brief.drop_bin_cache, args=((os.path.expanduser("~/.cache/ms-playwright"),),), daemon=True).start()
+            except Exception:                                            # noqa: BLE001
+                pass
         except Exception:                                                # noqa: BLE001
             LAST_ERR[0] = traceback.format_exc(limit=2)[-400:]
             traceback.print_exc(limit=3)

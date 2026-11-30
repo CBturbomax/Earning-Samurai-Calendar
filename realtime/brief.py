@@ -68,11 +68,41 @@ def _post(url, body, headers, timeout):
         return json.loads(r.read())
 
 
+# AI 요약 프로그램 실행 파일은 280MB(Claude Code 단일 실행 파일) — 한 번 띄우면 그 파일이 통째로 페이지 캐시에 올라가
+# Railway 가 메모리로 센다(11/30 /api/memx: file 287MB 중 280MB 가 이것). 쓸 때마다 끝나면 캐시에서 내린다(다음엔 디스크에서 다시 읽는다 — 1초 안팎).
+_BIN_DIRS = ("/usr/local/lib/node_modules/@anthropic-ai", "/usr/local/lib/node_modules/@openai",
+             "/usr/lib/node_modules/@anthropic-ai", "/usr/lib/node_modules/@openai")
+
+
+def drop_bin_cache(dirs=_BIN_DIRS, min_size=1 << 20):
+    if not hasattr(os, "posix_fadvise"):
+        return
+    for d in dirs:
+        for root, _, files in os.walk(d):
+            for fn in files:
+                f = os.path.join(root, fn)
+                try:
+                    if os.path.getsize(f) < min_size:
+                        continue
+                    fd = os.open(f, os.O_RDONLY)
+                    try:
+                        os.posix_fadvise(fd, 0, 0, os.POSIX_FADV_DONTNEED)
+                    finally:
+                        os.close(fd)
+                except OSError:
+                    pass
+
+
+def _drop_later():
+    import threading
+    threading.Thread(target=drop_bin_cache, daemon=True).start()
+
+
 def _codex(user, timeout, sysm=None):
     import tempfile
     with tempfile.NamedTemporaryFile("r", suffix=".txt", delete=False) as f:
         last = f.name
-    r = subprocess.run(["codex", "exec", "--skip-git-repo-check", "--sandbox", "read-only", "--color", "never",
+    r = _run_ai(["codex", "exec", "--skip-git-repo-check", "--sandbox", "read-only", "--color", "never",
                         "--output-last-message", last, "-c", 'model_reasoning_effort="low"', "-"],
                        input=(sysm or SYSTEM) + "\n\n" + user, capture_output=True, text=True, timeout=timeout, cwd=tempfile.gettempdir())
     try:
@@ -97,6 +127,13 @@ def _ask_plain(prompt, timeout):
     return _ask(prompt, timeout, system="JSON 으로만 답한다.")
 
 
+def _run_ai(cmd, **kw):
+    try:
+        return subprocess.run(cmd, **kw)
+    finally:
+        _drop_later()
+
+
 def _ask(user, timeout, system=None):
     sysm = system or SYSTEM
     if shutil.which("claude"):
@@ -105,7 +142,7 @@ def _ask(user, timeout, system=None):
                 continue
             # 도구를 끄고 저장소 밖에서 부른다(11/13): /app 에서 부르면 CLAUDE.md(7만 토큰)가 매번 붙고, 모델이 도구를 쓰려다
             # "Reached max turns (1)" 로 죽었다 — 그때마다 Codex 로 넘어갔는데 Codex 로그인이 만료돼 요약이 통째로 비었다.
-            r = subprocess.run(["claude", "-p", "--model", CC_MODEL, "--output-format", "text", "--max-turns", "1", "--tools", "",
+            r = _run_ai(["claude", "-p", "--model", CC_MODEL, "--output-format", "text", "--max-turns", "1", "--tools", "",
                                 "--strict-mcp-config", "--disable-slash-commands"],
                                input=sysm + "\n\n" + user, capture_output=True, text=True, timeout=timeout,
                                cwd=tempfile.gettempdir(), env={**os.environ, "CLAUDE_CODE_OAUTH_TOKEN": tok})
