@@ -125,3 +125,7 @@ MRK·PFE…) · 홍콩 대형 6곳. 그대로 빼는 것 — 미국 413곳 · �
 ⑧ 메모리가 하루 새 308→577MB(Railway 그래프 0.5→1GB)로 늘던 것(11/30): 진짜 새는 것은 아니다 — 10번 다시 받아도 살아 있는 python 객체는 65MB 그대로,
 옛 payload 를 붙잡는 곳도 없음(gc.get_referrers 로 확인). 10분마다 수십 MB 를 풀고 버리는 사이 파이썬·glibc 가 빈자리를 OS 에 안 돌려준 것.
 받을 때마다 `gc.collect()` + `malloc_trim(0)`. `/health` memMB 에 cgroup `cg_anon`(프로그램)·`cg_file`(파일 캐시)를 같이 싣는다 — 그래프와 python 의 차이를 본다.
+⑨ /api/memx 로 본 정체(11/30): 살아 있는 객체 1등이 `scrape_live_us._FIN`(financials.json 을 푼 것) 75MB — 10분마다 비워 알림 때마다 다시 풀었다.
+   PACK_D 면 종목별 조각(`pack.py stocks`, 16MB)으로, financials.json 이 실제로 바뀌었을 때만 다시 만든다(sec_prior 답 같음 확인).
+   파일 캐시(cgroup file 157~260MB)는 10분마다 데이터 폴더 파일에 `posix_fadvise(DONTNEED)`(`drop_file_cache`).
+   다른 큰 것: H 65 · S(알림 기록 5천 건) 24 · JH 22 · GD 13MB. 켤 때 지난 공시 다시 훑기로 잠깐 anon 1.2GB 까지 튄다.

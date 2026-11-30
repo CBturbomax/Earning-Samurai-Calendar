@@ -197,6 +197,7 @@ class History:
         except Exception as e:                                   # noqa: BLE001
             log("이력: 사이트 payload 실패", e)
             D = None
+        fin_new = False
         for fn in (() if os.environ.get("HISTORY_LOCAL") else self.FILES):   # 기존 수집기 함수가 읽는 자리
             try:
                 hd = {"User-Agent": "Mozilla/5.0", "Accept-Encoding": "identity"}
@@ -217,9 +218,21 @@ class History:
                 os.replace(tmp_, ROOT / "data" / fn)
                 if et:
                     self.etag[fn] = et
+                fin_new = fin_new or fn == "financials.json"
             except Exception as e:                               # noqa: BLE001
                 log("이력:", fn, "실패", e)
-        lu._FIN = None                                          # sec_prior 캐시 비우기
+        # sec_prior 의 financials.json(17MB → 풀면 75MB) — 예전엔 10분마다 비워 알림 때마다 통째로 다시 풀었다(11/30 /api/memx 1등).
+        # PACK_D 면 종목별 조각으로 들고, 파일이 실제로 바뀌었을 때만 다시 만든다.
+        if PACK_D:
+            if fin_new or not isinstance(lu._FIN, pack.Packed):
+                try:
+                    r = subprocess.run([sys.executable, str(Path(__file__).with_name("pack.py")), "stocks",
+                                        str(ROOT / "data" / "financials.json")], capture_output=True, timeout=180)
+                    lu._FIN = pack.Packed(pickle.loads(r.stdout)) if r.returncode == 0 else None
+                except Exception:                                # noqa: BLE001
+                    lu._FIN = None
+        else:
+            lu._FIN = None                                      # sec_prior 캐시 비우기
         try:
             ind = json.loads((ROOT / "data" / "caps.json").read_text()).get("industries", {})
         except (OSError, ValueError):
@@ -244,6 +257,7 @@ class History:
         import gc
         gc.collect()
         malloc_trim()
+        drop_file_cache()
         log(f"이력 새로: 종목 {len(self.rows_by_key):,} · 실적 {len(self.D.get('fin', {})):,}")
 
     def row(self, key, day=None):
@@ -4014,6 +4028,27 @@ def malloc_trim():
         ctypes.CDLL("libc.so.6").malloc_trim(0)
     except Exception:                                            # noqa: BLE001 — glibc 가 아니면 그냥 넘어간다
         pass
+
+
+def drop_file_cache():
+    """데이터 폴더 파일의 페이지 캐시를 놓아준다. Railway 는 파일 캐시도 메모리로 센다 — 11/30 /api/memx: file 157~260MB.
+    서버가 알림 기록·장부를 자주 다시 써서 쌓인다. 파일 내용은 그대로(디스크에 있다), 다음에 읽을 때 디스크에서 다시 읽을 뿐."""
+    if not hasattr(os, "posix_fadvise"):
+        return
+    for root in (DATA, ROOT / "data"):
+        try:
+            files = [f for f in root.rglob("*") if f.is_file()]
+        except OSError:
+            continue
+        for f in files:
+            try:
+                fd = os.open(f, os.O_RDONLY)
+                try:
+                    os.posix_fadvise(fd, 0, 0, os.POSIX_FADV_DONTNEED)
+                finally:
+                    os.close(fd)
+            except OSError:
+                pass
 
 
 _GZ = {}                                                         # 주소 -> (몸통 해시, 압축본) — 같은 10MB 를 매번 다시 압축하지 않게
