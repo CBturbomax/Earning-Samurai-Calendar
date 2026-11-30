@@ -13,7 +13,7 @@ jobs:
       - name: 상태
         run: |
           U=$(cat realtime/URL)
-          for p in /health /api/stats "/api/log" /api/mon; do
+          for p in /health /api/memx /api/stats "/api/log" /api/mon; do
             echo "===== $p"; curl -s -m 25 -w "\n[HTTP %{http_code} · %{time_total}s]\n" "$U$p" | head -c 6000; echo
           done
       - name: 응답 크기(밖으로 나가는 양 — 11/28 Egress 1TB/월 원인 찾기)
