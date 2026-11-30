@@ -129,3 +129,5 @@ MRK·PFE…) · 홍콩 대형 6곳. 그대로 빼는 것 — 미국 413곳 · �
    PACK_D 면 종목별 조각(`pack.py stocks`, 16MB)으로, financials.json 이 실제로 바뀌었을 때만 다시 만든다(sec_prior 답 같음 확인).
    파일 캐시(cgroup file 157~260MB)는 10분마다 데이터 폴더 파일에 `posix_fadvise(DONTNEED)`(`drop_file_cache`).
    다른 큰 것: H 65 · S(알림 기록 5천 건) 24 · JH 22 · GD 13MB. 켤 때 지난 공시 다시 훑기로 잠깐 anon 1.2GB 까지 튄다.
+   (같은 날 이어서) file 240MB 중 203MB 는 데이터 폴더가 아니라 크로미움·AI 요약(node) 프로그램 파일 캐시로 보여 `drop_file_cache` 에 ~/.cache/ms-playwright ·
+   /usr/local/lib/node_modules · /usr/lib/node_modules 의 1MB 넘는 파일도 넣었다. 다시 잰 값: python 392→343MB, _FIN 75→16MB.
