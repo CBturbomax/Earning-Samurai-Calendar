@@ -34,3 +34,8 @@
 - 상장 서류(S-1/424B4)의 실적을 SEC 회사 재무(companyfacts)가 주는지 ANT(CIK 2130357)로 실측. 안 주면 빈 채로 둔다.
 - 고친 뒤 `audit_gaps` 처럼 **「스크리너에는 있는데 사이트에 없는 실제 회사」 수를 빌드 로그에 찍어** 0 으로 가는지 본다.
 - RELX·SBSW 는 `scrape_us_fpi.py` 의 `judge`/`kind_of` 가 왜 떨어뜨렸는지 따로 본다.
+
+## 한 것(12/1 같은 세션에서 회원님 "구현해줘")
+- `markets.us_listed_only` + `build.py` 의 `nodate` — 31곳이 검색·상세창에 뜬다(브라우저로 확인: 앤트로픽 시총 1.21조 달러 · 발표일 미정).
+- 실적·설명·연간 표·주가·한글명 수집 대상에 넣음. 앤트로픽은 `companies_us.NOTABLE` 에 한글명.
+- 남은 것은 `docs/notes/us.md` 맨 끝 문단.

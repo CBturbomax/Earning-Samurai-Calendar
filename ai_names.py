@@ -64,7 +64,7 @@ def targets():
     hand = {"jp": companies.NOTABLE, "us": companies_us.NOTABLE,
             "hk": {**companies_hk.NOTABLE, **getattr(companies_hk, "NAMES", {})}}
     out, cap = {}, {}
-    for r in D["rows"]:
+    for r in D["rows"] + (D.get("nodate") or []):         # nodate = 실적 발표일이 아직 없는 상장 회사
         k = r[9] + ":" + r[1]
         cap[k] = max(cap.get(k, 0), r[11] or 0)
         if k in out or r[1] in hand.get(r[9], {}):

@@ -62,7 +62,7 @@ def universe():
     h = (HERE / "index.html").read_text(encoding="utf-8")
     D = json.loads(re.search(r'<script[^>]*id="payload"[^>]*>(.*?)</script>', h, re.S).group(1))
     cap = {}
-    for r in D["rows"]:
+    for r in D["rows"] + (D.get("nodate") or []):         # nodate = 실적 발표일이 아직 없는 상장 회사(검색·상세창에만)
         k = r[9] + ":" + r[1]
         cap[k] = max(cap.get(k, 0), r[11] or 0)
     return sorted(cap, key=lambda k: -cap[k]), cap
