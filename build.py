@@ -395,6 +395,9 @@ except (ValueError, OSError):
     INDUSTRIES = {}
 
 
+OUT_KEYS = set()      # 뺀 종목(시장:코드) — 화면이 실시간 서버 이벤트로 이 회사들을 되살리지 않게 D.out 으로 싣는다
+
+
 def drop_banks_reits(m, rows):
     """은행·리츠를 뺀다(회원님 지시, 세 시장 공통). 판별은 markets.excluded.
 
@@ -414,6 +417,11 @@ def drop_banks_reits(m, rows):
         t = r.get("title") or ""
         if m == "jp" and re.search(r"[～〜~]", t) and not re.search(r"基準|IFRS|ＩＦＲＳ|四半期|中間", t):
             bad.add(c)
+        # TDnet 줄의 제목이 ETF·ETN·上場投信 이면 회사가 아니다 — 닛케이 줄에는 이 거름이 있었는데(merge_jp_past) TDnet 줄에는 없어
+        # 이름에 표가 없는 15종목이 샜다(12/1 회원님: JGB더블인버스 2251 · 순금신탁 1540 · NY다우 1679 … 실측 15건 전부 ETF·ETN)
+        if m == "jp" and ETF_TITLE.search(t):
+            bad.add(c)
+    OUT_KEYS.update(m + ":" + str(c) for c in bad)
     return [r for r in rows if r.get("code") not in bad], len(bad)
 
 
@@ -5913,6 +5921,8 @@ def build():
     payload = {
         "rows": packed,
         "nodate": nodate,
+        # 빌드가 뺀 종목(은행·리츠·부동산·ETF…). 실시간 이벤트가 새 줄로 되살리지 못하게 화면이 본다(12/1 — 부동산 146A·3261·3475 가 실시간 줄로 떴다).
+        "out": sorted(OUT_KEYS),
         "notable": notable,
         "groupOrder": {m: DICTS[m].GROUP_ORDER for m in MARKET_ORDER},
         "holidays": {m: {d: holiday_ko(n) for d, n in HOLIDAYS[m].items()}
@@ -7134,6 +7144,7 @@ const D = JSON.parse(document.getElementById('payload').textContent);
 const ROWS = D.rows, NOTE = D.notable;
 /* 상장은 했는데 실적 발표일이 아직 없는 회사(회원님 12/1) — 달력에는 없고 검색·상세창에만 있다. 날짜 칸이 비어 있다. */
 const NODATE = D.nodate || [];
+const OUTSET = new Set(D.out || []);
 const MKTS = D.markets, MKT = Object.fromEntries(MKTS.map(m => [m.id, m]));
 /* 국기. **이모지가 아니라 그림이다** — 윈도우 기본 폰트는 국기 이모지를 못
    그려서 🇺🇸 가 그냥 'US' 라는 글자로 뜬다(맥에서는 국기로 보이니 만든 쪽은
@@ -10285,6 +10296,7 @@ function rtSegBlock(key) {
 function rtApply(ev) {
   const m = ev.mkt, code = ev.code, key = m + ':' + code;
   if (!MKT[m]) return false;
+  if (OUTSET.has(key)) return false;                      // 빌드가 뺀 회사(은행·리츠·부동산·ETF)는 실시간으로도 싣지 않는다
   let r = ROWS.find(x => keyOf(x) === key && Math.abs(Date.parse(x[0]) - Date.parse(ev.date)) <= 4 * 864e5);
   // 장후 발표 회사의 서류가 다음 날 아침 접수되면(외국 기업 6-K — 그랩) 발표일을 옮기지 않는다
   const lateFile = r && r[10] === '장후' && (Date.parse(ev.date) - Date.parse(r[0])) === 864e5;
