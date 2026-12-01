@@ -631,3 +631,53 @@ def excluded(mkt, name="", sector="", industry=""):
     if mkt == "hk":
         return bool(_HK_NAME_OUT.search(name or ""))
     return False
+
+
+# ── 상장은 했는데 실적 발표일이 아직 없는 미국 회사(회원님 12/1: "앤트로픽이 업데이트가 안 됐다 — 신규 상장주들 놓치고 있을 것") ──
+# 미국 종목은 나스닥 실적 캘린더에 날짜가 잡혀야 들어온다. 갓 상장한 회사는 지난 발표가 없고 첫 발표일은 수집 범위(60일 앞) 밖이라
+# 일정·검색·시총 어디에도 없었다(앤트로픽 ANT: 11/19 상장 · 시총 1.2조 달러). 전 상장 종목 목록은 이미 받고 있다 —
+# `scrape_us_fpi.py` 가 여섯 시간마다 받는 나스닥 스크리너(`data/earnings_us_fpi.json` 의 screen, 시총 3억 달러↑).
+# 거기 있는데 캘린더·6-K 어디에도 없는 **회사**만 골라 검색·상세창에 올린다(build.py). 발표일은 지어 넣지 않는다 — 달력에는
+# 나스닥이 날짜를 주는 순간 평소 길로 들어오고, 그때 이 목록에서는 저절로 빠진다.
+# 펀드·ETF·스팩·우선주·채권은 뺀다. 캘린더에 없는 금융 종목은 실측(12/1) 77개가 전부 폐쇄형 펀드·신탁이라 그 세부 업종은 통째로 뺀다
+# (새로 상장한 증권·핀테크 회사는 첫 발표일이 잡힐 때 평소 길로 들어온다 — 오검출 하나가 놓침 하나보다 나쁘다).
+_LISTED_NOT_CO = _re.compile(
+    r"(?i)\bfunds?\b|\btrust\b|\betf\b|\betn\b|\bbonds?\b|\bincome\b|municipal|depositar|\bstrats\b|"
+    r"acquisition corp|merger corp|\bspac\b|\bportfolio\b|total return|\bl\.?p\.?$")
+_LISTED_IND_OUT = _re.compile(
+    r"(?i)^trusts except|^investment managers|^investment bankers|^finance companies|^finance/investors services|^blank checks")
+
+
+def us_listed_only(here=None):
+    """[{code, name, sector, cap(십억 달러)}] — 스크리너에는 있는데 실적 캘린더·6-K 에 없는 미국 상장 회사. 시총 큰 순.
+    자료가 없거나 깨졌으면 빈 목록(없는 것을 지어내지 않는다)."""
+    import json as _json
+    from pathlib import Path as _Path
+    d = _Path(here or __file__).parent / "data" if not here else _Path(here) / "data"
+    try:
+        fpi = _json.loads((d / "earnings_us_fpi.json").read_text(encoding="utf-8"))
+        cal = _json.loads((d / "earnings_us.json").read_text(encoding="utf-8")).get("rows", [])
+    except (OSError, ValueError):
+        return []
+    screen = (fpi.get("screen") or {}).get("rows") or {}
+    if len(screen) < 1000 or len(cal) < 1000:        # 껍데기 목록으로 '없는 회사'를 지어내지 않는다
+        return []
+    try:
+        ind = _json.loads((d / "caps.json").read_text(encoding="utf-8")).get("industries", {})
+    except (OSError, ValueError):
+        ind = {}
+    have = {r.get("code") for r in cal} | {r.get("code") for r in fpi.get("rows", [])}
+    out = []
+    for code, v in screen.items():
+        if code in have or not isinstance(v, list) or len(v) < 3:
+            continue
+        if len(code) == 5 and code[-1] in "WRU":        # 나스닥 다섯 글자 끝 W·R·U = 워런트·권리·유닛
+            continue
+        cap, name, sector = v[0], v[1] or "", v[2] or ""
+        i = ind.get("us:" + code, "")
+        i = "" if i == "-" else i
+        if not name or _LISTED_NOT_CO.search(name) or _LISTED_IND_OUT.search(i) or excluded("us", name, sector, i):
+            continue
+        out.append({"code": code, "name": name, "sector": sector, "cap": cap})
+    out.sort(key=lambda r: (-r["cap"], r["code"]))
+    return out

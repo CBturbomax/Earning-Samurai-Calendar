@@ -30,7 +30,7 @@ from descriptions import DESC_KO
 from markets import (CAP_STEPS, HK_TYPICAL, HKT, HOLIDAYS, JP_TYPICAL, KST, ETF_TITLE,
                      MARKET_KO, MARKET_ORDER, MARKETS, SECTOR_KO, SEG_KO_CJK,
                      SEG_KO_EN, SEG_KO_FULL, TIMING_KO, US_AMC, US_BMO, US_EDT,
-                     US_EST, US_SECTOR_KO, USD_KRW, holiday_ko, excluded)
+                     US_EST, US_SECTOR_KO, USD_KRW, holiday_ko, excluded, us_listed_only)
 from translit import to_korean
 
 HERE = Path(__file__).parent
@@ -5719,11 +5719,27 @@ def build():
     # 사업부별 매출은 총매출과 대본 뒤에 싣는다. 두 배로 부푼 종목은 조용히
     # 지우지 않고 몇 종목을 뺐는지 수집 기록에 적는다.
     on_screen = {p[9] + ":" + p[1] for p in packed}
+    # **상장은 했는데 실적 발표일이 아직 없는 미국 회사**(회원님 12/1 — 앤트로픽이 어디에도 없었다). 달력 줄은 만들지 않는다
+    # (없는 발표일을 지어 넣지 않는다). 검색·상세창에만 올리고, 나스닥이 날짜를 주면 평소 길로 들어와 여기서는 빠진다.
+    # 행 모양은 달력 줄과 같되 날짜·분기·시각이 비어 있다. 판별은 markets.us_listed_only.
+    have_us = {p[1] for p in packed if p[9] == "us"}
+    nodate = []
+    for r in us_listed_only():
+        c = r["code"]
+        if c in have_us:
+            continue
+        cur = DICTS["us"].NOTABLE.get(c)
+        ko = cur[0] if cur else getattr(DICTS["us"], "NAMES", {}).get(c, "") or (NAMES_AI.get("us:" + c) or [""])[0]
+        sec = r["sector"] or SECTORS.get("us:" + c, "")
+        nodate.append(["", c, ko or r["name"], "", "", US_SECTOR_KO.get(sec, sec), "", r["name"], 2, "us", "", r["cap"], "", "", 0])
+    on_screen |= {"us:" + p[1] for p in nodate}
+    print(f"  상장은 했는데 실적 발표일이 없는 미국 회사(검색·상세창에만): {len(nodate):,}곳"
+          + (" — " + " ".join(p[1] for p in nodate[:12]) if nodate else ""))
     global FIN_PK
     FIN_PK = {s: pack_fin(rec) for s, rec in FIN.items()
               if (rec.get("points") or rec.get("eps")) and s in on_screen}
     names_of = {}
-    for p in packed:
+    for p in packed + nodate:
         names_of.setdefault(p[9] + ":" + p[1], set()).update([p[2], p[7]])
     seg, tossed = {}, []
     for s, rec in SEG.items():
@@ -5896,6 +5912,7 @@ def build():
 
     payload = {
         "rows": packed,
+        "nodate": nodate,
         "notable": notable,
         "groupOrder": {m: DICTS[m].GROUP_ORDER for m in MARKET_ORDER},
         "holidays": {m: {d: holiday_ko(n) for d, n in HOLIDAYS[m].items()}
@@ -5940,7 +5957,7 @@ def build():
         # 화면에서 안 쓰므로 빼고, 자료 파일에는 그대로 남겨 둔다.
         # 상세창 연간 표. 위의 "fcst"(회사 통기 예상)와 이름이 겹쳐 그걸 덮어쓰고
         # 있었다 — 따로 "ann" 으로 싣는다.
-        "ann": ann_fallback(pack_fcst(packed), packed, fcst),
+        "ann": ann_fallback(pack_fcst(packed + nodate), packed + nodate, fcst),
         # 실적 8-K 가 잡힌 미국 종목 — 나스닥 EPS 를 기다리지 않고 ✓ 를 단다.
         "live": {s: [v["date"], v.get("url", "")] for s, v in LIVE.items() if v.get("acc")},
         # 실시간 서버(Railway) 주소 — realtime/URL. 있으면 화면이 거기서 새 실적을 직접 받는다.
@@ -7115,6 +7132,8 @@ body.ph .md .ms { font-size:15px; }
    ══════════════════════════════════════════════════════════════ */
 const D = JSON.parse(document.getElementById('payload').textContent);
 const ROWS = D.rows, NOTE = D.notable;
+/* 상장은 했는데 실적 발표일이 아직 없는 회사(회원님 12/1) — 달력에는 없고 검색·상세창에만 있다. 날짜 칸이 비어 있다. */
+const NODATE = D.nodate || [];
 const MKTS = D.markets, MKT = Object.fromEntries(MKTS.map(m => [m.id, m]));
 /* 국기. **이모지가 아니라 그림이다** — 윈도우 기본 폰트는 국기 이모지를 못
    그려서 🇺🇸 가 그냥 'US' 라는 글자로 뜬다(맥에서는 국기로 보이니 만든 쪽은
@@ -7126,6 +7145,7 @@ const LIVE = MKTS.filter(m => m.has).map(m => m.id);
 const DOW = ['월','화','수','목','금','토','일'];
 
 const keyOf = r => r[9] + ':' + r[1];
+const rowOfKey = k => ROWS.find(x => keyOf(x) === k) || NODATE.find(x => keyOf(x) === k);
 const noteOf = r => NOTE[keyOf(r)];
 
 /* ── 한국 시간 ────────────────────────────────────────────────
@@ -8385,14 +8405,13 @@ function coLoad(k) {
       g.points.sort((a, b) => qkey(a[0]) - qkey(b[0]));
     }
     if (ch && mdKey === k) {
-      const r = ROWS.find(x => keyOf(x) === k);
+      const r = rowOfKey(k);
       if (r) openModal(k, r[0]);
     }
   }).catch(() => { CO[k] = 0; });
 }
 function openModal(k, dt) {
-  const r = (byDate.get(dt) || []).find(x => keyOf(x) === k) ||
-            ROWS.find(x => keyOf(x) === k);
+  const r = (byDate.get(dt) || []).find(x => keyOf(x) === k) || rowOfKey(k);
   if (!r) return;
   mdKey = k;
   try { coLoad(k); } catch (e) {}
@@ -8404,6 +8423,7 @@ function openModal(k, dt) {
   const dd = Math.round((parse(r[0]) - parse(D.today)) / 86400000);
   const dn = doneInfo(r);
   document.getElementById('mdList').innerHTML =      // 발표일·분기·테마 줄은 뺐다(회원님 11/03)
+    (!r[0] ? '<dt>실적 발표일</dt><dd>아직 잡히지 않음 <span class="dim">(실적 캘린더에 날짜가 없는 회사 — 갓 상장했거나 일정을 못 받은 회사)</span></dd>' : '') +
     (r[10] ? '<dt>발표 시각</dt><dd>' + esc(r[10]) +
              (r[10] === '장전' ? ' (Before Open)' : r[10] === '장중' ? ' (Market Hours)' : ' (After Close)') +
              (r[13] ? ' · 한국 ' + esc(r[12].slice(5).replace('-', '/')) + ' ' + r[13] + (r[14] === 2 ? ' (회사 예정 시각)' : r[14] ? ' (실제 공시 시각)' : '경') : '') + '</dd>' : '') +
@@ -8552,7 +8572,7 @@ function fcstTable(m, code) {
   const ym = d => d ? d.slice(2, 4) + '.' + d.slice(5, 7) : '';
   // 시가총액 — 원화로 옮겨 1조 원 밑은 「억 원」, 위는 「조 원」(회원님 10/29: 오른쪽 위, 잘 보이게).
   // 실시간이 없으면 상세창 위와 **같은 시총**(캘린더 줄의 것, 그날 환율)을 쓴다 — 두 곳이 다른 숫자를 말하지 않게.
-  const rowCap = (ROWS.find(x => keyOf(x) === m + ':' + code) || [])[11];
+  const rowCap = (rowOfKey(m + ':' + code) || [])[11];
   const capW = LV ? LV.krw : rowCap ? rowCap * 1e9 * D.usdKrw : F.m * F.k;
   const capTxt = !capW ? '' : capW >= 1e12
     ? (capW / 1e12).toFixed(capW >= 1e14 ? 0 : 1).replace(/\.0$/, '') + '조 원'
@@ -9820,6 +9840,7 @@ const FIND = (() => {
     if (!cur || Math.abs(parse(r[0]) - parse(D.today)) <
                 Math.abs(parse(cur[0]) - parse(D.today))) best.set(k, r);
   }
+  for (const r of NODATE) { const k = keyOf(r); if (!best.has(k)) best.set(k, r); }
   return [...best.entries()].map(([k, r]) => {
     const nt = NOTE[k];
     return { k, r, cap: r[11] || 0,
@@ -9895,6 +9916,7 @@ const SCR = (() => {
   const out = [];
   let newest = 0;
   for (const x of FIND) {
+    if (!x.r[0]) continue;                      // 발표일 없는 회사는 스크리너 밖(검색·상세창에만)
     const o = { k: x.k, r: x.r, cap: x.cap, L: null, revY: null, opY: null, revY1: null, turn: false, record: false, opm: null, lab: '' };
     const px = D.px && D.px[x.k];
     if (px) [o.r1, o.r3, o.r6, o.r12, o.d13, o.d52, o.dall, o.rs] = px;
@@ -10034,8 +10056,8 @@ function fqDraw() {
       '<span class="fqn">' + esc(r[2]) + '</span>' +
       '<span class="fqc">' + esc(r[1]) +
         (r[7] && r[7] !== r[2] ? ' · ' + esc(r[7]) : '') + '</span>' +
-      '<span class="fqd">' + r[0] +
-        (dd === 0 ? ' · 오늘' : dd > 0 ? ' · D-' + dd : ' · ' + (-dd) + '일 전') +
+      '<span class="fqd">' + (!r[0] ? '발표일 미정' : r[0] +
+        (dd === 0 ? ' · 오늘' : dd > 0 ? ' · D-' + dd : ' · ' + (-dd) + '일 전')) +
       '</span></div>';
   }).join('');
   fqList.hidden = false;
@@ -10050,10 +10072,10 @@ function openHit(x) {
   if (!x) return;
   const r = x.r, m = r[9];
   if (!picked.has(m)) { picked = new Set([m]); refresh(); }
-  const w = mondayOf(slotOf(r));
-  if (D.weeks.includes(w) && w !== week) go(w);
+  const w = r[0] ? mondayOf(slotOf(r)) : '';       // 발표일 없는 회사는 달력을 옮기지 않는다
+  if (w && D.weeks.includes(w) && w !== week) go(w);
   fq.value = ''; fqClose(); fq.blur();
-  openModal(x.k, slotOf(r));
+  openModal(x.k, r[0] ? slotOf(r) : '');
 }
 
 /* ── 폰 모드 — 돋보기 → 폰 크기 검색 → 폰 크기 상세창(회원님 11/28) ──────────
@@ -10086,7 +10108,7 @@ function phDraw() {
         return '<div class="fqi" data-i="' + i + '">' + FL(r[9]) +
           '<span class="fqn">' + esc(r[2]) + '</span>' +
           '<span class="fqc">' + esc(r[1]) + (r[7] && r[7] !== r[2] ? ' · ' + esc(r[7]) : '') + '</span>' +
-          '<span class="fqd">' + r[0] + (dd === 0 ? ' · 오늘' : dd > 0 ? ' · D-' + dd : ' · ' + (-dd) + '일 전') + '</span></div>';
+          '<span class="fqd">' + (!r[0] ? '발표일 미정' : r[0] + (dd === 0 ? ' · 오늘' : dd > 0 ? ' · D-' + dd : ' · ' + (-dd) + '일 전')) + '</span></div>';
       }).join('');
 }
 function phOpenSet() {     // 폰 층(검색·상세창)이 하나라도 열려 있으면 화면 전체의 사파리 글자 자동 키우기를 끈다
@@ -10278,7 +10300,7 @@ function rtApply(ev) {
     if (m === 'jp' && /銀行|銀$|投資法人|ＥＴＦ|ＥＴＮ|国債|社債|債券|リート|ＲＥＩＴ|^Ｏｎｅ|^上場|^ｉ[ＳＦ]|^ＧＸ|^ＮＦ|^ＭＸ|ブル$|ベア$/.test((ev.orig || ev.name || '').trim())) return false;
     if (/\bREIT\b|\bETF\b|리츠|은행/.test(raw)) return false;
     // 이름은 우리가 이미 가진 같은 회사 줄의 한글 이름을 쓴다(실시간 서버는 TDnet 원문 이름을 보낸다)
-    const known = ROWS.find(x => keyOf(x) === key);
+    const known = rowOfKey(key);
     r = [ev.date, code, known ? known[2] : (ev.name || code), ev.fy || '', ev.kind || '', ev.sector || (known ? known[5] : ''), '',
          ev.orig || ev.name || code, known ? known[8] : 2, m, '', ev.cap || (known ? known[11] : 0), ev.kstDate, ev.kstTime, 1];
     ROWS.push(r);

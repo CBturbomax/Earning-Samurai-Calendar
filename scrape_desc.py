@@ -206,6 +206,12 @@ def targets():
                 continue
             k = market + ":" + c
             out[k] = max(out.get(k, 0), r.get("cap") or caps.get(k) or 0)
+    try:                                                      # 상장은 했는데 실적 발표일이 아직 없는 미국 회사(앤트로픽 12/1)
+        from markets import us_listed_only
+        for r in us_listed_only():
+            out.setdefault("us:" + r["code"], r["cap"])
+    except Exception as e:                                    # noqa: BLE001
+        print(f"  ! 발표일 없는 상장 회사 목록 실패: {e!r}", file=sys.stderr)
     return dict(sorted(out.items(), key=lambda kv: -kv[1])[:TOP_N])
 
 
