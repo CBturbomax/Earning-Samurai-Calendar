@@ -681,3 +681,9 @@ def us_listed_only(here=None):
         out.append({"code": code, "name": name, "sector": sector, "cap": cap})
     out.sort(key=lambda r: (-r["cap"], r["code"]))
     return out
+
+
+# 시총을 못 받았지만(지방 거래소 단독 상장 — 야후에 시세가 없다) 규모 필터를 통과시킬 일본 회사. 매출 1,000억 엔 이상은 build.py 의
+# nocap_keep_jp 가 스스로 남기므로, 여기에는 **실적 수치가 아직 안 실려 매출로 못 가르는 큰 회사**만 적는다(12/1).
+# 오카야코키 7485(나고야 · 2027/2期 회사 예상 매출 1.2조 엔 · 영업이익 390억 엔).
+JP_NOCAP_KEEP = {"jp:7485"}
