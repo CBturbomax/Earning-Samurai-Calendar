@@ -30,7 +30,7 @@ from descriptions import DESC_KO
 from markets import (CAP_STEPS, HK_TYPICAL, HKT, HOLIDAYS, JP_TYPICAL, KST, ETF_TITLE,
                      MARKET_KO, MARKET_ORDER, MARKETS, SECTOR_KO, SEG_KO_CJK,
                      SEG_KO_EN, SEG_KO_FULL, TIMING_KO, US_AMC, US_BMO, US_EDT,
-                     US_EST, US_SECTOR_KO, USD_KRW, holiday_ko, excluded, us_listed_only, JP_NOCAP_KEEP)
+                     US_EST, US_SECTOR_KO, USD_KRW, holiday_ko, excluded, us_listed_only, JP_NOCAP_KEEP, JP_NOCAP_DROP)
 from translit import to_korean
 
 HERE = Path(__file__).parent
@@ -5345,6 +5345,8 @@ def nocap_keep_jp(packed):
     시총을 못 받은 큰 회사는 매출로 남는다. 시총을 지어 넣지 않는다. 필터를 끄면 전부 보인다."""
     keep = set()
     for k in {p[9] + ":" + p[1] for p in packed if p[9] == "jp" and not p[11]}:
+        if k in JP_NOCAP_DROP:
+            continue
         if k in JP_NOCAP_KEEP:
             keep.add(k)
             continue
