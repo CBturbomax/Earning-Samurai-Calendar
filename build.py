@@ -30,7 +30,7 @@ from descriptions import DESC_KO
 from markets import (CAP_STEPS, HK_TYPICAL, HKT, HOLIDAYS, JP_TYPICAL, KST, ETF_TITLE,
                      MARKET_KO, MARKET_ORDER, MARKETS, SECTOR_KO, SEG_KO_CJK,
                      SEG_KO_EN, SEG_KO_FULL, TIMING_KO, US_AMC, US_BMO, US_EDT,
-                     US_EST, US_SECTOR_KO, USD_KRW, holiday_ko, excluded, us_listed_only)
+                     US_EST, US_SECTOR_KO, USD_KRW, holiday_ko, excluded, us_listed_only, JP_NOCAP_KEEP)
 from translit import to_korean
 
 HERE = Path(__file__).parent
@@ -5332,6 +5332,32 @@ except (OSError, ValueError):
 KRW_NOW = float(RATES_NOW.get("KRW") or USD_KRW)
 
 
+JP_NOCAP_REV = 1e11        # 엔 — 최근 1년 매출 1,000억 엔
+
+
+def nocap_keep_jp(packed):
+    """시총이 비어 있는 일본 회사 중 규모 필터(1조 원↑ 등)를 통과시킬 회사.
+
+    회원님 12/1: "분류도 안 돼 있고 시총도 실적도 안 뜨는 애들은 뭐냐 — 볼만한 회사 없으면 다 버려라."
+    시총 수집(야후)은 도쿄 코드(.T)만 받아, 나고야·후쿠오카·삿포로 단독 상장과 초소형주 132곳이 시총 없이 남았고
+    '아직 못 받은 큰 회사일 수 있다'(히로세전기 사례)는 규칙 때문에 필터를 그냥 통과해 큰 회사들 사이에 섞였다.
+    지금은 **최근 1년 매출 1,000억 엔 이상**(실적이 실린 회사)이거나 markets.JP_NOCAP_KEEP 에 적힌 회사만 통과시킨다 —
+    시총을 못 받은 큰 회사는 매출로 남는다. 시총을 지어 넣지 않는다. 필터를 끄면 전부 보인다."""
+    keep = set()
+    for k in {p[9] + ":" + p[1] for p in packed if p[9] == "jp" and not p[11]}:
+        if k in JP_NOCAP_KEEP:
+            keep.add(k)
+            continue
+        f = FIN_PK.get(k) or {}
+        pts = [p[1] for p in (f.get("points") or []) if len(p) > 1 and p[1]]
+        n = {"Q": 4, "H": 2}.get(f.get("freq"), 1)
+        use = pts[-n:]                           # 분기가 넷이 안 되면(지방 거래소 회사는 이력이 짧다 — 둘뿐인 곳이 많다) 있는 만큼으로 한 해치를 어림
+        if use and sum(use) * n / len(use) >= JP_NOCAP_REV and (f.get("cur") or "JPY") == "JPY":
+            keep.add(k)
+    print(f"  시총 없는 일본 회사 중 규모 필터를 통과시키는 큰 회사: {len(keep):,}곳 — {' '.join(sorted(k[3:] for k in keep))}")
+    return sorted(keep)
+
+
 def audit_gaps(packed, fin, seg):
     """**빈칸·누락을 스스로 찾는다**(회원님 11/01: "내가 일일이 말하지 않아도 빈칸 있는 회사, 3분기 발표했는데 빠진 회사,
     영업이익 빠진 회사, 2018년부터 있는데 못 잡은 회사를 전부 싹 잡아내게"). 빌드마다 data/audit_gaps.json 에 시총 큰 순으로 적고
@@ -5954,6 +5980,8 @@ def build():
         # 거기엔 히로세전기(8,828억엔) 같은 회사가 섞여 있다 — 지우면 안 된다.
         # (수집률로 갈랐다면 일본 97.6%·홍콩 99.2%라 오히려 그쪽이 지워졌을 것이다.)
         "capInline": [m for m in MARKET_ORDER if MARKETS[m].get("cap")],
+        # 시총을 못 받은 일본 회사 가운데 규모 필터를 그대로 통과시킬 회사(큰 회사) — nocap_keep_jp.
+        "capKeep": nocap_keep_jp(packed),
         # 실적 수치. 캘린더에 실린 종목 것만, 그중에서도 알맹이가 있는 것만
         # 싣는다. 수집 쪽에는 '두드려 봤지만 자료가 없더라'는 표시만 남은 기록도
         # 있는데(v/ts/none), 그건 다음에 또 두드릴지 정하는 데만 쓰고 화면에는
@@ -7369,8 +7397,11 @@ const capMin = () => +capSel.value || 0;
    받아 붙이는 거라 비어 있으면 '아직 못 받았다'는 뜻이다.
    수집률로 가르면 안 된다 — 일본 97.6%·홍콩 99.2%, 미국 85.7% 이라 거꾸로 된다. */
 const CAP_INLINE = new Set(D.capInline || []);
+/* 일본은 시총을 못 받은 회사 132곳이 거의 다 지방 거래소(나고야·후쿠오카·삿포로) 소형주였다(회원님 12/1: "볼만한 회사 없으면 다 버려라").
+   매출 1,000억 엔 이상이거나 손으로 적어 둔 회사(D.capKeep)만 통과시킨다. 홍콩은 예전 그대로. */
+const CAP_KEEP = new Set(D.capKeep || []);
 const passCap = r => !capMin() ||
-      (r[11] ? r[11] >= capMin() : !CAP_INLINE.has(r[9]));
+      (r[11] ? r[11] >= capMin() : !CAP_INLINE.has(r[9]) && (r[9] !== 'jp' || CAP_KEEP.has(r[9] + ':' + r[1])));
 
 /* 발표 시각 배지. 미국만 값이 있다. */
 function timeTag(r) {
