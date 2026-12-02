@@ -262,7 +262,9 @@ def _worker(get_src):
             # 크로미움 실행 파일(수백 MB)이 페이지 캐시에 남지 않게 — Railway 가 메모리로 센다(11/30, brief.drop_bin_cache 와 같은 까닭)
             try:
                 import brief
-                threading.Thread(target=brief.drop_bin_cache, args=((os.path.expanduser("~/.cache/ms-playwright"),),), daemon=True).start()
+                import playwright as _pw                         # 조종 프로그램(driver/node 63MB)도 — 12/02 file 캐시 1등
+                dirs = (os.path.expanduser("~/.cache/ms-playwright"), os.path.join(os.path.dirname(_pw.__file__), "driver"))
+                threading.Thread(target=brief.drop_bin_cache, args=(dirs,), daemon=True).start()
             except Exception:                                            # noqa: BLE001
                 pass
         except Exception:                                                # noqa: BLE001

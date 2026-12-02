@@ -134,3 +134,9 @@ MRK·PFE…) · 홍콩 대형 6곳. 그대로 빼는 것 — 미국 413곳 · �
 ⑩ 파일 캐시의 정체(11/30 /api/memx cachedMB): **Claude Code 실행 파일 280MB**(단일 실행 파일) — AI 요약 때마다 통째로 페이지 캐시에 올라갔다.
    이제 AI(claude·codex)가 끝날 때마다, 그림 크로미움이 끝날 때마다 그 폴더의 큰 파일을 `posix_fadvise(DONTNEED)`(`brief.drop_bin_cache`). 다음 호출은 디스크에서 다시 읽는다.
    알림 기록(events.json, 5천 건·약 10MB)은 한 건마다 통째로 다시 쓰던 것을 20초 묶음으로(`Store.flush`, 꺼질 때 on_term 이 바로 쓴다).
+⑪ (12/02) Railway 메모리 = cgroup anon + file + slab(같은 시각 539+146+52=737MB ↔ Railway 0.733GB). python 이 하루 반 새 314→482MB 로
+   다시 불었다 — 10분마다 payload 를 통째로 새로 풀어 빈자리가 쌓인 것. 이제 `pack.py diff`: 부모가 종목별 지문(md5 8바이트)을 넘기면
+   자식은 **바뀐 종목만** 돌려주고(`pack_diff`), 부모는 안 바뀐 조각·열쇠·묶음을 예전 객체 그대로 쓴다(`apply_diff`). 지문은 self.D 와 같이 바꾼다.
+   시험: 바뀜·빠짐·새로·차례 바뀜·rows 바뀜 5단계가 처음부터 푼 것과 같음, 보내는 조각 61,551→21, 8번 받아도 RSS 117MB 그대로.
+   그림 조종 프로그램(site-packages/playwright/driver, node 63MB)도 그림 뒤 캐시에서 내린다. `/api/memx` 의 `netMBperDay`·`reqPerDay` 가
+   호스트별 요청·받은 양·내보낸 양(텔레그램 업로드 포함)과 주소별 응답 양을 하루치로 환산해 보여 준다.
