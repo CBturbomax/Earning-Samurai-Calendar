@@ -645,6 +645,12 @@ def load_fin():
             out[key] = merge_fin(out.get(key), v)
     if FPI_HALF_SKIP[0]:
         print(f"  financials_fpi.json: 분기 회사에 반기·연간 간격 점이라 안 합친 종목 {FPI_HALF_SKIP[0]:,}")
+    for key, v in hand_fin().items():            # 공시 원문에서 손으로 옮긴 분기(앤트로픽 — 상장 서류) · 공식 값이 오면 그쪽이 이긴다
+        cur = out.get(key)
+        got = merge_fin(cur if cur and cur.get("points") else None, v)
+        if cur and cur.get("eps") and not got.get("eps"):
+            got = dict(got, eps=cur["eps"])
+        out[key] = got
     for key, v in jp_old_fin().items():          # 1Q18 부터 — 비어 있는 옛 분기만 메운다(rank 가 가장 낮다)
         out[key] = merge_fin(out.get(key), v)
     for key, v in jp_wiki_fin().items():         # 분기가 아예 끊긴 회사(만다라케 2652) — 손으로 뜬 스냅샷, 빈 분기만
@@ -968,6 +974,28 @@ def jp_old_fin():
     return out
 
 
+def hand_fin():
+    """공시 원문에서 손으로 옮긴 분기 실적(data/financials_hand.json). 회원님 12/2: "앤트로픽 분기 실적, S-1 도 있는데 찾아서라도 넣어 봐."
+    갓 상장한 회사는 10-Q 를 내기 전이라 SEC 회사 재무에 숫자가 없다 — 상장 서류(424B4)의 분기 손익표를 그대로 옮긴다.
+    지어낸 값이 아니라 원문 값이고 출처(doc)를 같이 적는다. rank 가 가장 낮아 SEC·다른 소스가 그 분기를 주면 그쪽이 이긴다."""
+    try:
+        raw = json.loads((HERE / "data" / "financials_hand.json").read_text(encoding="utf-8"))["stocks"]
+    except (OSError, ValueError, KeyError):
+        return {}
+    from datetime import date as _d, timedelta as _td
+    out = {}
+    for key, rec in raw.items():
+        pts = []
+        for en, rev, opi, ni in sorted(rec.get("q", [])):
+            lab = f"{(int(en[5:7]) + 2) // 3}Q{en[2:4]}"
+            pts.append({"label": lab, "q": lab, "end": en, "mid": (_d.fromisoformat(en) - _td(days=45)).isoformat(),
+                        "rev": rev, "opi": opi, "ni": ni})
+        if len(pts) >= 2:
+            out[key] = {"v": 1, "freq": "Q", "cur": rec.get("cur") or "USD", "src": "hand", "points": pts}
+    print(f"  손으로 옮긴 분기 실적(공시 원문): {len(out):,}종목 · {sum(len(v['points']) for v in out.values()):,}분기")
+    return out
+
+
 def jp_wiki_fin():
     """일본 분기 실적 스냅샷(InvestingWiki jp_financials — 결산단신 XBRL). GitHub Actions 에서 못 부르므로(MCP) 손으로 떠
     data/financials_jp_wiki.json 에 둔다. 분기가 통째로 빈 회사만 떠 왔고, rank 가 가장 낮아 있는 값은 안 덮는다.
@@ -1038,7 +1066,7 @@ def merge_fin(a, b):
     # 예전에는 'sec 이면 뼈대' 하나로만 갈랐는데, 일본은 sec 이 없어서 그 규칙이
     # 아무 일도 안 했다. 그러면 TDnet 이 방금 받아온 새 분기가 stockanalysis 의
     # 헌 줄에 덮여 사라진다.
-    rank = {"sec": 3, "tdnet": 2, "mix": 1, "sa": 1, "yahoo": 0, "tdold": -1, "wiki": -2}
+    rank = {"sec": 3, "tdnet": 2, "mix": 1, "sa": 1, "yahoo": 0, "tdold": -1, "wiki": -2, "hand": -2}
     pa, pb = rank.get(a.get("src"), 0), rank.get(b.get("src"), 0)
     base, extra = (a, b) if len(a.get("points") or []) >= len(b.get("points") or []) else (b, a)
     win = a if pa >= pb else b               # 겹치는 분기를 가져갈 쪽
