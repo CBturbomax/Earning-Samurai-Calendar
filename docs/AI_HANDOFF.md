@@ -575,3 +575,10 @@
 - 미국 종목은 나스닥 실적 캘린더에 날짜가 잡혀야 들어왔다. 지금은 **스크리너에는 있는데 캘린더·6-K 에 없는 회사**(31곳 — ANT·AGLT·VVVV…)를
   **검색·상세창에만** 올린다(`markets.us_listed_only` → `build.py` 의 `nodate` → `D.nodate`). 회원님이 고른 모양: "검색 + 첫 실적일"(신규 상장 칸은 안 만든다).
 - **달력 줄은 만들지 않는다**(발표일을 지어 넣지 않는다). 나스닥이 날짜를 주면 평소 길로 들어온다. 까닭·남은 일은 `docs/notes/us.md` 끝 문단, 의도는 `docs/intent/new-listings.md`.
+
+## 12/02 — Railway 를 Claude 가 직접 다룬다
+- 작업 환경 `earning-samurai` 에 Railway 계정 토큰이 네트워크 시크릿으로 들어 있다(호스트 `backboard.railway.com`, 프록시가 붙인다 — 헤더를 직접 넣지 않는다).
+  `curl -s https://backboard.railway.com/graphql/v2 -H 'Content-Type: application/json' -d '{"query":"..."}'` 로 GraphQL v2.
+- 프로젝트: **Earning Samurai** `571e4a3e-f59d-4258-9322-344c3aa252a5`(옛 이름 lavish-celebration) ·
+  **Trend Samurai** `71adf49c-82e2-49e4-ab9c-c34d7ef94a1d`(옛 이름 perfect-dedication, 저장소 CBturbomax/Trend-Samurai).
+- 토큰은 계정 전체 권한 — 회원님이 railway.com/account/tokens 에서 지우면 바로 막힌다.
