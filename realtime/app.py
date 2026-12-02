@@ -110,6 +110,32 @@ LOGS = []
 brief.LOG = lambda *a: log(*a)
 
 
+# 무엇이 밖으로 나가나(12/02 — Railway Egress 하루 1.6GB 의 정체 찾기). 외부 요청 수·받은 양은 호스트별, 우리가 내보낸 양은 주소별.
+NET = collections.Counter()
+NET_T0 = time.time()
+_urlopen0 = urllib.request.urlopen
+
+
+def _urlopen_counted(req, *a, **k):
+    try:
+        u = req.full_url if hasattr(req, "full_url") else str(req)
+        host = urllib.parse.urlparse(u).hostname or "?"
+        NET["req " + host] += 1
+        if getattr(req, "data", None):
+            NET["out " + host] += len(req.data)
+    except Exception:                                            # noqa: BLE001
+        host = "?"
+    r = _urlopen0(req, *a, **k)
+    try:
+        NET["in " + host] += int(r.headers.get("Content-Length") or 0)
+    except Exception:                                            # noqa: BLE001
+        pass
+    return r
+
+
+urllib.request.urlopen = _urlopen_counted
+
+
 def log(*a):
     line = " ".join(str(x) for x in (datetime.now(KST).strftime("%m-%d %H:%M:%S"),) + a)
     print(line, flush=True)
@@ -177,18 +203,23 @@ class History:
         self.etag = {}                                           # 파일 -> ETag. 안 바뀐 파일은 다시 받지 않는다(304)
 
     def refresh(self):
+        newH = None
         try:
             if os.environ.get("HISTORY_LOCAL"):                 # 시험용 — 저장소의 index.html
                 t = (ROOT / "index.html").read_text(encoding="utf-8")
             else:
                 t = http_get(SITE + "index.html?t=" + str(int(time.time())), ua="Mozilla/5.0", timeout=90)
             if PACK_D:                                           # 회사별 조각으로(자식 프로세스에서 풀기) — pack.py
-                r = subprocess.run([sys.executable, str(Path(__file__).with_name("pack.py"))], input=t.encode("utf-8"),
-                                   capture_output=True, timeout=180)
+                # 바뀐 종목만 받는다(pack_diff) — 지문을 넘기고, 안 바뀐 조각·열쇠·묶음은 예전 객체를 그대로 쓴다(12/02 메모리 불어남).
+                oldD = self.D if (self.ts and getattr(self, "_hash", None)) else {}
+                oldH = self._hash if oldD else {}
+                hb = pickle.dumps(oldH, protocol=4) if oldH else b""
+                r = subprocess.run([sys.executable, str(Path(__file__).with_name("pack.py")), "diff"],
+                                   input=len(hb).to_bytes(8, "big") + hb + t.encode("utf-8"), capture_output=True, timeout=180)
                 if r.returncode:
                     raise RuntimeError("pack.py " + r.stderr.decode("utf-8", "replace")[-300:])
-                D = pack.unpickle(r.stdout)
-                del r
+                D, newH = pack.apply_diff(r.stdout, oldD, oldH)     # 지문은 self.D 를 바꿀 때 같이 바꾼다(어긋나면 바뀐 것을 놓친다)
+                del r, hb, oldD, oldH
             else:
                 i = t.index('<script id="payload" type="application/json">')
                 i = t.index(">", i) + 1
@@ -248,6 +279,7 @@ class History:
         with self.lock:
             if D:
                 self.D = D
+                self._hash = newH
                 by = {}
                 for r in D["rows"]:
                     by.setdefault(f"{r[9]}:{r[1]}", []).append(r)
@@ -4061,7 +4093,11 @@ def mem_detail():
                 if len(parts) == 2 and parts[0].isdigit() and int(parts[0]) > 0:
                     cached.append((int(parts[0]), parts[1]))
         cached.sort(reverse=True)
-    return {"topMB": top, "cgMB": cg, "gcObjects": len(gc.get_objects()), "threads": threading.active_count(),
+    hrs = max(0.01, (time.time() - NET_T0) / 3600)
+    net = {k: round(v / 1e6 / hrs * 24, 1) for k, v in NET.most_common(25) if not k.startswith("req ")}
+    reqs = {k: round(v / hrs * 24) for k, v in NET.items() if k.startswith("req ")}
+    return {"netMBperDay": net, "reqPerDay": dict(sorted(reqs.items(), key=lambda kv: -kv[1])[:12]), "netHours": round(hrs, 1),
+            "topMB": top, "cgMB": cg, "gcObjects": len(gc.get_objects()), "threads": threading.active_count(),
             "cachedMB": [[round(b / 1e6, 1), f] for b, f in cached[:15]], "cachedTotalMB": round(sum(b for b, _ in cached) / 1e6)}
 
 
@@ -4187,6 +4223,7 @@ class Handler(BaseHTTPRequestHandler):
             extra["Content-Encoding"] = "gzip"
         extra["Content-Length"] = str(len(buf))
         extra["Vary"] = "Accept-Encoding"
+        NET["serve " + path] += len(buf)
         self.head(code, ctype, extra)
         real.write(buf)
 
@@ -4295,6 +4332,7 @@ class Handler(BaseHTTPRequestHandler):
                     except queue.Empty:
                         msg = ": ping\n\n"
                     self.wfile.write(msg.encode())
+                    NET["serve /stream"] += len(msg)
                     self.wfile.flush()
             except (BrokenPipeError, ConnectionResetError, OSError):
                 pass

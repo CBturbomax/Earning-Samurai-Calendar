@@ -113,6 +113,64 @@ def pack_payload(text):
     return {"plain": plain, "packed": packed, "order": list(D)}
 
 
+def _h(b):
+    import hashlib
+    return hashlib.md5(b).digest()[:8]
+
+
+def pack_diff(text, old):
+    """바뀐 것만 돌려준다(12/02). old = {"p": {이름: {종목: 지문}}, "q": {이름: 지문}} — 부모가 지금 가진 것의 지문.
+    10분마다 수만 개 조각을 통째로 새로 받아 부모 메모리에 빈자리가 쌓였다(314→482MB). 이제 바뀐 종목만 보내고,
+    종목 차례가 그대로면 차례도 안 보낸다(부모는 예전 열쇠·조각을 그대로 쓴다)."""
+    i = text.index(TAG)
+    i = text.index(">", i) + 1
+    D = json.loads(text[i:text.index("</script>", i)])
+    op, oq = old.get("p") or {}, old.get("q") or {}
+    out = {"order": list(D), "plain": {}, "same": [], "packed": {}}
+    for k, v in D.items():
+        if packable(v):
+            om = op.get(k) or {}
+            chg, hs = {}, {}
+            for key, x in v.items():
+                b = _enc(x)
+                h = _h(b)
+                if om.get(key) != h:
+                    chg[key], hs[key] = b, h
+            keys = None if list(om) == list(v) else list(v)
+            out["packed"][k] = {"keys": keys, "chg": chg, "h": hs}
+        else:
+            h = _h(_enc(v))
+            if oq.get(k) == h:
+                out["same"].append(k)
+            else:
+                out["plain"][k] = {"v": v, "h": h}
+    return out
+
+
+def apply_diff(blob, oldD, oldH):
+    """pack_diff 결과 + 지금 가진 것 -> (새 D, 새 지문). 안 바뀐 조각·열쇠·작은 묶음은 예전 객체를 그대로 쓴다."""
+    d = pickle.loads(blob)
+    D, H = {}, {"p": {}, "q": {}}
+    op, oq = oldH.get("p") or {}, oldH.get("q") or {}
+    for k in d["order"]:
+        if k in d["packed"]:
+            info = d["packed"][k]
+            o = oldD.get(k)
+            oraw = o._raw if isinstance(o, Packed) else {}
+            om = op.get(k) or {}
+            keys = info["keys"] if info["keys"] is not None else list(om)
+            chg, hs = info["chg"], info["h"]
+            D[k] = Packed({kk: chg[kk] if kk in chg else oraw[kk] for kk in keys})
+            H["p"][k] = {kk: hs[kk] if kk in hs else om[kk] for kk in keys}
+        elif k in d["plain"]:
+            D[k] = d["plain"][k]["v"]
+            H["q"][k] = d["plain"][k]["h"]
+        else:                                                    # same
+            D[k] = oldD[k]
+            H["q"][k] = oq[k]
+    return D, H
+
+
 def unpickle(blob):
     d = pickle.loads(blob)
     return {k: Packed(d["packed"][k]) if k in d["packed"] else d["plain"][k] for k in d["order"]}   # 원래 차례 그대로
@@ -126,5 +184,10 @@ if __name__ == "__main__":                                      # 자식 프로�
         sys.stdout.buffer.write(pickle.dumps({k: _enc(v) for k, v in d.items()}, protocol=4))
     elif sys.argv[1:2] == ["file"]:                              # pack.py file <장부.json>
         sys.stdout.buffer.write(pickle.dumps(load_file_child(sys.argv[2]), protocol=4))
+    elif sys.argv[1:2] == ["diff"]:                              # 표준입력: [8바이트 길이][지문 pickle][index.html]
+        raw = sys.stdin.buffer.read()
+        n = int.from_bytes(raw[:8], "big")
+        old = pickle.loads(raw[8:8 + n]) if n else {}
+        sys.stdout.buffer.write(pickle.dumps(pack_diff(raw[8 + n:].decode("utf-8"), old), protocol=4))
     else:                                                        # 표준입력 index.html
         sys.stdout.buffer.write(pickle.dumps(pack_payload(sys.stdin.buffer.read().decode("utf-8")), protocol=4))
