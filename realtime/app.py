@@ -113,7 +113,7 @@ brief.LOG = lambda *a: log(*a)
 # 무엇이 밖으로 나가나(12/02 — Railway Egress 하루 1.6GB 의 정체 찾기). 외부 요청 수·받은 양은 호스트별, 우리가 내보낸 양은 주소별.
 NET = collections.Counter()
 NET_T0 = time.time()
-_urlopen0 = urllib.request.urlopen
+_urlopen_raw = urllib.request.urlopen
 
 
 def _urlopen_counted(req, *a, **k):
@@ -125,7 +125,7 @@ def _urlopen_counted(req, *a, **k):
             NET["out " + host] += len(req.data)
     except Exception:                                            # noqa: BLE001
         host = "?"
-    r = _urlopen0(req, *a, **k)
+    r = _urlopen_raw(req, *a, **k)
     try:
         NET["in " + host] += int(r.headers.get("Content-Length") or 0)
     except Exception:                                            # noqa: BLE001
@@ -694,6 +694,7 @@ class Telegram:
         """앞서 보낸 앨범에 답장으로 덧붙인다 — '왜'·AI 판독은 몇십 초 늦게 오므로."""
         if not TG_TOKEN:
             return
+        fid = None                                               # 첫 방에 올린 사진을 다음 방은 번호로 다시 쓴다(올리는 양 절반)
         for cid in list(self.subs):
             r = (ids or {}).get(cid)
             try:
@@ -701,7 +702,12 @@ class Telegram:
                     d = {"chat_id": cid, "caption": text[:1024], "parse_mode": "HTML"}
                     if r:
                         d.update(reply_to_message_id=r, allow_sending_without_reply="true")
-                    self.api("sendPhoto", d, files={"photo": ("s.png", png, "image/png")})
+                    try:
+                        if not fid:
+                            raise LookupError
+                        self.api("sendPhoto", dict(d, photo=fid))
+                    except Exception:                            # noqa: BLE001 — 처음 방이거나 번호가 안 먹으면 올린다
+                        fid = tg_fid(self.api("sendPhoto", d, files={"photo": ("s.png", png, "image/png")}).get("result"))
                 elif text:
                     self.send_text(cid, text, r)
             except Exception as e:                               # noqa: BLE001
@@ -712,28 +718,53 @@ class Telegram:
         ids = {}
         if not TG_TOKEN:
             return ids
+        fids = None                                              # 첫 방에 올린 사진들의 번호 — 다음 방은 다시 올리지 않는다(12/02 텔레그램 업로드 하루 325MB)
+
+        def one(cid, fids):
+            """-> (첫 메시지 번호, 이번에 올린 사진 번호들 | None)"""
+            media, files = [], {}
+            for i, png in enumerate(pngs):
+                if fids:
+                    item = {"type": "photo", "media": fids[i]}
+                else:
+                    files[f"p{i}"] = (f"p{i}.png", png, "image/png")
+                    item = {"type": "photo", "media": f"attach://p{i}"}
+                if i == 0:
+                    item.update(caption=caption, parse_mode="HTML")
+                media.append(item)
+            if len(pngs) == 1:
+                d = {"chat_id": cid, "caption": caption, "parse_mode": "HTML"}
+                r = (self.api("sendPhoto", dict(d, photo=fids[0])) if fids else
+                     self.api("sendPhoto", d, files={"photo": files["p0"]})).get("result") or {}
+                return r.get("message_id"), [tg_fid(r)]
+            res = self.api("sendMediaGroup", {"chat_id": cid, "media": json.dumps(media)}, files=files).get("result") or [{}]
+            return res[0].get("message_id"), [tg_fid(x) for x in res]
+
         for cid in list(self.subs):
             try:
                 if not pngs:
                     ids[cid] = self.send_text(cid, caption)
                     continue
-                media, files = [], {}
-                for i, png in enumerate(pngs):
-                    files[f"p{i}"] = (f"p{i}.png", png, "image/png")
-                    item = {"type": "photo", "media": f"attach://p{i}"}
-                    if i == 0:
-                        item.update(caption=caption, parse_mode="HTML")
-                    media.append(item)
-                if len(pngs) == 1:
-                    r = self.api("sendPhoto", {"chat_id": cid, "caption": caption, "parse_mode": "HTML"},
-                                 files={"photo": files["p0"]}).get("result", {})
-                    ids[cid] = r.get("message_id")
-                else:
-                    r = self.api("sendMediaGroup", {"chat_id": cid, "media": json.dumps(media)}, files=files)
-                    ids[cid] = ((r.get("result") or [{}])[0]).get("message_id")
+                try:
+                    ids[cid], got = one(cid, fids)
+                except Exception:                                # noqa: BLE001 — 번호 재사용이 안 먹으면 예전처럼 올린다
+                    if not fids:
+                        raise
+                    fids = None
+                    ids[cid], got = one(cid, None)
+                if not fids:
+                    fids = got if len(got) == len(pngs) and all(got) else None
             except Exception as e:                               # noqa: BLE001
                 log("텔레그램 앨범 실패", cid, e)
         return ids
+
+
+def tg_fid(msg):
+    """보낸 사진 메시지 -> 텔레그램 파일 번호(가장 큰 것). 없으면 None — 그때는 다음 방도 새로 올린다."""
+    try:
+        return (msg or {}).get("photo")[-1]["file_id"]
+    except (TypeError, KeyError, IndexError):
+        return None
 
 
 def multipart(fields, files):
@@ -4218,6 +4249,12 @@ class Handler(BaseHTTPRequestHandler):
             return
         code, ctype, extra = hdr
         extra = dict(extra or {})
+        if code == 200 and len(buf) > 2048:                      # 받는 쪽이 같은 사본을 이미 갖고 있으면 몸통 없이 304(12/02 — 빌드가
+            tag = '"' + hashlib.md5(buf).hexdigest() + '"'       # 몇 분마다 /api/segko·segs 를 통째로 받아 하루 630MB)
+            extra["ETag"] = tag
+            if tag in (self.headers.get("If-None-Match") or ""):
+                NET["304 " + path] += 1
+                code, buf = 304, b""
         if len(buf) > 2048 and "gzip" in (self.headers.get("Accept-Encoding") or ""):
             buf = gz_cached(path, buf)
             extra["Content-Encoding"] = "gzip"
