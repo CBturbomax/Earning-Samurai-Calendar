@@ -2759,10 +2759,9 @@ def write_guide_site():
 # 새로 생긴 부문 이름 — 실시간 서버가 AI 로 옮겨 /api/segko 로 준다(研究開発支援事業 같은 새 이름이 원문으로 남지 않게).
 if RT_URL:
     try:
-        _extra = rtget.get_json(RT_URL + "/api/segko", timeout=15)
-        if isinstance(_extra, dict) and _extra:
-            (HERE / "data" / "seg_ko_extra.json").write_text(json.dumps(_extra, ensure_ascii=False, sort_keys=True),
-                                                            encoding="utf-8")
+        _extra = rtget.get_json(RT_URL + "/api/segko", timeout=15, have=HERE / "data" / "seg_ko_extra.json")
+        if isinstance(_extra, dict) and _extra:                   # 서버가 준 바이트 그대로 둔다 — 다음엔 같으면 304(ETag)
+            (HERE / "data" / "seg_ko_extra.json").write_text(json.dumps(_extra, ensure_ascii=False), encoding="utf-8")
     except Exception as _e:                                       # noqa: BLE001
         print(f"  ! 부문 이름 번역 받기 실패: {_e}")
 try:
@@ -5867,7 +5866,7 @@ def build():
     # 안 먹는다(10/30). 빌드는 바퀴마다 새 코드로 돈다. 못 받으면 저장소에 있던 것을 쓴다.
     if RT_URL:
         try:
-            got = rtget.get_json(RT_URL.rstrip("/") + "/api/segs", timeout=15)
+            got = rtget.get_json(RT_URL.rstrip("/") + "/api/segs", timeout=15, have=HERE / "data" / "segments_ai.json")
             if isinstance(got, dict) and got:
                 (HERE / "data" / "segments_ai.json").write_text(json.dumps(got, ensure_ascii=False), encoding="utf-8")
         except Exception as e:                                    # noqa: BLE001

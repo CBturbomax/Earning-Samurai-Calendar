@@ -4,9 +4,11 @@
 Railway 의 밖으로 나가는 양이 한 달 1,096GB · 55달러였다(11/28). gzip 이면 6분의 1 안팎.
 서버가 압축을 안 해 줘도(옛 판) 그대로 읽는다."""
 import gzip
+import hashlib
 import json
 import os
 import random
+import urllib.error
 import urllib.request
 
 
@@ -17,9 +19,21 @@ def due(p=0.125):
     return os.environ.get("RT_FULL") == "1" or random.random() < p
 
 
-def get_json(url, timeout=30):
-    req = urllib.request.Request(url, headers={"User-Agent": "es-build", "Accept-Encoding": "gzip"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
+def get_json(url, timeout=30, have=None):
+    """have = 지난번 받은 그대로 저장해 둔 파일. 서버 것과 같으면(ETag) 몸통 없이 304 → None 을 돌려준다(그 파일을 그대로 쓰면 된다)."""
+    h = {"User-Agent": "es-build", "Accept-Encoding": "gzip"}
+    try:
+        h["If-None-Match"] = '"' + hashlib.md5(open(have, "rb").read()).hexdigest() + '"' if have else None
+    except OSError:
+        pass
+    req = urllib.request.Request(url, headers={k: v for k, v in h.items() if v})
+    try:
+        r = urllib.request.urlopen(req, timeout=timeout)
+    except urllib.error.HTTPError as e:
+        if e.code == 304:
+            return None
+        raise
+    with r:
         b = r.read()
         if (r.headers.get("Content-Encoding") or "").lower() == "gzip":
             b = gzip.decompress(b)
