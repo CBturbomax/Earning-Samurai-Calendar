@@ -1443,7 +1443,10 @@ def finish(ev, point=None):
                 gpng = (shot.render(dict({k: v for k, v in ev.items() if not k.startswith("_")}, onlySeg="guide"), gh2) or [None])[0]
         except Exception:                                        # noqa: BLE001
             log("미국 가이던스 실패", key, traceback.format_exc(limit=2))
-    ser_add_q(key, b, ev.get("cur") or "USD")
+    try:
+        ser_add_q(key, b, ev.get("cur") or "USD")
+    except Exception:                                            # noqa: BLE001 — 추이 표 하나 못 읽어도 답장('왜'·AI 판독)은 간다
+        log("분기 추이 표 실패", key, traceback.format_exc(limit=1))
     had_seg = bool(ev.get("segPoint"))
     sp = None if had_seg else seg_ai_try(ev, b, seg)
     if sp:
@@ -2548,7 +2551,14 @@ def q_label_end(end):
     """분기 이름은 **기간 한가운데(끝나기 45일 전)** 로 정한다 — 사이트 build.py 의 q_label 과 같은 규칙.
     11/19 BBWI: 10월 말에 끝나는 3분기를 '끝난 달'로 4Q26 이라 불러 작년 **4분기(연말 성수기)** 와 견줬고
     매출 −42% 가 속보에 나갔다. 1·4·7·10월에 분기가 끝나는 회사(소매·엔비디아…)가 전부 한 칸씩 밀려 있었다."""
-    d = (end if isinstance(end, date) else date.fromisoformat(str(end)[:10])) - timedelta(days=45)
+    if not isinstance(end, date):
+        t = str(end)[:10]
+        if len(t) == 7:                                          # AI 가 '2025-09' 처럼 달까지만 줄 때 — 그 달 말일(12/02 finish 가 죽었다)
+            y, m = int(t[:4]), int(t[5:7])
+            end = date(y + m // 12, m % 12 + 1, 1) - timedelta(days=1)
+        else:
+            end = date.fromisoformat(t)
+    d = end - timedelta(days=45)
     return f"{(d.month - 1) // 3 + 1}Q{d.year % 100:02d}"
 
 
