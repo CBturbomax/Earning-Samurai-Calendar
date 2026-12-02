@@ -648,6 +648,10 @@ _LISTED_IND_OUT = _re.compile(
     r"(?i)^trusts except|^investment managers|^investment bankers|^finance companies|^finance/investors services|^blank checks")
 
 
+# 과거 실적이 한 해치가 안 돼도 검색에 남길 회사 — 회원님이 고른 것(12/2: "애질리티 로보틱스만 한번 해보자" — 휴머노이드 로봇).
+US_LISTED_KEEP = {"AGLT"}
+
+
 def us_listed_only(here=None):
     """[{code, name, sector, cap(십억 달러)}] — 스크리너에는 있는데 실적 캘린더·6-K 에 없는 미국 상장 회사. 시총 큰 순.
     자료가 없거나 깨졌으면 빈 목록(없는 것을 지어내지 않는다)."""

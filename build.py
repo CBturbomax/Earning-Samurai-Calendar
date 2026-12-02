@@ -30,7 +30,7 @@ from descriptions import DESC_KO
 from markets import (CAP_STEPS, HK_TYPICAL, HKT, HOLIDAYS, JP_TYPICAL, KST, ETF_TITLE,
                      MARKET_KO, MARKET_ORDER, MARKETS, SECTOR_KO, SEG_KO_CJK,
                      SEG_KO_EN, SEG_KO_FULL, TIMING_KO, US_AMC, US_BMO, US_EDT,
-                     US_EST, US_SECTOR_KO, USD_KRW, holiday_ko, excluded, us_listed_only, JP_NOCAP_KEEP, JP_NOCAP_DROP)
+                     US_EST, US_SECTOR_KO, USD_KRW, holiday_ko, excluded, us_listed_only, JP_NOCAP_KEEP, JP_NOCAP_DROP, US_LISTED_KEEP)
 from translit import to_korean
 
 HERE = Path(__file__).parent
@@ -5805,7 +5805,7 @@ def build():
         cur = DICTS["us"].NOTABLE.get(c)
         # **과거 실적이 없는 회사는 싣지 않는다**(회원님 12/2: "과거 실적이 없는 회사는 의미가 없다, 분석도 못 하고 — 앤트로픽 같은
         # 중요한 회사 제외"). 분기 넷(반기 둘) 이상 실렸거나 주목종목(NOTABLE)일 때만. 수집은 계속하므로 실적이 쌓이면 저절로 뜬다.
-        if not cur and not has_history("us:" + c):
+        if not cur and c not in US_LISTED_KEEP and not has_history("us:" + c):
             nodate_skip.append(c)
             continue
         ko = cur[0] if cur else getattr(DICTS["us"], "NAMES", {}).get(c, "") or (NAMES_AI.get("us:" + c) or [""])[0]
