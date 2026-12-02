@@ -5335,6 +5335,16 @@ KRW_NOW = float(RATES_NOW.get("KRW") or USD_KRW)
 JP_NOCAP_REV = 1e11        # 엔 — 최근 1년 매출 1,000억 엔
 
 
+def has_history(key):
+    """실적 시계열이 한 해치 이상 실려 있나 — 분기 넷, 반기 둘. 연간뿐이거나 없으면 아니다(회원님 12/2: 과거 실적 없는 회사는 의미 없다)."""
+    rec = FIN.get(key)
+    if not rec or not rec.get("points"):
+        return False
+    f = pack_fin(rec) or {}
+    n = {"Q": 4, "H": 2}.get(f.get("freq"))
+    return bool(n) and len([p for p in (f.get("points") or []) if len(p) > 1 and p[1]]) >= n
+
+
 def nocap_keep_jp(packed):
     """시총이 비어 있는 일본 회사 중 규모 필터(1조 원↑ 등)를 통과시킬 회사.
 
@@ -5353,8 +5363,8 @@ def nocap_keep_jp(packed):
         f = FIN_PK.get(k) or {}
         pts = [p[1] for p in (f.get("points") or []) if len(p) > 1 and p[1]]
         n = {"Q": 4, "H": 2}.get(f.get("freq"), 1)
-        use = pts[-n:]                           # 분기가 넷이 안 되면(지방 거래소 회사는 이력이 짧다 — 둘뿐인 곳이 많다) 있는 만큼으로 한 해치를 어림
-        if use and sum(use) * n / len(use) >= JP_NOCAP_REV and (f.get("cur") or "JPY") == "JPY":
+        # 한 해치(분기 넷·반기 둘)가 다 있어야 한다 — 과거 실적이 없으면 분석을 못 한다(회원님 12/2). 쌓이면 저절로 통과한다.
+        if f.get("freq") in ("Q", "H") and len(pts) >= n and sum(pts[-n:]) >= JP_NOCAP_REV and (f.get("cur") or "JPY") == "JPY":
             keep.add(k)
     print(f"  시총 없는 일본 회사 중 규모 필터를 통과시키는 큰 회사: {len(keep):,}곳 — {' '.join(sorted(k[3:] for k in keep))}")
     return sorted(keep)
@@ -5759,18 +5769,24 @@ def build():
     # (없는 발표일을 지어 넣지 않는다). 검색·상세창에만 올리고, 나스닥이 날짜를 주면 평소 길로 들어와 여기서는 빠진다.
     # 행 모양은 달력 줄과 같되 날짜·분기·시각이 비어 있다. 판별은 markets.us_listed_only.
     have_us = {p[1] for p in packed if p[9] == "us"}
-    nodate = []
+    nodate, nodate_skip = [], []
     for r in us_listed_only():
         c = r["code"]
         if c in have_us:
             continue
         cur = DICTS["us"].NOTABLE.get(c)
+        # **과거 실적이 없는 회사는 싣지 않는다**(회원님 12/2: "과거 실적이 없는 회사는 의미가 없다, 분석도 못 하고 — 앤트로픽 같은
+        # 중요한 회사 제외"). 분기 넷(반기 둘) 이상 실렸거나 주목종목(NOTABLE)일 때만. 수집은 계속하므로 실적이 쌓이면 저절로 뜬다.
+        if not cur and not has_history("us:" + c):
+            nodate_skip.append(c)
+            continue
         ko = cur[0] if cur else getattr(DICTS["us"], "NAMES", {}).get(c, "") or (NAMES_AI.get("us:" + c) or [""])[0]
         sec = r["sector"] or SECTORS.get("us:" + c, "")
         nodate.append(["", c, ko or r["name"], "", "", US_SECTOR_KO.get(sec, sec), "", r["name"], 2, "us", "", r["cap"], "", "", 0])
     on_screen |= {"us:" + p[1] for p in nodate}
     print(f"  상장은 했는데 실적 발표일이 없는 미국 회사(검색·상세창에만): {len(nodate):,}곳"
-          + (" — " + " ".join(p[1] for p in nodate[:12]) if nodate else ""))
+          + (" — " + " ".join(p[1] for p in nodate[:12]) if nodate else "")
+          + f" · 과거 실적이 없어 안 실은 곳 {len(nodate_skip):,}" + (" — " + " ".join(nodate_skip[:20]) if nodate_skip else ""))
     global FIN_PK
     FIN_PK = {s: pack_fin(rec) for s, rec in FIN.items()
               if (rec.get("points") or rec.get("eps")) and s in on_screen}
