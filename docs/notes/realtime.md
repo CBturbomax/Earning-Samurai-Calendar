@@ -140,3 +140,9 @@ MRK·PFE…) · 홍콩 대형 6곳. 그대로 빼는 것 — 미국 413곳 · �
    시험: 바뀜·빠짐·새로·차례 바뀜·rows 바뀜 5단계가 처음부터 푼 것과 같음, 보내는 조각 61,551→21, 8번 받아도 RSS 117MB 그대로.
    그림 조종 프로그램(site-packages/playwright/driver, node 63MB)도 그림 뒤 캐시에서 내린다. `/api/memx` 의 `netMBperDay`·`reqPerDay` 가
    호스트별 요청·받은 양·내보낸 양(텔레그램 업로드 포함)과 주소별 응답 양을 하루치로 환산해 보여 준다.
+⑫ (12/02) **트래픽 세기가 자기를 불렀다** — `_urlopen0` 이름을 아래 SEC 조절이 다시 써서 `_urlopen_counted` 가 자기 자신을 불렀고,
+   13:17~15:21 UTC 바깥 요청(텔레그램·SEC·…)이 전부 RecursionError. 원본은 `_urlopen_raw` 로 따로 쥔다. **urlopen 을 감쌀 땐 이름을 겹치지 말 것.**
+   같은 날 **볼륨(5GB)이 알림 그림(charts/*.png 4.5GB)으로 가득 차** 12/01 11:06 부터 finish 가 그림 저장에서 죽었다(알림 40건 안 감, 재배포 뒤 늦게 나감).
+   이제 `disk_loop` 가 6시간마다 10일 넘은 그림·남은 .tmp 를 지우고 「디스크」 줄(남은 양·큰 파일)을 남긴다. 그림 저장이 실패해도 알림은 간다.
+   전송량: 빌드가 몇 분마다 받던 /api/segko·segs(하루 630MB)는 ETag — 저장소 사본(data/seg_ko_extra.json·segments_ai.json, 서버 바이트 그대로)
+   의 md5 를 If-None-Match 로 보내 같으면 304(`rtget.get_json(have=)`, fresh.yml curl 도). 텔레그램 사진은 첫 방에만 올리고 다음 방은 file_id.
