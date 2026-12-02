@@ -12,6 +12,7 @@
 | 화면·기능·CSS | `build.py`의 `TEMPLATE` (HTML/CSS/JS가 전부 여기 있다) |
 | 종목 검색(맨 위) | `build.py`의 `FIND` / `fqSearch` / `fqOpen` — 아래 표의 `#q` 와 다른 것이다 |
 | **상장은 했는데 실적 발표일이 없는 미국 회사**(신규 상장 — 검색·상세창에만) | 고르기 `markets.py` 의 `us_listed_only`(제외 규칙 `_LISTED_NOT_CO`/`_LISTED_IND_OUT`) · 싣기 `build.py` 의 `nodate` → `D.nodate` · 화면 `NODATE`/`rowOfKey` |
+| 갓 상장해 SEC 재무가 없는 회사의 분기 실적(앤트로픽 — 상장 서류에서 손으로) | `data/financials_hand.json` → `build.py` 의 `hand_fin` |
 | 규모 필터 기본값 | `build.py`의 `capDefault` — 지금은 1조원 이상으로 연다 |
 | 시장 이름·색·휴장일 | `markets.py` |
 | 업종·거래소·발표시각 한글 표기 | `markets.py`의 `SECTOR_KO` / `MARKET_KO` / `TIMING_KO` |
