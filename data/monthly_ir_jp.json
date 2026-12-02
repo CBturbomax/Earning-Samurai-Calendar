@@ -33,7 +33,7 @@
   },
   "9831": {
    "page": "https://www.yamada-holdings.jp/ir/monthly.html",
-   "fetch_failed": "2026-12-02T06:09:06+00:00"
+   "fetch_failed": "2026-12-02T06:45:58+00:00"
   },
   "3563": {
    "page": "https://food-and-life.co.jp/investor/monthly-information",
@@ -92,7 +92,7 @@
   },
   "2698": {
    "page": "https://www.cando-web.co.jp/ir/monthly_report/",
-   "parse_miss": "2026-12-02T06:09:06+00:00"
+   "parse_miss": "2026-12-02T06:45:58+00:00"
   },
   "9823": {
    "miss": "2026-11-30"
@@ -106,12 +106,12 @@
   },
   "8142": {
    "page": "https://www.to-ho.co.jp/ir/flash.html",
-   "parse_miss": "2026-12-02T05:52:24+00:00"
+   "parse_miss": "2026-12-02T06:45:58+00:00"
   },
   "3093": {
    "page": "https://www.treasurefactory.co.jp/ir/monthly.html",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-02T05:52:24+00:00"
+   "parse_miss": "2026-12-02T06:45:58+00:00"
   },
   "9861": {
    "page": "https://www.yoshinoya-holdings.com/ir/report/yoshinoya/",
@@ -151,7 +151,7 @@
   },
   "3222": {
    "page": "https://www.usmh.co.jp/ir/monthly_reports",
-   "parse_miss": "2026-12-02T06:09:06+00:00"
+   "parse_miss": "2026-12-02T06:45:58+00:00"
   },
   "7532": {
    "page": "https://ppih.co.jp/ir/highlight/monthly/",
@@ -168,7 +168,7 @@
   "3099": {
    "page": "https://www.imhds.co.jp/corporate/ir/finance/monthly-report.html",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-02T06:09:06+00:00"
+   "parse_miss": "2026-12-02T06:45:58+00:00"
   },
   "9021": {
    "page": "https://www.westjr.co.jp/company/ir/finance/monthly/"
@@ -213,12 +213,12 @@
   "2294": {
    "page": "https://www.kakiyasuhonten.co.jp/ir/financial/month.php",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-02T06:09:06+00:00"
+   "parse_miss": "2026-12-02T06:45:58+00:00"
   },
   "2305": {
    "page": "https://ir.studio-alice.co.jp/ja/Finance/MonthlyReport.html",
    "found": "2026-09-28",
-   "parse_miss": "2026-12-02T05:52:24+00:00"
+   "parse_miss": "2026-12-02T06:45:58+00:00"
   },
   "2311": {
    "page": "https://www.epco.co.jp/ir"
@@ -245,7 +245,7 @@
   "2593": {
    "page": "https://www.itoen.co.jp/ir/library/monthly_sales_backnumber/",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-02T06:09:06+00:00"
+   "parse_miss": "2026-12-02T06:45:58+00:00"
   },
   "262A": {
    "page": "https://www.zoff.com/ir/monthly/",
@@ -272,7 +272,7 @@
   },
   "2669": {
    "page": "https://www.kanemi-foods.co.jp/ir/monthly.html",
-   "parse_miss": "2026-12-02T05:52:24+00:00"
+   "parse_miss": "2026-12-02T06:45:58+00:00"
   },
   "2670": {
    "page": "https://www.abc-mart.co.jp/ir/getsujijoho.html",
@@ -290,8 +290,7 @@
    "miss": "2026-11-30"
   },
   "2685": {
-   "page": "https://www.andst-hd.co.jp/ir/highlights/sales/fy2027/",
-   "fetch_failed": "2026-12-02T06:09:06+00:00"
+   "page": "https://www.andst-hd.co.jp/ir/highlights/sales/fy2027/"
   },
   "2705": {
    "page": "https://www.ootoya.jp/ir/financial/monthly.html",
@@ -358,7 +357,7 @@
   "2792": {
    "page": "https://www.honeys.co.jp/ir/data",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-02T05:52:24+00:00"
+   "parse_miss": "2026-12-02T06:45:58+00:00"
   },
   "2818": {
    "page": "https://www.pietro.co.jp",
@@ -367,7 +366,7 @@
   "2910": {
    "page": "https://www.rockfield.co.jp/ir/library/monthly/",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-02T05:52:24+00:00"
+   "parse_miss": "2026-12-02T06:45:58+00:00"
   },
   "2926": {
    "miss": "2026-11-30"
@@ -383,7 +382,7 @@
   "3030": {
    "page": "https://www.pub-hub.co.jp/ir/month.html",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-02T05:52:24+00:00"
+   "parse_miss": "2026-12-02T06:45:58+00:00"
   },
   "3034": {
    "miss": "2026-11-30"
@@ -467,7 +466,7 @@
   "3196": {
    "page": "https://ir.hotland.co.jp/policy/monthlyinfo/",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-02T05:52:24+00:00"
+   "parse_miss": "2026-12-02T06:45:58+00:00"
   },
   "3199": {
    "page": "https://watahan.co.jp/ir/trends.html",
@@ -495,7 +494,7 @@
   },
   "3395": {
    "page": "https://www.saint-marc-hd.com/hd/ir/",
-   "parse_miss": "2026-12-02T06:09:06+00:00"
+   "parse_miss": "2026-12-02T06:45:58+00:00"
   },
   "3397": {
    "page": "https://www.toridoll.com/ir/finance/report/",
@@ -549,7 +548,7 @@
   },
   "9142": {
    "page": "https://www.jrkyushu.co.jp/company/ir/finance/monthly/",
-   "fetch_failed": "2026-12-02T06:09:06+00:00"
+   "fetch_failed": "2026-12-02T06:45:58+00:00"
   },
   "8985": {
    "page": "https://www.jhrth.co.jp/ja/portfolio/review.html",
@@ -558,7 +557,7 @@
   "8963": {
    "page": "https://www.invincible-inv.co.jp",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-02T06:09:06+00:00"
+   "parse_miss": "2026-12-02T06:45:58+00:00"
   },
   "9989": {
    "page": "https://www.sundrug.co.jp/ir/irdata/monthly"
@@ -570,7 +569,7 @@
   "3923": {
    "page": "https://www.rakus.co.jp/ir/monthly-sales/",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-02T06:09:06+00:00"
+   "parse_miss": "2026-12-02T06:45:58+00:00"
   },
   "8242": {
    "page": "https://www.h2o-retailing.co.jp/ja/ir/library/monthly.html",
@@ -579,7 +578,7 @@
   "4680": {
    "page": "https://www.round1-group.co.jp/en/ir/financial-affairs/sales/",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-02T06:09:06+00:00"
+   "parse_miss": "2026-12-02T06:45:58+00:00"
   },
   "8628": {
    "page": "https://www.matsui.co.jp/company/ir/disclosure/business/",
@@ -619,7 +618,7 @@
   "8214": {
    "page": "https://ir.aoki-hd.co.jp/ja/ir/finance/monthlyreport.html",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-02T06:09:06+00:00"
+   "parse_miss": "2026-12-02T06:45:58+00:00"
   },
   "9974": {
    "page": "https://www.belc.jp/company/library/monthly",
@@ -703,7 +702,7 @@
   "7412": {
    "page": "https://www.atom-corp.co.jp/ir/monthlysale.php",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-02T06:09:06+00:00"
+   "parse_miss": "2026-12-02T06:45:58+00:00"
   },
   "8160": {
    "page": "https://www.kisoji.co.jp/ir/monthly.html",
@@ -763,7 +762,7 @@
   },
   "7596": {
    "page": "https://uoriki.co.jp/ir/library/monthly.html",
-   "parse_miss": "2026-12-02T05:52:24+00:00"
+   "parse_miss": "2026-12-02T06:45:58+00:00"
   },
   "7475": {
    "page": "https://www.albis.co.jp/ir/monthly.html",
@@ -850,7 +849,7 @@
   "8207": {
    "page": "https://www.teng.co.jp/ir/ir.html",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-02T05:52:24+00:00"
+   "parse_miss": "2026-12-02T06:45:58+00:00"
   },
   "369A": {
    "miss": "2026-11-30"
@@ -1050,7 +1049,7 @@
   "4679": {
    "page": "https://www.taya.co.jp/ir/library/monthly.html",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-02T05:52:24+00:00"
+   "parse_miss": "2026-12-02T06:45:58+00:00"
   },
   "7601": {
    "page": "https://www.poplar-cvs.co.jp",
@@ -1086,7 +1085,7 @@
   },
   "9616": {
    "page": "https://www.kyoritsugroup.co.jp/ir/library/?category=16",
-   "parse_miss": "2026-12-02T06:09:06+00:00"
+   "parse_miss": "2026-12-02T06:45:58+00:00"
   },
   "3088": {
    "miss": "2026-11-30"
@@ -1114,7 +1113,7 @@
   },
   "3080": {
    "page": "https://jason.co.jp/ir/monthly_information_2027_2",
-   "parse_miss": "2026-12-02T05:52:24+00:00"
+   "parse_miss": "2026-12-02T06:45:58+00:00"
   },
   "3195": {
    "page": "https://www.genepa.com/ir/",
@@ -1138,7 +1137,7 @@
   },
   "9936": {
    "page": "https://ir.ohsho.co.jp/ir/library/monthly.html",
-   "parse_miss": "2026-12-02T06:09:06+00:00"
+   "parse_miss": "2026-12-02T06:45:58+00:00"
   },
   "4776": {
    "miss": "2026-11-30"
@@ -1236,7 +1235,7 @@
    "found": "2026-10-29"
   },
   "7683": {
-   "fetch_failed": "2026-12-02T05:52:24+00:00"
+   "fetch_failed": "2026-12-02T06:45:58+00:00"
   },
   "4058": {
    "page": "https://toyokumo.co.jp/ir/monthly-info",
@@ -9175,7 +9174,7 @@
      "doc": "https://www.workman.co.jp/ir%e6%83%85%e5%a0%b1/%e6%9c%88%e6%ac%a1%e5%a0%b1%e5%91%8a"
     }
    },
-   "ts": "2026-12-02T06:09:06+00:00",
+   "ts": "2026-12-02T06:45:58+00:00",
    "pdf_ts": "2026-11-23T06:39:26+00:00",
    "pdf": {
     "2026-04": {
@@ -9431,38 +9430,46 @@
     "2026-09": {
      "all": 114.1,
      "doc": "https://www.tabaya-holdings.co.jp/ir/monthly/"
+    },
+    "2026-10": {
+     "all": 98.9,
+     "doc": "https://www.tabaya-holdings.co.jp/ir/monthly/"
+    },
+    "2026-11": {
+     "all": 103.5,
+     "doc": "https://www.tabaya-holdings.co.jp/ir/monthly/"
     }
    },
-   "ts": "2026-12-02T06:09:06+00:00",
-   "pdf_ts": "2026-12-02T00:30:54+00:00",
+   "ts": "2026-12-02T06:45:58+00:00",
+   "pdf_ts": "2026-12-02T06:45:58+00:00",
    "pdf": {
     "2026-04": {
-     "doc": "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
+     "doc": "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
      "yoy": 108.7,
      "metric": "小売＋ネット通販既存店"
     },
     "2026-05": {
-     "doc": "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
+     "doc": "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
      "yoy": 108.8,
      "metric": "小売＋ネット通販既存店"
     },
     "2026-06": {
-     "doc": "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
+     "doc": "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
      "yoy": 100.4,
      "metric": "小売＋ネット通販既存店"
     },
     "2026-07": {
-     "doc": "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
+     "doc": "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
      "yoy": 103.8,
      "metric": "小売＋ネット通販既存店"
     },
     "2026-08": {
-     "doc": "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
+     "doc": "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
      "yoy": 105.9,
      "metric": "小売＋ネット通販既存店"
     },
     "2026-09": {
-     "doc": "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
+     "doc": "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
      "yoy": 108.1,
      "metric": "小売＋ネット通販既存店"
     },
@@ -9902,8 +9909,8 @@
      "metric": "월매출/영업수입 전년비"
     },
     "2026-10": {
-     "doc": "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-     "yoy": 97.7,
+     "doc": "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+     "yoy": 95.8,
      "metric": "小売＋ネット通販既存店"
     },
     "2017-04": {
@@ -10265,44 +10272,49 @@
      "doc": "https://www.tabaya-holdings.co.jp/wp-content/uploads/2022/08/2013so.pdf",
      "yoy": 120.2,
      "metric": "全社売上高"
+    },
+    "2026-11": {
+     "doc": "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+     "yoy": 102.0,
+     "metric": "小売＋ネット通販既存店"
     }
    },
    "series": {
     "全社": {
      "2026-04": [
       113.4,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-05": [
       113.9,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-06": [
       101.4,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-07": [
       107.0,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-08": [
       109.2,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-09": [
       114.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-10": [
-      100.7,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      98.9,
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-04": [
       104.4,
@@ -10423,43 +10435,48 @@
       113.5,
       "https://www.tabaya-holdings.co.jp/wp-content/uploads/2025/05/sokuho202503.pdf",
       "2025-04-01"
+     ],
+     "2026-11": [
+      103.5,
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ]
     },
     "ビジネスユニット計": {
      "2026-04": [
       111.6,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-05": [
       111.2,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-06": [
       102.3,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-07": [
       105.9,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-08": [
       109.2,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-09": [
       111.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-10": [
-      97.9,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      97.3,
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-04": [
       102.5,
@@ -10580,43 +10597,48 @@
       113.4,
       "https://www.tabaya-holdings.co.jp/wp-content/uploads/2025/05/sokuho202503.pdf",
       "2025-04-01"
+     ],
+     "2026-11": [
+      102.1,
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ]
     },
     "小売＋ネット通販": {
      "2026-04": [
       111.4,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-05": [
       111.4,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-06": [
       102.2,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-07": [
       106.3,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-08": [
       109.7,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-09": [
       111.5,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-10": [
-      99.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      97.2,
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-04": [
       102.4,
@@ -10737,43 +10759,48 @@
       113.2,
       "https://www.tabaya-holdings.co.jp/wp-content/uploads/2025/05/sokuho202503.pdf",
       "2025-04-01"
+     ],
+     "2026-11": [
+      102.9,
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ]
     },
     "小売": {
      "2026-04": [
       109.5,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-05": [
       113.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-06": [
       95.3,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-07": [
       105.7,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-08": [
       108.4,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-09": [
       111.4,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-10": [
-      101.5,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      100.0,
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-04": [
       105.2,
@@ -10894,43 +10921,48 @@
       110.6,
       "https://www.tabaya-holdings.co.jp/wp-content/uploads/2025/05/sokuho202503.pdf",
       "2025-04-01"
+     ],
+     "2026-11": [
+      100.0,
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ]
     },
     "ネット通販": {
      "2026-04": [
       116.4,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-05": [
       107.3,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-06": [
       117.4,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-07": [
       107.5,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-08": [
       112.3,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-09": [
       111.5,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-10": [
-      93.2,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      90.3,
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-04": [
       95.8,
@@ -11051,43 +11083,48 @@
       119.6,
       "https://www.tabaya-holdings.co.jp/wp-content/uploads/2025/05/sokuho202503.pdf",
       "2025-04-01"
+     ],
+     "2026-11": [
+      110.4,
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ]
     },
     "小売＋ネット通販既存店": {
      "2026-04": [
       108.7,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-05": [
       108.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-06": [
       100.4,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-07": [
       103.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-08": [
       105.9,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-09": [
       108.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-10": [
-      97.7,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      95.8,
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-04": [
       99.6,
@@ -11208,43 +11245,48 @@
       111.9,
       "https://www.tabaya-holdings.co.jp/wp-content/uploads/2025/05/sokuho202503.pdf",
       "2025-04-01"
+     ],
+     "2026-11": [
+      102.0,
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ]
     },
     "小売既存店": {
      "2026-04": [
       105.9,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-05": [
       109.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-06": [
       92.0,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-07": [
       101.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-08": [
       102.4,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-09": [
       106.6,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-10": [
-      99.7,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      98.2,
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-04": [
       101.8,
@@ -11365,43 +11407,48 @@
       109.2,
       "https://www.tabaya-holdings.co.jp/wp-content/uploads/2025/05/sokuho202503.pdf",
       "2025-04-01"
+     ],
+     "2026-11": [
+      98.6,
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ]
     },
     "ネット通販既存店": {
      "2026-04": [
       115.7,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-05": [
       106.7,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-06": [
       117.0,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-07": [
       107.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-08": [
       111.7,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-09": [
       111.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-10": [
-      93.2,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      90.3,
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-04": [
       94.6,
@@ -11522,43 +11569,48 @@
       118.4,
       "https://www.tabaya-holdings.co.jp/wp-content/uploads/2025/05/sokuho202503.pdf",
       "2025-04-01"
+     ],
+     "2026-11": [
+      110.4,
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ]
     },
     "アウトレットその他": {
      "2026-04": [
       119.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-05": [
       124.7,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-06": [
       96.4,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-07": [
       110.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-08": [
       106.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-09": [
       127.0,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-10": [
-      103.3,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      104.4,
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-04": [
       112.4,
@@ -11679,43 +11731,48 @@
       107.3,
       "https://www.tabaya-holdings.co.jp/wp-content/uploads/2025/05/sokuho202503.pdf",
       "2025-04-01"
+     ],
+     "2026-11": [
+      99.0,
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ]
     },
     "小売＋ネット通販#2": {
      "2026-04": [
       105.3,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-05": [
       105.7,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-06": [
       97.7,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-07": [
       101.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-08": [
       110.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-09": [
       109.7,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-10": [
       95.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-04": [
       103.3,
@@ -11836,43 +11893,48 @@
       114.5,
       "https://www.tabaya-holdings.co.jp/wp-content/uploads/2025/05/sokuho202503.pdf",
       "2025-04-01"
+     ],
+     "2026-11": [
+      101.5,
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ]
     },
     "小売#2": {
      "2026-04": [
       105.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-05": [
       109.9,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-06": [
       89.4,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-07": [
       101.0,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-08": [
       109.3,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-09": [
       108.6,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-10": [
       96.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-04": [
       104.9,
@@ -11993,43 +12055,48 @@
       109.0,
       "https://www.tabaya-holdings.co.jp/wp-content/uploads/2025/05/sokuho202503.pdf",
       "2025-04-01"
+     ],
+     "2026-11": [
+      95.7,
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ]
     },
     "ネット通販#2": {
      "2026-04": [
       105.7,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-05": [
       97.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-06": [
       112.2,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-07": [
       103.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-08": [
       111.5,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-09": [
       111.7,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-10": [
       91.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-04": [
       100.5,
@@ -12150,43 +12217,48 @@
       124.7,
       "https://www.tabaya-holdings.co.jp/wp-content/uploads/2025/05/sokuho202503.pdf",
       "2025-04-01"
+     ],
+     "2026-11": [
+      114.3,
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ]
     },
     "小売＋ネット通販既存店#2": {
      "2026-04": [
       102.6,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-05": [
       102.9,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-06": [
       95.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-07": [
       99.0,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-08": [
       105.6,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-09": [
       105.9,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-10": [
       93.4,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-04": [
       98.4,
@@ -12307,43 +12379,48 @@
       111.6,
       "https://www.tabaya-holdings.co.jp/wp-content/uploads/2025/05/sokuho202503.pdf",
       "2025-04-01"
+     ],
+     "2026-11": [
+      100.4,
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ]
     },
     "小売既存店#2": {
      "2026-04": [
       101.0,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-05": [
       105.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-06": [
       85.5,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-07": [
       96.2,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-08": [
       101.5,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-09": [
       101.7,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-10": [
       94.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-04": [
       97.7,
@@ -12464,43 +12541,48 @@
       104.6,
       "https://www.tabaya-holdings.co.jp/wp-content/uploads/2025/05/sokuho202503.pdf",
       "2025-04-01"
+     ],
+     "2026-11": [
+      93.9,
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ]
     },
     "ネット通販既存店#2": {
      "2026-04": [
       105.6,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-05": [
       97.9,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-06": [
       112.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-07": [
       103.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-08": [
       111.5,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-09": [
       111.9,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-10": [
       92.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-04": [
       99.6,
@@ -12621,43 +12703,48 @@
       123.8,
       "https://www.tabaya-holdings.co.jp/wp-content/uploads/2025/05/sokuho202503.pdf",
       "2025-04-01"
+     ],
+     "2026-11": [
+      114.4,
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ]
     },
     "小売＋ネット通販#3": {
      "2026-04": [
       105.0,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-05": [
       104.4,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-06": [
       103.5,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-07": [
       104.0,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-08": [
       99.0,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-09": [
       100.9,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-10": [
-      104.4,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      102.7,
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-04": [
       99.7,
@@ -12778,43 +12865,48 @@
       99.0,
       "https://www.tabaya-holdings.co.jp/wp-content/uploads/2025/05/sokuho202503.pdf",
       "2025-04-01"
+     ],
+     "2026-11": [
+      101.1,
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ]
     },
     "小売#3": {
      "2026-04": [
       104.2,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-05": [
       102.9,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-06": [
       106.6,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-07": [
       104.7,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-08": [
       99.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-09": [
       102.6,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-10": [
-      104.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      103.3,
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-04": [
       100.4,
@@ -12935,43 +13027,48 @@
       101.5,
       "https://www.tabaya-holdings.co.jp/wp-content/uploads/2025/05/sokuho202503.pdf",
       "2025-04-01"
+     ],
+     "2026-11": [
+      104.5,
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ]
     },
     "ネット通販#3": {
      "2026-04": [
       107.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-05": [
       104.2,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-06": [
       104.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-07": [
       102.9,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-08": [
       99.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-09": [
       97.0,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-10": [
-      100.6,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      98.1,
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-04": [
       96.2,
@@ -13092,43 +13189,48 @@
       98.2,
       "https://www.tabaya-holdings.co.jp/wp-content/uploads/2025/05/sokuho202503.pdf",
       "2025-04-01"
+     ],
+     "2026-11": [
+      97.6,
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ]
     },
     "小売＋ネット通販既存店#3": {
      "2026-04": [
       105.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-05": [
       104.7,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-06": [
       103.5,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-07": [
       104.3,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-08": [
       99.4,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-09": [
       101.2,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-10": [
-      104.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      103.0,
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-04": [
       101.6,
@@ -13249,43 +13351,48 @@
       100.3,
       "https://www.tabaya-holdings.co.jp/wp-content/uploads/2025/05/sokuho202503.pdf",
       "2025-04-01"
+     ],
+     "2026-11": [
+      101.2,
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ]
     },
     "小売既存店#3": {
      "2026-04": [
       104.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-05": [
       103.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-06": [
       107.6,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-07": [
       105.9,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-08": [
       100.9,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-09": [
       104.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-10": [
-      105.9,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      104.3,
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-04": [
       104.2,
@@ -13406,43 +13513,48 @@
       104.4,
       "https://www.tabaya-holdings.co.jp/wp-content/uploads/2025/05/sokuho202503.pdf",
       "2025-04-01"
+     ],
+     "2026-11": [
+      105.1,
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ]
     },
     "ネット通販既存店#3": {
      "2026-04": [
       107.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-05": [
       104.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-06": [
       104.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-07": [
       102.9,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-08": [
       99.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-09": [
       97.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-10": [
-      100.6,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      98.1,
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-04": [
       95.2,
@@ -13563,68 +13675,73 @@
       97.3,
       "https://www.tabaya-holdings.co.jp/wp-content/uploads/2025/05/sokuho202503.pdf",
       "2025-04-01"
+     ],
+     "2026-11": [
+      97.6,
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ]
     },
     "'23/4～'24/3": {
      "2025-04": [
       108.6,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-05": [
       108.2,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-06": [
       110.5,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-07": [
       113.0,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-08": [
       101.2,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-09": [
       100.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-10": [
       99.9,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-11": [
       115.7,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-12": [
       99.2,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-01": [
       100.3,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-02": [
       110.5,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-03": [
       101.9,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2024-04": [
       108.6,
@@ -13690,187 +13807,187 @@
     "小売＋ネット通販'24/4～'25/3": {
      "2025-04": [
       114.3,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-05": [
       108.9,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-06": [
       116.0,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-07": [
       114.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-08": [
       112.3,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-09": [
       111.2,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-10": [
       106.6,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-11": [
       112.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-12": [
       114.3,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-01": [
       106.0,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-02": [
       105.4,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-03": [
       111.9,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ]
     },
     "'25/4～'26/3": {
      "2025-04": [
       99.6,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-05": [
       107.0,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-06": [
       106.4,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-07": [
       102.5,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-08": [
       118.7,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-09": [
       99.9,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-10": [
       111.0,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-11": [
       111.6,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-12": [
       104.2,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-01": [
       110.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-02": [
       109.4,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-03": [
       103.7,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ]
     },
     "'23/4～'24/3#2": {
      "2025-04": [
       109.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-05": [
       108.2,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-06": [
       112.2,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-07": [
       117.5,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-08": [
       108.7,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-09": [
       101.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-10": [
       100.6,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-11": [
       113.0,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-12": [
       97.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-01": [
       101.0,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-02": [
       108.5,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-03": [
       103.3,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2024-04": [
       109.8,
@@ -13936,187 +14053,187 @@
     "小売'24/4～'25/3": {
      "2025-04": [
       110.0,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-05": [
       105.6,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-06": [
       114.0,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-07": [
       105.3,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-08": [
       107.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-09": [
       112.7,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-10": [
       103.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-11": [
       114.0,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-12": [
       112.6,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-01": [
       107.3,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-02": [
       103.3,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-03": [
       109.2,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ]
     },
     "'25/4～'26/3#2": {
      "2025-04": [
       101.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-05": [
       108.3,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-06": [
       106.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-07": [
       101.3,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-08": [
       117.2,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-09": [
       98.9,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-10": [
       111.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-11": [
       113.0,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-12": [
       101.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-01": [
       108.0,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-02": [
       109.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-03": [
       102.2,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ]
     },
     "'23/4～'24/3#3": {
      "2025-04": [
       105.6,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-05": [
       108.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-06": [
       107.0,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-07": [
       104.0,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-08": [
       89.7,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-09": [
       100.2,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-10": [
       98.2,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-11": [
       122.0,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-12": [
       102.2,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-01": [
       99.2,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-02": [
       113.6,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-03": [
       98.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2024-04": [
       105.6,
@@ -14182,187 +14299,187 @@
     "ネット通販'24/4～'25/3": {
      "2025-04": [
       125.4,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-05": [
       116.6,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-06": [
       120.4,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-07": [
       132.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-08": [
       121.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-09": [
       108.3,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-10": [
       113.4,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-11": [
       107.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-12": [
       118.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-01": [
       104.2,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-02": [
       108.7,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-03": [
       118.4,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ]
     },
     "'25/4～'26/3#3": {
      "2025-04": [
       94.6,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-05": [
       104.3,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-06": [
       107.0,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-07": [
       104.4,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-08": [
       121.4,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-09": [
       102.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-10": [
       110.6,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-11": [
       108.3,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-12": [
       110.3,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-01": [
       115.2,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-02": [
       109.9,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-03": [
       106.7,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ]
     },
     "'23/4～'24/3#4": {
      "2025-04": [
       98.4,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-05": [
       97.3,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-06": [
       99.3,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-07": [
       108.4,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-08": [
       88.2,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-09": [
       97.3,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-10": [
       93.3,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-11": [
       112.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-12": [
       98.9,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-01": [
       100.2,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-02": [
       107.2,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-03": [
       100.0,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2024-04": [
       98.4,
@@ -14428,187 +14545,187 @@
     "小売＋ネット通販'24/4～'25/3#2": {
      "2025-04": [
       111.2,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-05": [
       106.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-06": [
       113.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-07": [
       111.7,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-08": [
       109.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-09": [
       106.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-10": [
       108.2,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-11": [
       111.9,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-12": [
       112.3,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-01": [
       103.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-02": [
       102.2,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-03": [
       111.6,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ]
     },
     "'25/4～'26/3#4": {
      "2025-04": [
       98.4,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-05": [
       103.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-06": [
       103.7,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-07": [
       99.2,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-08": [
       120.3,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-09": [
       100.4,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-10": [
       107.2,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-11": [
       102.0,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-12": [
       102.6,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-01": [
       105.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-02": [
       108.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-03": [
       99.7,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ]
     },
     "'23/4～'24/3#5": {
      "2025-04": [
       99.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-05": [
       99.0,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-06": [
       101.5,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-07": [
       112.3,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-08": [
       95.5,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-09": [
       95.0,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-10": [
       95.6,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-11": [
       109.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-12": [
       95.3,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-01": [
       96.9,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-02": [
       100.3,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-03": [
       99.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2024-04": [
       99.8,
@@ -14674,187 +14791,187 @@
     "小売'24/4～'25/3#2": {
      "2025-04": [
       107.4,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-05": [
       102.7,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-06": [
       112.4,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-07": [
       101.9,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-08": [
       103.7,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-09": [
       111.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-10": [
       103.6,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-11": [
       111.6,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-12": [
       108.3,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-01": [
       106.2,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-02": [
       99.0,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-03": [
       104.6,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ]
     },
     "'25/4～'26/3#5": {
      "2025-04": [
       97.7,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-05": [
       102.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-06": [
       100.5,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-07": [
       96.2,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-08": [
       117.7,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-09": [
       95.7,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-10": [
       106.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-11": [
       104.3,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-12": [
       98.9,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-01": [
       103.7,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-02": [
       107.0,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-03": [
       99.9,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ]
     },
     "'23/4～'24/3#6": {
      "2025-04": [
       95.7,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-05": [
       94.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-06": [
       95.4,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-07": [
       101.3,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-08": [
       78.2,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-09": [
       100.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-10": [
       88.7,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-11": [
       120.0,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-12": [
       105.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-01": [
       104.5,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-02": [
       114.4,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-03": [
       100.4,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2024-04": [
       95.7,
@@ -14920,187 +15037,187 @@
     "ネット通販'24/4～'25/3#2": {
      "2025-04": [
       118.5,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-05": [
       112.5,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-06": [
       116.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-07": [
       130.5,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-08": [
       118.4,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-09": [
       99.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-10": [
       117.7,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-11": [
       112.4,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-12": [
       118.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-01": [
       101.0,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-02": [
       105.3,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-03": [
       123.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ]
     },
     "'25/4～'26/3#6": {
      "2025-04": [
       99.6,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-05": [
       106.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-06": [
       109.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-07": [
       103.9,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-08": [
       124.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-09": [
       108.0,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-10": [
       109.2,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-11": [
       97.7,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-12": [
       108.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-01": [
       108.7,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-02": [
       110.6,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-03": [
       99.3,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ]
     },
     "'23/4～'24/3#7": {
      "2025-04": [
       110.7,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-05": [
       110.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-06": [
       111.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-07": [
       105.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-08": [
       115.2,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-09": [
       104.6,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-10": [
       108.2,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-11": [
       103.7,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-12": [
       101.3,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-01": [
       101.6,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-02": [
       104.0,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-03": [
       103.4,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2024-04": [
       110.7,
@@ -15166,125 +15283,125 @@
     "小売＋ネット通販'24/4～'25/3#3": {
      "2025-04": [
       102.4,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-05": [
       102.3,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-06": [
       102.5,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-07": [
       100.9,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-08": [
       102.3,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-09": [
       105.0,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-10": [
       98.2,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-11": [
       101.4,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-12": [
       102.0,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-01": [
       102.2,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-02": [
       102.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-03": [
       100.3,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ]
     },
     "'25/4～'26/3#7": {
      "2025-04": [
       101.6,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-05": [
       103.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-06": [
       101.8,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-07": [
       103.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-08": [
       98.4,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-09": [
       99.7,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-10": [
       103.4,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-11": [
       108.3,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2025-12": [
       101.1,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-01": [
       103.9,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-02": [
       101.2,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ],
      "2026-03": [
       103.4,
-      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
-      "2026-11-01"
+      "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
+      "2026-12-01"
      ]
     },
     "'22/4～'23/3": {
@@ -39532,13 +39649,13 @@
      "doc": "https://www.nafco.tv/ir/financial/monthly.html"
     }
    },
-   "ts": "2026-12-02T06:09:06+00:00"
+   "ts": "2026-12-02T06:45:58+00:00"
   },
   "3082": {
    "name": "きちりホールディングス",
    "page": "https://www.kichiri.co.jp/news/2026/ir/4173/",
    "months": {},
-   "ts": "2026-12-02T05:52:24+00:00",
+   "ts": "2026-12-02T06:45:58+00:00",
    "pdf_ts": "2026-12-02T00:12:26+00:00",
    "pdf": {
     "2025-07": {
@@ -40758,13 +40875,13 @@
      "doc": "https://www.toridoll.com/ir/finance/report/"
     }
    },
-   "ts": "2026-12-02T06:09:06+00:00"
+   "ts": "2026-12-02T06:45:58+00:00"
   },
   "9007": {
    "name": "小田急電鉄",
    "page": "https://www.odakyu.jp",
    "months": {},
-   "ts": "2026-12-02T06:09:06+00:00",
+   "ts": "2026-12-02T06:45:58+00:00",
    "pdf_ts": "2026-12-01T01:03:27+00:00",
    "pdf": {
     "2026-04": {
@@ -41206,7 +41323,7 @@
      "doc": "https://www.sanyo-shokai.co.jp/ir/library/monthly/202511.html"
     }
    },
-   "ts": "2026-12-02T06:09:06+00:00"
+   "ts": "2026-12-02T06:45:58+00:00"
   },
   "7475": {
    "name": "アルビス",
@@ -41248,7 +41365,7 @@
      "doc": "https://www.albis.co.jp/ir/monthly.html"
     }
    },
-   "ts": "2026-12-02T06:09:06+00:00"
+   "ts": "2026-12-02T06:45:58+00:00"
   },
   "8203": {
    "name": "ＭｒＭａｘＨＤ",
@@ -41295,7 +41412,7 @@
      "doc": "https://www.mrmaxhd.co.jp/ir/ir-library/monthly/"
     }
    },
-   "ts": "2026-12-02T06:09:06+00:00",
+   "ts": "2026-12-02T06:45:58+00:00",
    "pdf_ts": "2026-12-02T01:08:34+00:00",
    "pdf": {
     "2022-04": {
@@ -42558,7 +42675,7 @@
      "doc": "https://www.hurxley.co.jp/ir_information/month/"
     }
    },
-   "ts": "2026-12-02T05:52:24+00:00"
+   "ts": "2026-12-02T06:45:58+00:00"
   },
   "7416": {
    "name": "はるやまホールディングス",
@@ -43947,7 +44064,7 @@
      "doc": "https://corp.skylark.co.jp/ir/financial/performance/"
     }
    },
-   "ts": "2026-12-02T06:09:06+00:00"
+   "ts": "2026-12-02T06:45:58+00:00"
   },
   "9142": {
    "name": "ＪＲ九州",
@@ -45533,7 +45650,7 @@
      "doc": "https://www.e-dkt.co.jp/ir/"
     }
    },
-   "ts": "2026-12-02T06:09:06+00:00",
+   "ts": "2026-12-02T06:45:58+00:00",
    "pdf_ts": "2026-11-30T00:03:54+00:00"
   },
   "8163": {
@@ -45575,7 +45692,7 @@
    "name": "ブックオフＧＨＤ",
    "page": "https://www.bookoffgroup.co.jp/",
    "months": {},
-   "ts": "2026-12-02T05:52:24+00:00",
+   "ts": "2026-12-02T06:45:58+00:00",
    "pdf_ts": "2026-12-02T00:48:01+00:00",
    "pdf": {
     "2026-08": {
@@ -46728,7 +46845,7 @@
    "name": "チヨダ",
    "page": "https://www.chiyodagrp.co.jp/ir/",
    "months": {},
-   "ts": "2026-12-02T05:52:24+00:00",
+   "ts": "2026-12-02T06:45:58+00:00",
    "updated": "2026-11-04",
    "pdf_ts": "2026-12-02T00:48:01+00:00",
    "pdf": {
@@ -46859,14 +46976,14 @@
      "doc": "https://ir.studio-alice.co.jp/ja/Finance/MonthlyReport.html"
     }
    },
-   "ts": "2026-12-02T05:52:24+00:00",
+   "ts": "2026-12-02T06:45:58+00:00",
    "pdf_ts": "2026-12-01T00:27:31+00:00"
   },
   "7823": {
    "name": "アートネイチャー",
    "page": "https://corp.artnature.co.jp/ja/ir/finance/monthly_info.html",
    "months": {},
-   "ts": "2026-12-02T06:09:06+00:00",
+   "ts": "2026-12-02T06:45:58+00:00",
    "pdf_ts": "2026-12-02T01:08:34+00:00",
    "pdf": {
     "2026-04": {
@@ -52464,7 +52581,7 @@
    "name": "高島屋",
    "page": "https://www.takashimaya.co.jp/corp/topics/",
    "months": {},
-   "ts": "2026-12-02T06:09:06+00:00",
+   "ts": "2026-12-02T06:45:58+00:00",
    "pdf_ts": "2026-12-02T01:40:05+00:00",
    "pdf": {
     "2026-07": {
@@ -53028,7 +53145,7 @@
      "doc": "https://www.xebio.co.jp/ja/ir/monthly.html"
     }
    },
-   "ts": "2026-12-02T06:09:06+00:00"
+   "ts": "2026-12-02T06:45:58+00:00"
   },
   "3053": {
    "name": "ペッパーフードサービス",
@@ -66954,7 +67071,7 @@
    "name": "東京通信グループ",
    "page": "https://tokyo-tsushin.com",
    "months": {},
-   "ts": "2026-12-02T05:52:24+00:00",
+   "ts": "2026-12-02T06:45:58+00:00",
    "pdf_ts": "2026-11-11T00:35:03+00:00",
    "pdf": {
     "2026-03": {
@@ -66969,7 +67086,7 @@
    "name": "ポプラ",
    "page": "https://www.poplar-cvs.co.jp",
    "months": {},
-   "ts": "2026-12-02T05:52:24+00:00",
+   "ts": "2026-12-02T06:45:58+00:00",
    "pdf_ts": "2026-12-02T01:08:34+00:00",
    "pdf": {
     "2026-03": {
@@ -67770,13 +67887,13 @@
      "doc": "https://www.tsuruha-hd.co.jp/ir/report/"
     }
    },
-   "ts": "2026-12-02T06:09:06+00:00"
+   "ts": "2026-12-02T06:45:58+00:00"
   },
   "2670": {
    "name": "ＡＢＣマート",
    "page": "https://www.abc-mart.co.jp/ir/getsujijoho.html",
    "months": {},
-   "ts": "2026-12-02T06:09:06+00:00",
+   "ts": "2026-12-02T06:45:58+00:00",
    "pdf_ts": "2026-12-02T00:48:01+00:00",
    "pdf": {
     "2020-03": {
@@ -68813,7 +68930,7 @@
    "name": "Ｊフロント",
    "page": "https://www.j-front-retailing.com/ir/finance/monthly.html",
    "months": {},
-   "ts": "2026-12-02T06:09:06+00:00",
+   "ts": "2026-12-02T06:45:58+00:00",
    "updated": "2025-11-12",
    "pdf_ts": "2026-12-01T01:03:27+00:00",
    "pdf": {
@@ -69529,7 +69646,7 @@
      "doc": "https://www.sundrug.co.jp/ir/irdata/monthly"
     }
    },
-   "ts": "2026-12-02T06:09:06+00:00"
+   "ts": "2026-12-02T06:45:58+00:00"
   },
   "7616": {
    "name": "コロワイド",
@@ -71598,7 +71715,7 @@
      "doc": "https://ssl4.eir-parts.net/V4Public/eir/8153/ja/announcement/announcement_24.js"
     }
    },
-   "ts": "2026-12-02T06:09:06+00:00"
+   "ts": "2026-12-02T06:45:58+00:00"
   },
   "7643": {
    "name": "ダイイチ",
@@ -75732,7 +75849,7 @@
    "name": "ジーイエット",
    "page": "https://biz-mac-house.jp/",
    "months": {},
-   "ts": "2026-12-02T05:52:24+00:00",
+   "ts": "2026-12-02T06:45:58+00:00",
    "pdf_ts": "2026-12-02T01:08:34+00:00",
    "pdf": {
     "2026-03": {
@@ -75997,7 +76114,7 @@
    "name": "パレモ・ＨＤ",
    "page": "https://palemo.co.jp/news/finance",
    "months": {},
-   "ts": "2026-12-02T05:52:24+00:00",
+   "ts": "2026-12-02T06:45:58+00:00",
    "pdf_ts": "2026-12-02T01:08:34+00:00",
    "pdf": {
     "2026-03": {
@@ -77375,7 +77492,7 @@
    "name": "ＳＲＡホールディングス",
    "page": "https://www.sra-hd.co.jp/ir/ir-news/index_2026.html",
    "months": {},
-   "ts": "2026-12-02T06:09:06+00:00",
+   "ts": "2026-12-02T06:45:58+00:00",
    "pdf_ts": "2026-12-02T00:30:54+00:00",
    "pdf": {
     "2026-06": {
@@ -77571,7 +77688,7 @@
    "name": "トライアルホールディングス",
    "page": "https://www.trial-holdings.inc/news/release/3346/",
    "months": {},
-   "ts": "2026-12-02T06:09:06+00:00",
+   "ts": "2026-12-02T06:45:58+00:00",
    "pdf_ts": "2026-11-04T01:34:23+00:00",
    "pdf": {
     "2026-07": {
@@ -79186,7 +79303,7 @@
    "name": "ヨンドシーホールディングス",
    "page": "https://yondoshi.co.jp",
    "months": {},
-   "ts": "2026-12-02T05:52:24+00:00",
+   "ts": "2026-12-02T06:45:58+00:00",
    "pdf_ts": "2026-12-02T00:48:01+00:00",
    "pdf": {
     "2026-05": {
@@ -80156,7 +80273,7 @@
    "name": "コーナン商事",
    "page": "https://www.hc-kohnan.com/corporate/ir/monthly-report/",
    "months": {},
-   "ts": "2026-12-02T06:09:06+00:00",
+   "ts": "2026-12-02T06:45:58+00:00",
    "pdf_ts": "2026-12-02T01:08:34+00:00",
    "pdf": {
     "2025-01": {
@@ -80525,7 +80642,7 @@
    "name": "テラプローブ",
    "page": "https://www.teraprobe.com",
    "months": {},
-   "ts": "2026-12-02T06:09:06+00:00",
+   "ts": "2026-12-02T06:45:58+00:00",
    "pdf_ts": "2026-12-02T00:30:54+00:00",
    "pdf": {
     "2026-07": {
@@ -85845,7 +85962,7 @@
      "doc": "https://ircms.irstreet.com/contents/data_file.php?template=1565&brand=87&data=501690&filename=pdf_file.pdf"
     }
    },
-   "ts": "2026-12-02T05:52:24+00:00"
+   "ts": "2026-12-02T06:45:58+00:00"
   },
   "3080": {
    "name": "ジェーソン",
@@ -85880,7 +85997,7 @@
      "doc": "https://jason.co.jp/wptest/wp-content/uploads/2026/10/2027年2月期_202609.png"
     }
    },
-   "ts": "2026-12-02T05:52:24+00:00"
+   "ts": "2026-12-02T06:45:58+00:00"
   },
   "3317": {
    "name": "フライングガーデン",
@@ -109114,7 +109231,7 @@
      "doc": "https://www.lifecorp.jp/company/ir/financial/monthly/"
     }
    },
-   "ts": "2026-12-02T06:09:06+00:00",
+   "ts": "2026-12-02T06:45:58+00:00",
    "pdf_ts": "2026-12-02T00:12:26+00:00",
    "pdf": {
     "2024-08": {
@@ -109337,7 +109454,7 @@
      "doc": "https://kannanmaru.co.jp/wp-content/uploads/2026/09/202608MonthlyFlashReport.pdf"
     }
    },
-   "ts": "2026-12-02T05:52:24+00:00",
+   "ts": "2026-12-02T06:45:58+00:00",
    "pdf_ts": "2026-12-02T01:08:34+00:00",
    "pdf": {
     "2026-07": {
@@ -110278,7 +110395,7 @@
      "doc": "https://www.tsi-holdings.com/tsuki/302.html"
     }
    },
-   "ts": "2026-12-02T06:09:06+00:00"
+   "ts": "2026-12-02T06:45:58+00:00"
   },
   "3549": {
    "name": "クスリのアオキＨＤ",
@@ -110545,7 +110662,7 @@
      "doc": "https://kusuri-aoki-hd.co.jp/ir/finance/monthry/"
     }
    },
-   "ts": "2026-12-02T06:09:06+00:00"
+   "ts": "2026-12-02T06:45:58+00:00"
   },
   "3543": {
    "name": "コメダＨＤ",
@@ -110611,7 +110728,7 @@
      "doc": "https://www.kobebussan.co.jp/ir/monthly.php"
     }
    },
-   "ts": "2026-12-02T06:09:06+00:00"
+   "ts": "2026-12-02T06:45:58+00:00"
   },
   "262A": {
    "name": "インターメスティック",
@@ -112372,9 +112489,14 @@
      "all": 128.4,
      "same": 107.3,
      "doc": "https://www.andst-hd.co.jp/ir/highlights/sales/fy2002/"
+    },
+    "2026-11": {
+     "all": 95.0,
+     "same": 94.0,
+     "doc": "https://www.andst-hd.co.jp/ir/highlights/sales/fy2027/"
     }
    },
-   "ts": "2026-12-02T05:01:29+00:00"
+   "ts": "2026-12-02T06:45:58+00:00"
   },
   "274A": {
    "name": "ガーデン",
@@ -112560,7 +112682,7 @@
      "doc": "https://www.release.tdnet.info/inbs/140120260914535500.pdf"
     }
    },
-   "ts": "2026-12-02T06:09:06+00:00"
+   "ts": "2026-12-02T06:45:58+00:00"
   },
   "6036": {
    "name": "ＫｅｅＰｅｒ技研",
@@ -113380,7 +113502,7 @@
      "doc": "https://www.atom-corp.co.jp/ir/ir_disp.php?ir_no=868"
     }
    },
-   "ts": "2026-12-02T06:09:06+00:00"
+   "ts": "2026-12-02T06:45:58+00:00"
   },
   "7596": {
    "name": "魚力",
@@ -113407,7 +113529,7 @@
      "doc": "https://ssl4.eir-parts.net/doc/7596/ir_material_for_fiscal_ym1/201980/00.pdf"
     }
    },
-   "ts": "2026-12-02T05:52:24+00:00"
+   "ts": "2026-12-02T06:45:58+00:00"
   },
   "7682": {
    "name": "浜木綿",
@@ -114164,7 +114286,7 @@
      "doc": "https://www.invincible-inv.co.jp/news/upd/140120260925540060.pdf"
     }
    },
-   "ts": "2026-12-02T06:09:06+00:00",
+   "ts": "2026-12-02T06:45:58+00:00",
    "pdf_ts": "2026-12-01T01:03:27+00:00"
   },
   "2294": {
@@ -114176,7 +114298,7 @@
      "doc": "https://ssl4.eir-parts.net/doc/2294/tdnet/2882896/00.pdf"
     }
    },
-   "ts": "2026-12-02T06:09:06+00:00"
+   "ts": "2026-12-02T06:45:58+00:00"
   },
   "2593": {
    "name": "伊藤園",
@@ -114195,7 +114317,7 @@
      "doc": "https://ssl4.eir-parts.net/doc/2593/ir_material_for_fiscal_ym4/211815/00.pdf"
     }
    },
-   "ts": "2026-12-02T06:09:06+00:00"
+   "ts": "2026-12-02T06:45:58+00:00"
   },
   "2654": {
    "name": "アスモ",
@@ -114354,7 +114476,7 @@
      "doc": "https://www.cando-web.co.jp/ir/monthly_report/"
     }
    },
-   "ts": "2026-12-02T06:09:06+00:00"
+   "ts": "2026-12-02T06:45:58+00:00"
   },
   "2705": {
    "name": "大戸屋ホールディングス",
@@ -114427,7 +114549,7 @@
      "doc": "https://amiyakitei.co.jp/prd/wordpress/wp-content/uploads/2026/10/連結月次売上前年比較推移表_202609.pdf"
     }
    },
-   "ts": "2026-12-02T06:09:06+00:00",
+   "ts": "2026-12-02T06:45:58+00:00",
    "pdf_ts": "2026-12-02T01:08:34+00:00",
    "pdf": {
     "2026-04": {
@@ -126235,7 +126357,7 @@
      "doc": "https://www.teng.co.jp/ir/e33ae10ba8b47180afa67db60d0d7e479531a1a1.pdf"
     }
    },
-   "ts": "2026-12-02T05:52:24+00:00",
+   "ts": "2026-12-02T06:45:58+00:00",
    "pdf_ts": "2026-11-30T01:47:58+00:00"
   },
   "8985": {
@@ -126259,7 +126381,7 @@
      "doc": "https://www.jhrth.co.jp/ja/portfolio/review.html"
     }
    },
-   "ts": "2026-12-02T06:09:06+00:00",
+   "ts": "2026-12-02T06:45:58+00:00",
    "pdf_ts": "2026-11-30T01:13:23+00:00",
    "series": {
     "データカバー率%": {
@@ -126417,7 +126539,7 @@
      "doc": "https://www.release.tdnet.info/inbs/140120261002545058.pdf"
     }
    },
-   "ts": "2026-12-02T06:09:06+00:00"
+   "ts": "2026-12-02T06:45:58+00:00"
   },
   "2695": {
    "name": "くら寿司",
@@ -126480,7 +126602,7 @@
      "doc": "https://ssl4.eir-parts.net/doc/8142/announcement4/124861/00.pdf"
     }
    },
-   "ts": "2026-12-02T05:52:24+00:00"
+   "ts": "2026-12-02T06:45:58+00:00"
   },
   "3222": {
    "name": "ＵＳＭＨ",
@@ -126511,7 +126633,7 @@
      "doc": "https://www.usmh.co.jp/ir/monthly_reports"
     }
    },
-   "ts": "2026-12-02T06:09:06+00:00"
+   "ts": "2026-12-02T06:45:58+00:00"
   },
   "3612": {
    "name": "ワールド",
@@ -126675,7 +126797,7 @@
      "doc": "https://www2.jpx.co.jp/disc/26690/140120261006546432.pdf"
     }
    },
-   "ts": "2026-12-02T05:52:24+00:00"
+   "ts": "2026-12-02T06:45:58+00:00"
   },
   "2722": {
    "name": "ＩＫホールディングス",
@@ -126767,7 +126889,7 @@
      "doc": "https://www.honeys.co.jp/ir/data"
     }
    },
-   "ts": "2026-12-02T05:52:24+00:00"
+   "ts": "2026-12-02T06:45:58+00:00"
   },
   "3196": {
    "name": "ホットランドホールディングス",
@@ -126810,7 +126932,7 @@
      "doc": "https://ir.hotland.co.jp/policy/monthlyinfo/"
     }
    },
-   "ts": "2026-12-02T05:52:24+00:00"
+   "ts": "2026-12-02T06:45:58+00:00"
   },
   "3395": {
    "name": "サンマルクホールディングス",
@@ -126841,7 +126963,7 @@
      "doc": "https://static.saint-marc-hd.com/upload/irnews/386/20261013.pdf"
     }
    },
-   "ts": "2026-12-02T06:09:06+00:00",
+   "ts": "2026-12-02T06:45:58+00:00",
    "pdf_ts": "2026-11-25T00:18:40+00:00"
   },
   "4679": {
@@ -126873,7 +126995,7 @@
      "doc": "https://contents.xj-storage.jp/xcontents/AS03932/ae3b9608/46b5/495a/870a/b2eb58fc7efc/20261008151516158s.pdf"
     }
    },
-   "ts": "2026-12-02T05:52:24+00:00",
+   "ts": "2026-12-02T06:45:58+00:00",
    "pdf_ts": "2026-12-01T01:35:27+00:00"
   },
   "6073": {
@@ -126905,7 +127027,7 @@
      "doc": "https://contents.xj-storage.jp/xcontents/60730/21c5e1da/157b/4bdc/a051/9b8dcbd93988/140120261003545596.pdf"
     }
    },
-   "ts": "2026-12-02T05:52:24+00:00",
+   "ts": "2026-12-02T06:45:58+00:00",
    "pdf_ts": "2026-12-02T00:12:26+00:00",
    "pdf": {
     "2026-04": {
@@ -127264,7 +127386,7 @@
      "doc": "https://ir.aoki-hd.co.jp/ja/ir/finance/monthlyreport/fashion.html"
     }
    },
-   "ts": "2026-12-02T06:09:06+00:00"
+   "ts": "2026-12-02T06:45:58+00:00"
   },
   "9974": {
    "name": "ベルク",
@@ -127353,7 +127475,7 @@
      "doc": "https://www.treasurefactory.co.jp/ir/monthly.html"
     }
    },
-   "ts": "2026-12-02T05:52:24+00:00"
+   "ts": "2026-12-02T06:45:58+00:00"
   },
   "8279": {
    "name": "ヤオコー",
@@ -127419,7 +127541,7 @@
      "doc": "https://pdf.irpocket.com/C3099/xoA3/IjHJ/Xv5y/jV94.pdf"
     }
    },
-   "ts": "2026-12-02T06:09:06+00:00",
+   "ts": "2026-12-02T06:45:58+00:00",
    "pdf_ts": "2026-12-01T07:10:09+00:00"
   },
   "2461": {
@@ -127491,7 +127613,7 @@
      "doc": "https://contents.xj-storage.jp/xcontents/AS91042/78cc9910/d4e2/41f3/9c4e/5ec10db3f1bf/140120261013549234.pdf"
     }
    },
-   "ts": "2026-12-02T05:52:24+00:00",
+   "ts": "2026-12-02T06:45:58+00:00",
    "pdf_ts": "2026-12-02T02:30:19+00:00",
    "pdf": {
     "2025-10": {
@@ -130885,7 +131007,7 @@
      "doc": "https://www.rockfield.co.jp/ir/library/monthly/"
     }
    },
-   "ts": "2026-12-02T05:52:24+00:00"
+   "ts": "2026-12-02T06:45:58+00:00"
   },
   "3077": {
    "name": "ホリイフード",
@@ -132072,7 +132194,7 @@
      "doc": "https://contents.xj-storage.jp/xcontents/AS99965/5f8b2cae/33d3/4679/a620/69265d365b2f/140120261008548139.pdf"
     }
    },
-   "ts": "2026-12-02T06:09:06+00:00",
+   "ts": "2026-12-02T06:45:58+00:00",
    "pdf_ts": "2026-12-02T01:08:34+00:00",
    "pdf": {
     "2025-04": {
@@ -138292,7 +138414,7 @@
      "doc": "https://www.round1-group.co.jp/docs/pdf/2026/20261008_uriage_eng.pdf"
     }
    },
-   "ts": "2026-12-02T06:09:06+00:00"
+   "ts": "2026-12-02T06:45:58+00:00"
   },
   "7522": {
    "name": "ワタミ",
@@ -138599,7 +138721,7 @@
      "doc": "https://www.watami.co.jp/ir/library/recent/fy2019/"
     }
    },
-   "ts": "2026-12-02T06:09:06+00:00"
+   "ts": "2026-12-02T06:45:58+00:00"
   },
   "7646": {
    "name": "ＰＬＡＮＴ",
@@ -138642,7 +138764,7 @@
      "doc": "https://www.plant-co.jp/ir/monthly.html"
     }
    },
-   "ts": "2026-12-02T05:52:24+00:00",
+   "ts": "2026-12-02T06:45:58+00:00",
    "pdf_ts": "2026-12-02T00:12:26+00:00",
    "pdf": {
     "2024-10": {
@@ -144631,7 +144753,7 @@
      "doc": "https://www.kyoritsugroup.co.jp/Portals/0/pdf/ir/library/2026_8_monthly-report_jp.pdf"
     }
    },
-   "ts": "2026-12-02T06:09:06+00:00"
+   "ts": "2026-12-02T06:45:58+00:00"
   },
   "9993": {
    "name": "ヤマザワ",
@@ -144683,7 +144805,7 @@
      "doc": "https://yamazawa.co.jp/ir/term-month.html"
     }
    },
-   "ts": "2026-12-02T05:52:24+00:00"
+   "ts": "2026-12-02T06:45:58+00:00"
   },
   "8715": {
    "name": "アニコムホールディングス",
@@ -144716,7 +144838,7 @@
    "name": "ソフトウェア・サービス",
    "page": "https://www.softs.co.jp",
    "months": {},
-   "ts": "2026-12-02T06:09:06+00:00",
+   "ts": "2026-12-02T06:45:58+00:00",
    "pdf_ts": "2026-12-02T00:30:54+00:00",
    "pdf": {
     "2025-11": {
@@ -145425,7 +145547,7 @@
      "doc": "https://www.okuwa.net/ir/monthly/"
     }
    },
-   "ts": "2026-12-02T06:09:06+00:00",
+   "ts": "2026-12-02T06:45:58+00:00",
    "updated": "2026-11-27"
   },
   "7679": {
@@ -145465,7 +145587,7 @@
      "doc": "https://www.yakuodo-hd.co.jp/ir/results/monthly/"
     }
    },
-   "ts": "2026-12-02T05:52:24+00:00"
+   "ts": "2026-12-02T06:45:58+00:00"
   },
   "8705": {
    "name": "日産証券グループ",
@@ -146396,7 +146518,7 @@
      "doc": "https://www.ministop.co.jp/corporate/ir/finance/results/2026.html"
     }
    },
-   "ts": "2026-12-02T06:09:06+00:00"
+   "ts": "2026-12-02T06:45:58+00:00"
   },
   "2736": {
    "name": "フェスタリアホールディングス",
@@ -146495,7 +146617,7 @@
    "name": "フリュー",
    "page": "https://www.furyu.jp/ir/",
    "months": {},
-   "ts": "2026-12-02T06:09:06+00:00",
+   "ts": "2026-12-02T06:45:58+00:00",
    "pdf_ts": "2026-12-02T00:30:54+00:00",
    "pdf": {
     "2026-03": {
@@ -146510,8 +146632,8 @@
  "source": "회사 IR 페이지 (月次 표)",
  "note": "회사가 제 사이트에 올린 월차 표에서 읽는다. 값은 전년동월비(%)뿐이고 금액은 없다. 회계연도가 적힌 표는 그 해로 읽으므로 옛 회계연도 표를 함께 싣는 회사는 이력이 길다.",
  "companies": 182,
- "months": 3394,
- "ts": "2026-12-02T06:37:27+00:00",
+ "months": 3397,
+ "ts": "2026-12-02T06:56:00+00:00",
  "done": [
   "https://amiyakitei.co.jp/prd/wordpress/wp-content/uploads/2025/04/●連結開示-202503.pdf",
   "https://amiyakitei.co.jp/prd/wordpress/wp-content/uploads/2026/04/monthly_newsflash1097.pdf",
@@ -148472,6 +148594,7 @@
   "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/04/sokuho202603_確定.pdf",
   "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/10/sokuho202609.pdf",
   "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf",
+  "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf",
   "https://www.takashimaya.co.jp/base/corp/info/topics/pdf/201304/1304094.pdf",
   "https://www.takashimaya.co.jp/base/corp/topics/230301a.pdf",
   "https://www.takashimaya.co.jp/base/corp/topics/230315a.pdf",
@@ -176608,9 +176731,13 @@
   "https://www.fgarden.co.jp/common/sysfile/irs/ID00000166binary1.pdf?1796193034": {
    "reason": "표없음",
    "day": "2026-12-02"
+  },
+  "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/s_2027.pdf": {
+   "reason": "표없음",
+   "day": "2026-12-02"
   }
  },
- "pdf_months": 4254,
+ "pdf_months": 4255,
  "homes": {
   "1379": "https://www.hokto-kinoko.co.jp",
   "138A": "https://www.hikari-food-service.jp",
@@ -176951,16 +177078,16 @@
   "9843": "2026-12-02T06:27:25+00:00",
   "9021": "2026-12-02T06:27:25+00:00",
   "3563": "2026-12-02T06:27:25+00:00",
-  "3099": "2026-12-02T06:09:06+00:00",
-  "3391": "2026-12-02T06:09:06+00:00",
-  "3197": "2026-12-02T06:09:06+00:00",
-  "2670": "2026-12-02T06:09:06+00:00",
-  "3086": "2026-12-02T06:09:06+00:00",
-  "3038": "2026-12-02T06:09:06+00:00",
-  "8233": "2026-12-02T06:09:06+00:00",
-  "9007": "2026-12-02T06:09:06+00:00",
-  "9142": "2026-12-02T06:09:06+00:00",
-  "9831": "2026-12-02T06:09:06+00:00",
+  "3099": "2026-12-02T06:45:58+00:00",
+  "3391": "2026-12-02T06:45:58+00:00",
+  "3197": "2026-12-02T06:45:58+00:00",
+  "2670": "2026-12-02T06:45:58+00:00",
+  "3086": "2026-12-02T06:45:58+00:00",
+  "3038": "2026-12-02T06:45:58+00:00",
+  "8233": "2026-12-02T06:45:58+00:00",
+  "9007": "2026-12-02T06:45:58+00:00",
+  "9142": "2026-12-02T06:45:58+00:00",
+  "9831": "2026-12-02T06:45:58+00:00",
   "3189": "2026-11-30T00:03:54+00:00",
   "4015": "2026-11-30T00:03:54+00:00",
   "6059": "2026-11-30T00:03:54+00:00",
@@ -176994,19 +177121,19 @@
   "3287": "2026-11-30T00:03:54+00:00",
   "3064": "2026-11-30T00:03:54+00:00",
   "2702": "2026-12-02T06:27:25+00:00",
-  "8985": "2026-12-02T06:09:06+00:00",
+  "8985": "2026-12-02T06:45:58+00:00",
   "7649": "2026-11-30T00:03:54+00:00",
-  "8963": "2026-12-02T06:09:06+00:00",
-  "141A": "2026-12-02T06:09:06+00:00",
-  "7564": "2026-12-02T06:09:06+00:00",
-  "9989": "2026-12-02T06:09:06+00:00",
-  "3923": "2026-12-02T06:09:06+00:00",
-  "3549": "2026-12-02T06:09:06+00:00",
-  "3397": "2026-12-02T06:09:06+00:00",
-  "2593": "2026-12-02T06:09:06+00:00",
-  "4680": "2026-12-02T06:09:06+00:00",
+  "8963": "2026-12-02T06:45:58+00:00",
+  "141A": "2026-12-02T06:45:58+00:00",
+  "7564": "2026-12-02T06:45:58+00:00",
+  "9989": "2026-12-02T06:45:58+00:00",
+  "3923": "2026-12-02T06:45:58+00:00",
+  "3549": "2026-12-02T06:45:58+00:00",
+  "3397": "2026-12-02T06:45:58+00:00",
+  "2593": "2026-12-02T06:45:58+00:00",
+  "4680": "2026-12-02T06:45:58+00:00",
   "8242": "2026-12-02T06:27:25+00:00",
-  "9616": "2026-12-02T06:09:06+00:00",
+  "9616": "2026-12-02T06:45:58+00:00",
   "4666": "2026-12-02T06:27:25+00:00",
   "8628": "2026-12-02T06:27:25+00:00",
   "9861": "2026-12-02T06:27:25+00:00",
@@ -177016,7 +177143,7 @@
   "7616": "2026-12-02T06:27:25+00:00",
   "3050": "2026-12-02T06:27:25+00:00",
   "3097": "2026-12-02T06:27:25+00:00",
-  "8194": "2026-12-02T06:09:06+00:00",
+  "8194": "2026-12-02T06:45:58+00:00",
   "3148": "2026-12-02T06:27:25+00:00",
   "8273": "2026-12-02T06:27:25+00:00",
   "9627": "2026-12-02T06:27:25+00:00",
@@ -177028,10 +177155,10 @@
   "7685": "2026-11-30T00:03:54+00:00",
   "7630": "2026-12-02T06:27:25+00:00",
   "8278": "2026-12-02T06:27:25+00:00",
-  "3222": "2026-12-02T06:09:06+00:00",
-  "9936": "2026-12-02T06:09:06+00:00",
-  "8214": "2026-12-02T06:09:06+00:00",
-  "2685": "2026-12-02T06:09:06+00:00",
+  "3222": "2026-12-02T06:45:58+00:00",
+  "9936": "2026-12-02T06:45:58+00:00",
+  "8214": "2026-12-02T06:45:58+00:00",
+  "2685": "2026-12-02T06:45:58+00:00",
   "9022": "2026-11-30T00:03:54+00:00",
   "1925": "2026-11-30T00:03:54+00:00",
   "1928": "2026-11-30T00:03:54+00:00",
@@ -177094,13 +177221,13 @@
   "7177": "2026-12-02T06:27:25+00:00",
   "3087": "2026-12-02T06:27:25+00:00",
   "2695": "2026-12-02T06:27:25+00:00",
-  "7516": "2026-12-02T06:09:06+00:00",
+  "7516": "2026-12-02T06:45:58+00:00",
   "3543": "2026-12-02T06:27:25+00:00",
   "8179": "2026-12-02T06:27:25+00:00",
   "9974": "2026-12-02T06:27:25+00:00",
   "8276": "2026-12-02T06:27:25+00:00",
   "9166": "2026-12-02T06:27:25+00:00",
-  "8153": "2026-12-02T06:09:06+00:00",
+  "8153": "2026-12-02T06:45:58+00:00",
   "9039": "2026-12-02T06:27:25+00:00",
   "9832": "2026-12-02T06:27:25+00:00",
   "3612": "2026-12-02T06:27:25+00:00",
@@ -177117,61 +177244,61 @@
   "9997": "2026-11-30T00:03:54+00:00",
   "6036": "2026-12-02T05:01:29+00:00",
   "8198": "2026-12-02T06:27:25+00:00",
-  "6627": "2026-12-02T06:09:06+00:00",
+  "6627": "2026-12-02T06:45:58+00:00",
   "2653": "2026-12-02T06:09:06+00:00",
   "9279": "2026-12-02T06:27:25+00:00",
   "8715": "2026-12-02T06:27:25+00:00",
   "2742": "2026-12-02T06:27:25+00:00",
   "7421": "2026-12-02T06:27:25+00:00",
   "8244": "2026-12-02T06:27:25+00:00",
-  "3608": "2026-12-02T06:09:06+00:00",
+  "3608": "2026-12-02T06:45:58+00:00",
   "2705": "2026-12-02T06:27:25+00:00",
   "8160": "2026-12-02T06:27:25+00:00",
-  "7606": "2026-12-02T06:09:06+00:00",
+  "7606": "2026-12-02T06:45:58+00:00",
   "9900": "2026-12-02T06:27:25+00:00",
-  "3817": "2026-12-02T06:09:06+00:00",
+  "3817": "2026-12-02T06:45:58+00:00",
   "8163": "2026-12-02T06:27:25+00:00",
   "8200": "2026-12-02T06:09:06+00:00",
-  "7412": "2026-12-02T06:09:06+00:00",
+  "7412": "2026-12-02T06:45:58+00:00",
   "4343": "2026-11-30T00:03:54+00:00",
-  "3395": "2026-12-02T06:09:06+00:00",
-  "3733": "2026-12-02T06:09:06+00:00",
-  "2698": "2026-12-02T06:09:06+00:00",
-  "2791": "2026-12-02T06:09:06+00:00",
-  "9946": "2026-12-02T06:09:06+00:00",
+  "3395": "2026-12-02T06:45:58+00:00",
+  "3733": "2026-12-02T06:45:58+00:00",
+  "2698": "2026-12-02T06:45:58+00:00",
+  "2791": "2026-12-02T06:45:58+00:00",
+  "9946": "2026-12-02T06:45:58+00:00",
   "262A": "2026-12-02T06:27:25+00:00",
-  "2790": "2026-12-02T06:09:06+00:00",
+  "2790": "2026-12-02T06:45:58+00:00",
   "7480": "2026-11-30T00:03:54+00:00",
   "212A": "2026-11-30T00:03:54+00:00",
-  "8281": "2026-12-02T06:09:06+00:00",
-  "9278": "2026-12-02T05:52:24+00:00",
-  "3093": "2026-12-02T05:52:24+00:00",
-  "8142": "2026-12-02T05:52:24+00:00",
+  "8281": "2026-12-02T06:45:58+00:00",
+  "9278": "2026-12-02T06:45:58+00:00",
+  "3093": "2026-12-02T06:45:58+00:00",
+  "8142": "2026-12-02T06:45:58+00:00",
   "3010": "2026-12-02T06:09:06+00:00",
-  "8008": "2026-12-02T05:52:24+00:00",
-  "3196": "2026-12-02T05:52:24+00:00",
-  "2792": "2026-12-02T05:52:24+00:00",
-  "6238": "2026-12-02T06:09:06+00:00",
-  "8011": "2026-12-02T06:09:06+00:00",
-  "2669": "2026-12-02T05:52:24+00:00",
-  "2674": "2026-12-02T05:52:24+00:00",
-  "2910": "2026-12-02T05:52:24+00:00",
-  "7522": "2026-12-02T06:09:06+00:00",
-  "8185": "2026-12-02T05:52:24+00:00",
-  "8217": "2026-12-02T06:09:06+00:00",
-  "7475": "2026-12-02T06:09:06+00:00",
-  "2305": "2026-12-02T05:52:24+00:00",
-  "7679": "2026-12-02T05:52:24+00:00",
-  "7596": "2026-12-02T05:52:24+00:00",
-  "7683": "2026-12-02T05:52:24+00:00",
-  "2753": "2026-12-02T06:09:06+00:00",
-  "7823": "2026-12-02T06:09:06+00:00",
+  "8008": "2026-12-02T06:45:58+00:00",
+  "3196": "2026-12-02T06:45:58+00:00",
+  "2792": "2026-12-02T06:45:58+00:00",
+  "6238": "2026-12-02T06:45:58+00:00",
+  "8011": "2026-12-02T06:45:58+00:00",
+  "2669": "2026-12-02T06:45:58+00:00",
+  "2674": "2026-12-02T06:45:58+00:00",
+  "2910": "2026-12-02T06:45:58+00:00",
+  "7522": "2026-12-02T06:45:58+00:00",
+  "8185": "2026-12-02T06:45:58+00:00",
+  "8217": "2026-12-02T06:45:58+00:00",
+  "7475": "2026-12-02T06:45:58+00:00",
+  "2305": "2026-12-02T06:45:58+00:00",
+  "7679": "2026-12-02T06:45:58+00:00",
+  "7596": "2026-12-02T06:45:58+00:00",
+  "7683": "2026-12-02T06:45:58+00:00",
+  "2753": "2026-12-02T06:45:58+00:00",
+  "7823": "2026-12-02T06:45:58+00:00",
   "2461": "2026-12-02T06:09:06+00:00",
   "4058": "2026-12-02T06:09:06+00:00",
   "3179": "2026-11-30T00:03:54+00:00",
-  "8203": "2026-12-02T06:09:06+00:00",
-  "2294": "2026-12-02T06:09:06+00:00",
-  "3199": "2026-12-02T06:09:06+00:00",
+  "8203": "2026-12-02T06:45:58+00:00",
+  "2294": "2026-12-02T06:45:58+00:00",
+  "3199": "2026-12-02T06:45:58+00:00",
   "3548": "2026-12-02T06:27:25+00:00",
   "7554": "2026-12-02T06:09:06+00:00",
   "7185": "2026-11-30T00:03:54+00:00",
@@ -177193,22 +177320,22 @@
   "274A": "2026-12-02T06:27:25+00:00",
   "3415": "2026-11-30T00:03:54+00:00",
   "3053": "2026-12-02T06:27:25+00:00",
-  "7561": "2026-12-02T05:52:24+00:00",
+  "7561": "2026-12-02T06:45:58+00:00",
   "7686": "2026-12-02T06:27:25+00:00",
   "3175": "2026-11-30T00:03:54+00:00",
   "9145": "2026-11-30T00:03:54+00:00",
   "2818": "2026-12-02T06:27:25+00:00",
-  "6073": "2026-12-02T05:52:24+00:00",
-  "7646": "2026-12-02T05:52:24+00:00",
-  "9993": "2026-12-02T05:52:24+00:00",
+  "6073": "2026-12-02T06:45:58+00:00",
+  "7646": "2026-12-02T06:45:58+00:00",
+  "9993": "2026-12-02T06:45:58+00:00",
   "3083": "2026-12-02T06:27:25+00:00",
-  "8207": "2026-12-02T05:52:24+00:00",
-  "3030": "2026-12-02T05:52:24+00:00",
-  "3082": "2026-12-02T05:52:24+00:00",
+  "8207": "2026-12-02T06:45:58+00:00",
+  "3030": "2026-12-02T06:45:58+00:00",
+  "3082": "2026-12-02T06:45:58+00:00",
   "7134": "2026-11-30T00:03:54+00:00",
   "9245": "2026-11-30T00:03:54+00:00",
   "7636": "2026-12-02T06:27:25+00:00",
-  "3080": "2026-12-02T05:52:24+00:00",
+  "3080": "2026-12-02T06:45:58+00:00",
   "7416": "2026-11-30T07:35:31+00:00",
   "7514": "2026-12-02T06:27:25+00:00",
   "8705": "2026-12-02T06:27:25+00:00",
@@ -177250,17 +177377,17 @@
   "138A": "2026-11-30T00:03:54+00:00",
   "2722": "2026-12-02T06:27:25+00:00",
   "2789": "2026-11-30T00:03:54+00:00",
-  "7603": "2026-12-02T05:52:24+00:00",
-  "7359": "2026-12-02T05:52:24+00:00",
+  "7603": "2026-12-02T06:45:58+00:00",
+  "7359": "2026-12-02T06:45:58+00:00",
   "9941": "2026-12-02T05:01:29+00:00",
   "2687": "2026-12-02T06:09:06+00:00",
   "7043": "2026-11-30T00:03:54+00:00",
   "3557": "2026-11-30T00:03:54+00:00",
-  "4679": "2026-12-02T05:52:24+00:00",
-  "7601": "2026-12-02T05:52:24+00:00",
-  "2778": "2026-12-02T05:52:24+00:00",
+  "4679": "2026-12-02T06:45:58+00:00",
+  "7601": "2026-12-02T06:45:58+00:00",
+  "2778": "2026-12-02T06:45:58+00:00",
   "3370": "2026-12-02T06:27:25+00:00",
-  "7585": "2026-12-02T05:52:24+00:00",
+  "7585": "2026-12-02T06:45:58+00:00",
   "7865": "2026-12-02T06:27:25+00:00",
   "8279": "2026-12-02T06:27:25+00:00",
   "4565": "2026-12-02T00:12:26+00:00",
@@ -177289,16 +177416,16 @@
   "9843": "2026-12-02T06:27:25+00:00",
   "9021": "2026-12-02T06:27:25+00:00",
   "3563": "2026-12-02T06:27:25+00:00",
-  "3099": "2026-12-02T06:09:06+00:00",
-  "3391": "2026-12-02T06:09:06+00:00",
-  "3197": "2026-12-02T06:09:06+00:00",
-  "2670": "2026-12-02T06:09:06+00:00",
-  "3086": "2026-12-02T06:09:06+00:00",
-  "3038": "2026-12-02T06:09:06+00:00",
-  "8233": "2026-12-02T06:09:06+00:00",
-  "9007": "2026-12-02T06:09:06+00:00",
-  "9142": "2026-12-02T06:09:06+00:00",
-  "9831": "2026-12-02T06:09:06+00:00",
+  "3099": "2026-12-02T06:45:58+00:00",
+  "3391": "2026-12-02T06:45:58+00:00",
+  "3197": "2026-12-02T06:45:58+00:00",
+  "2670": "2026-12-02T06:45:58+00:00",
+  "3086": "2026-12-02T06:45:58+00:00",
+  "3038": "2026-12-02T06:45:58+00:00",
+  "8233": "2026-12-02T06:45:58+00:00",
+  "9007": "2026-12-02T06:45:58+00:00",
+  "9142": "2026-12-02T06:45:58+00:00",
+  "9831": "2026-12-02T06:45:58+00:00",
   "3189": "2026-11-30T00:03:54+00:00",
   "4015": "2026-11-30T00:03:54+00:00",
   "6059": "2026-11-30T00:03:54+00:00",
@@ -177332,19 +177459,19 @@
   "3287": "2026-11-30T00:03:54+00:00",
   "3064": "2026-11-30T00:03:54+00:00",
   "2702": "2026-12-02T06:27:25+00:00",
-  "8985": "2026-12-02T06:09:06+00:00",
+  "8985": "2026-12-02T06:45:58+00:00",
   "7649": "2026-11-30T00:03:54+00:00",
-  "8963": "2026-12-02T06:09:06+00:00",
-  "141A": "2026-12-02T06:09:06+00:00",
-  "7564": "2026-12-02T06:09:06+00:00",
-  "9989": "2026-12-02T06:09:06+00:00",
-  "3923": "2026-12-02T06:09:06+00:00",
-  "3549": "2026-12-02T06:09:06+00:00",
-  "3397": "2026-12-02T06:09:06+00:00",
-  "2593": "2026-12-02T06:09:06+00:00",
-  "4680": "2026-12-02T06:09:06+00:00",
+  "8963": "2026-12-02T06:45:58+00:00",
+  "141A": "2026-12-02T06:45:58+00:00",
+  "7564": "2026-12-02T06:45:58+00:00",
+  "9989": "2026-12-02T06:45:58+00:00",
+  "3923": "2026-12-02T06:45:58+00:00",
+  "3549": "2026-12-02T06:45:58+00:00",
+  "3397": "2026-12-02T06:45:58+00:00",
+  "2593": "2026-12-02T06:45:58+00:00",
+  "4680": "2026-12-02T06:45:58+00:00",
   "8242": "2026-12-02T06:27:25+00:00",
-  "9616": "2026-12-02T06:09:06+00:00",
+  "9616": "2026-12-02T06:45:58+00:00",
   "4666": "2026-12-02T06:27:25+00:00",
   "8628": "2026-12-02T06:27:25+00:00",
   "9861": "2026-12-02T06:27:25+00:00",
@@ -177354,7 +177481,7 @@
   "7616": "2026-12-02T06:27:25+00:00",
   "3050": "2026-12-02T06:27:25+00:00",
   "3097": "2026-12-02T06:27:25+00:00",
-  "8194": "2026-12-02T06:09:06+00:00",
+  "8194": "2026-12-02T06:45:58+00:00",
   "3148": "2026-12-02T06:27:25+00:00",
   "8273": "2026-12-02T06:27:25+00:00",
   "9627": "2026-12-02T06:27:25+00:00",
@@ -177366,10 +177493,10 @@
   "7685": "2026-11-30T00:03:54+00:00",
   "7630": "2026-12-02T06:27:25+00:00",
   "8278": "2026-12-02T06:27:25+00:00",
-  "3222": "2026-12-02T06:09:06+00:00",
-  "9936": "2026-12-02T06:09:06+00:00",
-  "8214": "2026-12-02T06:09:06+00:00",
-  "2685": "2026-12-02T06:09:06+00:00",
+  "3222": "2026-12-02T06:45:58+00:00",
+  "9936": "2026-12-02T06:45:58+00:00",
+  "8214": "2026-12-02T06:45:58+00:00",
+  "2685": "2026-12-02T06:45:58+00:00",
   "9022": "2026-11-30T00:03:54+00:00",
   "1925": "2026-11-30T00:03:54+00:00",
   "1928": "2026-11-30T00:03:54+00:00",
@@ -177432,13 +177559,13 @@
   "7177": "2026-12-02T06:27:25+00:00",
   "3087": "2026-12-02T06:27:25+00:00",
   "2695": "2026-12-02T06:27:25+00:00",
-  "7516": "2026-12-02T06:09:06+00:00",
+  "7516": "2026-12-02T06:45:58+00:00",
   "3543": "2026-12-02T06:27:25+00:00",
   "8179": "2026-12-02T06:27:25+00:00",
   "9974": "2026-12-02T06:27:25+00:00",
   "8276": "2026-12-02T06:27:25+00:00",
   "9166": "2026-12-02T06:27:25+00:00",
-  "8153": "2026-12-02T06:09:06+00:00",
+  "8153": "2026-12-02T06:45:58+00:00",
   "9039": "2026-12-02T06:27:25+00:00",
   "9832": "2026-12-02T06:27:25+00:00",
   "3612": "2026-12-02T06:27:25+00:00",
@@ -177455,61 +177582,61 @@
   "9997": "2026-11-30T00:03:54+00:00",
   "6036": "2026-12-02T05:01:29+00:00",
   "8198": "2026-12-02T06:27:25+00:00",
-  "6627": "2026-12-02T06:09:06+00:00",
+  "6627": "2026-12-02T06:45:58+00:00",
   "2653": "2026-12-02T06:09:06+00:00",
   "9279": "2026-12-02T06:27:25+00:00",
   "8715": "2026-12-02T06:27:25+00:00",
   "2742": "2026-12-02T06:27:25+00:00",
   "7421": "2026-12-02T06:27:25+00:00",
   "8244": "2026-12-02T06:27:25+00:00",
-  "3608": "2026-12-02T06:09:06+00:00",
+  "3608": "2026-12-02T06:45:58+00:00",
   "2705": "2026-12-02T06:27:25+00:00",
   "8160": "2026-12-02T06:27:25+00:00",
-  "7606": "2026-12-02T06:09:06+00:00",
+  "7606": "2026-12-02T06:45:58+00:00",
   "9900": "2026-12-02T06:27:25+00:00",
-  "3817": "2026-12-02T06:09:06+00:00",
+  "3817": "2026-12-02T06:45:58+00:00",
   "8163": "2026-12-02T06:27:25+00:00",
   "8200": "2026-12-02T06:09:06+00:00",
-  "7412": "2026-12-02T06:09:06+00:00",
+  "7412": "2026-12-02T06:45:58+00:00",
   "4343": "2026-11-30T00:03:54+00:00",
-  "3395": "2026-12-02T06:09:06+00:00",
-  "3733": "2026-12-02T06:09:06+00:00",
-  "2698": "2026-12-02T06:09:06+00:00",
-  "2791": "2026-12-02T06:09:06+00:00",
-  "9946": "2026-12-02T06:09:06+00:00",
+  "3395": "2026-12-02T06:45:58+00:00",
+  "3733": "2026-12-02T06:45:58+00:00",
+  "2698": "2026-12-02T06:45:58+00:00",
+  "2791": "2026-12-02T06:45:58+00:00",
+  "9946": "2026-12-02T06:45:58+00:00",
   "262A": "2026-12-02T06:27:25+00:00",
-  "2790": "2026-12-02T06:09:06+00:00",
+  "2790": "2026-12-02T06:45:58+00:00",
   "7480": "2026-11-30T00:03:54+00:00",
   "212A": "2026-11-30T00:03:54+00:00",
-  "8281": "2026-12-02T06:09:06+00:00",
-  "9278": "2026-12-02T05:52:24+00:00",
-  "3093": "2026-12-02T05:52:24+00:00",
-  "8142": "2026-12-02T05:52:24+00:00",
+  "8281": "2026-12-02T06:45:58+00:00",
+  "9278": "2026-12-02T06:45:58+00:00",
+  "3093": "2026-12-02T06:45:58+00:00",
+  "8142": "2026-12-02T06:45:58+00:00",
   "3010": "2026-12-02T06:09:06+00:00",
-  "8008": "2026-12-02T05:52:24+00:00",
-  "3196": "2026-12-02T05:52:24+00:00",
-  "2792": "2026-12-02T05:52:24+00:00",
-  "6238": "2026-12-02T06:09:06+00:00",
-  "8011": "2026-12-02T06:09:06+00:00",
-  "2669": "2026-12-02T05:52:24+00:00",
-  "2674": "2026-12-02T05:52:24+00:00",
-  "2910": "2026-12-02T05:52:24+00:00",
-  "7522": "2026-12-02T06:09:06+00:00",
-  "8185": "2026-12-02T05:52:24+00:00",
-  "8217": "2026-12-02T06:09:06+00:00",
-  "7475": "2026-12-02T06:09:06+00:00",
-  "2305": "2026-12-02T05:52:24+00:00",
-  "7679": "2026-12-02T05:52:24+00:00",
-  "7596": "2026-12-02T05:52:24+00:00",
-  "7683": "2026-12-02T05:52:24+00:00",
-  "2753": "2026-12-02T06:09:06+00:00",
-  "7823": "2026-12-02T06:09:06+00:00",
+  "8008": "2026-12-02T06:45:58+00:00",
+  "3196": "2026-12-02T06:45:58+00:00",
+  "2792": "2026-12-02T06:45:58+00:00",
+  "6238": "2026-12-02T06:45:58+00:00",
+  "8011": "2026-12-02T06:45:58+00:00",
+  "2669": "2026-12-02T06:45:58+00:00",
+  "2674": "2026-12-02T06:45:58+00:00",
+  "2910": "2026-12-02T06:45:58+00:00",
+  "7522": "2026-12-02T06:45:58+00:00",
+  "8185": "2026-12-02T06:45:58+00:00",
+  "8217": "2026-12-02T06:45:58+00:00",
+  "7475": "2026-12-02T06:45:58+00:00",
+  "2305": "2026-12-02T06:45:58+00:00",
+  "7679": "2026-12-02T06:45:58+00:00",
+  "7596": "2026-12-02T06:45:58+00:00",
+  "7683": "2026-12-02T06:45:58+00:00",
+  "2753": "2026-12-02T06:45:58+00:00",
+  "7823": "2026-12-02T06:45:58+00:00",
   "2461": "2026-12-02T06:09:06+00:00",
   "4058": "2026-12-02T06:09:06+00:00",
   "3179": "2026-11-30T00:03:54+00:00",
-  "8203": "2026-12-02T06:09:06+00:00",
-  "2294": "2026-12-02T06:09:06+00:00",
-  "3199": "2026-12-02T06:09:06+00:00",
+  "8203": "2026-12-02T06:45:58+00:00",
+  "2294": "2026-12-02T06:45:58+00:00",
+  "3199": "2026-12-02T06:45:58+00:00",
   "3548": "2026-12-02T06:27:25+00:00",
   "7554": "2026-12-02T06:09:06+00:00",
   "7185": "2026-11-30T00:03:54+00:00",
@@ -177531,22 +177658,22 @@
   "274A": "2026-12-02T06:27:25+00:00",
   "3415": "2026-11-30T00:03:54+00:00",
   "3053": "2026-12-02T06:27:25+00:00",
-  "7561": "2026-12-02T05:52:24+00:00",
+  "7561": "2026-12-02T06:45:58+00:00",
   "7686": "2026-12-02T06:27:25+00:00",
   "3175": "2026-11-30T00:03:54+00:00",
   "9145": "2026-11-30T00:03:54+00:00",
   "2818": "2026-12-02T06:27:25+00:00",
-  "6073": "2026-12-02T05:52:24+00:00",
-  "7646": "2026-12-02T05:52:24+00:00",
-  "9993": "2026-12-02T05:52:24+00:00",
+  "6073": "2026-12-02T06:45:58+00:00",
+  "7646": "2026-12-02T06:45:58+00:00",
+  "9993": "2026-12-02T06:45:58+00:00",
   "3083": "2026-12-02T06:27:25+00:00",
-  "8207": "2026-12-02T05:52:24+00:00",
-  "3030": "2026-12-02T05:52:24+00:00",
-  "3082": "2026-12-02T05:52:24+00:00",
+  "8207": "2026-12-02T06:45:58+00:00",
+  "3030": "2026-12-02T06:45:58+00:00",
+  "3082": "2026-12-02T06:45:58+00:00",
   "7134": "2026-11-30T00:03:54+00:00",
   "9245": "2026-11-30T00:03:54+00:00",
   "7636": "2026-12-02T06:27:25+00:00",
-  "3080": "2026-12-02T05:52:24+00:00",
+  "3080": "2026-12-02T06:45:58+00:00",
   "7416": "2026-11-30T07:35:31+00:00",
   "7514": "2026-12-02T06:27:25+00:00",
   "8705": "2026-12-02T06:27:25+00:00",
@@ -177588,17 +177715,17 @@
   "138A": "2026-11-30T00:03:54+00:00",
   "2722": "2026-12-02T06:27:25+00:00",
   "2789": "2026-11-30T00:03:54+00:00",
-  "7603": "2026-12-02T05:52:24+00:00",
-  "7359": "2026-12-02T05:52:24+00:00",
+  "7603": "2026-12-02T06:45:58+00:00",
+  "7359": "2026-12-02T06:45:58+00:00",
   "9941": "2026-12-02T05:01:29+00:00",
   "2687": "2026-12-02T06:09:06+00:00",
   "7043": "2026-11-30T00:03:54+00:00",
   "3557": "2026-11-30T00:03:54+00:00",
-  "4679": "2026-12-02T05:52:24+00:00",
-  "7601": "2026-12-02T05:52:24+00:00",
-  "2778": "2026-12-02T05:52:24+00:00",
+  "4679": "2026-12-02T06:45:58+00:00",
+  "7601": "2026-12-02T06:45:58+00:00",
+  "2778": "2026-12-02T06:45:58+00:00",
   "3370": "2026-12-02T06:27:25+00:00",
-  "7585": "2026-12-02T05:52:24+00:00",
+  "7585": "2026-12-02T06:45:58+00:00",
   "7865": "2026-12-02T06:27:25+00:00",
   "8279": "2026-12-02T06:27:25+00:00",
   "4565": "2026-12-02T00:12:26+00:00",
@@ -179463,7 +179590,8 @@
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsujih30-11.pdf": "2026-11-30",
   "https://www.takashimaya.co.jp/base/corp/topics/261201a.pdf": "2026-12-02",
   "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202610.pdf": "2026-12-02",
-  "https://gyet.co.jp/wp/wp-content/uploads/2026/06/202611前年比速報.pdf": "2026-12-02"
+  "https://gyet.co.jp/wp/wp-content/uploads/2026/06/202611前年比速報.pdf": "2026-12-02",
+  "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf": "2026-12-02"
  },
  "series_seen": {
   "https://ssl4.eir-parts.net/doc/9278/tdnet/2906758/00.pdf": 1,
@@ -184782,6 +184910,8 @@
   "https://www.fgarden.co.jp/common/sysfile/irs/ID00000166binary1.pdf?1796190206": 1,
   "https://www.fgarden.co.jp/common/sysfile/irs/ID00000171binary1.pdf?1796193034": 1,
   "https://www.fgarden.co.jp/common/sysfile/irs/ID00000168binary1.pdf?1796193034": 1,
-  "https://www.fgarden.co.jp/common/sysfile/irs/ID00000166binary1.pdf?1796193034": 1
+  "https://www.fgarden.co.jp/common/sysfile/irs/ID00000166binary1.pdf?1796193034": 1,
+  "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf": 1,
+  "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/s_2027.pdf": 1
  }
 }
