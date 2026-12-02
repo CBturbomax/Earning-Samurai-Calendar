@@ -1329,8 +1329,11 @@ def finish(ev, point=None):
             log("차트 실패", key, traceback.format_exc(limit=2))
             pngs = []
     for i, png in enumerate(pngs):
-        (DATA / "charts").mkdir(exist_ok=True)
-        (DATA / "charts" / f"{fname(ev['id'])}_{i}.png").write_bytes(png)
+        try:                                                     # 디스크가 차도 알림은 간다(12/02 볼륨 5GB 가 가득 차 finish 가 여기서 죽었다)
+            (DATA / "charts").mkdir(exist_ok=True)
+            (DATA / "charts" / f"{fname(ev['id'])}_{i}.png").write_bytes(png)
+        except OSError as e:
+            log("그림 저장 실패", ev.get("id"), e)
     ev["charts"] = [f"/chart/{fname(ev['id'])}_{i}.png" for i in range(len(pngs))]
     if not ev.get("replay") and not S.add(ev):
         # 이미 본 공시 — 다만 **텔레그램을 보낼지 정하기 전에** 서버가 꺼졌던 것(재배포)이면 다시 한다.
@@ -4418,13 +4421,44 @@ def llm_selftest():
                     via=brief.VIA.get("last") or (f"claude×{len(brief.CC_TOKENS)}" + ("+codex" if brief.CODEX_AUTH else "")), accounts=len(brief.CC_TOKENS), codex=bool(brief.CODEX_AUTH), sample=(r or {}).get("why", [])[:1])
 
 
+CHART_DAYS = 10                                                  # 사이트 '속보'는 4일치만 보여 준다 — 그보다 오래된 그림은 지운다
+
+
+def disk_loop():
+    """볼륨(/data, 5GB) 정리 — 알림 그림(charts/*.png)이 쌓여 12/02 가득 찼다. 6시간마다 오래된 그림·남은 .tmp 를 지우고 크기를 적는다."""
+    while True:
+        try:
+            cut, gone = time.time() - CHART_DAYS * 86400, 0
+            for f in list((DATA / "charts").glob("*.png")) + list(DATA.glob("*.tmp")):
+                try:
+                    st = f.stat()
+                    if st.st_mtime < (cut if f.suffix == ".png" else time.time() - 86400):
+                        f.unlink()
+                        gone += st.st_size
+                except OSError:
+                    pass
+            top = {}
+            for f in DATA.iterdir():
+                try:
+                    top[f.name] = (sum(x.stat().st_size for x in f.rglob("*") if x.is_file()) if f.is_dir()
+                                   else f.stat().st_size)
+                except OSError:
+                    pass
+            du = os.statvfs(DATA)
+            log("디스크", f"지움 {gone / 1e6:.0f}MB", f"남음 {du.f_bavail * du.f_frsize / 1e6:.0f}MB",
+                " · ".join(f"{k} {v / 1e6:.0f}MB" for k, v in sorted(top.items(), key=lambda x: -x[1])[:8]))
+        except Exception:                                        # noqa: BLE001
+            log("디스크 정리 실패", traceback.format_exc(limit=2))
+        time.sleep(6 * 3600)
+
+
 def main():
     import signal
     signal.signal(signal.SIGTERM, on_term)
     log("시작 — 판", os.environ.get("RAILWAY_GIT_COMMIT_SHA", "")[:7], "· 텔레그램", "켜짐" if TG_TOKEN else "꺼짐(TG_BOT_TOKEN 없음)", "· 구독", len(TG.subs))
     H.refresh()
     shot.start(lambda: (H.html, H.D))
-    for fn in (TG.poll, us_watch, pr_watch, gh_live_watch, pending_loop, jp_watch, hk_watch, history_loop, llm_selftest, replay_loop, segko_loop, fill_loop, biz_loop):
+    for fn in (TG.poll, us_watch, pr_watch, gh_live_watch, pending_loop, jp_watch, hk_watch, history_loop, llm_selftest, replay_loop, segko_loop, fill_loop, biz_loop, disk_loop):
         threading.Thread(target=fn, daemon=True, name=fn.__name__).start()
     ThreadingHTTPServer(("0.0.0.0", PORT), Handler).serve_forever()
 
