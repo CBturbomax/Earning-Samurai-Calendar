@@ -1,27 +1,9 @@
 {
 "source": "トレーダーズ・ウェブ 決算発表予定",
 "source_url": "https://www.traders.co.jp/market_jp/earnings_calendar",
-"fetched": "2026-12-03T23:45+09:00",
-"count": 367,
+"fetched": "2026-12-04T00:01+09:00",
+"count": 364,
 "rows": [
-{
-"date": "2026-12-03",
-"time": "",
-"code": "4750",
-"kind": "連2Q"
-},
-{
-"date": "2026-12-03",
-"time": "",
-"code": "6654",
-"kind": "単3Q"
-},
-{
-"date": "2026-12-03",
-"time": "",
-"code": "8057",
-"kind": "連1Q"
-},
 {
 "date": "2026-12-04",
 "time": "",
