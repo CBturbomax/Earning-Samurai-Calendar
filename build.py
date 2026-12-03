@@ -30,7 +30,7 @@ from descriptions import DESC_KO
 from markets import (CAP_STEPS, HK_TYPICAL, HKT, HOLIDAYS, JP_TYPICAL, KST, ETF_TITLE,
                      MARKET_KO, MARKET_ORDER, MARKETS, SECTOR_KO, SEG_KO_CJK,
                      SEG_KO_EN, SEG_KO_FULL, TIMING_KO, US_AMC, US_BMO, US_EDT,
-                     US_EST, US_SECTOR_KO, USD_KRW, holiday_ko, excluded, us_listed_only, JP_NOCAP_KEEP, JP_NOCAP_DROP, US_LISTED_KEEP, blocked, BLOCKED, hk_too_small)
+                     US_EST, US_SECTOR_KO, USD_KRW, holiday_ko, excluded, us_listed_only, JP_NOCAP_KEEP, JP_NOCAP_DROP, US_LISTED_KEEP, blocked, BLOCKED, hk_too_small, HK_WEAK_KEEP, HK_BEAUTY)
 from translit import to_korean
 
 HERE = Path(__file__).parent
@@ -398,13 +398,49 @@ except (ValueError, OSError):
 OUT_KEYS = set()      # 뺀 종목(시장:코드) — 화면이 실시간 서버 이벤트로 이 회사들을 되살리지 않게 D.out 으로 싣는다
 
 
+_HK_WEAK = {}
+_HK_DESC = {}
+
+
+def hk_weak(key, cap_usd_bn):
+    """홍콩 '짜치는 회사'인가 — 회원님 12/3: "8년 동안 와리가리 움직이기만 하고 적자 너무 심하고 … 다 걸러 내라."
+      적자 = 최근 3년(반기 여섯·분기 열둘) 중 절반 이상 영업적자 + 매출 연평균 성장 20% 미만 + 가장 최근 기간도 영업적자
+      정체 = 실적이 6년 이상 있는데 매출 연평균 성장 3% 미만
+    시총 1조 원 미만은 하나만 걸려도, 1조 원 이상은 둘 다 걸려야 뺀다. 실적이 두 해치가 안 되면 판단하지 않는다(안 뺀다).
+    예외: markets.HK_WEAK_KEEP · 사업 설명이 미용(HK_BEAUTY)."""
+    if key in _HK_WEAK:
+        return _HK_WEAK[key]
+    out = None
+    rec = FIN.get(key)
+    if key not in HK_WEAK_KEEP and rec and rec.get("points"):
+        if "ai" not in _HK_DESC:
+            _HK_DESC["ai"] = _desc_ai()                  # 파일 여러 개를 읽는다 — 한 번만
+        desc = (DESC_KO.get(key) or "") + " " + (_HK_DESC["ai"].get(key) or "") + " " + ((DESC.get(key) or {}).get("t") or "")
+        f = pack_fin(rec) or {}
+        per = {"H": 2, "Q": 4}.get(f.get("freq"), 1)
+        pts = [p for p in f.get("points") or [] if len(p) > 1 and p[1]]
+        if not HK_BEAUTY.search(desc) and len(pts) >= per * 2:
+            yrs = (len(pts) - per) / per
+            first, last = sum(p[1] for p in pts[:per]), sum(p[1] for p in pts[-per:])
+            cagr = (last / first) ** (1 / yrs) - 1 if first > 0 and last > 0 and yrs > 0 else -1
+            ops = [p[2] for p in pts[-per * 3:] if len(p) > 2 and p[2] is not None]
+            last_op = pts[-1][2] if len(pts[-1]) > 2 else None
+            loss = bool(ops) and sum(1 for o in ops if o < 0) / len(ops) >= 0.5 and cagr < 0.20 and last_op is not None and last_op < 0
+            flat = yrs >= 6 and cagr < 0.03
+            big = (cap_usd_bn or 0) * 1e9 * KRW_NOW >= 1e12
+            if (loss and flat) or (not big and (loss or flat)):
+                out = "정체·적자" if loss and flat else "적자" if loss else "정체"
+    _HK_WEAK[key] = out
+    return out
+
+
 def drop_banks_reits(m, rows):
     """은행·리츠를 뺀다(회원님 지시, 세 시장 공통). 판별은 markets.excluded.
 
     **종목 단위로 뺀다.** 일본 TDnet 줄은 업종이 비어 오는 일이 많아서, 같은
     회사의 닛케이·JPX 줄 하나라도 `銀行業` 이면 그 회사의 모든 줄을 뺀다.
     """
-    bad, small = set(), set()
+    bad, small, weak = set(), set(), set()
     for r in rows:
         c = r.get("code")
         k = m + ":" + str(c)
@@ -415,7 +451,10 @@ def drop_banks_reits(m, rows):
             bad.add(c)
         elif hk_too_small(k, r.get("cap") or CAPS.get(k, 0), KRW_NOW):         # 홍콩 시총 1,000억 원 미만(회원님 12/3)
             bad.add(c)
-            small.add(c)        # blocked = 회원님이 영원히 빼라고 한 회사(markets.BLOCKED)
+            small.add(c)
+        elif m == "hk" and hk_weak(k, r.get("cap") or CAPS.get(k, 0)):          # 홍콩 매출 정체·적자 지속(회원님 12/3)
+            bad.add(c)
+            weak.add(c)        # blocked = 회원님이 영원히 빼라고 한 회사(markets.BLOCKED)
             bad.add(c)
         # ETF·채권 펀드의 결산단신은 제목에 회계기준(日本基準·IFRS)이 없고 계산 기간(3月21日～9月20日)이 붙는다 — 실측 181건 전부 ETF(11/03)
         t = r.get("title") or ""
@@ -428,6 +467,8 @@ def drop_banks_reits(m, rows):
     OUT_KEYS.update(m + ":" + str(c) for c in bad)
     if small:
         print(f"  {m}: 시총 1,000억 원 미만 {len(small):,}종목 뺌")
+    if weak:
+        print(f"  {m}: 매출 정체·적자 지속 {len(weak):,}종목 뺌 — {' '.join(sorted(weak)[:15])}")
     return [r for r in rows if r.get("code") not in bad], len(bad)
 
 
