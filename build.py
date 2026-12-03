@@ -996,6 +996,9 @@ def hand_fin():
     return out
 
 
+WIKI_FC_NI = {}       # 종목 -> (결산기 끝, 회사 예상 순이익) — financials_jp_wiki.json 의 fc
+
+
 def jp_wiki_fin():
     """일본 분기 실적 스냅샷(InvestingWiki jp_financials — 결산단신 XBRL). GitHub Actions 에서 못 부르므로(MCP) 손으로 떠
     data/financials_jp_wiki.json 에 둔다. 분기가 통째로 빈 회사만 떠 왔고, rank 가 가장 낮아 있는 값은 안 덮는다.
@@ -1008,6 +1011,8 @@ def jp_wiki_fin():
     from datetime import date as _d, timedelta as _td
     out = {}
     for key, rec in raw.items():
+        if (rec.get("fc") or {}).get("ni") is not None:          # 회사 통기 예상의 순이익 — 연간 표(ann_fallback)가 PER 을 낸다
+            WIKI_FC_NI[key] = (rec["fc"].get("end"), rec["fc"]["ni"])
         fys = sorted({(int(p[:4]), int(p[5:p.index("期")])) for p, *_ in rec.get("q", [])})
         bad, prev = set(), None
         for y, m in fys:
@@ -5593,8 +5598,14 @@ def ann_fallback(ann, packed, fcst):
             continue
         rev = sum(pts[l][1] for l in labs)
         opi = sum(pts[l][2] for l in labs) if all(pts[l][2] is not None for l in labs) else None
-        ann[k] = {"y": [[prev_end + "-28", rev, opi, None, None, 0],
-                        [G["end"], G["rev"], G.get("opi"), G.get("ni"), None, 1]],
+        # 직전 결산기 순이익 = 네 분기 순이익의 합(넷 다 있을 때만) — 순이익이 없어 PER 이 안 나오던 것(회원님 12/3 노트 5243: "PER 왜 안 넣어 줬나")
+        raw_ni = {p.get("label"): p.get("ni") for p in rec.get("points") or []}
+        ni = sum(raw_ni[l] for l in labs) if all(raw_ni.get(l) is not None for l in labs) else None
+        g_ni = G.get("ni")
+        if g_ni is None and WIKI_FC_NI.get(k, ("",))[0] == G["end"]:
+            g_ni = WIKI_FC_NI[k][1]
+        ann[k] = {"y": [[prev_end + "-28", rev, opi, ni, None, 0],
+                        [G["end"], G["rev"], G.get("opi"), g_ni, None, 1]],
                   "n": [None, None], "m": cap[k] * 1e9 * rate, "e": None, "p": None, "q": [], "b": [],
                   "k": KRW_NOW / rate, "ts": "", "own": 1}
         n += 1
