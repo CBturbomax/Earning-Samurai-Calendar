@@ -884,6 +884,10 @@ def tg_pick(ev, pts):
     """(보낼까, 왜)."""
     if blocked(ev["mkt"], ev.get("code") or ev["key"].split(":", 1)[-1]):
         return False, "회원님 제외 목록"                            # markets.BLOCKED — 가이던스 급상향이어도 안 보낸다
+    with H.lock:
+        site_out = ev["key"] in set(H.D.get("out") or [])
+    if site_out and ev["mkt"] == "hk":
+        return False, "사이트에서 뺀 회사(홍콩 정체·적자 등)"          # build.py 가 뺀 회사 — 사이트와 알림을 맞춘다(12/3)
     if hk_too_small(ev["key"], ev.get("cap") or 0, float(H.D.get("usdKrw") or 1400)):
         return False, "홍콩 시총 1,000억 원 미만"                  # 12/3 — 가이던스 급상향이어도 안 보낸다(사이트에서도 뺐다)
     if ev["mkt"] == "jp" and re.search(r"銀行|銀$|投資法人|ＥＴＦ|ＥＴＮ|国債|社債|債券|リート|^Ｏｎｅ|^上場|^ｉ[ＳＦ]|^ＧＸ|^ＮＦ|^ＭＸ|ブル$|ベア$",

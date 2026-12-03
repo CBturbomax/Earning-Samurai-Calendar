@@ -681,6 +681,12 @@ def hk_too_small(key, cap_usd_bn, krw_per_usd):
     return cap_usd_bn * 1e9 * krw_per_usd < HK_MIN_KRW
 
 
+# 홍콩 '짜치는 회사' 거름의 예외 — 회원님 12/3: IMAX차이나·퉁런탕은 남기고, 퍼펙트메디컬도 · "산업이 미용이면 다 빼(남겨) — 산업 순풍이 좋다".
+# 미용 여부는 build.py 의 hk_weak 가 한국어 사업 설명(미용·뷰티·화장품·성형·에스테틱)으로 본다.
+HK_WEAK_KEEP = {"hk:01970", "hk:01666", "hk:01830"}
+HK_BEAUTY = _re.compile(r"미용|뷰티|화장품|코스메틱|성형|에스테틱|피부 관리|피부관리|스킨케어|향수|색조|(?i:beauty|cosmetic|skincare|skin care|aesthetic)")
+
+
 def blocked(mkt, code):
     """회원님이 영원히 빼라고 한 회사인가(BLOCKED)."""
     return f"{mkt}:{code}" in BLOCKED
