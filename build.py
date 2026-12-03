@@ -30,7 +30,7 @@ from descriptions import DESC_KO
 from markets import (CAP_STEPS, HK_TYPICAL, HKT, HOLIDAYS, JP_TYPICAL, KST, ETF_TITLE,
                      MARKET_KO, MARKET_ORDER, MARKETS, SECTOR_KO, SEG_KO_CJK,
                      SEG_KO_EN, SEG_KO_FULL, TIMING_KO, US_AMC, US_BMO, US_EDT,
-                     US_EST, US_SECTOR_KO, USD_KRW, holiday_ko, excluded, us_listed_only, JP_NOCAP_KEEP, JP_NOCAP_DROP, US_LISTED_KEEP, blocked, BLOCKED)
+                     US_EST, US_SECTOR_KO, USD_KRW, holiday_ko, excluded, us_listed_only, JP_NOCAP_KEEP, JP_NOCAP_DROP, US_LISTED_KEEP, blocked, BLOCKED, hk_too_small)
 from translit import to_korean
 
 HERE = Path(__file__).parent
@@ -404,14 +404,18 @@ def drop_banks_reits(m, rows):
     **종목 단위로 뺀다.** 일본 TDnet 줄은 업종이 비어 오는 일이 많아서, 같은
     회사의 닛케이·JPX 줄 하나라도 `銀行業` 이면 그 회사의 모든 줄을 뺀다.
     """
-    bad = set()
+    bad, small = set(), set()
     for r in rows:
         c = r.get("code")
         k = m + ":" + str(c)
         ind = INDUSTRIES.get(k, "")
         ind = "" if ind == "-" else ind
         sec = r.get("sector", "") or SECTORS.get(k, "")
-        if excluded(m, r.get("name", ""), sec, ind, key=k) or blocked(m, c):        # blocked = 회원님이 영원히 빼라고 한 회사(markets.BLOCKED)
+        if excluded(m, r.get("name", ""), sec, ind, key=k) or blocked(m, c):
+            bad.add(c)
+        elif hk_too_small(k, r.get("cap") or CAPS.get(k, 0), KRW_NOW):         # 홍콩 시총 1,000억 원 미만(회원님 12/3)
+            bad.add(c)
+            small.add(c)        # blocked = 회원님이 영원히 빼라고 한 회사(markets.BLOCKED)
             bad.add(c)
         # ETF·채권 펀드의 결산단신은 제목에 회계기준(日本基準·IFRS)이 없고 계산 기간(3月21日～9月20日)이 붙는다 — 실측 181건 전부 ETF(11/03)
         t = r.get("title") or ""
@@ -422,6 +426,8 @@ def drop_banks_reits(m, rows):
         if m == "jp" and ETF_TITLE.search(t):
             bad.add(c)
     OUT_KEYS.update(m + ":" + str(c) for c in bad)
+    if small:
+        print(f"  {m}: 시총 1,000억 원 미만 {len(small):,}종목 뺌")
     return [r for r in rows if r.get("code") not in bad], len(bad)
 
 
@@ -5702,7 +5708,7 @@ def build():
         rows = raw["rows"] if raw else []
         rows, n_out = drop_banks_reits(m, rows)
         if n_out:
-            print(f"  {m}: 은행·리츠 {n_out:,}종목 뺌")
+            print(f"  {m}: 제외 규칙(은행·리츠·업종·영구 제외·홍콩 소형) 합계 {n_out:,}종목 뺌")
         if m == "hk":
             # 실적 발표가 아니라 '설명회·컨퍼런스콜 개최 안내'인 공시 — 실제 실적 공시보다 며칠 앞서 와서 같은 분기가 두 날짜에 섰다(11/04 평안보험 10/20·10/28)
             n0 = len(rows)
