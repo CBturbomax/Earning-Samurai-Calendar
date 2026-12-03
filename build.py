@@ -30,7 +30,7 @@ from descriptions import DESC_KO
 from markets import (CAP_STEPS, HK_TYPICAL, HKT, HOLIDAYS, JP_TYPICAL, KST, ETF_TITLE,
                      MARKET_KO, MARKET_ORDER, MARKETS, SECTOR_KO, SEG_KO_CJK,
                      SEG_KO_EN, SEG_KO_FULL, TIMING_KO, US_AMC, US_BMO, US_EDT,
-                     US_EST, US_SECTOR_KO, USD_KRW, holiday_ko, excluded, us_listed_only, JP_NOCAP_KEEP, JP_NOCAP_DROP, US_LISTED_KEEP)
+                     US_EST, US_SECTOR_KO, USD_KRW, holiday_ko, excluded, us_listed_only, JP_NOCAP_KEEP, JP_NOCAP_DROP, US_LISTED_KEEP, blocked, BLOCKED)
 from translit import to_korean
 
 HERE = Path(__file__).parent
@@ -411,7 +411,7 @@ def drop_banks_reits(m, rows):
         ind = INDUSTRIES.get(k, "")
         ind = "" if ind == "-" else ind
         sec = r.get("sector", "") or SECTORS.get(k, "")
-        if excluded(m, r.get("name", ""), sec, ind):
+        if excluded(m, r.get("name", ""), sec, ind) or blocked(m, c):        # blocked = 회원님이 영원히 빼라고 한 회사(markets.BLOCKED)
             bad.add(c)
         # ETF·채권 펀드의 결산단신은 제목에 회계기준(日本基準·IFRS)이 없고 계산 기간(3月21日～9月20日)이 붙는다 — 실측 181건 전부 ETF(11/03)
         t = r.get("title") or ""
@@ -6004,7 +6004,7 @@ def build():
         "rows": packed,
         "nodate": nodate,
         # 빌드가 뺀 종목(은행·리츠·부동산·ETF…). 실시간 이벤트가 새 줄로 되살리지 못하게 화면이 본다(12/1 — 부동산 146A·3261·3475 가 실시간 줄로 떴다).
-        "out": sorted(OUT_KEYS),
+        "out": sorted(OUT_KEYS | BLOCKED),          # BLOCKED = 회원님 영구 제외 — 캘린더에 없어도(DSC) 실시간 줄로 못 되살게
         "notable": notable,
         "groupOrder": {m: DICTS[m].GROUP_ORDER for m in MARKET_ORDER},
         "holidays": {m: {d: holiday_ko(n) for d, n in HOLIDAYS[m].items()}

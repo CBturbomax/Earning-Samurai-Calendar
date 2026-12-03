@@ -146,3 +146,8 @@ MRK·PFE…) · 홍콩 대형 6곳. 그대로 빼는 것 — 미국 413곳 · �
    이제 `disk_loop` 가 6시간마다 10일 넘은 그림·남은 .tmp 를 지우고 「디스크」 줄(남은 양·큰 파일)을 남긴다. 그림 저장이 실패해도 알림은 간다.
    전송량: 빌드가 몇 분마다 받던 /api/segko·segs(하루 630MB)는 ETag — 저장소 사본(data/seg_ko_extra.json·segments_ai.json, 서버 바이트 그대로)
    의 md5 를 If-None-Match 로 보내 같으면 304(`rtget.get_json(have=)`, fresh.yml curl 도). 텔레그램 사진은 첫 방에만 올리고 다음 방은 file_id.
+
+**영원히 빼는 회사 — `markets.BLOCKED`(12/3).** 회원님: "알람이든 어닝사무라이에서든 영원히 없앨 회사도 좀 하자 — 얘네 다 없애 버려."
+랜즈엔드 LE · 제네스코 GCO · DSC 홀딩스 DSC · 캘러리스 CAL. 한 목록이 세 곳을 막는다: 빌드(`drop_banks_reits` — 캘린더·검색·상세창) ·
+화면의 실시간 줄(`D.out` → `OUTSET`) · 서버(`H.skip` 과 `tg_pick` 첫머리 — 가이던스 급상향이어도 안 보낸다). 더할 때는 `'시장:코드'` 를
+넣고 main 에 올린 뒤 `railway` 가지에도 민다(서버가 markets.py 를 읽는다).
