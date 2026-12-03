@@ -309,7 +309,7 @@ class History:
         r = self.row(f"{mkt}:{code}") if mkt == "jp" else None
         if r and r[5] in ("부동산", "전력", "가스", "전기·가스", "은행", "육운", "해운", "창고", "창고·운수"):
             return True
-        return excluded(mkt, name or "", "", self.ind.get(f"{mkt}:{code}", "") or "")
+        return excluded(mkt, name or "", "", self.ind.get(f"{mkt}:{code}", "") or "", key=f"{mkt}:{code}")
 
 
 H = History()
