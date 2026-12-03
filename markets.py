@@ -618,6 +618,22 @@ def extractive(mkt, sector="", industry="", key=""):
     return bool(industry) and bool(_EXTRACT_IND.search(industry) or (mkt == "us" and _BUILD_US.search(industry)))
 
 
+# ── 영원히 안 싣는 회사(회원님이 하나씩 짚은 것) — 사이트(캘린더·검색·상세창)와 텔레그램 알림 둘 다에서 뺀다 ──
+# 더하려면 '시장:코드' 를 이 목록에 넣고 main 에 올린 뒤 railway 가지에도 민다(서버가 이 파일을 읽는다).
+# 12/3 회원님: "알람이든 어닝사무라이에서든 영원히 없앨 회사 — 얘네 다 없애 버려."(신발·의류 소매·중국 중고차 SaaS)
+BLOCKED = {
+    "us:LE",    # 랜즈엔드 — 온라인 의류·신발 소매
+    "us:GCO",   # 제네스코 — Journeys·Schuh 신발 소매 체인
+    "us:DSC",   # DSC 홀딩스 — 중국 중고차 딜러용 SaaS
+    "us:CAL",   # 캘러리스 — 신발 브랜드(샘에델만·내추럴라이저)
+}
+
+
+def blocked(mkt, code):
+    """회원님이 영원히 빼라고 한 회사인가(BLOCKED)."""
+    return f"{mkt}:{code}" in BLOCKED
+
+
 def excluded(mkt, name="", sector="", industry=""):
     """은행·리츠·부동산·도시가스·지역전력·임대업인가. 세부 업종(industry)이 있으면 그것만 보고, 없을 때만 이름을 본다."""
     if mkt == "jp":
@@ -673,7 +689,7 @@ def us_listed_only(here=None):
     have = {r.get("code") for r in cal} | {r.get("code") for r in fpi.get("rows", [])}
     out = []
     for code, v in screen.items():
-        if code in have or not isinstance(v, list) or len(v) < 3:
+        if code in have or not isinstance(v, list) or len(v) < 3 or blocked("us", code):
             continue
         if len(code) == 5 and code[-1] in "WRU":        # 나스닥 다섯 글자 끝 W·R·U = 워런트·권리·유닛
             continue
