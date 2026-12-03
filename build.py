@@ -30,7 +30,7 @@ from descriptions import DESC_KO
 from markets import (CAP_STEPS, HK_TYPICAL, HKT, HOLIDAYS, JP_TYPICAL, KST, ETF_TITLE,
                      MARKET_KO, MARKET_ORDER, MARKETS, SECTOR_KO, SEG_KO_CJK,
                      SEG_KO_EN, SEG_KO_FULL, TIMING_KO, US_AMC, US_BMO, US_EDT,
-                     US_EST, US_SECTOR_KO, USD_KRW, holiday_ko, excluded)
+                     US_EST, US_SECTOR_KO, USD_KRW, holiday_ko, excluded, us_listed_only, JP_NOCAP_KEEP, JP_NOCAP_DROP, US_LISTED_KEEP, blocked, BLOCKED)
 from translit import to_korean
 
 HERE = Path(__file__).parent
@@ -395,6 +395,9 @@ except (ValueError, OSError):
     INDUSTRIES = {}
 
 
+OUT_KEYS = set()      # 뺀 종목(시장:코드) — 화면이 실시간 서버 이벤트로 이 회사들을 되살리지 않게 D.out 으로 싣는다
+
+
 def drop_banks_reits(m, rows):
     """은행·리츠를 뺀다(회원님 지시, 세 시장 공통). 판별은 markets.excluded.
 
@@ -408,12 +411,17 @@ def drop_banks_reits(m, rows):
         ind = INDUSTRIES.get(k, "")
         ind = "" if ind == "-" else ind
         sec = r.get("sector", "") or SECTORS.get(k, "")
-        if excluded(m, r.get("name", ""), sec, ind):
+        if excluded(m, r.get("name", ""), sec, ind) or blocked(m, c):        # blocked = 회원님이 영원히 빼라고 한 회사(markets.BLOCKED)
             bad.add(c)
         # ETF·채권 펀드의 결산단신은 제목에 회계기준(日本基準·IFRS)이 없고 계산 기간(3月21日～9月20日)이 붙는다 — 실측 181건 전부 ETF(11/03)
         t = r.get("title") or ""
         if m == "jp" and re.search(r"[～〜~]", t) and not re.search(r"基準|IFRS|ＩＦＲＳ|四半期|中間", t):
             bad.add(c)
+        # TDnet 줄의 제목이 ETF·ETN·上場投信 이면 회사가 아니다 — 닛케이 줄에는 이 거름이 있었는데(merge_jp_past) TDnet 줄에는 없어
+        # 이름에 표가 없는 15종목이 샜다(12/1 회원님: JGB더블인버스 2251 · 순금신탁 1540 · NY다우 1679 … 실측 15건 전부 ETF·ETN)
+        if m == "jp" and ETF_TITLE.search(t):
+            bad.add(c)
+    OUT_KEYS.update(m + ":" + str(c) for c in bad)
     return [r for r in rows if r.get("code") not in bad], len(bad)
 
 
@@ -637,6 +645,12 @@ def load_fin():
             out[key] = merge_fin(out.get(key), v)
     if FPI_HALF_SKIP[0]:
         print(f"  financials_fpi.json: 분기 회사에 반기·연간 간격 점이라 안 합친 종목 {FPI_HALF_SKIP[0]:,}")
+    for key, v in hand_fin().items():            # 공시 원문에서 손으로 옮긴 분기(앤트로픽 — 상장 서류) · 공식 값이 오면 그쪽이 이긴다
+        cur = out.get(key)
+        got = merge_fin(cur if cur and cur.get("points") else None, v)
+        if cur and cur.get("eps") and not got.get("eps"):
+            got = dict(got, eps=cur["eps"])
+        out[key] = got
     for key, v in jp_old_fin().items():          # 1Q18 부터 — 비어 있는 옛 분기만 메운다(rank 가 가장 낮다)
         out[key] = merge_fin(out.get(key), v)
     for key, v in jp_wiki_fin().items():         # 분기가 아예 끊긴 회사(만다라케 2652) — 손으로 뜬 스냅샷, 빈 분기만
@@ -960,6 +974,31 @@ def jp_old_fin():
     return out
 
 
+def hand_fin():
+    """공시 원문에서 손으로 옮긴 분기 실적(data/financials_hand.json). 회원님 12/2: "앤트로픽 분기 실적, S-1 도 있는데 찾아서라도 넣어 봐."
+    갓 상장한 회사는 10-Q 를 내기 전이라 SEC 회사 재무에 숫자가 없다 — 상장 서류(424B4)의 분기 손익표를 그대로 옮긴다.
+    지어낸 값이 아니라 원문 값이고 출처(doc)를 같이 적는다. rank 가 가장 낮아 SEC·다른 소스가 그 분기를 주면 그쪽이 이긴다."""
+    try:
+        raw = json.loads((HERE / "data" / "financials_hand.json").read_text(encoding="utf-8"))["stocks"]
+    except (OSError, ValueError, KeyError):
+        return {}
+    from datetime import date as _d, timedelta as _td
+    out = {}
+    for key, rec in raw.items():
+        pts = []
+        for en, rev, opi, ni in sorted(rec.get("q", [])):
+            lab = f"{(int(en[5:7]) + 2) // 3}Q{en[2:4]}"
+            pts.append({"label": lab, "q": lab, "end": en, "mid": (_d.fromisoformat(en) - _td(days=45)).isoformat(),
+                        "rev": rev, "opi": opi, "ni": ni})
+        if len(pts) >= 2:
+            out[key] = {"v": 1, "freq": "Q", "cur": rec.get("cur") or "USD", "src": "hand", "points": pts}
+    print(f"  손으로 옮긴 분기 실적(공시 원문): {len(out):,}종목 · {sum(len(v['points']) for v in out.values()):,}분기")
+    return out
+
+
+WIKI_FC_NI = {}       # 종목 -> (결산기 끝, 회사 예상 순이익) — financials_jp_wiki.json 의 fc
+
+
 def jp_wiki_fin():
     """일본 분기 실적 스냅샷(InvestingWiki jp_financials — 결산단신 XBRL). GitHub Actions 에서 못 부르므로(MCP) 손으로 떠
     data/financials_jp_wiki.json 에 둔다. 분기가 통째로 빈 회사만 떠 왔고, rank 가 가장 낮아 있는 값은 안 덮는다.
@@ -972,6 +1011,8 @@ def jp_wiki_fin():
     from datetime import date as _d, timedelta as _td
     out = {}
     for key, rec in raw.items():
+        if (rec.get("fc") or {}).get("ni") is not None:          # 회사 통기 예상의 순이익 — 연간 표(ann_fallback)가 PER 을 낸다
+            WIKI_FC_NI[key] = (rec["fc"].get("end"), rec["fc"]["ni"])
         fys = sorted({(int(p[:4]), int(p[5:p.index("期")])) for p, *_ in rec.get("q", [])})
         bad, prev = set(), None
         for y, m in fys:
@@ -1030,7 +1071,7 @@ def merge_fin(a, b):
     # 예전에는 'sec 이면 뼈대' 하나로만 갈랐는데, 일본은 sec 이 없어서 그 규칙이
     # 아무 일도 안 했다. 그러면 TDnet 이 방금 받아온 새 분기가 stockanalysis 의
     # 헌 줄에 덮여 사라진다.
-    rank = {"sec": 3, "tdnet": 2, "mix": 1, "sa": 1, "yahoo": 0, "tdold": -1, "wiki": -2}
+    rank = {"sec": 3, "tdnet": 2, "mix": 1, "sa": 1, "yahoo": 0, "tdold": -1, "wiki": -2, "hand": -2}
     pa, pb = rank.get(a.get("src"), 0), rank.get(b.get("src"), 0)
     base, extra = (a, b) if len(a.get("points") or []) >= len(b.get("points") or []) else (b, a)
     win = a if pa >= pb else b               # 겹치는 분기를 가져갈 쪽
@@ -2723,10 +2764,9 @@ def write_guide_site():
 # 새로 생긴 부문 이름 — 실시간 서버가 AI 로 옮겨 /api/segko 로 준다(研究開発支援事業 같은 새 이름이 원문으로 남지 않게).
 if RT_URL:
     try:
-        _extra = rtget.get_json(RT_URL + "/api/segko", timeout=15)
-        if isinstance(_extra, dict) and _extra:
-            (HERE / "data" / "seg_ko_extra.json").write_text(json.dumps(_extra, ensure_ascii=False, sort_keys=True),
-                                                            encoding="utf-8")
+        _extra = rtget.get_json(RT_URL + "/api/segko", timeout=15, have=HERE / "data" / "seg_ko_extra.json")
+        if isinstance(_extra, dict) and _extra:                   # 서버가 준 바이트 그대로 둔다 — 다음엔 같으면 304(ETag)
+            (HERE / "data" / "seg_ko_extra.json").write_text(json.dumps(_extra, ensure_ascii=False), encoding="utf-8")
     except Exception as _e:                                       # noqa: BLE001
         print(f"  ! 부문 이름 번역 받기 실패: {_e}")
 try:
@@ -5324,6 +5364,44 @@ except (OSError, ValueError):
 KRW_NOW = float(RATES_NOW.get("KRW") or USD_KRW)
 
 
+JP_NOCAP_REV = 1e11        # 엔 — 최근 1년 매출 1,000억 엔
+
+
+def has_history(key):
+    """실적 시계열이 한 해치 이상 실려 있나 — 분기 넷, 반기 둘. 연간뿐이거나 없으면 아니다(회원님 12/2: 과거 실적 없는 회사는 의미 없다)."""
+    rec = FIN.get(key)
+    if not rec or not rec.get("points"):
+        return False
+    f = pack_fin(rec) or {}
+    n = {"Q": 4, "H": 2}.get(f.get("freq"))
+    return bool(n) and len([p for p in (f.get("points") or []) if len(p) > 1 and p[1]]) >= n
+
+
+def nocap_keep_jp(packed):
+    """시총이 비어 있는 일본 회사 중 규모 필터(1조 원↑ 등)를 통과시킬 회사.
+
+    회원님 12/1: "분류도 안 돼 있고 시총도 실적도 안 뜨는 애들은 뭐냐 — 볼만한 회사 없으면 다 버려라."
+    시총 수집(야후)은 도쿄 코드(.T)만 받아, 나고야·후쿠오카·삿포로 단독 상장과 초소형주 132곳이 시총 없이 남았고
+    '아직 못 받은 큰 회사일 수 있다'(히로세전기 사례)는 규칙 때문에 필터를 그냥 통과해 큰 회사들 사이에 섞였다.
+    지금은 **최근 1년 매출 1,000억 엔 이상**(실적이 실린 회사)이거나 markets.JP_NOCAP_KEEP 에 적힌 회사만 통과시킨다 —
+    시총을 못 받은 큰 회사는 매출로 남는다. 시총을 지어 넣지 않는다. 필터를 끄면 전부 보인다."""
+    keep = set()
+    for k in {p[9] + ":" + p[1] for p in packed if p[9] == "jp" and not p[11]}:
+        if k in JP_NOCAP_DROP:
+            continue
+        if k in JP_NOCAP_KEEP:
+            keep.add(k)
+            continue
+        f = FIN_PK.get(k) or {}
+        pts = [p[1] for p in (f.get("points") or []) if len(p) > 1 and p[1]]
+        n = {"Q": 4, "H": 2}.get(f.get("freq"), 1)
+        # 한 해치(분기 넷·반기 둘)가 다 있어야 한다 — 과거 실적이 없으면 분석을 못 한다(회원님 12/2). 쌓이면 저절로 통과한다.
+        if f.get("freq") in ("Q", "H") and len(pts) >= n and sum(pts[-n:]) >= JP_NOCAP_REV and (f.get("cur") or "JPY") == "JPY":
+            keep.add(k)
+    print(f"  시총 없는 일본 회사 중 규모 필터를 통과시키는 큰 회사: {len(keep):,}곳 — {' '.join(sorted(k[3:] for k in keep))}")
+    return sorted(keep)
+
+
 def audit_gaps(packed, fin, seg):
     """**빈칸·누락을 스스로 찾는다**(회원님 11/01: "내가 일일이 말하지 않아도 빈칸 있는 회사, 3분기 발표했는데 빠진 회사,
     영업이익 빠진 회사, 2018년부터 있는데 못 잡은 회사를 전부 싹 잡아내게"). 빌드마다 data/audit_gaps.json 에 시총 큰 순으로 적고
@@ -5520,8 +5598,14 @@ def ann_fallback(ann, packed, fcst):
             continue
         rev = sum(pts[l][1] for l in labs)
         opi = sum(pts[l][2] for l in labs) if all(pts[l][2] is not None for l in labs) else None
-        ann[k] = {"y": [[prev_end + "-28", rev, opi, None, None, 0],
-                        [G["end"], G["rev"], G.get("opi"), G.get("ni"), None, 1]],
+        # 직전 결산기 순이익 = 네 분기 순이익의 합(넷 다 있을 때만) — 순이익이 없어 PER 이 안 나오던 것(회원님 12/3 노트 5243: "PER 왜 안 넣어 줬나")
+        raw_ni = {p.get("label"): p.get("ni") for p in rec.get("points") or []}
+        ni = sum(raw_ni[l] for l in labs) if all(raw_ni.get(l) is not None for l in labs) else None
+        g_ni = G.get("ni")
+        if g_ni is None and WIKI_FC_NI.get(k, ("",))[0] == G["end"]:
+            g_ni = WIKI_FC_NI[k][1]
+        ann[k] = {"y": [[prev_end + "-28", rev, opi, ni, None, 0],
+                        [G["end"], G["rev"], G.get("opi"), g_ni, None, 1]],
                   "n": [None, None], "m": cap[k] * 1e9 * rate, "e": None, "p": None, "q": [], "b": [],
                   "k": KRW_NOW / rate, "ts": "", "own": 1}
         n += 1
@@ -5719,11 +5803,33 @@ def build():
     # 사업부별 매출은 총매출과 대본 뒤에 싣는다. 두 배로 부푼 종목은 조용히
     # 지우지 않고 몇 종목을 뺐는지 수집 기록에 적는다.
     on_screen = {p[9] + ":" + p[1] for p in packed}
+    # **상장은 했는데 실적 발표일이 아직 없는 미국 회사**(회원님 12/1 — 앤트로픽이 어디에도 없었다). 달력 줄은 만들지 않는다
+    # (없는 발표일을 지어 넣지 않는다). 검색·상세창에만 올리고, 나스닥이 날짜를 주면 평소 길로 들어와 여기서는 빠진다.
+    # 행 모양은 달력 줄과 같되 날짜·분기·시각이 비어 있다. 판별은 markets.us_listed_only.
+    have_us = {p[1] for p in packed if p[9] == "us"}
+    nodate, nodate_skip = [], []
+    for r in us_listed_only():
+        c = r["code"]
+        if c in have_us:
+            continue
+        cur = DICTS["us"].NOTABLE.get(c)
+        # **과거 실적이 없는 회사는 싣지 않는다**(회원님 12/2: "과거 실적이 없는 회사는 의미가 없다, 분석도 못 하고 — 앤트로픽 같은
+        # 중요한 회사 제외"). 분기 넷(반기 둘) 이상 실렸거나 주목종목(NOTABLE)일 때만. 수집은 계속하므로 실적이 쌓이면 저절로 뜬다.
+        if not cur and c not in US_LISTED_KEEP and not has_history("us:" + c):
+            nodate_skip.append(c)
+            continue
+        ko = cur[0] if cur else getattr(DICTS["us"], "NAMES", {}).get(c, "") or (NAMES_AI.get("us:" + c) or [""])[0]
+        sec = r["sector"] or SECTORS.get("us:" + c, "")
+        nodate.append(["", c, ko or r["name"], "", "", US_SECTOR_KO.get(sec, sec), "", r["name"], 2, "us", "", r["cap"], "", "", 0])
+    on_screen |= {"us:" + p[1] for p in nodate}
+    print(f"  상장은 했는데 실적 발표일이 없는 미국 회사(검색·상세창에만): {len(nodate):,}곳"
+          + (" — " + " ".join(p[1] for p in nodate[:12]) if nodate else "")
+          + f" · 과거 실적이 없어 안 실은 곳 {len(nodate_skip):,}" + (" — " + " ".join(nodate_skip[:20]) if nodate_skip else ""))
     global FIN_PK
     FIN_PK = {s: pack_fin(rec) for s, rec in FIN.items()
               if (rec.get("points") or rec.get("eps")) and s in on_screen}
     names_of = {}
-    for p in packed:
+    for p in packed + nodate:
         names_of.setdefault(p[9] + ":" + p[1], set()).update([p[2], p[7]])
     seg, tossed = {}, []
     for s, rec in SEG.items():
@@ -5771,7 +5877,7 @@ def build():
     # 안 먹는다(10/30). 빌드는 바퀴마다 새 코드로 돈다. 못 받으면 저장소에 있던 것을 쓴다.
     if RT_URL:
         try:
-            got = rtget.get_json(RT_URL.rstrip("/") + "/api/segs", timeout=15)
+            got = rtget.get_json(RT_URL.rstrip("/") + "/api/segs", timeout=15, have=HERE / "data" / "segments_ai.json")
             if isinstance(got, dict) and got:
                 (HERE / "data" / "segments_ai.json").write_text(json.dumps(got, ensure_ascii=False), encoding="utf-8")
         except Exception as e:                                    # noqa: BLE001
@@ -5896,6 +6002,9 @@ def build():
 
     payload = {
         "rows": packed,
+        "nodate": nodate,
+        # 빌드가 뺀 종목(은행·리츠·부동산·ETF…). 실시간 이벤트가 새 줄로 되살리지 못하게 화면이 본다(12/1 — 부동산 146A·3261·3475 가 실시간 줄로 떴다).
+        "out": sorted(OUT_KEYS | BLOCKED),          # BLOCKED = 회원님 영구 제외 — 캘린더에 없어도(DSC) 실시간 줄로 못 되살게
         "notable": notable,
         "groupOrder": {m: DICTS[m].GROUP_ORDER for m in MARKET_ORDER},
         "holidays": {m: {d: holiday_ko(n) for d, n in HOLIDAYS[m].items()}
@@ -5927,6 +6036,8 @@ def build():
         # 거기엔 히로세전기(8,828억엔) 같은 회사가 섞여 있다 — 지우면 안 된다.
         # (수집률로 갈랐다면 일본 97.6%·홍콩 99.2%라 오히려 그쪽이 지워졌을 것이다.)
         "capInline": [m for m in MARKET_ORDER if MARKETS[m].get("cap")],
+        # 시총을 못 받은 일본 회사 가운데 규모 필터를 그대로 통과시킬 회사(큰 회사) — nocap_keep_jp.
+        "capKeep": nocap_keep_jp(packed),
         # 실적 수치. 캘린더에 실린 종목 것만, 그중에서도 알맹이가 있는 것만
         # 싣는다. 수집 쪽에는 '두드려 봤지만 자료가 없더라'는 표시만 남은 기록도
         # 있는데(v/ts/none), 그건 다음에 또 두드릴지 정하는 데만 쓰고 화면에는
@@ -5940,7 +6051,7 @@ def build():
         # 화면에서 안 쓰므로 빼고, 자료 파일에는 그대로 남겨 둔다.
         # 상세창 연간 표. 위의 "fcst"(회사 통기 예상)와 이름이 겹쳐 그걸 덮어쓰고
         # 있었다 — 따로 "ann" 으로 싣는다.
-        "ann": ann_fallback(pack_fcst(packed), packed, fcst),
+        "ann": ann_fallback(pack_fcst(packed + nodate), packed + nodate, fcst),
         # 실적 8-K 가 잡힌 미국 종목 — 나스닥 EPS 를 기다리지 않고 ✓ 를 단다.
         "live": {s: [v["date"], v.get("url", "")] for s, v in LIVE.items() if v.get("acc")},
         # 실시간 서버(Railway) 주소 — realtime/URL. 있으면 화면이 거기서 새 실적을 직접 받는다.
@@ -6077,7 +6188,7 @@ setTimeout(() => {
     }).catch(() => {});
 }, 800);
 </script>
-<title>Earning Samurai — 글로벌 실적발표 캘린더</title>
+<title>Earning Samurai</title>
 <!-- 대표 아이콘. 그림 파일을 따로 두지 않고 SVG 를 그대로 심는다.
      제목 옆 로고와 **같은 곳(build.py 의 LOGO_SVG)** 에서 온다. -->
 <!-- rel 을 둘로 나누지 않고 한 줄에 적는다. 그림을 그대로 심으므로 link 를
@@ -6207,6 +6318,27 @@ __FLAGCSS__
 .mnscrollhint { color:#b4c9e5; font-size:14px; margin:0 0 12px; }
 .mnnews { display:flex; align-items:center; gap:6px 12px; flex-wrap:wrap; border:1px solid #33465f; border-left:3px solid #e8b04a; border-radius:8px; background:#101b2a; padding:7px 12px; margin:0 0 14px; font-size:13px; color:#b1c3d9; }
 .mnnews > b { color:#e8b04a; white-space:nowrap; }
+/* 월매출 모멘텀 — YoY 가 세게 지속되거나 가속하는 회사(회원님 11/29). 금융 단말기처럼 차분하게:
+   이모지·색 태그 없이 줄마다 [회사 · 한 줄 근거] [6개월 막대] [최신 YoY]. 첫 판이 "AI 냄새 난다"고 해서 다시 그렸다. */
+.mnhot { margin:0 0 18px; border:1px solid var(--line); border-left:4px solid var(--a3); border-radius:10px; background:var(--panel); overflow:hidden; }
+.mnhot-h { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 14px; padding:10px 16px 9px; border-bottom:1px solid var(--line); }
+.mnhot-h b { font-size:17px; font-weight:800; color:var(--fg); }
+.mnhot-h .c { font-size:14px; color:var(--mute); font-variant-numeric:tabular-nums; }
+.mnhot-h .c em { font-style:normal; color:var(--a3); font-weight:800; }
+.mnhot-h .r { margin-left:auto; font-size:12.5px; color:var(--mute); }
+.mnhot-g { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); margin:0 -1px -1px 0; }
+.mnhot-r { display:grid; grid-template-columns:150px minmax(0, 1fr) 58px; align-items:center; gap:12px; padding:7px 16px;
+  background:none; border:0; border-right:1px solid var(--line); border-bottom:1px solid var(--line);
+  text-align:left; font:inherit; color:var(--fg); cursor:pointer; }
+.mnhot-r:hover { background:rgba(255,176,32,.06); }
+.mnhot-r .nm { min-width:0; line-height:1.25; }
+.mnhot-r .n { display:block; font-size:15.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.mnhot-r .s { display:block; font-size:12px; color:var(--mute); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.mnhot-r .s i { font-style:normal; font-weight:700; color:var(--a3); margin-left:6px; }
+.mnhot-r svg { display:block; width:100%; max-width:220px; height:auto; justify-self:center; }
+.mnhot-r svg text { font-family:inherit; font-variant-numeric:tabular-nums; }
+.mnhot-r .v { text-align:right; font-size:17px; font-weight:800; font-variant-numeric:tabular-nums; color:var(--a1); }
+.mnhot-r .v.dn { color:var(--ok); }
 .mnnews button { background:none; border:0; padding:0; font:inherit; color:#dce7f5; cursor:pointer; white-space:nowrap; }
 .mnnews button:hover { text-decoration:underline; }
 .mnnews .mnnewsd { color:#8ea3bd; margin-right:4px; }
@@ -6864,6 +6996,51 @@ svg.bars rect.b:hover { fill:var(--a3); }
 .md dd { margin:0; }
 .md .mact { margin-top:18px; padding-top:14px; border-top:1px solid var(--line); display:flex; gap:10px; flex-wrap:wrap; }
 
+/* ── 폰 모드(body.ph, 회원님 11/28 docs/intent/phone-search.md) ─────────────
+   화면은 폰에서도 1440 으로 그린다(위 '폰에서도 PC 화면 그대로'). 그 위에 돋보기·검색·상세창만
+   폰 크기로 띄운다 — zoom 으로 키워 '보이는 화면'(visualViewport) 한 장에 맞춘다. 값은 phFit() 이 잰다.
+   **transform:scale 은 쓰지 말 것** — 사파리는 작게 그린 그림을 늘려 붙여 흐려진다(11/29 회원님 캡처).
+   zoom 만 쓰면 사파리의 글자 자동 키우기(text-size-adjust)가 덩어리마다 제멋대로 키워 깨알·큰 글씨가 섞였다(11/29) —
+   폰 층이 열려 있는 동안 html 에 phopen 을 달아 화면 전체의 자동 키우기를 끈다(층 안만 끄면 사파리가 안 듣는다).
+   --phz 배율 · --phx/--phy/--phvw/--phvh 보이는 화면의 자리(CSS px) · --phw/--phh 폰 크기 안쪽 폭·높이 */
+.phlayer { display:none; }
+html.phopen, html.phopen body, body.ph .phlayer, body.ph .mdback { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+body.ph .phlayer { display:flex; position:fixed; inset:auto; left:var(--phx); top:var(--phy);
+  width:var(--phvw); height:var(--phvh); pointer-events:none; z-index:45;
+  align-items:flex-start; justify-content:flex-start; }
+body.ph .phlayer.phfabl { align-items:flex-end; justify-content:flex-end; }
+body.ph .phlayer > * { pointer-events:auto; flex:none; zoom:var(--phz); }
+body.ph .phlayer.phfabl > * { margin:0 18px 22px 0; }
+.phfab { width:60px; height:60px; border-radius:50%; border:1px solid var(--line);
+  background:var(--panel); color:var(--fg); font-size:28px; box-shadow:0 4px 16px rgba(0,0,0,.5); cursor:pointer; }
+body.ph .phlayer.phfind { z-index:55; }
+body.ph .phlayer.phfind[hidden], .phlayer[hidden] { display:none; }
+.phpanel { width:var(--phw); height:var(--phh); background:var(--bg); display:flex; flex-direction:column;
+  box-sizing:border-box; padding:14px 14px 0; }
+.phbar { display:flex; gap:8px; align-items:center; }
+.phbar input { flex:1; min-width:0; font-size:18px; padding:12px 14px; border-radius:10px;
+  border:1px solid var(--line); background:var(--panel); color:var(--fg); }
+.phbar button, .phx { font-size:16px; padding:10px 14px; border-radius:10px; border:1px solid var(--line);
+  background:var(--panel); color:var(--fg); }
+.phres { flex:1; overflow-y:auto; margin-top:10px; -webkit-overflow-scrolling:touch; }
+.phres .fqi { display:flex; flex-wrap:wrap; gap:4px 8px; align-items:baseline; padding:14px 6px;
+  border-bottom:1px solid var(--line); font-size:17px; }
+.phres .fqc, .phres .fqd { font-size:14px; color:var(--mute); }
+.phres .fqnone { padding:18px 6px; color:var(--mute); font-size:15px; }
+.phx { display:none; }
+body.ph .mdback { inset:auto; left:var(--phx); top:var(--phy); width:var(--phvw); height:var(--phvh);
+  padding:0; align-items:flex-start; justify-content:flex-start; }
+body.ph .md { zoom:var(--phz); flex:none; width:var(--phw); height:var(--phh);
+  max-width:none; max-height:none; border-radius:0; border:0; padding:12px 14px 40px; box-sizing:border-box;
+  -webkit-overflow-scrolling:touch; }
+body.ph .md .phx { display:block; position:sticky; top:0; float:right; z-index:2; margin:0 0 6px 8px; }
+body.ph .md .mt { font-size:22px; }
+/* 그래프·표는 폰 폭에 딱 맞춰 한눈에(텔레그램 그림처럼) — 옆으로 밀지 않는다(회원님 11/28 "한눈에 보고 싶다"). */
+body.ph .md #mdFin svg { min-width:0 !important; max-width:100% !important; width:100% !important; height:auto; }
+body.ph .md .finbox, body.ph .md .chartbox { overflow:visible; }
+/* 그래프 안 글씨는 phFitWide 가 1.5배로 키운다(글자마다 크기가 박혀 있어 CSS 로는 안 덮인다). */
+body.ph .md .ms { font-size:15px; }
+
 /* ── 방금 발표(오른쪽 위 피드) ─────────────────────────────────
    실제 공시 시각이 있는 줄(시각정확도 1: 미국 8-K 접수 · 일본 TDnet · 홍콩
    HKEXnews)만 싣는다 — 「경」으로 어림한 시각을 '방금'이라 부르면 거짓말이다.
@@ -6925,9 +7102,9 @@ svg.bars rect.b:hover { fill:var(--a3); }
 
 <nav class="samurai-nav" aria-label="어닝사무라이 메뉴">
   <a href="./" aria-current="page">실적 캘린더</a>
+  <a href="#mnMeta">일본 월매출</a>
   <a href="#bdMeta">시장 현황판</a>
   <a href="#scrMeta">실적 스크리너</a>
-  <a href="#mnMeta">일본 월매출</a>
   <a href="japan-exports/">일본 수출</a>
   <a href="us-trade/#export">미국 수출</a>
   <a href="us-trade/#import">미국 수입</a>
@@ -6964,25 +7141,7 @@ svg.bars rect.b:hover { fill:var(--a3); }
 <div class="tools">
 </div>
 
-<h2><span class="n">2</span>🧭 시장 현황판 <span class="meta" id="bdMeta"></span></h2>
-<div class="board" id="board"></div>
-
-<h2><span class="n">3</span>📈 실적 스크리너 <span class="meta" id="scrMeta"></span></h2>
-<div class="tools scrtools">
-  <span class="scrpre" id="scrPre"></span>
-  <select id="scrMkt"><option value="">미국·일본·홍콩</option><option value="us">미국</option><option value="jp">일본</option><option value="hk">홍콩</option></select>
-  <select id="scrCap">
-    <option value="0">시총 가리지 않기</option><option value="0.5" selected>5,000억원 이상</option>
-    <option value="1">1조원 이상</option><option value="3">3조원 이상</option><option value="10">10조원 이상</option>
-  </select>
-  <label class="chk"><input type="checkbox" id="scrSec">업종별로 묶기</label>
-  <label class="chk" title="전년 기저가 낮아 성장률이 부풀려진 종목을 뺍니다"><input type="checkbox" id="scrBase">YoY +200%↑ 제외</label>
-  <label class="chk" title="최근 1년 안에 큰 인수로 매출이 뛴 회사(미국, SEC 확인)를 뺍니다"><input type="checkbox" id="scrAcq">인수 효과 빼기</label>
-  <details class="scrsecs" id="scrSecs"><summary id="scrSecSum">업종 고르기</summary><div id="scrSecList"></div></details>
-</div>
-<div class="scrwrap" id="scr"></div>
-
-<h2><span class="n">4</span>🇯🇵 일본 월매출 <span class="meta" id="mnMeta"></span></h2>
+<h2><span class="n">2</span>🇯🇵 일본 월매출 <span class="meta" id="mnMeta"></span></h2>
 <div class="tools">
   <input type="search" id="mnQ" placeholder="회사·코드 검색 — 뷰셀 / 7685 / 라운드원" autocomplete="off">
   <select id="mnCap">
@@ -7001,6 +7160,24 @@ svg.bars rect.b:hover { fill:var(--a3); }
 </div>
 <div id="mnList"></div>
 
+<h2><span class="n">3</span>🧭 시장 현황판 <span class="meta" id="bdMeta"></span></h2>
+<div class="board" id="board"></div>
+
+<h2><span class="n">4</span>📈 실적 스크리너 <span class="meta" id="scrMeta"></span></h2>
+<div class="tools scrtools">
+  <span class="scrpre" id="scrPre"></span>
+  <select id="scrMkt"><option value="">미국·일본·홍콩</option><option value="us">미국</option><option value="jp">일본</option><option value="hk">홍콩</option></select>
+  <select id="scrCap">
+    <option value="0">시총 가리지 않기</option><option value="0.5" selected>5,000억원 이상</option>
+    <option value="1">1조원 이상</option><option value="3">3조원 이상</option><option value="10">10조원 이상</option>
+  </select>
+  <label class="chk"><input type="checkbox" id="scrSec">업종별로 묶기</label>
+  <label class="chk" title="전년 기저가 낮아 성장률이 부풀려진 종목을 뺍니다"><input type="checkbox" id="scrBase">YoY +200%↑ 제외</label>
+  <label class="chk" title="최근 1년 안에 큰 인수로 매출이 뛴 회사(미국, SEC 확인)를 뺍니다"><input type="checkbox" id="scrAcq">인수 효과 빼기</label>
+  <details class="scrsecs" id="scrSecs"><summary id="scrSecSum">업종 고르기</summary><div id="scrSecList"></div></details>
+</div>
+<div class="scrwrap" id="scr"></div>
+
 <h2><span class="n">5</span>테마별 주요 종목 실적발표일 <span class="meta" id="gMeta"></span></h2>
 <div id="groups"></div>
 
@@ -7008,53 +7185,12 @@ svg.bars rect.b:hover { fill:var(--a3); }
 <div class="chartbox" id="dailyChartScroll" tabindex="0" role="region" aria-label="일자별 발표 건수, 좌우로 스크롤"><svg class="bars" id="bars" viewBox="0 0 360 280"
      preserveAspectRatio="xMinYMid meet" role="img" aria-label="날짜별 발표 건수 막대 차트"></svg></div>
 
-<h2><span class="n">7</span>전체 종목 표</h2>
-<div class="tools">
-  <input type="search" id="q" placeholder="한글·원문·영문·코드 검색 — 엔비디아 / NVDA / 소니 / ソニー / 텐센트 / 00700" autocomplete="off">
-  <select id="fSector"><option value="">전체 업종</option></select>
-  <select id="fMarket"><option value="">전체 거래소</option></select>
-  <select id="fKind"><option value="">전체 분기</option></select>
-  <label class="chk"><input type="checkbox" id="tBig">주목종목만</label>
-  <label class="chk"><input type="checkbox" id="tFuture">오늘 이후만</label>
-  <span class="count" id="tCnt"></span>
-</div>
-<div class="scroll">
-  <table id="tAll">
-    <thead><tr>
-      <th data-k="0">발표일<span class="ar">▾</span></th>
-      <th data-k="9">시장<span class="ar">▾</span></th>
-      <th data-k="1">코드<span class="ar">▾</span></th>
-      <th data-k="2">회사명<span class="ar">▾</span></th>
-      <th data-k="7">원문<span class="ar">▾</span></th>
-      <th data-k="10">시각<span class="ar">▾</span></th>
-      <th data-k="4">분기<span class="ar">▾</span></th>
-      <th data-k="3">결산기<span class="ar">▾</span></th>
-      <th data-k="5">업종<span class="ar">▾</span></th>
-      <th data-k="6">거래소<span class="ar">▾</span></th>
-    </tr></thead>
-    <tbody id="tBody"></tbody>
-  </table>
-</div>
-
-<div class="foot">
-  <span id="srcLink"></span>
-  __TLNOTE__ 일본 지명·인명 한자는 훈독이라(小田原=오다와라) 기계 변환이 틀릴 수 있습니다.
-  점선이 그어진 이름이 기계 변환분이고, 마우스를 올리면 원문이 뜹니다.
-  캘린더의 <b>원문 보기</b> 체크로 통째로 바꿔 볼 수도 있습니다.<br>
-  발표일은 예정일이며 회사 사정으로 바뀔 수 있습니다.
-  발표 시각은 <b>미국만</b> 원본에 있습니다(장전 BMO / 장후 AMC).
-  일본은 대부분 장 마감 후 15시 전후, 홍콩은 이사회 당일 장 마감 후 공시입니다.<br>
-  날짜는 각 시장의 <b>현지 날짜</b>입니다. 미국 장후 발표는 한국 시각으로 다음 날 새벽이 됩니다.<br>
-  <span class="fl fl-hk" role="img" aria-label="홍콩"></span> 홍콩만 성격이 다릅니다. 미국·일본은 회사가 미리 신고한 <b>발표 예정일</b>이지만,
-  홍콩은 그 제도가 약하고 거래소가 내던 이사회 캘린더도 없어져서
-  <b>이미 공시된 실적</b>을 모읍니다. 즉 홍콩 탭에는 앞으로의 예정이 아니라
-  지나간 발표가 실립니다.<br>
-  <span id="gapNote"></span>
-</div>
+<!-- 7 전체 종목 표 · 맨 아래 출처·설명 글은 지웠다(회원님 11/29 "이런 거 다 없애버려"). 그리는 코드는 요소가 없으면 그냥 넘어간다. -->
 </div>
 
 <div class="mdback" id="mdBack" hidden>
   <div class="md" role="dialog" aria-modal="true">
+    <button class="phx" id="mdX" aria-label="닫기">✕ 닫기</button>
     <p class="mt" id="mdTitle"></p>
     <p class="ms" id="mdSub"></p>
     <dl id="mdList"></dl>
@@ -7064,6 +7200,17 @@ svg.bars rect.b:hover { fill:var(--a3); }
       <a class="btn" id="mdLink2" target="_blank" rel="noopener">공시</a>
       <button class="btn" id="mdClose">닫기 (ESC)</button>
     </div>
+  </div>
+</div>
+<div class="phlayer phfabl" id="phFabL"><button class="phfab" id="phFab" aria-label="종목 검색">🔎</button></div>
+<div class="phlayer phfind" id="phFindL" hidden>
+  <div class="phpanel">
+    <div class="phbar">
+      <input type="search" id="phq" autocomplete="off" spellcheck="false" enterkeyhint="search"
+             placeholder="엔비디아 / NVDA / 소니 / 6758 / 텐센트">
+      <button id="phqX">닫기</button>
+    </div>
+    <div class="phres" id="phRes"></div>
   </div>
 </div>
 
@@ -7079,6 +7226,9 @@ svg.bars rect.b:hover { fill:var(--a3); }
    ══════════════════════════════════════════════════════════════ */
 const D = JSON.parse(document.getElementById('payload').textContent);
 const ROWS = D.rows, NOTE = D.notable;
+/* 상장은 했는데 실적 발표일이 아직 없는 회사(회원님 12/1) — 달력에는 없고 검색·상세창에만 있다. 날짜 칸이 비어 있다. */
+const NODATE = D.nodate || [];
+const OUTSET = new Set(D.out || []);
 const MKTS = D.markets, MKT = Object.fromEntries(MKTS.map(m => [m.id, m]));
 /* 국기. **이모지가 아니라 그림이다** — 윈도우 기본 폰트는 국기 이모지를 못
    그려서 🇺🇸 가 그냥 'US' 라는 글자로 뜬다(맥에서는 국기로 보이니 만든 쪽은
@@ -7090,6 +7240,7 @@ const LIVE = MKTS.filter(m => m.has).map(m => m.id);
 const DOW = ['월','화','수','목','금','토','일'];
 
 const keyOf = r => r[9] + ':' + r[1];
+const rowOfKey = k => ROWS.find(x => keyOf(x) === k) || NODATE.find(x => keyOf(x) === k);
 const noteOf = r => NOTE[keyOf(r)];
 
 /* ── 한국 시간 ────────────────────────────────────────────────
@@ -7302,8 +7453,11 @@ const capMin = () => +capSel.value || 0;
    받아 붙이는 거라 비어 있으면 '아직 못 받았다'는 뜻이다.
    수집률로 가르면 안 된다 — 일본 97.6%·홍콩 99.2%, 미국 85.7% 이라 거꾸로 된다. */
 const CAP_INLINE = new Set(D.capInline || []);
+/* 일본은 시총을 못 받은 회사 132곳이 거의 다 지방 거래소(나고야·후쿠오카·삿포로) 소형주였다(회원님 12/1: "볼만한 회사 없으면 다 버려라").
+   매출 1,000억 엔 이상이거나 손으로 적어 둔 회사(D.capKeep)만 통과시킨다. 홍콩은 예전 그대로. */
+const CAP_KEEP = new Set(D.capKeep || []);
 const passCap = r => !capMin() ||
-      (r[11] ? r[11] >= capMin() : !CAP_INLINE.has(r[9]));
+      (r[11] ? r[11] >= capMin() : !CAP_INLINE.has(r[9]) && (r[9] !== 'jp' || CAP_KEEP.has(r[9] + ':' + r[1])));
 
 /* 발표 시각 배지. 미국만 값이 있다. */
 function timeTag(r) {
@@ -7848,6 +8002,62 @@ function mnHeatReason(code, period) {
   const row = (n.m || []).find(r => r[0] === period);
   return row && row[1] != null ? '매출액은 있으나 전년동월비 미수집' : '이 달의 전년동월비 미수집';
 }
+/* 🔥 달리는 회사(회원님 11/29) — 최근 3개월 YoY 가 모두 +15% 이상(지속)이거나,
+   최근 3개월 평균이 +5% 이상이면서 그 앞 3개월 평균보다 5%p 넘게 높고 최신 달이 플러스(가속) —
+   마이너스에서 겨우 0 이 된 회사(오쇼푸드 -6→0)까지 '가속'에 들던 것을 뺐다.
+   최신 달이 최근 3개월 안이고 6개월이 끊김 없이 있는 회사만 — 오래된 숫자로 달린다고 하지 않는다. 시총 큰 순. */
+const HOT_KEEP = 15, HOT_ACC = 5, HOT_ACC_MIN = 5;
+function mnHot(list, months) {
+  const hits = [];
+  for (const x of list) {
+    const ks = [...x.series.keys()].filter(p => mnHeatValue(x.series.get(p)) !== null).sort();
+    if (ks.length < 3) continue;
+    const last = ks[ks.length - 1];
+    if (last < months[months.length - 3]) continue;               // 최근 석 달 안에 낸 회사만
+    const L = MN_KEY(last), seq = [];
+    for (let k = L - 5; k <= L; k++) seq.push(mnHeatValue(x.series.get(mnPeriod(k))));
+    const l3 = seq.slice(3), p3 = seq.slice(0, 3);
+    if (l3.some(v => v === null)) continue;
+    const avg = a => a.reduce((n, v) => n + v, 0) / a.length;
+    const keep = l3.every(v => v >= HOT_KEEP);
+    const acc = !p3.some(v => v === null) && avg(l3) >= HOT_ACC_MIN && avg(l3) - avg(p3) >= HOT_ACC && l3[2] > 0;
+    if (keep || acc) hits.push({ x, seq, keep, acc, L });
+  }
+  if (!hits.length) return '';
+  hits.sort((a, b) => b.x.cap - a.x.cap);
+  const fmt = v => (v > 0 ? '+' : '') + Math.round(v);
+  // 6개월 막대 + 막대마다 YoY 숫자와 달(회원님 11/29: "몇 개월째보다 막대마다 +15% +7%"). 최신 달만 진하게.
+  // 마이너스가 있으면 0 선을 가운데에, 없으면 바닥에.
+  const spark = (seq, L) => {
+    const W = 200, BH = 14, H = 33, cw = W / 6, bw = 14;   // 화면 폭과 거의 1:1 — 숫자가 찌그러지지 않게
+    const top = Math.max(10, ...seq.map(v => Math.abs(v || 0)));
+    const neg = seq.some(v => v !== null && v < 0);
+    const mid = neg ? BH / 2 : BH, sc = ((neg ? BH / 2 : BH) - 1) / top;
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">' +
+      seq.map((v, i) => {
+        const cx = cw * i + cw / 2, on = i === 5;
+        const tip = '<title>' + mnPeriod(L - 5 + i) + ' ' + (v === null ? '—' : fmt(v) + '%') + '</title>';
+        if (v === null) return '<text x="' + cx.toFixed(1) + '" y="' + (H - 3) + '" text-anchor="middle" font-size="12" fill="#5c6b78">—' + tip + '</text>';
+        const h = Math.max(1.5, Math.abs(v) * sc);
+        return '<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + (v >= 0 ? mid - h : mid).toFixed(1) + '" width="' + bw + '" height="' + h.toFixed(1) +
+          '" rx="1.5" fill="' + (v >= 0 ? '#F0435A' : '#7FD1A4') + '" opacity="' + (on ? .95 : .38) + '">' + tip + '</rect>' +
+          '<text x="' + cx.toFixed(1) + '" y="' + (H - 3) + '" text-anchor="middle" font-size="13" font-weight="' + (on ? 700 : 500) +
+          '" fill="' + (v >= 0 ? (on ? '#ff6b7d' : '#b98b92') : (on ? '#7FD1A4' : '#86a89a')) + '">' + fmt(v) + '</text>';   // % 는 머리말에
+      }).join('') + '</svg>';
+  };
+  const nKeep = hits.filter(h => h.keep).length, nAcc = hits.filter(h => h.acc && !h.keep).length;
+  return '<div class="mnhot"><div class="mnhot-h"><b>월매출 모멘텀</b>' +
+    '<span class="c"><em>' + hits.length + '</em>개사 · 강세 지속 ' + nKeep + ' · 가속 ' + nAcc + '</span>' +
+    '<span class="r">강세 지속: 3개월 연속 YoY +' + HOT_KEEP + '% 이상 · 가속: 최근 3개월 평균 +' + HOT_ACC_MIN + '% 이상, 직전 3개월보다 ' + HOT_ACC + '%p↑ · 막대·숫자는 최근 6개월 YoY(%)</span></div>' +
+    '<div class="mnhot-g">' + hits.map(h => {
+      const s6 = h.seq, last = s6[5];
+      const tag = h.keep ? '강세 지속' : '가속';
+      const tip = h.x.ko + ' (' + h.x.code + ') · 최근 6개월 YoY ' + s6.map(v => v === null ? '—' : fmt(v) + '%').join(' / ');
+      return '<button class="mnhot-r" data-mcode="' + esc(h.x.code) + '" title="' + esc(tip) + '">' +
+        '<span class="nm"><span class="n">' + esc(h.x.ko) + '</span><span class="s">' + esc(h.x.code) + '<i>' + tag + '</i></span></span>' +
+        spark(s6, h.L) + '<span class="v' + (last < 0 ? ' dn' : '') + '">' + fmt(last) + '%</span></button>';
+    }).join('') + '</div></div>';
+}
 /* 최근 업데이트 알리미 — 공식 발표일이 확인된 줄만, 최신 5건. 필터와 무관하게
    '방금 누가 냈나'를 보여 준다. 발표일 모르는 줄은 순서를 못 매기므로 뺀다. */
 function mnRecentNews(byCode) {
@@ -7924,6 +8134,7 @@ function renderMonthly() {
     '개 수치</b> · 기간 완전 수집 <b>' + full + '사</b></span>' +
     '<span><span class="mnup">■ 매출 증가</span>　<span class="mndown">■ 매출 감소</span>　빈칸 클릭: 수집 상태</span></div>';
   html += mnRecentNews(byCode);
+  html += mnHot(list, months);
   if (!list.length) { host.innerHTML = html + '<div class="mnempty">조건에 맞는 월매출 종목이 없습니다.</div>'; return; }
   if (mnView === 'audit') {
     html += '<div class="mnboard"><table class="mnaudit"><thead><tr><th>기업</th><th>수집 개월</th><th>비교 기준</th><th>수치 출처</th><th>미수집 월</th><th>최근 원자료</th></tr></thead><tbody>';
@@ -8186,6 +8397,7 @@ function renderBars() {
 /* ── 전체 표 ──────────────────────────────────────────────── */
 let sortKey = 0, sortDir = 1;
 function renderTable() {
+  if (!document.getElementById('tBody')) return;          // 전체 종목 표는 지웠다(11/29)
   const q = document.getElementById('q').value.trim().toLowerCase();
   const fs = document.getElementById('fSector').value;
   const fm = document.getElementById('fMarket').value;
@@ -8291,14 +8503,13 @@ function coLoad(k) {
       g.points.sort((a, b) => qkey(a[0]) - qkey(b[0]));
     }
     if (ch && mdKey === k) {
-      const r = ROWS.find(x => keyOf(x) === k);
+      const r = rowOfKey(k);
       if (r) openModal(k, r[0]);
     }
   }).catch(() => { CO[k] = 0; });
 }
 function openModal(k, dt) {
-  const r = (byDate.get(dt) || []).find(x => keyOf(x) === k) ||
-            ROWS.find(x => keyOf(x) === k);
+  const r = (byDate.get(dt) || []).find(x => keyOf(x) === k) || rowOfKey(k);
   if (!r) return;
   mdKey = k;
   try { coLoad(k); } catch (e) {}
@@ -8310,6 +8521,7 @@ function openModal(k, dt) {
   const dd = Math.round((parse(r[0]) - parse(D.today)) / 86400000);
   const dn = doneInfo(r);
   document.getElementById('mdList').innerHTML =      // 발표일·분기·테마 줄은 뺐다(회원님 11/03)
+    (!r[0] ? '<dt>실적 발표일</dt><dd>아직 잡히지 않음 <span class="dim">(실적 캘린더에 날짜가 없는 회사 — 갓 상장했거나 일정을 못 받은 회사)</span></dd>' : '') +
     (r[10] ? '<dt>발표 시각</dt><dd>' + esc(r[10]) +
              (r[10] === '장전' ? ' (Before Open)' : r[10] === '장중' ? ' (Market Hours)' : ' (After Close)') +
              (r[13] ? ' · 한국 ' + esc(r[12].slice(5).replace('-', '/')) + ' ' + r[13] + (r[14] === 2 ? ' (회사 예정 시각)' : r[14] ? ' (실제 공시 시각)' : '경') : '') + '</dd>' : '') +
@@ -8323,6 +8535,10 @@ function openModal(k, dt) {
   document.getElementById('mdFin').innerHTML =
     finBlock(m, code) + (m === 'jp' ? monthlyBlock(code) : '');
   document.getElementById('mdBack').hidden = false;
+  // 새 회사는 늘 맨 위에서 — 앞 회사를 내려 보던 자리에서 시작하던 것(회원님 11/29). 그림이 늦게 차도 한 번 더.
+  const mdEl = document.querySelector('#mdBack .md');
+  mdEl.scrollTop = 0;
+  requestAnimationFrame(() => { mdEl.scrollTop = 0; });
 }
 
 /* ── 실적 시계열 ──────────────────────────────────────────────
@@ -8454,7 +8670,7 @@ function fcstTable(m, code) {
   const ym = d => d ? d.slice(2, 4) + '.' + d.slice(5, 7) : '';
   // 시가총액 — 원화로 옮겨 1조 원 밑은 「억 원」, 위는 「조 원」(회원님 10/29: 오른쪽 위, 잘 보이게).
   // 실시간이 없으면 상세창 위와 **같은 시총**(캘린더 줄의 것, 그날 환율)을 쓴다 — 두 곳이 다른 숫자를 말하지 않게.
-  const rowCap = (ROWS.find(x => keyOf(x) === m + ':' + code) || [])[11];
+  const rowCap = (rowOfKey(m + ':' + code) || [])[11];
   const capW = LV ? LV.krw : rowCap ? rowCap * 1e9 * D.usdKrw : F.m * F.k;
   const capTxt = !capW ? '' : capW >= 1e12
     ? (capW / 1e12).toFixed(capW >= 1e14 ? 0 : 1).replace(/\.0$/, '') + '조 원'
@@ -9561,6 +9777,7 @@ document.querySelectorAll('#tAll thead th[data-k]').forEach(th => {
 /* 업종·거래소·분기 후보는 지금 보고 있는 시장의 데이터에서 뽑는다.
    일본 업종 36종을 미국 탭에서 고르게 두면 아무것도 안 걸린다. */
 function fillFilters() {
+  if (!document.getElementById('fSector')) return;        // 전체 종목 표는 지웠다(11/29)
   const opts = i => [...new Set(VIEW.map(r => r[i]).filter(Boolean))].sort();
   for (const [id, arr, all] of [['fSector', opts(5), '전체 업종'],
                                 ['fMarket', opts(6), '전체 거래소'],
@@ -9573,7 +9790,7 @@ function fillFilters() {
   }
 }
 for (const id of ['fSector','fMarket','fKind'])
-  document.getElementById(id).onchange = renderTable;
+  if (document.getElementById(id)) document.getElementById(id).onchange = renderTable;
 
 /* 규모 필터는 캘린더·표에 함께 걸리므로 전체를 다시 그린다. */
 capSel.onchange = () => { expanded.clear(); renderAll(); };
@@ -9596,8 +9813,8 @@ function capReport() {
     '종목 · 시총 미수집이라 통과 ' + (thru[m] ? thru[m].size : 0) + '종목').join(' / ');
 }
 function renderCapNote() {}
-document.getElementById('q').oninput = renderTable;
-for (const id of ['tBig','tFuture']) document.getElementById(id).onchange = renderTable;
+if (document.getElementById('q')) document.getElementById('q').oninput = renderTable;
+for (const id of ['tBig','tFuture']) if (document.getElementById(id)) document.getElementById(id).onchange = renderTable;
 /* 한국 시간으로 보면 미국 장후 발표가 다음 날 칸으로 옮겨간다.
    날짜 묶음 자체가 달라지므로 다시 자른 뒤 전부 그린다. */
 document.getElementById('kstToggle').onchange = e => {
@@ -9670,6 +9887,7 @@ function renderCards() {
 /* 수집 구간에 구멍이 있으면 숨기지 않고 적는다. 빈 칸이 '발표가 없는 날'인지
    '아직 못 받은 날'인지 구분되지 않으면 캘린더를 믿을 수 없다. */
 function renderFoot() {
+  if (!document.getElementById('srcLink')) return;        // 맨 아래 출처·설명 글은 지웠다(11/29)
   document.getElementById('srcLink').innerHTML =
     '출처 ' + D.sources.map(s => FL(s.mkt) + ' ' + esc(s.name) +
       ' <a href="' + esc(s.url) + '" target="_blank" rel="noopener">↗</a>').join(' · ') +
@@ -9720,6 +9938,7 @@ const FIND = (() => {
     if (!cur || Math.abs(parse(r[0]) - parse(D.today)) <
                 Math.abs(parse(cur[0]) - parse(D.today))) best.set(k, r);
   }
+  for (const r of NODATE) { const k = keyOf(r); if (!best.has(k)) best.set(k, r); }
   return [...best.entries()].map(([k, r]) => {
     const nt = NOTE[k];
     return { k, r, cap: r[11] || 0,
@@ -9795,6 +10014,7 @@ const SCR = (() => {
   const out = [];
   let newest = 0;
   for (const x of FIND) {
+    if (!x.r[0]) continue;                      // 발표일 없는 회사는 스크리너 밖(검색·상세창에만)
     const o = { k: x.k, r: x.r, cap: x.cap, L: null, revY: null, opY: null, revY1: null, turn: false, record: false, opm: null, lab: '' };
     const px = D.px && D.px[x.k];
     if (px) [o.r1, o.r3, o.r6, o.r12, o.d13, o.d52, o.dall, o.rs] = px;
@@ -9934,8 +10154,8 @@ function fqDraw() {
       '<span class="fqn">' + esc(r[2]) + '</span>' +
       '<span class="fqc">' + esc(r[1]) +
         (r[7] && r[7] !== r[2] ? ' · ' + esc(r[7]) : '') + '</span>' +
-      '<span class="fqd">' + r[0] +
-        (dd === 0 ? ' · 오늘' : dd > 0 ? ' · D-' + dd : ' · ' + (-dd) + '일 전') +
+      '<span class="fqd">' + (!r[0] ? '발표일 미정' : r[0] +
+        (dd === 0 ? ' · 오늘' : dd > 0 ? ' · D-' + dd : ' · ' + (-dd) + '일 전')) +
       '</span></div>';
   }).join('');
   fqList.hidden = false;
@@ -9945,15 +10165,97 @@ function fqClose() { fqList.hidden = true; fqAt = -1; }
 /* 고른 종목의 창을 연다. 캘린더도 그 주로 옮겨 둔다 — 창을 닫았을 때
    엉뚱한 주가 남아 있으면 어디를 보고 있었는지 알 수 없다.
    그 시장이 꺼져 있으면 켜 준다. 안 그러면 옮겨 간 주가 비어 보인다. */
-function fqOpen(i) {
-  const x = fqHits[i];
+function fqOpen(i) { openHit(fqHits[i]); }
+function openHit(x) {
   if (!x) return;
   const r = x.r, m = r[9];
   if (!picked.has(m)) { picked = new Set([m]); refresh(); }
-  const w = mondayOf(slotOf(r));
-  if (D.weeks.includes(w) && w !== week) go(w);
+  const w = r[0] ? mondayOf(slotOf(r)) : '';       // 발표일 없는 회사는 달력을 옮기지 않는다
+  if (w && D.weeks.includes(w) && w !== week) go(w);
   fq.value = ''; fqClose(); fq.blur();
-  openModal(x.k, slotOf(r));
+  openModal(x.k, r[0] ? slotOf(r) : '');
+}
+
+/* ── 폰 모드 — 돋보기 → 폰 크기 검색 → 폰 크기 상세창(회원님 11/28) ──────────
+   손으로 확대해 검색하고 다시 줄여 실적을 보던 것을, 줄인 PC 화면 그대로 둔 채 바로 하게 한다.
+   상세창 내용은 PC 와 같다(openModal 그대로). 크기만 보이는 화면 한 장에 맞춘다. */
+const PH = matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) <= 820;
+const phFindL = document.getElementById('phFindL'), phq = document.getElementById('phq'),
+      phRes = document.getElementById('phRes');
+let phHits = [];
+function phFit() {
+  const vv = window.visualViewport;
+  const vw = vv ? vv.width : innerWidth, vh = vv ? vv.height : innerHeight;
+  const sw = innerWidth > innerHeight ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);   // 지금 방향의 폰 폭
+  const z = Math.max(1, vw / sw), st = document.documentElement.style;
+  st.setProperty('--phz', z);
+  st.setProperty('--phx', (vv ? vv.offsetLeft : 0) + 'px');
+  st.setProperty('--phy', (vv ? vv.offsetTop : 0) + 'px');
+  st.setProperty('--phvw', vw + 'px');
+  st.setProperty('--phvh', vh + 'px');
+  st.setProperty('--phw', (vw / z) + 'px');
+  st.setProperty('--phh', (vh / z) + 'px');
+}
+function phDraw() {
+  const q = phq.value.trim();
+  phHits = fqSearch(q);
+  phRes.innerHTML = !q ? '<div class="fqnone">회사 이름이나 코드를 넣으세요.</div>' : !phHits.length
+    ? '<div class="fqnone">찾는 종목이 없습니다.</div>'
+    : phHits.map((x, i) => {
+        const r = x.r, dd = Math.round((parse(r[0]) - parse(D.today)) / 86400000);
+        return '<div class="fqi" data-i="' + i + '">' + FL(r[9]) +
+          '<span class="fqn">' + esc(r[2]) + '</span>' +
+          '<span class="fqc">' + esc(r[1]) + (r[7] && r[7] !== r[2] ? ' · ' + esc(r[7]) : '') + '</span>' +
+          '<span class="fqd">' + (!r[0] ? '발표일 미정' : r[0] + (dd === 0 ? ' · 오늘' : dd > 0 ? ' · D-' + dd : ' · ' + (-dd) + '일 전')) + '</span></div>';
+      }).join('');
+}
+function phOpenSet() {     // 폰 층(검색·상세창)이 하나라도 열려 있으면 화면 전체의 사파리 글자 자동 키우기를 끈다
+  const open = !phFindL.hidden || !document.getElementById('mdBack').hidden;
+  document.documentElement.classList.toggle('phopen', PH && open);
+}
+function phOpenFind() { phFit(); phFindL.hidden = false; phOpenSet(); phq.value = ''; phDraw(); phq.focus(); }
+function phCloseFind() { phFindL.hidden = true; phOpenSet(); phq.blur(); }
+/* 표(연간 표 등)가 폰 폭보다 넓으면 표째로 줄여 한눈에 — 옆으로 밀지 않게. 그래프는 CSS 가 폭에 맞춘다. */
+const PH_TXT = 1.5;      // 폰에서 그래프 안 글씨 배율(회원님 11/28 "글자 크기만 더 키울 수 있나")
+function phFitWide(root) {
+  root = root || document.getElementById('mdFin');
+  // 폰은 그래프를 폭에 맞춰 줄이므로 글씨가 깨알 — 글자마다 1.5배(원래 크기 차이는 그대로). 한 번만.
+  root.querySelectorAll('svg text:not([data-ph])').forEach(t => {
+    const fs = parseFloat(getComputedStyle(t).fontSize) || 12;
+    t.style.fontSize = (fs * PH_TXT).toFixed(1) + 'px';
+    t.dataset.ph = '1';
+  });
+  root.querySelectorAll('.fcwrap').forEach(b => {
+    const t = b.firstElementChild;
+    if (!t) return;
+    t.style.zoom = '';                                    // transform 은 사파리에서 흐려진다 — zoom
+    const need = t.scrollWidth, have = b.parentElement.clientWidth;
+    if (need > have && have > 0) t.style.zoom = (have / need).toFixed(3);
+  });
+}
+if (PH) {
+  document.body.classList.add('ph');
+  phFit();
+  if (window.visualViewport) {
+    visualViewport.addEventListener('resize', phFit);
+    visualViewport.addEventListener('scroll', phFit);
+  }
+  addEventListener('orientationchange', () => setTimeout(phFit, 300));
+  document.getElementById('phFab').onclick = phOpenFind;
+  document.getElementById('phqX').onclick = phCloseFind;
+  document.getElementById('mdX').onclick = () => closeModal();
+  phq.oninput = phDraw;
+  phq.onkeydown = e => { if (e.key === 'Enter' && phHits.length) { e.preventDefault(); phCloseFind(); openHit(phHits[0]); } };
+  phRes.onclick = e => {
+    const it = e.target.closest('.fqi');
+    if (it) { phCloseFind(); openHit(phHits[Number(it.dataset.i)]); }
+  };
+  const mdFin = document.getElementById('mdFin');
+  let phT = 0;
+  new MutationObserver(() => { cancelAnimationFrame(phT); phT = requestAnimationFrame(() => phFitWide(mdFin)); })
+    .observe(mdFin, { childList: true, subtree: true });
+  new MutationObserver(() => { phOpenSet(); if (!document.getElementById('mdBack').hidden) { phFit(); document.querySelector('#mdBack .md').scrollTop = 0; } })
+    .observe(document.getElementById('mdBack'), { attributes: true, attributeFilter: ['hidden'] });
 }
 
 fq.oninput = () => { fqHits = fqSearch(fq.value); fqAt = fqHits.length ? 0 : -1; fqDraw(); };
@@ -10025,11 +10327,20 @@ function renderFeed() {
   }).join('');
 }
 setInterval(renderFeed, 60e3);
-/* 새 빌드가 올라오면(3분 루프) 화면을 새로 받는다 — 상세창이 열렸거나 입력 중이면 미룬다. */
+/* 새 빌드가 올라오면 화면을 새로 받는다 — 상세창이 열렸거나 입력 중이면 미룬다.
+   빌드는 2~3분마다라 그때마다 36MB 를 다시 받으며 보던 화면이 깜빡였다(회원님 11/28 "계속 새로고침된다").
+   새 실적은 실시간 서버가 새로고침 없이 넣어 준다(rtApply). 그래서 보고 있는 중이면 30분에 한 번까지만, 5분 손을 안 댔을 때만.
+   다른 탭에 가 있으면(document.hidden) 그때 받는다 — 돌아오면 새 판이다. */
+const ES_LOADED = Date.now();
+let esTouched = Date.now();
+['pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll'].forEach(e => addEventListener(e, () => { esTouched = Date.now(); }, { passive: true }));
 setInterval(() => {
   if (!document.getElementById('mdBack').hidden) return;
+  const phF = document.getElementById('phFindL');
+  if (phF && !phF.hidden) return;
   const a = document.activeElement;
   if (a && /INPUT|SELECT|TEXTAREA/.test(a.tagName)) return;
+  if (!document.hidden && (Date.now() - ES_LOADED < 30 * 60e3 || Date.now() - esTouched < 5 * 60e3)) return;
   fetch('./version.txt?t=' + Date.now(), { cache: 'no-store' })
     .then(r => r.ok ? r.text() : '')
     .then(v => {
@@ -10072,6 +10383,7 @@ function rtSegBlock(key) {
 function rtApply(ev) {
   const m = ev.mkt, code = ev.code, key = m + ':' + code;
   if (!MKT[m]) return false;
+  if (OUTSET.has(key)) return false;                      // 빌드가 뺀 회사(은행·리츠·부동산·ETF)는 실시간으로도 싣지 않는다
   let r = ROWS.find(x => keyOf(x) === key && Math.abs(Date.parse(x[0]) - Date.parse(ev.date)) <= 4 * 864e5);
   // 장후 발표 회사의 서류가 다음 날 아침 접수되면(외국 기업 6-K — 그랩) 발표일을 옮기지 않는다
   const lateFile = r && r[10] === '장후' && (Date.parse(ev.date) - Date.parse(r[0])) === 864e5;
@@ -10087,7 +10399,7 @@ function rtApply(ev) {
     if (m === 'jp' && /銀行|銀$|投資法人|ＥＴＦ|ＥＴＮ|国債|社債|債券|リート|ＲＥＩＴ|^Ｏｎｅ|^上場|^ｉ[ＳＦ]|^ＧＸ|^ＮＦ|^ＭＸ|ブル$|ベア$/.test((ev.orig || ev.name || '').trim())) return false;
     if (/\bREIT\b|\bETF\b|리츠|은행/.test(raw)) return false;
     // 이름은 우리가 이미 가진 같은 회사 줄의 한글 이름을 쓴다(실시간 서버는 TDnet 원문 이름을 보낸다)
-    const known = ROWS.find(x => keyOf(x) === key);
+    const known = rowOfKey(key);
     r = [ev.date, code, known ? known[2] : (ev.name || code), ev.fy || '', ev.kind || '', ev.sector || (known ? known[5] : ''), '',
          ev.orig || ev.name || code, known ? known[8] : 2, m, '', ev.cap || (known ? known[11] : 0), ev.kstDate, ev.kstTime, 1];
     ROWS.push(r);

@@ -557,3 +557,28 @@
 - **SHOEI 7839(반기 표기)**: 회사가 1·3분기에만 부문을 내서 줄 간격이 반년 → `pack_seg` 가 반기 이름(2H23)을 붙였다. 고침 — 총매출이 석 달 간격이고 **모든 줄의 합이 그 분기 총매출과 3% 안**이면 분기 이름 그대로(`SPARSE_Q`). 8,460곳 중 19곳이 바뀌고 칸이 준 곳 0(셸·BP 등 9곳은 안 그려지던 그림이 생겼다). 7839 는 10 → 14칸.
 - **다이이치생명 8750(1·2분기만)**: 2분기(9월 말) 결산단신에 세그먼트 표가 없다(받아 보니 '세그먼트' 낱말이 0건 — 반기보고서에만 있다). 그래서 9월 칸이 비고, 12월 칸은 9개월 누계에서 6월 분기만 빠져 두 분기 합(총매출의 2.1배)이 되어 빌드가 뺀다. 결산단신·설명자료로는 못 채운다 — 반기보고서(EDINET)를 읽는 길이 생기면 그때.
 - **AMBR**: 2021-06~2023-06 과 몇 분기는 우리 쪽 **분기 총매출이 없다**(사명·회계연도를 바꾼 회사 — 옛 iClick). 4Q25 줄은 합이 총매출의 1.85배(반기 값)라 빌드가 뺀다. 손대지 않았다.
+
+## 11/28 — Railway 요금 109달러 → 한 자릿수 (되돌리지 말 것)
+- 원인: Egress 55(빌드가 서버에서 10MB 덩어리를 압축 없이 몇 분마다) · RAM 37(사이트 전체 36MB 를 띄운 크로미움 + 통째로 푼 payload) · CPU 17(2~3분마다 재로드, 헛도는 AI). 자세한 것은 `docs/notes/realtime.md` 끝.
+- **회원님 결정: 서버는 과거 데이터를 더 뒤지지 않는다 — 발표 때 업데이트만. 원하는 회사를 말하면 그때 콕 집어 찾는다.**
+  `fill_loop`(2시간마다 부문·가이던스·IR 메우기)는 기본 꺼짐(`FILL_LOOP=1` 이면 켬). 회사 지정 명령(replay.txt: `segfill INTC,AMD` · `segfilljp N` · `jphist` · `guideaudit` · `irhist`)은 그대로.
+  GitHub 쪽(무료) 빈칸 메우기는 손대지 않았다.
+- 서버에서 받아 가는 새 주소는 반드시 `rtget.get_json`(gzip). 새 장부·큰 데이터는 `pack` 조각으로. 되돌리기 `PACK_D=0`.
+
+## 11/28 — 간판 주소 https://earning-samurai.github.io (되돌리지 말 것)
+- 회원님 단체 계정 `Earning-Samurai` 의 저장소 `earning-samurai.github.io` = `index.html`(실제 사이트를 iframe 으로 화면 가득) + `logo.jpg`. 주소 뒤 `?…#…` 은 그대로 넘긴다.
+- **실제 사이트는 여전히 `cbturbomax.github.io/Earning-Samurai-Calendar`.** 이 저장소 이름을 바꾸거나 옮기면 간판이 빈 화면이 된다. Railway 도 이 저장소를 본다.
+- 회원님이 도메인 구입·저장소 이전은 싫다고 하셨다(Railway 연결이 꼬일까 봐). 아이콘·탭 제목은 간판 저장소의 index.html 에서 바꾼다.
+- 사이트가 iframe 을 막는 코드(top.location 등)를 넣지 않는다.
+
+## 12/1 — 갓 상장한 회사가 어디에도 안 뜨던 것 (회원님: "앤트로픽이 업데이트가 안 된 듯 — 신규 상장주들 놓치고 있을 것")
+- 미국 종목은 나스닥 실적 캘린더에 날짜가 잡혀야 들어왔다. 지금은 **스크리너에는 있는데 캘린더·6-K 에 없는 회사**(31곳 — ANT·AGLT·VVVV…)를
+  **검색·상세창에만** 올린다(`markets.us_listed_only` → `build.py` 의 `nodate` → `D.nodate`). 회원님이 고른 모양: "검색 + 첫 실적일"(신규 상장 칸은 안 만든다).
+- **달력 줄은 만들지 않는다**(발표일을 지어 넣지 않는다). 나스닥이 날짜를 주면 평소 길로 들어온다. 까닭·남은 일은 `docs/notes/us.md` 끝 문단, 의도는 `docs/intent/new-listings.md`.
+
+## 12/02 — Railway 를 Claude 가 직접 다룬다
+- 작업 환경 `earning-samurai` 에 Railway 계정 토큰이 네트워크 시크릿으로 들어 있다(호스트 `backboard.railway.com`, 프록시가 붙인다 — 헤더를 직접 넣지 않는다).
+  `curl -s https://backboard.railway.com/graphql/v2 -H 'Content-Type: application/json' -d '{"query":"..."}'` 로 GraphQL v2.
+- 프로젝트: **Earning Samurai** `571e4a3e-f59d-4258-9322-344c3aa252a5`(옛 이름 lavish-celebration) ·
+  **Trend Samurai** `71adf49c-82e2-49e4-ab9c-c34d7ef94a1d`(옛 이름 perfect-dedication, 저장소 CBturbomax/Trend-Samurai).
+- 토큰은 계정 전체 권한 — 회원님이 railway.com/account/tokens 에서 지우면 바로 막힌다.

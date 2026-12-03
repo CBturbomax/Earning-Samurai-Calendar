@@ -56,7 +56,7 @@ import scrape_fin_intl as fi       # noqa: E402
 import scrape_jp_tdnet as jt       # noqa: E402
 import montable                    # noqa: E402
 import pdftext                     # noqa: E402
-from markets import excluded, ETF_TITLE   # noqa: E402
+from markets import excluded, blocked, ETF_TITLE   # noqa: E402
 
 import brief                       # noqa: E402
 # charts(matplotlib, 약 47MB)는 브라우저 그림이 실패할 때만 쓰는 예비 — 그때 불러온다(11/28).
@@ -303,6 +303,8 @@ class History:
         return min(rs, key=lambda r: abs((date.fromisoformat(r[0]) - date.fromisoformat(day)).days))
 
     def skip(self, mkt, code, name):
+        if blocked(mkt, code):                     # 회원님이 영원히 빼라고 한 회사(markets.BLOCKED, 12/3)
+            return True
         # 일본 TDnet 줄은 업종이 비어 온다 — 사이트 캘린더의 그 회사 업종(한국어)으로 한 번 더(부동산·전력·가스, 10/30).
         r = self.row(f"{mkt}:{code}") if mkt == "jp" else None
         if r and r[5] in ("부동산", "전력", "가스", "전기·가스", "은행", "육운", "해운", "창고", "창고·운수"):
@@ -880,6 +882,8 @@ def guide_boom(ev):
 
 def tg_pick(ev, pts):
     """(보낼까, 왜)."""
+    if blocked(ev["mkt"], ev.get("code") or ev["key"].split(":", 1)[-1]):
+        return False, "회원님 제외 목록"                            # markets.BLOCKED — 가이던스 급상향이어도 안 보낸다
     if ev["mkt"] == "jp" and re.search(r"銀行|銀$|投資法人|ＥＴＦ|ＥＴＮ|国債|社債|債券|リート|^Ｏｎｅ|^上場|^ｉ[ＳＦ]|^ＧＸ|^ＮＦ|^ＭＸ|ブル$|ベア$",
                                        (ev.get("orig") or "").strip()):
         return False, "ETF·채권·은행 제외"                     # 회원님 11/03 — 회사가 아니다

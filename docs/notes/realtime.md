@@ -110,3 +110,44 @@ MRK·PFE…) · 홍콩 대형 6곳. 그대로 빼는 것 — 미국 413곳 · �
 더 줄인 것(11/28 저녁): ① 큰 옛 이력(`jpfinraw`·`guide`·`jpsegraw`)은 빌드 여덟 번에 한 번꼴로만 받는다(`rtget.due`, 나머지는 저장소의
 지난 사본 · `RT_FULL=1` 이면 늘). ② 밤·주말(현지 평일 us 6–22 · jp 7–22 · hk 6–24시 밖)은 피드를 `OFF_EVERY`(30초)마다 본다(`pace`).
 ③ `/health` 의 `memMB` 가 프로세스 이름별 메모리를 보여 준다 — RAM 이 왜 평균 3.7GB 인지 여기서 본다.
+④ 그림 브라우저는 알림 올 때만 띄우고 끈다(빈 크로미움도 늘 360MB · 띄워서 찍고 끄는 데 2.3초). 11/28 실측 memMB: python 850 · claude(AI) 613(일본 부문
+메우기 300곳 한 번) · chrome 356. Railway 단가(그 달 Usage 로 역산): RAM 10달러/GB·월 · CPU 20달러/vCPU·월 · Egress 0.05달러/GB.
+⑤ **사이트 payload 를 회사별 JSON 조각으로 든다(`realtime/pack.py` · `PACK_D`, 11/28).** 회사별 묶음(fin·seg·ann·geo… 14개)은 `Packed`
+(읽기 전용, 꺼낼 때 그 회사만 푼다), 풀기는 자식 프로세스에서(파이썬이 잘게 푼 메모리를 OS 에 잘 안 돌려줘서). 시험: 값 전부·그림 페이지
+글자까지 같음, 메모리 271→135MB. **되돌리기: Railway 변수 `PACK_D=0`**(코드 그대로 예전 방식). H.D 는 받을 때마다 통째로 바뀌고
+고쳐지지 않는다 — 복사(dict(...)) 없이 읽기만 한다.
+   옛 결산단신 누계(JH fin·seg, `/data/jphist.json`)도 같은 스위치로 조각(`pack.PackedRW`: 회사 하나씩 덧붙이기 `jh_merge`, 저장·`/api/jpfinraw`·`jpsegraw` 는
+   풀지 않고 이어 붙이기 `pack.dump_json`). 시험: 읽기·API·덧붙이기·저장 모두 예전과 같음.
+⑥ 가이던스 장부(`guide_jp`·`guide_us`·`guide_q`·`guide_rev_jp`)도 `PACK_D` 면 회사별 조각(`load_map`/`dump_map`, 꺼내 고쳐 다시 넣기).
+   옛 스냅샷 `guidance_hist_jp.json`(1MB)은 `Guide.get` 이 부를 때마다 통째로 읽던 것을 한 번만. 예비 그림 `charts`(matplotlib 47MB)는 쓸 때만 import.
+   Dockerfile `MALLOC_ARENA_MAX=2`(스레드 스무 개 넘게 — glibc 메모리 구역이 부풀지 않게). 시험: 장부 읽기·쓰기·API·파일이 예전과 같음.
+⑦ **2시간마다 과거 메우기(`fill_loop`)는 기본 꺼짐**(회원님 11/28: 발표 때 업데이트만, 원하는 회사만 그때). 켜기 `FILL_LOOP=1`. 회사 지정 명령은 그대로.
+⑧ 메모리가 하루 새 308→577MB(Railway 그래프 0.5→1GB)로 늘던 것(11/30): 진짜 새는 것은 아니다 — 10번 다시 받아도 살아 있는 python 객체는 65MB 그대로,
+옛 payload 를 붙잡는 곳도 없음(gc.get_referrers 로 확인). 10분마다 수십 MB 를 풀고 버리는 사이 파이썬·glibc 가 빈자리를 OS 에 안 돌려준 것.
+받을 때마다 `gc.collect()` + `malloc_trim(0)`. `/health` memMB 에 cgroup `cg_anon`(프로그램)·`cg_file`(파일 캐시)를 같이 싣는다 — 그래프와 python 의 차이를 본다.
+⑨ /api/memx 로 본 정체(11/30): 살아 있는 객체 1등이 `scrape_live_us._FIN`(financials.json 을 푼 것) 75MB — 10분마다 비워 알림 때마다 다시 풀었다.
+   PACK_D 면 종목별 조각(`pack.py stocks`, 16MB)으로, financials.json 이 실제로 바뀌었을 때만 다시 만든다(sec_prior 답 같음 확인).
+   파일 캐시(cgroup file 157~260MB)는 10분마다 데이터 폴더 파일에 `posix_fadvise(DONTNEED)`(`drop_file_cache`).
+   다른 큰 것: H 65 · S(알림 기록 5천 건) 24 · JH 22 · GD 13MB. 켤 때 지난 공시 다시 훑기로 잠깐 anon 1.2GB 까지 튄다.
+   (같은 날 이어서) file 240MB 중 203MB 는 데이터 폴더가 아니라 크로미움·AI 요약(node) 프로그램 파일 캐시로 보여 `drop_file_cache` 에 ~/.cache/ms-playwright ·
+   /usr/local/lib/node_modules · /usr/lib/node_modules 의 1MB 넘는 파일도 넣었다. 다시 잰 값: python 392→343MB, _FIN 75→16MB.
+⑩ 파일 캐시의 정체(11/30 /api/memx cachedMB): **Claude Code 실행 파일 280MB**(단일 실행 파일) — AI 요약 때마다 통째로 페이지 캐시에 올라갔다.
+   이제 AI(claude·codex)가 끝날 때마다, 그림 크로미움이 끝날 때마다 그 폴더의 큰 파일을 `posix_fadvise(DONTNEED)`(`brief.drop_bin_cache`). 다음 호출은 디스크에서 다시 읽는다.
+   알림 기록(events.json, 5천 건·약 10MB)은 한 건마다 통째로 다시 쓰던 것을 20초 묶음으로(`Store.flush`, 꺼질 때 on_term 이 바로 쓴다).
+⑪ (12/02) Railway 메모리 = cgroup anon + file + slab(같은 시각 539+146+52=737MB ↔ Railway 0.733GB). python 이 하루 반 새 314→482MB 로
+   다시 불었다 — 10분마다 payload 를 통째로 새로 풀어 빈자리가 쌓인 것. 이제 `pack.py diff`: 부모가 종목별 지문(md5 8바이트)을 넘기면
+   자식은 **바뀐 종목만** 돌려주고(`pack_diff`), 부모는 안 바뀐 조각·열쇠·묶음을 예전 객체 그대로 쓴다(`apply_diff`). 지문은 self.D 와 같이 바꾼다.
+   시험: 바뀜·빠짐·새로·차례 바뀜·rows 바뀜 5단계가 처음부터 푼 것과 같음, 보내는 조각 61,551→21, 8번 받아도 RSS 117MB 그대로.
+   그림 조종 프로그램(site-packages/playwright/driver, node 63MB)도 그림 뒤 캐시에서 내린다. `/api/memx` 의 `netMBperDay`·`reqPerDay` 가
+   호스트별 요청·받은 양·내보낸 양(텔레그램 업로드 포함)과 주소별 응답 양을 하루치로 환산해 보여 준다.
+⑫ (12/02) **트래픽 세기가 자기를 불렀다** — `_urlopen0` 이름을 아래 SEC 조절이 다시 써서 `_urlopen_counted` 가 자기 자신을 불렀고,
+   13:17~15:21 UTC 바깥 요청(텔레그램·SEC·…)이 전부 RecursionError. 원본은 `_urlopen_raw` 로 따로 쥔다. **urlopen 을 감쌀 땐 이름을 겹치지 말 것.**
+   같은 날 **볼륨(5GB)이 알림 그림(charts/*.png 4.5GB)으로 가득 차** 12/01 11:06 부터 finish 가 그림 저장에서 죽었다(알림 40건 안 감, 재배포 뒤 늦게 나감).
+   이제 `disk_loop` 가 6시간마다 10일 넘은 그림·남은 .tmp 를 지우고 「디스크」 줄(남은 양·큰 파일)을 남긴다. 그림 저장이 실패해도 알림은 간다.
+   전송량: 빌드가 몇 분마다 받던 /api/segko·segs(하루 630MB)는 ETag — 저장소 사본(data/seg_ko_extra.json·segments_ai.json, 서버 바이트 그대로)
+   의 md5 를 If-None-Match 로 보내 같으면 304(`rtget.get_json(have=)`, fresh.yml curl 도). 텔레그램 사진은 첫 방에만 올리고 다음 방은 file_id.
+
+**영원히 빼는 회사 — `markets.BLOCKED`(12/3).** 회원님: "알람이든 어닝사무라이에서든 영원히 없앨 회사도 좀 하자 — 얘네 다 없애 버려."
+랜즈엔드 LE · 제네스코 GCO · DSC 홀딩스 DSC · 캘러리스 CAL, 같은 날 둘째 묶음 10곳(C3 AI·틸리스·빈패스트·크래커배럴·홍콩 교육주 등 — 목록은 markets.py). 한 목록이 세 곳을 막는다: 빌드(`drop_banks_reits` — 캘린더·검색·상세창) ·
+화면의 실시간 줄(`D.out` → `OUTSET`) · 서버(`H.skip` 과 `tg_pick` 첫머리 — 가이던스 급상향이어도 안 보낸다). 더할 때는 `'시장:코드'` 를
+넣고 main 에 올린 뒤 `railway` 가지에도 민다(서버가 markets.py 를 읽는다).

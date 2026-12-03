@@ -27,7 +27,7 @@ Estimates 표(5개 연도, 백만 단위)에서 받는다(`bi`). 미국은 티�
 결과: data/forecast.json  {"stocks": {"jp:2914": {...}}}
 """
 import json
-from markets import excluded
+from markets import excluded, us_listed_only
 import os
 import re
 import sys
@@ -377,6 +377,11 @@ def universe():
                 gap = 9999
             oc, og = out.get(k, (0, 9999))
             out[k] = (max(cap, oc), min(gap, og))
+    try:                                                      # 상장은 했는데 실적 발표일이 아직 없는 미국 회사(앤트로픽 12/1)
+        for r in us_listed_only():
+            out.setdefault("us:" + r["code"], (r["cap"], 9999))
+    except Exception as e:                                    # noqa: BLE001
+        print(f"  ! 발표일 없는 상장 회사 목록 실패: {e!r}", file=sys.stderr)
     return {k: v for k, v in out.items() if v[0] >= MIN_CAP}
 
 
@@ -385,7 +390,10 @@ def us_names():
         rows = json.loads((HERE / "data" / "earnings_us.json").read_text(encoding="utf-8")).get("rows", [])
     except (ValueError, OSError):
         return {}
-    return {f"us:{r.get('code')}": r.get("name") or "" for r in rows}
+    out = {f"us:{r.get('code')}": r.get("name") or "" for r in rows}
+    for r in us_listed_only():
+        out.setdefault("us:" + r["code"], r["name"])
+    return out
 
 
 def queue(old, cand):

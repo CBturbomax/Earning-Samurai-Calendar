@@ -625,6 +625,13 @@ def targets():
             gap = 9999
         old_cap, old_gap = out.get(c, (0, 9999))
         out[c] = (max(cap, old_cap), min(gap, old_gap))
+    # 상장은 했는데 실적 발표일이 아직 없는 회사(앤트로픽 12/1) — 검색·상세창에 뜨므로 실적도 받는다. SEC 에 없으면 빈 채로 둔다.
+    try:
+        from markets import us_listed_only
+        for r in us_listed_only():
+            out.setdefault(r["code"], (r["cap"], 9999))
+    except Exception as e:                                    # noqa: BLE001 — 이 목록이 깨져도 평소 수집은 간다
+        print(f"  ! 발표일 없는 상장 회사 목록 실패: {e!r}", file=sys.stderr)
     return out
 
 

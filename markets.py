@@ -618,6 +618,33 @@ def extractive(mkt, sector="", industry="", key=""):
     return bool(industry) and bool(_EXTRACT_IND.search(industry) or (mkt == "us" and _BUILD_US.search(industry)))
 
 
+# ── 영원히 안 싣는 회사(회원님이 하나씩 짚은 것) — 사이트(캘린더·검색·상세창)와 텔레그램 알림 둘 다에서 뺀다 ──
+# 더하려면 '시장:코드' 를 이 목록에 넣고 main 에 올린 뒤 railway 가지에도 민다(서버가 이 파일을 읽는다).
+# 12/3 회원님: "알람이든 어닝사무라이에서든 영원히 없앨 회사 — 얘네 다 없애 버려."(신발·의류 소매·중국 중고차 SaaS)
+BLOCKED = {
+    "us:LE",    # 랜즈엔드 — 온라인 의류·신발 소매
+    "us:GCO",   # 제네스코 — Journeys·Schuh 신발 소매 체인
+    "us:DSC",   # DSC 홀딩스 — 중국 중고차 딜러용 SaaS
+    "us:CAL",   # 캘러리스 — 신발 브랜드(샘에델만·내추럴라이저)
+    # 12/3 둘째 묶음("이것도 지워")
+    "us:AI",    # C3에이아이 — 기업용 AI 앱 플랫폼(적자·매출 −29%)
+    "us:TLYS",  # 틸리스 — 청바지·캐주얼 의류 매장
+    "us:AOUT",  # 아메리칸 아웃도어 브랜즈 — 총기 조준기·사냥·캠핑 용품
+    "us:VFS",   # 빈패스트오토 — 베트남 전기차
+    "us:CBRL",  # 크래커배럴 — 컨트리 레스토랑 체인
+    "us:VSTS",  # 베스티스 — 기업 유니폼·작업복 대여
+    "hk:00199", # ITC프로퍼티스 — 홍콩 상업용 부동산
+    "hk:01765", # XJ인터내셔널홀딩스 — 고등·직업교육 학교
+    "hk:01890", # 차이나 커페이 — 직업 교육·훈련
+    "hk:02161", # JBM 헬스케어 — 건강보조식품
+}
+
+
+def blocked(mkt, code):
+    """회원님이 영원히 빼라고 한 회사인가(BLOCKED)."""
+    return f"{mkt}:{code}" in BLOCKED
+
+
 def excluded(mkt, name="", sector="", industry=""):
     """은행·리츠·부동산·도시가스·지역전력·임대업인가. 세부 업종(industry)이 있으면 그것만 보고, 없을 때만 이름을 본다."""
     if mkt == "jp":
@@ -631,3 +658,66 @@ def excluded(mkt, name="", sector="", industry=""):
     if mkt == "hk":
         return bool(_HK_NAME_OUT.search(name or ""))
     return False
+
+
+# ── 상장은 했는데 실적 발표일이 아직 없는 미국 회사(회원님 12/1: "앤트로픽이 업데이트가 안 됐다 — 신규 상장주들 놓치고 있을 것") ──
+# 미국 종목은 나스닥 실적 캘린더에 날짜가 잡혀야 들어온다. 갓 상장한 회사는 지난 발표가 없고 첫 발표일은 수집 범위(60일 앞) 밖이라
+# 일정·검색·시총 어디에도 없었다(앤트로픽 ANT: 11/19 상장 · 시총 1.2조 달러). 전 상장 종목 목록은 이미 받고 있다 —
+# `scrape_us_fpi.py` 가 여섯 시간마다 받는 나스닥 스크리너(`data/earnings_us_fpi.json` 의 screen, 시총 3억 달러↑).
+# 거기 있는데 캘린더·6-K 어디에도 없는 **회사**만 골라 검색·상세창에 올린다(build.py). 발표일은 지어 넣지 않는다 — 달력에는
+# 나스닥이 날짜를 주는 순간 평소 길로 들어오고, 그때 이 목록에서는 저절로 빠진다.
+# 펀드·ETF·스팩·우선주·채권은 뺀다. 캘린더에 없는 금융 종목은 실측(12/1) 77개가 전부 폐쇄형 펀드·신탁이라 그 세부 업종은 통째로 뺀다
+# (새로 상장한 증권·핀테크 회사는 첫 발표일이 잡힐 때 평소 길로 들어온다 — 오검출 하나가 놓침 하나보다 나쁘다).
+_LISTED_NOT_CO = _re.compile(
+    r"(?i)\bfunds?\b|\btrust\b|\betf\b|\betn\b|\bbonds?\b|\bincome\b|municipal|depositar|\bstrats\b|"
+    r"acquisition corp|merger corp|\bspac\b|\bportfolio\b|total return|\bl\.?p\.?$")
+_LISTED_IND_OUT = _re.compile(
+    r"(?i)^trusts except|^investment managers|^investment bankers|^finance companies|^finance/investors services|^blank checks")
+
+
+# 과거 실적이 한 해치가 안 돼도 검색에 남길 회사 — 회원님이 고른 것(12/2: "애질리티 로보틱스만 한번 해보자" — 휴머노이드 로봇).
+US_LISTED_KEEP = {"AGLT"}
+
+
+def us_listed_only(here=None):
+    """[{code, name, sector, cap(십억 달러)}] — 스크리너에는 있는데 실적 캘린더·6-K 에 없는 미국 상장 회사. 시총 큰 순.
+    자료가 없거나 깨졌으면 빈 목록(없는 것을 지어내지 않는다)."""
+    import json as _json
+    from pathlib import Path as _Path
+    d = _Path(here or __file__).parent / "data" if not here else _Path(here) / "data"
+    try:
+        fpi = _json.loads((d / "earnings_us_fpi.json").read_text(encoding="utf-8"))
+        cal = _json.loads((d / "earnings_us.json").read_text(encoding="utf-8")).get("rows", [])
+    except (OSError, ValueError):
+        return []
+    screen = (fpi.get("screen") or {}).get("rows") or {}
+    if len(screen) < 1000 or len(cal) < 1000:        # 껍데기 목록으로 '없는 회사'를 지어내지 않는다
+        return []
+    try:
+        ind = _json.loads((d / "caps.json").read_text(encoding="utf-8")).get("industries", {})
+    except (OSError, ValueError):
+        ind = {}
+    have = {r.get("code") for r in cal} | {r.get("code") for r in fpi.get("rows", [])}
+    out = []
+    for code, v in screen.items():
+        if code in have or not isinstance(v, list) or len(v) < 3 or blocked("us", code):
+            continue
+        if len(code) == 5 and code[-1] in "WRU":        # 나스닥 다섯 글자 끝 W·R·U = 워런트·권리·유닛
+            continue
+        cap, name, sector = v[0], v[1] or "", v[2] or ""
+        i = ind.get("us:" + code, "")
+        i = "" if i == "-" else i
+        if not name or _LISTED_NOT_CO.search(name) or _LISTED_IND_OUT.search(i) or excluded("us", name, sector, i):
+            continue
+        out.append({"code": code, "name": name, "sector": sector, "cap": cap})
+    out.sort(key=lambda r: (-r["cap"], r["code"]))
+    return out
+
+
+# 시총을 못 받았지만(지방 거래소 단독 상장 — 야후에 시세가 없다) 규모 필터를 통과시킬 일본 회사. 매출 1,000억 엔 이상은 build.py 의
+# nocap_keep_jp 가 스스로 남기므로, 여기에는 **실적 수치가 아직 안 실려 매출로 못 가르는 큰 회사**만 적는다(12/1).
+# 오카야코키 7485(나고야 · 2027/2期 회사 예상 매출 1.2조 엔 · 영업이익 390억 엔).
+JP_NOCAP_KEEP = set()       # 12/2 비움 — 오카야코키 7485 는 실적 수치가 없어 뺐다(회원님: 과거 실적 없는 회사는 의미 없다)
+# 매출은 1,000억 엔을 넘지만 회원님이 빼라고 한 회사(12/1: "도매상 두 개도 빼줘" — 매출만 크고 이익이 얇다).
+# 호쿠야쿠·다케야마 3055(의약품 도매 · 영업이익률 0.5%) · 마루이치산쇼 8228(식품 도매 · 0.8%).
+JP_NOCAP_DROP = {"jp:3055", "jp:8228"}
