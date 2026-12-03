@@ -668,6 +668,19 @@ BLOCKED = {
 }
 
 
+# 홍콩 시총 하한 — 이 밑은 사이트·알림 둘 다에서 뺀다(회원님 12/3: "1,000억 언더는 다 지우고 시작해 보자").
+# 시총을 모르는 회사(0)는 빼지 않는다 — 못 받은 큰 회사일 수 있다. HK_SMALL_KEEP 은 작아도 남긴다(예스아시아 2209 — 회원님 지정).
+HK_MIN_KRW = 1e11
+HK_SMALL_KEEP = {"hk:02209"}
+
+
+def hk_too_small(key, cap_usd_bn, krw_per_usd):
+    """홍콩 회사가 시총 1,000억 원 미만인가(cap 은 십억 달러 — caps.json·캘린더 줄과 같은 단위)."""
+    if not key.startswith("hk:") or key in HK_SMALL_KEEP or not cap_usd_bn or not krw_per_usd:
+        return False
+    return cap_usd_bn * 1e9 * krw_per_usd < HK_MIN_KRW
+
+
 def blocked(mkt, code):
     """회원님이 영원히 빼라고 한 회사인가(BLOCKED)."""
     return f"{mkt}:{code}" in BLOCKED

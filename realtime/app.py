@@ -56,7 +56,7 @@ import scrape_fin_intl as fi       # noqa: E402
 import scrape_jp_tdnet as jt       # noqa: E402
 import montable                    # noqa: E402
 import pdftext                     # noqa: E402
-from markets import excluded, blocked, ETF_TITLE   # noqa: E402
+from markets import excluded, blocked, hk_too_small, ETF_TITLE   # noqa: E402
 
 import brief                       # noqa: E402
 # charts(matplotlib, 약 47MB)는 브라우저 그림이 실패할 때만 쓰는 예비 — 그때 불러온다(11/28).
@@ -884,6 +884,8 @@ def tg_pick(ev, pts):
     """(보낼까, 왜)."""
     if blocked(ev["mkt"], ev.get("code") or ev["key"].split(":", 1)[-1]):
         return False, "회원님 제외 목록"                            # markets.BLOCKED — 가이던스 급상향이어도 안 보낸다
+    if hk_too_small(ev["key"], ev.get("cap") or 0, float(H.D.get("usdKrw") or 1400)):
+        return False, "홍콩 시총 1,000억 원 미만"                  # 12/3 — 가이던스 급상향이어도 안 보낸다(사이트에서도 뺐다)
     if ev["mkt"] == "jp" and re.search(r"銀行|銀$|投資法人|ＥＴＦ|ＥＴＮ|国債|社債|債券|リート|^Ｏｎｅ|^上場|^ｉ[ＳＦ]|^ＧＸ|^ＮＦ|^ＭＸ|ブル$|ベア$",
                                        (ev.get("orig") or "").strip()):
         return False, "ETF·채권·은행 제외"                     # 회원님 11/03 — 회사가 아니다
