@@ -148,6 +148,6 @@ MRK·PFE…) · 홍콩 대형 6곳. 그대로 빼는 것 — 미국 413곳 · �
    의 md5 를 If-None-Match 로 보내 같으면 304(`rtget.get_json(have=)`, fresh.yml curl 도). 텔레그램 사진은 첫 방에만 올리고 다음 방은 file_id.
 
 **영원히 빼는 회사 — `markets.BLOCKED`(12/3).** 회원님: "알람이든 어닝사무라이에서든 영원히 없앨 회사도 좀 하자 — 얘네 다 없애 버려."
-랜즈엔드 LE · 제네스코 GCO · DSC 홀딩스 DSC · 캘러리스 CAL. 한 목록이 세 곳을 막는다: 빌드(`drop_banks_reits` — 캘린더·검색·상세창) ·
+랜즈엔드 LE · 제네스코 GCO · DSC 홀딩스 DSC · 캘러리스 CAL, 같은 날 둘째 묶음 10곳(C3 AI·틸리스·빈패스트·크래커배럴·홍콩 교육주 등 — 목록은 markets.py). 한 목록이 세 곳을 막는다: 빌드(`drop_banks_reits` — 캘린더·검색·상세창) ·
 화면의 실시간 줄(`D.out` → `OUTSET`) · 서버(`H.skip` 과 `tg_pick` 첫머리 — 가이던스 급상향이어도 안 보낸다). 더할 때는 `'시장:코드'` 를
 넣고 main 에 올린 뒤 `railway` 가지에도 민다(서버가 markets.py 를 읽는다).
