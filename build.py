@@ -411,7 +411,7 @@ def drop_banks_reits(m, rows):
         ind = INDUSTRIES.get(k, "")
         ind = "" if ind == "-" else ind
         sec = r.get("sector", "") or SECTORS.get(k, "")
-        if excluded(m, r.get("name", ""), sec, ind) or blocked(m, c):        # blocked = 회원님이 영원히 빼라고 한 회사(markets.BLOCKED)
+        if excluded(m, r.get("name", ""), sec, ind, key=k) or blocked(m, c):        # blocked = 회원님이 영원히 빼라고 한 회사(markets.BLOCKED)
             bad.add(c)
         # ETF·채권 펀드의 결산단신은 제목에 회계기준(日本基準·IFRS)이 없고 계산 기간(3月21日～9月20日)이 붙는다 — 실측 181건 전부 ETF(11/03)
         t = r.get("title") or ""

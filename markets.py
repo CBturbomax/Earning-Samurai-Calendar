@@ -564,7 +564,11 @@ IND_FIX = {"us:VIK": "Cruise Lines", "us:CCL": "Cruise Lines", "us:RCL": "Cruise
 _US_NAME_BANK = _re.compile(r"\bbancorp|\bbancshares|\bbankshares|\bbanc\b|\bbank\b", _re.I)
 _US_NAME_REIT = _re.compile(r"\breit\b|real estate investment trust|realty trust", _re.I)
 _HK_NAME_OUT = _re.compile(r"\bbank\b|\bbk\b|銀行|航運|物流|\bshipping\b|\blogistics\b|\breit\b|產業信託|置業信託|房託|房地產投資信託|"
-                          r"地產|置業|物業|燃氣|煤氣|電力|電能|\bproperties\b|\bestates?\b", _re.I)
+                          r"地產|置業|物業|燃氣|煤氣|電力|電能|\bproperties\b|\bestates?\b|"
+                          # 건설·교육도 뺀다(회원님 12/3: "홍콩에 무슨 부동산, 건설, 교육 이런 회사들 다 없애 버려")
+                          r"建築|建設|建工|\bconstruction\b|教育|\beducation\b|學校|学校", _re.I)
+# 홍콩만 더 빼는 세부 업종(야후) — 건설·교육(12/3). 부동산(Real Estate)은 위 _IND_OUT 이 세 시장 공통으로 이미 뺀다.
+_HK_IND_OUT = _re.compile(r"engineering & construction|residential construction|education & training", _re.I)
 _JP_SECT_OUT = {"銀行", "銀行業", "REIT", "不動産", "不動産業", "電力", "ガス", "電気・ガス業",
                 "陸運", "陸運業", "海運", "海運業", "倉庫", "倉庫・運輸関連業"}       # 철도·택배·물류·해운(10/30)
 # 철도·지하철도 뺀다(회원님 10/30: "일본 철도, 지하철 뭐 이런 회사들은 보내지 마. 어닝사무라이에도 넣지 말고").
@@ -669,12 +673,19 @@ def blocked(mkt, code):
     return f"{mkt}:{code}" in BLOCKED
 
 
-def excluded(mkt, name="", sector="", industry=""):
-    """은행·리츠·부동산·도시가스·지역전력·임대업인가. 세부 업종(industry)이 있으면 그것만 보고, 없을 때만 이름을 본다."""
+# 업종 규칙에 걸리지만 남길 회사 — 야후 업종이 실제 사업과 다른 것. 둥팡전쉬안 01797 은 '교육'으로 잡히지만 라이브커머스 회사다(12/3).
+EXCLUDE_KEEP = {"hk:01797"}
+
+
+def excluded(mkt, name="", sector="", industry="", key=""):
+    """은행·리츠·부동산·도시가스·지역전력·임대업인가. 세부 업종(industry)이 있으면 그것만 보고, 없을 때만 이름을 본다.
+    (홍콩은 업종이 있어도 이름을 한 번 더 본다 — 건설·교육·부동산, 12/3.) key('시장:코드')가 EXCLUDE_KEEP 이면 아니다."""
+    if key and key in EXCLUDE_KEEP:
+        return False
     if mkt == "jp":
         return sector in _JP_SECT_OUT or bool(_JP_NAME_OUT.search(name or ""))
     if industry:
-        return bool(_IND_OUT.search(industry))
+        return bool(_IND_OUT.search(industry) or (mkt == "hk" and (_HK_IND_OUT.search(industry) or _HK_NAME_OUT.search(name or ""))))
     if mkt == "us":
         if sector == "Finance" and _US_NAME_BANK.search(name or ""):
             return True
