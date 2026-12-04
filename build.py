@@ -2337,6 +2337,11 @@ def load_geo():
     jp = load_geo_jp()
     for k, v in jp.items():
         out.setdefault(k, v)
+    # 회사 IR 원문에서 손으로 옮긴 지역별 매출(data/geo_hand.json) — 수집기가 엉뚱한 표를 집거나 띄엄띄엄 잡은 회사는 이것으로 갈아끼운다.
+    # 리크루트 6098(회원님 12/4 "지역별 매출이 엉망"): 결산단신에는 지역 표가 없고 수집기가 두 분기만 집어 막대가 둘뿐이었다 → IR 재무데이터 엑셀.
+    for k, v in (_read_stocks("geo_hand.json").get("stocks") or {}).items():
+        if v.get("names") and v.get("pts"):
+            out[k] = {"names": v["names"], "pts": [list(p) for p in v["pts"]], "axis": v.get("axis") or "지역"}
     print(f"  지역: 미국 서류로 최근 분기를 이은 종목 {added:,} · 일본 {len(jp):,}")
     for k in list(out):
         got = current_basis(out[k])
