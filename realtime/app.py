@@ -655,6 +655,11 @@ class Telegram:
     def save(self):
         self.path.write_text(json.dumps(sorted(self.subs)))
 
+    def targets(self):
+        """보낼 곳: 채널·그룹(음수 id)이 있으면 그쪽에만(12/06 회원님: 개인 대화방과 채널에 2개씩 와서 채널만). 없으면 구독자 전부."""
+        ch = [c for c in self.subs if str(c).startswith("-")]
+        return ch or list(self.subs)
+
     def poll(self):
         """새 구독자를 받는다(롱폴링)."""
         while True:
@@ -697,7 +702,7 @@ class Telegram:
         if not TG_TOKEN:
             return
         fid = None                                               # 첫 방에 올린 사진을 다음 방은 번호로 다시 쓴다(올리는 양 절반)
-        for cid in list(self.subs):
+        for cid in self.targets():
             r = (ids or {}).get(cid)
             try:
                 if png:
@@ -742,7 +747,7 @@ class Telegram:
             res = self.api("sendMediaGroup", {"chat_id": cid, "media": json.dumps(media)}, files=files).get("result") or [{}]
             return res[0].get("message_id"), [tg_fid(x) for x in res]
 
-        for cid in list(self.subs):
+        for cid in self.targets():
             try:
                 if not pngs:
                     ids[cid] = self.send_text(cid, caption)
