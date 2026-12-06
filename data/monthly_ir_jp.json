@@ -33,7 +33,7 @@
   },
   "9831": {
    "page": "https://www.yamada-holdings.jp/ir/monthly.html",
-   "fetch_failed": "2026-12-05T23:57:35+00:00"
+   "fetch_failed": "2026-12-06T01:42:41+00:00"
   },
   "3563": {
    "page": "https://food-and-life.co.jp/investor/monthly-information",
@@ -47,7 +47,7 @@
   "2695": {
    "page": "https://www.kurasushi.co.jp/company/ir/library/monthly_reports.html",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-05T23:57:35+00:00"
+   "parse_miss": "2026-12-06T01:42:41+00:00"
   },
   "7606": {
    "page": "https://www.tabaya-holdings.co.jp/ir/monthly/",
@@ -55,14 +55,14 @@
   },
   "3097": {
    "page": "https://www.monogatari.co.jp/ir/date/",
-   "parse_miss": "2026-12-05T23:57:35+00:00"
+   "parse_miss": "2026-12-06T01:42:41+00:00"
   },
   "3197": {
    "page": "https://corp.skylark.co.jp/ir/financial/performance/"
   },
   "4666": {
    "page": "https://www.park24.co.jp/ir/financial/monthly.html",
-   "fetch_failed": "2026-12-05T23:57:35+00:00"
+   "fetch_failed": "2026-12-06T01:42:41+00:00"
   },
   "8016": {
    "page": "https://www.onward-hd.co.jp/ir/finance/monthly.html",
@@ -81,7 +81,7 @@
   "8237": {
    "page": "https://www.matsuya.com/corp/ir/monthly-highlight/",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-05T23:42:36+00:00"
+   "parse_miss": "2026-12-06T01:42:41+00:00"
   },
   "3399": {
    "miss": "2026-12-06"
@@ -120,12 +120,12 @@
   "3387": {
    "page": "https://www.createrestaurants.com/",
    "found": "2026-10-16",
-   "parse_miss": "2026-12-05T23:42:36+00:00"
+   "parse_miss": "2026-12-06T01:42:41+00:00"
   },
   "7581": {
    "page": "https://www.saizeriya.co.jp/",
    "found": "2026-11-14",
-   "parse_miss": "2026-12-05T23:42:36+00:00"
+   "parse_miss": "2026-12-06T01:42:41+00:00"
   },
   "3050": {
    "page": "https://www.dcm-hldgs.co.jp/grp/ir/performance/monthly-report.html",
@@ -151,7 +151,7 @@
   },
   "3222": {
    "page": "https://www.usmh.co.jp/ir/monthly_reports",
-   "parse_miss": "2026-12-05T23:57:35+00:00"
+   "parse_miss": "2026-12-06T01:42:41+00:00"
   },
   "7532": {
    "page": "https://ppih.co.jp/ir/highlight/monthly/",
@@ -244,7 +244,7 @@
   "2593": {
    "page": "https://www.itoen.co.jp/ir/library/monthly_sales_backnumber/",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-05T23:57:35+00:00"
+   "parse_miss": "2026-12-06T01:42:41+00:00"
   },
   "262A": {
    "page": "https://www.zoff.com/ir/monthly/",
@@ -256,12 +256,12 @@
   "2653": {
    "page": "https://www.aeon-kyushu.info",
    "found": "2026-10-17",
-   "parse_miss": "2026-12-05T23:42:36+00:00"
+   "parse_miss": "2026-12-06T01:42:41+00:00"
   },
   "2654": {
    "page": "https://www.asmo1.co.jp",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-05T23:57:35+00:00"
+   "parse_miss": "2026-12-06T01:42:41+00:00"
   },
   "2659": {
    "miss": "2026-12-06"
@@ -305,7 +305,7 @@
   },
   "2730": {
    "page": "https://www.edion.co.jp/ir/library/monthly",
-   "fetch_failed": "2026-12-05T23:57:35+00:00"
+   "fetch_failed": "2026-12-06T01:42:41+00:00"
   },
   "2736": {
    "page": "https://www.festaria.co.jp/company/ir/",
@@ -340,7 +340,7 @@
   "2782": {
    "page": "https://www.seria-group.com",
    "found": "2026-11-27",
-   "parse_miss": "2026-12-05T23:42:36+00:00"
+   "parse_miss": "2026-12-06T01:42:41+00:00"
   },
   "2789": {
    "miss": "2026-12-06"
@@ -373,7 +373,7 @@
   "2991": {
    "page": "https://landnet.co.jp/25651/",
    "found": "2026-10-22",
-   "parse_miss": "2026-12-05T23:42:36+00:00"
+   "parse_miss": "2026-12-06T01:42:41+00:00"
   },
   "3028": {
    "miss": "2026-12-06"
@@ -399,7 +399,7 @@
   "3058": {
    "page": "https://ir.sanyodo.co.jp/ir/irnews.html",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-05T23:57:35+00:00"
+   "parse_miss": "2026-12-06T01:42:41+00:00"
   },
   "3064": {
    "miss": "2026-12-06"
@@ -412,7 +412,7 @@
   "3069": {
    "page": "https://j-fla.com/ir/monthly/",
    "found": "2026-09-28",
-   "parse_miss": "2026-12-05T23:42:36+00:00"
+   "parse_miss": "2026-12-06T01:42:41+00:00"
   },
   "3077": {
    "page": "https://www.horiifood.co.jp/ir/library/prospectus.cgi?id=18"
@@ -428,7 +428,7 @@
   "3087": {
    "page": "https://www.doutor.co.jp/ir/library/monthly/",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-05T23:57:35+00:00"
+   "parse_miss": "2026-12-06T01:42:41+00:00"
   },
   "3135": {
    "miss": "2026-12-06"
@@ -508,7 +508,7 @@
   },
   "3543": {
    "page": "https://komeda-holdings.co.jp/monthly/",
-   "parse_miss": "2026-12-05T23:57:35+00:00"
+   "parse_miss": "2026-12-06T01:42:41+00:00"
   },
   "3544": {
    "page": "https://satudora-hd.co.jp/ir/monthly/",
@@ -531,7 +531,7 @@
   },
   "3591": {
    "page": "https://www.wacoalholdings.jp/ir/monthlydata/",
-   "parse_miss": "2026-12-05T23:57:35+00:00"
+   "parse_miss": "2026-12-06T01:42:41+00:00"
   },
   "9962": {
    "page": "https://www.misumi.co.jp/ir/library/monthly_sales",
@@ -547,7 +547,7 @@
   },
   "9142": {
    "page": "https://www.jrkyushu.co.jp/company/ir/finance/monthly/",
-   "fetch_failed": "2026-12-05T23:57:35+00:00"
+   "fetch_failed": "2026-12-06T01:42:41+00:00"
   },
   "8985": {
    "page": "https://www.jhrth.co.jp/ja/portfolio/review.html",
@@ -556,7 +556,7 @@
   "8963": {
    "page": "https://www.invincible-inv.co.jp",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-05T23:57:35+00:00"
+   "parse_miss": "2026-12-06T01:42:41+00:00"
   },
   "9989": {
    "page": "https://www.sundrug.co.jp/ir/irdata/monthly"
@@ -568,7 +568,7 @@
   "3923": {
    "page": "https://www.rakus.co.jp/ir/monthly-sales/",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-05T23:57:35+00:00"
+   "parse_miss": "2026-12-06T01:42:41+00:00"
   },
   "8242": {
    "page": "https://www.h2o-retailing.co.jp/ja/ir/library/monthly.html",
@@ -577,12 +577,12 @@
   "4680": {
    "page": "https://www.round1-group.co.jp/en/ir/financial-affairs/sales/",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-05T23:57:35+00:00"
+   "parse_miss": "2026-12-06T01:42:41+00:00"
   },
   "8628": {
    "page": "https://www.matsui.co.jp/company/ir/disclosure/business/",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-05T23:57:35+00:00"
+   "parse_miss": "2026-12-06T01:42:41+00:00"
   },
   "8282": {
    "miss": "2026-12-06"
@@ -594,12 +594,12 @@
   "9627": {
    "page": "https://www.ainj.co.jp/corporate/ir/",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-05T23:57:35+00:00"
+   "parse_miss": "2026-12-06T01:42:41+00:00"
   },
   "7630": {
    "page": "https://www.ichibanya.jp/ir/finance/monthly/",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-05T23:57:35+00:00"
+   "parse_miss": "2026-12-06T01:42:41+00:00"
   },
   "2154": {
    "page": "https://www.openupgroup.co.jp",
@@ -617,11 +617,11 @@
   "8214": {
    "page": "https://ir.aoki-hd.co.jp/ja/ir/finance/monthlyreport.html",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-05T23:57:35+00:00"
+   "parse_miss": "2026-12-06T01:42:41+00:00"
   },
   "9974": {
    "page": "https://www.belc.jp/company/library/monthly",
-   "parse_miss": "2026-12-05T23:57:35+00:00"
+   "parse_miss": "2026-12-06T01:42:41+00:00"
   },
   "8276": {
    "page": "https://www.heiwado.jp/ir/sales/monthly"
@@ -820,7 +820,7 @@
   "8927": {
    "page": "https://www.meiho-est.com",
    "found": "2026-10-22",
-   "parse_miss": "2026-12-05T23:42:36+00:00"
+   "parse_miss": "2026-12-06T01:42:41+00:00"
   },
   "6073": {
    "page": "https://www.asante.co.jp/ir/library/disclosure/"
@@ -946,7 +946,7 @@
   "8798": {
    "page": "https://www.advancecreate.co.jp/ir/topics/monthly_report/",
    "found": "2026-09-29",
-   "parse_miss": "2026-12-05T23:42:36+00:00"
+   "parse_miss": "2026-12-06T01:42:41+00:00"
   },
   "386A": {
    "page": "https://www.machioka.co.jp/ir/reports.html",
@@ -1035,7 +1035,7 @@
   "7138": {
    "page": "https://www.torico-corp.com",
    "found": "2026-11-06",
-   "parse_miss": "2026-12-05T23:42:36+00:00"
+   "parse_miss": "2026-12-06T01:42:41+00:00"
   },
   "9399": {
    "miss": "2026-12-06"
@@ -1058,7 +1058,7 @@
   "7062": {
    "page": "https://fureasu.jp/ir/highlight/",
    "found": "2026-12-03",
-   "parse_miss": "2026-12-05T23:42:36+00:00"
+   "parse_miss": "2026-12-06T01:42:41+00:00"
   },
   "3910": {
    "miss": "2026-12-06"
@@ -1084,7 +1084,7 @@
   },
   "9616": {
    "page": "https://www.kyoritsugroup.co.jp/ir/library/?category=16",
-   "parse_miss": "2026-12-05T23:57:35+00:00"
+   "parse_miss": "2026-12-06T01:42:41+00:00"
   },
   "3088": {
    "miss": "2026-12-06"
@@ -1136,7 +1136,7 @@
   },
   "9936": {
    "page": "https://ir.ohsho.co.jp/ir/library/monthly.html",
-   "parse_miss": "2026-12-05T23:57:35+00:00"
+   "parse_miss": "2026-12-06T01:42:41+00:00"
   },
   "4776": {
    "miss": "2026-12-06"
@@ -1199,7 +1199,7 @@
   "8200": {
    "page": "https://www.ringerhut.co.jp/ir/release/monthly.php",
    "found": "2026-10-17",
-   "parse_miss": "2026-12-05T23:42:36+00:00"
+   "parse_miss": "2026-12-06T01:42:41+00:00"
   },
   "4343": {
    "miss": "2026-12-06"
@@ -1218,7 +1218,7 @@
   "3010": {
    "page": "https://www.polaris-holdings.com/ir_performance/",
    "found": "2026-10-17",
-   "parse_miss": "2026-12-05T23:42:36+00:00"
+   "parse_miss": "2026-12-06T01:42:41+00:00"
   },
   "6238": {
    "page": "https://www.furyu.jp/ir/",
@@ -1344,7 +1344,7 @@
   "4911": {
    "page": "https://corp.shiseido.com",
    "found": "2026-11-10",
-   "parse_miss": "2026-12-05T23:42:36+00:00"
+   "parse_miss": "2026-12-06T01:42:41+00:00"
   },
   "2124": {
    "miss": "2026-12-04"
@@ -9234,7 +9234,7 @@
      "doc": "https://www.workman.co.jp/ir%e6%83%85%e5%a0%b1/%e6%9c%88%e6%ac%a1%e5%a0%b1%e5%91%8a"
     }
    },
-   "ts": "2026-12-05T23:57:35+00:00",
+   "ts": "2026-12-06T01:42:41+00:00",
    "pdf_ts": "2026-11-23T06:39:26+00:00",
    "pdf": {
     "2026-04": {
@@ -28995,7 +28995,7 @@
      "doc": "https://www.arcs-g.co.jp/ir/monthly-performance/index.html"
     }
    },
-   "ts": "2026-12-05T23:57:35+00:00"
+   "ts": "2026-12-06T01:42:41+00:00"
   },
   "7532": {
    "name": "ＰＰＩＨ",
@@ -40944,13 +40944,13 @@
      "doc": "https://www.toridoll.com/ir/finance/report/"
     }
    },
-   "ts": "2026-12-05T23:57:35+00:00"
+   "ts": "2026-12-06T01:42:41+00:00"
   },
   "9007": {
    "name": "小田急電鉄",
    "page": "https://www.odakyu.jp",
    "months": {},
-   "ts": "2026-12-05T23:57:35+00:00",
+   "ts": "2026-12-06T01:42:41+00:00",
    "pdf_ts": "2026-12-04T02:30:29+00:00",
    "pdf": {
     "2026-04": {
@@ -41250,7 +41250,7 @@
      "doc": "https://www.axial-r.com/ir/monthlysalestrends/"
     }
    },
-   "ts": "2026-12-05T23:57:35+00:00"
+   "ts": "2026-12-06T01:42:41+00:00"
   },
   "9900": {
    "name": "サガミホールディングス",
@@ -42527,7 +42527,7 @@
      "doc": "https://www.royal-holdings.co.jp/ir/finance/sales/"
     }
    },
-   "ts": "2026-12-05T23:57:35+00:00"
+   "ts": "2026-12-06T01:42:41+00:00"
   },
   "7561": {
    "name": "ハークスレイホールディングス",
@@ -42749,7 +42749,7 @@
      "doc": "https://www.hurxley.co.jp/ir_information/month/"
     }
    },
-   "ts": "2026-12-05T23:57:35+00:00"
+   "ts": "2026-12-06T01:42:41+00:00"
   },
   "7416": {
    "name": "はるやまホールディングス",
@@ -44749,7 +44749,7 @@
      "doc": "https://www.nsd.co.jp/ir/irmaterial/sokuhou.html"
     }
    },
-   "ts": "2026-12-05T23:57:35+00:00"
+   "ts": "2026-12-06T01:42:41+00:00"
   },
   "8173": {
    "name": "Ｊｏｓｈｉｎ",
@@ -52969,8 +52969,8 @@
    "name": "Ｈ２Ｏリテイリング",
    "page": "https://www.h2o-retailing.co.jp/ja/ir/library/monthly.html",
    "months": {},
-   "ts": "2026-12-05T23:57:35+00:00",
-   "pdf_ts": "2026-12-03T02:13:40+00:00",
+   "ts": "2026-12-06T01:42:41+00:00",
+   "pdf_ts": "2026-12-06T01:42:41+00:00",
    "pdf": {
     "2020-04": {
      "doc": "https://www.h2o-retailing.co.jp/ja/ir/library/monthly/main/010/teaserItems2/0/linkList/01/link/202103_suii_jp.pdf",
@@ -61353,15 +61353,15 @@
      "doc": "https://www.village-v.co.jp/company/ir/sales_trend/"
     }
    },
-   "ts": "2026-12-05T23:57:35+00:00",
-   "pdf_ts": "2026-12-03T01:06:35+00:00"
+   "ts": "2026-12-06T01:42:41+00:00",
+   "pdf_ts": "2026-12-06T01:42:41+00:00"
   },
   "9973": {
    "name": "ＫＯＺＯホールディングス",
    "page": "https://kozohd.co.jp",
    "months": {},
-   "ts": "2026-12-05T23:57:35+00:00",
-   "pdf_ts": "2026-12-05T01:05:43+00:00",
+   "ts": "2026-12-06T01:42:41+00:00",
+   "pdf_ts": "2026-12-06T01:42:41+00:00",
    "pdf": {
     "2021-01": {
      "doc": "https://kozohd.co.jp/wp-content/uploads/2021/03/62aee7c506643bb2ed85039f526476fe.pdf",
@@ -61529,52 +61529,52 @@
      "2026-07": [
       99.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-08": [
       100.1,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-09": [
       100.7,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-10": [
       101.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/11/2026年10月度-月次売上-昨対比_1109.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-01": [
       103.7,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       106.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       107.6,
       "https://kozohd.co.jp/wp-content/uploads/2026/04/2026年３月度-月次売上-昨対比_0407.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       110.1,
       "https://kozohd.co.jp/wp-content/uploads/2026/05/2026年４月度-月次売上-昨対比_0508.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       113.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/06/2026年5月度-月次売上-昨対比_0605.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       100.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/07/2026年6月度-月次売上-昨対比_0707.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-07": [
       104.1,
@@ -61641,52 +61641,52 @@
      "2026-07": [
       95.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-08": [
       96.4,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-09": [
       93.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-10": [
       95.7,
       "https://kozohd.co.jp/wp-content/uploads/2026/11/2026年10月度-月次売上-昨対比_1109.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-01": [
       103.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       103.6,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       100.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/04/2026年３月度-月次売上-昨対比_0407.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       101.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/05/2026年４月度-月次売上-昨対比_0508.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       105.7,
       "https://kozohd.co.jp/wp-content/uploads/2026/06/2026年5月度-月次売上-昨対比_0605.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       94.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/07/2026年6月度-月次売上-昨対比_0707.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-07": [
       96.5,
@@ -61753,52 +61753,52 @@
      "2026-07": [
       104.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-08": [
       103.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-09": [
       108.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-10": [
       106.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/11/2026年10月度-月次売上-昨対比_1109.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-01": [
       100.4,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       103.1,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       106.7,
       "https://kozohd.co.jp/wp-content/uploads/2026/04/2026年３月度-月次売上-昨対比_0407.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       109.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/05/2026年４月度-月次売上-昨対比_0508.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       107.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/06/2026年5月度-月次売上-昨対比_0605.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       106.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/07/2026年6月度-月次売上-昨対比_0707.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-07": [
       107.9,
@@ -61865,52 +61865,52 @@
      "2026-07": [
       94.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-08": [
       96.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-09": [
       102.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-10": [
       100.7,
       "https://kozohd.co.jp/wp-content/uploads/2026/11/2026年10月度-月次売上-昨対比_1109.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-01": [
       98.6,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       103.4,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       99.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/04/2026年３月度-月次売上-昨対比_0407.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       104.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/05/2026年４月度-月次売上-昨対比_0508.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       112.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/06/2026年5月度-月次売上-昨対比_0605.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       94.6,
       "https://kozohd.co.jp/wp-content/uploads/2026/07/2026年6月度-月次売上-昨対比_0707.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-07": [
       97.8,
@@ -61977,52 +61977,52 @@
      "2026-07": [
       89.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-08": [
       91.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-09": [
       89.6,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-10": [
       92.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/11/2026年10月度-月次売上-昨対比_1109.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-01": [
       94.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       100.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       95.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/04/2026年３月度-月次売上-昨対比_0407.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       97.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/05/2026年４月度-月次売上-昨対比_0508.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       102.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/06/2026年5月度-月次売上-昨対比_0605.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       87.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/07/2026年6月度-月次売上-昨対比_0707.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-07": [
       93.2,
@@ -62089,52 +62089,52 @@
      "2026-07": [
       106.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-08": [
       106.1,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-09": [
       113.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-10": [
       108.4,
       "https://kozohd.co.jp/wp-content/uploads/2026/11/2026年10月度-月次売上-昨対比_1109.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-01": [
       104.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       103.1,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       103.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/04/2026年３月度-月次売上-昨対比_0407.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       107.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/05/2026年４月度-月次売上-昨対比_0508.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       109.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/06/2026年5月度-月次売上-昨対比_0605.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       108.7,
       "https://kozohd.co.jp/wp-content/uploads/2026/07/2026年6月度-月次売上-昨対比_0707.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-07": [
       105.0,
@@ -62201,52 +62201,52 @@
      "2026-07": [
       110.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-08": [
       108.4,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-09": [
       104.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-10": [
       108.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/11/2026年10月度-月次売上-昨対比_1109.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-01": [
       118.4,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       119.4,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       131.1,
       "https://kozohd.co.jp/wp-content/uploads/2026/04/2026年３月度-月次売上-昨対比_0407.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       128.6,
       "https://kozohd.co.jp/wp-content/uploads/2026/05/2026年４月度-月次売上-昨対比_0508.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       126.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/06/2026年5月度-月次売上-昨対比_0605.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       113.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/07/2026年6月度-月次売上-昨対比_0707.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-07": [
       113.4,
@@ -62313,52 +62313,52 @@
      "2026-07": [
       105.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-08": [
       107.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-09": [
       101.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-10": [
       108.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/11/2026年10月度-月次売上-昨対比_1109.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-01": [
       124.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       116.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       111.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/04/2026年３月度-月次売上-昨対比_0407.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       109.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/05/2026年４月度-月次売上-昨対比_0508.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       121.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/06/2026年5月度-月次売上-昨対比_0605.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       106.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/07/2026年6月度-月次売上-昨対比_0707.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-07": [
       95.6,
@@ -62425,52 +62425,52 @@
      "2026-07": [
       104.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-08": [
       101.1,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-09": [
       103.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-10": [
       99.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/11/2026年10月度-月次売上-昨対比_1109.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-01": [
       95.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       102.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       117.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/04/2026年３月度-月次売上-昨対比_0407.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       117.4,
       "https://kozohd.co.jp/wp-content/uploads/2026/05/2026年４月度-月次売上-昨対比_0508.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       104.6,
       "https://kozohd.co.jp/wp-content/uploads/2026/06/2026年5月度-月次売上-昨対比_0605.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       106.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/07/2026年6月度-月次売上-昨対比_0707.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-07": [
       118.6,
@@ -62537,52 +62537,52 @@
      "2026-07": [
       99.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-08": [
       97.7,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-09": [
       90.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-10": [
       103.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/11/2026年10月度-月次売上-昨対比_1109.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-01": [
       108.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       102.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       100.1,
       "https://kozohd.co.jp/wp-content/uploads/2026/04/2026年３月度-月次売上-昨対比_0407.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       104.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/05/2026年４月度-月次売上-昨対比_0508.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       100.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/06/2026年5月度-月次売上-昨対比_0605.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       95.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/07/2026年6月度-月次売上-昨対比_0707.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-07": [
       105.0,
@@ -62649,52 +62649,52 @@
      "2026-07": [
       91.7,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-08": [
       91.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-09": [
       90.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-10": [
       95.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/11/2026年10月度-月次売上-昨対比_1109.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-01": [
       103.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       97.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       97.4,
       "https://kozohd.co.jp/wp-content/uploads/2026/04/2026年３月度-月次売上-昨対比_0407.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       97.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/05/2026年４月度-月次売上-昨対比_0508.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       94.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/06/2026年5月度-月次売上-昨対比_0605.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       87.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/07/2026年6月度-月次売上-昨対比_0707.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-07": [
       102.2,
@@ -62761,52 +62761,52 @@
      "2026-07": [
       108.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-08": [
       106.4,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-09": [
       100.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-10": [
       108.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/11/2026年10月度-月次売上-昨対比_1109.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-01": [
       104.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       105.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       102.7,
       "https://kozohd.co.jp/wp-content/uploads/2026/04/2026年３月度-月次売上-昨対比_0407.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       107.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/05/2026年４月度-月次売上-昨対比_0508.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       106.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/06/2026年5月度-月次売上-昨対比_0605.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       108.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/07/2026年6月度-月次売上-昨対比_0707.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-07": [
       102.7,
@@ -62873,52 +62873,52 @@
      "2026-07": [
       103.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-08": [
       97.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-09": [
       93.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-10": [
       88.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/11/2026年10月度-月次売上-昨対比_1109.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-01": [
       101.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       98.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       110.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/04/2026年３月度-月次売上-昨対比_0407.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       106.6,
       "https://kozohd.co.jp/wp-content/uploads/2026/05/2026年４月度-月次売上-昨対比_0508.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       100.4,
       "https://kozohd.co.jp/wp-content/uploads/2026/06/2026年5月度-月次売上-昨対比_0605.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       107.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/07/2026年6月度-月次売上-昨対比_0707.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-07": [
       119.8,
@@ -62985,52 +62985,52 @@
      "2026-07": [
       100.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-08": [
       94.6,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-09": [
       90.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-10": [
       85.1,
       "https://kozohd.co.jp/wp-content/uploads/2026/11/2026年10月度-月次売上-昨対比_1109.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-01": [
       102.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       95.1,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       105.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/04/2026年３月度-月次売上-昨対比_0407.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       104.7,
       "https://kozohd.co.jp/wp-content/uploads/2026/05/2026年４月度-月次売上-昨対比_0508.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       96.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/06/2026年5月度-月次売上-昨対比_0605.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       104.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/07/2026年6月度-月次売上-昨対比_0707.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-07": [
       116.3,
@@ -63097,52 +63097,52 @@
      "2026-07": [
       103.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-08": [
       103.1,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-09": [
       102.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-10": [
       103.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/11/2026年10月度-月次売上-昨対比_1109.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-01": [
       99.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       103.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       104.4,
       "https://kozohd.co.jp/wp-content/uploads/2026/04/2026年３月度-月次売上-昨対比_0407.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       101.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/05/2026年４月度-月次売上-昨対比_0508.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       104.6,
       "https://kozohd.co.jp/wp-content/uploads/2026/06/2026年5月度-月次売上-昨対比_0605.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       102.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/07/2026年6月度-月次売上-昨対比_0707.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-07": [
       103.0,
@@ -63209,52 +63209,52 @@
      "2026-07": [
       98.7,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-08": [
       102.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-09": [
       97.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-10": [
       99.7,
       "https://kozohd.co.jp/wp-content/uploads/2026/11/2026年10月度-月次売上-昨対比_1109.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-01": [
       105.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       108.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       105.6,
       "https://kozohd.co.jp/wp-content/uploads/2026/04/2026年３月度-月次売上-昨対比_0407.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       97.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/05/2026年４月度-月次売上-昨対比_0508.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       102.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/06/2026年5月度-月次売上-昨対比_0605.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       94.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/07/2026年6月度-月次売上-昨対比_0707.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-07": [
       101.4,
@@ -63321,52 +63321,52 @@
      "2026-07": [
       94.1,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-08": [
       96.1,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-09": [
       93.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-10": [
       90.4,
       "https://kozohd.co.jp/wp-content/uploads/2026/11/2026年10月度-月次売上-昨対比_1109.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-01": [
       97.4,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       99.1,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       97.1,
       "https://kozohd.co.jp/wp-content/uploads/2026/04/2026年３月度-月次売上-昨対比_0407.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       94.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/05/2026年４月度-月次売上-昨対比_0508.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       96.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/06/2026年5月度-月次売上-昨対比_0605.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       88.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/07/2026年6月度-月次売上-昨対比_0707.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-07": [
       91.8,
@@ -63433,52 +63433,52 @@
      "2026-07": [
       100.4,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-08": [
       101.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-09": [
       101.7,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-10": [
       104.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/11/2026年10月度-月次売上-昨対比_1109.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-01": [
       99.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       104.7,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       106.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/04/2026年３月度-月次売上-昨対比_0407.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       108.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/05/2026年４月度-月次売上-昨対比_0508.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       115.1,
       "https://kozohd.co.jp/wp-content/uploads/2026/06/2026年5月度-月次売上-昨対比_0605.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       101.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/07/2026年6月度-月次売上-昨対比_0707.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-07": [
       110.0,
@@ -63545,52 +63545,52 @@
      "2026-07": [
       94.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-08": [
       96.6,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-09": [
       92.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-10": [
       97.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/11/2026年10月度-月次売上-昨対比_1109.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-01": [
       100.1,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       101.6,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       100.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/04/2026年３月度-月次売上-昨対比_0407.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       100.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/05/2026年４月度-月次売上-昨対比_0508.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       107.4,
       "https://kozohd.co.jp/wp-content/uploads/2026/06/2026年5月度-月次売上-昨対比_0605.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       94.6,
       "https://kozohd.co.jp/wp-content/uploads/2026/07/2026年6月度-月次売上-昨対比_0707.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-07": [
       101.1,
@@ -63657,52 +63657,52 @@
      "2026-07": [
       105.7,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-08": [
       104.6,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-09": [
       109.4,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-10": [
       107.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/11/2026年10月度-月次売上-昨対比_1109.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-01": [
       99.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       103.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       105.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/04/2026年３月度-月次売上-昨対比_0407.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       108.6,
       "https://kozohd.co.jp/wp-content/uploads/2026/05/2026年４月度-月次売上-昨対比_0508.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       107.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/06/2026年5月度-月次売上-昨対比_0605.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       106.7,
       "https://kozohd.co.jp/wp-content/uploads/2026/07/2026年6月度-月次売上-昨対比_0707.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-07": [
       108.8,
@@ -63769,52 +63769,52 @@
      "2026-07": [
       96.6,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-08": [
       98.7,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-09": [
       103.4,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-10": [
       101.4,
       "https://kozohd.co.jp/wp-content/uploads/2026/11/2026年10月度-月次売上-昨対比_1109.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-01": [
       92.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       99.1,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       97.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/04/2026年３月度-月次売上-昨対比_0407.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       104.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/05/2026年４月度-月次売上-昨対比_0508.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       116.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/06/2026年5月度-月次売上-昨対比_0605.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       96.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/07/2026年6月度-月次売上-昨対比_0707.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-07": [
       110.8,
@@ -63881,52 +63881,52 @@
      "2026-07": [
       88.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-08": [
       91.1,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-09": [
       88.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-10": [
       91.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/11/2026年10月度-月次売上-昨対比_1109.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-01": [
       88.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       95.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       93.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/04/2026年３月度-月次売上-昨対比_0407.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       96.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/05/2026年４月度-月次売上-昨対比_0508.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       105.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/06/2026年5月度-月次売上-昨対比_0605.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       87.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/07/2026年6月度-月次売上-昨対比_0707.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-07": [
       104.0,
@@ -63993,52 +63993,52 @@
      "2026-07": [
       108.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-08": [
       108.4,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-09": [
       116.4,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-10": [
       111.1,
       "https://kozohd.co.jp/wp-content/uploads/2026/11/2026年10月度-月次売上-昨対比_1109.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-01": [
       104.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       103.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       103.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/04/2026年３月度-月次売上-昨対比_0407.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       108.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/05/2026年４月度-月次売上-昨対比_0508.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       110.4,
       "https://kozohd.co.jp/wp-content/uploads/2026/06/2026年5月度-月次売上-昨対比_0605.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       110.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/07/2026年6月度-月次売上-昨対比_0707.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-07": [
       106.5,
@@ -64105,52 +64105,52 @@
      "2026-07": [
       96.6,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-08": [
       95.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-09": [
       106.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-10": [
       117.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/11/2026年10月度-月次売上-昨対比_1109.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-01": [
       111.6,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       110.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       95.4,
       "https://kozohd.co.jp/wp-content/uploads/2026/04/2026年３月度-月次売上-昨対比_0407.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       96.4,
       "https://kozohd.co.jp/wp-content/uploads/2026/05/2026年４月度-月次売上-昨対比_0508.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       97.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/06/2026年5月度-月次売上-昨対比_0605.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       92.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/07/2026年6月度-月次売上-昨対比_0707.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-07": [
       108.9,
@@ -64217,52 +64217,52 @@
      "2026-07": [
       105.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-08": [
       107.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-09": [
       102.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-10": [
       117.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/11/2026年10月度-月次売上-昨対比_1109.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-01": [
       124.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       116.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       111.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       109.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       121.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       106.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-07": [
       91.8,
@@ -64329,52 +64329,52 @@
      "2026-07": [
       106.1,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-08": [
       104.4,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-09": [
       103.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-10": [
       99.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/11/2026年10月度-月次売上-昨対比_1109.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-01": [
       101.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       105.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       100.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/04/2026年３月度-月次売上-昨対比_0407.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       104.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/05/2026年４月度-月次売上-昨対比_0508.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       104.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/06/2026年5月度-月次売上-昨対比_0605.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       106.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/07/2026年6月度-月次売上-昨対比_0707.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-07": [
       118.6,
@@ -64441,52 +64441,52 @@
      "2026-07": [
       102.7,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-08": [
       101.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-09": [
       92.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-10": [
       104.6,
       "https://kozohd.co.jp/wp-content/uploads/2026/11/2026年10月度-月次売上-昨対比_1109.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-01": [
       111.6,
       "https://kozohd.co.jp/wp-content/uploads/2026/04/2026年３月度-月次売上-昨対比_0407.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       110.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/04/2026年３月度-月次売上-昨対比_0407.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       122.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/04/2026年３月度-月次売上-昨対比_0407.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       113.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/05/2026年４月度-月次売上-昨対比_0508.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       105.4,
       "https://kozohd.co.jp/wp-content/uploads/2026/06/2026年5月度-月次売上-昨対比_0605.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       112.7,
       "https://kozohd.co.jp/wp-content/uploads/2026/07/2026年6月度-月次売上-昨対比_0707.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-07": [
       125.2,
@@ -64553,52 +64553,52 @@
      "2026-07": [
       91.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-08": [
       91.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-09": [
       92.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-10": [
       97.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/11/2026年10月度-月次売上-昨対比_1109.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-01": [
       110.6,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       104.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       92.7,
       "https://kozohd.co.jp/wp-content/uploads/2026/04/2026年３月度-月次売上-昨対比_0407.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       92.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/05/2026年４月度-月次売上-昨対比_0508.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       92.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/06/2026年5月度-月次売上-昨対比_0605.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       86.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/07/2026年6月度-月次売上-昨対比_0707.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-07": [
       121.0,
@@ -64665,52 +64665,52 @@
      "2026-07": [
       102.1,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-08": [
       102.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-09": [
       100.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-10": [
       106.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/11/2026年10月度-月次売上-昨対比_1109.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-01": [
       108.1,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       109.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       106.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/04/2026年３月度-月次売上-昨対比_0407.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       103.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/05/2026年４月度-月次売上-昨対比_0508.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       104.7,
       "https://kozohd.co.jp/wp-content/uploads/2026/06/2026年5月度-月次売上-昨対比_0605.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       103.1,
       "https://kozohd.co.jp/wp-content/uploads/2026/07/2026年6月度-月次売上-昨対比_0707.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-07": [
       103.5,
@@ -64777,52 +64777,52 @@
      "2026-07": [
       102.7,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-08": [
       101.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-09": [
       94.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-10": [
       89.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/11/2026年10月度-月次売上-昨対比_1109.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-01": [
       103.7,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       106.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       107.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       110.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       113.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       100.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-07": [
       100.5,
@@ -64889,52 +64889,52 @@
      "2026-07": [
       100.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-08": [
       99.1,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-09": [
       91.6,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-10": [
       86.4,
       "https://kozohd.co.jp/wp-content/uploads/2026/11/2026年10月度-月次売上-昨対比_1109.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-01": [
       110.6,
       "https://kozohd.co.jp/wp-content/uploads/2026/04/2026年３月度-月次売上-昨対比_0407.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       104.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/04/2026年３月度-月次売上-昨対比_0407.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       115.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/04/2026年３月度-月次売上-昨対比_0407.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       110.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/05/2026年４月度-月次売上-昨対比_0508.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       100.6,
       "https://kozohd.co.jp/wp-content/uploads/2026/06/2026年5月度-月次売上-昨対比_0605.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       109.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/07/2026年6月度-月次売上-昨対比_0707.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-07": [
       92.3,
@@ -65001,52 +65001,52 @@
      "2026-07": [
       104.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-08": [
       107.1,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-09": [
       103.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-10": [
       103.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/11/2026年10月度-月次売上-昨対比_1109.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-01": [
       108.1,
       "https://kozohd.co.jp/wp-content/uploads/2026/04/2026年３月度-月次売上-昨対比_0407.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       109.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/04/2026年３月度-月次売上-昨対比_0407.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       108.7,
       "https://kozohd.co.jp/wp-content/uploads/2026/04/2026年３月度-月次売上-昨対比_0407.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       104.1,
       "https://kozohd.co.jp/wp-content/uploads/2026/05/2026年４月度-月次売上-昨対比_0508.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       106.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/06/2026年5月度-月次売上-昨対比_0605.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       106.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/07/2026年6月度-月次売上-昨対比_0707.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-07": [
       108.9,
@@ -65113,52 +65113,52 @@
      "2026-07": [
       104.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-08": [
       107.1,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-09": [
       104.6,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-10": [
       110.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/11/2026年10月度-月次売上-昨対比_1109.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-01": [
       100.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       103.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       106.7,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       109.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       107.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       106.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-01": [
       100.4,
@@ -65195,32 +65195,32 @@
      "2026-01": [
       98.6,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       103.4,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       99.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       104.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       112.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       94.6,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-01": [
       84.4,
@@ -65257,32 +65257,32 @@
      "2026-01": [
       103.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       103.6,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       101.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       101.1,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       105.7,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       94.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-01": [
       84.1,
@@ -65319,32 +65319,32 @@
      "2026-01": [
       104.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       103.1,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       103.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       107.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       109.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       108.7,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-01": [
       103.3,
@@ -65381,32 +65381,32 @@
      "2026-01": [
       118.4,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       119.4,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       131.1,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       128.6,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       126.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       113.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-01": [
       106.3,
@@ -65443,32 +65443,32 @@
      "2026-01": [
       94.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       100.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       95.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       97.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       102.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       87.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-01": [
       102.9,
@@ -65505,32 +65505,32 @@
      "2026-01": [
       95.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       102.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       117.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       117.4,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       104.6,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       106.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-01": [
       119.0,
@@ -65567,32 +65567,32 @@
      "2026-01": [
       108.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       102.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       100.1,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       104.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       100.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       95.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-01": [
       107.4,
@@ -65629,32 +65629,32 @@
      "2026-01": [
       124.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       116.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       111.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       109.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       121.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       106.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-01": [
       90.2,
@@ -65691,32 +65691,32 @@
      "2026-01": [
       104.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       105.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       102.7,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       107.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       106.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       108.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-01": [
       99.1,
@@ -65753,32 +65753,32 @@
      "2026-01": [
       101.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       100.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       113.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       108.7,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       100.4,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       107.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-01": [
       90.3,
@@ -65815,32 +65815,32 @@
      "2026-01": [
       103.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       97.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       97.4,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       97.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       94.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       87.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-01": [
       91.2,
@@ -65877,32 +65877,32 @@
      "2026-01": [
       100.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       104.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       105.6,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       102.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       104.6,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       102.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-01": [
       103.4,
@@ -65939,32 +65939,32 @@
      "2026-01": [
       105.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       108.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       105.6,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       97.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       102.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       94.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-01": [
       114.9,
@@ -66001,32 +66001,32 @@
      "2026-01": [
       101.6,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       96.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       107.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       105.7,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       96.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       104.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-01": [
       111.0,
@@ -66063,32 +66063,32 @@
      "2026-01": [
       99.4,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       102.7,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       105.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       108.6,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       107.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       106.7,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-01": [
       103.8,
@@ -66125,32 +66125,32 @@
      "2026-01": [
       98.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       104.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       106.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       108.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       115.1,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       101.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-01": [
       91.8,
@@ -66187,32 +66187,32 @@
      "2026-01": [
       97.4,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       99.1,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       97.1,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       94.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       96.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       88.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-01": [
       97.7,
@@ -66249,32 +66249,32 @@
      "2026-01": [
       92.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       99.1,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       97.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       104.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       116.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       96.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-01": [
       117.9,
@@ -66311,32 +66311,32 @@
      "2026-01": [
       99.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       101.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       100.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       100.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       107.4,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       94.6,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-01": [
       113.5,
@@ -66373,32 +66373,32 @@
      "2026-01": [
       104.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       103.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       103.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       108.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       110.4,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       110.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-01": [
       101.8,
@@ -66435,32 +66435,32 @@
      "2026-01": [
       97.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       95.6,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       93.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       96.4,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       97.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       92.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-01": [
       118.9,
@@ -66497,32 +66497,32 @@
      "2026-01": [
       88.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       95.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       93.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       96.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       105.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       87.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-01": [
       116.8,
@@ -66559,32 +66559,32 @@
      "2026-01": [
       102.1,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       103.7,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       100.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       104.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       104.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       106.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-01": [
       115.7,
@@ -66621,32 +66621,32 @@
      "2026-01": [
       111.6,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       110.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       122.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       113.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       105.4,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       112.7,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-01": [
       140.4,
@@ -66683,32 +66683,32 @@
      "2026-01": [
       95.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       92.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       92.7,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       92.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       92.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       86.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-01": [
       96.8,
@@ -66745,32 +66745,32 @@
      "2026-01": [
       101.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       105.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       106.0,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       103.3,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       104.7,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       103.1,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-01": [
       101.0,
@@ -66807,32 +66807,32 @@
      "2026-01": [
       111.6,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       110.5,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       122.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       113.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       105.4,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       112.7,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-01": [
       97.9,
@@ -66869,32 +66869,32 @@
      "2026-01": [
       110.6,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       104.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       115.9,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       110.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       100.6,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       109.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-01": [
       120.7,
@@ -66931,32 +66931,32 @@
      "2026-01": [
       108.1,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       109.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       108.7,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       104.1,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       106.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       106.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-01": [
       104.2,
@@ -66993,32 +66993,32 @@
      "2026-01": [
       108.1,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-02": [
       109.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-03": [
       108.7,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-04": [
       104.1,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-05": [
       106.2,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-06": [
       106.8,
       "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-01": [
       100.4,
@@ -69760,7 +69760,7 @@
      "doc": "https://www.sundrug.co.jp/ir/irdata/monthly"
     }
    },
-   "ts": "2026-12-05T23:57:35+00:00"
+   "ts": "2026-12-06T01:42:41+00:00"
   },
   "7616": {
    "name": "コロワイド",
@@ -70642,7 +70642,7 @@
      "doc": "https://ssl4.eir-parts.net/V4Public/eir/7616/ja/announcement/announcement_0.js"
     }
    },
-   "ts": "2026-12-05T23:57:35+00:00"
+   "ts": "2026-12-06T01:42:41+00:00"
   },
   "3148": {
    "name": "クリエイトＳＤＨＤ",
@@ -70674,7 +70674,7 @@
      "doc": "https://www.createsdhd.co.jp/ir/monthly/"
     }
    },
-   "ts": "2026-12-05T23:57:35+00:00"
+   "ts": "2026-12-06T01:42:41+00:00"
   },
   "8273": {
    "name": "イズミ",
@@ -70721,7 +70721,7 @@
      "doc": "https://www.izumi.co.jp/ir/finance/monthly/"
     }
    },
-   "ts": "2026-12-05T23:57:35+00:00"
+   "ts": "2026-12-06T01:42:41+00:00"
   },
   "7476": {
    "name": "アズワン",
@@ -70827,7 +70827,7 @@
      "doc": "https://www.heiwado.jp/ir/sales/monthly"
     }
    },
-   "ts": "2026-12-05T23:57:35+00:00"
+   "ts": "2026-12-06T01:42:41+00:00"
   },
   "8153": {
    "name": "モスフードサービス",
@@ -71829,7 +71829,7 @@
      "doc": "https://ssl4.eir-parts.net/V4Public/eir/8153/ja/announcement/announcement_24.js"
     }
    },
-   "ts": "2026-12-05T23:57:35+00:00"
+   "ts": "2026-12-06T01:42:41+00:00"
   },
   "7643": {
    "name": "ダイイチ",
@@ -78482,7 +78482,7 @@
    "name": "トライアルホールディングス",
    "page": "https://www.trial-holdings.inc/news/release/3346/",
    "months": {},
-   "ts": "2026-12-05T23:57:35+00:00",
+   "ts": "2026-12-06T01:42:41+00:00",
    "pdf_ts": "2026-11-04T01:34:23+00:00",
    "pdf": {
     "2026-07": {
@@ -78746,8 +78746,8 @@
    "name": "パルグループＨＤ",
    "page": "https://www.palgroup.holdings",
    "months": {},
-   "ts": "2026-12-05T23:57:35+00:00",
-   "pdf_ts": "2026-12-05T00:13:05+00:00",
+   "ts": "2026-12-06T01:42:41+00:00",
+   "pdf_ts": "2026-12-06T01:42:41+00:00",
    "pdf": {
     "2026-02": {
      "doc": "https://www.palgroup.holdings/wp/wp-content/uploads/2026/10/5b6c0842f4d058e04740f702a20904d5.pdf",
@@ -80145,7 +80145,7 @@
      "doc": "https://www.yoshinoya-holdings.com/ir/report/yoshinoya/"
     }
    },
-   "ts": "2026-12-05T23:57:35+00:00"
+   "ts": "2026-12-06T01:42:41+00:00"
   },
   "3050": {
    "name": "ＤＣＭ",
@@ -80184,15 +80184,15 @@
      "doc": "https://www.dcm-hldgs.co.jp/grp/ir/performance/monthly-report.html"
     }
    },
-   "ts": "2026-12-05T23:57:35+00:00",
+   "ts": "2026-12-06T01:42:41+00:00",
    "updated": "2026-11-09"
   },
   "9956": {
    "name": "バローホールディングス",
    "page": "https://valorholdings.co.jp/ir/finance/",
    "months": {},
-   "ts": "2026-12-05T23:57:35+00:00",
-   "pdf_ts": "2026-12-05T00:48:52+00:00",
+   "ts": "2026-12-06T01:42:41+00:00",
+   "pdf_ts": "2026-12-06T01:42:41+00:00",
    "pdf": {
     "2026-03": {
      "doc": "https://valorholdings.co.jp/wp-content/uploads/2026/04/getsuji202603-final.pdf",
@@ -81061,14 +81061,14 @@
      "doc": "https://www.the-fuji.com/company/ir/monthly/year2025.php"
     }
    },
-   "ts": "2026-12-05T23:57:35+00:00"
+   "ts": "2026-12-06T01:42:41+00:00"
   },
   "7516": {
    "name": "コーナン商事",
    "page": "https://www.hc-kohnan.com/corporate/ir/monthly-report/",
    "months": {},
-   "ts": "2026-12-05T23:57:35+00:00",
-   "pdf_ts": "2026-12-05T00:48:52+00:00",
+   "ts": "2026-12-06T01:42:41+00:00",
+   "pdf_ts": "2026-12-06T01:42:41+00:00",
    "pdf": {
     "2025-01": {
      "doc": "https://www.hc-kohnan.com/files/corporate/ir/monthly-report/monthly-report_48th.pdf",
@@ -85978,7 +85978,7 @@
      "doc": "https://kabubiz.com/getuji/getuji_stock.php?c=7630"
     }
    },
-   "ts": "2026-12-05T23:57:35+00:00"
+   "ts": "2026-12-06T01:42:41+00:00"
   },
   "2502": {
    "name": "アサヒグループ",
@@ -110266,8 +110266,8 @@
      "doc": "https://www.lifecorp.jp/company/ir/financial/monthly/"
     }
    },
-   "ts": "2026-12-05T23:57:35+00:00",
-   "pdf_ts": "2026-12-05T00:13:05+00:00",
+   "ts": "2026-12-06T01:42:41+00:00",
+   "pdf_ts": "2026-12-06T01:42:41+00:00",
    "pdf": {
     "2024-08": {
      "doc": "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
@@ -110290,136 +110290,136 @@
      "2024-08": [
       105.3,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-08": [
       104.3,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-08": [
       102.2,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ]
     },
     "客数": {
      "2024-08": [
       103.7,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-08": [
       103.0,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-08": [
       101.1,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ]
     },
     "客単価": {
      "2024-08": [
       101.6,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-08": [
       101.3,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-08": [
       101.1,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ]
     },
     "買上点数": {
      "2024-08": [
       98.8,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-08": [
       99.1,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-08": [
       97.2,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ]
     },
     "点単価": {
      "2024-08": [
       102.8,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-08": [
       104.7,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-08": [
       102.0,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ]
     },
     "惣菜": {
      "2024-08": [
       54.6,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-08": [
       54.6,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-08": [
       54.7,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ]
     },
     "自己資本比率": {
      "2024-08": [
       45.3,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-08": [
       42.6,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-08": [
       50.1,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ]
     },
     "自己資本比率#2": {
      "2024-08": [
       43.9,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2025-08": [
       41.4,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ],
      "2026-08": [
       48.2,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-05"
+      "2026-12-06"
      ]
     }
    }
@@ -110473,8 +110473,8 @@
      "doc": "https://www.ainj.co.jp/corporate/assets/upload/news/monthly_report_202608_English_Consolidated.pdf"
     }
    },
-   "ts": "2026-12-05T23:57:35+00:00",
-   "pdf_ts": "2026-12-04T02:30:29+00:00"
+   "ts": "2026-12-06T01:42:41+00:00",
+   "pdf_ts": "2026-12-06T01:42:41+00:00"
   },
   "7585": {
    "name": "かんなん丸",
@@ -110689,8 +110689,8 @@
      "doc": "https://www.matsui.co.jp/company/ir/xls/disclose_data.xls?202610"
     }
    },
-   "ts": "2026-12-05T23:57:35+00:00",
-   "pdf_ts": "2026-12-05T00:13:05+00:00"
+   "ts": "2026-12-06T01:42:41+00:00",
+   "pdf_ts": "2026-12-06T01:42:41+00:00"
   },
   "7550": {
    "name": "ゼンショー",
@@ -111712,7 +111712,7 @@
      "doc": "https://kusuri-aoki-hd.co.jp/ir/finance/monthry/"
     }
    },
-   "ts": "2026-12-05T23:57:35+00:00"
+   "ts": "2026-12-06T01:42:41+00:00"
   },
   "3543": {
    "name": "コメダＨＤ",
@@ -111723,7 +111723,7 @@
      "doc": "https://ssl4.eir-parts.net/doc/3543/ir_material3/287009/00.pdf"
     }
    },
-   "ts": "2026-12-05T23:57:35+00:00"
+   "ts": "2026-12-06T01:42:41+00:00"
   },
   "3038": {
    "name": "神戸物産",
@@ -111778,7 +111778,7 @@
      "doc": "https://www.kobebussan.co.jp/ir/monthly.php"
     }
    },
-   "ts": "2026-12-05T23:57:35+00:00"
+   "ts": "2026-12-06T01:42:41+00:00"
   },
   "262A": {
    "name": "インターメスティック",
@@ -113551,7 +113551,7 @@
      "doc": "https://www.andst-hd.co.jp/ir/highlights/sales/fy2027/"
     }
    },
-   "ts": "2026-12-05T23:57:35+00:00"
+   "ts": "2026-12-06T01:42:41+00:00"
   },
   "274A": {
    "name": "ガーデン",
@@ -113617,7 +113617,7 @@
      "doc": "https://www.release.tdnet.info/inbs/140120261002545594.pdf"
     }
    },
-   "ts": "2026-12-05T23:57:35+00:00"
+   "ts": "2026-12-06T01:42:41+00:00"
   },
   "3160": {
    "name": "大光",
@@ -113737,7 +113737,7 @@
      "doc": "https://www.release.tdnet.info/inbs/140120260914535500.pdf"
     }
    },
-   "ts": "2026-12-05T23:57:35+00:00"
+   "ts": "2026-12-06T01:42:41+00:00"
   },
   "6036": {
    "name": "ＫｅｅＰｅｒ技研",
@@ -115967,8 +115967,8 @@
      "doc": "https://www.invincible-inv.co.jp/news/upd/140120260925540060.pdf"
     }
    },
-   "ts": "2026-12-05T23:57:35+00:00",
-   "pdf_ts": "2026-12-04T01:33:17+00:00"
+   "ts": "2026-12-06T01:42:41+00:00",
+   "pdf_ts": "2026-12-06T01:42:41+00:00"
   },
   "2294": {
    "name": "柿安本店",
@@ -115998,7 +115998,7 @@
      "doc": "https://ssl4.eir-parts.net/doc/2593/ir_material_for_fiscal_ym4/211815/00.pdf"
     }
    },
-   "ts": "2026-12-05T23:57:35+00:00"
+   "ts": "2026-12-06T01:42:41+00:00"
   },
   "2654": {
    "name": "アスモ",
@@ -116025,39 +116025,39 @@
      "doc": "https://www.asmo1.co.jp/wp-content/uploads/2026/09/2026%E5%B9%B48%E6%9C%88%E5%BA%A6%E3%80%80%E6%9C%88%E6%AC%A1%E5%AE%9F%E7%B8%BE%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B.pdf"
     }
    },
-   "ts": "2026-12-05T23:57:35+00:00",
-   "pdf_ts": "2026-12-04T02:47:25+00:00",
+   "ts": "2026-12-06T01:42:41+00:00",
+   "pdf_ts": "2026-12-06T01:42:41+00:00",
    "series": {
     "アスモ": {
      "2026-04": [
       204.0,
-      "https://www.asmo1.co.jp/wp-content/uploads/2026/11/2026年10月度　月次実績のお知らせ.pdf",
-      "2026-11-01"
+      "https://www.asmo1.co.jp/wp-content/uploads/2026/09/2026年8月度　月次実績のお知らせ.pdf",
+      "2026-09-01"
      ],
      "2026-05": [
       217.0,
-      "https://www.asmo1.co.jp/wp-content/uploads/2026/11/2026年10月度　月次実績のお知らせ.pdf",
-      "2026-11-01"
+      "https://www.asmo1.co.jp/wp-content/uploads/2026/09/2026年8月度　月次実績のお知らせ.pdf",
+      "2026-09-01"
      ],
      "2026-06": [
       203.0,
-      "https://www.asmo1.co.jp/wp-content/uploads/2026/11/2026年10月度　月次実績のお知らせ.pdf",
-      "2026-11-01"
+      "https://www.asmo1.co.jp/wp-content/uploads/2026/09/2026年8月度　月次実績のお知らせ.pdf",
+      "2026-09-01"
      ],
      "2026-07": [
       220.0,
-      "https://www.asmo1.co.jp/wp-content/uploads/2026/11/2026年10月度　月次実績のお知らせ.pdf",
-      "2026-11-01"
+      "https://www.asmo1.co.jp/wp-content/uploads/2026/09/2026年8月度　月次実績のお知らせ.pdf",
+      "2026-09-01"
      ],
      "2026-08": [
       222.0,
-      "https://www.asmo1.co.jp/wp-content/uploads/2026/11/2026年10月度　月次実績のお知らせ.pdf",
-      "2026-11-01"
+      "https://www.asmo1.co.jp/wp-content/uploads/2026/09/2026年8月度　月次実績のお知らせ.pdf",
+      "2026-09-01"
      ],
      "2026-09": [
       204.0,
-      "https://www.asmo1.co.jp/wp-content/uploads/2026/11/2026年10月度　月次実績のお知らせ.pdf",
-      "2026-11-01"
+      "https://www.asmo1.co.jp/wp-content/uploads/2026/09/2026年8月度　月次実績のお知らせ.pdf",
+      "2026-09-01"
      ],
      "2025-04": [
       204.0,
@@ -116093,33 +116093,33 @@
     "アスモ#2": {
      "2025-10": [
       218.0,
-      "https://www.asmo1.co.jp/wp-content/uploads/2026/11/2026年10月度　月次実績のお知らせ.pdf",
-      "2026-11-01"
+      "https://www.asmo1.co.jp/wp-content/uploads/2026/08/2026年7月度　月次実績のお知らせ.pdf",
+      "2026-08-01"
      ],
      "2025-11": [
       207.0,
-      "https://www.asmo1.co.jp/wp-content/uploads/2026/11/2026年10月度　月次実績のお知らせ.pdf",
-      "2026-11-01"
+      "https://www.asmo1.co.jp/wp-content/uploads/2026/08/2026年7月度　月次実績のお知らせ.pdf",
+      "2026-08-01"
      ],
      "2025-12": [
       230.0,
-      "https://www.asmo1.co.jp/wp-content/uploads/2026/11/2026年10月度　月次実績のお知らせ.pdf",
-      "2026-11-01"
+      "https://www.asmo1.co.jp/wp-content/uploads/2026/08/2026年7月度　月次実績のお知らせ.pdf",
+      "2026-08-01"
      ],
      "2026-01": [
       216.0,
-      "https://www.asmo1.co.jp/wp-content/uploads/2026/11/2026年10月度　月次実績のお知らせ.pdf",
-      "2026-11-01"
+      "https://www.asmo1.co.jp/wp-content/uploads/2026/08/2026年7月度　月次実績のお知らせ.pdf",
+      "2026-08-01"
      ],
      "2026-02": [
       239.0,
-      "https://www.asmo1.co.jp/wp-content/uploads/2026/11/2026年10月度　月次実績のお知らせ.pdf",
-      "2026-11-01"
+      "https://www.asmo1.co.jp/wp-content/uploads/2026/08/2026年7月度　月次実績のお知らせ.pdf",
+      "2026-08-01"
      ],
      "2026-03": [
       225.0,
-      "https://www.asmo1.co.jp/wp-content/uploads/2026/11/2026年10月度　月次実績のお知らせ.pdf",
-      "2026-11-01"
+      "https://www.asmo1.co.jp/wp-content/uploads/2026/08/2026年7月度　月次実績のお知らせ.pdf",
+      "2026-08-01"
      ]
     }
    }
@@ -120008,7 +120008,7 @@
      "doc": "https://www.doutor.co.jp/about_us/ir/report/monthly/pdf/20261013100709.pdf"
     }
    },
-   "ts": "2026-12-05T23:57:35+00:00"
+   "ts": "2026-12-06T01:42:41+00:00"
   },
   "3195": {
    "name": "ジェネレーションパス",
@@ -120950,8 +120950,8 @@
      "doc": "https://www.wacoalholdings.jp/ir/monthlydata/"
     }
    },
-   "ts": "2026-12-05T23:57:35+00:00",
-   "pdf_ts": "2026-12-03T06:41:52+00:00",
+   "ts": "2026-12-06T01:42:41+00:00",
+   "pdf_ts": "2026-12-06T01:42:41+00:00",
    "series": {
     "（株）ワコール": {
      "2025-04": [
@@ -121017,37 +121017,37 @@
      "2026-04": [
       94.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-05": [
       90.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-06": [
       109.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-07": [
       105.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-08": [
       88.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-09": [
       102.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-10": [
       91.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ]
     },
     "ピーチ・ジョン（国内）": {
@@ -121114,37 +121114,37 @@
      "2026-04": [
       102.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-05": [
       112.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-06": [
       97.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-07": [
       100.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-08": [
       103.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-09": [
       110.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-10": [
       112.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ]
     },
     "ワコールインターナショナル（米国）": {
@@ -121211,37 +121211,37 @@
      "2026-04": [
       129.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-05": [
       122.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-06": [
       119.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-07": [
       123.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-08": [
       133.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-09": [
       107.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-10": [
       125.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ]
     },
     "ワコールヨーロッパ": {
@@ -121488,37 +121488,37 @@
      "2026-04": [
       104.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-05": [
       100.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-06": [
       120.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-07": [
       146.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-08": [
       129.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-09": [
       94.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-10": [
       96.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ]
     },
     "中国ワコール": {
@@ -121705,37 +121705,37 @@
      "2026-04": [
       101.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-05": [
       94.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-06": [
       86.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-07": [
       86.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-08": [
       81.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-09": [
       84.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-10": [
       83.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ]
     },
     "百貨店": {
@@ -122162,42 +122162,42 @@
      "2026-04": [
       97.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-05": [
       102.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-06": [
       90.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-07": [
       100.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-08": [
       97.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-09": [
       95.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-10": [
       99.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-11": [
       95.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ]
     },
     "量販店": {
@@ -122264,42 +122264,42 @@
      "2026-04": [
       99.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-05": [
       107.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-06": [
       90.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-07": [
       84.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-08": [
       102.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-09": [
       95.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-10": [
       98.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-11": [
       106.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ]
     },
     "店舗計※1": {
@@ -122366,42 +122366,42 @@
      "2026-04": [
       98.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-05": [
       101.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-06": [
       89.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-07": [
       93.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-08": [
       96.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-09": [
       95.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-10": [
       98.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-11": [
       97.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ]
     },
     "自社EC": {
@@ -122468,42 +122468,42 @@
      "2026-04": [
       102.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-05": [
       107.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-06": [
       128.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-07": [
       104.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-08": [
       101.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-09": [
       106.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-10": [
       107.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-11": [
       106.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ]
     },
     "他社EC": {
@@ -122570,42 +122570,42 @@
      "2026-04": [
       115.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-05": [
       117.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-06": [
       105.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-07": [
       106.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-08": [
       106.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-09": [
       114.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-10": [
       103.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-11": [
       114.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ]
     },
     "EC計": {
@@ -122732,42 +122732,42 @@
      "2026-04": [
       109.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-05": [
       113.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-06": [
       113.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-07": [
       103.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-08": [
       103.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-09": [
       110.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-10": [
       106.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ],
      "2026-11": [
       109.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-03"
+      "2026-12-06"
      ]
     },
     "量販店ワコールブランド": {
@@ -128532,8 +128532,8 @@
      "doc": "https://www.jhrth.co.jp/ja/portfolio/review.html"
     }
    },
-   "ts": "2026-12-05T23:57:35+00:00",
-   "pdf_ts": "2026-12-03T00:30:15+00:00",
+   "ts": "2026-12-06T01:42:41+00:00",
+   "pdf_ts": "2026-12-06T01:42:41+00:00",
    "series": {
     "データカバー率%": {
      "2023-03": [
@@ -128690,7 +128690,7 @@
      "doc": "https://www.release.tdnet.info/inbs/140120261002545058.pdf"
     }
    },
-   "ts": "2026-12-05T23:57:35+00:00"
+   "ts": "2026-12-06T01:42:41+00:00"
   },
   "2695": {
    "name": "くら寿司",
@@ -128741,8 +128741,8 @@
      "doc": "https://www.kurasushi.co.jp/company/ir/upload_file/m005-m005_05/1005month.pdf"
     }
    },
-   "ts": "2026-12-05T23:57:35+00:00",
-   "pdf_ts": "2026-12-03T01:24:38+00:00"
+   "ts": "2026-12-06T01:42:41+00:00",
+   "pdf_ts": "2026-12-06T01:42:41+00:00"
   },
   "8142": {
    "name": "トーホー",
@@ -128784,7 +128784,7 @@
      "doc": "https://www.usmh.co.jp/ir/monthly_reports"
     }
    },
-   "ts": "2026-12-05T23:57:35+00:00"
+   "ts": "2026-12-06T01:42:41+00:00"
   },
   "3612": {
    "name": "ワールド",
@@ -129178,8 +129178,8 @@
      "doc": "https://contents.xj-storage.jp/xcontents/60730/21c5e1da/157b/4bdc/a051/9b8dcbd93988/140120261003545596.pdf"
     }
    },
-   "ts": "2026-12-05T23:57:35+00:00",
-   "pdf_ts": "2026-12-05T00:48:52+00:00",
+   "ts": "2026-12-06T01:42:41+00:00",
+   "pdf_ts": "2026-12-06T01:42:41+00:00",
    "pdf": {
     "2026-04": {
      "doc": "https://contents.xj-storage.jp/xcontents/60730/8b90c98d/e72d/4d2e/8bca/ce451b613060/140120260604562555.pdf",
@@ -129537,7 +129537,7 @@
      "doc": "https://ir.aoki-hd.co.jp/ja/ir/finance/monthlyreport/fashion.html"
     }
    },
-   "ts": "2026-12-05T23:57:35+00:00"
+   "ts": "2026-12-06T01:42:41+00:00"
   },
   "9974": {
    "name": "ベルク",
@@ -129572,7 +129572,7 @@
      "doc": "https://contents.xj-storage.jp/xcontents/AS07593/e001666b/b9ce/421b/b660/c34257b2c67c/20261006143622514s.pdf"
     }
    },
-   "ts": "2026-12-05T23:57:35+00:00"
+   "ts": "2026-12-06T01:42:41+00:00"
   },
   "3097": {
    "name": "物語コーポ",
@@ -129591,7 +129591,7 @@
      "doc": "https://ircms.irstreet.com/contents/data_file.php?template=2063&brand=257&data=501774&filename=pdf_file.pdf"
     }
    },
-   "ts": "2026-12-05T23:57:35+00:00"
+   "ts": "2026-12-06T01:42:41+00:00"
   },
   "3093": {
    "name": "トレファク",
@@ -140565,7 +140565,7 @@
      "doc": "https://www.round1-group.co.jp/docs/pdf/2026/20261008_uriage_eng.pdf"
     }
    },
-   "ts": "2026-12-05T23:57:35+00:00"
+   "ts": "2026-12-06T01:42:41+00:00"
   },
   "7522": {
    "name": "ワタミ",
@@ -140915,8 +140915,8 @@
      "doc": "https://www.plant-co.jp/ir/monthly.html"
     }
    },
-   "ts": "2026-12-05T23:57:35+00:00",
-   "pdf_ts": "2026-12-05T00:48:52+00:00",
+   "ts": "2026-12-06T01:42:41+00:00",
+   "pdf_ts": "2026-12-06T01:42:41+00:00",
    "pdf": {
     "2024-10": {
      "doc": "https://www.plant-co.jp/corp/pdf/uriselm_202509.pdf",
@@ -144840,8 +144840,8 @@
      "doc": "https://www.komeri.bit.or.jp/ir/monthlytrend/"
     }
    },
-   "ts": "2026-12-05T23:57:35+00:00",
-   "pdf_ts": "2026-12-05T00:48:52+00:00",
+   "ts": "2026-12-06T01:42:41+00:00",
+   "pdf_ts": "2026-12-06T01:42:41+00:00",
    "pdf": {
     "2026-04": {
      "doc": "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202606.pdf",
@@ -146904,7 +146904,7 @@
      "doc": "https://www.kyoritsugroup.co.jp/Portals/0/pdf/ir/library/2026_8_monthly-report_jp.pdf"
     }
    },
-   "ts": "2026-12-05T23:57:35+00:00"
+   "ts": "2026-12-06T01:42:41+00:00"
   },
   "9993": {
    "name": "ヤマザワ",
@@ -146956,7 +146956,7 @@
      "doc": "https://yamazawa.co.jp/ir/term-month.html"
     }
    },
-   "ts": "2026-12-05T23:57:35+00:00"
+   "ts": "2026-12-06T01:42:41+00:00"
   },
   "8715": {
    "name": "アニコムホールディングス",
@@ -148793,7 +148793,7 @@
  "note": "회사가 제 사이트에 올린 월차 표에서 읽는다. 값은 전년동월비(%)뿐이고 금액은 없다. 회계연도가 적힌 표는 그 해로 읽으므로 옛 회계연도 표를 함께 싣는 회사는 이력이 길다.",
  "companies": 182,
  "months": 3406,
- "ts": "2026-12-06T01:37:36+00:00",
+ "ts": "2026-12-06T01:53:25+00:00",
  "done": [
   "https://amiyakitei.co.jp/prd/wordpress/wp-content/uploads/2025/04/●連結開示-202503.pdf",
   "https://amiyakitei.co.jp/prd/wordpress/wp-content/uploads/2026/04/monthly_newsflash1097.pdf",
@@ -151632,51 +151632,51 @@
   },
   "https://www.jhrth.co.jp/file/esg_report_pdf-f78b1cf1844ede4ae80187d2e65eb3093d123bcb.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.invincible-inv.co.jp/ir/upd/AssetManagementReport_202606.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.invincible-inv.co.jp/news/upd/140120260925540060.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.invincible-inv.co.jp/news/upd/20260826_QA_JP.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.invincible-inv.co.jp/news/upd/20260227_QA_JP.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.invincible-inv.co.jp/news/upd/20250826_QA_JP.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.invincible-inv.co.jp/news/upd/20250227_QA_JPN.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.invincible-inv.co.jp/news/upd/140120260825525695.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.invincible-inv.co.jp/news/upd/140120260724599152.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.invincible-inv.co.jp/news/upd/140120260625580026.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.invincible-inv.co.jp/news/upd/140120260525546403.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.invincible-inv.co.jp/news/upd/140120260424510397.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.invincible-inv.co.jp/news/upd/140120260325588605.pdf": {
    "reason": "표없음",
@@ -151688,15 +151688,15 @@
   },
   "https://www.invincible-inv.co.jp/ir/upd/AssetManagementReport_202512_F.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.invincible-inv.co.jp/news/upd/140120251217521065.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.invincible-inv.co.jp/ir/upd/20110216_213412ArqL.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://storage.googleapis.com/trial-holdings-cms-prod/2026/10/TRIAL_MonthlyReport_202507.pdf": {
    "reason": "표없음",
@@ -151708,151 +151708,151 @@
   },
   "https://www.h2o-retailing.co.jp/ja/ir/library/monthly/main/0110/teaserItems1/0/linkList/03/link/202408.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.h2o-retailing.co.jp/ja/ir/library/monthly/main/0110/teaserItems1/0/linkList/02/link/202407.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.h2o-retailing.co.jp/ja/ir/library/monthly/main/0110/teaserItems1/0/linkList/01/link/202406.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.h2o-retailing.co.jp/ja/ir/library/monthly/main/018/teaserItems1/00/linkList/05/link/202310.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.h2o-retailing.co.jp/ja/ir/library/monthly/main/018/teaserItems1/00/linkList/02/link/202307.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.h2o-retailing.co.jp/ja/ir/library/monthly/main/014/teaserItems1/0/linkList/09/link/202302.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.h2o-retailing.co.jp/ja/ir/library/monthly/main/014/teaserItems1/0/linkList/08/link/202301.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.h2o-retailing.co.jp/ja/ir/library/monthly/main/014/teaserItems1/0/linkList/07/link/202212_flash.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.h2o-retailing.co.jp/ja/ir/library/monthly/main/014/teaserItems1/0/linkList/05/link/202210.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.h2o-retailing.co.jp/ja/ir/library/monthly/main/014/teaserItems1/0/linkList/02/link/202207_jp.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.h2o-retailing.co.jp/ja/ir/library/monthly/main/014/teaserItems1/0/linkList/00/link/202205_jp.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.h2o-retailing.co.jp/ja/ir/library/monthly/main/014/teaserItems2/0/linkList/09/link/202301_gaikyo.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.h2o-retailing.co.jp/ja/ir/library/monthly/main/013/teaserItems1/0/linkList/07/link/202112_monthly%20flash%20sales.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.h2o-retailing.co.jp/ja/ir/library/monthly/main/013/teaserItems1/0/linkList/06/link/202111_monthly%20flash%20sales.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.h2o-retailing.co.jp/ja/ir/library/monthly/main/013/teaserItems1/0/linkList/05/link/202110_monthly%20flash%20sales%20.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.h2o-retailing.co.jp/ja/ir/library/monthly/main/013/teaserItems1/0/linkList/04/link/202109_monthly%20flash%20sales.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.h2o-retailing.co.jp/ja/ir/library/monthly/main/013/teaserItems1/0/linkList/03/link/202108_monthly%20flash%20sales.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.h2o-retailing.co.jp/ja/ir/library/monthly/main/013/teaserItems1/0/linkList/02/link/202107_monthly%20flash%20sales.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.h2o-retailing.co.jp/ja/ir/library/monthly/main/013/teaserItems1/0/linkList/01/link/202106_sokuho.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.h2o-retailing.co.jp/ja/ir/library/monthly/main/013/teaserItems1/0/linkList/00/link/202105_sokuho.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.h2o-retailing.co.jp/ja/ir/library/monthly/main/013/teaserItems1/0/linkList/0/link/202104_monthly_jp.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.h2o-retailing.co.jp/ja/ir/library/monthly/main/013/teaserItems2/0/linkList/010/link/202202_gaikyo_jp.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.h2o-retailing.co.jp/ja/ir/library/monthly/main/013/teaserItems2/0/linkList/09/link/202201_gaikyo_jp.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.h2o-retailing.co.jp/ja/ir/library/monthly/main/013/teaserItems2/0/linkList/07/link/202111_gaikyo_jp.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.h2o-retailing.co.jp/ja/ir/library/monthly/main/013/teaserItems2/0/linkList/06/link/202110_gaikyo_jp.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.h2o-retailing.co.jp/ja/ir/library/monthly/main/013/teaserItems2/0/linkList/05/link/202109_gaikyo_jp.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.h2o-retailing.co.jp/ja/ir/library/monthly/main/013/teaserItems2/0/linkList/04/link/202108_gaikyo_jp.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.h2o-retailing.co.jp/ja/ir/library/monthly/main/013/teaserItems2/0/linkList/03/link/202107_gaikyo_jp.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.h2o-retailing.co.jp/ja/ir/library/monthly/main/013/teaserItems2/0/linkList/02/link/202106_gaikyo_jp.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.h2o-retailing.co.jp/ja/ir/library/monthly/main/013/teaserItems2/0/linkList/01/link/202105_gaikyo_jp.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.h2o-retailing.co.jp/ja/ir/library/monthly/main/013/teaserItems2/0/linkList/0/link/202104_gaikyo_jp.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.h2o-retailing.co.jp/ja/ir/library/monthly/main/010/teaserItems1/0/linkList/010/link/202103monthly_j.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.h2o-retailing.co.jp/ja/ir/library/monthly/main/010/teaserItems1/0/linkList/05/link/202009_JP.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.h2o-retailing.co.jp/ja/ir/library/monthly/main/010/teaserItems1/0/linkList/00/link/202004jp.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.h2o-retailing.co.jp/ja/ir/library/monthly/main/010/teaserItems2/0/linkList/011/link/202103_gaikyo_jp.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.h2o-retailing.co.jp/ja/ir/library/monthly/main/0/teaserItems1/00/linkList/015/link/202002gaikyo%20jp.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.matsui.co.jp/company/ir/disclosure/business/pdf/best-match-202608.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.matsui.co.jp/company/ir/disclosure/business/pdf/best-match-202607.pdf": {
    "reason": "표없음",
@@ -151880,7 +151880,7 @@
   },
   "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_setsumei.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://ssl4.eir-parts.net/doc/9627/tdnet/2889384/00.pdf": {
    "reason": "표없음",
@@ -151904,23 +151904,23 @@
   },
   "https://www.ainj.co.jp/upload/supplement2027_1q.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.ainj.co.jp/upload/ir_2027_1q.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://valorholdings.co.jp/wp-content/uploads/2015/08/getsuji201103.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://valorholdings.co.jp/wp-content/uploads/2015/08/getsuji201003.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://valorholdings.co.jp/wp-content/uploads/2015/08/getsuji200903.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.as-1.co.jp/news/keisai_kakaku_20261001.pdf": {
    "reason": "표없음",
@@ -151940,39 +151940,39 @@
   },
   "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2025_33.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2024_2025.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2023_2024.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2022_36.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2021_47.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2020_34.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2019_1.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2018_1.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2017_1.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202510.pdf": {
    "reason": "표없음",
@@ -151980,7 +151980,7 @@
   },
   "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202605.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://ssl4.eir-parts.net/doc/3387/ir_material_for_fiscal_ym/214184/00.pdf": {
    "reason": "표없음",
@@ -152064,23 +152064,23 @@
   },
   "https://www.kurasushi.co.jp/company/ir/upload_file/m005-m005_05/1121month.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.kurasushi.co.jp/company/ir/upload_file/m005-m005_05/2210month.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.kurasushi.co.jp/company/ir/upload_file/m005-m005_05/2110month.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.kurasushi.co.jp/company/ir/upload_file/m005-m005_05/ir2020month.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.kurasushi.co.jp/company/ir/upload_file/m005-m005_05/ir2019month.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://genda.jp/wp-content/uploads/2026/09/【適時開示】GENDA-売上進捗レポート発行に関するお知らせ【2026-年９月】.pdf": {
    "reason": "표없음",
@@ -153668,27 +153668,27 @@
   },
   "https://contents.xj-storage.jp/xcontents/60730/cfb55bc5/4fdf/4f0a/ac15/b84518ce6531/140120260430515324.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.plant-co.jp/corp/pdf/uriselm_202009.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.plant-co.jp/corp/pdf/uriselm_201909.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.plant-co.jp/corp/pdf/uriselm_201809.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.plant-co.jp/corp/pdf/uriselm_201709.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.plant-co.jp/corp/pdf/uriselm_201609.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://ssl4.eir-parts.net/doc/3083/announcement/125563/00.pdf": {
    "reason": "표없음",
@@ -154040,11 +154040,11 @@
   },
   "https://www.village-v.co.jp/company/docs/bafb618903156fd1e304ff852e92b34b996a088d.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.village-v.co.jp/company/docs/7aa569fc45582d5abf9e20ba3bcffb48ef572cd1.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://ssl4.eir-parts.net/doc/2311/ir_material_for_fiscal_ym/212038/00.pdf": {
    "reason": "표없음",
@@ -154056,67 +154056,67 @@
   },
   "https://kozohd.co.jp/wp-content/uploads/2026/09/道頓堀-リリース.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://kozohd.co.jp/wp-content/uploads/2024/11/2024年12月期　通期連結業績予想の修正に関するお知らせ.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://kozohd.co.jp/wp-content/uploads/2024/02/プレナ幕張オープン　プレスリリース_FINAL.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://kozohd.co.jp/wp-content/uploads/2022/10/c18dd5456dae99aeedf6125b4edc24d0.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://kozohd.co.jp/wp-content/uploads/2021/11/cf9c4c8cbb061a38be513e0676f6e96b.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://kozohd.co.jp/wp-content/uploads/2021/08/5fdfd5eff4f88a2c396a0531a1b5dce0.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://kozohd.co.jp/wp-content/uploads/2021/03/210305_news042.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://kozohd.co.jp/wp-content/uploads/2021/02/cf9c4c8cbb061a38be513e0676f6e96b.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://kozohd.co.jp/wp-content/uploads/2021/02/510636f82b638e9192abc9ef331ba1a3.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://kozohd.co.jp/wp-content/uploads/2020/12/3d8b078d00768221c07bd9990cbedc6e.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://kozohd.co.jp/wp-content/uploads/2020/11/8140c8a7688ac3f864e774f09cd783cd.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://kozohd.co.jp/wp-content/uploads/2020/10/01754ddee3bc5fb28e1c0fcbf855f564.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://kozohd.co.jp/wp-content/uploads/2020/09/8a647f1e2ecb5c73b263881df4b4770c-1.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.asmo1.co.jp/wp-content/uploads/2026/10/2026年9月度　月次実績のお知らせ.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.asmo1.co.jp/wp-content/uploads/2026/09/2026年8月度　月次実績のお知らせ.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.asmo1.co.jp/wp-content/uploads/2026/08/2026年7月度　月次実績のお知らせ.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.fgarden.co.jp/common/sysfile/irs/ID00000168binary1.pdf?1792263272": {
    "reason": "표없음",
@@ -154564,7 +154564,7 @@
   },
   "https://www.ainj.co.jp/corporate/assets/upload/news/monthly_report_202609_English_Consolidated.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://contents.xj-storage.jp/xcontents/AS93479/27f9ab6b/67aa/414c/a9f4/e4b975546ba2/20251212170515956s.pdf": {
    "reason": "표없음",
@@ -155552,15 +155552,15 @@
   },
   "https://kozohd.co.jp/wp-content/uploads/2020/09/4ba31b7aac630ec0c03ab79534c8480a.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://kozohd.co.jp/wp-content/uploads/2020/08/898ad37a86a0ecfe8952eb829fa139b9.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://kozohd.co.jp/wp-content/uploads/2020/07/f7afaa19a73548f15e1f149d1b697423.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://kozohd.co.jp/wp-content/uploads/2020/06/7460b1fee7e5dfc6a358dd599820adde.pdf": {
    "reason": "표없음",
@@ -156364,7 +156364,7 @@
   },
   "https://www.saizeriya.co.jp/files/261019-10月グランドメニュー地域価格3-1.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.saizeriya.co.jp/files/261019-10月グランドメニュー先行店舗-3-1.pdf": {
    "reason": "표없음",
@@ -156372,7 +156372,7 @@
   },
   "https://www.matsui.co.jp/company/ir/disclosure/business/pdf/best-match-202609.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://contents.xj-storage.jp/xcontents/AS93479/c908a4fe/6693/434b/9cde/c48137ee42ff/20261022153305819s.pdf": {
    "reason": "표없음",
@@ -157308,7 +157308,7 @@
   },
   "https://www.invincible-inv.co.jp/news/upd/140120261026555713.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://www.fujitacorp.co.jp/files/200704DATA.pdf": {
    "reason": "표없음",
@@ -157316,7 +157316,7 @@
   },
   "https://ssl4.eir-parts.net/doc/9627/tdnet/2899538/00.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://ssl4.eir-parts.net/doc/9278/ir_material_for_fiscal_ym3/140727/00.pdf": {
    "reason": "표없음",
@@ -179232,7 +179232,7 @@
   },
   "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf": {
    "reason": "표없음",
-   "day": "2026-12-03"
+   "day": "2026-12-06"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/896c7364/5102/4205/882d/d558b0777ad6/140120261203591460.pdf": {
    "reason": "표없음",
@@ -180971,14 +180971,14 @@
  "attempts": {
   "9020": "2026-12-06T01:26:22+00:00",
   "7453": "2026-12-06T01:26:22+00:00",
-  "8237": "2026-12-05T23:42:36+00:00",
+  "8237": "2026-12-06T01:42:41+00:00",
   "1379": "2026-12-06T01:26:22+00:00",
   "2752": "2026-12-04T16:04:45+00:00",
   "9251": "2026-12-06T01:08:19+00:00",
   "2735": "2026-12-04T04:32:12+00:00",
-  "3069": "2026-12-05T23:42:36+00:00",
+  "3069": "2026-12-06T01:42:41+00:00",
   "8165": "2026-12-06T01:26:22+00:00",
-  "8798": "2026-12-05T23:42:36+00:00",
+  "8798": "2026-12-06T01:42:41+00:00",
   "9983": "2026-12-06T01:26:22+00:00",
   "3382": "2026-12-06T01:26:22+00:00",
   "8267": "2026-12-06T01:26:22+00:00",
@@ -180993,11 +180993,11 @@
   "3197": "2026-12-06T01:26:22+00:00",
   "2670": "2026-12-06T01:26:22+00:00",
   "3086": "2026-12-06T01:26:22+00:00",
-  "3038": "2026-12-05T23:57:35+00:00",
+  "3038": "2026-12-06T01:42:41+00:00",
   "8233": "2026-12-06T01:26:22+00:00",
-  "9007": "2026-12-05T23:57:35+00:00",
-  "9142": "2026-12-05T23:57:35+00:00",
-  "9831": "2026-12-05T23:57:35+00:00",
+  "9007": "2026-12-06T01:42:41+00:00",
+  "9142": "2026-12-06T01:42:41+00:00",
+  "9831": "2026-12-06T01:42:41+00:00",
   "3189": "2026-12-06T00:12:36+00:00",
   "4015": "2026-12-06T00:12:36+00:00",
   "6059": "2026-12-06T00:12:36+00:00",
@@ -181021,61 +181021,61 @@
   "6548": "2026-12-06T00:12:36+00:00",
   "2736": "2026-12-05T23:57:35+00:00",
   "6537": "2026-12-06T00:12:36+00:00",
-  "7138": "2026-12-05T23:42:36+00:00",
+  "7138": "2026-12-06T01:42:41+00:00",
   "9399": "2026-12-06T00:12:36+00:00",
   "7615": "2026-12-06T00:12:36+00:00",
-  "7062": "2026-12-05T23:42:36+00:00",
+  "7062": "2026-12-06T01:42:41+00:00",
   "2926": "2026-12-06T00:12:36+00:00",
   "3910": "2026-12-06T00:12:36+00:00",
   "3174": "2026-12-06T00:12:36+00:00",
   "3287": "2026-12-06T00:12:36+00:00",
   "3064": "2026-12-06T00:12:36+00:00",
   "2702": "2026-12-06T01:26:22+00:00",
-  "8985": "2026-12-05T23:57:35+00:00",
+  "8985": "2026-12-06T01:42:41+00:00",
   "7649": "2026-12-06T00:12:36+00:00",
-  "8963": "2026-12-05T23:57:35+00:00",
-  "141A": "2026-12-05T23:57:35+00:00",
-  "7564": "2026-12-05T23:57:35+00:00",
-  "9989": "2026-12-05T23:57:35+00:00",
-  "3923": "2026-12-05T23:57:35+00:00",
-  "3549": "2026-12-05T23:57:35+00:00",
-  "3397": "2026-12-05T23:57:35+00:00",
-  "2593": "2026-12-05T23:57:35+00:00",
-  "4680": "2026-12-05T23:57:35+00:00",
-  "8242": "2026-12-05T23:57:35+00:00",
-  "9616": "2026-12-05T23:57:35+00:00",
-  "4666": "2026-12-05T23:57:35+00:00",
-  "8628": "2026-12-05T23:57:35+00:00",
-  "9861": "2026-12-05T23:57:35+00:00",
-  "2730": "2026-12-05T23:57:35+00:00",
-  "2726": "2026-12-05T23:57:35+00:00",
-  "9759": "2026-12-05T23:57:35+00:00",
-  "7616": "2026-12-05T23:57:35+00:00",
-  "3050": "2026-12-05T23:57:35+00:00",
-  "3097": "2026-12-05T23:57:35+00:00",
-  "8194": "2026-12-05T23:57:35+00:00",
-  "3148": "2026-12-05T23:57:35+00:00",
-  "8273": "2026-12-05T23:57:35+00:00",
-  "9627": "2026-12-05T23:57:35+00:00",
-  "9948": "2026-12-05T23:57:35+00:00",
-  "9956": "2026-12-05T23:57:35+00:00",
+  "8963": "2026-12-06T01:42:41+00:00",
+  "141A": "2026-12-06T01:42:41+00:00",
+  "7564": "2026-12-06T01:42:41+00:00",
+  "9989": "2026-12-06T01:42:41+00:00",
+  "3923": "2026-12-06T01:42:41+00:00",
+  "3549": "2026-12-06T01:42:41+00:00",
+  "3397": "2026-12-06T01:42:41+00:00",
+  "2593": "2026-12-06T01:42:41+00:00",
+  "4680": "2026-12-06T01:42:41+00:00",
+  "8242": "2026-12-06T01:42:41+00:00",
+  "9616": "2026-12-06T01:42:41+00:00",
+  "4666": "2026-12-06T01:42:41+00:00",
+  "8628": "2026-12-06T01:42:41+00:00",
+  "9861": "2026-12-06T01:42:41+00:00",
+  "2730": "2026-12-06T01:42:41+00:00",
+  "2726": "2026-12-06T01:42:41+00:00",
+  "9759": "2026-12-06T01:42:41+00:00",
+  "7616": "2026-12-06T01:42:41+00:00",
+  "3050": "2026-12-06T01:42:41+00:00",
+  "3097": "2026-12-06T01:42:41+00:00",
+  "8194": "2026-12-06T01:42:41+00:00",
+  "3148": "2026-12-06T01:42:41+00:00",
+  "8273": "2026-12-06T01:42:41+00:00",
+  "9627": "2026-12-06T01:42:41+00:00",
+  "9948": "2026-12-06T01:42:41+00:00",
+  "9956": "2026-12-06T01:42:41+00:00",
   "7476": "2026-12-05T00:13:05+00:00",
-  "3591": "2026-12-05T23:57:35+00:00",
-  "8218": "2026-12-05T23:57:35+00:00",
+  "3591": "2026-12-06T01:42:41+00:00",
+  "8218": "2026-12-06T01:42:41+00:00",
   "7685": "2026-12-06T00:12:36+00:00",
-  "7630": "2026-12-05T23:57:35+00:00",
-  "8278": "2026-12-05T23:57:35+00:00",
-  "3222": "2026-12-05T23:57:35+00:00",
-  "9936": "2026-12-05T23:57:35+00:00",
-  "8214": "2026-12-05T23:57:35+00:00",
-  "2685": "2026-12-05T23:57:35+00:00",
+  "7630": "2026-12-06T01:42:41+00:00",
+  "8278": "2026-12-06T01:42:41+00:00",
+  "3222": "2026-12-06T01:42:41+00:00",
+  "9936": "2026-12-06T01:42:41+00:00",
+  "8214": "2026-12-06T01:42:41+00:00",
+  "2685": "2026-12-06T01:42:41+00:00",
   "9022": "2026-12-06T00:12:36+00:00",
   "1925": "2026-12-06T00:12:36+00:00",
   "1928": "2026-12-06T00:12:36+00:00",
   "3092": "2026-12-06T00:12:36+00:00",
   "1878": "2026-12-06T00:12:36+00:00",
   "9023": "2026-12-06T00:12:36+00:00",
-  "3387": "2026-12-05T23:42:36+00:00",
+  "3387": "2026-12-06T01:42:41+00:00",
   "3048": "2026-12-06T00:12:36+00:00",
   "8282": "2026-12-06T00:12:36+00:00",
   "2659": "2026-12-06T00:12:36+00:00",
@@ -181110,10 +181110,10 @@
   "7621": "2026-12-06T00:12:36+00:00",
   "2998": "2026-12-06T00:12:36+00:00",
   "1435": "2026-12-06T00:12:36+00:00",
-  "8927": "2026-12-05T23:42:36+00:00",
+  "8927": "2026-12-06T01:42:41+00:00",
   "2652": "2026-12-06T00:12:36+00:00",
   "3979": "2026-12-06T00:12:36+00:00",
-  "2991": "2026-12-05T23:42:36+00:00",
+  "2991": "2026-12-06T01:42:41+00:00",
   "2764": "2026-12-06T00:12:36+00:00",
   "369A": "2026-12-06T00:12:36+00:00",
   "4193": "2026-12-06T00:12:36+00:00",
@@ -181124,20 +181124,20 @@
   "3088": "2026-12-06T00:12:36+00:00",
   "8227": "2026-12-06T00:12:36+00:00",
   "3349": "2026-12-06T00:12:36+00:00",
-  "7581": "2026-12-05T23:42:36+00:00",
-  "2782": "2026-12-05T23:42:36+00:00",
+  "7581": "2026-12-06T01:42:41+00:00",
+  "2782": "2026-12-06T01:42:41+00:00",
   "4776": "2026-12-06T00:12:36+00:00",
   "3046": "2026-12-06T00:12:36+00:00",
   "7177": "2026-12-06T00:12:36+00:00",
-  "3087": "2026-12-05T23:57:35+00:00",
-  "2695": "2026-12-05T23:57:35+00:00",
-  "7516": "2026-12-05T23:57:35+00:00",
-  "3543": "2026-12-05T23:57:35+00:00",
-  "8179": "2026-12-05T23:57:35+00:00",
-  "9974": "2026-12-05T23:57:35+00:00",
-  "8276": "2026-12-05T23:57:35+00:00",
+  "3087": "2026-12-06T01:42:41+00:00",
+  "2695": "2026-12-06T01:42:41+00:00",
+  "7516": "2026-12-06T01:42:41+00:00",
+  "3543": "2026-12-06T01:42:41+00:00",
+  "8179": "2026-12-06T01:42:41+00:00",
+  "9974": "2026-12-06T01:42:41+00:00",
+  "8276": "2026-12-06T01:42:41+00:00",
   "9166": "2026-12-06T00:32:20+00:00",
-  "8153": "2026-12-05T23:57:35+00:00",
+  "8153": "2026-12-06T01:42:41+00:00",
   "9039": "2026-12-06T00:32:20+00:00",
   "9832": "2026-12-06T00:12:36+00:00",
   "3612": "2026-12-06T00:32:20+00:00",
@@ -181146,7 +181146,7 @@
   "7512": "2026-12-06T00:32:20+00:00",
   "7513": "2026-12-06T00:32:20+00:00",
   "9887": "2026-12-06T00:12:36+00:00",
-  "8255": "2026-12-05T23:57:35+00:00",
+  "8255": "2026-12-06T01:42:41+00:00",
   "7611": "2026-12-06T00:12:36+00:00",
   "8173": "2026-12-06T00:32:20+00:00",
   "2678": "2026-12-06T00:32:20+00:00",
@@ -181155,7 +181155,7 @@
   "6036": "2026-12-06T00:52:29+00:00",
   "8198": "2026-12-06T00:52:29+00:00",
   "6627": "2026-12-06T00:52:29+00:00",
-  "2653": "2026-12-05T23:42:36+00:00",
+  "2653": "2026-12-06T01:42:41+00:00",
   "9279": "2026-12-06T00:52:29+00:00",
   "8715": "2026-12-06T00:52:29+00:00",
   "2742": "2026-12-06T00:52:29+00:00",
@@ -181168,7 +181168,7 @@
   "9900": "2026-12-06T00:52:29+00:00",
   "3817": "2026-12-06T00:52:29+00:00",
   "8163": "2026-12-06T00:52:29+00:00",
-  "8200": "2026-12-05T23:42:36+00:00",
+  "8200": "2026-12-06T01:42:41+00:00",
   "7412": "2026-12-06T00:52:29+00:00",
   "4343": "2026-12-06T00:12:36+00:00",
   "3395": "2026-12-06T00:52:29+00:00",
@@ -181184,7 +181184,7 @@
   "9278": "2026-12-06T00:52:29+00:00",
   "3093": "2026-12-06T00:52:29+00:00",
   "8142": "2026-12-06T00:52:29+00:00",
-  "3010": "2026-12-05T23:42:36+00:00",
+  "3010": "2026-12-06T01:42:41+00:00",
   "8008": "2026-12-06T00:52:29+00:00",
   "3196": "2026-12-06T00:52:29+00:00",
   "2792": "2026-12-06T00:52:29+00:00",
@@ -181230,14 +181230,14 @@
   "274A": "2026-12-06T01:26:22+00:00",
   "3415": "2026-12-06T00:12:36+00:00",
   "3053": "2026-12-06T01:26:22+00:00",
-  "7561": "2026-12-05T23:57:35+00:00",
+  "7561": "2026-12-06T01:42:41+00:00",
   "7686": "2026-12-06T01:26:22+00:00",
   "3175": "2026-12-06T00:12:36+00:00",
   "9145": "2026-12-06T00:12:36+00:00",
   "2818": "2026-12-06T01:26:22+00:00",
-  "6073": "2026-12-05T23:57:35+00:00",
-  "7646": "2026-12-05T23:57:35+00:00",
-  "9993": "2026-12-05T23:57:35+00:00",
+  "6073": "2026-12-06T01:42:41+00:00",
+  "7646": "2026-12-06T01:42:41+00:00",
+  "9993": "2026-12-06T01:42:41+00:00",
   "3083": "2026-12-06T00:32:20+00:00",
   "8207": "2026-12-06T00:32:20+00:00",
   "3030": "2026-12-06T00:32:20+00:00",
@@ -181258,7 +181258,7 @@
   "7604": "2026-12-06T00:32:20+00:00",
   "7682": "2026-12-06T00:32:20+00:00",
   "7494": "2026-12-06T00:32:20+00:00",
-  "2769": "2026-12-05T23:57:35+00:00",
+  "2769": "2026-12-06T01:42:41+00:00",
   "5888": "2026-12-06T00:32:20+00:00",
   "2311": "2026-12-06T00:32:20+00:00",
   "3566": "2026-12-06T00:12:36+00:00",
@@ -181268,9 +181268,9 @@
   "7049": "2026-12-06T00:12:36+00:00",
   "9876": "2026-12-06T00:12:36+00:00",
   "9904": "2026-12-06T00:12:36+00:00",
-  "9973": "2026-12-05T23:57:35+00:00",
-  "2654": "2026-12-05T23:57:35+00:00",
-  "3058": "2026-12-05T23:57:35+00:00",
+  "9973": "2026-12-06T01:42:41+00:00",
+  "2654": "2026-12-06T01:42:41+00:00",
+  "3058": "2026-12-06T01:42:41+00:00",
   "7127": "2026-12-06T00:12:36+00:00",
   "7370": "2026-12-06T00:12:36+00:00",
   "7918": "2026-12-06T00:12:36+00:00",
@@ -181301,7 +181301,7 @@
   "7865": "2026-12-06T00:32:20+00:00",
   "8279": "2026-12-06T00:32:20+00:00",
   "4565": "2026-12-05T00:13:05+00:00",
-  "4911": "2026-12-05T23:42:36+00:00",
+  "4911": "2026-12-06T01:42:41+00:00",
   "2124": "2026-12-04T01:33:17+00:00",
   "3237": "2026-12-06T01:26:22+00:00",
   "6072": "2026-12-05T00:13:05+00:00"
@@ -181309,14 +181309,14 @@
  "pdf_turns": {
   "9020": "2026-12-06T01:26:22+00:00",
   "7453": "2026-12-06T01:26:22+00:00",
-  "8237": "2026-12-05T23:42:36+00:00",
+  "8237": "2026-12-06T01:42:41+00:00",
   "1379": "2026-12-06T01:26:22+00:00",
   "2752": "2026-12-04T16:04:45+00:00",
   "9251": "2026-12-06T01:08:19+00:00",
   "2735": "2026-12-04T04:32:12+00:00",
-  "3069": "2026-12-05T23:42:36+00:00",
+  "3069": "2026-12-06T01:42:41+00:00",
   "8165": "2026-12-06T01:26:22+00:00",
-  "8798": "2026-12-05T23:42:36+00:00",
+  "8798": "2026-12-06T01:42:41+00:00",
   "9983": "2026-12-06T01:26:22+00:00",
   "3382": "2026-12-06T01:26:22+00:00",
   "8267": "2026-12-06T01:26:22+00:00",
@@ -181331,11 +181331,11 @@
   "3197": "2026-12-06T01:26:22+00:00",
   "2670": "2026-12-06T01:26:22+00:00",
   "3086": "2026-12-06T01:26:22+00:00",
-  "3038": "2026-12-05T23:57:35+00:00",
+  "3038": "2026-12-06T01:42:41+00:00",
   "8233": "2026-12-06T01:26:22+00:00",
-  "9007": "2026-12-05T23:57:35+00:00",
-  "9142": "2026-12-05T23:57:35+00:00",
-  "9831": "2026-12-05T23:57:35+00:00",
+  "9007": "2026-12-06T01:42:41+00:00",
+  "9142": "2026-12-06T01:42:41+00:00",
+  "9831": "2026-12-06T01:42:41+00:00",
   "3189": "2026-12-06T00:12:36+00:00",
   "4015": "2026-12-06T00:12:36+00:00",
   "6059": "2026-12-06T00:12:36+00:00",
@@ -181359,61 +181359,61 @@
   "6548": "2026-12-06T00:12:36+00:00",
   "2736": "2026-12-05T23:57:35+00:00",
   "6537": "2026-12-06T00:12:36+00:00",
-  "7138": "2026-12-05T23:42:36+00:00",
+  "7138": "2026-12-06T01:42:41+00:00",
   "9399": "2026-12-06T00:12:36+00:00",
   "7615": "2026-12-06T00:12:36+00:00",
-  "7062": "2026-12-05T23:42:36+00:00",
+  "7062": "2026-12-06T01:42:41+00:00",
   "2926": "2026-12-06T00:12:36+00:00",
   "3910": "2026-12-06T00:12:36+00:00",
   "3174": "2026-12-06T00:12:36+00:00",
   "3287": "2026-12-06T00:12:36+00:00",
   "3064": "2026-12-06T00:12:36+00:00",
   "2702": "2026-12-06T01:26:22+00:00",
-  "8985": "2026-12-05T23:57:35+00:00",
+  "8985": "2026-12-06T01:42:41+00:00",
   "7649": "2026-12-06T00:12:36+00:00",
-  "8963": "2026-12-05T23:57:35+00:00",
-  "141A": "2026-12-05T23:57:35+00:00",
-  "7564": "2026-12-05T23:57:35+00:00",
-  "9989": "2026-12-05T23:57:35+00:00",
-  "3923": "2026-12-05T23:57:35+00:00",
-  "3549": "2026-12-05T23:57:35+00:00",
-  "3397": "2026-12-05T23:57:35+00:00",
-  "2593": "2026-12-05T23:57:35+00:00",
-  "4680": "2026-12-05T23:57:35+00:00",
-  "8242": "2026-12-05T23:57:35+00:00",
-  "9616": "2026-12-05T23:57:35+00:00",
-  "4666": "2026-12-05T23:57:35+00:00",
-  "8628": "2026-12-05T23:57:35+00:00",
-  "9861": "2026-12-05T23:57:35+00:00",
-  "2730": "2026-12-05T23:57:35+00:00",
-  "2726": "2026-12-05T23:57:35+00:00",
-  "9759": "2026-12-05T23:57:35+00:00",
-  "7616": "2026-12-05T23:57:35+00:00",
-  "3050": "2026-12-05T23:57:35+00:00",
-  "3097": "2026-12-05T23:57:35+00:00",
-  "8194": "2026-12-05T23:57:35+00:00",
-  "3148": "2026-12-05T23:57:35+00:00",
-  "8273": "2026-12-05T23:57:35+00:00",
-  "9627": "2026-12-05T23:57:35+00:00",
-  "9948": "2026-12-05T23:57:35+00:00",
-  "9956": "2026-12-05T23:57:35+00:00",
+  "8963": "2026-12-06T01:42:41+00:00",
+  "141A": "2026-12-06T01:42:41+00:00",
+  "7564": "2026-12-06T01:42:41+00:00",
+  "9989": "2026-12-06T01:42:41+00:00",
+  "3923": "2026-12-06T01:42:41+00:00",
+  "3549": "2026-12-06T01:42:41+00:00",
+  "3397": "2026-12-06T01:42:41+00:00",
+  "2593": "2026-12-06T01:42:41+00:00",
+  "4680": "2026-12-06T01:42:41+00:00",
+  "8242": "2026-12-06T01:42:41+00:00",
+  "9616": "2026-12-06T01:42:41+00:00",
+  "4666": "2026-12-06T01:42:41+00:00",
+  "8628": "2026-12-06T01:42:41+00:00",
+  "9861": "2026-12-06T01:42:41+00:00",
+  "2730": "2026-12-06T01:42:41+00:00",
+  "2726": "2026-12-06T01:42:41+00:00",
+  "9759": "2026-12-06T01:42:41+00:00",
+  "7616": "2026-12-06T01:42:41+00:00",
+  "3050": "2026-12-06T01:42:41+00:00",
+  "3097": "2026-12-06T01:42:41+00:00",
+  "8194": "2026-12-06T01:42:41+00:00",
+  "3148": "2026-12-06T01:42:41+00:00",
+  "8273": "2026-12-06T01:42:41+00:00",
+  "9627": "2026-12-06T01:42:41+00:00",
+  "9948": "2026-12-06T01:42:41+00:00",
+  "9956": "2026-12-06T01:42:41+00:00",
   "7476": "2026-12-05T00:13:05+00:00",
-  "3591": "2026-12-05T23:57:35+00:00",
-  "8218": "2026-12-05T23:57:35+00:00",
+  "3591": "2026-12-06T01:42:41+00:00",
+  "8218": "2026-12-06T01:42:41+00:00",
   "7685": "2026-12-06T00:12:36+00:00",
-  "7630": "2026-12-05T23:57:35+00:00",
-  "8278": "2026-12-05T23:57:35+00:00",
-  "3222": "2026-12-05T23:57:35+00:00",
-  "9936": "2026-12-05T23:57:35+00:00",
-  "8214": "2026-12-05T23:57:35+00:00",
-  "2685": "2026-12-05T23:57:35+00:00",
+  "7630": "2026-12-06T01:42:41+00:00",
+  "8278": "2026-12-06T01:42:41+00:00",
+  "3222": "2026-12-06T01:42:41+00:00",
+  "9936": "2026-12-06T01:42:41+00:00",
+  "8214": "2026-12-06T01:42:41+00:00",
+  "2685": "2026-12-06T01:42:41+00:00",
   "9022": "2026-12-06T00:12:36+00:00",
   "1925": "2026-12-06T00:12:36+00:00",
   "1928": "2026-12-06T00:12:36+00:00",
   "3092": "2026-12-06T00:12:36+00:00",
   "1878": "2026-12-06T00:12:36+00:00",
   "9023": "2026-12-06T00:12:36+00:00",
-  "3387": "2026-12-05T23:42:36+00:00",
+  "3387": "2026-12-06T01:42:41+00:00",
   "3048": "2026-12-06T00:12:36+00:00",
   "8282": "2026-12-06T00:12:36+00:00",
   "2659": "2026-12-06T00:12:36+00:00",
@@ -181448,10 +181448,10 @@
   "7621": "2026-12-06T00:12:36+00:00",
   "2998": "2026-12-06T00:12:36+00:00",
   "1435": "2026-12-06T00:12:36+00:00",
-  "8927": "2026-12-05T23:42:36+00:00",
+  "8927": "2026-12-06T01:42:41+00:00",
   "2652": "2026-12-06T00:12:36+00:00",
   "3979": "2026-12-06T00:12:36+00:00",
-  "2991": "2026-12-05T23:42:36+00:00",
+  "2991": "2026-12-06T01:42:41+00:00",
   "2764": "2026-12-06T00:12:36+00:00",
   "369A": "2026-12-06T00:12:36+00:00",
   "4193": "2026-12-06T00:12:36+00:00",
@@ -181462,20 +181462,20 @@
   "3088": "2026-12-06T00:12:36+00:00",
   "8227": "2026-12-06T00:12:36+00:00",
   "3349": "2026-12-06T00:12:36+00:00",
-  "7581": "2026-12-05T23:42:36+00:00",
-  "2782": "2026-12-05T23:42:36+00:00",
+  "7581": "2026-12-06T01:42:41+00:00",
+  "2782": "2026-12-06T01:42:41+00:00",
   "4776": "2026-12-06T00:12:36+00:00",
   "3046": "2026-12-06T00:12:36+00:00",
   "7177": "2026-12-06T00:12:36+00:00",
-  "3087": "2026-12-05T23:57:35+00:00",
-  "2695": "2026-12-05T23:57:35+00:00",
-  "7516": "2026-12-05T23:57:35+00:00",
-  "3543": "2026-12-05T23:57:35+00:00",
-  "8179": "2026-12-05T23:57:35+00:00",
-  "9974": "2026-12-05T23:57:35+00:00",
-  "8276": "2026-12-05T23:57:35+00:00",
+  "3087": "2026-12-06T01:42:41+00:00",
+  "2695": "2026-12-06T01:42:41+00:00",
+  "7516": "2026-12-06T01:42:41+00:00",
+  "3543": "2026-12-06T01:42:41+00:00",
+  "8179": "2026-12-06T01:42:41+00:00",
+  "9974": "2026-12-06T01:42:41+00:00",
+  "8276": "2026-12-06T01:42:41+00:00",
   "9166": "2026-12-06T00:32:20+00:00",
-  "8153": "2026-12-05T23:57:35+00:00",
+  "8153": "2026-12-06T01:42:41+00:00",
   "9039": "2026-12-06T00:32:20+00:00",
   "9832": "2026-12-06T00:12:36+00:00",
   "3612": "2026-12-06T00:32:20+00:00",
@@ -181484,7 +181484,7 @@
   "7512": "2026-12-06T00:32:20+00:00",
   "7513": "2026-12-06T00:32:20+00:00",
   "9887": "2026-12-06T00:12:36+00:00",
-  "8255": "2026-12-05T23:57:35+00:00",
+  "8255": "2026-12-06T01:42:41+00:00",
   "7611": "2026-12-06T00:12:36+00:00",
   "8173": "2026-12-06T00:32:20+00:00",
   "2678": "2026-12-06T00:32:20+00:00",
@@ -181493,7 +181493,7 @@
   "6036": "2026-12-06T00:52:29+00:00",
   "8198": "2026-12-06T00:52:29+00:00",
   "6627": "2026-12-06T00:52:29+00:00",
-  "2653": "2026-12-05T23:42:36+00:00",
+  "2653": "2026-12-06T01:42:41+00:00",
   "9279": "2026-12-06T00:52:29+00:00",
   "8715": "2026-12-06T00:52:29+00:00",
   "2742": "2026-12-06T00:52:29+00:00",
@@ -181506,7 +181506,7 @@
   "9900": "2026-12-06T00:52:29+00:00",
   "3817": "2026-12-06T00:52:29+00:00",
   "8163": "2026-12-06T00:52:29+00:00",
-  "8200": "2026-12-05T23:42:36+00:00",
+  "8200": "2026-12-06T01:42:41+00:00",
   "7412": "2026-12-06T00:52:29+00:00",
   "4343": "2026-12-06T00:12:36+00:00",
   "3395": "2026-12-06T00:52:29+00:00",
@@ -181522,7 +181522,7 @@
   "9278": "2026-12-06T00:52:29+00:00",
   "3093": "2026-12-06T00:52:29+00:00",
   "8142": "2026-12-06T00:52:29+00:00",
-  "3010": "2026-12-05T23:42:36+00:00",
+  "3010": "2026-12-06T01:42:41+00:00",
   "8008": "2026-12-06T00:52:29+00:00",
   "3196": "2026-12-06T00:52:29+00:00",
   "2792": "2026-12-06T00:52:29+00:00",
@@ -181568,14 +181568,14 @@
   "274A": "2026-12-06T01:26:22+00:00",
   "3415": "2026-12-06T00:12:36+00:00",
   "3053": "2026-12-06T01:26:22+00:00",
-  "7561": "2026-12-05T23:57:35+00:00",
+  "7561": "2026-12-06T01:42:41+00:00",
   "7686": "2026-12-06T01:26:22+00:00",
   "3175": "2026-12-06T00:12:36+00:00",
   "9145": "2026-12-06T00:12:36+00:00",
   "2818": "2026-12-06T01:26:22+00:00",
-  "6073": "2026-12-05T23:57:35+00:00",
-  "7646": "2026-12-05T23:57:35+00:00",
-  "9993": "2026-12-05T23:57:35+00:00",
+  "6073": "2026-12-06T01:42:41+00:00",
+  "7646": "2026-12-06T01:42:41+00:00",
+  "9993": "2026-12-06T01:42:41+00:00",
   "3083": "2026-12-06T00:32:20+00:00",
   "8207": "2026-12-06T00:32:20+00:00",
   "3030": "2026-12-06T00:32:20+00:00",
@@ -181596,7 +181596,7 @@
   "7604": "2026-12-06T00:32:20+00:00",
   "7682": "2026-12-06T00:32:20+00:00",
   "7494": "2026-12-06T00:32:20+00:00",
-  "2769": "2026-12-05T23:57:35+00:00",
+  "2769": "2026-12-06T01:42:41+00:00",
   "5888": "2026-12-06T00:32:20+00:00",
   "2311": "2026-12-06T00:32:20+00:00",
   "3566": "2026-12-06T00:12:36+00:00",
@@ -181606,9 +181606,9 @@
   "7049": "2026-12-06T00:12:36+00:00",
   "9876": "2026-12-06T00:12:36+00:00",
   "9904": "2026-12-06T00:12:36+00:00",
-  "9973": "2026-12-05T23:57:35+00:00",
-  "2654": "2026-12-05T23:57:35+00:00",
-  "3058": "2026-12-05T23:57:35+00:00",
+  "9973": "2026-12-06T01:42:41+00:00",
+  "2654": "2026-12-06T01:42:41+00:00",
+  "3058": "2026-12-06T01:42:41+00:00",
   "7127": "2026-12-06T00:12:36+00:00",
   "7370": "2026-12-06T00:12:36+00:00",
   "7918": "2026-12-06T00:12:36+00:00",
@@ -181639,7 +181639,7 @@
   "7865": "2026-12-06T00:32:20+00:00",
   "8279": "2026-12-06T00:32:20+00:00",
   "4565": "2026-12-05T00:13:05+00:00",
-  "4911": "2026-12-05T23:42:36+00:00",
+  "4911": "2026-12-06T01:42:41+00:00",
   "2124": "2026-12-04T01:33:17+00:00",
   "3237": "2026-12-06T01:26:22+00:00",
   "6072": "2026-12-05T00:13:05+00:00"
@@ -181686,13 +181686,13 @@
   "https://storage.googleapis.com/trial-holdings-cms-prod/2026/10/TRIAL_MonthlyReport_202501.pdf": "2026-10-23",
   "https://www.workman.co.jp/ir_info/pdf/2027/26_10.pdf": "2026-11-02",
   "https://www.palgroup.holdings/wp/wp-content/uploads/2026/10/5b6c0842f4d058e04740f702a20904d5.pdf": "2026-12-03",
-  "https://valorholdings.co.jp/wp-content/uploads/published/wp_re_getsuji202610.pdf": "2026-12-05",
-  "https://valorholdings.co.jp/wp-content/uploads/published/wp_re_getsuji202607.pdf": "2026-12-05",
-  "https://valorholdings.co.jp/wp-content/uploads/published/wp_re_getsuji202606.pdf": "2026-12-05",
-  "https://valorholdings.co.jp/wp-content/uploads/published/wp_re_getsuji202605.pdf": "2026-12-05",
-  "https://valorholdings.co.jp/wp-content/uploads/published/wp_re_getsuji202604.pdf": "2026-12-05",
-  "https://valorholdings.co.jp/wp-content/uploads/2026/04/getsuji202603-final.pdf": "2026-12-05",
-  "https://valorholdings.co.jp/wp-content/uploads/2025/05/getsuji202503-final.pdf": "2026-12-05",
+  "https://valorholdings.co.jp/wp-content/uploads/published/wp_re_getsuji202610.pdf": "2026-12-06",
+  "https://valorholdings.co.jp/wp-content/uploads/published/wp_re_getsuji202607.pdf": "2026-12-06",
+  "https://valorholdings.co.jp/wp-content/uploads/published/wp_re_getsuji202606.pdf": "2026-12-06",
+  "https://valorholdings.co.jp/wp-content/uploads/published/wp_re_getsuji202605.pdf": "2026-12-06",
+  "https://valorholdings.co.jp/wp-content/uploads/published/wp_re_getsuji202604.pdf": "2026-12-06",
+  "https://valorholdings.co.jp/wp-content/uploads/2026/04/getsuji202603-final.pdf": "2026-12-06",
+  "https://valorholdings.co.jp/wp-content/uploads/2025/05/getsuji202503-final.pdf": "2026-12-06",
   "https://ssl4.eir-parts.net/doc/7476/tdnet/2893032/00.pdf": "2026-10-30",
   "https://ssl4.eir-parts.net/doc/7476/tdnet/2883022/00.pdf": "2026-10-30",
   "https://contents.xj-storage.jp/xcontents/AS93479/b00371f3/9827/472e/a6fb/10dd59982891/140120261005546027.pdf": "2026-12-06",
@@ -181713,7 +181713,7 @@
   "https://contents.xj-storage.jp/xcontents/AS93479/ad85f67b/934e/42ea/ac22/ea3baa41fbe2/140120260216563209.pdf": "2026-12-05",
   "https://contents.xj-storage.jp/xcontents/AS93479/06a6ea5b/7130/4c3e/a539/dc327eb7616e/140120260203546211.pdf": "2026-12-05",
   "https://contents.xj-storage.jp/xcontents/AS93479/afb8f3eb/2250/4f2d/a0d0/60faf551d009/140120260128540324.pdf": "2026-12-05",
-  "https://www.hc-kohnan.com/files/corporate/ir/monthly-report/monthly-report_48th.pdf": "2026-12-05",
+  "https://www.hc-kohnan.com/files/corporate/ir/monthly-report/monthly-report_48th.pdf": "2026-12-06",
   "https://www.autobacs.co.jp/ja/ir/finance/monthly_report/main/0/teaserItems1/03/linkList/0/link/monthlyAUTOBACS2609.pdf": "2026-11-09",
   "https://www.autobacs.co.jp/ja/ir/finance/monthly_report/main/0/teaserItems1/07/linkList/0/link/monthlyAUTOBACS2603_MM.pdf": "2026-12-06",
   "https://www.autobacs.co.jp/ja/ir/finance/monthly_report/main/0/teaserItems1/06/linkList/0/link/02_monthlyAUTOBACS2503.pdf": "2026-12-06",
@@ -181896,7 +181896,7 @@
   "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260313.pdf": "2026-12-06",
   "https://www.pietro.co.jp/assets/upload/news/getsuji_202610.pdf": "2026-11-13",
   "https://www.pietro.co.jp/assets/upload/news/getsuji_202609.pdf": "2026-11-13",
-  "https://www.plant-co.jp/corp/pdf/uriselm_202509.pdf": "2026-12-05",
+  "https://www.plant-co.jp/corp/pdf/uriselm_202509.pdf": "2026-12-06",
   "https://www.plant-co.jp/corp/pdf/uriselm_202409.pdf": "2026-10-17",
   "https://www.plant-co.jp/corp/pdf/uriselm_202309.pdf": "2026-10-17",
   "https://www.plant-co.jp/corp/pdf/uriselm_202209.pdf": "2026-10-17",
@@ -181923,24 +181923,24 @@
   "https://ssl4.eir-parts.net/doc/5888/tdnet/2895392/00.pdf": "2026-12-06",
   "https://ssl4.eir-parts.net/doc/5888/tdnet/2884563/00.pdf": "2026-11-16",
   "https://ssl4.eir-parts.net/doc/2311/tdnet/2887431/00.pdf": "2026-11-11",
-  "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf": "2026-12-05",
-  "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf": "2026-12-05",
-  "https://kozohd.co.jp/wp-content/uploads/2026/08/2026年7月度-月次売上-昨対比_0806.pdf": "2026-12-05",
-  "https://kozohd.co.jp/wp-content/uploads/2026/07/2026年6月度-月次売上-昨対比_0707.pdf": "2026-12-05",
-  "https://kozohd.co.jp/wp-content/uploads/2026/06/2026年5月度-月次売上-昨対比_0605.pdf": "2026-12-05",
-  "https://kozohd.co.jp/wp-content/uploads/2026/05/2026年４月度-月次売上-昨対比_0508.pdf": "2026-12-05",
-  "https://kozohd.co.jp/wp-content/uploads/2026/04/2026年３月度-月次売上-昨対比_0407.pdf": "2026-12-05",
-  "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf": "2026-12-05",
-  "https://kozohd.co.jp/wp-content/uploads/2026/01/2025年12月度-月次売上-昨対比_0109.pdf": "2026-12-05",
-  "https://kozohd.co.jp/wp-content/uploads/2025/12/2025年11月度-月次売上-昨対比_1205.pdf": "2026-12-05",
-  "https://kozohd.co.jp/wp-content/uploads/2025/11/2025年10月度-月次売上-昨対比_1107.pdf": "2026-12-05",
-  "https://kozohd.co.jp/wp-content/uploads/2025/10/2025年9月度-月次売上-昨対比_1007.pdf": "2026-12-05",
-  "https://kozohd.co.jp/wp-content/uploads/2025/09/2025年8月度-月次売上-昨対比_0905.pdf": "2026-12-05",
-  "https://kozohd.co.jp/wp-content/uploads/2025/08/2025年7月度-月次売上-昨対比_0807.pdf": "2026-12-05",
-  "https://kozohd.co.jp/wp-content/uploads/2025/07/2025年6月度-月次売上-昨対比_0707.pdf": "2026-12-05",
-  "https://kozohd.co.jp/wp-content/uploads/2025/06/2025年5月度-月次売上-昨対比_0606.pdf": "2026-12-05",
-  "https://kozohd.co.jp/wp-content/uploads/2025/05/2025年4月度-月次売上-昨対比_0507.pdf": "2026-12-05",
-  "https://kozohd.co.jp/wp-content/uploads/2025/04/2025年3月度-月次売上-昨対比_0414.pdf": "2026-12-05",
+  "https://kozohd.co.jp/wp-content/uploads/2026/10/2026年9月度-月次売上-昨対比_1007.pdf": "2026-12-06",
+  "https://kozohd.co.jp/wp-content/uploads/2026/09/2026年8月度-月次売上-昨対比_0907.pdf": "2026-12-06",
+  "https://kozohd.co.jp/wp-content/uploads/2026/08/2026年7月度-月次売上-昨対比_0806.pdf": "2026-12-06",
+  "https://kozohd.co.jp/wp-content/uploads/2026/07/2026年6月度-月次売上-昨対比_0707.pdf": "2026-12-06",
+  "https://kozohd.co.jp/wp-content/uploads/2026/06/2026年5月度-月次売上-昨対比_0605.pdf": "2026-12-06",
+  "https://kozohd.co.jp/wp-content/uploads/2026/05/2026年４月度-月次売上-昨対比_0508.pdf": "2026-12-06",
+  "https://kozohd.co.jp/wp-content/uploads/2026/04/2026年３月度-月次売上-昨対比_0407.pdf": "2026-12-06",
+  "https://kozohd.co.jp/wp-content/uploads/2026/03/2026年２月度-月次売上-昨対比_0306.pdf": "2026-12-06",
+  "https://kozohd.co.jp/wp-content/uploads/2026/01/2025年12月度-月次売上-昨対比_0109.pdf": "2026-12-06",
+  "https://kozohd.co.jp/wp-content/uploads/2025/12/2025年11月度-月次売上-昨対比_1205.pdf": "2026-12-06",
+  "https://kozohd.co.jp/wp-content/uploads/2025/11/2025年10月度-月次売上-昨対比_1107.pdf": "2026-12-06",
+  "https://kozohd.co.jp/wp-content/uploads/2025/10/2025年9月度-月次売上-昨対比_1007.pdf": "2026-12-06",
+  "https://kozohd.co.jp/wp-content/uploads/2025/09/2025年8月度-月次売上-昨対比_0905.pdf": "2026-12-06",
+  "https://kozohd.co.jp/wp-content/uploads/2025/08/2025年7月度-月次売上-昨対比_0807.pdf": "2026-12-06",
+  "https://kozohd.co.jp/wp-content/uploads/2025/07/2025年6月度-月次売上-昨対比_0707.pdf": "2026-12-06",
+  "https://kozohd.co.jp/wp-content/uploads/2025/06/2025年5月度-月次売上-昨対比_0606.pdf": "2026-12-06",
+  "https://kozohd.co.jp/wp-content/uploads/2025/05/2025年4月度-月次売上-昨対比_0507.pdf": "2026-12-06",
+  "https://kozohd.co.jp/wp-content/uploads/2025/04/2025年3月度-月次売上-昨対比_0414.pdf": "2026-12-06",
   "https://kozohd.co.jp/wp-content/uploads/2021/01/ea44d9be8e7b574972fac37e35229781.pdf": "2026-10-17",
   "https://kozohd.co.jp/wp-content/uploads/2020/12/827ddadb9aac6e95f4070ba633a8430c.pdf": "2026-10-17",
   "https://kozohd.co.jp/wp-content/uploads/2020/11/e2da68bc6b162fea70f0577f6d0e0be5.pdf": "2026-10-17",
@@ -182671,7 +182671,7 @@
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsujiH28.10.pdf": "2026-11-04",
   "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/11/sokuho202610.pdf": "2026-12-02",
   "https://www.baroque-global.com/jp/notice/download/428/7633": "2026-12-02",
-  "https://www.plant-co.jp/corp/pdf/uriselm_202609.pdf": "2026-12-05",
+  "https://www.plant-co.jp/corp/pdf/uriselm_202609.pdf": "2026-12-06",
   "https://www.chiyodagrp.co.jp/ir/annual_report/80_2q.pdf": "2026-12-06",
   "https://ssl4.eir-parts.net/doc/3083/ir_material2/289363/00.pdf": "2026-11-20",
   "https://palemo.co.jp/wp-content/uploads/2025/11/月次売上高前年比情報に関するお知らせ202511.pdf": "2026-12-05",
@@ -182821,8 +182821,8 @@
   "https://contents.xj-storage.jp/xcontents/AS99965/cf1217fc/f1a0/454b/8bc3/90d773ac8638/140120261110571233.pdf": "2026-12-06",
   "https://contents.xj-storage.jp/xcontents/AS91042/d0815250/c0be/48f6/b986/ba216cd1cbef/140120261110570562.pdf": "2026-12-06",
   "https://ssl4.eir-parts.net/doc/7476/tdnet/2911944/00.pdf": "2026-11-17",
-  "https://valorholdings.co.jp/wp-content/uploads/published/wp_re_getsuji202609.pdf": "2026-12-05",
-  "https://kozohd.co.jp/wp-content/uploads/2026/11/2026年10月度-月次売上-昨対比_1109.pdf": "2026-12-05",
+  "https://valorholdings.co.jp/wp-content/uploads/published/wp_re_getsuji202609.pdf": "2026-12-06",
+  "https://kozohd.co.jp/wp-content/uploads/2026/11/2026年10月度-月次売上-昨対比_1109.pdf": "2026-12-06",
   "https://corp.artnature.co.jp/ja/ir/finance/monthly_info/main/018/teaserItems1/00/linkList/0/link/20261113getsuji.pdf": "2026-12-06",
   "https://www.daiichi-d.co.jp/sys/wp-content/uploads/kessan-hosoku202611.pdf": "2026-12-06",
   "https://www.nissansec-g.co.jp/pdf/press20261116.pdf": "2026-12-06",
@@ -182838,7 +182838,7 @@
   "https://www.softs.co.jp/ir/assets/pdf/monthly_2610.pdf": "2026-12-06",
   "https://www.kichiri.co.jp/_emdash/api/media/file/13SR8WJQQ0FFSANC6PT6KTH47P.pdf": "2026-12-06",
   "https://www.horiifood.co.jp/ir/library/prospectus.cgi?mode=download&id=26&file_id=1": "2026-12-06",
-  "https://valorholdings.co.jp/wp-content/uploads/published/wp_re_getsuji_202610-1.pdf": "2026-12-05",
+  "https://valorholdings.co.jp/wp-content/uploads/published/wp_re_getsuji_202610-1.pdf": "2026-12-06",
   "https://contents.xj-storage.jp/xcontents/AS93479/58d1467b/f34e/4a1e/be49/1ae8641bface/140120230705518115.pdf": "2026-11-22",
   "https://contents.xj-storage.jp/xcontents/AS93479/68d25b46/d14a/427e/b064/14d7a42f8d69/140120230605595533.pdf": "2026-11-22",
   "https://contents.xj-storage.jp/xcontents/AS93479/aa10c6c2/bc18/4b9f/97cb/3a0b56c996cc/140120230508559803.pdf": "2026-11-22",
@@ -182859,7 +182859,7 @@
   "https://contents.xj-storage.jp/xcontents/AS93479/50e50d72/6511/44de/ba9a/a24425a7e22a/140120210913497211.pdf": "2026-11-23",
   "https://contents.xj-storage.jp/xcontents/AS93479/7634b5b1/b4a9/4c69/bdec/1e51f9020665/140120210903494027.pdf": "2026-11-23",
   "https://contents.xj-storage.jp/xcontents/AS93479/1fef7ea0/cd6c/4f3a/979a/c899d81ecd62/140120210813486087.pdf": "2026-11-23",
-  "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202609.pdf": "2026-12-05",
+  "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202609.pdf": "2026-12-06",
   "https://ssl4.eir-parts.net/doc/9278/tdnet/2545616/00.pdf": "2026-12-05",
   "https://www.chiyodagrp.co.jp/ir/data/202608_getsuji_soku.pdf": "2026-12-06",
   "https://www.chiyodagrp.co.jp/ir/data/202607_getsuji_soku.pdf": "2026-12-06",
@@ -183019,7 +183019,7 @@
   "https://contents.xj-storage.jp/xcontents/AS81590/cb9d87ef/d3bc/42bd/9206/f85be74167c8/140120240207528195.pdf": "2026-11-24",
   "https://contents.xj-storage.jp/xcontents/AS81590/7f450d9a/15b3/4418/b96b/64d94c46c718/140120240111513352.pdf": "2026-11-24",
   "https://contents.xj-storage.jp/xcontents/AS81590/8f0a850f/36b4/422d/addf/02de9913bc6e/140120231207500053.pdf": "2026-11-24",
-  "https://kozohd.co.jp/wp-content/uploads/2026/02/2026年1月度-月次売上-昨対比_0206.pdf": "2026-12-05",
+  "https://kozohd.co.jp/wp-content/uploads/2026/02/2026年1月度-月次売上-昨対比_0206.pdf": "2026-12-06",
   "https://www.ai-kei.co.jp/files/39fe1aaf76a28236f7e9476be16e3508.pdf": "2026-12-05",
   "https://www.ai-kei.co.jp/files/c227f82c59cda9cd5ed9f91b4a4825d0.pdf": "2026-12-05",
   "https://www.ai-kei.co.jp/files/a2a9fae5f558249db50ab0379a1a5948.pdf": "2026-12-05",
@@ -183058,13 +183058,13 @@
   "https://www.fujitacorp.co.jp/files/201301DATA.pdf": "2026-11-24",
   "https://www.fujitacorp.co.jp/files/201302DATA.pdf": "2026-11-24",
   "https://www.fujitacorp.co.jp/files/201303DATA.pdf": "2026-11-24",
-  "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202602.pdf": "2026-12-05",
-  "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf": "2026-12-05",
-  "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf": "2026-12-05",
+  "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202602.pdf": "2026-12-06",
+  "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf": "2026-12-06",
+  "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf": "2026-12-06",
   "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202511.pdf": "2026-12-01",
-  "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202608.pdf": "2026-12-05",
-  "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202607.pdf": "2026-12-05",
-  "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202606.pdf": "2026-12-05",
+  "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202608.pdf": "2026-12-06",
+  "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202607.pdf": "2026-12-06",
+  "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202606.pdf": "2026-12-06",
   "https://valorholdings.co.jp/wp-content/uploads/2021/05/wp_re_getsuji202103.pdf": "2026-11-24",
   "https://valorholdings.co.jp/wp-content/uploads/published/wp_re_getsuji201903.pdf": "2026-11-24",
   "https://valorholdings.co.jp/wp-content/uploads/published/wp_re_getsuji201803.pdf": "2026-11-24",
@@ -183178,8 +183178,8 @@
   "https://www.j-front-retailing.com/ir/pdf/monthly/matsuzakaya/h18_2006/getsuji_0604.pdf": "2026-11-24",
   "https://www.j-front-retailing.com/ir/pdf/monthly/daimaru/h17_2005/mon0602.pdf": "2026-11-24",
   "https://www.j-front-retailing.com/ir/pdf/monthly/daimaru/h17_2005/mon0601.pdf": "2026-11-24",
-  "https://www.palgroup.holdings/wp/wp-content/uploads/2026/10/a056bd50afbec1664e2b1ab26a070136.pdf": "2026-12-05",
-  "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf": "2026-12-05",
+  "https://www.palgroup.holdings/wp/wp-content/uploads/2026/10/a056bd50afbec1664e2b1ab26a070136.pdf": "2026-12-06",
+  "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf": "2026-12-06",
   "https://www.plant-co.jp/corp/pdf/uriselm_201209.pdf": "2026-11-24",
   "https://www.plant-co.jp/corp/pdf/uriselm_201109.pdf": "2026-11-24",
   "https://www.plant-co.jp/corp/pdf/uriselm_201009.pdf": "2026-11-24",
@@ -183198,16 +183198,16 @@
   "https://contents.xj-storage.jp/xcontents/AS09313/e87df7d7/76a9/4c02/a591/40e4c25762b7/20240607160541556s.pdf": "2026-11-24",
   "https://contents.xj-storage.jp/xcontents/AS09313/b50f0c02/a81e/4789/99dd/7dc4e5a4c8da/20240405160601261s.pdf": "2026-11-24",
   "https://contents.xj-storage.jp/xcontents/AS09313/52f02a04/f9b3/41ff/b75e/12a3315cbc2e/20240307161852562s.pdf": "2026-11-24",
-  "https://contents.xj-storage.jp/xcontents/60730/52b6b313/ad45/4cda/a35a/c52f5ff6f49b/140120261105566147.pdf": "2026-12-05",
-  "https://contents.xj-storage.jp/xcontents/60730/21c5e1da/157b/4bdc/a051/9b8dcbd93988/140120261003545596.pdf": "2026-12-05",
-  "https://contents.xj-storage.jp/xcontents/60730/f4ebf668/4386/48c5/9a09/8de228297fc1/140120260907532662.pdf": "2026-12-05",
-  "https://contents.xj-storage.jp/xcontents/60730/767a9f1e/779c/4f6d/ae05/3219480e3281/140120260718596245.pdf": "2026-12-05",
-  "https://contents.xj-storage.jp/xcontents/60730/11239d3d/fdfb/4639/b0b6/b007cbafa970/140120260706588587.pdf": "2026-12-05",
-  "https://contents.xj-storage.jp/xcontents/60730/8b90c98d/e72d/4d2e/8bca/ce451b613060/140120260604562555.pdf": "2026-12-05",
-  "https://contents.xj-storage.jp/xcontents/60730/24b60b42/93f4/450d/9d20/450a149c235b/140120260403598417.pdf": "2026-12-05",
-  "https://contents.xj-storage.jp/xcontents/60730/f6f24514/f6d5/43a8/91be/adbc4b9303d2/140120260303574905.pdf": "2026-12-05",
-  "https://contents.xj-storage.jp/xcontents/60730/237eab4e/c1bf/412e/8ef4/7f686ac47611/140120260205548645.pdf": "2026-12-05",
-  "https://contents.xj-storage.jp/xcontents/60730/6809ca40/aeaf/482f/a5e5/36c5b12f5f90/140120260114533925.pdf": "2026-12-05",
+  "https://contents.xj-storage.jp/xcontents/60730/52b6b313/ad45/4cda/a35a/c52f5ff6f49b/140120261105566147.pdf": "2026-12-06",
+  "https://contents.xj-storage.jp/xcontents/60730/21c5e1da/157b/4bdc/a051/9b8dcbd93988/140120261003545596.pdf": "2026-12-06",
+  "https://contents.xj-storage.jp/xcontents/60730/f4ebf668/4386/48c5/9a09/8de228297fc1/140120260907532662.pdf": "2026-12-06",
+  "https://contents.xj-storage.jp/xcontents/60730/767a9f1e/779c/4f6d/ae05/3219480e3281/140120260718596245.pdf": "2026-12-06",
+  "https://contents.xj-storage.jp/xcontents/60730/11239d3d/fdfb/4639/b0b6/b007cbafa970/140120260706588587.pdf": "2026-12-06",
+  "https://contents.xj-storage.jp/xcontents/60730/8b90c98d/e72d/4d2e/8bca/ce451b613060/140120260604562555.pdf": "2026-12-06",
+  "https://contents.xj-storage.jp/xcontents/60730/24b60b42/93f4/450d/9d20/450a149c235b/140120260403598417.pdf": "2026-12-06",
+  "https://contents.xj-storage.jp/xcontents/60730/f6f24514/f6d5/43a8/91be/adbc4b9303d2/140120260303574905.pdf": "2026-12-06",
+  "https://contents.xj-storage.jp/xcontents/60730/237eab4e/c1bf/412e/8ef4/7f686ac47611/140120260205548645.pdf": "2026-12-06",
+  "https://contents.xj-storage.jp/xcontents/60730/6809ca40/aeaf/482f/a5e5/36c5b12f5f90/140120260114533925.pdf": "2026-12-06",
   "https://www.fastretailing.com/jp/ir/monthly/pdf/MonthlySales_2012.pdf": "2026-11-24",
   "https://www.fastretailing.com/jp/ir/monthly/pdf/MonthlySales_2011.pdf": "2026-11-24",
   "https://www.fastretailing.com/jp/ir/monthly/pdf/2006_08_uriage.pdf": "2026-11-24",
@@ -183319,7 +183319,7 @@
   "https://www.people-kk.co.jp/global-image/units/upfiles/26681-1-20210412145756_b6073e164ae883.pdf": "2026-11-24",
   "https://www.people-kk.co.jp/global-image/units/upfiles/147-1-20150609113308_b55765064bf6fa.pdf": "2026-11-24",
   "https://www.people-kk.co.jp/global-image/units/upfiles/148-1-20150609113408_b557650a02cdb2.pdf": "2026-11-24",
-  "https://www.palgroup.holdings/wp/wp-content/uploads/2026/11/9919e2ac0cc690eadc0a9ba11f43cf8c.pdf": "2026-12-05",
+  "https://www.palgroup.holdings/wp/wp-content/uploads/2026/11/9919e2ac0cc690eadc0a9ba11f43cf8c.pdf": "2026-12-06",
   "https://www.people-kk.co.jp/global-image/units/upfiles/22984-1-20201019143144_b5f8d24c014f67.pdf": "2026-11-24",
   "https://www.people-kk.co.jp/global-image/units/upfiles/22696-1-20201007145845_b5f7d59152bf75.pdf": "2026-11-24",
   "https://www.people-kk.co.jp/global-image/units/upfiles/20466-1-20200630152915_b5efadbbb673de.pdf": "2026-11-24",
@@ -183499,7 +183499,7 @@
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsujih30-12.pdf": "2026-11-30",
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsujih30-11.pdf": "2026-11-30",
   "https://www.takashimaya.co.jp/base/corp/topics/261201a.pdf": "2026-12-06",
-  "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202610.pdf": "2026-12-05",
+  "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202610.pdf": "2026-12-06",
   "https://gyet.co.jp/wp/wp-content/uploads/2026/06/202611前年比速報.pdf": "2026-12-05",
   "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf": "2026-12-06",
   "https://www.baroque-global.com/jp/notice/download/428/7650": "2026-12-06",
