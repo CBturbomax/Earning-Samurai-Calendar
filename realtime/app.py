@@ -191,7 +191,8 @@ class History:
     """사이트가 가진 것 — 종목 이름·시총·지난 분기·사업부. 20분마다 새로."""
 
     FILES = ("financials.json", "financials_intl.json", "financials_jp.json",
-             "caps.json", "earnings_us.json", "earnings_us_fpi.json", "guidance_hist_jp.json", "segments_jp.json")
+             "caps.json", "earnings_us.json", "earnings_us_fpi.json", "guidance_hist_jp.json", "segments_jp.json",
+             "blocked.json")                                     # 회원님 영구 제외 목록 — 바꿔도 서버 재배포 없이 10분 안에 먹는다(12/7)
 
     def __init__(self):
         self.lock = threading.Lock()
@@ -303,7 +304,7 @@ class History:
         return min(rs, key=lambda r: abs((date.fromisoformat(r[0]) - date.fromisoformat(day)).days))
 
     def skip(self, mkt, code, name):
-        if blocked(mkt, code):                     # 회원님이 영원히 빼라고 한 회사(markets.BLOCKED, 12/3)
+        if blocked(mkt, code):                     # 회원님이 영원히 빼라고 한 회사(data/blocked.json, 12/3)
             return True
         # 일본 TDnet 줄은 업종이 비어 온다 — 사이트 캘린더의 그 회사 업종(한국어)으로 한 번 더(부동산·전력·가스, 10/30).
         r = self.row(f"{mkt}:{code}") if mkt == "jp" else None
@@ -888,7 +889,7 @@ def guide_boom(ev):
 def tg_pick(ev, pts):
     """(보낼까, 왜)."""
     if blocked(ev["mkt"], ev.get("code") or ev["key"].split(":", 1)[-1]):
-        return False, "회원님 제외 목록"                            # markets.BLOCKED — 가이던스 급상향이어도 안 보낸다
+        return False, "회원님 제외 목록"                            # data/blocked.json — 가이던스 급상향이어도 안 보낸다
     with H.lock:
         site_out = ev["key"] in set(H.D.get("out") or [])
     if site_out and ev["mkt"] == "hk":
@@ -2676,16 +2677,54 @@ def fpi_due(cik, upd):
         return False
 
 
+def _feed_accs(xml):
+    out = set()
+    for e in ENTRY.findall(xml):
+        a = re.search(r"AccNo:\s*</b>\s*([\d-]+)|AccNo:\s*([\d-]+)", html.unescape(e))
+        if a:
+            out.add(a.group(1) or a.group(2))
+    return out
+
+
 def us_watch():
+    """SEC 「지금 막 올라온 공시」 목록(8-K·6-K)을 몇 초마다 본다.
+
+    **목록이 끊기면 그 사이 공시를 영영 놓쳤다(12/05 회원님: "뒤늦게 쏘는 게 너무 많다").** 한 번에 40건만 받는데, SEC 가 시간 초과로
+    몇 분씩 안 열리면(로그에 「미국 피드: The read operation timed out」이 몇 분마다) 실적 철 아침·장 마감 뒤에는 그 사이 40건이 넘게 올라와
+    앞 것이 목록 밖으로 밀렸다 — 캘러리스 CAL·DSC 3시간, 데카르트 DSGX 10시간, 캐나디안 솔라 CSIQ 21시간을 다른 길(보도자료·빌드)로 늦게 찾았다.
+    지금은 ① 받은 쪽에 이미 본 공시가 하나도 없으면 '구멍'으로 보고 다음 쪽(100건씩, 400건까지)을 이어 받아 본 데까지 메운다,
+    ② 8-K·6-K 를 따로 받는다(8-K 가 시간 초과여도 6-K 는 본다), ③ 기다리는 시간을 15초 → 25초로."""
     seen = set()
+    primed = {"8-K": False, "6-K": False}
     first = True
     while True:
         t0 = time.time()
-        try:
-            for form in ("8-K", "6-K"):
-                # 켤 때는 앞 몇 쪽을 넘겨 본다 — 꺼져 있던 사이 올라온 8-K 가 최신 40건 밖으로 밀렸을 수 있다.
-                xml = "".join(http_get(FEED.format(form=form).replace("start=0&count=40", f"start={st}&count=100"), timeout=20)
-                              for st in (range(0, 300, 100) if first else [None])) if first else http_get(FEED.format(form=form), timeout=15)
+        hit429 = failed = False
+        for form in ("8-K", "6-K"):
+            try:
+                pages = []
+                if first:
+                    # 켤 때는 앞 몇 쪽을 넘겨 본다 — 꺼져 있던 사이 올라온 공시가 최신 40건 밖으로 밀렸을 수 있다.
+                    for st in range(0, 300, 100):
+                        pages.append(http_get(FEED.format(form=form).replace("start=0&count=40", f"start={st}&count=100"), timeout=25))
+                else:
+                    x = http_get(FEED.format(form=form), timeout=25)
+                    pages.append(x)
+                    st = 40
+                    # 구멍 메우기 — 이 쪽에 이미 본 공시가 없으면 그 사이 40건 넘게 올라온 것이다
+                    while primed[form] and _feed_accs(x) and not (_feed_accs(x) & seen) and st < 400:
+                        x = http_get(FEED.format(form=form).replace("start=0&count=40", f"start={st}&count=100"), timeout=25)
+                        pages.append(x)
+                        st += 100
+                    if st > 40:
+                        log(f"미국 피드 {form}: 끊긴 사이를 메움 — {st}건까지 다시 봄")
+                primed[form] = True
+            except Exception as e:                               # noqa: BLE001
+                log(f"미국 피드 {form}:", e)
+                failed = True
+                hit429 = hit429 or "429" in str(e)
+                continue
+            for xml in pages:
                 for e in ENTRY.findall(xml):
                     acc = re.search(r"AccNo:\s*</b>\s*([\d-]+)|AccNo:\s*([\d-]+)", html.unescape(e))
                     acc = acc and (acc.group(1) or acc.group(2))
@@ -2700,46 +2739,17 @@ def us_watch():
                     if form == "8-K" and "2.02" not in summ:
                         continue
                     if form == "6-K" and not fpi_due(int(m.group(2)), upd.group(1)):
-                        continue                                 # 외국 기업 6-K 는 실적 일정이 오늘·어제·내일인 회사만(그랩 11/03)
+                        continue                                 # 외국 기업 6-K 는 실적 일정이 가까운 회사만(그랩 11/03)
                     if first and stale(datetime.fromisoformat(upd.group(1).replace("Z", "+00:00"))):
-                        continue
+                        continue                                 # 켤 때만 — 구멍 메우기로 찾은 것은 늦어도 보낸다(회원님 11/04)
                     POOL.submit(safe, us_process, int(m.group(2)), acc, html.unescape(m.group(1)), upd.group(1))
-            first = False
-        except Exception as e:                                   # noqa: BLE001
-            log("미국 피드:", e)
-            # 429 면 SEC 가 IP 를 잠근 것이다 — 두드릴수록 길어진다. 1분 쉬고, 켤 때 몇 쪽 넘겨 보기는 접는다(그 사이 것은 보도자료 피드가 잡는다).
-            if "429" in str(e):
-                first = False
-                time.sleep(60)
-            else:
-                time.sleep(5)
+        first = False
+        if hit429:
+            # 429 면 SEC 가 IP 를 잠근 것이다 — 두드릴수록 길어진다. 1분 쉰다(그 사이 것은 다음 바퀴의 구멍 메우기가 줍는다).
+            time.sleep(60)
+        elif failed:
+            time.sleep(5)
         time.sleep(max(0.2, pace(US_EVERY, "us") - (time.time() - t0)))
-
-
-# ── 미국 보도자료(뉴스와이어) — 8-K 보다 먼저 ─────────────────────────────
-# 회원님(11/02): "에스티로더 실적 나왔는데 왜 안 잡았냐." 보도자료는 20:00(KST)에 나왔는데 8-K 는 40분 넘게 SEC 에 없었다 —
-# 우리는 8-K(Item 2.02)만 보고 있었다. 뉴스와이어 실적 피드에서 **오늘·어제 캘린더에 있는 미국 회사**의 실적 제목을 잡아
-# 같은 길(pr_table · finish)로 보낸다. 나중에 8-K 가 오면 같은 사건으로 보고 다시 보내지 않는다(PR_SENT).
-PR_FEEDS = ["https://www.prnewswire.com/rss/financial-services-latest-news/earnings-list.rss",
-            # GlobeNewswire 실적 주제 피드(그랩·외국 기업이 많이 쓴다) — 러너에서는 403 이었지만 Railway 에서는 열릴 수 있다(실패는 30분에 한 번만 적는다)
-            "https://www.globenewswire.com/RssFeed/subjectcode/13-Earnings%20Releases%20And%20Operating%20Results/feedTitle/GlobeNewswire%20-%20Earnings%20Releases%20And%20Operating%20Results"]
-# 야후 파이낸스 종목 뉴스 피드 — 오늘 발표 예정 종목 마흔 개씩 한 요청. 비즈니스와이어·GlobeNewswire·PR Newswire·회사 자체 발표가
-# 한데 모여 오므로 어느 와이어로 냈든 잡힌다(회원님 11/03: "공시 아니어도 뉴스로라도 실시간으로").
-YAHOO_RSS = "https://feeds.finance.yahoo.com/rss/2.0/headline?s={syms}&region=US&lang=en-US"
-PR_EVERY = float(os.environ.get("PR_EVERY", "15"))
-PR_SENT = {}                                     # (열쇠, 현지 날짜) -> 사건 id
-PR_TITLE = re.compile(r"(report|announce|post|deliver|declare)s?\b.*\b(results|earnings)|\bresults\b.*\b(quarter|fiscal|year)|"
-                      r"\b(first|second|third|fourth)[- ]quarter\b.*\b(results|earnings)|\bQ[1-4]\b.*\bresults", re.I)
-YAHOO_DONE = re.compile(r"earnings snapshot|^(?=.*\b(reports?|posts?|surpass(es)?|tops?|beats?|lags?|miss(es)?|meets?|matches|delivers?)\b)"
-                        r"(?=.*\b(Q[1-4]|quarter|quarterly)\b)(?=.*\b(earnings|results|loss|profit|revenues?)\b)", re.I)
-PR_PREVIEW = re.compile(r"gears up|what to expect|ahead of|to report|will report|preview|set to|expected to|could|should|\?|"
-                        r"exchange offer|tender offer|expiration|\bnotes\b", re.I)
-PR_NOT = re.compile(r"gears up|what to expect|preview|ahead of|to report|will report|set to|expected to|estimates?\b|should you|"
-                    r"\bbeat|\bmiss|analyst|transcript|\bstock\b|\bshares\b|investors|watch|\bvs\.?\b|key metrics|"
-                    r"wall street|\bwhy\b|\bhow\b|\?|conference call|webcast|to announce|will announce|date|schedule|"
-                    r"exchange offer|tender offer|expiration|\bnotes\b|dividend|redemption|pricing|consent solicitation|trial|study|phase", re.I)
-_PR_STOP = re.compile(r"\b(the|inc|incorporated|corp|corporation|co|company|companies|holdings?|group|ltd|limited|plc|n\.?v|s\.?a|"
-                      r"class [a-c]|common stock|ordinary shares|ads|american depositary shares?)\b\.?", re.I)
 
 
 def _pr_norm(s):
