@@ -2752,6 +2752,32 @@ def us_watch():
         time.sleep(max(0.2, pace(US_EVERY, "us") - (time.time() - t0)))
 
 
+# ── 미국 보도자료(뉴스와이어) — 8-K 보다 먼저 ─────────────────────────────
+# 회원님(11/02): "에스티로더 실적 나왔는데 왜 안 잡았냐." 보도자료는 20:00(KST)에 나왔는데 8-K 는 40분 넘게 SEC 에 없었다 —
+# 우리는 8-K(Item 2.02)만 보고 있었다. 뉴스와이어 실적 피드에서 **오늘·어제 캘린더에 있는 미국 회사**의 실적 제목을 잡아
+# 같은 길(pr_table · finish)로 보낸다. 나중에 8-K 가 오면 같은 사건으로 보고 다시 보내지 않는다(PR_SENT).
+PR_FEEDS = ["https://www.prnewswire.com/rss/financial-services-latest-news/earnings-list.rss",
+            # GlobeNewswire 실적 주제 피드(그랩·외국 기업이 많이 쓴다) — 러너에서는 403 이었지만 Railway 에서는 열릴 수 있다(실패는 30분에 한 번만 적는다)
+            "https://www.globenewswire.com/RssFeed/subjectcode/13-Earnings%20Releases%20And%20Operating%20Results/feedTitle/GlobeNewswire%20-%20Earnings%20Releases%20And%20Operating%20Results"]
+# 야후 파이낸스 종목 뉴스 피드 — 오늘 발표 예정 종목 마흔 개씩 한 요청. 비즈니스와이어·GlobeNewswire·PR Newswire·회사 자체 발표가
+# 한데 모여 오므로 어느 와이어로 냈든 잡힌다(회원님 11/03: "공시 아니어도 뉴스로라도 실시간으로").
+YAHOO_RSS = "https://feeds.finance.yahoo.com/rss/2.0/headline?s={syms}&region=US&lang=en-US"
+PR_EVERY = float(os.environ.get("PR_EVERY", "15"))
+PR_SENT = {}                                     # (열쇠, 현지 날짜) -> 사건 id
+PR_TITLE = re.compile(r"(report|announce|post|deliver|declare)s?\b.*\b(results|earnings)|\bresults\b.*\b(quarter|fiscal|year)|"
+                      r"\b(first|second|third|fourth)[- ]quarter\b.*\b(results|earnings)|\bQ[1-4]\b.*\bresults", re.I)
+YAHOO_DONE = re.compile(r"earnings snapshot|^(?=.*\b(reports?|posts?|surpass(es)?|tops?|beats?|lags?|miss(es)?|meets?|matches|delivers?)\b)"
+                        r"(?=.*\b(Q[1-4]|quarter|quarterly)\b)(?=.*\b(earnings|results|loss|profit|revenues?)\b)", re.I)
+PR_PREVIEW = re.compile(r"gears up|what to expect|ahead of|to report|will report|preview|set to|expected to|could|should|\?|"
+                        r"exchange offer|tender offer|expiration|\bnotes\b", re.I)
+PR_NOT = re.compile(r"gears up|what to expect|preview|ahead of|to report|will report|set to|expected to|estimates?\b|should you|"
+                    r"\bbeat|\bmiss|analyst|transcript|\bstock\b|\bshares\b|investors|watch|\bvs\.?\b|key metrics|"
+                    r"wall street|\bwhy\b|\bhow\b|\?|conference call|webcast|to announce|will announce|date|schedule|"
+                    r"exchange offer|tender offer|expiration|\bnotes\b|dividend|redemption|pricing|consent solicitation|trial|study|phase", re.I)
+_PR_STOP = re.compile(r"\b(the|inc|incorporated|corp|corporation|co|company|companies|holdings?|group|ltd|limited|plc|n\.?v|s\.?a|"
+                      r"class [a-c]|common stock|ordinary shares|ads|american depositary shares?)\b\.?", re.I)
+
+
 def _pr_norm(s):
     s = html.unescape(s or "").replace("’", "'").replace("é", "e").replace("É", "E")
     s = _PR_STOP.sub(" ", s)
