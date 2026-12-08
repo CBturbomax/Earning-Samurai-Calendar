@@ -5454,6 +5454,16 @@ def nocap_keep_jp(packed):
     return sorted(keep)
 
 
+def load_fx(fin_packed):
+    """data/fx_q.json 에서 사이트 실적에 쓰인 통화만(크기를 줄인다). 없으면 빈 것 — 비교 화면은 그 통화 회사를 '환율 없음'으로 적는다."""
+    try:
+        rates = json.loads((HERE / "data" / "fx_q.json").read_text(encoding="utf-8")).get("rates") or {}
+    except (OSError, ValueError):
+        return {}
+    used = {(v or {}).get("cur") for v in fin_packed.values()}
+    return {c: r for c, r in rates.items() if c in used}
+
+
 def audit_gaps(packed, fin, seg):
     """**빈칸·누락을 스스로 찾는다**(회원님 11/01: "내가 일일이 말하지 않아도 빈칸 있는 회사, 3분기 발표했는데 빠진 회사,
     영업이익 빠진 회사, 2018년부터 있는데 못 잡은 회사를 전부 싹 잡아내게"). 빌드마다 data/audit_gaps.json 에 시총 큰 순으로 적고
@@ -6126,6 +6136,8 @@ def build():
         "segNone": seg_none(on_screen, seg),
         # 지역별 매출 · 수주(수주고·수주잔고·RPO) — 사업부 그림과 같은 꼴로 그린다(회원님 11/02).
         "geo": geo_out,
+        # 분기 평균 환율(1 USD = x 통화, 열쇠 "YYYY-MM" 분기 끝 달) — 「실적 비교」가 mil USD 로 통일할 때만 쓴다(scrape_fx.py)
+        "fx": load_fx(FIN_PK),
         "ord": ord_out,
         # 일본 월매출(月次). [날짜, 시각, 코드, 한글명, 원문명, 대상월, 달정확도,
         #                  제목, 첨부, 시총, 업종] — 여기는 '무엇을 언제 냈나'고
@@ -6650,6 +6662,18 @@ input[type=search]:focus { outline:2px solid var(--a1); border-color:var(--a1); 
 .fqi .fqc { color:var(--mute); font-size:17px; }
 .fqi .fqd { margin-left:auto; color:var(--mute); font-size:17px; white-space:nowrap; }
 .fqnone { padding:12px 16px; color:var(--mute); font-size:18px; }
+/* ── 실적 비교(회원님 12/8) — 검색칸·고르기 단추는 맨 위 검색과 같은 꼴 ── */
+.cmpfind { position:relative; max-width:640px; }
+.cmpfind input[type=search] { width:100%; }
+.cmppick, .cmpsel { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; align-items:center; }
+.cmppick .lbl, .cmpsel .lbl { color:var(--mute); font-size:17px; margin-right:4px; }
+.cmpb { background:var(--panel); color:var(--fg); border:1px solid var(--line); border-radius:8px; padding:7px 13px;
+        font-size:17px; cursor:pointer; }
+.cmpb:hover { border-color:var(--a1); }
+.cmpb.on { border-color:var(--c, var(--a1)); box-shadow:inset 4px 0 0 var(--c, var(--a1)); }
+.cmpb .x { color:var(--mute); margin-left:8px; }
+.cmpnote { color:var(--mute); font-size:16px; margin:6px 0 0; }
+.cmpadd { margin-left:12px; font-size:16px; padding:6px 12px; vertical-align:middle; }
 .chk {
   display:inline-flex; align-items:center; gap:8px; font-size:19px;
   cursor:pointer; user-select:none; white-space:nowrap;
@@ -7157,6 +7181,7 @@ body.ph .md .ms { font-size:15px; }
   <a href="#mnMeta">일본 월매출</a>
   <a href="#bdMeta">시장 현황판</a>
   <a href="#scrMeta">실적 스크리너</a>
+  <a href="#cmpMeta">실적 비교</a>
   <a href="japan-exports/">일본 수출</a>
   <a href="us-trade/#export">미국 수출</a>
   <a href="us-trade/#import">미국 수입</a>
@@ -7230,10 +7255,19 @@ body.ph .md .ms { font-size:15px; }
 </div>
 <div class="scrwrap" id="scr"></div>
 
-<h2><span class="n">5</span>테마별 주요 종목 실적발표일 <span class="meta" id="gMeta"></span></h2>
+<h2><span class="n">5</span>📊 실적 비교 <span class="meta" id="cmpMeta">회사·사업부를 골라 mil USD 로 나란히 — 분기 평균 환율</span></h2>
+<div class="tools">
+  <div class="cmpfind"><input type="search" id="cmpQ" placeholder="회사 검색해서 더하기 — 무라타 / 6981 / TDK / NVDA" autocomplete="off" spellcheck="false">
+    <div class="fqlist" id="cmpList" hidden></div></div>
+</div>
+<div class="cmppick" id="cmpPick" hidden></div>
+<div class="cmpsel" id="cmpSel"></div>
+<div id="cmpOut"></div>
+
+<h2><span class="n">6</span>테마별 주요 종목 실적발표일 <span class="meta" id="gMeta"></span></h2>
 <div id="groups"></div>
 
-<h2><span class="n">6</span>일자별 발표 건수 <span class="meta">좌우로 스크롤 · 막대를 누르면 그 주로 이동</span></h2>
+<h2><span class="n">7</span>일자별 발표 건수 <span class="meta">좌우로 스크롤 · 막대를 누르면 그 주로 이동</span></h2>
 <div class="chartbox" id="dailyChartScroll" tabindex="0" role="region" aria-label="일자별 발표 건수, 좌우로 스크롤"><svg class="bars" id="bars" viewBox="0 0 360 280"
      preserveAspectRatio="xMinYMid meet" role="img" aria-label="날짜별 발표 건수 막대 차트"></svg></div>
 
@@ -8567,7 +8601,8 @@ function openModal(k, dt) {
   try { coLoad(k); } catch (e) {}
   const nt = NOTE[k], m = r[9], code = r[1];
   document.getElementById('mdTitle').innerHTML =
-    FL(m) + ' ' + esc(r[2]) + ' (' + esc(code) + ')';
+    FL(m) + ' ' + esc(r[2]) + ' (' + esc(code) + ')' +
+    (D.fin && D.fin[k] ? ' <button type="button" class="btn cmpadd" data-k="' + esc(k) + '">📊 비교에 더하기</button>' : '');
   document.getElementById('mdSub').textContent =
     altOf(r).concat(r[8] === 0 ? ['한글 표기는 기계 변환'] : []).join(' · ');
   const dd = Math.round((parse(r[0]) - parse(D.today)) / 86400000);
@@ -10218,6 +10253,165 @@ function fqClose() { fqList.hidden = true; fqAt = -1; }
    엉뚱한 주가 남아 있으면 어디를 보고 있었는지 알 수 없다.
    그 시장이 꺼져 있으면 켜 준다. 안 그러면 옮겨 간 주가 비어 보인다. */
 function fqOpen(i) { openHit(fqHits[i]); }
+/* ── 실적 비교 — 회원님 12/8(docs/intent/compare.md) ─────────────────────
+   "회사를 검색해서 매출을 올려 보고, 또 다른 회사를 올려 보고 — mil USD 로 통일해서 차트로 쫙 비교."
+   회사 전체 · 사업부 한 줄 · 지역 한 줄을 골라 더한다. 숫자는 사이트가 가진 그대로(D.fin · D.seg · D.geo)이고
+   **이 화면에서만** 그 분기의 평균 환율(D.fx, 1 USD = x 통화)로 달러로 바꾼다 — 다른 화면은 여전히 원래 통화.
+   분기 칸은 달력 분기(사이트의 분기 이름이 이미 달력 기준이다). 반기만 내는 회사는 반기 끝 칸에 반기 값(분기로 안 쪼갠다).
+   그림은 사업부 그림과 같은 함수(segLines) — 색·글씨·축이 상세창과 같다. 고른 것은 이 브라우저에 남는다. */
+const CMP_KEY = 'es.cmp.v1', CMP_MAX = 8;
+let CMP = [];
+try { CMP = JSON.parse(localStorage.getItem(CMP_KEY) || '[]').filter(s => s && s.k && s.t); } catch (e) { CMP = []; }
+const cmpSave = () => { try { localStorage.setItem(CMP_KEY, JSON.stringify(CMP)); } catch (e) {} };
+const cmpQi = l => {
+  let m = /^([1-4])Q(\d\d)$/.exec(l || '');
+  if (m) return (2000 + +m[2]) * 4 + (+m[1] - 1);
+  m = /^([12])H(\d\d)$/.exec(l || '');
+  return m ? (2000 + +m[2]) * 4 + (m[1] === '1' ? 1 : 3) : null;
+};
+const cmpLab = i => (i % 4 + 1) + 'Q' + String(Math.floor(i / 4) % 100).padStart(2, '0');
+function cmpFx(cur, i) {
+  if (!cur || cur === 'USD') return 1;
+  const R = (D.fx || {})[cur];
+  if (!R) return null;
+  const key = Math.floor(i / 4) + '-' + String((i % 4 + 1) * 3).padStart(2, '0');
+  if (R[key]) return R[key];
+  let best = null;                                           // 아직 안 끝난·안 받은 분기는 가장 가까운 앞 분기 평균으로
+  Object.keys(R).sort().forEach(x => { if (x <= key) best = R[x]; });
+  return best;
+}
+const cmpCur = k => (D.fin && D.fin[k] && D.fin[k].cur) || (k.startsWith('us:') ? 'USD' : k.startsWith('jp:') ? 'JPY' : null);
+const cmpRow = k => rowOfKey(k);
+function cmpName(s) {
+  const r = cmpRow(s.k);
+  return (r ? r[2] : s.k) + (s.t === 'tot' ? '' : ' · ' + s.n);
+}
+function cmpData(s) {
+  // {i -> {rev, opi}} — mil USD. 못 그리면 이유 문자열.
+  const cur = cmpCur(s.k);
+  let pts;
+  if (s.t === 'tot') {
+    const f = D.fin && D.fin[s.k];
+    if (!f || !f.points) return '실적 없음';
+    if (f.freq === 'A') return '연간만 있음';
+    pts = f.points.map(p => [p[0], p[1], p[2], '']);
+  } else {
+    const g = (s.t === 'seg' ? D.seg : D.geo) || {}, G = g[s.k];
+    const j = G ? (G.names || []).indexOf(s.n) : -1;
+    if (j < 0) return '그 줄이 이제 없음';
+    // 줄 이름이 같아도 회사가 사업부를 다시 짠 분기(무라타 2Q22 처럼 옆 줄이 생기고 사라짐)는 1년 전과 견줄 수 없다 — 채워진 줄 모양을 같이 넘긴다
+    pts = G.pts.map(p => [p[0], p[j + 1], null, p.slice(1).map(v => v == null ? 0 : 1).join('')]);
+  }
+  if (cur !== 'USD' && !(D.fx || {})[cur]) return (cur || '통화') + ' 환율 없음';
+  const out = new Map();
+  pts.forEach(([lab, rev, opi, sig]) => {
+    const i = cmpQi(lab);
+    if (i == null) return;
+    const half = /H/.test(lab);
+    const a = cmpFx(cur, i), b = half ? cmpFx(cur, i - 1) : a;
+    if (!a || !b) return;
+    const r = half ? (a + b) / 2 : a;
+    out.set(i, { rev: rev == null ? null : rev / r / 1e6, opi: opi == null ? null : opi / r / 1e6, h: half, sig });
+  });
+  return out.size ? out : '분기 값 없음';
+}
+function cmpDraw() {
+  const sel = document.getElementById('cmpSel'), out = document.getElementById('cmpOut');
+  if (!sel || !out) return;
+  sel.innerHTML = CMP.length ? '<span class="lbl">비교 중</span>' + CMP.map((s, j) =>
+    '<button type="button" class="cmpb on" data-cmpdel="' + j + '" style="--c:' + SEG_COLORS[j % SEG_COLORS.length] + '" title="빼기">' +
+    esc(cmpName(s)) + '<span class="x">✕</span></button>').join('') +
+    ' <button type="button" class="cmpb" data-cmpclear="1">모두 비우기</button>' : '';
+  if (!CMP.length) {
+    out.innerHTML = '<p class="cmpnote">위에서 회사를 검색해 더하세요. 회사 상세창의 「📊 비교에 더하기」로도 됩니다. ' +
+      '회사 전체 · 사업부 · 지역 줄을 골라 넣으면 매출 · 영업이익 · OPM · 매출 YoY 가 mil USD 로 한 그림에 겹쳐 그려집니다.</p>';
+    return;
+  }
+  const data = CMP.map(cmpData), bad = [];
+  let lo = Infinity, hi = -Infinity;
+  data.forEach((d, j) => {
+    if (typeof d === 'string') { bad.push(cmpName(CMP[j]) + ' — ' + d); return; }
+    d.forEach((v, i) => { lo = Math.min(lo, i); hi = Math.max(hi, i); });
+  });
+  lo = Math.max(lo, cmpQi('1Q16'));
+  if (!isFinite(lo) || hi < lo) {
+    out.innerHTML = '<p class="cmpnote">그릴 값이 없습니다.' + (bad.length ? ' ' + esc(bad.join(' · ')) : '') + '</p>';
+    return;
+  }
+  const n = hi - lo + 1, labs = [];
+  for (let i = 0; i < n; i++) labs.push([cmpLab(lo + i)]);
+  const names = CMP.map(cmpName);
+  const get = (j, i) => { const d = data[j]; return typeof d === 'string' ? null : d.get(lo + i) || null; };
+  const vis = j => typeof data[j] !== 'string';
+  const rev = (i, j) => { const v = get(j, i); return v && v.rev != null ? v.rev : null; };
+  const opi = (i, j) => { const v = get(j, i); return v && v.opi != null ? v.opi : null; };
+  const opm = (i, j) => { const r = rev(i, j), o = opi(i, j); return r && o != null && r > 0 ? o / r : null; };
+  const yoy = (i, j) => { const c = get(j, i), o = c && data[j].get(lo + i - 4);
+                          if (!c || !o || c.sig !== o.sig) return null;      // 사업부를 다시 짠 분기는 YoY 를 안 그린다
+                          return c.rev != null && o.rev > 0 ? c.rev / o.rev - 1 : null; };
+  const nv = CMP.filter((s, j) => vis(j)).length, lab = nv > 3 ? new Set() : null;   // 4줄 이상이면 숫자는 점에 마우스를 올려 본다
+  const hasOpi = CMP.some((s, j) => vis(j) && labs.some((_, i) => opi(i, j) != null));
+  const head = (t, u) => '<div class="finhead sub">' + t + ' <span class="dim">(' + u + ')</span></div>';
+  let h = head('매출', '단위: mil USD · 분기 평균 환율') + segLines(names, labs, vis, { vals: rev, fmt: fmtN, label: lab });
+  if (hasOpi) {
+    h += head('영업이익', '단위: mil USD · 회사 전체만 — 사업부·지역은 이익을 안 낸다') + segLines(names, labs, vis, { vals: opi, fmt: fmtN, label: lab });
+    h += head('OPM', '영업이익 ÷ 매출') + segLines(names, labs, vis, { vals: opm, fmt: pcN, pct: true, label: lab });
+  }
+  h += head('매출 YoY', '달러 기준 — 환율 변화가 들어 있다') + segLines(names, labs, vis, { vals: yoy, fmt: pcN, pct: true, label: lab });
+  h += '<div class="finlegend">' + names.map((nm, j) => !vis(j) ? '' :
+    '<span class="lg" style="--c:' + SEG_COLORS[j % SEG_COLORS.length] + '">' + esc(nm) + '</span>').join('') + '</div>';
+  if (CMP.some((s, j) => vis(j) && [...data[j].values()].some(v => v.h)))
+    h += '<p class="cmpnote">반기만 내는 회사는 반기 끝 칸(2Q·4Q)에 반기 매출이 찍힙니다 — 분기 회사와 크기를 바로 견주지 마세요.</p>';
+  if (lab) h += '<p class="cmpnote">4줄 이상이면 숫자를 지웁니다 — 점에 마우스를 올리면 보입니다.</p>';
+  if (bad.length) h += '<p class="cmpnote">못 그린 것: ' + esc(bad.join(' · ')) + '</p>';
+  out.innerHTML = '<div class="finwrap">' + h + '</div>';
+}
+function cmpAdd(s) {
+  if (CMP.some(x => x.k === s.k && x.t === s.t && x.n === s.n)) return;
+  if (CMP.length >= CMP_MAX) CMP.shift();
+  CMP.push(s); cmpSave(); cmpDraw();
+}
+function cmpPickFor(k) {
+  const box = document.getElementById('cmpPick'), r = cmpRow(k);
+  if (!box || !r) return;
+  const sg = (D.seg || {})[k], gg = (D.geo || {})[k];
+  let h = '<span class="lbl">' + FL(k.split(':')[0]) + ' ' + esc(r[2]) + ' — 무엇을 더할까요?</span>' +
+    '<button type="button" class="cmpb" data-cmpk="' + esc(k) + '" data-cmpt="tot">회사 전체</button>';
+  if (sg) (sg.names || []).forEach(nm => { h += '<button type="button" class="cmpb" data-cmpk="' + esc(k) + '" data-cmpt="seg" data-cmpn="' + esc(nm) + '">사업부 · ' + esc(nm) + '</button>'; });
+  if (gg) (gg.names || []).forEach(nm => { h += '<button type="button" class="cmpb" data-cmpk="' + esc(k) + '" data-cmpt="geo" data-cmpn="' + esc(nm) + '">지역 · ' + esc(nm) + '</button>'; });
+  box.innerHTML = h; box.hidden = false;
+}
+(function cmpInit() {
+  const q = document.getElementById('cmpQ'), list = document.getElementById('cmpList');
+  if (!q || !list) return;
+  let hits = [];
+  const draw = () => {
+    hits = fqSearch(q.value).filter(x => D.fin && D.fin[x.k]);
+    list.innerHTML = hits.length ? hits.map((x, i) => '<div class="fqi" data-i="' + i + '">' + FL(x.r[9]) +
+      '<span class="fqn">' + esc(x.r[2]) + '</span><span class="fqc">' + esc(x.r[1]) +
+      (x.r[7] && x.r[7] !== x.r[2] ? ' · ' + esc(x.r[7]) : '') + '</span></div>').join('')
+      : (q.value.trim() ? '<div class="fqnone">실적이 실린 회사 중에 없습니다.</div>' : '');
+    list.hidden = !q.value.trim();
+  };
+  q.addEventListener('input', draw);
+  q.addEventListener('keydown', e => { if (e.key === 'Enter' && hits[0]) { e.preventDefault(); cmpPickFor(hits[0].k); q.value = ''; list.hidden = true; } });
+  list.addEventListener('mousedown', e => {
+    const it = e.target.closest('.fqi'); if (!it) return;
+    e.preventDefault(); cmpPickFor(hits[+it.dataset.i].k); q.value = ''; list.hidden = true;
+  });
+  q.addEventListener('blur', () => setTimeout(() => { list.hidden = true; }, 150));
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('[data-cmpk]');
+    if (a) { cmpAdd({ k: a.dataset.cmpk, t: a.dataset.cmpt, n: a.dataset.cmpn || '' }); a.classList.add('on'); return; }
+    const d = e.target.closest && e.target.closest('[data-cmpdel]');
+    if (d) { CMP.splice(+d.dataset.cmpdel, 1); cmpSave(); cmpDraw(); return; }
+    if (e.target.closest && e.target.closest('[data-cmpclear]')) { CMP = []; cmpSave(); cmpDraw(); return; }
+    const m = e.target.closest && e.target.closest('.cmpadd');
+    if (m) { cmpAdd({ k: m.dataset.k, t: 'tot', n: '' }); cmpPickFor(m.dataset.k); m.textContent = '✓ 비교에 들어감 — 아래 「실적 비교」'; }
+  });
+  cmpDraw();
+})();
+
 function openHit(x) {
   if (!x) return;
   const r = x.r, m = r[9];
