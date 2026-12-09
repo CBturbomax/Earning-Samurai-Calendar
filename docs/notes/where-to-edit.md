@@ -11,7 +11,7 @@
 | 테마 그룹을 바꾼다 | 해당 시장 `companies*.py`의 `GROUP_ORDER` |
 | 화면·기능·CSS | `build.py`의 `TEMPLATE` (HTML/CSS/JS가 전부 여기 있다) |
 | 종목 검색(맨 위) | `build.py`의 `FIND` / `fqSearch` / `fqOpen` — 아래 표의 `#q` 와 다른 것이다 |
-| **📊 실적 비교** 탭(여러 회사·사업부·지역 줄을 mil USD 로 겹쳐 그림 — 12/8) | 화면 `build.py` 의 `cmpData`/`cmpDraw`/`cmpInit`(그림은 `segLines` 재사용), 상세창 「비교에 더하기」는 `openModal`. 환율 `scrape_fx.py` → `data/fx_q.json`(collect.yml 담당) → `load_fx` → `D.fx`. 의도 `docs/intent/compare.md` |
+| **📊 실적 비교** 탭(여러 회사·사업부·지역 줄을 mil USD 로 겹쳐 그림 — 12/8) | 화면 `build.py` 의 `cmpSeries`/`cmpCard`/`cmpDraw`/`cmpRangeUI`/`cmpInit`(그림은 `segLines` 재사용) · GP 는 `scrape_fin_intl.py` 의 `write_gp` → `data/gp_q.json`(화면이 따로 받음), 상세창 「비교에 더하기」는 `openModal`. 환율 `scrape_fx.py` → `data/fx_q.json`(collect.yml 담당) → `load_fx` → `D.fx`. 의도 `docs/intent/compare.md` |
 | **상장은 했는데 실적 발표일이 없는 미국 회사**(신규 상장 — 검색·상세창에만) | 고르기 `markets.py` 의 `us_listed_only`(제외 규칙 `_LISTED_NOT_CO`/`_LISTED_IND_OUT`) · 싣기 `build.py` 의 `nodate` → `D.nodate` · 화면 `NODATE`/`rowOfKey` |
 | 갓 상장해 SEC 재무가 없는 회사의 분기 실적(앤트로픽 — 상장 서류에서 손으로) | `data/financials_hand.json` → `build.py` 의 `hand_fin` |
 | 회원님이 영원히 빼라고 한 회사(사이트·텔레그램) | `data/blocked.json` 의 keys — main 에만 올리면 된다(서버 재배포 필요 없음) |

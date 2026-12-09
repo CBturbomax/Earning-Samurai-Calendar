@@ -202,6 +202,7 @@ def parse(txt):
             rev = t.get("revenue") or []
             opi = t.get("opinc") or []
             ni = t.get("netinccmn") or []
+            gp = t.get("gp") or []
             got = {}
             for i, dk in enumerate(dates):
                 if not isinstance(dk, str) or not DATE_RE.match(dk):
@@ -211,7 +212,8 @@ def parse(txt):
                     continue
                 got[dk] = (r,
                            num(opi[i]) if i < len(opi) else None,
-                           num(ni[i]) if i < len(ni) else None)
+                           num(ni[i]) if i < len(ni) else None,
+                           num(gp[i]) if i < len(gp) else None)
             if len(got) > len(best):
                 best = got
     return best, cur
@@ -247,9 +249,46 @@ def series(url):
                 "rev": rows[e][0],
                 "opi": rows[e][1],
                 "ni": rows[e][2],
+                "gp": rows[e][3],               # 매출총이익 — 「실적 비교」의 GPM(12/8). 페이지에는 안 싣고 gp_q.json 으로 따로 낸다
             } for e in ends],
+            "gpv": 1,
         }
     raise Throttled("네 번 다 실패")
+
+
+GP_OUT = HERE / "data" / "gp_q.json"
+
+
+def write_gp(have):
+    """「실적 비교」 탭이 GP·GPM 을 그릴 때 따로 받아 가는 작은 파일(12/8).
+    페이지(index.html)에 넣으면 33MB 가 더 커지므로 탭에서 필요할 때만 받는다.
+    {"q": {열쇠: [통화, 첫 분기 번호, [GP…], [매출…]]}} — 분기 번호 = 연도×4 + (분기−1)(달력 분기, label_of 와 같은 45일 규칙),
+    값은 백만 단위(그 회사 통화). GP 와 매출을 같은 소스에서 함께 실어야 GPM 이 맞는다."""
+    def mil(v):
+        if v is None:
+            return None
+        x = v / 1e6
+        return round(x) if abs(x) >= 100 else round(x, 2)
+    out = {}
+    for k, rec in have.items():
+        cells = {}
+        for p in rec.get("points") or []:
+            if p.get("gp") is None or not p.get("rev") or not p.get("end"):
+                continue
+            lab = label_of(p["end"])
+            i = (2000 + int(lab[2:])) * 4 + int(lab[0]) - 1
+            cells[i] = (mil(p["gp"]), mil(p["rev"]))
+        if not cells:
+            continue
+        a, b = min(cells), max(cells)
+        out[k] = [rec.get("cur") or "", a,
+                  [cells.get(i, (None, None))[0] for i in range(a, b + 1)],
+                  [cells.get(i, (None, None))[1] for i in range(a, b + 1)]]
+    tmp = GP_OUT.with_suffix(".tmp")
+    tmp.write_text(json.dumps({"source": "stockanalysis.com 분기 매출총이익(gp)·매출", "q": out},
+                              ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    tmp.replace(GP_OUT)
+    print(f"  매출총이익 {len(out):,}종목 -> {GP_OUT.name}")
 
 
 def url_for(market, code):
@@ -501,8 +540,8 @@ def queue(old, cand, ann):
                 pri = 3
             elif gap <= NEAR_DAYS and ts < today:
                 pri = 1
-            elif ts < stale:
-                pri = 2
+            elif ts < stale or not rec.get("gpv"):
+                pri = 2               # gpv 없음 = 매출총이익을 담기 전(12/8)에 받은 것 — 한 바퀴 다시 받는다
             else:
                 continue              # 아직 싱싱하다.
         picks.append((pri, -cap, k))
@@ -614,6 +653,8 @@ def main():
     tmp = OUT.with_suffix(".tmp")
     tmp.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
     tmp.replace(OUT)
+
+    write_gp(have)
 
     def cnt(m):
         return sum(1 for k in have if k.startswith(m))
