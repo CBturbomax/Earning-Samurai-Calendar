@@ -7229,13 +7229,13 @@ td.dim { color:var(--mute); font-size:18px; }
 .fctab .pst b { color:#c9d4dc; }
 .prnote { color:#e8c46a; }
 .prnote a { color:#e8c46a; }
-.finhead { font-size:18px; font-weight:700; margin-bottom:8px; }
-.finhead .warn { color:var(--a3); font-weight:400; font-size:16px; margin-left:10px; }
-.finhead.sub { margin-top:14px; }
-.finhead .dim { font-weight:400; font-size:16px; color:var(--mute); margin-left:8px; }
+.finhead { font-size:25px; font-weight:800; color:#fff; margin-bottom:10px; }   /* 회원님 12/9: 제목·범례를 크게 */
+.finhead .warn { color:var(--a3); font-weight:600; font-size:18px; margin-left:10px; }
+.finhead.sub { margin-top:22px; }
+.finhead .dim { font-weight:600; font-size:19px; color:#b8c4d0; margin-left:8px; }
 /* 어디까지 발표된 건지. X축 맨 오른쪽 눈금과 같은 값이다. */
 .finhead .now {
-  margin-left:10px; font-size:15px; font-weight:700; color:var(--a2);
+  margin-left:10px; font-size:18px; font-weight:800; color:var(--a2);
   border:1px solid #2b4a63; background:#12212c; border-radius:5px; padding:1px 9px;
 }
 /* 분기가 스무 개 넘으면 900px 로는 숫자가 겹친다. 그림을 제 폭대로 그리고
@@ -7269,14 +7269,14 @@ td.dim { color:var(--mute); font-size:18px; }
 .finsvg .vn.seg { fill:#ffffff; stroke:rgba(0,0,0,.6); stroke-width:3px; font-size:13px; }
 .finsvg .vn.opm { fill:#ED7D31; }
 .finsvg .vn.yoy { fill:#a9d2f5; }
-.finlegend { display:flex; gap:14px; flex-wrap:wrap; font-size:15px; color:var(--mute);
+.finlegend { display:flex; gap:20px; flex-wrap:wrap; font-size:20px; font-weight:700; color:#e6edf3;
              align-items:center;
              margin-top:6px; align-items:center; }
 .finlegend .lg::before { content:'■'; margin-right:4px; color:var(--c, inherit); }
 .finlegend .rev::before { color:#5B9BD5; }
 .finlegend .opm::before { color:#ED7D31; }
 .finlegend .yoy::before { color:#5B9BD5; }
-.finlegend .src { margin-left:auto; font-size:14px; }
+.finlegend .src { margin-left:auto; font-size:14px; font-weight:400; color:var(--mute); }
 .finlegend .seglg { cursor:pointer; user-select:none; }
 .pxret { font-size:15px; font-weight:800; margin-left:8px; }
 .pxbtns { margin-left:auto; display:inline-flex; gap:4px; float:right; }
