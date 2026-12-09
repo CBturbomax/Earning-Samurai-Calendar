@@ -87,7 +87,9 @@ def pack_seg():
             names, q = g.get("names") or [], g.get("q") or {}
             if len(names) < 2 or not q:
                 continue
-            pts = [[lab] + [q[lab].get(n) for n in names] for lab in sorted(q, key=order)]
+            # 누적에서 빼서 생긴 작은 음수(기준 차이)는 그리지 않는다
+            pts = [[lab] + [(v if v is None or v >= 0 else None) for v in (q[lab].get(n) for n in names)]
+                   for lab in sorted(q, key=order)]
             pts = [r for r in pts if any(v is not None for v in r[1:])]
             if len(pts) >= 2:
                 one[ax] = {"names": names, "pts": pts}
