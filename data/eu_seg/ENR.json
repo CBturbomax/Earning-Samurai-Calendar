@@ -1,0 +1,554 @@
+{
+ "code": "ENR",
+ "cur": "EUR",
+ "unit": "million",
+ "seg": {
+  "names": [
+   "Gas Services",
+   "Grid Technologies",
+   "Transformation of Industry",
+   "Siemens Gamesa",
+   "Gas and Power"
+  ],
+  "periods": [
+   {
+    "end": "2020-12-31",
+    "months": 3,
+    "v": {
+     "Gas Services": null,
+     "Grid Technologies": null,
+     "Transformation of Industry": null,
+     "Siemens Gamesa": 2295,
+     "Gas and Power": 4246
+    },
+    "src": "Siemens Energy Earnings Release Q2 FY22 ER (prior yr H1 minus Q2; GP/SGRE basis)"
+   },
+   {
+    "end": "2021-03-31",
+    "months": 3,
+    "v": {
+     "Gas Services": null,
+     "Grid Technologies": null,
+     "Transformation of Industry": null,
+     "Siemens Gamesa": 2336,
+     "Gas and Power": 4146
+    },
+    "src": "Siemens Energy Earnings Release Q2 FY22 ER (prior yr; GP/SGRE basis)"
+   },
+   {
+    "end": "2021-06-30",
+    "months": 3,
+    "v": {
+     "Gas Services": null,
+     "Grid Technologies": null,
+     "Transformation of Industry": null,
+     "Siemens Gamesa": 2704,
+     "Gas and Power": 4557
+    },
+    "src": "Siemens Energy Earnings Release Q3 FY22 ER (prior yr; GP/SGRE basis)"
+   },
+   {
+    "end": "2021-09-30",
+    "months": 3,
+    "v": {
+     "Gas Services": null,
+     "Grid Technologies": null,
+     "Transformation of Industry": null,
+     "Siemens Gamesa": 2863,
+     "Gas and Power": 5333
+    },
+    "src": "Siemens Energy Earnings Release Q4 FY22 ER (prior yr; GP/SGRE basis)"
+   },
+   {
+    "end": "2021-12-31",
+    "months": 3,
+    "v": {
+     "Gas Services": 2004,
+     "Grid Technologies": 1299,
+     "Transformation of Industry": 818,
+     "Siemens Gamesa": 1828,
+     "Gas and Power": null
+    },
+    "src": "Siemens Energy Earnings Release Q2 FY23 ER (prior yr H1 minus Q2, restated 4-segment basis)"
+   },
+   {
+    "end": "2022-03-31",
+    "months": 3,
+    "v": {
+     "Gas Services": 2253,
+     "Grid Technologies": 1358,
+     "Transformation of Industry": 790,
+     "Siemens Gamesa": 2177,
+     "Gas and Power": null
+    },
+    "src": "Siemens Energy Earnings Release Q2 FY23 ER (prior yr, restated)"
+   },
+   {
+    "end": "2022-06-30",
+    "months": 3,
+    "v": {
+     "Gas Services": 2340,
+     "Grid Technologies": 1543,
+     "Transformation of Industry": 944,
+     "Siemens Gamesa": 2436,
+     "Gas and Power": null
+    },
+    "src": "Siemens Energy Earnings Release Q3 FY23 ER (prior yr, restated)"
+   },
+   {
+    "end": "2022-09-30",
+    "months": 3,
+    "v": {
+     "Gas Services": 2723,
+     "Grid Technologies": 1927,
+     "Transformation of Industry": 1182,
+     "Siemens Gamesa": 3369,
+     "Gas and Power": null
+    },
+    "src": "Siemens Energy Earnings Release Q4 FY23 ER (prior yr, restated)"
+   },
+   {
+    "end": "2022-12-31",
+    "months": 3,
+    "v": {
+     "Gas Services": 2538,
+     "Grid Technologies": 1546,
+     "Transformation of Industry": 961,
+     "Siemens Gamesa": 2008,
+     "Gas and Power": null
+    },
+    "src": "Siemens Energy Earnings Release Q2 FY24 ER (prior yr H1 minus Q2)"
+   },
+   {
+    "end": "2023-03-31",
+    "months": 3,
+    "v": {
+     "Gas Services": 2810,
+     "Grid Technologies": 1678,
+     "Transformation of Industry": 1095,
+     "Siemens Gamesa": 2437,
+     "Gas and Power": null
+    },
+    "src": "Siemens Energy Earnings Release Q2 FY24 ER (prior yr)"
+   },
+   {
+    "end": "2023-06-30",
+    "months": 3,
+    "v": {
+     "Gas Services": 2682,
+     "Grid Technologies": 1753,
+     "Transformation of Industry": 1034,
+     "Siemens Gamesa": 2054,
+     "Gas and Power": null
+    },
+    "src": "Siemens Energy Earnings Release Q3 FY24 ER (prior yr)"
+   },
+   {
+    "end": "2023-09-30",
+    "months": 3,
+    "v": {
+     "Gas Services": 2751,
+     "Grid Technologies": 1975,
+     "Transformation of Industry": 1146,
+     "Siemens Gamesa": 2591,
+     "Gas and Power": null
+    },
+    "src": "Siemens Energy Earnings Release Q4 FY24 ER (prior yr)"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 3,
+    "v": {
+     "Gas Services": 2633,
+     "Grid Technologies": 2027,
+     "Transformation of Industry": 943,
+     "Siemens Gamesa": 2043,
+     "Gas and Power": null
+    },
+    "src": "Siemens Energy Earnings Release Q2 FY24 ER (H1 minus Q2)"
+   },
+   {
+    "end": "2024-03-31",
+    "months": 3,
+    "v": {
+     "Gas Services": 2579,
+     "Grid Technologies": 2142,
+     "Transformation of Industry": 1239,
+     "Siemens Gamesa": 2314,
+     "Gas and Power": null
+    },
+    "src": "Siemens Energy Earnings Release Q2 FY24 ER"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 3,
+    "v": {
+     "Gas Services": 2673,
+     "Grid Technologies": 2242,
+     "Transformation of Industry": 1285,
+     "Siemens Gamesa": 2569,
+     "Gas and Power": null
+    },
+    "src": "Siemens Energy Earnings Release Q3 FY24 ER"
+   },
+   {
+    "end": "2024-09-30",
+    "months": 3,
+    "v": {
+     "Gas Services": 2660,
+     "Grid Technologies": 2653,
+     "Transformation of Industry": 1340,
+     "Siemens Gamesa": 3080,
+     "Gas and Power": null
+    },
+    "src": "Siemens Energy Earnings Release Q4 FY24 ER"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 3,
+    "v": {
+     "Gas Services": 2785,
+     "Grid Technologies": 2410,
+     "Transformation of Industry": 1313,
+     "Siemens Gamesa": 2418,
+     "Gas and Power": null
+    },
+    "src": "Siemens Energy Earnings Release Q1 FY26 ER (prior yr)"
+   },
+   {
+    "end": "2025-03-31",
+    "months": 3,
+    "v": {
+     "Gas Services": 3123,
+     "Grid Technologies": 2769,
+     "Transformation of Industry": 1351,
+     "Siemens Gamesa": 2706,
+     "Gas and Power": null
+    },
+    "src": "Siemens Energy Earnings Release Q2 FY26 ER (prior yr)"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 3,
+    "v": {
+     "Gas Services": 3092,
+     "Grid Technologies": 2808,
+     "Transformation of Industry": 1326,
+     "Siemens Gamesa": 2506,
+     "Gas and Power": null
+    },
+    "src": "Siemens Energy Earnings Release Q3 FY26 ER (prior yr)"
+   },
+   {
+    "end": "2025-09-30",
+    "months": 3,
+    "v": {
+     "Gas Services": 3067,
+     "Grid Technologies": 3062,
+     "Transformation of Industry": 1552,
+     "Siemens Gamesa": 2744,
+     "Gas and Power": null
+    },
+    "src": "Siemens Energy Earnings Release Q4 FY26 ER (prior yr)"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 3,
+    "v": {
+     "Gas Services": 3050,
+     "Grid Technologies": 2993,
+     "Transformation of Industry": 1273,
+     "Siemens Gamesa": 2356,
+     "Gas and Power": null
+    },
+    "src": "Siemens Energy Earnings Release Q1 FY26 ER"
+   },
+   {
+    "end": "2026-03-31",
+    "months": 3,
+    "v": {
+     "Gas Services": 3416,
+     "Grid Technologies": 2985,
+     "Transformation of Industry": 1365,
+     "Siemens Gamesa": 2525,
+     "Gas and Power": null
+    },
+    "src": "Siemens Energy Earnings Release Q2 FY26 ER"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 3,
+    "v": {
+     "Gas Services": 3667,
+     "Grid Technologies": 3559,
+     "Transformation of Industry": 1475,
+     "Siemens Gamesa": 2743,
+     "Gas and Power": null
+    },
+    "src": "Siemens Energy Earnings Release Q3 FY26 ER"
+   },
+   {
+    "end": "2026-09-30",
+    "months": 3,
+    "v": {
+     "Gas Services": 4077,
+     "Grid Technologies": 4264,
+     "Transformation of Industry": 1544,
+     "Siemens Gamesa": 2938,
+     "Gas and Power": null
+    },
+    "src": "Siemens Energy Earnings Release Q4 FY26 ER"
+   }
+  ]
+ },
+ "geo": {
+  "names": [
+   "Europe, C.I.S., Middle East, Africa",
+   "Americas",
+   "Asia, Australia"
+  ],
+  "periods": [
+   {
+    "end": "2020-12-31",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Middle East, Africa": 3509,
+     "Americas": 1732,
+     "Asia, Australia": 1299
+    },
+    "src": "Siemens Energy Earnings Release Q2 FY22 ER (prior yr H1 minus Q2; GP/SGRE basis)"
+   },
+   {
+    "end": "2021-03-31",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Middle East, Africa": 3180,
+     "Americas": 1780,
+     "Asia, Australia": 1524
+    },
+    "src": "Siemens Energy Earnings Release Q2 FY22 ER (prior yr; GP/SGRE basis)"
+   },
+   {
+    "end": "2021-06-30",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Middle East, Africa": 3495,
+     "Americas": 2103,
+     "Asia, Australia": 1663
+    },
+    "src": "Siemens Energy Earnings Release Q3 FY22 ER (prior yr; GP/SGRE basis)"
+   },
+   {
+    "end": "2021-09-30",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Middle East, Africa": 3894,
+     "Americas": 2435,
+     "Asia, Australia": 1868
+    },
+    "src": "Siemens Energy Earnings Release Q4 FY22 ER (prior yr; GP/SGRE basis)"
+   },
+   {
+    "end": "2021-12-31",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Middle East, Africa": 2890,
+     "Americas": 1709,
+     "Asia, Australia": 1357
+    },
+    "src": "Siemens Energy Earnings Release Q2 FY23 ER (prior yr H1 minus Q2, restated 4-segment basis)"
+   },
+   {
+    "end": "2022-03-31",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Middle East, Africa": 3191,
+     "Americas": 2019,
+     "Asia, Australia": 1373
+    },
+    "src": "Siemens Energy Earnings Release Q2 FY23 ER (prior yr, restated)"
+   },
+   {
+    "end": "2022-06-30",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Middle East, Africa": 3734,
+     "Americas": 2279,
+     "Asia, Australia": 1268
+    },
+    "src": "Siemens Energy Earnings Release Q3 FY23 ER (prior yr, restated)"
+   },
+   {
+    "end": "2022-09-30",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Middle East, Africa": 4852,
+     "Americas": 2486,
+     "Asia, Australia": 1848
+    },
+    "src": "Siemens Energy Earnings Release Q4 FY23 ER (prior yr, restated)"
+   },
+   {
+    "end": "2022-12-31",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Middle East, Africa": 3152,
+     "Americas": 2184,
+     "Asia, Australia": 1727
+    },
+    "src": "Siemens Energy Earnings Release Q2 FY24 ER (prior yr H1 minus Q2)"
+   },
+   {
+    "end": "2023-03-31",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Middle East, Africa": 3714,
+     "Americas": 2635,
+     "Asia, Australia": 1680
+    },
+    "src": "Siemens Energy Earnings Release Q2 FY24 ER (prior yr)"
+   },
+   {
+    "end": "2023-06-30",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Middle East, Africa": 3528,
+     "Americas": 2539,
+     "Asia, Australia": 1438
+    },
+    "src": "Siemens Energy Earnings Release Q3 FY24 ER (prior yr)"
+   },
+   {
+    "end": "2023-09-30",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Middle East, Africa": 4381,
+     "Americas": 2627,
+     "Asia, Australia": 1513
+    },
+    "src": "Siemens Energy Earnings Release Q4 FY24 ER (prior yr)"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Middle East, Africa": 3702,
+     "Americas": 2324,
+     "Asia, Australia": 1623
+    },
+    "src": "Siemens Energy Earnings Release Q2 FY24 ER (H1 minus Q2)"
+   },
+   {
+    "end": "2024-03-31",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Middle East, Africa": 4327,
+     "Americas": 2637,
+     "Asia, Australia": 1314
+    },
+    "src": "Siemens Energy Earnings Release Q2 FY24 ER"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Middle East, Africa": 4862,
+     "Americas": 2444,
+     "Asia, Australia": 1490
+    },
+    "src": "Siemens Energy Earnings Release Q3 FY24 ER"
+   },
+   {
+    "end": "2024-09-30",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Middle East, Africa": 5196,
+     "Americas": 2853,
+     "Asia, Australia": 1692
+    },
+    "src": "Siemens Energy Earnings Release Q4 FY24 ER"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Middle East, Africa": 4602,
+     "Americas": 2552,
+     "Asia, Australia": 1789
+    },
+    "src": "Siemens Energy Earnings Release Q1 FY26 ER (prior yr)"
+   },
+   {
+    "end": "2025-03-31",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Middle East, Africa": 5402,
+     "Americas": 2855,
+     "Asia, Australia": 1705
+    },
+    "src": "Siemens Energy Earnings Release Q2 FY26 ER (prior yr)"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Middle East, Africa": 5026,
+     "Americas": 3332,
+     "Asia, Australia": 1387
+    },
+    "src": "Siemens Energy Earnings Release Q3 FY26 ER (prior yr)"
+   },
+   {
+    "end": "2025-09-30",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Middle East, Africa": 5660,
+     "Americas": 3195,
+     "Asia, Australia": 1573
+    },
+    "src": "Siemens Energy Earnings Release Q4 FY26 ER (prior yr)"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Middle East, Africa": 5401,
+     "Americas": 2957,
+     "Asia, Australia": 1317
+    },
+    "src": "Siemens Energy Earnings Release Q1 FY26 ER"
+   },
+   {
+    "end": "2026-03-31",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Middle East, Africa": 5572,
+     "Americas": 3472,
+     "Asia, Australia": 1250
+    },
+    "src": "Siemens Energy Earnings Release Q2 FY26 ER"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Middle East, Africa": 5631,
+     "Americas": 4387,
+     "Asia, Australia": 1430
+    },
+    "src": "Siemens Energy Earnings Release Q3 FY26 ER"
+   },
+   {
+    "end": "2026-09-30",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Middle East, Africa": 6740,
+     "Americas": 4574,
+     "Asia, Australia": 1513
+    },
+    "src": "Siemens Energy Earnings Release Q4 FY26 ER"
+   }
+  ]
+ },
+ "note": "Siemens Energy fiscal year ends Sep 30. Segment values = external revenue from the release table 'Disaggregation of external revenue (of segments)' (New Units + Service per segment); segments sum to group revenue within 0.7% (max gap 4Q FY2023 -0.68%; rest is reconciliation/other). Quarters from FY2022 onward use the 4-segment structure (Gas Services, Grid Technologies, Transformation of Industry, Siemens Gamesa) as restated in the following year's release; FY2021 quarters are on the old 2-segment basis (Gas and Power, Siemens Gamesa Renewable Energy), stored as 'Gas and Power' + 'Siemens Gamesa' (SGRE scope equals Siemens Gamesa: FY2022 Q4 SGRE external 3,369 = restated Siemens Gamesa 3,369); new-segment cells null for FY2021. Q1 values (2020-12-31, 2021-12-31, 2022-12-31, 2023-12-31) derived as first half minus Q2 from the Q2 release. Regions = revenue by location of customer; sums match group revenue. Not covered: 1Q2018-3Q2020 (Siemens Energy listed Sep 2020; FY2020 quarters exist only as prior-year columns of FY2021 releases, not retrieved; earlier periods were inside Siemens AG)."
+}

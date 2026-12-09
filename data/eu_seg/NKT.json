@@ -1,0 +1,386 @@
+{
+ "code": "NKT",
+ "cur": "EUR",
+ "unit": "million",
+ "seg": {
+  "names": [
+   "Solutions",
+   "Applications",
+   "Service & Accessories",
+   "Photonics",
+   "Transmission",
+   "Grid solutions & Accessories",
+   "Distribution"
+  ],
+  "periods": [
+   {
+    "end": "2018-03-31",
+    "months": 3,
+    "v": {
+     "Solutions": 159.6,
+     "Applications": 163.4,
+     "Service & Accessories": 35.8,
+     "Photonics": 12.4
+    },
+    "src": "NKT quarterly figures Excel (Q3 2026 edition), OLD_Segment Data, revenue market prices"
+   },
+   {
+    "end": "2018-06-30",
+    "months": 3,
+    "v": {
+     "Solutions": 178.9,
+     "Applications": 192.3,
+     "Service & Accessories": 44.7,
+     "Photonics": 17.6
+    },
+    "src": "NKT quarterly figures Excel (Q3 2026 edition), OLD_Segment Data, revenue market prices"
+   },
+   {
+    "end": "2018-09-30",
+    "months": 3,
+    "v": {
+     "Solutions": 176.8,
+     "Applications": 162.1,
+     "Service & Accessories": 36.9,
+     "Photonics": 15.2
+    },
+    "src": "NKT quarterly figures Excel (Q3 2026 edition), OLD_Segment Data, revenue market prices"
+   },
+   {
+    "end": "2018-12-31",
+    "months": 3,
+    "v": {
+     "Solutions": 125.0,
+     "Applications": 159.6,
+     "Service & Accessories": 36.8,
+     "Photonics": 22.5
+    },
+    "src": "NKT quarterly figures Excel (Q3 2026 edition), OLD_Segment Data, revenue market prices"
+   },
+   {
+    "end": "2019-03-31",
+    "months": 3,
+    "v": {
+     "Solutions": 101.7,
+     "Applications": 156.0,
+     "Service & Accessories": 26.9,
+     "Photonics": 14.5
+    },
+    "src": "NKT quarterly figures Excel (Q3 2026 edition), OLD_Segment Data, revenue market prices"
+   },
+   {
+    "end": "2019-06-30",
+    "months": 3,
+    "v": {
+     "Solutions": 129.9,
+     "Applications": 181.8,
+     "Service & Accessories": 32.5,
+     "Photonics": 17.9
+    },
+    "src": "NKT quarterly figures Excel (Q3 2026 edition), OLD_Segment Data, revenue market prices"
+   },
+   {
+    "end": "2019-09-30",
+    "months": 3,
+    "v": {
+     "Solutions": 125.4,
+     "Applications": 161.2,
+     "Service & Accessories": 28.7,
+     "Photonics": 16.7
+    },
+    "src": "NKT quarterly figures Excel (Q3 2026 edition), OLD_Segment Data, revenue market prices"
+   },
+   {
+    "end": "2019-12-31",
+    "months": 3,
+    "v": {
+     "Solutions": 165.5,
+     "Applications": 146.3,
+     "Service & Accessories": 30.7,
+     "Photonics": 25.5
+    },
+    "src": "NKT quarterly figures Excel (Q3 2026 edition), OLD_Segment Data, revenue market prices"
+   },
+   {
+    "end": "2020-03-31",
+    "months": 3,
+    "v": {
+     "Solutions": 143.7,
+     "Applications": 156.8,
+     "Service & Accessories": 28.4,
+     "Photonics": 12.7
+    },
+    "src": "NKT quarterly figures Excel (Q3 2026 edition), OLD_Segment Data, revenue market prices"
+   },
+   {
+    "end": "2020-06-30",
+    "months": 3,
+    "v": {
+     "Solutions": 151.5,
+     "Applications": 179.5,
+     "Service & Accessories": 36.2,
+     "Photonics": 14.6
+    },
+    "src": "NKT quarterly figures Excel (Q3 2026 edition), OLD_Segment Data, revenue market prices"
+   },
+   {
+    "end": "2020-09-30",
+    "months": 3,
+    "v": {
+     "Solutions": 180.6,
+     "Applications": 168.6,
+     "Service & Accessories": 38.2,
+     "Photonics": 16.7
+    },
+    "src": "NKT quarterly figures Excel (Q3 2026 edition), OLD_Segment Data, revenue market prices"
+   },
+   {
+    "end": "2020-12-31",
+    "months": 3,
+    "v": {
+     "Solutions": 176.8,
+     "Applications": 148.7,
+     "Service & Accessories": 38.6,
+     "Photonics": 25.9
+    },
+    "src": "NKT quarterly figures Excel (Q3 2026 edition), OLD_Segment Data, revenue market prices"
+   },
+   {
+    "end": "2021-03-31",
+    "months": 3,
+    "v": {
+     "Solutions": 190.5,
+     "Applications": 184.2,
+     "Service & Accessories": 46.1,
+     "Photonics": 15.7
+    },
+    "src": "NKT quarterly figures Excel (Q3 2026 edition), OLD_Segment Data, revenue market prices"
+   },
+   {
+    "end": "2021-06-30",
+    "months": 3,
+    "v": {
+     "Solutions": 190.9,
+     "Applications": 249.2,
+     "Service & Accessories": 65.3,
+     "Photonics": 18.3
+    },
+    "src": "NKT quarterly figures Excel (Q3 2026 edition), OLD_Segment Data, revenue market prices"
+   },
+   {
+    "end": "2021-09-30",
+    "months": 3,
+    "v": {
+     "Solutions": 210.2,
+     "Applications": 232.7,
+     "Service & Accessories": 45.6,
+     "Photonics": 18.5
+    },
+    "src": "NKT quarterly figures Excel (Q3 2026 edition), OLD_Segment Data, revenue market prices"
+   },
+   {
+    "end": "2021-12-31",
+    "months": 3,
+    "v": {
+     "Solutions": 163.6,
+     "Applications": 233.9,
+     "Service & Accessories": 49.0,
+     "Photonics": 27.6
+    },
+    "src": "NKT quarterly figures Excel (Q3 2026 edition), OLD_Segment Data, revenue market prices"
+   },
+   {
+    "end": "2022-03-31",
+    "months": 3,
+    "v": {
+     "Solutions": 174.2,
+     "Applications": 277.3,
+     "Service & Accessories": 43.8,
+     "Photonics": 16.1
+    },
+    "src": "NKT quarterly figures Excel (Q3 2026 edition), OLD_Segment Data, revenue market prices"
+   },
+   {
+    "end": "2022-06-30",
+    "months": 3,
+    "v": {
+     "Solutions": 230.2,
+     "Applications": 309.5,
+     "Service & Accessories": 47.2
+    },
+    "src": "NKT quarterly figures Excel (Q3 2026 edition), OLD_Segment Data, revenue market prices"
+   },
+   {
+    "end": "2022-09-30",
+    "months": 3,
+    "v": {
+     "Solutions": 214.0,
+     "Applications": 235.6,
+     "Service & Accessories": 56.1
+    },
+    "src": "NKT quarterly figures Excel (Q3 2026 edition), OLD_Segment Data, revenue market prices"
+   },
+   {
+    "end": "2022-12-31",
+    "months": 3,
+    "v": {
+     "Solutions": 248.7,
+     "Applications": 244.3,
+     "Service & Accessories": 46.2
+    },
+    "src": "NKT quarterly figures Excel (Q3 2026 edition), OLD_Segment Data, revenue market prices"
+   },
+   {
+    "end": "2023-03-31",
+    "months": 3,
+    "v": {
+     "Solutions": 252.2,
+     "Applications": 294.6,
+     "Service & Accessories": 47.5
+    },
+    "src": "NKT quarterly figures Excel (Q3 2026 edition), OLD_Segment Data, revenue market prices"
+   },
+   {
+    "end": "2023-06-30",
+    "months": 3,
+    "v": {
+     "Solutions": 327.9,
+     "Applications": 291.1,
+     "Service & Accessories": 51.7
+    },
+    "src": "NKT quarterly figures Excel (Q3 2026 edition), OLD_Segment Data, revenue market prices"
+   },
+   {
+    "end": "2023-09-30",
+    "months": 3,
+    "v": {
+     "Solutions": 342.8,
+     "Applications": 272.3,
+     "Service & Accessories": 47.4
+    },
+    "src": "NKT quarterly figures Excel (Q3 2026 edition), OLD_Segment Data, revenue market prices"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 3,
+    "v": {
+     "Solutions": 390.4,
+     "Applications": 257.9,
+     "Service & Accessories": 53.0
+    },
+    "src": "NKT quarterly figures Excel (Q3 2026 edition), OLD_Segment Data, revenue market prices"
+   },
+   {
+    "end": "2024-03-31",
+    "months": 3,
+    "v": {
+     "Transmission": 348.0,
+     "Grid solutions & Accessories": 98.0,
+     "Distribution": 278.0
+    },
+    "src": "NKT quarterly figures Excel (Q3 2026 edition), Segment Data 2024-2026 (restated), revenue market prices"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 3,
+    "v": {
+     "Transmission": 413.0,
+     "Grid solutions & Accessories": 88.0,
+     "Distribution": 322.0
+    },
+    "src": "NKT quarterly figures Excel (Q3 2026 edition), Segment Data 2024-2026 (restated), revenue market prices"
+   },
+   {
+    "end": "2024-09-30",
+    "months": 3,
+    "v": {
+     "Transmission": 471.0,
+     "Grid solutions & Accessories": 85.0,
+     "Distribution": 325.0
+    },
+    "src": "NKT quarterly figures Excel (Q3 2026 edition), Segment Data 2024-2026 (restated), revenue market prices"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 3,
+    "v": {
+     "Transmission": 512.0,
+     "Grid solutions & Accessories": 96.0,
+     "Distribution": 312.0
+    },
+    "src": "NKT quarterly figures Excel (Q3 2026 edition), Segment Data 2024-2026 (restated), revenue market prices"
+   },
+   {
+    "end": "2025-03-31",
+    "months": 3,
+    "v": {
+     "Transmission": 405.0,
+     "Grid solutions & Accessories": 122.0,
+     "Distribution": 358.0
+    },
+    "src": "NKT quarterly figures Excel (Q3 2026 edition), Segment Data 2024-2026 (restated), revenue market prices"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 3,
+    "v": {
+     "Transmission": 484.0,
+     "Grid solutions & Accessories": 113.0,
+     "Distribution": 392.0
+    },
+    "src": "NKT quarterly figures Excel (Q3 2026 edition), Segment Data 2024-2026 (restated), revenue market prices"
+   },
+   {
+    "end": "2025-09-30",
+    "months": 3,
+    "v": {
+     "Transmission": 490.0,
+     "Grid solutions & Accessories": 141.0,
+     "Distribution": 351.0
+    },
+    "src": "NKT quarterly figures Excel (Q3 2026 edition), Segment Data 2024-2026 (restated), revenue market prices"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 3,
+    "v": {
+     "Transmission": 436.0,
+     "Grid solutions & Accessories": 111.0,
+     "Distribution": 348.0
+    },
+    "src": "NKT quarterly figures Excel (Q3 2026 edition), Segment Data 2024-2026 (restated), revenue market prices"
+   },
+   {
+    "end": "2026-03-31",
+    "months": 3,
+    "v": {
+     "Transmission": 382.0,
+     "Grid solutions & Accessories": 118.0,
+     "Distribution": 416.0
+    },
+    "src": "NKT quarterly figures Excel (Q3 2026 edition), Segment Data 2024-2026 (restated), revenue market prices"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 3,
+    "v": {
+     "Transmission": 405.0,
+     "Grid solutions & Accessories": 139.0,
+     "Distribution": 461.0
+    },
+    "src": "NKT quarterly figures Excel (Q3 2026 edition), Segment Data 2024-2026 (restated), revenue market prices"
+   },
+   {
+    "end": "2026-09-30",
+    "months": 3,
+    "v": {
+     "Transmission": 419.0,
+     "Grid solutions & Accessories": 123.0,
+     "Distribution": 458.0
+    },
+    "src": "NKT quarterly figures Excel (Q3 2026 edition), Segment Data 2024-2026 (restated), revenue market prices"
+   }
+  ]
+ },
+ "note": "부문 매출 = 회사 표의 segment revenue(시장 금속가 기준, 부문 간 거래 포함). 회사가 'Elimination of transactions between segments' 음수 줄을 따로 둬서 넣지 않음 — 부문 합이 총매출보다 1~7% 큼(예: 2Q22 제거 -39.3). 부문+제거 = 그룹 매출 검산 전 분기 일치(±0.2, 2024~ ±1). 개편: 2018~2023 은 옛 구분(Solutions/Applications/Service & Accessories, Photonics 는 1Q22 까지 — 2Q22 부터 중단영업), 2026 개편 새 구분(Transmission/Grid solutions & Accessories/Distribution)은 회사가 2024 부터 재작성해 2024~3Q26 은 새 이름. 2024~2025 옛 구분 값도 있으나 한 분기 한 구분만 넣음. 지역(geo): 분기·반기 지역 매출 공시 없음(연차보고서 연간만) — 비움."
+}
