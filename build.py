@@ -2378,12 +2378,12 @@ SEG = load_seg()
 # 지표도 — 숫자와 YoY 차트 둘 다." 사업부 그림과 **같은 그림·같은 규칙**을 쓴다
 # (총매출과 대 보기 seg_fit, 기준 바뀜 current_basis, 이름 한글 seg_ko).
 # 축을 섞지 않는다는 규칙은 그대로다 — 사업부 그림과 지역 그림이 각자 축 하나씩이다.
-def eu_seg_hand():
+def eu_seg_hand(sub="eu_seg", prefix="eu:"):
     """data/eu_seg/<코드>.json → {eu:코드: {seg:{names,pts}, geo:{names,pts}}} — 한국 segments_kr.json 과 같은 모양.
     값은 백만 단위로 적혀 있어 1e6 을 곱한다. 분기(months 3)로 그리고, 분기가 없는 축만 반기(1H·2H)로 — 둘을 섞지 않는다."""
     from scrape_fin_intl import label_of
     out = {}
-    for p in sorted((HERE / "data" / "eu_seg").glob("*.json")):
+    for p in sorted((HERE / "data" / sub).glob("*.json")):
         try:
             rec = json.loads(p.read_text(encoding="utf-8"))
         except Exception as e:
@@ -2410,10 +2410,16 @@ def eu_seg_hand():
             if len(pts) >= 2:
                 one[ax] = {"names": [names[j] for j in keep], "pts": pts}
         if one:
-            out["eu:" + rec.get("code", p.stem)] = one
+            out[rec.get("key") or prefix + rec.get("code", p.stem)] = one
     if out:
-        print(f"  유럽 사업부·지역(손으로 모은 것): {len(out):,}곳")
+        print(f"  {sub} 사업부·지역(손으로 모은 것): {len(out):,}곳")
     return out
+
+
+def _lab_key(lab):
+    """'3Q26' · '1H26' → 정렬 열쇠(연도, 분기 순서). 반기는 1H=2분기 끝, 2H=4분기 끝으로."""
+    y, q = int(lab[2:]), int(lab[0])
+    return (y, q * 2 if lab[1] == "H" else q)
 
 
 def _read_stocks(name):
@@ -6150,6 +6156,24 @@ def build():
     # 한국 사업부 — DART 영업부문 주석을 MCP 로 한 번 받은 것(data/segments_kr.json, kr_pack.py · 회원님 12/9)
     KR_SEG = _read_stocks("segments_kr.json").get("stocks") or {}
     KR_SEG.update(eu_seg_hand())   # 유럽 — 회사 IR 에서 손으로 모은 사업부·지역(data/eu_seg/<코드>.json · 회원님 12/9)
+    # 수집기가 빵꾸 낸 회사를 공시 원문으로 통째로 채운 것(data/seg_hand/<시장_코드>.json · 스시 체인, 회원님 12/9).
+    # 손 값이 이기고, 손 값 마지막 분기보다 **뒤** 분기는 수집기 값을 같은 이름 칸에 이어 붙인다(새 분기는 저절로 들어오게).
+    for k_, v_ in eu_seg_hand("seg_hand", "").items():
+        for ax_ in ("seg", "geo"):
+            h_ = v_.get(ax_)
+            if not h_:
+                continue
+            old_ = (seg if ax_ == "seg" else {}).get(k_) or (KR_SEG.get(k_) or {}).get(ax_) or {}
+            last_ = _lab_key(h_["pts"][-1][0])
+            for r_ in old_.get("pts") or []:
+                if _lab_key(r_[0]) > last_:
+                    row_ = [r_[0]] + [None] * len(h_["names"])
+                    for j_, nm_ in enumerate(old_.get("names") or []):
+                        if nm_ in h_["names"]:
+                            row_[h_["names"].index(nm_) + 1] = r_[j_ + 1]
+                    if any(x_ is not None for x_ in row_[1:]):
+                        h_["pts"].append(row_)
+        KR_SEG[k_] = v_
     for k_, v_ in KR_SEG.items():
         if k_ in on_screen and (v_.get("seg") or {}).get("pts"):
             seg[k_] = {"names": v_["seg"]["names"], "pts": v_["seg"]["pts"]}
