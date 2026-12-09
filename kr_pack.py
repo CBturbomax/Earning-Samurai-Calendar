@@ -73,6 +73,37 @@ def pack_rows(cos):
     return out
 
 
+def pack_seg():
+    """data/kr_raw/seg/<코드>.json → data/segments_kr.json {stocks:{kr:코드:{seg:{names,pts},geo:{names,pts}}}}
+    pts 는 [분기 이름, 값...](names 순서, 원). 분기는 시간순."""
+    out = {}
+    def order(lab):
+        return (int(lab[2:]), int(lab[0]))
+    for p in sorted((RAW / "seg").glob("[0-9]*.json")):
+        rec = json.loads(p.read_text(encoding="utf-8"))
+        one = {}
+        for ax in ("seg", "geo"):
+            g = rec.get(ax) or {}
+            names, q = g.get("names") or [], g.get("q") or {}
+            if len(names) < 2 or not q:
+                continue
+            pts = [[lab] + [q[lab].get(n) for n in names] for lab in sorted(q, key=order)]
+            pts = [r for r in pts if any(v is not None for v in r[1:])]
+            if len(pts) >= 2:
+                one[ax] = {"names": names, "pts": pts}
+        if one:
+            out["kr:" + rec["code"]] = one
+    return out
+
+
+def pack_fcst():
+    """data/kr_raw/fcst.json → data/forecast_kr.json — 상세창 연간 표(직전 실적 · 당해 · 차기 · 차차기 컨센서스)."""
+    p = RAW / "fcst.json"
+    if not p.exists():
+        return {}
+    return json.loads(p.read_text(encoding="utf-8")).get("stocks", {})
+
+
 def main():
     cos = companies()
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M")
@@ -91,6 +122,15 @@ def main():
          "companies": {c: {"name": r["name"], "sector": r.get("sector", ""), "mkt": r.get("mkt", ""),
                            "cap_krw": r.get("cap_krw")} for c, r in cos.items()},
          "ts": now, "rows": rows}, ensure_ascii=False, indent=0), encoding="utf-8")
+    seg = pack_seg()
+    (HERE / "data" / "segments_kr.json").write_text(json.dumps(
+        {"source": "DART 정기보고서 영업부문 주석(K-IFRS 1108) — MCP 로 한 번 받은 것", "count": len(seg), "stocks": seg},
+        ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    fc = pack_fcst()
+    (HERE / "data" / "forecast_kr.json").write_text(json.dumps(
+        {"source": "실적 DART · 컨센서스(MCP kr_consensus) — 한 번 받은 것", "count": len(fc), "stocks": fc},
+        ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"한국: 사업부 {len(seg)} · 연간 표 {len(fc)}")
     print(f"한국: 회사 {len(cos)} · 실적 {len(fin)} · 발표 행 {len(rows)}")
 
 
