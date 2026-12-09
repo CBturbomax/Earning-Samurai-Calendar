@@ -47,7 +47,7 @@
   "2695": {
    "page": "https://www.kurasushi.co.jp/company/ir/library/monthly_reports.html",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-08T23:25:44+00:00"
+   "parse_miss": "2026-12-09T00:16:39+00:00"
   },
   "7606": {
    "page": "https://www.tabaya-holdings.co.jp/ir/monthly/",
@@ -55,7 +55,7 @@
   },
   "3097": {
    "page": "https://www.monogatari.co.jp/ir/date/",
-   "parse_miss": "2026-12-08T23:25:44+00:00"
+   "parse_miss": "2026-12-09T00:16:39+00:00"
   },
   "3197": {
    "page": "https://corp.skylark.co.jp/ir/financial/performance/"
@@ -151,7 +151,7 @@
   },
   "3222": {
    "page": "https://www.usmh.co.jp/ir/monthly_reports",
-   "parse_miss": "2026-12-08T23:25:44+00:00"
+   "parse_miss": "2026-12-09T00:16:39+00:00"
   },
   "7532": {
    "page": "https://ppih.co.jp/ir/highlight/monthly/",
@@ -285,7 +285,7 @@
   },
   "2678": {
    "page": "https://www.askul.co.jp/corp/investor/finance/",
-   "fetch_failed": "2026-12-08T23:25:44+00:00"
+   "fetch_failed": "2026-12-09T00:16:39+00:00"
   },
   "2681": {
    "miss": "2026-12-09"
@@ -429,7 +429,7 @@
   "3087": {
    "page": "https://www.doutor.co.jp/ir/library/monthly/",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-08T23:25:44+00:00"
+   "parse_miss": "2026-12-09T00:16:39+00:00"
   },
   "3135": {
    "miss": "2026-12-09"
@@ -461,7 +461,7 @@
   "3193": {
    "page": "https://eternal-hospitality.co.jp",
    "found": "2026-12-01",
-   "parse_miss": "2026-12-08T22:16:25+00:00"
+   "parse_miss": "2026-12-09T00:16:39+00:00"
   },
   "3196": {
    "page": "https://ir.hotland.co.jp/policy/monthlyinfo/",
@@ -509,7 +509,7 @@
   },
   "3543": {
    "page": "https://komeda-holdings.co.jp/monthly/",
-   "parse_miss": "2026-12-08T23:25:44+00:00"
+   "parse_miss": "2026-12-09T00:16:39+00:00"
   },
   "3544": {
    "page": "https://satudora-hd.co.jp/ir/monthly/",
@@ -532,7 +532,7 @@
   },
   "3591": {
    "page": "https://www.wacoalholdings.jp/ir/monthlydata/",
-   "parse_miss": "2026-12-08T23:25:44+00:00"
+   "parse_miss": "2026-12-09T00:16:39+00:00"
   },
   "9962": {
    "page": "https://www.misumi.co.jp/ir/library/monthly_sales",
@@ -583,7 +583,7 @@
   "8628": {
    "page": "https://www.matsui.co.jp/company/ir/disclosure/business/",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-08T23:25:44+00:00"
+   "parse_miss": "2026-12-09T00:16:39+00:00"
   },
   "8282": {
    "miss": "2026-12-09"
@@ -595,12 +595,12 @@
   "9627": {
    "page": "https://www.ainj.co.jp/corporate/ir/",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-08T23:25:44+00:00"
+   "parse_miss": "2026-12-09T00:16:39+00:00"
   },
   "7630": {
    "page": "https://www.ichibanya.jp/ir/finance/monthly/",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-08T23:25:44+00:00"
+   "parse_miss": "2026-12-09T00:16:39+00:00"
   },
   "2154": {
    "page": "https://www.openupgroup.co.jp",
@@ -618,11 +618,11 @@
   "8214": {
    "page": "https://ir.aoki-hd.co.jp/ja/ir/finance/monthlyreport.html",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-08T23:25:44+00:00"
+   "parse_miss": "2026-12-09T00:16:39+00:00"
   },
   "9974": {
    "page": "https://www.belc.jp/company/library/monthly",
-   "parse_miss": "2026-12-08T23:25:44+00:00"
+   "parse_miss": "2026-12-09T00:16:39+00:00"
   },
   "8276": {
    "page": "https://www.heiwado.jp/ir/sales/monthly"
@@ -634,16 +634,16 @@
   "9039": {
    "page": "https://www.hikkoshi-sakai.co.jp",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-08T23:25:44+00:00"
+   "parse_miss": "2026-12-09T00:16:39+00:00"
   },
   "9166": {
    "page": "https://genda.jp/2026/09/16/monthly-report-2609/",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-08T23:25:44+00:00"
+   "parse_miss": "2026-12-09T00:16:39+00:00"
   },
   "3612": {
    "page": "https://corp.world.co.jp/ir/library/monthly/",
-   "parse_miss": "2026-12-08T23:25:44+00:00"
+   "parse_miss": "2026-12-09T00:16:39+00:00"
   },
   "8153": {
    "page": "https://www.mos.co.jp/company/ir/library/monthly_info/",
@@ -658,7 +658,7 @@
   },
   "7513": {
    "page": "https://www.kojima.net/corporation/ir/bulletin.html",
-   "parse_miss": "2026-12-08T23:25:44+00:00"
+   "parse_miss": "2026-12-09T00:16:39+00:00"
   },
   "8255": {
    "page": "https://www.axial-r.com/ir/monthlysalestrends/",
@@ -951,7 +951,7 @@
   "386A": {
    "page": "https://www.machioka.co.jp/ir/reports.html",
    "found": "2026-10-22",
-   "parse_miss": "2026-12-08T22:16:25+00:00"
+   "parse_miss": "2026-12-09T00:16:39+00:00"
   },
   "9223": {
    "miss": "2026-12-09"
@@ -1078,7 +1078,7 @@
   },
   "1379": {
    "page": "https://www.hokto-kinoko.co.jp/corporate/ir/gyouseki/sokuhou/",
-   "parse_miss": "2026-12-08T22:16:25+00:00"
+   "parse_miss": "2026-12-09T00:16:39+00:00"
   },
   "9616": {
    "page": "https://www.kyoritsugroup.co.jp/ir/library/?category=16",
@@ -1135,7 +1135,7 @@
   },
   "9936": {
    "page": "https://ir.ohsho.co.jp/ir/library/monthly.html",
-   "parse_miss": "2026-12-08T23:25:44+00:00"
+   "parse_miss": "2026-12-09T00:16:39+00:00"
   },
   "4776": {
    "miss": "2026-12-09"
@@ -1157,7 +1157,7 @@
   },
   "7512": {
    "page": "https://www.aeon-hokkaido.jp/corporation/month/",
-   "parse_miss": "2026-12-08T23:25:44+00:00"
+   "parse_miss": "2026-12-09T00:16:39+00:00"
   },
   "9842": {
    "page": "https://www.arclands.co.jp/ja/ir/library/getsuji.html",
@@ -1239,7 +1239,7 @@
   "4058": {
    "page": "https://toyokumo.co.jp/ir/monthly-info",
    "found": "2026-10-17",
-   "parse_miss": "2026-12-08T22:16:25+00:00"
+   "parse_miss": "2026-12-09T00:16:39+00:00"
   },
   "7554": {
    "miss": "2026-12-09"
@@ -1250,7 +1250,7 @@
   "428A": {
    "page": "https://www.cypress-holdings.co.jp/company/ir/library/monthly/",
    "found": "2026-10-20",
-   "parse_miss": "2026-12-08T22:16:25+00:00"
+   "parse_miss": "2026-12-09T00:16:39+00:00"
   },
   "7678": {
    "miss": "2026-12-09"
@@ -1258,7 +1258,7 @@
   "6571": {
    "page": "https://www.qbnet.jp/ir/library/monthly/",
    "found": "2026-10-17",
-   "parse_miss": "2026-12-08T22:16:25+00:00"
+   "parse_miss": "2026-12-09T00:16:39+00:00"
   },
   "9145": {
    "miss": "2026-12-09"
@@ -1277,14 +1277,12 @@
    "miss": "2026-12-09"
   },
   "9890": {
-   "page": "https://www.makiya-group.co.jp/ir/library/sales/",
-   "found": "2026-12-07",
-   "parse_miss": "2026-12-08T22:16:25+00:00"
+   "fetch_failed": "2026-12-09T00:16:39+00:00"
   },
   "556A": {
    "page": "https://corp.inuneko-seikatsu.co.jp/press/20261029_pr/",
    "found": "2026-10-31",
-   "parse_miss": "2026-12-08T22:16:25+00:00"
+   "parse_miss": "2026-12-09T00:16:39+00:00"
   },
   "5888": {
    "page": "https://www.daiwa-cycle.co.jp",
@@ -1299,7 +1297,7 @@
   "9876": {
    "page": "https://www.cox-online.co.jp/ir/library/data.html",
    "found": "2026-11-17",
-   "parse_miss": "2026-12-08T22:16:25+00:00"
+   "parse_miss": "2026-12-09T00:16:39+00:00"
   },
   "7127": {
    "miss": "2026-12-09"
@@ -1321,7 +1319,7 @@
   "7112": {
    "page": "https://www.cube-co.com/ja/news/mark-lona/mark-lona-23w_sdgs.html",
    "found": "2026-10-17",
-   "parse_miss": "2026-12-08T22:16:25+00:00"
+   "parse_miss": "2026-12-09T00:16:39+00:00"
   },
   "9941": {
    "page": "https://www.taiyo-bussan.co.jp/2026/products/2027%e5%b9%b4%ef%bc%99%e6%9c%88%e6%9c%9f10%e6%9c%88%e5%ba%a6%e3%80%80%e6%9c%88%e6%ac%a1%e6%a5%ad%e7%b8%be%ef%bc%88%e5%a3%b2%e4%b8%8a%e9%ab%98%ef%bc%89%e9%80%9f%e5%a0%b1%e3%82%92%e6%8e%b2%e8%bc%89/",
@@ -1331,7 +1329,7 @@
   "2687": {
    "page": "https://www.cvs-bayarea.co.jp/ir/monthly/",
    "found": "2026-10-23",
-   "parse_miss": "2026-12-08T22:16:25+00:00"
+   "parse_miss": "2026-12-09T00:16:39+00:00"
   },
   "7043": {
    "miss": "2026-12-09"
@@ -28993,7 +28991,7 @@
      "doc": "https://www.arcs-g.co.jp/ir/monthly-performance/index.html"
     }
    },
-   "ts": "2026-12-08T23:25:44+00:00"
+   "ts": "2026-12-09T00:16:39+00:00"
   },
   "7532": {
    "name": "ＰＰＩＨ",
@@ -41258,7 +41256,7 @@
      "doc": "https://www.axial-r.com/ir/monthlysalestrends/"
     }
    },
-   "ts": "2026-12-08T23:25:44+00:00"
+   "ts": "2026-12-09T00:16:39+00:00"
   },
   "9900": {
    "name": "サガミホールディングス",
@@ -42565,7 +42563,7 @@
      "doc": "https://www.royal-holdings.co.jp/ir/finance/sales/"
     }
    },
-   "ts": "2026-12-08T23:25:44+00:00"
+   "ts": "2026-12-09T00:16:39+00:00"
   },
   "7561": {
    "name": "ハークスレイホールディングス",
@@ -44814,14 +44812,14 @@
      "doc": "https://www.nsd.co.jp/ir/irmaterial/sokuhou.html"
     }
    },
-   "ts": "2026-12-08T23:25:44+00:00"
+   "ts": "2026-12-09T00:16:39+00:00"
   },
   "8173": {
    "name": "Ｊｏｓｈｉｎ",
    "page": "https://www.joshin.co.jp",
    "months": {},
-   "ts": "2026-12-08T23:25:44+00:00",
-   "pdf_ts": "2026-12-08T05:19:46+00:00",
+   "ts": "2026-12-09T00:16:39+00:00",
+   "pdf_ts": "2026-12-09T00:16:39+00:00",
    "pdf": {
     "2026-04": {
      "doc": "https://www.joshin.co.jp/ja/ir/news/news319663520690322902/main/0/link/20261204%20Joshin%20Monthly%20sale%20report.pdf",
@@ -44869,84 +44867,84 @@
      "2026-04": [
       118.1,
       "https://www.joshin.co.jp/ja/ir/news/news319663520690322902/main/0/link/20261204%20Joshin%20Monthly%20sale%20report.pdf",
-      "2026-12-08"
+      "2026-12-09"
      ],
      "2026-05": [
       145.0,
       "https://www.joshin.co.jp/ja/ir/news/news319663520690322902/main/0/link/20261204%20Joshin%20Monthly%20sale%20report.pdf",
-      "2026-12-08"
+      "2026-12-09"
      ],
      "2026-06": [
       88.1,
       "https://www.joshin.co.jp/ja/ir/news/news319663520690322902/main/0/link/20261204%20Joshin%20Monthly%20sale%20report.pdf",
-      "2026-12-08"
+      "2026-12-09"
      ],
      "2026-07": [
       114.9,
       "https://www.joshin.co.jp/ja/ir/news/news319663520690322902/main/0/link/20261204%20Joshin%20Monthly%20sale%20report.pdf",
-      "2026-12-08"
+      "2026-12-09"
      ],
      "2026-08": [
       103.6,
       "https://www.joshin.co.jp/ja/ir/news/news319663520690322902/main/0/link/20261204%20Joshin%20Monthly%20sale%20report.pdf",
-      "2026-12-08"
+      "2026-12-09"
      ],
      "2026-09": [
       82.8,
       "https://www.joshin.co.jp/ja/ir/news/news319663520690322902/main/0/link/20261204%20Joshin%20Monthly%20sale%20report.pdf",
-      "2026-12-08"
+      "2026-12-09"
      ],
      "2026-10": [
       118.5,
       "https://www.joshin.co.jp/ja/ir/news/news319663520690322902/main/0/link/20261204%20Joshin%20Monthly%20sale%20report.pdf",
-      "2026-12-08"
+      "2026-12-09"
      ],
      "2026-11": [
       98.0,
       "https://www.joshin.co.jp/ja/ir/news/news319663520690322902/main/0/link/20261204%20Joshin%20Monthly%20sale%20report.pdf",
-      "2026-12-08"
+      "2026-12-09"
      ]
     },
     "テレビ": {
      "2026-04": [
       107.5,
       "https://www.joshin.co.jp/ja/ir/news/news319663520690322902/main/0/link/20261204%20Joshin%20Monthly%20sale%20report.pdf",
-      "2026-12-08"
+      "2026-12-09"
      ],
      "2026-05": [
       113.0,
       "https://www.joshin.co.jp/ja/ir/news/news319663520690322902/main/0/link/20261204%20Joshin%20Monthly%20sale%20report.pdf",
-      "2026-12-08"
+      "2026-12-09"
      ],
      "2026-06": [
       106.1,
       "https://www.joshin.co.jp/ja/ir/news/news319663520690322902/main/0/link/20261204%20Joshin%20Monthly%20sale%20report.pdf",
-      "2026-12-08"
+      "2026-12-09"
      ],
      "2026-07": [
       106.1,
       "https://www.joshin.co.jp/ja/ir/news/news319663520690322902/main/0/link/20261204%20Joshin%20Monthly%20sale%20report.pdf",
-      "2026-12-08"
+      "2026-12-09"
      ],
      "2026-08": [
       106.6,
       "https://www.joshin.co.jp/ja/ir/news/news319663520690322902/main/0/link/20261204%20Joshin%20Monthly%20sale%20report.pdf",
-      "2026-12-08"
+      "2026-12-09"
      ],
      "2026-09": [
       69.4,
       "https://www.joshin.co.jp/ja/ir/news/news319663520690322902/main/0/link/20261204%20Joshin%20Monthly%20sale%20report.pdf",
-      "2026-12-08"
+      "2026-12-09"
      ],
      "2026-10": [
       145.8,
       "https://www.joshin.co.jp/ja/ir/news/news319663520690322902/main/0/link/20261204%20Joshin%20Monthly%20sale%20report.pdf",
-      "2026-12-08"
+      "2026-12-09"
      ],
      "2026-11": [
       88.1,
       "https://www.joshin.co.jp/ja/ir/news/news319663520690322902/main/0/link/20261204%20Joshin%20Monthly%20sale%20report.pdf",
-      "2026-12-08"
+      "2026-12-09"
      ]
     }
    }
@@ -70779,7 +70777,7 @@
      "doc": "https://www.createsdhd.co.jp/ir/monthly/"
     }
    },
-   "ts": "2026-12-08T23:25:44+00:00"
+   "ts": "2026-12-09T00:16:39+00:00"
   },
   "8273": {
    "name": "イズミ",
@@ -70826,7 +70824,7 @@
      "doc": "https://www.izumi.co.jp/ir/finance/monthly/"
     }
    },
-   "ts": "2026-12-08T23:25:44+00:00"
+   "ts": "2026-12-09T00:16:39+00:00"
   },
   "7476": {
    "name": "アズワン",
@@ -70932,7 +70930,7 @@
      "doc": "https://www.heiwado.jp/ir/sales/monthly"
     }
    },
-   "ts": "2026-12-08T23:25:44+00:00"
+   "ts": "2026-12-09T00:16:39+00:00"
   },
   "8153": {
    "name": "モスフードサービス",
@@ -71939,7 +71937,7 @@
      "doc": "https://ssl4.eir-parts.net/V4Public/eir/8153/ja/announcement/announcement_24.js"
     }
    },
-   "ts": "2026-12-08T23:25:44+00:00"
+   "ts": "2026-12-09T00:16:39+00:00"
   },
   "7643": {
    "name": "ダイイチ",
@@ -78856,8 +78854,8 @@
    "name": "パルグループＨＤ",
    "page": "https://www.palgroup.holdings",
    "months": {},
-   "ts": "2026-12-08T23:25:44+00:00",
-   "pdf_ts": "2026-12-08T05:19:46+00:00",
+   "ts": "2026-12-09T00:16:39+00:00",
+   "pdf_ts": "2026-12-09T00:16:39+00:00",
    "pdf": {
     "2026-02": {
      "doc": "https://www.palgroup.holdings/wp/wp-content/uploads/2026/10/5b6c0842f4d058e04740f702a20904d5.pdf",
@@ -80646,15 +80644,15 @@
      "doc": "https://www.dcm-hldgs.co.jp/grp/ir/performance/monthly-report.html"
     }
    },
-   "ts": "2026-12-08T23:25:44+00:00",
+   "ts": "2026-12-09T00:16:39+00:00",
    "updated": "2026-12-08"
   },
   "9956": {
    "name": "バローホールディングス",
    "page": "https://valorholdings.co.jp/ir/finance/",
    "months": {},
-   "ts": "2026-12-08T23:25:44+00:00",
-   "pdf_ts": "2026-12-08T05:19:46+00:00",
+   "ts": "2026-12-09T00:16:39+00:00",
+   "pdf_ts": "2026-12-09T00:16:39+00:00",
    "pdf": {
     "2026-03": {
      "doc": "https://valorholdings.co.jp/wp-content/uploads/2026/04/getsuji202603-final.pdf",
@@ -81523,14 +81521,14 @@
      "doc": "https://www.the-fuji.com/company/ir/monthly/year2025.php"
     }
    },
-   "ts": "2026-12-08T23:25:44+00:00"
+   "ts": "2026-12-09T00:16:39+00:00"
   },
   "7516": {
    "name": "コーナン商事",
    "page": "https://www.hc-kohnan.com/corporate/ir/monthly-report/",
    "months": {},
-   "ts": "2026-12-08T23:25:44+00:00",
-   "pdf_ts": "2026-12-08T05:19:46+00:00",
+   "ts": "2026-12-09T00:16:39+00:00",
+   "pdf_ts": "2026-12-09T00:16:39+00:00",
    "pdf": {
     "2025-01": {
      "doc": "https://www.hc-kohnan.com/files/corporate/ir/monthly-report/monthly-report_48th.pdf",
@@ -82019,8 +82017,8 @@
    "name": "オートバックス",
    "page": "https://www.autobacs.co.jp/ja/ir/finance/monthly_report.html",
    "months": {},
-   "ts": "2026-12-08T23:25:44+00:00",
-   "pdf_ts": "2026-12-08T05:19:46+00:00",
+   "ts": "2026-12-09T00:16:39+00:00",
+   "pdf_ts": "2026-12-09T00:16:39+00:00",
    "pdf": {
     "2026-04": {
      "doc": "https://www.autobacs.co.jp/ja/ir/finance/monthly_report/main/0/teaserItems1/03/linkList/0/link/monthlyAUTOBACS2611.pdf",
@@ -83794,8 +83792,8 @@
    "name": "アークランズ",
    "page": "https://www.arclands.co.jp/ja/ir/library/getsuji.html",
    "months": {},
-   "ts": "2026-12-08T23:25:44+00:00",
-   "pdf_ts": "2026-12-08T05:19:46+00:00",
+   "ts": "2026-12-09T00:16:39+00:00",
+   "pdf_ts": "2026-12-09T00:16:39+00:00",
    "pdf": {
     "2025-03": {
      "doc": "https://www.arclands.co.jp/ja/ir/library/getsuji/main/00/teaserItems1/03/linkList/00/link/202512getsujivf%20_alshd.pdf",
@@ -86445,7 +86443,7 @@
      "doc": "https://kabubiz.com/getuji/getuji_stock.php?c=7630"
     }
    },
-   "ts": "2026-12-08T23:25:44+00:00"
+   "ts": "2026-12-09T00:16:39+00:00"
   },
   "2502": {
    "name": "アサヒグループ",
@@ -110980,8 +110978,8 @@
      "doc": "https://www.ainj.co.jp/corporate/assets/upload/news/monthly_report_202608_English_Consolidated.pdf"
     }
    },
-   "ts": "2026-12-08T23:25:44+00:00",
-   "pdf_ts": "2026-12-07T01:03:08+00:00"
+   "ts": "2026-12-09T00:16:39+00:00",
+   "pdf_ts": "2026-12-09T00:16:39+00:00"
   },
   "7585": {
    "name": "かんなん丸",
@@ -111196,8 +111194,8 @@
      "doc": "https://www.matsui.co.jp/company/ir/xls/disclose_data.xls?202610"
     }
    },
-   "ts": "2026-12-08T23:25:44+00:00",
-   "pdf_ts": "2026-12-08T05:19:46+00:00"
+   "ts": "2026-12-09T00:16:39+00:00",
+   "pdf_ts": "2026-12-09T00:16:39+00:00"
   },
   "7550": {
    "name": "ゼンショー",
@@ -112239,7 +112237,7 @@
      "doc": "https://ssl4.eir-parts.net/doc/3543/ir_material3/287009/00.pdf"
     }
    },
-   "ts": "2026-12-08T23:25:44+00:00"
+   "ts": "2026-12-09T00:16:39+00:00"
   },
   "3038": {
    "name": "神戸物産",
@@ -114067,7 +114065,7 @@
      "doc": "https://www.andst-hd.co.jp/ir/highlights/sales/fy2027/"
     }
    },
-   "ts": "2026-12-08T23:25:44+00:00"
+   "ts": "2026-12-09T00:16:39+00:00"
   },
   "274A": {
    "name": "ガーデン",
@@ -115542,8 +115540,8 @@
      "doc": "https://www.hikkoshi-sakai.co.jp/ir/news/2026/ou63ua0000001561-att/20261005_202609_sokuhou.pdf"
     }
    },
-   "ts": "2026-12-08T23:25:44+00:00",
-   "pdf_ts": "2026-12-06T00:32:20+00:00",
+   "ts": "2026-12-09T00:16:39+00:00",
+   "pdf_ts": "2026-12-09T00:16:39+00:00",
    "series": {
     "その他": {
      "2026-10": [
@@ -116350,8 +116348,8 @@
      "doc": "https://genda.jp/wp-content/uploads/2026/09/【適時開示】GENDA-売上進捗レポート発行に関するお知らせ【2026-年９月】.pdf"
     }
    },
-   "ts": "2026-12-08T23:25:44+00:00",
-   "pdf_ts": "2026-12-06T00:32:20+00:00",
+   "ts": "2026-12-09T00:16:39+00:00",
+   "pdf_ts": "2026-12-09T00:16:39+00:00",
    "series": {
     "曜日": {
      "2025-09": [
@@ -120534,7 +120532,7 @@
      "doc": "https://www.doutor.co.jp/about_us/ir/report/monthly/pdf/20261013100709.pdf"
     }
    },
-   "ts": "2026-12-08T23:25:44+00:00"
+   "ts": "2026-12-09T00:16:39+00:00"
   },
   "3195": {
    "name": "ジェネレーションパス",
@@ -121476,8 +121474,8 @@
      "doc": "https://www.wacoalholdings.jp/ir/monthlydata/"
     }
    },
-   "ts": "2026-12-08T23:25:44+00:00",
-   "pdf_ts": "2026-12-06T01:42:41+00:00",
+   "ts": "2026-12-09T00:16:39+00:00",
+   "pdf_ts": "2026-12-09T00:16:39+00:00",
    "series": {
     "（株）ワコール": {
      "2025-04": [
@@ -121543,37 +121541,37 @@
      "2026-04": [
       94.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-05": [
       90.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-06": [
       109.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-07": [
       105.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-08": [
       88.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-09": [
       102.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-10": [
       91.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ]
     },
     "ピーチ・ジョン（国内）": {
@@ -121640,37 +121638,37 @@
      "2026-04": [
       102.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-05": [
       112.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-06": [
       97.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-07": [
       100.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-08": [
       103.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-09": [
       110.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-10": [
       112.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ]
     },
     "ワコールインターナショナル（米国）": {
@@ -121737,37 +121735,37 @@
      "2026-04": [
       129.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-05": [
       122.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-06": [
       119.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-07": [
       123.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-08": [
       133.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-09": [
       107.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-10": [
       125.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ]
     },
     "ワコールヨーロッパ": {
@@ -122014,37 +122012,37 @@
      "2026-04": [
       104.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-05": [
       100.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-06": [
       120.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-07": [
       146.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-08": [
       129.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-09": [
       94.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-10": [
       96.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ]
     },
     "中国ワコール": {
@@ -122231,37 +122229,37 @@
      "2026-04": [
       101.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-05": [
       94.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-06": [
       86.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-07": [
       86.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-08": [
       81.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-09": [
       84.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-10": [
       83.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ]
     },
     "百貨店": {
@@ -122688,42 +122686,42 @@
      "2026-04": [
       97.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-05": [
       102.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-06": [
       90.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-07": [
       100.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-08": [
       97.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-09": [
       95.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-10": [
       99.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-11": [
       95.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ]
     },
     "量販店": {
@@ -122790,42 +122788,42 @@
      "2026-04": [
       99.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-05": [
       107.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-06": [
       90.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-07": [
       84.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-08": [
       102.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-09": [
       95.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-10": [
       98.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-11": [
       106.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ]
     },
     "店舗計※1": {
@@ -122892,42 +122890,42 @@
      "2026-04": [
       98.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-05": [
       101.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-06": [
       89.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-07": [
       93.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-08": [
       96.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-09": [
       95.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-10": [
       98.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-11": [
       97.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ]
     },
     "自社EC": {
@@ -122994,42 +122992,42 @@
      "2026-04": [
       102.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-05": [
       107.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-06": [
       128.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-07": [
       104.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-08": [
       101.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-09": [
       106.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-10": [
       107.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-11": [
       106.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ]
     },
     "他社EC": {
@@ -123096,42 +123094,42 @@
      "2026-04": [
       115.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-05": [
       117.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-06": [
       105.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-07": [
       106.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-08": [
       106.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-09": [
       114.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-10": [
       103.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-11": [
       114.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ]
     },
     "EC計": {
@@ -123258,42 +123256,42 @@
      "2026-04": [
       109.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-05": [
       113.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-06": [
       113.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-07": [
       103.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-08": [
       103.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-09": [
       110.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-10": [
       106.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ],
      "2026-11": [
       109.0,
       "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf",
-      "2026-12-06"
+      "2026-12-09"
      ]
     },
     "量販店ワコールブランド": {
@@ -128957,7 +128955,7 @@
      "doc": "https://japanir.jp/wp-content/uploads/2026/10/8267-20261013-05.pdf"
     }
    },
-   "ts": "2026-12-08T23:25:44+00:00"
+   "ts": "2026-12-09T00:16:39+00:00"
   },
   "7604": {
    "name": "梅の花グループ",
@@ -129216,7 +129214,7 @@
      "doc": "https://www.release.tdnet.info/inbs/140120261002545058.pdf"
     }
    },
-   "ts": "2026-12-08T23:25:44+00:00"
+   "ts": "2026-12-09T00:16:39+00:00"
   },
   "2695": {
    "name": "くら寿司",
@@ -129267,8 +129265,8 @@
      "doc": "https://www.kurasushi.co.jp/company/ir/upload_file/m005-m005_05/1005month.pdf"
     }
    },
-   "ts": "2026-12-08T23:25:44+00:00",
-   "pdf_ts": "2026-12-06T01:42:41+00:00"
+   "ts": "2026-12-09T00:16:39+00:00",
+   "pdf_ts": "2026-12-09T00:16:39+00:00"
   },
   "8142": {
    "name": "トーホー",
@@ -129310,7 +129308,7 @@
      "doc": "https://www.usmh.co.jp/ir/monthly_reports"
     }
    },
-   "ts": "2026-12-08T23:25:44+00:00"
+   "ts": "2026-12-09T00:16:39+00:00"
   },
   "3612": {
    "name": "ワールド",
@@ -129345,7 +129343,7 @@
      "doc": "https://ssl4.eir-parts.net/doc/3612/tdnet/2891535/00.pdf"
     }
    },
-   "ts": "2026-12-08T23:25:44+00:00"
+   "ts": "2026-12-09T00:16:39+00:00"
   },
   "2311": {
    "name": "エプコ",
@@ -129794,7 +129792,7 @@
      "doc": "https://www.kojima.net/corporation/ir/pdf/bulletin_20261005.pdf"
     }
    },
-   "ts": "2026-12-08T23:25:44+00:00"
+   "ts": "2026-12-09T00:16:39+00:00"
   },
   "7610": {
    "name": "テイツー",
@@ -130073,7 +130071,7 @@
      "doc": "https://ir.aoki-hd.co.jp/ja/ir/finance/monthlyreport/fashion.html"
     }
    },
-   "ts": "2026-12-08T23:25:44+00:00"
+   "ts": "2026-12-09T00:16:39+00:00"
   },
   "9974": {
    "name": "ベルク",
@@ -130108,7 +130106,7 @@
      "doc": "https://contents.xj-storage.jp/xcontents/AS07593/e001666b/b9ce/421b/b660/c34257b2c67c/20261006143622514s.pdf"
     }
    },
-   "ts": "2026-12-08T23:25:44+00:00"
+   "ts": "2026-12-09T00:16:39+00:00"
   },
   "3097": {
    "name": "物語コーポ",
@@ -130127,7 +130125,7 @@
      "doc": "https://ircms.irstreet.com/contents/data_file.php?template=2063&brand=257&data=501774&filename=pdf_file.pdf"
     }
    },
-   "ts": "2026-12-08T23:25:44+00:00"
+   "ts": "2026-12-09T00:16:39+00:00"
   },
   "3093": {
    "name": "トレファク",
@@ -145376,8 +145374,8 @@
      "doc": "https://www.komeri.bit.or.jp/ir/monthlytrend/"
     }
    },
-   "ts": "2026-12-08T23:25:44+00:00",
-   "pdf_ts": "2026-12-08T05:19:46+00:00",
+   "ts": "2026-12-09T00:16:39+00:00",
+   "pdf_ts": "2026-12-09T00:16:39+00:00",
    "pdf": {
     "2026-04": {
      "doc": "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202606.pdf",
@@ -145390,8 +145388,8 @@
      "metric": "ＰＷ既存店"
     },
     "2026-06": {
-     "doc": "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202607.pdf",
-     "yoy": 98.4,
+     "doc": "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202608.pdf",
+     "yoy": 98.3,
      "metric": "ＰＷ既存店"
     },
     "2026-07": {
@@ -145405,43 +145403,43 @@
      "metric": "ＰＷ既存店"
     },
     "2025-04": {
-     "doc": "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
+     "doc": "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
      "yoy": 98.6,
      "metric": "ＰＷ既存店"
     },
     "2025-05": {
-     "doc": "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
+     "doc": "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
      "yoy": 100.9,
      "metric": "ＰＷ既存店"
     },
     "2025-06": {
-     "doc": "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
+     "doc": "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
      "yoy": 102.6,
      "metric": "ＰＷ既存店"
     },
     "2025-07": {
-     "doc": "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
+     "doc": "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
      "yoy": 103.2,
      "metric": "ＰＷ既存店"
     },
     "2025-08": {
-     "doc": "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
+     "doc": "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
      "yoy": 96.3,
      "metric": "ＰＷ既存店"
     },
     "2025-09": {
-     "doc": "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
+     "doc": "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
      "yoy": 100.2,
      "metric": "ＰＷ既存店"
     },
     "2025-10": {
-     "doc": "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
+     "doc": "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
      "yoy": 101.5,
      "metric": "ＰＷ既存店"
     },
     "2025-11": {
-     "doc": "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-     "yoy": 101.1,
+     "doc": "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+     "yoy": 101.2,
      "metric": "ＰＷ既存店"
     },
     "2025-12": {
@@ -145473,9 +145471,9 @@
       "2026-07-01"
      ],
      "2026-06": [
-      98.4,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202607.pdf",
-      "2026-08-01"
+      98.3,
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202608.pdf",
+      "2026-09-01"
      ],
      "2026-07": [
       100.4,
@@ -145489,43 +145487,43 @@
      ],
      "2025-04": [
       98.6,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-05": [
       100.9,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-06": [
       102.6,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-07": [
       103.2,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-08": [
       96.3,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-09": [
       100.2,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-10": [
       101.5,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-11": [
-      101.1,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      101.2,
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-12": [
       98.9,
@@ -145556,8 +145554,8 @@
      ],
      "2026-06": [
       112.7,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202607.pdf",
-      "2026-08-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202608.pdf",
+      "2026-09-01"
      ],
      "2026-07": [
       111.1,
@@ -145571,43 +145569,43 @@
      ],
      "2025-04": [
       110.5,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-05": [
       106.4,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-06": [
       107.5,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-07": [
       110.4,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-08": [
       100.5,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-09": [
       104.9,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-10": [
       107.5,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-11": [
-      104.1,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      104.2,
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-12": [
       104.8,
@@ -145637,9 +145635,9 @@
       "2026-07-01"
      ],
      "2026-06": [
-      96.0,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202607.pdf",
-      "2026-08-01"
+      96.1,
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202608.pdf",
+      "2026-09-01"
      ],
      "2026-07": [
       100.0,
@@ -145653,43 +145651,43 @@
      ],
      "2025-04": [
       98.8,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-05": [
       100.3,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-06": [
       101.7,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-07": [
       101.3,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-08": [
       96.2,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-09": [
       99.3,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-10": [
       100.7,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-11": [
-      101.1,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      101.2,
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-12": [
       95.3,
@@ -145719,9 +145717,9 @@
       "2026-07-01"
      ],
      "2026-06": [
-      97.2,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202607.pdf",
-      "2026-08-01"
+      97.3,
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202608.pdf",
+      "2026-09-01"
      ],
      "2026-07": [
       100.4,
@@ -145735,43 +145733,43 @@
      ],
      "2025-04": [
       98.9,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-05": [
       100.6,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-06": [
       102.1,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-07": [
       102.2,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-08": [
       96.3,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-09": [
       99.7,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-10": [
       101.2,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-11": [
-      101.1,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      101.2,
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-12": [
       96.9,
@@ -145801,9 +145799,9 @@
       "2026-07-01"
      ],
      "2026-06": [
-      100.4,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202607.pdf",
-      "2026-08-01"
+      100.3,
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202608.pdf",
+      "2026-09-01"
      ],
      "2026-07": [
       101.9,
@@ -145817,43 +145815,43 @@
      ],
      "2025-04": [
       100.8,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-05": [
       102.9,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-06": [
       104.7,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-07": [
       105.8,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-08": [
       98.7,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-09": [
       101.5,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-10": [
       103.2,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-11": [
-      102.7,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      102.8,
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-12": [
       101.5,
@@ -145884,8 +145882,8 @@
      ],
      "2026-06": [
       130.2,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202607.pdf",
-      "2026-08-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202608.pdf",
+      "2026-09-01"
      ],
      "2026-07": [
       125.7,
@@ -145899,43 +145897,43 @@
      ],
      "2025-04": [
       138.4,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-05": [
       135.2,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-06": [
       131.8,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-07": [
       131.8,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-08": [
       119.0,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-09": [
       127.5,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-10": [
       129.0,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-11": [
-      113.2,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      113.3,
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-12": [
       111.8,
@@ -145965,9 +145963,9 @@
       "2026-07-01"
      ],
      "2026-06": [
-      96.4,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202607.pdf",
-      "2026-08-01"
+      96.5,
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202608.pdf",
+      "2026-09-01"
      ],
      "2026-07": [
       100.5,
@@ -145981,43 +145979,43 @@
      ],
      "2025-04": [
       98.7,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-05": [
       100.3,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-06": [
       101.9,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-07": [
       101.4,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-08": [
       96.2,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-09": [
       99.4,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-10": [
       101.0,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-11": [
-      101.1,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      101.2,
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-12": [
       95.5,
@@ -146047,9 +146045,9 @@
       "2026-07-01"
      ],
      "2026-06": [
-      98.5,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202607.pdf",
-      "2026-08-01"
+      98.6,
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202608.pdf",
+      "2026-09-01"
      ],
      "2026-07": [
       101.5,
@@ -146063,43 +146061,43 @@
      ],
      "2025-04": [
       99.9,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-05": [
       101.7,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-06": [
       103.5,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-07": [
       103.7,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-08": [
       97.6,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-09": [
       100.6,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-10": [
       102.3,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-11": [
-      101.9,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      102.0,
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-12": [
       98.0,
@@ -146129,9 +146127,9 @@
       "2026-07-01"
      ],
      "2026-06": [
-      93.9,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202607.pdf",
-      "2026-08-01"
+      93.8,
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202608.pdf",
+      "2026-09-01"
      ],
      "2026-07": [
       98.3,
@@ -146145,43 +146143,43 @@
      ],
      "2025-04": [
       95.9,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-05": [
       98.7,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-06": [
       98.7,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-07": [
       100.4,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-08": [
       96.6,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-09": [
       98.7,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-10": [
       97.8,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-11": [
       100.7,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-12": [
       98.1,
@@ -146211,9 +146209,9 @@
       "2026-07-01"
      ],
      "2026-06": [
-      102.3,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202607.pdf",
-      "2026-08-01"
+      102.4,
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202608.pdf",
+      "2026-09-01"
      ],
      "2026-07": [
       102.2,
@@ -146227,43 +146225,43 @@
      ],
      "2025-04": [
       101.2,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-05": [
       102.1,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-06": [
       101.6,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-07": [
       104.5,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-08": [
       99.7,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-09": [
       101.1,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-10": [
       101.7,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-11": [
       102.1,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-12": [
       100.5,
@@ -146294,8 +146292,8 @@
      ],
      "2026-06": [
       91.9,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202607.pdf",
-      "2026-08-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202608.pdf",
+      "2026-09-01"
      ],
      "2026-07": [
       96.8,
@@ -146309,43 +146307,43 @@
      ],
      "2025-04": [
       95.5,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-05": [
       97.1,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-06": [
       97.9,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-07": [
       98.5,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-08": [
       95.2,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-09": [
       97.0,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-10": [
       96.6,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-11": [
       98.8,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-12": [
       94.6,
@@ -146376,8 +146374,8 @@
      ],
      "2026-06": [
       92.6,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202607.pdf",
-      "2026-08-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202608.pdf",
+      "2026-09-01"
      ],
      "2026-07": [
       97.3,
@@ -146391,43 +146389,43 @@
      ],
      "2025-04": [
       95.6,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-05": [
       97.6,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-06": [
       98.2,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-07": [
       99.1,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-08": [
       95.7,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-09": [
       97.5,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-10": [
       97.0,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-11": [
       99.4,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-12": [
       95.6,
@@ -146457,9 +146455,9 @@
       "2026-07-01"
      ],
      "2026-06": [
-      96.0,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202607.pdf",
-      "2026-08-01"
+      95.8,
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202608.pdf",
+      "2026-09-01"
      ],
      "2026-07": [
       99.8,
@@ -146473,43 +146471,43 @@
      ],
      "2025-04": [
       97.8,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-05": [
       100.7,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-06": [
       100.6,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-07": [
       102.8,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-08": [
       98.9,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-09": [
       100.0,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-10": [
       99.3,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-11": [
       102.2,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-12": [
       100.7,
@@ -146540,8 +146538,8 @@
      ],
      "2026-06": [
       116.1,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202607.pdf",
-      "2026-08-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202608.pdf",
+      "2026-09-01"
      ],
      "2026-07": [
       113.7,
@@ -146555,43 +146553,43 @@
      ],
      "2025-04": [
       125.4,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-05": [
       127.0,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-06": [
       122.8,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-07": [
       124.1,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-08": [
       117.3,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-09": [
       122.3,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-10": [
       120.7,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-11": [
       109.8,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-12": [
       106.6,
@@ -146621,9 +146619,9 @@
       "2026-07-01"
      ],
      "2026-06": [
-      92.1,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202607.pdf",
-      "2026-08-01"
+      92.2,
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202608.pdf",
+      "2026-09-01"
      ],
      "2026-07": [
       97.1,
@@ -146637,43 +146635,43 @@
      ],
      "2025-04": [
       95.3,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-05": [
       97.0,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-06": [
       98.0,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-07": [
       98.6,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-08": [
       95.2,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-09": [
       97.0,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-10": [
       96.7,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-11": [
       98.7,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-12": [
       94.6,
@@ -146704,8 +146702,8 @@
      ],
      "2026-06": [
       93.5,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202607.pdf",
-      "2026-08-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202608.pdf",
+      "2026-09-01"
      ],
      "2026-07": [
       98.1,
@@ -146719,43 +146717,43 @@
      ],
      "2025-04": [
       96.3,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-05": [
       98.2,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-06": [
       99.0,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-07": [
       100.1,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-08": [
       96.6,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-09": [
       98.1,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-10": [
       97.7,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-11": [
       99.8,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-12": [
       96.4,
@@ -146785,9 +146783,9 @@
       "2026-07-01"
      ],
      "2026-06": [
-      104.7,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202607.pdf",
-      "2026-08-01"
+      104.8,
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202608.pdf",
+      "2026-09-01"
      ],
      "2026-07": [
       102.2,
@@ -146801,43 +146799,43 @@
      ],
      "2025-04": [
       102.8,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-05": [
       102.2,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-06": [
       104.0,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-07": [
       102.7,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-08": [
       99.6,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-09": [
       101.5,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-10": [
       103.8,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-11": [
-      100.4,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      100.5,
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-12": [
       100.9,
@@ -146868,8 +146866,8 @@
      ],
      "2026-06": [
       110.1,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202607.pdf",
-      "2026-08-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202608.pdf",
+      "2026-09-01"
      ],
      "2026-07": [
       108.8,
@@ -146883,43 +146881,43 @@
      ],
      "2025-04": [
       109.2,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-05": [
       104.3,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-06": [
       105.8,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-07": [
       105.7,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-08": [
       100.8,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-09": [
       103.8,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-10": [
       105.7,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-11": [
-      101.9,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      102.0,
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-12": [
       104.2,
@@ -146949,9 +146947,9 @@
       "2026-07-01"
      ],
      "2026-06": [
-      104.4,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202607.pdf",
-      "2026-08-01"
+      104.5,
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202608.pdf",
+      "2026-09-01"
      ],
      "2026-07": [
       103.3,
@@ -146965,43 +146963,43 @@
      ],
      "2025-04": [
       103.5,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-05": [
       103.4,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-06": [
       103.9,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-07": [
       102.8,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-08": [
       101.1,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-09": [
       102.4,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-10": [
       104.3,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-11": [
       102.4,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-12": [
       100.8,
@@ -147032,8 +147030,8 @@
      ],
      "2026-06": [
       105.0,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202607.pdf",
-      "2026-08-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202608.pdf",
+      "2026-09-01"
      ],
      "2026-07": [
       103.2,
@@ -147047,43 +147045,43 @@
      ],
      "2025-04": [
       103.4,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-05": [
       103.2,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-06": [
       104.1,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-07": [
       103.1,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-08": [
       100.6,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-09": [
       102.3,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-10": [
       104.3,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-11": [
-      101.8,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      101.9,
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-12": [
       101.3,
@@ -147114,8 +147112,8 @@
      ],
      "2026-06": [
       104.7,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202607.pdf",
-      "2026-08-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202608.pdf",
+      "2026-09-01"
      ],
      "2026-07": [
       102.2,
@@ -147129,43 +147127,43 @@
      ],
      "2025-04": [
       103.1,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-05": [
       102.3,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-06": [
       104.1,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-07": [
       103.0,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-08": [
       99.8,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-09": [
       101.6,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-10": [
       103.9,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-11": [
-      100.5,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      100.6,
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-12": [
       100.9,
@@ -147196,8 +147194,8 @@
      ],
      "2026-06": [
       112.1,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202607.pdf",
-      "2026-08-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202608.pdf",
+      "2026-09-01"
      ],
      "2026-07": [
       110.6,
@@ -147211,43 +147209,43 @@
      ],
      "2025-04": [
       110.4,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-05": [
       106.5,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-06": [
       107.4,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-07": [
       106.2,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-08": [
       101.4,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-09": [
       104.2,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-10": [
       106.9,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-11": [
-      103.1,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      103.2,
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-12": [
       104.8,
@@ -147277,9 +147275,9 @@
       "2026-07-01"
      ],
      "2026-06": [
-      104.6,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202607.pdf",
-      "2026-08-01"
+      104.7,
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202608.pdf",
+      "2026-09-01"
      ],
      "2026-07": [
       103.4,
@@ -147293,43 +147291,43 @@
      ],
      "2025-04": [
       103.5,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-05": [
       103.5,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-06": [
       104.0,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-07": [
       102.8,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-08": [
       101.1,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-09": [
       102.5,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-10": [
       104.5,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-11": [
       102.5,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-12": [
       100.9,
@@ -147360,8 +147358,8 @@
      ],
      "2026-06": [
       105.4,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202607.pdf",
-      "2026-08-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202608.pdf",
+      "2026-09-01"
      ],
      "2026-07": [
       103.4,
@@ -147375,43 +147373,43 @@
      ],
      "2025-04": [
       103.8,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-05": [
       103.6,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-06": [
       104.5,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-07": [
       103.6,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-08": [
       101.1,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-09": [
       102.6,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-10": [
       104.7,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-11": [
       102.1,
-      "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf",
-      "2026-01-01"
+      "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf",
+      "2026-02-01"
      ],
      "2025-12": [
       101.6,
@@ -150957,7 +150955,7 @@
  "note": "회사가 제 사이트에 올린 월차 표에서 읽는다. 값은 전년동월비(%)뿐이고 금액은 없다. 회계연도가 적힌 표는 그 해로 읽으므로 옛 회계연도 표를 함께 싣는 회사는 이력이 길다.",
  "companies": 184,
  "months": 3709,
- "ts": "2026-12-09T00:10:51+00:00",
+ "ts": "2026-12-09T00:26:40+00:00",
  "done": [
   "https://amiyakitei.co.jp/prd/wordpress/wp-content/uploads/2025/04/●連結開示-202503.pdf",
   "https://amiyakitei.co.jp/prd/wordpress/wp-content/uploads/2026/04/monthly_newsflash1097.pdf",
@@ -154023,7 +154021,7 @@
   },
   "https://www.matsui.co.jp/company/ir/disclosure/business/pdf/best-match-202608.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://www.matsui.co.jp/company/ir/disclosure/business/pdf/best-match-202607.pdf": {
    "reason": "표없음",
@@ -154075,23 +154073,23 @@
   },
   "https://www.ainj.co.jp/upload/supplement2027_1q.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://www.ainj.co.jp/upload/ir_2027_1q.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://valorholdings.co.jp/wp-content/uploads/2015/08/getsuji201103.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://valorholdings.co.jp/wp-content/uploads/2015/08/getsuji201003.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://valorholdings.co.jp/wp-content/uploads/2015/08/getsuji200903.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://www.as-1.co.jp/news/keisai_kakaku_20261001.pdf": {
    "reason": "표없음",
@@ -154111,39 +154109,39 @@
   },
   "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2025_33.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2024_2025.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2023_2024.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2022_36.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2021_47.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2020_34.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2019_1.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2018_1.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2017_1.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202510.pdf": {
    "reason": "표없음",
@@ -154151,7 +154149,7 @@
   },
   "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202605.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://ssl4.eir-parts.net/doc/3387/ir_material_for_fiscal_ym/214184/00.pdf": {
    "reason": "표없음",
@@ -154235,27 +154233,27 @@
   },
   "https://www.kurasushi.co.jp/company/ir/upload_file/m005-m005_05/1121month.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://www.kurasushi.co.jp/company/ir/upload_file/m005-m005_05/2210month.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://www.kurasushi.co.jp/company/ir/upload_file/m005-m005_05/2110month.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://www.kurasushi.co.jp/company/ir/upload_file/m005-m005_05/ir2020month.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://www.kurasushi.co.jp/company/ir/upload_file/m005-m005_05/ir2019month.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://genda.jp/wp-content/uploads/2026/09/【適時開示】GENDA-売上進捗レポート発行に関するお知らせ【2026-年９月】.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://www.hikkoshi-sakai.co.jp/ir/news/2026/ou63ua0000001561-att/20261005_202609_sokuhou.pdf": {
    "reason": "표없음",
@@ -154263,91 +154261,91 @@
   },
   "https://www.arclands.co.jp/ja/ir/library/getsuji/main/00/teaserItems1/01/linkList/05/link/202202_getsuji_arcland.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://www.arclands.co.jp/ja/ir/library/getsuji/main/00/teaserItems1/0/linkList/00/link/202202_getsuji_vivahome.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://www.arclands.co.jp/ja/ir/library/library4749980645414618713/main/0116/teaserItems2/02/linkList/07/link/20214Qsetsumeikai.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://www.arclands.co.jp/ja/ir/library/library4749980645414618713/main/0116/teaserItems2/02/linkList/08/link/20212Qsetsumeikai.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://www.arclands.co.jp/ja/ir/library/library4749980645414618713/main/0117/teaserItems2/02/linkList/07/link/20204Qsetsumeikai.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://www.arclands.co.jp/ja/ir/library/library4749980645414618713/main/0117/teaserItems2/02/linkList/08/link/20202Qsetsumeikai.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://www.arclands.co.jp/ja/ir/library/library4749980645414618713/main/0118/teaserItems2/02/linkList/07/link/20194Qsetsumeikai.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://www.arclands.co.jp/ja/ir/library/library4749980645414618713/main/0118/teaserItems2/02/linkList/08/link/20192Qsetsumeikai.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://www.arclands.co.jp/ja/ir/library/library4749980645414618713/main/0119/teaserItems2/02/linkList/07/link/20184Qsetsumeikai.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://www.arclands.co.jp/ja/ir/library/library4749980645414618713/main/0119/teaserItems2/02/linkList/08/link/20182Qsetsumeikai.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://www.arclands.co.jp/ja/ir/library/library4749980645414618713/main/01110/teaserItems2/02/linkList/07/link/20174Qsetsumeikai.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://www.arclands.co.jp/ja/ir/library/library4749980645414618713/main/01110/teaserItems2/02/linkList/08/link/20172Qsetsumeikai.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://www.arclands.co.jp/ja/ir/library/library4749980645414618713/main/01111/teaserItems2/02/linkList/07/link/20164Qsetsumeikai.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://www.arclands.co.jp/ja/ir/library/library4749980645414618713/main/01111/teaserItems2/02/linkList/08/link/20162Qsetsumeikai.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://www.arclands.co.jp/ja/ir/library/library4749980645414618713/main/01112/teaserItems2/02/linkList/07/link/20154Qseitsumeikai.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://www.arclands.co.jp/ja/ir/library/library4749980645414618713/main/01112/teaserItems2/02/linkList/08/link/20152Qsetsumeikai.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://www.arclands.co.jp/ja/ir/library/library4749980645414618713/main/01113/teaserItems2/02/linkList/07/link/20144Qsetsumeikai.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://www.arclands.co.jp/ja/ir/library/library4749980645414618713/main/01113/teaserItems2/02/linkList/08/link/20142Qsetsumeikai.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://www.arclands.co.jp/ja/ir/library/library4749980645414618713/main/01114/teaserItems2/02/linkList/07/link/20134Qsetsumeikai.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://www.arclands.co.jp/ja/ir/library/library4749980645414618713/main/01114/teaserItems2/02/linkList/08/link/20132Qsetsumeikai.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://www.arclands.co.jp/ja/ir/library/library4749980645414618713/main/01115/teaserItems2/02/linkList/07/link/20124Qsetsumeikai.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://www.arclands.co.jp/ja/ir/library/library4749980645414618713/main/01115/teaserItems2/02/linkList/08/link/20122Qsetsumeikai.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/kessanshiryo2027-2-2q.pdf": {
    "reason": "표없음",
@@ -156735,7 +156733,7 @@
   },
   "https://www.ainj.co.jp/corporate/assets/upload/news/monthly_report_202609_English_Consolidated.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://contents.xj-storage.jp/xcontents/AS93479/27f9ab6b/67aa/414c/a9f4/e4b975546ba2/20251212170515956s.pdf": {
    "reason": "표없음",
@@ -158543,7 +158541,7 @@
   },
   "https://www.matsui.co.jp/company/ir/disclosure/business/pdf/best-match-202609.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://contents.xj-storage.jp/xcontents/AS93479/c908a4fe/6693/434b/9cde/c48137ee42ff/20261022153305819s.pdf": {
    "reason": "표없음",
@@ -159487,7 +159485,7 @@
   },
   "https://ssl4.eir-parts.net/doc/9627/tdnet/2899538/00.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://ssl4.eir-parts.net/doc/9278/ir_material_for_fiscal_ym3/140727/00.pdf": {
    "reason": "표없음",
@@ -181323,7 +181321,7 @@
   },
   "https://www.hikkoshi-sakai.co.jp/ir/news/2026/ou63ua000000198r-att/20261203_202611_sokuhou.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://www.fgarden.co.jp/common/sysfile/irs/ID00000171binary1.pdf?1796268588": {
    "reason": "표없음",
@@ -181387,7 +181385,7 @@
   },
   "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_21.pdf": {
    "reason": "표없음",
-   "day": "2026-12-06"
+   "day": "2026-12-09"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/896c7364/5102/4205/882d/d558b0777ad6/140120261203591460.pdf": {
    "reason": "표없음",
@@ -184044,6 +184042,14 @@
   "https://www.shimamura.gr.jp/assets-c/uploads/getsuzi202603.pdf": {
    "reason": "표없음",
    "day": "2026-12-09"
+  },
+  "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf": {
+   "reason": "fetch_failed",
+   "day": "2026-12-09"
+  },
+  "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202607.pdf": {
+   "reason": "fetch_failed",
+   "day": "2026-12-09"
   }
  },
  "pdf_months": 4279,
@@ -184371,7 +184377,7 @@
   "9020": "2026-12-08T23:42:14+00:00",
   "7453": "2026-12-08T23:42:14+00:00",
   "8237": "2026-12-08T23:25:44+00:00",
-  "1379": "2026-12-08T22:16:25+00:00",
+  "1379": "2026-12-09T00:16:39+00:00",
   "2752": "2026-12-07T05:25:45+00:00",
   "9251": "2026-12-08T23:25:44+00:00",
   "2735": "2026-12-07T05:25:45+00:00",
@@ -184406,7 +184412,7 @@
   "4019": "2026-12-09T00:00:51+00:00",
   "4177": "2026-12-09T00:00:51+00:00",
   "9854": "2026-12-09T00:00:51+00:00",
-  "386A": "2026-12-08T22:16:25+00:00",
+  "386A": "2026-12-09T00:16:39+00:00",
   "7625": "2026-12-09T00:00:51+00:00",
   "9223": "2026-12-09T00:00:51+00:00",
   "7544": "2026-12-09T00:00:51+00:00",
@@ -184444,30 +184450,30 @@
   "8242": "2026-12-08T23:42:14+00:00",
   "9616": "2026-12-08T23:42:14+00:00",
   "4666": "2026-12-08T23:42:14+00:00",
-  "8628": "2026-12-08T23:25:44+00:00",
+  "8628": "2026-12-09T00:16:39+00:00",
   "9861": "2026-12-08T23:42:14+00:00",
   "2730": "2026-12-08T23:42:14+00:00",
-  "2726": "2026-12-08T23:25:44+00:00",
-  "9759": "2026-12-08T23:25:44+00:00",
+  "2726": "2026-12-09T00:16:39+00:00",
+  "9759": "2026-12-09T00:16:39+00:00",
   "7616": "2026-12-09T00:00:51+00:00",
-  "3050": "2026-12-08T23:25:44+00:00",
-  "3097": "2026-12-08T23:25:44+00:00",
+  "3050": "2026-12-09T00:16:39+00:00",
+  "3097": "2026-12-09T00:16:39+00:00",
   "8194": "2026-12-08T23:42:14+00:00",
-  "3148": "2026-12-08T23:25:44+00:00",
-  "8273": "2026-12-08T23:25:44+00:00",
-  "9627": "2026-12-08T23:25:44+00:00",
-  "9948": "2026-12-08T23:25:44+00:00",
-  "9956": "2026-12-08T23:25:44+00:00",
+  "3148": "2026-12-09T00:16:39+00:00",
+  "8273": "2026-12-09T00:16:39+00:00",
+  "9627": "2026-12-09T00:16:39+00:00",
+  "9948": "2026-12-09T00:16:39+00:00",
+  "9956": "2026-12-09T00:16:39+00:00",
   "7476": "2026-12-08T04:59:15+00:00",
-  "3591": "2026-12-08T23:25:44+00:00",
-  "8218": "2026-12-08T23:25:44+00:00",
+  "3591": "2026-12-09T00:16:39+00:00",
+  "8218": "2026-12-09T00:16:39+00:00",
   "7685": "2026-12-09T00:00:51+00:00",
-  "7630": "2026-12-08T23:25:44+00:00",
-  "8278": "2026-12-08T23:25:44+00:00",
-  "3222": "2026-12-08T23:25:44+00:00",
-  "9936": "2026-12-08T23:25:44+00:00",
-  "8214": "2026-12-08T23:25:44+00:00",
-  "2685": "2026-12-08T23:25:44+00:00",
+  "7630": "2026-12-09T00:16:39+00:00",
+  "8278": "2026-12-09T00:16:39+00:00",
+  "3222": "2026-12-09T00:16:39+00:00",
+  "9936": "2026-12-09T00:16:39+00:00",
+  "8214": "2026-12-09T00:16:39+00:00",
+  "2685": "2026-12-09T00:16:39+00:00",
   "9022": "2026-12-09T00:00:51+00:00",
   "1925": "2026-12-09T00:00:51+00:00",
   "1928": "2026-12-09T00:00:51+00:00",
@@ -184528,27 +184534,27 @@
   "4776": "2026-12-09T00:00:51+00:00",
   "3046": "2026-12-09T00:00:51+00:00",
   "7177": "2026-12-08T23:42:14+00:00",
-  "3087": "2026-12-08T23:25:44+00:00",
-  "2695": "2026-12-08T23:25:44+00:00",
-  "7516": "2026-12-08T23:25:44+00:00",
-  "3543": "2026-12-08T23:25:44+00:00",
-  "8179": "2026-12-08T23:25:44+00:00",
-  "9974": "2026-12-08T23:25:44+00:00",
-  "8276": "2026-12-08T23:25:44+00:00",
-  "9166": "2026-12-08T23:25:44+00:00",
-  "8153": "2026-12-08T23:25:44+00:00",
-  "9039": "2026-12-08T23:25:44+00:00",
-  "9832": "2026-12-08T23:25:44+00:00",
-  "3612": "2026-12-08T23:25:44+00:00",
-  "9842": "2026-12-08T23:25:44+00:00",
+  "3087": "2026-12-09T00:16:39+00:00",
+  "2695": "2026-12-09T00:16:39+00:00",
+  "7516": "2026-12-09T00:16:39+00:00",
+  "3543": "2026-12-09T00:16:39+00:00",
+  "8179": "2026-12-09T00:16:39+00:00",
+  "9974": "2026-12-09T00:16:39+00:00",
+  "8276": "2026-12-09T00:16:39+00:00",
+  "9166": "2026-12-09T00:16:39+00:00",
+  "8153": "2026-12-09T00:16:39+00:00",
+  "9039": "2026-12-09T00:16:39+00:00",
+  "9832": "2026-12-09T00:16:39+00:00",
+  "3612": "2026-12-09T00:16:39+00:00",
+  "9842": "2026-12-09T00:16:39+00:00",
   "7545": "2026-12-08T23:25:44+00:00",
-  "7512": "2026-12-08T23:25:44+00:00",
-  "7513": "2026-12-08T23:25:44+00:00",
+  "7512": "2026-12-09T00:16:39+00:00",
+  "7513": "2026-12-09T00:16:39+00:00",
   "9887": "2026-12-09T00:00:51+00:00",
-  "8255": "2026-12-08T23:25:44+00:00",
+  "8255": "2026-12-09T00:16:39+00:00",
   "7611": "2026-12-09T00:00:51+00:00",
-  "8173": "2026-12-08T23:25:44+00:00",
-  "2678": "2026-12-08T23:25:44+00:00",
+  "8173": "2026-12-09T00:16:39+00:00",
+  "2678": "2026-12-09T00:16:39+00:00",
   "8016": "2026-12-08T23:25:44+00:00",
   "9997": "2026-12-09T00:00:51+00:00",
   "6036": "2026-12-08T23:25:44+00:00",
@@ -184603,7 +184609,7 @@
   "2753": "2026-12-08T23:25:44+00:00",
   "7823": "2026-12-08T23:25:44+00:00",
   "2461": "2026-12-08T23:25:44+00:00",
-  "4058": "2026-12-08T22:16:25+00:00",
+  "4058": "2026-12-09T00:16:39+00:00",
   "3179": "2026-12-09T00:00:51+00:00",
   "8203": "2026-12-08T23:25:44+00:00",
   "2294": "2026-12-08T23:25:44+00:00",
@@ -184614,16 +184620,16 @@
   "9990": "2026-12-08T23:25:44+00:00",
   "3178": "2026-12-08T23:25:44+00:00",
   "3547": "2026-12-09T00:00:51+00:00",
-  "428A": "2026-12-08T22:16:25+00:00",
+  "428A": "2026-12-09T00:16:39+00:00",
   "7678": "2026-12-09T00:00:51+00:00",
   "3068": "2026-12-08T23:25:44+00:00",
   "7643": "2026-12-08T23:25:44+00:00",
   "3329": "2026-12-08T23:25:44+00:00",
   "3544": "2026-12-08T23:25:44+00:00",
   "5892": "2026-12-08T23:25:44+00:00",
-  "6571": "2026-12-08T22:16:25+00:00",
+  "6571": "2026-12-09T00:16:39+00:00",
   "7562": "2026-12-08T23:25:44+00:00",
-  "3193": "2026-12-08T22:16:25+00:00",
+  "3193": "2026-12-09T00:16:39+00:00",
   "6045": "2026-12-08T23:25:44+00:00",
   "3542": "2026-12-08T23:25:44+00:00",
   "274A": "2026-12-08T23:25:44+00:00",
@@ -184649,9 +184655,9 @@
   "7514": "2026-12-08T23:25:44+00:00",
   "8705": "2026-12-08T23:25:44+00:00",
   "6561": "2026-12-09T00:00:51+00:00",
-  "9890": "2026-12-08T22:16:25+00:00",
+  "9890": "2026-12-09T00:16:39+00:00",
   "3077": "2026-12-08T23:42:14+00:00",
-  "556A": "2026-12-08T22:16:25+00:00",
+  "556A": "2026-12-09T00:16:39+00:00",
   "7610": "2026-12-08T23:42:14+00:00",
   "3160": "2026-12-08T23:42:14+00:00",
   "7604": "2026-12-08T23:42:14+00:00",
@@ -184665,7 +184671,7 @@
   "7506": "2026-12-09T00:00:51+00:00",
   "245A": "2026-12-09T00:00:51+00:00",
   "7049": "2026-12-09T00:00:51+00:00",
-  "9876": "2026-12-08T22:16:25+00:00",
+  "9876": "2026-12-09T00:16:39+00:00",
   "9904": "2026-12-09T00:00:51+00:00",
   "9973": "2026-12-08T23:42:14+00:00",
   "2654": "2026-12-08T23:42:14+00:00",
@@ -184681,7 +184687,7 @@
   "3690": "2026-12-09T00:00:51+00:00",
   "7640": "2026-12-09T00:00:51+00:00",
   "3358": "2026-12-09T00:00:51+00:00",
-  "7112": "2026-12-08T22:16:25+00:00",
+  "7112": "2026-12-09T00:16:39+00:00",
   "8166": "2026-12-09T00:00:51+00:00",
   "138A": "2026-12-09T00:00:51+00:00",
   "2722": "2026-12-09T00:00:51+00:00",
@@ -184689,7 +184695,7 @@
   "7603": "2026-12-07T16:26:35+00:00",
   "7359": "2026-12-09T00:00:51+00:00",
   "9941": "2026-12-08T23:25:44+00:00",
-  "2687": "2026-12-08T22:16:25+00:00",
+  "2687": "2026-12-09T00:16:39+00:00",
   "7043": "2026-12-09T00:00:51+00:00",
   "3557": "2026-12-09T00:00:51+00:00",
   "4679": "2026-12-09T00:00:51+00:00",
@@ -184709,7 +184715,7 @@
   "9020": "2026-12-08T23:42:14+00:00",
   "7453": "2026-12-08T23:42:14+00:00",
   "8237": "2026-12-08T23:25:44+00:00",
-  "1379": "2026-12-08T22:16:25+00:00",
+  "1379": "2026-12-09T00:16:39+00:00",
   "2752": "2026-12-07T05:25:45+00:00",
   "9251": "2026-12-08T23:25:44+00:00",
   "2735": "2026-12-07T05:25:45+00:00",
@@ -184744,7 +184750,7 @@
   "4019": "2026-12-09T00:00:51+00:00",
   "4177": "2026-12-09T00:00:51+00:00",
   "9854": "2026-12-09T00:00:51+00:00",
-  "386A": "2026-12-08T22:16:25+00:00",
+  "386A": "2026-12-09T00:16:39+00:00",
   "7625": "2026-12-09T00:00:51+00:00",
   "9223": "2026-12-09T00:00:51+00:00",
   "7544": "2026-12-09T00:00:51+00:00",
@@ -184782,30 +184788,30 @@
   "8242": "2026-12-08T23:42:14+00:00",
   "9616": "2026-12-08T23:42:14+00:00",
   "4666": "2026-12-08T23:42:14+00:00",
-  "8628": "2026-12-08T23:25:44+00:00",
+  "8628": "2026-12-09T00:16:39+00:00",
   "9861": "2026-12-08T23:42:14+00:00",
   "2730": "2026-12-08T23:42:14+00:00",
-  "2726": "2026-12-08T23:25:44+00:00",
-  "9759": "2026-12-08T23:25:44+00:00",
+  "2726": "2026-12-09T00:16:39+00:00",
+  "9759": "2026-12-09T00:16:39+00:00",
   "7616": "2026-12-09T00:00:51+00:00",
-  "3050": "2026-12-08T23:25:44+00:00",
-  "3097": "2026-12-08T23:25:44+00:00",
+  "3050": "2026-12-09T00:16:39+00:00",
+  "3097": "2026-12-09T00:16:39+00:00",
   "8194": "2026-12-08T23:42:14+00:00",
-  "3148": "2026-12-08T23:25:44+00:00",
-  "8273": "2026-12-08T23:25:44+00:00",
-  "9627": "2026-12-08T23:25:44+00:00",
-  "9948": "2026-12-08T23:25:44+00:00",
-  "9956": "2026-12-08T23:25:44+00:00",
+  "3148": "2026-12-09T00:16:39+00:00",
+  "8273": "2026-12-09T00:16:39+00:00",
+  "9627": "2026-12-09T00:16:39+00:00",
+  "9948": "2026-12-09T00:16:39+00:00",
+  "9956": "2026-12-09T00:16:39+00:00",
   "7476": "2026-12-08T04:59:15+00:00",
-  "3591": "2026-12-08T23:25:44+00:00",
-  "8218": "2026-12-08T23:25:44+00:00",
+  "3591": "2026-12-09T00:16:39+00:00",
+  "8218": "2026-12-09T00:16:39+00:00",
   "7685": "2026-12-09T00:00:51+00:00",
-  "7630": "2026-12-08T23:25:44+00:00",
-  "8278": "2026-12-08T23:25:44+00:00",
-  "3222": "2026-12-08T23:25:44+00:00",
-  "9936": "2026-12-08T23:25:44+00:00",
-  "8214": "2026-12-08T23:25:44+00:00",
-  "2685": "2026-12-08T23:25:44+00:00",
+  "7630": "2026-12-09T00:16:39+00:00",
+  "8278": "2026-12-09T00:16:39+00:00",
+  "3222": "2026-12-09T00:16:39+00:00",
+  "9936": "2026-12-09T00:16:39+00:00",
+  "8214": "2026-12-09T00:16:39+00:00",
+  "2685": "2026-12-09T00:16:39+00:00",
   "9022": "2026-12-09T00:00:51+00:00",
   "1925": "2026-12-09T00:00:51+00:00",
   "1928": "2026-12-09T00:00:51+00:00",
@@ -184866,27 +184872,27 @@
   "4776": "2026-12-09T00:00:51+00:00",
   "3046": "2026-12-09T00:00:51+00:00",
   "7177": "2026-12-08T23:42:14+00:00",
-  "3087": "2026-12-08T23:25:44+00:00",
-  "2695": "2026-12-08T23:25:44+00:00",
-  "7516": "2026-12-08T23:25:44+00:00",
-  "3543": "2026-12-08T23:25:44+00:00",
-  "8179": "2026-12-08T23:25:44+00:00",
-  "9974": "2026-12-08T23:25:44+00:00",
-  "8276": "2026-12-08T23:25:44+00:00",
-  "9166": "2026-12-08T23:25:44+00:00",
-  "8153": "2026-12-08T23:25:44+00:00",
-  "9039": "2026-12-08T23:25:44+00:00",
-  "9832": "2026-12-08T23:25:44+00:00",
-  "3612": "2026-12-08T23:25:44+00:00",
-  "9842": "2026-12-08T23:25:44+00:00",
+  "3087": "2026-12-09T00:16:39+00:00",
+  "2695": "2026-12-09T00:16:39+00:00",
+  "7516": "2026-12-09T00:16:39+00:00",
+  "3543": "2026-12-09T00:16:39+00:00",
+  "8179": "2026-12-09T00:16:39+00:00",
+  "9974": "2026-12-09T00:16:39+00:00",
+  "8276": "2026-12-09T00:16:39+00:00",
+  "9166": "2026-12-09T00:16:39+00:00",
+  "8153": "2026-12-09T00:16:39+00:00",
+  "9039": "2026-12-09T00:16:39+00:00",
+  "9832": "2026-12-09T00:16:39+00:00",
+  "3612": "2026-12-09T00:16:39+00:00",
+  "9842": "2026-12-09T00:16:39+00:00",
   "7545": "2026-12-08T23:25:44+00:00",
-  "7512": "2026-12-08T23:25:44+00:00",
-  "7513": "2026-12-08T23:25:44+00:00",
+  "7512": "2026-12-09T00:16:39+00:00",
+  "7513": "2026-12-09T00:16:39+00:00",
   "9887": "2026-12-09T00:00:51+00:00",
-  "8255": "2026-12-08T23:25:44+00:00",
+  "8255": "2026-12-09T00:16:39+00:00",
   "7611": "2026-12-09T00:00:51+00:00",
-  "8173": "2026-12-08T23:25:44+00:00",
-  "2678": "2026-12-08T23:25:44+00:00",
+  "8173": "2026-12-09T00:16:39+00:00",
+  "2678": "2026-12-09T00:16:39+00:00",
   "8016": "2026-12-08T23:25:44+00:00",
   "9997": "2026-12-09T00:00:51+00:00",
   "6036": "2026-12-08T23:25:44+00:00",
@@ -184941,7 +184947,7 @@
   "2753": "2026-12-08T23:25:44+00:00",
   "7823": "2026-12-08T23:25:44+00:00",
   "2461": "2026-12-08T23:25:44+00:00",
-  "4058": "2026-12-08T22:16:25+00:00",
+  "4058": "2026-12-09T00:16:39+00:00",
   "3179": "2026-12-09T00:00:51+00:00",
   "8203": "2026-12-08T23:25:44+00:00",
   "2294": "2026-12-08T23:25:44+00:00",
@@ -184952,16 +184958,16 @@
   "9990": "2026-12-08T23:25:44+00:00",
   "3178": "2026-12-08T23:25:44+00:00",
   "3547": "2026-12-09T00:00:51+00:00",
-  "428A": "2026-12-08T22:16:25+00:00",
+  "428A": "2026-12-09T00:16:39+00:00",
   "7678": "2026-12-09T00:00:51+00:00",
   "3068": "2026-12-08T23:25:44+00:00",
   "7643": "2026-12-08T23:25:44+00:00",
   "3329": "2026-12-08T23:25:44+00:00",
   "3544": "2026-12-08T23:25:44+00:00",
   "5892": "2026-12-08T23:25:44+00:00",
-  "6571": "2026-12-08T22:16:25+00:00",
+  "6571": "2026-12-09T00:16:39+00:00",
   "7562": "2026-12-08T23:25:44+00:00",
-  "3193": "2026-12-08T22:16:25+00:00",
+  "3193": "2026-12-09T00:16:39+00:00",
   "6045": "2026-12-08T23:25:44+00:00",
   "3542": "2026-12-08T23:25:44+00:00",
   "274A": "2026-12-08T23:25:44+00:00",
@@ -184987,9 +184993,9 @@
   "7514": "2026-12-08T23:25:44+00:00",
   "8705": "2026-12-08T23:25:44+00:00",
   "6561": "2026-12-09T00:00:51+00:00",
-  "9890": "2026-12-08T22:16:25+00:00",
+  "9890": "2026-12-09T00:16:39+00:00",
   "3077": "2026-12-08T23:42:14+00:00",
-  "556A": "2026-12-08T22:16:25+00:00",
+  "556A": "2026-12-09T00:16:39+00:00",
   "7610": "2026-12-08T23:42:14+00:00",
   "3160": "2026-12-08T23:42:14+00:00",
   "7604": "2026-12-08T23:42:14+00:00",
@@ -185003,7 +185009,7 @@
   "7506": "2026-12-09T00:00:51+00:00",
   "245A": "2026-12-09T00:00:51+00:00",
   "7049": "2026-12-09T00:00:51+00:00",
-  "9876": "2026-12-08T22:16:25+00:00",
+  "9876": "2026-12-09T00:16:39+00:00",
   "9904": "2026-12-09T00:00:51+00:00",
   "9973": "2026-12-08T23:42:14+00:00",
   "2654": "2026-12-08T23:42:14+00:00",
@@ -185019,7 +185025,7 @@
   "3690": "2026-12-09T00:00:51+00:00",
   "7640": "2026-12-09T00:00:51+00:00",
   "3358": "2026-12-09T00:00:51+00:00",
-  "7112": "2026-12-08T22:16:25+00:00",
+  "7112": "2026-12-09T00:16:39+00:00",
   "8166": "2026-12-09T00:00:51+00:00",
   "138A": "2026-12-09T00:00:51+00:00",
   "2722": "2026-12-09T00:00:51+00:00",
@@ -185027,7 +185033,7 @@
   "7603": "2026-12-07T16:26:35+00:00",
   "7359": "2026-12-09T00:00:51+00:00",
   "9941": "2026-12-08T23:25:44+00:00",
-  "2687": "2026-12-08T22:16:25+00:00",
+  "2687": "2026-12-09T00:16:39+00:00",
   "7043": "2026-12-09T00:00:51+00:00",
   "3557": "2026-12-09T00:00:51+00:00",
   "4679": "2026-12-09T00:00:51+00:00",
@@ -185085,13 +185091,13 @@
   "https://storage.googleapis.com/trial-holdings-cms-prod/2026/10/TRIAL_MonthlyReport_202501.pdf": "2026-10-23",
   "https://www.workman.co.jp/ir_info/pdf/2027/26_10.pdf": "2026-11-02",
   "https://www.palgroup.holdings/wp/wp-content/uploads/2026/10/5b6c0842f4d058e04740f702a20904d5.pdf": "2026-12-03",
-  "https://valorholdings.co.jp/wp-content/uploads/published/wp_re_getsuji202610.pdf": "2026-12-08",
-  "https://valorholdings.co.jp/wp-content/uploads/published/wp_re_getsuji202607.pdf": "2026-12-08",
-  "https://valorholdings.co.jp/wp-content/uploads/published/wp_re_getsuji202606.pdf": "2026-12-08",
-  "https://valorholdings.co.jp/wp-content/uploads/published/wp_re_getsuji202605.pdf": "2026-12-08",
-  "https://valorholdings.co.jp/wp-content/uploads/published/wp_re_getsuji202604.pdf": "2026-12-08",
-  "https://valorholdings.co.jp/wp-content/uploads/2026/04/getsuji202603-final.pdf": "2026-12-08",
-  "https://valorholdings.co.jp/wp-content/uploads/2025/05/getsuji202503-final.pdf": "2026-12-08",
+  "https://valorholdings.co.jp/wp-content/uploads/published/wp_re_getsuji202610.pdf": "2026-12-09",
+  "https://valorholdings.co.jp/wp-content/uploads/published/wp_re_getsuji202607.pdf": "2026-12-09",
+  "https://valorholdings.co.jp/wp-content/uploads/published/wp_re_getsuji202606.pdf": "2026-12-09",
+  "https://valorholdings.co.jp/wp-content/uploads/published/wp_re_getsuji202605.pdf": "2026-12-09",
+  "https://valorholdings.co.jp/wp-content/uploads/published/wp_re_getsuji202604.pdf": "2026-12-09",
+  "https://valorholdings.co.jp/wp-content/uploads/2026/04/getsuji202603-final.pdf": "2026-12-09",
+  "https://valorholdings.co.jp/wp-content/uploads/2025/05/getsuji202503-final.pdf": "2026-12-09",
   "https://ssl4.eir-parts.net/doc/7476/tdnet/2893032/00.pdf": "2026-10-30",
   "https://ssl4.eir-parts.net/doc/7476/tdnet/2883022/00.pdf": "2026-10-30",
   "https://contents.xj-storage.jp/xcontents/AS93479/b00371f3/9827/472e/a6fb/10dd59982891/140120261005546027.pdf": "2026-12-08",
@@ -185112,11 +185118,11 @@
   "https://contents.xj-storage.jp/xcontents/AS93479/ad85f67b/934e/42ea/ac22/ea3baa41fbe2/140120260216563209.pdf": "2026-12-08",
   "https://contents.xj-storage.jp/xcontents/AS93479/06a6ea5b/7130/4c3e/a539/dc327eb7616e/140120260203546211.pdf": "2026-12-08",
   "https://contents.xj-storage.jp/xcontents/AS93479/afb8f3eb/2250/4f2d/a0d0/60faf551d009/140120260128540324.pdf": "2026-12-08",
-  "https://www.hc-kohnan.com/files/corporate/ir/monthly-report/monthly-report_48th.pdf": "2026-12-08",
+  "https://www.hc-kohnan.com/files/corporate/ir/monthly-report/monthly-report_48th.pdf": "2026-12-09",
   "https://www.autobacs.co.jp/ja/ir/finance/monthly_report/main/0/teaserItems1/03/linkList/0/link/monthlyAUTOBACS2609.pdf": "2026-11-09",
-  "https://www.autobacs.co.jp/ja/ir/finance/monthly_report/main/0/teaserItems1/07/linkList/0/link/monthlyAUTOBACS2603_MM.pdf": "2026-12-08",
-  "https://www.autobacs.co.jp/ja/ir/finance/monthly_report/main/0/teaserItems1/06/linkList/0/link/02_monthlyAUTOBACS2503.pdf": "2026-12-08",
-  "https://www.arclands.co.jp/ja/ir/library/getsuji/main/00/teaserItems1/00/linkList/0/link/2026getsujivf.pdf": "2026-12-08",
+  "https://www.autobacs.co.jp/ja/ir/finance/monthly_report/main/0/teaserItems1/07/linkList/0/link/monthlyAUTOBACS2603_MM.pdf": "2026-12-09",
+  "https://www.autobacs.co.jp/ja/ir/finance/monthly_report/main/0/teaserItems1/06/linkList/0/link/02_monthlyAUTOBACS2503.pdf": "2026-12-09",
+  "https://www.arclands.co.jp/ja/ir/library/getsuji/main/00/teaserItems1/00/linkList/0/link/2026getsujivf.pdf": "2026-12-09",
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-6.pdf": "2026-12-08",
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-5.pdf": "2026-12-07",
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-4.pdf": "2026-12-07",
@@ -186220,7 +186226,7 @@
   "https://contents.xj-storage.jp/xcontents/AS99965/cf1217fc/f1a0/454b/8bc3/90d773ac8638/140120261110571233.pdf": "2026-12-08",
   "https://contents.xj-storage.jp/xcontents/AS91042/d0815250/c0be/48f6/b986/ba216cd1cbef/140120261110570562.pdf": "2026-12-08",
   "https://ssl4.eir-parts.net/doc/7476/tdnet/2911944/00.pdf": "2026-11-17",
-  "https://valorholdings.co.jp/wp-content/uploads/published/wp_re_getsuji202609.pdf": "2026-12-08",
+  "https://valorholdings.co.jp/wp-content/uploads/published/wp_re_getsuji202609.pdf": "2026-12-09",
   "https://kozohd.co.jp/wp-content/uploads/2026/11/2026年10月度-月次売上-昨対比_1109.pdf": "2026-12-08",
   "https://corp.artnature.co.jp/ja/ir/finance/monthly_info/main/018/teaserItems1/00/linkList/0/link/20261113getsuji.pdf": "2026-12-08",
   "https://www.daiichi-d.co.jp/sys/wp-content/uploads/kessan-hosoku202611.pdf": "2026-12-08",
@@ -186237,7 +186243,7 @@
   "https://www.softs.co.jp/ir/assets/pdf/monthly_2610.pdf": "2026-12-08",
   "https://www.kichiri.co.jp/_emdash/api/media/file/13SR8WJQQ0FFSANC6PT6KTH47P.pdf": "2026-12-08",
   "https://www.horiifood.co.jp/ir/library/prospectus.cgi?mode=download&id=26&file_id=1": "2026-12-08",
-  "https://valorholdings.co.jp/wp-content/uploads/published/wp_re_getsuji_202610-1.pdf": "2026-12-08",
+  "https://valorholdings.co.jp/wp-content/uploads/published/wp_re_getsuji_202610-1.pdf": "2026-12-09",
   "https://contents.xj-storage.jp/xcontents/AS93479/58d1467b/f34e/4a1e/be49/1ae8641bface/140120230705518115.pdf": "2026-11-22",
   "https://contents.xj-storage.jp/xcontents/AS93479/68d25b46/d14a/427e/b064/14d7a42f8d69/140120230605595533.pdf": "2026-11-22",
   "https://contents.xj-storage.jp/xcontents/AS93479/aa10c6c2/bc18/4b9f/97cb/3a0b56c996cc/140120230508559803.pdf": "2026-11-22",
@@ -186258,7 +186264,7 @@
   "https://contents.xj-storage.jp/xcontents/AS93479/50e50d72/6511/44de/ba9a/a24425a7e22a/140120210913497211.pdf": "2026-11-23",
   "https://contents.xj-storage.jp/xcontents/AS93479/7634b5b1/b4a9/4c69/bdec/1e51f9020665/140120210903494027.pdf": "2026-11-23",
   "https://contents.xj-storage.jp/xcontents/AS93479/1fef7ea0/cd6c/4f3a/979a/c899d81ecd62/140120210813486087.pdf": "2026-11-23",
-  "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202609.pdf": "2026-12-08",
+  "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202609.pdf": "2026-12-09",
   "https://ssl4.eir-parts.net/doc/9278/tdnet/2545616/00.pdf": "2026-12-08",
   "https://www.chiyodagrp.co.jp/ir/data/202608_getsuji_soku.pdf": "2026-12-08",
   "https://www.chiyodagrp.co.jp/ir/data/202607_getsuji_soku.pdf": "2026-12-08",
@@ -186286,8 +186292,8 @@
   "https://www.takashimaya.co.jp/base/corp/topics/250916a.pdf": "2026-12-08",
   "https://www.takashimaya.co.jp/base/corp/topics/250815a.pdf": "2026-12-08",
   "https://www.takashimaya.co.jp/base/corp/topics/250715b.pdf": "2026-12-08",
-  "https://www.arclands.co.jp/ja/ir/library/getsuji/main/00/teaserItems1/00/linkList/00/link/2025getsujivf.pdf": "2026-12-08",
-  "https://www.arclands.co.jp/ja/ir/library/getsuji/main/00/teaserItems1/03/linkList/06/link/2024ASHDv2.pdf": "2026-12-08",
+  "https://www.arclands.co.jp/ja/ir/library/getsuji/main/00/teaserItems1/00/linkList/00/link/2025getsujivf.pdf": "2026-12-09",
+  "https://www.arclands.co.jp/ja/ir/library/getsuji/main/00/teaserItems1/03/linkList/06/link/2024ASHDv2.pdf": "2026-12-09",
   "https://www.towafood-net.co.jp/wp-content/uploads/2025/01/2024年12月度売上高速報（前期対比.pdf": "2026-12-08",
   "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260817.pdf": "2026-12-08",
   "https://palemo.co.jp/wp-content/uploads/2026/09/月次売上高前年比情報に関するお知らせ202609.pdf": "2026-12-09",
@@ -186457,13 +186463,13 @@
   "https://www.fujitacorp.co.jp/files/201301DATA.pdf": "2026-11-24",
   "https://www.fujitacorp.co.jp/files/201302DATA.pdf": "2026-11-24",
   "https://www.fujitacorp.co.jp/files/201303DATA.pdf": "2026-11-24",
-  "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202602.pdf": "2026-12-08",
-  "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf": "2026-12-08",
+  "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202602.pdf": "2026-12-09",
+  "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf": "2026-12-09",
   "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf": "2026-12-08",
   "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202511.pdf": "2026-12-01",
-  "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202608.pdf": "2026-12-08",
+  "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202608.pdf": "2026-12-09",
   "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202607.pdf": "2026-12-08",
-  "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202606.pdf": "2026-12-08",
+  "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202606.pdf": "2026-12-09",
   "https://valorholdings.co.jp/wp-content/uploads/2021/05/wp_re_getsuji202103.pdf": "2026-11-24",
   "https://valorholdings.co.jp/wp-content/uploads/published/wp_re_getsuji201903.pdf": "2026-11-24",
   "https://valorholdings.co.jp/wp-content/uploads/published/wp_re_getsuji201803.pdf": "2026-11-24",
@@ -186477,7 +186483,7 @@
   "https://www.hc-kohnan.com/files/corporate/ir/monthly-report/monthly-report_43th.pdf": "2026-11-24",
   "https://www.arclands.co.jp/ja/ir/library/getsuji/main/00/teaserItems1/01/linkList/0/link/getsuji2021.2.pdf": "2026-11-24",
   "https://www.arclands.co.jp/ja/ir/library/getsuji/main/00/teaserItems1/0/linkList/0/link/getsuji_viva_2021.3.pdf": "2026-11-24",
-  "https://www.arclands.co.jp/ja/ir/library/getsuji/main/00/teaserItems1/03/linkList/00/link/202512getsujivf%20_alshd.pdf": "2026-12-08",
+  "https://www.arclands.co.jp/ja/ir/library/getsuji/main/00/teaserItems1/03/linkList/00/link/202512getsujivf%20_alshd.pdf": "2026-12-09",
   "https://www.arclands.co.jp/ja/ir/library/library4749980645414618713/main/0115/teaserItems2/02/linkList/07/link/20224Qsetsumeikai.pdf": "2026-11-24",
   "https://www.arclands.co.jp/ja/ir/library/library4749980645414618713/main/0115/teaserItems2/02/linkList/08/link/20222Qsetsumeikai.pdf": "2026-11-24",
   "https://www.autobacs.co.jp/ja/ir/finance/monthly_report/main/09/teaserItems1/0/linkList/0/link/m62-0903jpn-n.pdf": "2026-11-24",
@@ -186577,7 +186583,7 @@
   "https://www.j-front-retailing.com/ir/pdf/monthly/matsuzakaya/h18_2006/getsuji_0604.pdf": "2026-11-24",
   "https://www.j-front-retailing.com/ir/pdf/monthly/daimaru/h17_2005/mon0602.pdf": "2026-11-24",
   "https://www.j-front-retailing.com/ir/pdf/monthly/daimaru/h17_2005/mon0601.pdf": "2026-11-24",
-  "https://www.palgroup.holdings/wp/wp-content/uploads/2026/10/a056bd50afbec1664e2b1ab26a070136.pdf": "2026-12-08",
+  "https://www.palgroup.holdings/wp/wp-content/uploads/2026/10/a056bd50afbec1664e2b1ab26a070136.pdf": "2026-12-09",
   "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf": "2026-12-08",
   "https://www.plant-co.jp/corp/pdf/uriselm_201209.pdf": "2026-11-24",
   "https://www.plant-co.jp/corp/pdf/uriselm_201109.pdf": "2026-11-24",
@@ -186718,7 +186724,7 @@
   "https://www.people-kk.co.jp/global-image/units/upfiles/26681-1-20210412145756_b6073e164ae883.pdf": "2026-11-24",
   "https://www.people-kk.co.jp/global-image/units/upfiles/147-1-20150609113308_b55765064bf6fa.pdf": "2026-11-24",
   "https://www.people-kk.co.jp/global-image/units/upfiles/148-1-20150609113408_b557650a02cdb2.pdf": "2026-11-24",
-  "https://www.palgroup.holdings/wp/wp-content/uploads/2026/11/9919e2ac0cc690eadc0a9ba11f43cf8c.pdf": "2026-12-08",
+  "https://www.palgroup.holdings/wp/wp-content/uploads/2026/11/9919e2ac0cc690eadc0a9ba11f43cf8c.pdf": "2026-12-09",
   "https://www.people-kk.co.jp/global-image/units/upfiles/22984-1-20201019143144_b5f8d24c014f67.pdf": "2026-11-24",
   "https://www.people-kk.co.jp/global-image/units/upfiles/22696-1-20201007145845_b5f7d59152bf75.pdf": "2026-11-24",
   "https://www.people-kk.co.jp/global-image/units/upfiles/20466-1-20200630152915_b5efadbbb673de.pdf": "2026-11-24",
@@ -186898,7 +186904,7 @@
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsujih30-12.pdf": "2026-11-30",
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsujih30-11.pdf": "2026-11-30",
   "https://www.takashimaya.co.jp/base/corp/topics/261201a.pdf": "2026-12-08",
-  "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202610.pdf": "2026-12-08",
+  "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202610.pdf": "2026-12-09",
   "https://gyet.co.jp/wp/wp-content/uploads/2026/06/202611前年比速報.pdf": "2026-12-07",
   "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf": "2026-12-08",
   "https://www.baroque-global.com/jp/notice/download/428/7650": "2026-12-08",
@@ -186910,8 +186916,8 @@
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsujih29-10.pdf": "2026-12-04",
   "https://contents.xj-storage.jp/xcontents/AS98629/e4e95d35/3c59/4bbc/b048/303bdb34a5d0/140120261204591754.pdf": "2026-12-08",
   "https://ssl4.eir-parts.net/doc/9278/tdnet/2926325/00.pdf": "2026-12-08",
-  "https://www.joshin.co.jp/ja/ir/news/news319663520690322902/main/0/link/20261204%20Joshin%20Monthly%20sale%20report.pdf": "2026-12-08",
-  "https://www.autobacs.co.jp/ja/ir/finance/monthly_report/main/0/teaserItems1/03/linkList/0/link/monthlyAUTOBACS2611.pdf": "2026-12-08",
+  "https://www.joshin.co.jp/ja/ir/news/news319663520690322902/main/0/link/20261204%20Joshin%20Monthly%20sale%20report.pdf": "2026-12-09",
+  "https://www.autobacs.co.jp/ja/ir/finance/monthly_report/main/0/teaserItems1/03/linkList/0/link/monthlyAUTOBACS2611.pdf": "2026-12-09",
   "https://www.mrmaxhd.co.jp/ir/ir-library/monthly/upload/month_202611.pdf": "2026-12-08",
   "https://contents.xj-storage.jp/xcontents/60730/a8c45d2a/b9ad/47ce/b0ec/82bc6ee9e991/140120261112577354.pdf": "2026-12-08",
   "https://contents.xj-storage.jp/xcontents/AS81590/8790c3aa/b17d/467d/8a30/a94105c75254/140120261208592925.pdf": "2026-12-08",
