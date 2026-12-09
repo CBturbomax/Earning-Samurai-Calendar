@@ -87,7 +87,7 @@ def pack_seg():
             fx = json.loads((HERE / "data" / "fx_q.json").read_text(encoding="utf-8"))["rates"]["KRW"]
             g = rec.setdefault("geo", {"names": [], "q": {}})
             for nm, ln in gu.items():
-                if not isinstance(ln, dict):
+                if not isinstance(ln, dict) or "usd" not in ln:
                     continue
                 if nm not in g["names"]:
                     g["names"].append(nm)
@@ -99,6 +99,16 @@ def pack_seg():
                     cell = g["q"].setdefault(lab, {})
                     if v is not None and cell.get(nm) is None:
                         cell[nm] = round(v * 1e6 * r)
+            rest = gu.get("rest")                                 # 나머지 줄(국내) = 그 분기 연결 매출 − 채운 줄(해외)
+            if rest:
+                fin = json.loads((HERE / "data" / "financials_kr.json").read_text(encoding="utf-8"))["stocks"]
+                rev = {p["label"]: p["rev"] for p in fin.get("kr:" + rec["code"], {}).get("points", [])}
+                if rest["name"] not in g["names"]:
+                    g["names"].insert(0, rest["name"])
+                for lab, cell in g["q"].items():
+                    o = cell.get(rest["of"])
+                    if cell.get(rest["name"]) is None and o is not None and rev.get(lab) and rev[lab] > o:
+                        cell[rest["name"]] = round(rev[lab] - o)
         for ax in ("seg", "geo"):
             g = rec.get(ax) or {}
             names, q = g.get("names") or [], g.get("q") or {}
