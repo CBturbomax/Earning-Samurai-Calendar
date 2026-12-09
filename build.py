@@ -5915,11 +5915,19 @@ def build():
         if not g_:
             continue
         for lab_, cells_ in (v_.get("cells") or {}).items():
-            for row_ in g_["pts"]:
-                if row_[0] == lab_:
-                    for nm_, val_ in cells_.items():
-                        if nm_ in g_["names"]:
-                            row_[g_["names"].index(nm_) + 1] = val_
+            row_ = next((r_ for r_ in g_["pts"] if r_[0] == lab_), None)
+            if row_ is None:  # 수집기가 아예 못 잡은 분기(게임스탑 4분기 — 10-K 연간에서 뺀 값)는 줄을 새로 넣는다
+                row_ = [lab_] + [None] * len(g_["names"])
+                g_["pts"].append(row_)
+                g_["pts"].sort(key=lambda r_: (int(r_[0][2:]), int(r_[0][0])))
+            for nm_, val_ in cells_.items():
+                if nm_ in g_["names"]:
+                    row_[g_["names"].index(nm_) + 1] = val_
+        # 손 보정으로 통째로 빈 줄(옛 구분)은 이름째 뺀다
+        keep_ = [j_ for j_ in range(len(g_["names"])) if any(r_[j_ + 1] is not None for r_ in g_["pts"])]
+        if len(keep_) < len(g_["names"]):
+            g_["names"] = [g_["names"][j_] for j_ in keep_]
+            g_["pts"] = [[r_[0]] + [r_[j_ + 1] for j_ in keep_] for r_ in g_["pts"]]
     print(f"  AI 값을 화면에서 빈 분기에 넣음: {AI_POST[0]:,}칸 · {AI_POST[1]:,}곳")
     print(f"  부문 한 칸만 몇 배로 튄 것(연간·누계가 분기 칸에): 고침 {SEG_FIXED['fixed']:,} · 뺌 {SEG_FIXED['dropped']:,}")
     print(f"  한 부문만 빈 칸을 '총매출 − 나머지 부문'으로 채움: {SEG_RESID[0]:,}칸")
