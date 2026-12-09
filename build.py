@@ -5559,6 +5559,38 @@ def load_fx(fin_packed):
     return {c: r for c, r in rates.items() if c in used}
 
 
+def peer_lines(fx):
+    """data/peer_lines.json — 회원님이 직접 준 피어 비교 선(mil USD). 비교 칸은 회사 통화 값을 환율로 USD 로 바꾸므로
+    여기서 같은 환율로 거꾸로 되돌려 둔다(그래야 비교 칸에 회원님 숫자 그대로 나온다). 상세창 차트에는 싣지 않는다."""
+    try:
+        j = json.loads((HERE / "data" / "peer_lines.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {"lines": {}, "presets": []}
+    def rate(R, y, q):
+        key = "%d-%02d" % (y, q * 3)
+        if key in R:
+            return R[key]
+        prev = [x for x in sorted(R) if x <= key]
+        return R[prev[-1]] if prev else None
+    out = {}
+    for k, d in (j.get("lines") or {}).items():
+        cur = "KRW" if k.startswith("kr:") else "JPY" if k.startswith("jp:") else "HKD" if k.startswith("hk:") else "USD"
+        R = fx.get(cur) if cur != "USD" else None
+        names, rows = [], {}
+        for nm, ln in d.items():
+            names.append(nm)
+            q0, y0 = int(ln["from"][0]), 2000 + int(ln["from"][2:])
+            for n, v in enumerate(ln["usd"]):
+                i = y0 * 4 + q0 - 1 + n
+                y, q = i // 4, i % 4 + 1
+                r = 1.0 if cur == "USD" else rate(R or {}, y, q)
+                lab = "%dQ%02d" % (q, y % 100)
+                rows.setdefault(lab, {})[nm] = None if v is None or r is None else round(v * 1e6 * r)
+        order = sorted(rows, key=lambda l: (int(l[2:]), int(l[0])))
+        out[k] = {"names": names, "pts": [[l] + [rows[l].get(nm) for nm in names] for l in order]}
+    return {"lines": out, "presets": j.get("presets") or []}
+
+
 def audit_gaps(packed, fin, seg):
     """**빈칸·누락을 스스로 찾는다**(회원님 11/01: "내가 일일이 말하지 않아도 빈칸 있는 회사, 3분기 발표했는데 빠진 회사,
     영업이익 빠진 회사, 2018년부터 있는데 못 잡은 회사를 전부 싹 잡아내게"). 빌드마다 data/audit_gaps.json 에 시총 큰 순으로 적고
@@ -6305,6 +6337,7 @@ def build():
         "geo": geo_out,
         # 분기 평균 환율(1 USD = x 통화, 열쇠 "YYYY-MM" 분기 끝 달) — 「실적 비교」가 mil USD 로 통일할 때만 쓴다(scrape_fx.py)
         "fx": load_fx(FIN_PK),
+        "px": peer_lines(load_fx(FIN_PK)),
         # 한국 GP(gp_q.json 과 같은 꼴) — 비교 탭 GPM. 화면이 gp_q.json 을 받을 때 합친다.
         "gpKr": gp_kr(on_screen),
         # 자동 수집이 없는 시장(한국) — 푸터가 '회사가 발표하면 그날 채워진다'고 말하지 않게
@@ -7436,6 +7469,7 @@ body.ph .md .ms { font-size:15px; }
 <div class="tools">
   <div class="cmpfind"><input type="search" id="cmpQ" placeholder="회사 검색" autocomplete="off" spellcheck="false">
     <div class="fqlist" id="cmpList" hidden></div></div>
+  <span id="cmpPre"></span>
 </div>
 <div class="cmpcards" id="cmpCards"></div>
 <div class="cmpsel" id="cmpCtl"></div>
@@ -10575,7 +10609,7 @@ function cmpSeries(k, it) {
       });
     }
   } else {
-    const G = (it[0] === 's' ? D.seg : D.geo) || {}, S = G[k];
+    const G = (it[0] === 's' ? D.seg : it[0] === 'x' ? (D.px || {}).lines : D.geo) || {}, S = G[k];
     const j = S ? (S.names || []).indexOf(it.slice(2)) : -1;
     if (j < 0) return '그 줄이 이제 없음';
     // 회사가 사업부를 다시 짠 분기(brk)는 1년 전과 견줄 수 없다. 다만 옆 줄 이름이 바뀌기만 해도 막으면
@@ -10596,7 +10630,7 @@ function cmpSeries(k, it) {
         const churn = v.some((x, m) => m !== j && (gone(m) ? q[m] / qt > 0.10 : born(m) ? x / tot > 0.10 : false));
         brk = churn && qt > 0 && Math.abs(v[j] / q[j] - tot / qt) > 0.10;
       }
-      put(p[0], { rev: p[j + 1], tot: tot || null, brk: brk ? 1 : 0 });
+      put(p[0], { rev: p[j + 1], tot: it[0] === 'x' ? null : (tot || null), brk: brk ? 1 : 0 });   // 피어 선(x)은 회사 매출의 한 조각이 아니다
     });
   }
   return out.size ? out : '분기 값 없음';
@@ -10619,7 +10653,7 @@ function cmpCard(c, ci, colorOf) {
     '<button type="button" class="cmpx" data-cmpdel="' + ci + '" title="이 회사를 빼기">✕</button></div>';
   h += '<div class="cmprow"><span class="lb">회사</span>' +
     chip('tot', '회사 전체', last ? last[0] + ' ' + usd(last[1], last[0]) : '', null) + '</div>';
-  [['s', D.seg, '사업부'], ['g', D.geo, '지역']].forEach(([p, G, lb]) => {
+  [['s', D.seg, '사업부'], ['g', D.geo, '지역'], ['x', (D.px || {}).lines, '피어']].forEach(([p, G, lb]) => {
     const S = (G || {})[k];
     if (!S || !(S.names || []).length) return;
     let row = null;                                              // 가장 최근에 값이 있는 분기
@@ -10629,7 +10663,8 @@ function cmpCard(c, ci, colorOf) {
     h += '<div class="cmprow"><span class="lb">' + lb + (row ? '<small>' + row[0] + '</small>' : '') + '</span>' +
       order.map(([nm, v]) => {
         const j = S.names.indexOf(nm);
-        if (v != null && row) return chip(p + ':' + nm, nm, usd(v, row[0]) + (sum > 0 && v > 0 ? ' · ' + Math.round(v / sum * 100) + '%' : ''), sum > 0 ? v / sum : null);
+        if (v != null && row) return p === 'x' ? chip(p + ':' + nm, nm, usd(v, row[0]), null)
+          : chip(p + ':' + nm, nm, usd(v, row[0]) + (sum > 0 && v > 0 ? ' · ' + Math.round(v / sum * 100) + '%' : ''), sum > 0 ? v / sum : null);
         let end = '';                                            // 지금은 없는 줄(옛 사업부 이름) — 언제까지 있었나
         S.pts.forEach(q => { if (q[j + 1] != null) end = q[0]; });
         return chip(p + ':' + nm, nm, end ? '옛 구분 · ~' + end : '값 없음', null);
@@ -10764,6 +10799,9 @@ function cmpAddCo(k, it) {
 }
 
 (function cmpInit() {
+  const pre = document.getElementById('cmpPre');               // 회원님이 준 피어 묶음 — 한 번 누르면 그 회사들·그 줄만 켠다
+  if (pre) pre.innerHTML = ((D.px || {}).presets || []).map((p, n) =>
+    '<button type="button" class="cmpb" data-cmppre="' + n + '">' + esc(p.t) + '</button>').join(' ');
   const q = document.getElementById('cmpQ'), list = document.getElementById('cmpList');
   if (!q || !list) return;
   let hits = [];
@@ -10795,6 +10833,11 @@ function cmpAddCo(k, it) {
       cmpSave(); cmpDraw(); return;
     }
     if (t.dataset.cmpdel != null) { CS.cos.splice(+t.dataset.cmpdel, 1); cmpSave(); cmpDraw(); return; }
+    if (t.dataset.cmppre != null) {
+      const p = ((D.px || {}).presets || [])[+t.dataset.cmppre]; if (!p) return;
+      CS.cos = p.cos.filter(k => D.fin && D.fin[k]).map(k => ({ k, on: [p.it] }));
+      CS.m = ['rev']; CS.full = true; cmpSave(); cmpDraw(); return;
+    }
     if (t.dataset.cmpclear) { CS.cos = []; cmpSave(); cmpDraw(); return; }
     if (t.dataset.met) {
       const n = CS.m.indexOf(t.dataset.met);
