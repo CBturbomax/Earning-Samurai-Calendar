@@ -1,0 +1,15 @@
+{
+ "note": "사업부 표에서 수집기가 틀리게 잡은 칸을 회사 IR 원문 숫자로 갈아끼운다(build.py 가 D.seg 를 만든 뒤 덮어씀). 값은 그 회사 통화 원 단위.",
+ "stocks": {
+  "jp:6098": {
+   "doc": "https://file.recruit-holdings.com/files/en/Recruit_202703Q2_financialdata_en.xlsx (Segment Information: Quarterly — FY2024 pro forma)",
+   "why": "4Q24(FY2024 3Q, 2024-10~12)에 HR테크놀로지가 462 로 잡히고 마케팅 매칭 기술이 비었다 — 연간에서 9개월을 뺀 값이 옛 기준·새 기준이 섞여 생긴 것. IR 엑셀 pro forma 로 바꾼다(회원님 12/9 YoY 빈칸).",
+   "cells": {
+    "4Q24": {
+     "HR테크놀로지": 330600000000,
+     "마케팅 매칭 기술": 135100000000
+    }
+   }
+  }
+ }
+}
