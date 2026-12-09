@@ -1,0 +1,345 @@
+{
+ "code": "RMS",
+ "cur": "EUR",
+ "unit": "million",
+ "basis": "영업이익 = Recurring operating income (회사 정의). 순이익 = Net profit – Group share",
+ "periods": [
+  {
+   "end": "2018-03-31",
+   "months": 3,
+   "rev": 1393.8,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2019 revenue release (Q1 2018 comparative)"
+  },
+  {
+   "end": "2018-06-30",
+   "months": 3,
+   "rev": 1459.6,
+   "op": null,
+   "ni": null,
+   "src": "H1 2019 results release (Q2 table; = H1 − Q1)"
+  },
+  {
+   "end": "2018-06-30",
+   "months": 6,
+   "rev": 2853.4,
+   "op": 996,
+   "ni": 706,
+   "src": "H1 2019 results release (H1 2018 restated IFRS 16)"
+  },
+  {
+   "end": "2018-09-30",
+   "months": 3,
+   "rev": 1462.5,
+   "op": null,
+   "ni": null,
+   "src": "= FY − H1 − Q4 (FY2019 results release)"
+  },
+  {
+   "end": "2018-12-31",
+   "months": 3,
+   "rev": 1650.2,
+   "op": null,
+   "ni": null,
+   "src": "FY2019 results release"
+  },
+  {
+   "end": "2018-12-31",
+   "months": 6,
+   "rev": 3112.7,
+   "op": 1079,
+   "ni": 699,
+   "src": "H2 = FY2018 restated IFRS16 (H1 2019 release) − H1 2018 restated"
+  },
+  {
+   "end": "2019-03-31",
+   "months": 3,
+   "rev": 1609.7,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2019 revenue release"
+  },
+  {
+   "end": "2019-06-30",
+   "months": 3,
+   "rev": 1674.5,
+   "op": null,
+   "ni": null,
+   "src": "H1 2019 results release (Q2 table; = H1 − Q1)"
+  },
+  {
+   "end": "2019-06-30",
+   "months": 6,
+   "rev": 3284.2,
+   "op": 1144,
+   "ni": 754,
+   "src": "H1 2019 results release"
+  },
+  {
+   "end": "2019-09-30",
+   "months": 3,
+   "rev": 1727.9,
+   "op": null,
+   "ni": null,
+   "src": "= FY − H1 − Q4 (FY2019 results release)"
+  },
+  {
+   "end": "2019-12-31",
+   "months": 3,
+   "rev": 1871.3,
+   "op": null,
+   "ni": null,
+   "src": "FY2019 results release"
+  },
+  {
+   "end": "2019-12-31",
+   "months": 6,
+   "rev": 3599.2,
+   "op": 1195,
+   "ni": 774,
+   "src": "H2 = FY2019 results release − H1 2019"
+  },
+  {
+   "end": "2020-03-31",
+   "months": 3,
+   "rev": 1505.5,
+   "op": null,
+   "ni": null,
+   "src": "= H1 2020 − Q2 2020 (H1 2021 release)"
+  },
+  {
+   "end": "2020-06-30",
+   "months": 3,
+   "rev": 982.5,
+   "op": null,
+   "ni": null,
+   "src": "H1 2021 results release (Q2 table; = H1 − Q1)"
+  },
+  {
+   "end": "2020-06-30",
+   "months": 6,
+   "rev": 2488.0,
+   "op": 535,
+   "ni": 335,
+   "src": "H1 2021 results release (H1 2020 comparative)"
+  },
+  {
+   "end": "2020-09-30",
+   "months": 3,
+   "rev": 1800.0,
+   "op": null,
+   "ni": null,
+   "src": "= FY − H1 − Q4 (FY2021 results release)"
+  },
+  {
+   "end": "2020-12-31",
+   "months": 3,
+   "rev": 2101,
+   "op": null,
+   "ni": null,
+   "src": "FY2021 results release"
+  },
+  {
+   "end": "2020-12-31",
+   "months": 6,
+   "rev": 3901.0,
+   "op": 1446,
+   "ni": 1050,
+   "src": "H2 = FY2020 − H1 2020 (both from H1 2021 release key figures)"
+  },
+  {
+   "end": "2021-03-31",
+   "months": 3,
+   "rev": 2083.7,
+   "op": null,
+   "ni": null,
+   "src": "= H1 2021 − Q2 2021 (H1 2021 release)"
+  },
+  {
+   "end": "2021-06-30",
+   "months": 3,
+   "rev": 2151.4,
+   "op": null,
+   "ni": null,
+   "src": "H1 2021 results release (Q2 table; = H1 − Q1)"
+  },
+  {
+   "end": "2021-06-30",
+   "months": 6,
+   "rev": 4235.1,
+   "op": 1722,
+   "ni": 1174,
+   "src": "H1 2021 results release"
+  },
+  {
+   "end": "2021-09-30",
+   "months": 3,
+   "rev": 2366.9,
+   "op": null,
+   "ni": null,
+   "src": "= FY − H1 − Q4 (FY2021 results release)"
+  },
+  {
+   "end": "2021-12-31",
+   "months": 3,
+   "rev": 2380,
+   "op": null,
+   "ni": null,
+   "src": "FY2021 results release"
+  },
+  {
+   "end": "2022-03-31",
+   "months": 3,
+   "rev": 2765,
+   "op": null,
+   "ni": null,
+   "src": "= H1 2022 − Q2 2022 (H1 2023 release)"
+  },
+  {
+   "end": "2022-06-30",
+   "months": 3,
+   "rev": 2710,
+   "op": null,
+   "ni": null,
+   "src": "H1 2023 results release (Q2 table; = H1 − Q1)"
+  },
+  {
+   "end": "2022-09-30",
+   "months": 3,
+   "rev": 3136,
+   "op": null,
+   "ni": null,
+   "src": "= FY − H1 − Q4 (FY2023 results release)"
+  },
+  {
+   "end": "2022-12-31",
+   "months": 3,
+   "rev": 2991,
+   "op": null,
+   "ni": null,
+   "src": "FY2023 results release"
+  },
+  {
+   "end": "2023-03-31",
+   "months": 3,
+   "rev": 3381,
+   "op": null,
+   "ni": null,
+   "src": "= H1 2023 − Q2 2023 (H1 2023 release)"
+  },
+  {
+   "end": "2023-06-30",
+   "months": 3,
+   "rev": 3317,
+   "op": null,
+   "ni": null,
+   "src": "H1 2023 results release (Q2 table; = H1 − Q1)"
+  },
+  {
+   "end": "2023-09-30",
+   "months": 3,
+   "rev": 3365,
+   "op": null,
+   "ni": null,
+   "src": "= FY − H1 − Q4 (FY2023 results release)"
+  },
+  {
+   "end": "2023-12-31",
+   "months": 3,
+   "rev": 3364,
+   "op": null,
+   "ni": null,
+   "src": "FY2023 results release"
+  },
+  {
+   "end": "2024-03-31",
+   "months": 3,
+   "rev": 3805,
+   "op": null,
+   "ni": null,
+   "src": "= H1 2024 − Q2 2024 (H1 2025 release)"
+  },
+  {
+   "end": "2024-06-30",
+   "months": 3,
+   "rev": 3699,
+   "op": null,
+   "ni": null,
+   "src": "H1 2025 results release (Q2 table; = H1 − Q1)"
+  },
+  {
+   "end": "2024-09-30",
+   "months": 3,
+   "rev": 3704,
+   "op": null,
+   "ni": null,
+   "src": "= FY − H1 − Q4 (FY2025 results release)"
+  },
+  {
+   "end": "2024-12-31",
+   "months": 3,
+   "rev": 3962,
+   "op": null,
+   "ni": null,
+   "src": "FY2025 results release"
+  },
+  {
+   "end": "2025-03-31",
+   "months": 3,
+   "rev": 4129,
+   "op": null,
+   "ni": null,
+   "src": "= H1 2025 − Q2 2025 (H1 2025 release)"
+  },
+  {
+   "end": "2025-06-30",
+   "months": 3,
+   "rev": 3905,
+   "op": null,
+   "ni": null,
+   "src": "H1 2025 results release (Q2 table; = H1 − Q1)"
+  },
+  {
+   "end": "2025-09-30",
+   "months": 3,
+   "rev": 3881,
+   "op": null,
+   "ni": null,
+   "src": "= FY − H1 − Q4 (FY2025 results release)"
+  },
+  {
+   "end": "2025-12-31",
+   "months": 3,
+   "rev": 4087,
+   "op": null,
+   "ni": null,
+   "src": "FY2025 results release"
+  },
+  {
+   "end": "2026-03-31",
+   "months": 3,
+   "rev": 4069,
+   "op": null,
+   "ni": null,
+   "src": "= H1 2026 − Q2 2026 (H1 2026 release)"
+  },
+  {
+   "end": "2026-06-30",
+   "months": 3,
+   "rev": 4094,
+   "op": null,
+   "ni": null,
+   "src": "H1 2026 results release (Q2 table)"
+  },
+  {
+   "end": "2026-09-30",
+   "months": 3,
+   "rev": 4096,
+   "op": null,
+   "ni": null,
+   "src": "Q3 2026 revenue release (4,096 vs 3,881; 9M 12,260)"
+  }
+ ],
+ "note": "Q1·Q2·Q4 는 회사 발표 표(분기 매출 표) 값, Q3 는 FY − H1 − Q4 로 계산(Q3 발표 원문 대신; 2025 계산값 3,881 = 2026 Q3 발표의 비교치 3,881 과 일치). 2020 Q4·2021 Q4 는 FY2021 발표가 백만 단위로 반올림한 값(2,101·2,380). 2018 손익은 IFRS 16 소급 재작성값(H1 2019 발표: H1 2018 ROI 996·NI 706, FY2018 ROI 2,075·NI 1,405; 원래 발표값과 다름). H2 행은 FY − H1. 2Q21 행부터 이미 있는 구간과 겹침. 2026 Q3 4,096 은 회사 원문 대신 보도(Quartr·Idéal Investisseur) 인용값 — 9M 12,260 − H1 8,163 = 4,097 로 검산됨."
+}

@@ -1,0 +1,129 @@
+{
+ "code": "ASML",
+ "cur": "EUR",
+ "unit": "million",
+ "basis": "매출 = Total net sales. 영업이익 = Income from operations (US GAAP). 순이익 = Net income (US GAAP, 전액 지배주주)",
+ "periods": [
+  {
+   "end": "2018-04-01",
+   "months": 3,
+   "rev": 2285.0,
+   "op": 642.2,
+   "ni": 539.7,
+   "src": "ASML Q4 2018 results, SEC 6-K Ex.99.3 quarterly summary US GAAP"
+  },
+  {
+   "end": "2018-07-01",
+   "months": 3,
+   "rev": 2740.4,
+   "op": 689.4,
+   "ni": 584.0,
+   "src": "ASML Q4 2018 results, SEC 6-K Ex.99.3 quarterly summary US GAAP"
+  },
+  {
+   "end": "2018-09-30",
+   "months": 3,
+   "rev": 2776.1,
+   "op": 817.8,
+   "ni": 680.4,
+   "src": "ASML Q4 2018 results, SEC 6-K Ex.99.3 quarterly summary US GAAP"
+  },
+  {
+   "end": "2018-12-31",
+   "months": 3,
+   "rev": 3142.5,
+   "op": 815.9,
+   "ni": 787.5,
+   "src": "ASML Q4 2018 results, SEC 6-K Ex.99.3 quarterly summary US GAAP"
+  },
+  {
+   "end": "2019-03-31",
+   "months": 3,
+   "rev": 2229.1,
+   "op": 334.3,
+   "ni": 355.4,
+   "src": "ASML Q4 2019 results, SEC 6-K Ex.99.3 quarterly summary US GAAP"
+  },
+  {
+   "end": "2019-06-30",
+   "months": 3,
+   "rev": 2567.9,
+   "op": 494.3,
+   "ni": 476.0,
+   "src": "ASML Q4 2019 results, SEC 6-K Ex.99.3 quarterly summary US GAAP"
+  },
+  {
+   "end": "2019-09-29",
+   "months": 3,
+   "rev": 2986.5,
+   "op": 685.6,
+   "ni": 626.8,
+   "src": "ASML Q4 2019 results, SEC 6-K Ex.99.3 quarterly summary US GAAP"
+  },
+  {
+   "end": "2019-12-31",
+   "months": 3,
+   "rev": 4036.4,
+   "op": 1276.5,
+   "ni": 1134.1,
+   "src": "ASML Q4 2019 results, SEC 6-K Ex.99.3 quarterly summary US GAAP"
+  },
+  {
+   "end": "2020-03-29",
+   "months": 3,
+   "rev": 2440.6,
+   "op": 426.7,
+   "ni": 390.6,
+   "src": "ASML Q4 2020 results, SEC 6-K Ex.99.3 quarterly summary US GAAP"
+  },
+  {
+   "end": "2020-06-28",
+   "months": 3,
+   "rev": 3325.7,
+   "op": 905.1,
+   "ni": 751.0,
+   "src": "ASML Q4 2020 results, SEC 6-K Ex.99.3 quarterly summary US GAAP"
+  },
+  {
+   "end": "2020-09-27",
+   "months": 3,
+   "rev": 3958.0,
+   "op": 1215.9,
+   "ni": 1061.5,
+   "src": "ASML Q4 2020 results, SEC 6-K Ex.99.3 quarterly summary US GAAP"
+  },
+  {
+   "end": "2020-12-31",
+   "months": 3,
+   "rev": 4254.1,
+   "op": 1503.7,
+   "ni": 1350.5,
+   "src": "ASML Q4 2020 results, SEC 6-K Ex.99.3 quarterly summary US GAAP"
+  },
+  {
+   "end": "2021-04-04",
+   "months": 3,
+   "rev": 4363.9,
+   "op": 1560.6,
+   "ni": 1331.4,
+   "src": "ASML Q3 2021 results, SEC 6-K Ex.99.3 quarterly summary US GAAP"
+  },
+  {
+   "end": "2021-07-04",
+   "months": 3,
+   "rev": 4020.2,
+   "op": 1239.0,
+   "ni": 1038.2,
+   "src": "ASML Q3 2021 results, SEC 6-K Ex.99.3 quarterly summary US GAAP"
+  },
+  {
+   "end": "2021-10-03",
+   "months": 3,
+   "rev": 5241.3,
+   "op": 1919.3,
+   "ni": 1740.2,
+   "src": "ASML Q3 2021 results, SEC 6-K Ex.99.3 quarterly summary US GAAP"
+  }
+ ],
+ "note": "ASML 분기 실적 보도자료의 'Quarterly Summary US GAAP Consolidated Statements of Operations'(SEC 6-K 첨부) 원문. end 는 ASML 실제 분기말(13주 회계). 2018~2020 네 분기 합 = 연간(10,944.0 / 11,819.9≈11,820 / 13,978.4≈13,979) 일치. 2018 은 IFRS15 적용 후 값(2017 비교치만 재작성). 이후 재작성 없음."
+}

@@ -1,0 +1,129 @@
+{
+ "code": "ITX",
+ "cur": "EUR",
+ "unit": "million",
+ "basis": "매출 = Net sales. 영업이익 = Operating income (EBIT, 회사 표기 'Resultado de explotación (EBIT)'). 순이익 = Net income attributable to the controlling company. 회계연도 2월~1월(FY2018 = 2018-02-01~2019-01-31).",
+ "periods": [
+  {
+   "end": "2018-04-30",
+   "months": 3,
+   "rev": 5654,
+   "op": 851,
+   "ni": 668,
+   "src": "Inditex consolidated annual accounts FY2018, Annex II 'FY2018 quarterly results' (CNMV AUDITA/2019/17906_en.pdf)"
+  },
+  {
+   "end": "2018-07-31",
+   "months": 3,
+   "rev": 6372,
+   "op": 933,
+   "ni": 741,
+   "src": "same, Annex II"
+  },
+  {
+   "end": "2018-10-31",
+   "months": 3,
+   "rev": 6412,
+   "op": 1286,
+   "ni": 1029,
+   "src": "same, Annex II"
+  },
+  {
+   "end": "2019-01-31",
+   "months": 3,
+   "rev": 7708,
+   "op": 1287,
+   "ni": 1006,
+   "src": "same, Annex II"
+  },
+  {
+   "end": "2019-04-30",
+   "months": 3,
+   "rev": 5927,
+   "op": 980,
+   "ni": 734,
+   "src": "Inditex consolidated annual accounts FY2019, Annex II 'FY2019 quarterly results' (CNMV AUDITA/2020/18378_en.pdf)"
+  },
+  {
+   "end": "2019-07-31",
+   "months": 3,
+   "rev": 6893,
+   "op": 1060,
+   "ni": 816,
+   "src": "same, Annex II"
+  },
+  {
+   "end": "2019-10-31",
+   "months": 3,
+   "rev": 7000,
+   "op": 1508,
+   "ni": 1171,
+   "src": "same, Annex II"
+  },
+  {
+   "end": "2020-01-31",
+   "months": 3,
+   "rev": 8466,
+   "op": 1224,
+   "ni": 919,
+   "src": "same, Annex II"
+  },
+  {
+   "end": "2020-04-30",
+   "months": 3,
+   "rev": 3303,
+   "op": -508,
+   "ni": -409,
+   "src": "Inditex FY2020 results release, Anexo I 'Cuenta de resultados por trimestres estancos 2020'"
+  },
+  {
+   "end": "2020-07-31",
+   "months": 3,
+   "rev": 4730,
+   "op": 310,
+   "ni": 214,
+   "src": "same, Anexo I"
+  },
+  {
+   "end": "2020-10-31",
+   "months": 3,
+   "rev": 6052,
+   "op": 1144,
+   "ni": 866,
+   "src": "same, Anexo I"
+  },
+  {
+   "end": "2021-01-31",
+   "months": 3,
+   "rev": 6317,
+   "op": 561,
+   "ni": 435,
+   "src": "same, Anexo I"
+  },
+  {
+   "end": "2021-04-30",
+   "months": 3,
+   "rev": 4942,
+   "op": 569,
+   "ni": 421,
+   "src": "Inditex 1Q2021 results (Jun 9 2021)"
+  },
+  {
+   "end": "2021-07-31",
+   "months": 3,
+   "rev": 6994,
+   "op": 1116,
+   "ni": 851,
+   "src": "1H2021 results (sales 11,936 / EBIT 1,685 / NI 1,272) minus 1Q2021"
+  },
+  {
+   "end": "2021-10-31",
+   "months": 3,
+   "rev": 7389,
+   "op": 1608,
+   "ni": 1228,
+   "src": "9M2021 (sales 19,325 / EBIT 3,293 / NI attrib 2,500, from 9M2022 release comparatives) minus 1H2021"
+  }
+ ],
+ "note": "FY2018~FY2020 분기는 회사가 직접 낸 '분기 단독(trimestres estancos)' 표 그대로. FY2021 2Q·3Q 는 누계 차감(Q2 매출 6,994·순이익 851 은 회사 2Q 발표와 일치). 1H2021 EBIT 1,685 는 공식 PDF 표가 이미지라 Link Securities 분석(thecorner.eu)에 인용된 회사 값 — 1H2020 EBIT -198(=-508+310)과 맞아 신뢰. 검산: FY2018 매출 합 26,146 vs 연간 26,145, EBIT 4,357·순이익 3,444 일치. FY2019 28,286·EBIT 4,772·순이익 3,640(연간 3,639, 반올림). FY2020 20,402·1,507·1,106 일치. FY2021 1~3Q + 기존 4Q(8,391) = 27,716 = 연간. FY2018 은 IFRS16 적용 전(재작성 없음) — 2019부터 EBIT 수준이 달라진다. FY2018 1Q·1H 는 연차보고서에서 하이퍼인플레이션 조정 반영값(재작성값)."
+}
