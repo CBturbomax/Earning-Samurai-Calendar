@@ -6693,7 +6693,7 @@ input[type=search]:focus { outline:2px solid var(--a1); border-color:var(--a1); 
 .cmppair { display:inline-flex; gap:3px; margin-right:8px; }
 .cmppair .cmpb + .cmpb { font-size:15px; }
 .cmprlab { font-size:17px; margin-left:6px; }
-.cmpruler { position:relative; flex:1 1 100%; max-width:760px; margin-top:6px; border:1px solid var(--line); border-radius:6px;
+.cmpruler { position:relative; flex:1 1 100%; max-width:1000px; margin-top:6px; border:1px solid var(--line); border-radius:6px;
             background:var(--bg); user-select:none; touch-action:none; cursor:cell; font-size:12px; color:var(--mute); }
 .cmpruler .yr, .cmpruler .qs { display:flex; }
 .cmpruler .yr span { text-align:center; border-left:1px solid var(--line); padding:3px 0; color:var(--fg); }
@@ -6703,7 +6703,11 @@ input[type=search]:focus { outline:2px solid var(--a1); border-color:var(--a1); 
 .cmpruler .box { position:absolute; top:-2px; bottom:-2px; border:2px solid var(--a1); background:rgba(240,67,90,.14); border-radius:4px; cursor:grab; }
 .cmpruler .box .e { position:absolute; top:-2px; bottom:-2px; width:10px; cursor:ew-resize; }
 .cmpruler .box .l { left:-6px; } .cmpruler .box .r { right:-6px; }
-.cmpgrid { display:grid; grid-template-columns:1fr; gap:2px; max-width:760px; }   /* 세로 한 줄 — 한 번에 세로로 캡처해 돌린다(회원님 12/9) */
+.cmpgrid { display:grid; grid-template-columns:1fr; gap:2px; max-width:1000px; }
+.cmpcell .finsvg .fx { fill:#d7dde4; font-weight:600; }
+.cmpcell .finsvg .fx.now { fill:#fff; }
+#cmpOut .finlegend { font-size:19px; color:#fff; }
+.cmpcell .finhead { font-size:22px; color:#fff; font-weight:800; }   /* 세로 한 줄 — 한 번에 세로로 캡처해 돌린다(회원님 12/9) */
 .cmpcell { min-width:0; }
 .cmpcell .finbox { overflow:hidden; margin-bottom:0; }
 .cmpcell .finsvg { min-width:0; width:100%; cursor:crosshair; touch-action:pan-y; }
@@ -9478,6 +9482,7 @@ function segLines(names, pts, vis, opt) {
   // 선 그림 하나 — opt: { vals(i,j) -> 값|null, fmt, pct, H }
   // 생김새는 finChart 와 똑같이(회원님 11/02): 칸 30px · 좁으면 분기 이름을 세워 쓰고 · 글씨 13px 굵게 · 해마다 칸막이.
   const n = pts.length;
+  const FS = opt.fs || 13, AX = opt.ax || 13;   // 실적 비교는 글씨를 키운다(회원님 12/9) — 다른 곳은 그대로 13px
   const W = opt.W || Math.max(880, n * 30), L = 58, R = 52, T = opt.pct ? 36 : 46, H = opt.H || 420;   // opt.W: 실적 비교의 작은 그림(폭 고정)
   const step = (W - L - R) / n, rot = step < 40, B = rot ? 58 : 44, BASE = H - B;
   const cx = i => L + step * i + step / 2;
@@ -9497,7 +9502,7 @@ function segLines(names, pts, vis, opt) {
   let body = opt.pct ? M.breaks.map(v => '<line x1="' + L + '" y1="' + y(v).toFixed(1) + '" x2="' + (W - R) + '" y2="' + y(v).toFixed(1) +
     '" style="stroke:rgba(255,255,255,.35);stroke-dasharray:4 4"/>').join('') : '';
   const placed = [];                                       // 적은 숫자의 자리 — 옆 칸·다른 선의 숫자와 겹치면 다른 자리를 찾는다
-  const hit = (x, yy, w) => placed.some(q => Math.abs(q[0] - x) < (q[2] + w) / 2 + 1 && Math.abs(q[1] - yy) < 14);
+  const hit = (x, yy, w) => placed.some(q => Math.abs(q[0] - x) < (q[2] + w) / 2 + 1 && Math.abs(q[1] - yy) < FS + 1);
   const multi = names.filter((_, j) => vis(j)).length > 1;
   names.forEach((nm, j) => {
     if (!vis(j)) return;
@@ -9506,7 +9511,7 @@ function segLines(names, pts, vis, opt) {
     if (!ps.length) return;
     let d = '', prev = null;
     ps.forEach(([i, v]) => { d += (prev !== null && i === prev + 1 ? 'L' : 'M') + cx(i).toFixed(1) + ',' + y(v).toFixed(1); prev = i; });
-    body += '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="2.6"/>';
+    body += '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + (opt.sw || 2.6) + '"/>';
     // 바닥에 깔린 작은 부문(축 높이의 4% 밑)은 숫자를 안 적는다 — 아래 분기 이름과 겹쳐 둘 다 안 읽혔다(에스티로더 '기타').
     const tiny = !opt.pct && multi && Math.max(...ps.map(q => Math.abs(q[1]))) < (hi - lo) * 0.04;
     ps.forEach(([i, v]) => {
@@ -9514,14 +9519,16 @@ function segLines(names, pts, vis, opt) {
       body += '<circle class="dot" cx="' + x.toFixed(1) + '" cy="' + yy.toFixed(1) + '" r="3.8" fill="' + c + '"><title>' +
         esc(nm) + ' ' + pts[i][0] + ' ' + opt.fmt(v) + '</title></circle>';
       if (tiny || (opt.label && !opt.label.has(j)) || (opt.lastOnly && i !== ps[ps.length - 1][0])) return;   // lastOnly: 칸이 많으면 끝 숫자만   // 부문이 많으면 핵심 부문만 숫자를 적는다(선·점은 다 그린다)
-      const txt = opt.fmt(v), w = txt.length * 13 * 0.6;
+      const txt = opt.fmt(v), w = txt.length * FS * 0.6;
       // 실적 YoY 와 같은 자리 규칙: 기본은 점 위, 음수·위로 넘친 점은 점 아래. 막히면 반대쪽·한 칸 더.
       const down = opt.pct && ((v < 0 && v >= lo) || v > hi);
-      const cand = (down ? [19, -10, 33, -24] : [-10, 19, -24, 33]).map(o => yy + o).filter(t => t > 12 && t < BASE - 2);
+      const o1 = FS * 0.77, o2 = FS * 1.46, o3 = FS * 1.85, o4 = FS * 2.54;
+      const cand = (down ? [o2, -o1, o4, -o3] : [-o1, o2, -o3, o4]).map(o => yy + o).filter(t => t > 12 && t < BASE - 2);
       const ty = cand.find(t => !hit(x, t, w));
       if (ty == null) return;
       placed.push([x, ty, w]);
-      body += '<text class="vn" x="' + x.toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="middle" style="font-size:13px;font-weight:800;fill:' +
+      body += '<text class="vn" x="' + x.toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="middle" style="font-size:' + FS + 'px;font-weight:800;' +
+        (opt.halo ? 'paint-order:stroke;stroke:#0f1419;stroke-width:4px;stroke-linejoin:round;' : '') + 'fill:' +
         (opt.pct && !multi && v < 0 ? '#5fb3ff' : c) + '">' + txt + '</text>';
     });
   });
@@ -9529,15 +9536,15 @@ function segLines(names, pts, vis, opt) {
   const axis = ticks.map(v =>
     '<line class="' + (v === 0 && (lo < 0 || opt.pct) ? 'fzero' : 'fz') + '" x1="' + L + '" y1="' + y(v).toFixed(1) + '" x2="' + (W - R) +
     '" y2="' + y(v).toFixed(1) + '"/><text class="fx" x="' + (L - 8) + '" y="' + (y(v) + 5).toFixed(1) +
-    '" text-anchor="end" style="font-size:13px">' + (opt.pct ? pcN(v) : fmtN(v)) + '</text>').join('');
+    '" text-anchor="end" style="font-size:' + AX + 'px">' + (opt.pct ? pcN(v) : fmtN(v)) + '</text>').join('');
   const xlab = pts.map((r, i) => {
     const sep = (i > 0 && /^1[QH]/.test(r[0])) ? '<line x1="' + (cx(i) - step / 2).toFixed(1) + '" y1="' + (BASE + 3) + '" x2="' +
       (cx(i) - step / 2).toFixed(1) + '" y2="' + (H - 2) + '" style="stroke:rgba(255,255,255,.22);stroke-width:1"/>' : '';
     const t = rot
       ? '<text class="fx' + (i === n - 1 ? ' now' : '') + '" transform="translate(' + (cx(i) + 4).toFixed(1) + ',' + (BASE + 8) +
-        ') rotate(-90)" text-anchor="end" style="font-size:13px' + uvS(r[0]) + '">' + r[0] + uvQ(r[0]) + '</text>'
+        ') rotate(-90)" text-anchor="end" style="font-size:' + AX + 'px' + uvS(r[0]) + '">' + r[0] + uvQ(r[0]) + '</text>'
       : '<text class="fx' + (i === n - 1 ? ' now' : '') + '" x="' + cx(i).toFixed(1) + '" y="' + (BASE + 20) +
-        '" text-anchor="middle" style="font-size:13px' + uvS(r[0]) + '">' + r[0] + uvQ(r[0]) + '</text>';
+        '" text-anchor="middle" style="font-size:' + AX + 'px' + uvS(r[0]) + '">' + r[0] + uvQ(r[0]) + '</text>';
     return sep + t;
   }).join('');
   return '<div class="finbox"><svg viewBox="0 0 ' + W + ' ' + H + '" class="finsvg" data-n="' + n + '">' + axis + body + xlab + '</svg></div>';
@@ -10305,6 +10312,7 @@ function fqOpen(i) { openHit(fqHits[i]); }
    숫자는 모두 mil USD — 그 분기 평균 환율(D.fx). 사이트의 '통화 환산 안 함' 원칙은 이 칸에서만 예외다.
    GP 는 페이지에 없다(33MB 가 더 커진다) — data/gp_q.json 을 필요할 때만 받는다(scrape_fin_intl.py 가 만든다). */
 const CMP_KEY = 'es.cmp.v2', CMP_MAX_LINES = 10;
+const CMP_COLORS = ['#4DA6FF', '#FF8C42', '#FF5C7A', '#3FD9A0', '#B98CFF', '#FFD34D', '#5CE1E6', '#FF9ECF', '#A3E635', '#F5F5F5'];   // 비교 칸 전용 — 사이트 색보다 밝게(회원님 12/9 '색깔 확실하게')
 const CMP_MET = [
   { id: 'rev', t: '매출', u: 'mil USD', kind: 'abs' },
   { id: 'gpm', t: 'GPM', kind: 'pct', tot: 1 },             // tot: 사업부·지역 줄을 골라도 그 회사 전사 값으로 그린다(회원님 12/9)
@@ -10455,7 +10463,7 @@ function cmpDraw() {
   // 선 목록과 색 — 켜진 단추 순서대로 색을 준다
   const lines = [];
   CS.cos.forEach((c, ci) => c.on.forEach(it => lines.push({ ci, k: c.k, it })));
-  const colorOf = (ci, it) => { const n = lines.findIndex(l => l.ci === ci && l.it === it); return SEG_COLORS[(n < 0 ? 0 : n) % SEG_COLORS.length]; };
+  const colorOf = (ci, it) => { const n = lines.findIndex(l => l.ci === ci && l.it === it); return CMP_COLORS[(n < 0 ? 0 : n) % CMP_COLORS.length]; };
   box.innerHTML = CS.cos.map((c, ci) => cmpCard(c, ci, colorOf)).join('');
   // 지표 단추
   const mb = (id, t) => '<button type="button" class="cmpb' + (CS.m.includes(id) ? ' on' : '') + '" data-met="' + id + '">' + t + '</button>';
@@ -10473,7 +10481,7 @@ function cmpDraw() {
   const data = lines.map(l => cmpSeries(l.k, l.it)), bad = [];
   // 전사 지표(GPM·OP·OPM)는 회사마다 한 줄 — 그 회사의 첫 줄 색을 쓴다
   const cos = [];
-  lines.forEach((l, j) => { if (!cos.some(c => c.k === l.k)) cos.push({ k: l.k, col: SEG_COLORS[j % SEG_COLORS.length] }); });
+  lines.forEach((l, j) => { if (!cos.some(c => c.k === l.k)) cos.push({ k: l.k, col: CMP_COLORS[j % CMP_COLORS.length] }); });
   const cdata = totOn ? cos.map(c => cmpSeries(c.k, 'tot')) : [];
   let lo = Infinity, hi = -Infinity;
   [...data, ...cdata].forEach((d, j) => {
@@ -10500,7 +10508,7 @@ function cmpDraw() {
     // 이 지표가 쓰는 줄 — 전사 지표면 회사 줄, 아니면 켠 줄(비중은 사업부·지역만)
     const src = m.tot ? cdata : data;
     const names = m.tot ? cos.map(c => cmpCoName(c.k)) : lines.map(l => cmpLineName(l.k, l.it));
-    const colors = m.tot ? cos.map(c => c.col) : lines.map((l, j) => SEG_COLORS[j % SEG_COLORS.length]);
+    const colors = m.tot ? cos.map(c => c.col) : lines.map((l, j) => CMP_COLORS[j % CMP_COLORS.length]);
     const ok = j => typeof src[j] !== 'string' && (!m.part || lines[j].it !== 'tot');
     const at = (j, i) => ok(j) ? src[j].get(i) || null : null;
     const val = (i, j) => { const x = at(j, a + i); return x ? metV[m.id](x) : null; };
@@ -10510,7 +10518,7 @@ function cmpDraw() {
       return;
     }
     const pct = m.kind === 'pct', fmt = pct ? pcN : fmtN;
-    const opt = { vals: val, fmt, pct, H: 280, W: Math.max(640, n * 30), colors };   // 화면에선 폭 760 안으로 — 캡처해 폰으로 봐도 읽히게(12/9)   // 점마다 숫자를 다 적는다(회원님 12/9) — 칸이 많으면 그림을 넓혀 숫자 자리를 낸다
+    const opt = { vals: val, fmt, pct, H: 340, W: Math.max(1000, n * 34), colors, fs: 20, ax: 16, sw: 3.4, halo: 1 };   // 화면 폭 1000 안 · 글씨 크고 진하게(12/9)   // 점마다 숫자를 다 적는다(회원님 12/9) — 칸이 많으면 그림을 넓혀 숫자 자리를 낸다
     let cell = CS.m.includes(m.id) ? '<div class="cmpcell"><div class="finhead sub">' + m.t + '</div>' + segLines(names, labs, ok, opt) + '</div>' : '';
     if (CS.m.includes(m.id + '_y')) {
       const yv = (i, j) => {
@@ -10528,7 +10536,7 @@ function cmpDraw() {
   });
   let h = '<div class="cmpgrid">' + cells.join('') + '</div>';
   h += '<div class="finlegend">' + lines.map((l, j) => typeof data[j] === 'string' ? '' :
-    '<span class="lg" style="--c:' + SEG_COLORS[j % SEG_COLORS.length] + '">' + esc(cmpLineName(l.k, l.it)) + '</span>').join('') + '</div>';
+    '<span class="lg" style="--c:' + CMP_COLORS[j % CMP_COLORS.length] + '">' + esc(cmpLineName(l.k, l.it)) + '</span>').join('') + '</div>';
   if (skipped.length) h += '<p class="cmpnote">안 그린 지표: ' + esc(skipped.join(' · ')) + '</p>';
   if (bad.length) h += '<p class="cmpnote">못 그린 줄: ' + esc(bad.join(' · ')) + '</p>';
   out.innerHTML = cells.length ? '<div class="finwrap">' + h + '</div>' : '';
