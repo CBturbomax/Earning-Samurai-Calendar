@@ -27,7 +27,7 @@ BASE = ["JPY", "HKD", "CNY", "EUR", "GBP", "CAD", "AUD", "CHF", "TWD", "KRW", "B
 
 def currencies():
     out = set(BASE)
-    for fn in ("financials.json", "financials_intl.json", "financials_jp.json", "financials_fpi.json"):
+    for fn in ("financials.json", "financials_intl.json", "financials_jp.json", "financials_fpi.json", "financials_kr.json"):
         try:
             st = json.loads((HERE / "data" / fn).read_text(encoding="utf-8")).get("stocks", {})
         except (OSError, ValueError):
