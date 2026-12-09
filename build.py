@@ -10007,16 +10007,12 @@ function finChart(f) {
       box.push(rr(y));
       return y;
     };
-    put.rect = r => box.push(r);
     return put;
   };
-  // 매출 숫자가 칸 한 개 반보다 넓으면(삼양 1,235 · 0.25 처럼) 막대 위에 세로로 세워 쓴다 — 옆 숫자와 절대 안 겹친다
-  const vrot = pts.some(p => tw(fmtN(sc(p[1]))) > step * 1.5);
-  const vlen = Math.max(...pts.map(p => tw(fmtN(sc(p[1])))), 0);
   const put1 = placer();
 
   /* ── (1) 매출 + 영업이익률 ───────────────────────────────── */
-  const H1 = 420, T1 = vrot ? Math.min(120, 22 + vlen) : 46, BASE1 = H1 - B;
+  const H1 = 420, T1 = 46, BASE1 = H1 - B;
   const rmax = niceMax(sc(rmaxRaw));
   const ry = v => BASE1 - (BASE1 - T1) * v / rmax;
 
@@ -10043,7 +10039,6 @@ function finChart(f) {
   // 이익률 점이 하나뿐이면 축(oy)을 안 만든다 — 그때 부르면 화면이 통째로 멈춘다.
   if (oy) opm.forEach(o => { opmAt[o[0]] = oy(o[1]); });
   const opmTy = {};
-  if (vrot) pts.forEach((p, i) => { const y = ry(sc(p[1])) - 5; put1.rect([cx(i) - 9, cx(i) + 12, y - tw(fmtN(sc(p[1]))) - 3, y + 2]); });
   if (oy) opm.forEach(o => {
     const y = oy(o[1]), a = o[0] % 2 ? [y + 21, y - 10] : [y - 10, y + 21];
     opmTy[o[0]] = put1(cx(o[0]), a.concat([y - 30, y + 41]), pcN(o[1]));
@@ -10057,16 +10052,13 @@ function finChart(f) {
     // 무엇 위에 놓이든 읽히게 한다(paint-order).
     const oyy = opmAt[i];
     let ty = (oyy != null && Math.abs(oyy - ry(v)) < 22) ? ry(v) - 19 : ry(v) - 6;
-    if (vrot) ty = ry(v) - 5;
-    else { const t0 = ty;   // 위로 한 칸, 막대 안으로 한 칸 번갈아 — 막대에서 너무 멀어지지 않게, 그림 밖으로 안 나가게
+    { const t0 = ty;   // 위로 한 칸, 막대 안으로 한 칸 번갈아 — 막대에서 너무 멀어지지 않게, 그림 밖으로 안 나가게
       const c = [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, 6].map(k => t0 - k * 19).filter(y => y > 14 && y < BASE1 - 4);
       ty = put1(cx(i), c.length ? c : [t0], fmtN(v)); }
     bars += '<rect class="fb" x="' + x.toFixed(1) + '" y="' + ry(v).toFixed(1) +
       '" width="' + (step * 0.68).toFixed(1) + '" height="' + h.toFixed(1) + '"/>' +
-      (vrot ? '<text class="vn rev" transform="translate(' + (cx(i) + 6).toFixed(1) + ',' + ty.toFixed(1) +
-        ') rotate(-90)" text-anchor="start" style="font-size:17px;font-weight:800">'
-        : '<text class="vn rev" x="' + cx(i).toFixed(1) +
-      '" y="' + ty.toFixed(1) + '" text-anchor="middle" style="font-size:17px;font-weight:800">') + fmtN(v) + '</text>';
+      '<text class="vn rev" x="' + cx(i).toFixed(1) +
+      '" y="' + ty.toFixed(1) + '" text-anchor="middle" style="font-size:17px;font-weight:800">' + fmtN(v) + '</text>';
   });
   const rAxis = [0, rmax / 2, rmax].map(v =>
     '<line class="fz" x1="' + L + '" y1="' + ry(v).toFixed(1) + '" x2="' + (W - R) +
