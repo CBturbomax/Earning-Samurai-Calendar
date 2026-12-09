@@ -5717,6 +5717,36 @@ def pack_fcst(packed):
     return out
 
 
+def ann_kr(ann, packed):
+    """한국 연간 표 — 직전년도 실적(DART) · 당해 · 차기 · 차차기 컨센서스(data/forecast_kr.json, kr_pack.py · 회원님 12/9).
+    원 단위라 환산이 없다(k=1). PER·PBR·PSR 은 화면이 시총(m)·자본(e)·순이익으로 낸다."""
+    try:
+        stocks = json.loads((HERE / "data" / "forecast_kr.json").read_text(encoding="utf-8")).get("stocks", {})
+    except (ValueError, OSError):
+        return ann
+    keys = {r[9] + ":" + r[1] for r in packed}
+    n = 0
+    for code, r in stocks.items():
+        k = "kr:" + code
+        a = r.get("act") or {}
+        if k not in keys or a.get("rev") is None or not r.get("mcap"):
+            continue
+        est = sorted(r.get("est") or [], key=lambda e: e["fy"])
+        # 컨센서스 순이익은 비지배 포함(당기순이익)이라 직전년도도 같은 잣대(ni_total)로 — 섞으면 PER 이 엇갈린다
+        a_ni = a.get("ni_total") if a.get("ni_total") is not None else a.get("ni")
+        ys = [[f"{a.get('fy', 2025)}-12-31", a.get("rev"), a.get("op"), a_ni, None, 0]]
+        cur = [e for e in est if e["fy"] == a.get("fy", 2025) + 1]
+        if cur:
+            e = cur[0]
+            ys.append([f"{e['fy']}-12-31", e.get("rev"), e.get("op"), e.get("ni"), None, 1])
+        ann[k] = {"y": ys, "n": [None, None], "m": r["mcap"], "e": r.get("equity"), "p": None, "q": [],
+                  "b": [[e["fy"], e.get("rev"), e.get("op"), e.get("ni")] for e in est if e["fy"] > a.get("fy", 2025) + 1],
+                  "k": 1.0, "ts": (r.get("cons_asof") or "")[:10]}
+        n += 1
+    print(f"  한국 연간 표(컨센서스): {n}곳")
+    return ann
+
+
 def ann_fallback(ann, packed, fcst):
     """연간 표 소스(stockanalysis)에 없는 일본 종목 — 우리가 가진 것으로 표를 세운다.
 
@@ -6019,6 +6049,11 @@ def build():
             seg[s] = got
         else:
             tossed.append(s.split(":")[-1])
+    # 한국 사업부 — DART 영업부문 주석을 MCP 로 한 번 받은 것(data/segments_kr.json, kr_pack.py · 회원님 12/9)
+    KR_SEG = _read_stocks("segments_kr.json").get("stocks") or {}
+    for k_, v_ in KR_SEG.items():
+        if k_ in on_screen and (v_.get("seg") or {}).get("pts"):
+            seg[k_] = {"names": v_["seg"]["names"], "pts": v_["seg"]["pts"]}
     # 수집기가 틀리게 잡은 칸을 IR 원문 숫자로 갈아끼운다(data/seg_hand_cells.json — 리크루트 4Q24, 12/9)
     for k_, v_ in (_read_stocks("seg_hand_cells.json").get("stocks") or {}).items():
         g_ = seg.get(k_)
@@ -6057,6 +6092,9 @@ def build():
             got = pack_ord(rec, FIN.get(s_))
             if got:
                 ord_out[s_] = got
+    for k_, v_ in KR_SEG.items():
+        if k_ in on_screen and (v_.get("geo") or {}).get("pts"):
+            geo_out[k_] = {"names": v_["geo"]["names"], "pts": v_["geo"]["pts"], "ax": "지역"}
     by_m = Counter(k.split(":")[0] for k in geo_out)
     by_o = Counter(k.split(":")[0] for k in ord_out)
     print(f"  지역별 매출 {len(geo_out):,}종목 {dict(by_m)} · 수주 {len(ord_out):,}종목 {dict(by_o)}")
@@ -6242,7 +6280,7 @@ def build():
         # 화면에서 안 쓰므로 빼고, 자료 파일에는 그대로 남겨 둔다.
         # 상세창 연간 표. 위의 "fcst"(회사 통기 예상)와 이름이 겹쳐 그걸 덮어쓰고
         # 있었다 — 따로 "ann" 으로 싣는다.
-        "ann": ann_fallback(pack_fcst(packed + nodate), packed + nodate, fcst),
+        "ann": ann_kr(ann_fallback(pack_fcst(packed + nodate), packed + nodate, fcst), packed + nodate),
         # 실적 8-K 가 잡힌 미국 종목 — 나스닥 EPS 를 기다리지 않고 ✓ 를 단다.
         "live": {s: [v["date"], v.get("url", "")] for s, v in LIVE.items() if v.get("acc")},
         # 실시간 서버(Railway) 주소 — realtime/URL. 있으면 화면이 거기서 새 실적을 직접 받는다.
@@ -8944,7 +8982,7 @@ function fcstTable(m, code) {
     : Math.round(capW / 1e8).toLocaleString() + '억 원';
   return '<div class="fcbox">' + (capTxt ? '<div class="fccap"><span class="capbox">시가총액<b>' + capTxt + '</b></span></div>' : '') +
     '<div class="fcwrap"><table class="fctab">' +
-    '<thead><tr><th>단위: 억 원 환산</th>' +
+    '<thead><tr><th>' + (m === 'kr' ? '단위: 억 원' : '단위: 억 원 환산') + '</th>' +
       cols.map((c, i) => '<th class="' + (i === 1 ? 'cur' : i ? 'est' : 'pst') + '"><b>' + c.name + '</b><small>' +
         ym(c.end) + '</small></th>').join('') + '</tr></thead><tbody>' +
     row('매출', c => won(c.rev)) +
@@ -9752,6 +9790,7 @@ document.addEventListener('click', e => {
    도요타는 bil JPY(13,525), 산리오는 mil JPY(55,500) 가 된다. */
 const SCALES = [[1e12, 'tril'], [1e9, 'bil'], [1e6, 'mil'], [1e3, 'k'], [1, '']];
 function unitFor(max, cur) {
+  if (cur === 'KRW') return { div: 1e8, ko: '억 원' };   // 회원님 12/9: 한국 실적은 억 원으로(국내 관행)
   const hit = SCALES.find(([n]) => max / n >= 100) || SCALES[SCALES.length - 1];
   return { div: hit[0], ko: (hit[1] ? hit[1] + ' ' : '') + (cur || 'USD') };
 }
@@ -9821,7 +9860,8 @@ function finChart(f) {
   const rmaxRaw = Math.max(...pts.map(p => p[1]), 1);
   // 막대 숫자는 두~네 자리로 — 5자리(25,908 mil JPY)면 칸이 좁아 겹친다. 10 이상이 되는 가장 큰 단위(25.9 bil JPY).
   const hitU = SCALES.find(([d]) => rmaxRaw / d >= 10) || SCALES[SCALES.length - 1];
-  const U = { div: hitU[0], ko: (hitU[1] ? hitU[1] + ' ' : '') + (f.cur || 'USD') };
+  const U = f.cur === 'KRW' ? { div: 1e8, ko: '억 원' }       // 회원님 12/9: 한국은 억 원
+    : { div: hitU[0], ko: (hitU[1] ? hitU[1] + ' ' : '') + (f.cur || 'USD') };
   const sc = v => v / U.div;
 
   const n = pts.length;
