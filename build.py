@@ -5909,6 +5909,17 @@ def build():
             seg[s] = got
         else:
             tossed.append(s.split(":")[-1])
+    # 수집기가 틀리게 잡은 칸을 IR 원문 숫자로 갈아끼운다(data/seg_hand_cells.json — 리크루트 4Q24, 12/9)
+    for k_, v_ in (_read_stocks("seg_hand_cells.json").get("stocks") or {}).items():
+        g_ = seg.get(k_)
+        if not g_:
+            continue
+        for lab_, cells_ in (v_.get("cells") or {}).items():
+            for row_ in g_["pts"]:
+                if row_[0] == lab_:
+                    for nm_, val_ in cells_.items():
+                        if nm_ in g_["names"]:
+                            row_[g_["names"].index(nm_) + 1] = val_
     print(f"  AI 값을 화면에서 빈 분기에 넣음: {AI_POST[0]:,}칸 · {AI_POST[1]:,}곳")
     print(f"  부문 한 칸만 몇 배로 튄 것(연간·누계가 분기 칸에): 고침 {SEG_FIXED['fixed']:,} · 뺌 {SEG_FIXED['dropped']:,}")
     print(f"  한 부문만 빈 칸을 '총매출 − 나머지 부문'으로 채움: {SEG_RESID[0]:,}칸")
