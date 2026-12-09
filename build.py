@@ -2378,6 +2378,42 @@ SEG = load_seg()
 # 지표도 — 숫자와 YoY 차트 둘 다." 사업부 그림과 **같은 그림·같은 규칙**을 쓴다
 # (총매출과 대 보기 seg_fit, 기준 바뀜 current_basis, 이름 한글 seg_ko).
 # 축을 섞지 않는다는 규칙은 그대로다 — 사업부 그림과 지역 그림이 각자 축 하나씩이다.
+def eu_seg_hand():
+    """data/eu_seg/<코드>.json → {eu:코드: {seg:{names,pts}, geo:{names,pts}}} — 한국 segments_kr.json 과 같은 모양.
+    값은 백만 단위로 적혀 있어 1e6 을 곱한다. 분기(months 3)만 그린다 — 반기 행은 분기 막대와 섞지 않는다."""
+    from scrape_fin_intl import label_of
+    out = {}
+    for p in sorted((HERE / "data" / "eu_seg").glob("*.json")):
+        try:
+            rec = json.loads(p.read_text(encoding="utf-8"))
+        except Exception as e:
+            print(f"  유럽 사업부 파일 못 읽음 {p.name}: {e}")
+            continue
+        one = {}
+        for ax in ("seg", "geo"):
+            g = rec.get(ax) or {}
+            names = g.get("names") or []
+            rows = {}
+            for r in g.get("periods") or []:
+                if r.get("months") != 3 or not r.get("end"):
+                    continue
+                v = r.get("v") or {}
+                rows[label_of(r["end"])] = [(None if v.get(n) is None or v[n] < 0 else round(v[n] * 1e6)) for n in names]
+            keep = [j for j in range(len(names)) if any(x[j] is not None for x in rows.values())]
+            if len(keep) < 2:
+                continue
+            pts = [[lab] + [rows[lab][j] for j in keep]
+                   for lab in sorted(rows, key=lambda l: (int(l[2:]), int(l[0])))]
+            pts = [x for x in pts if any(y is not None for y in x[1:])]
+            if len(pts) >= 2:
+                one[ax] = {"names": [names[j] for j in keep], "pts": pts}
+        if one:
+            out["eu:" + rec.get("code", p.stem)] = one
+    if out:
+        print(f"  유럽 사업부·지역(손으로 모은 것): {len(out):,}곳")
+    return out
+
+
 def _read_stocks(name):
     p = HERE / "data" / name
     if not p.exists():
@@ -6111,6 +6147,7 @@ def build():
             tossed.append(s.split(":")[-1])
     # 한국 사업부 — DART 영업부문 주석을 MCP 로 한 번 받은 것(data/segments_kr.json, kr_pack.py · 회원님 12/9)
     KR_SEG = _read_stocks("segments_kr.json").get("stocks") or {}
+    KR_SEG.update(eu_seg_hand())   # 유럽 — 회사 IR 에서 손으로 모은 사업부·지역(data/eu_seg/<코드>.json · 회원님 12/9)
     for k_, v_ in KR_SEG.items():
         if k_ in on_screen and (v_.get("seg") or {}).get("pts"):
             seg[k_] = {"names": v_["seg"]["names"], "pts": v_["seg"]["pts"]}
