@@ -1,0 +1,358 @@
+{
+ "source": "stockanalysis.com 개요 페이지의 다음 발표일 (scrape_eu.py)",
+ "ts": "2026-12-09T06:36",
+ "companies": {
+  "OR": {
+   "name": "로레알",
+   "en": "L'Oréal",
+   "sector": "화장품·미용",
+   "cur": "EUR",
+   "cap": 247479888443.0
+  },
+  "BEI": {
+   "name": "바이어스도르프",
+   "en": "Beiersdorf",
+   "sector": "화장품·미용",
+   "cur": "EUR",
+   "cap": 17764195055.0
+  },
+  "GALD": {
+   "name": "갈더마",
+   "en": "Galderma",
+   "sector": "화장품·미용",
+   "cur": "USD",
+   "cap": 45192015991.0
+  },
+  "ITP": {
+   "name": "인터파퓸",
+   "en": "Interparfums",
+   "sector": "화장품·미용",
+   "cur": "EUR",
+   "cap": 3222225906.0
+  },
+  "PUIG": {
+   "name": "푸이그",
+   "en": "Puig Brands",
+   "sector": "화장품·미용",
+   "cur": "EUR",
+   "cap": 12854326064.0
+  },
+  "MC": {
+   "name": "LVMH",
+   "en": "LVMH",
+   "sector": "명품·의류",
+   "cur": "EUR",
+   "cap": 194798844695.0
+  },
+  "RMS": {
+   "name": "에르메스",
+   "en": "Hermès",
+   "sector": "명품·의류",
+   "cur": "EUR",
+   "cap": 131660599725.0
+  },
+  "KER": {
+   "name": "케링",
+   "en": "Kering",
+   "sector": "명품·의류",
+   "cur": "EUR",
+   "cap": 21109975308.0
+  },
+  "MONC": {
+   "name": "몽클레르",
+   "en": "Moncler",
+   "sector": "명품·의류",
+   "cur": "EUR",
+   "cap": 10430804113.0
+  },
+  "ITX": {
+   "name": "인디텍스",
+   "en": "Inditex",
+   "sector": "명품·의류",
+   "cur": "EUR",
+   "cap": 185592248732.0
+  },
+  "HM.B": {
+   "name": "H&M",
+   "en": "H&M",
+   "sector": "명품·의류",
+   "cur": "SEK",
+   "cap": 282158928280.0
+  },
+  "ADS": {
+   "name": "아디다스",
+   "en": "adidas",
+   "sector": "명품·의류",
+   "cur": "EUR",
+   "cap": 29413273457.0
+  },
+  "PUM": {
+   "name": "퓨마",
+   "en": "Puma",
+   "sector": "명품·의류",
+   "cur": "EUR",
+   "cap": 3387276904.0
+  },
+  "ASML": {
+   "name": "ASML",
+   "en": "ASML",
+   "sector": "반도체",
+   "cur": "EUR",
+   "cap": 467670355697.0
+  },
+  "ASM": {
+   "name": "ASMI",
+   "en": "ASM International",
+   "sector": "반도체",
+   "cur": "EUR",
+   "cap": 30559186688.0
+  },
+  "BESI": {
+   "name": "BE세미컨덕터",
+   "en": "BE Semiconductor",
+   "sector": "반도체",
+   "cur": "EUR",
+   "cap": 11311066610.0
+  },
+  "IFX": {
+   "name": "인피니언",
+   "en": "Infineon",
+   "sector": "반도체",
+   "cur": "EUR",
+   "cap": 59524494061.0
+  },
+  "STMPA": {
+   "name": "ST마이크로",
+   "en": "STMicroelectronics",
+   "sector": "반도체",
+   "cur": "USD",
+   "cap": 33339314391.0
+  },
+  "ATS": {
+   "name": "AT&S",
+   "en": "AT&S",
+   "sector": "반도체",
+   "cur": "EUR",
+   "cap": 3970470000.0
+  },
+  "ENR": {
+   "name": "지멘스에너지",
+   "en": "Siemens Energy",
+   "sector": "전력기기·전선",
+   "cur": "EUR",
+   "cap": 108183314538.0
+  },
+  "SU": {
+   "name": "슈나이더",
+   "en": "Schneider Electric",
+   "sector": "전력기기·전선",
+   "cur": "EUR",
+   "cap": 133398794040.0
+  },
+  "ABBN": {
+   "name": "ABB",
+   "en": "ABB",
+   "sector": "전력기기·전선",
+   "cur": "USD",
+   "cap": 124964616068.0
+  },
+  "PRY": {
+   "name": "프리즈미안",
+   "en": "Prysmian",
+   "sector": "전력기기·전선",
+   "cur": "EUR",
+   "cap": 30974866038.0
+  },
+  "NEX": {
+   "name": "넥상스",
+   "en": "Nexans",
+   "sector": "전력기기·전선",
+   "cur": "EUR",
+   "cap": 5430542908.0
+  },
+  "NKT": {
+   "name": "NKT",
+   "en": "NKT",
+   "sector": "전력기기·전선",
+   "cur": "EUR",
+   "cap": 40943045466.0
+  },
+  "SIE": {
+   "name": "지멘스",
+   "en": "Siemens",
+   "sector": "전력기기·전선",
+   "cur": "EUR",
+   "cap": 203337814540.0
+  }
+ },
+ "rows": [
+  {
+   "date": "2027-01-25",
+   "code": "MC",
+   "name": "LVMH",
+   "sector": "명품·의류",
+   "upcoming": true,
+   "est": false
+  },
+  {
+   "date": "2027-01-27",
+   "code": "ASML",
+   "name": "ASML",
+   "sector": "반도체",
+   "upcoming": true,
+   "est": false
+  },
+  {
+   "date": "2027-01-28",
+   "code": "ABBN",
+   "name": "ABB",
+   "sector": "전력기기·전선",
+   "upcoming": true,
+   "est": false
+  },
+  {
+   "date": "2027-01-28",
+   "code": "HM.B",
+   "name": "H&M",
+   "sector": "명품·의류",
+   "upcoming": true,
+   "est": false
+  },
+  {
+   "date": "2027-01-28",
+   "code": "STMPA",
+   "name": "STMicroelectronics",
+   "sector": "반도체",
+   "upcoming": true,
+   "est": false
+  },
+  {
+   "date": "2027-02-02",
+   "code": "ATS",
+   "name": "AT&S",
+   "sector": "반도체",
+   "upcoming": true,
+   "est": false
+  },
+  {
+   "date": "2027-02-10",
+   "code": "KER",
+   "name": "Kering",
+   "sector": "명품·의류",
+   "upcoming": true,
+   "est": false
+  },
+  {
+   "date": "2027-02-11",
+   "code": "OR",
+   "name": "L'Oréal",
+   "sector": "화장품·미용",
+   "upcoming": true,
+   "est": false
+  },
+  {
+   "date": "2027-02-12",
+   "code": "RMS",
+   "name": "Hermès",
+   "sector": "명품·의류",
+   "upcoming": true,
+   "est": false
+  },
+  {
+   "date": "2027-02-18",
+   "code": "MONC",
+   "name": "Moncler",
+   "sector": "명품·의류",
+   "upcoming": true,
+   "est": false
+  },
+  {
+   "date": "2027-02-18",
+   "code": "PUIG",
+   "name": "Puig Brands",
+   "sector": "화장품·미용",
+   "upcoming": true,
+   "est": false
+  },
+  {
+   "date": "2027-02-18",
+   "code": "SU",
+   "name": "Schneider Electric",
+   "sector": "전력기기·전선",
+   "upcoming": true,
+   "est": false
+  },
+  {
+   "date": "2027-02-23",
+   "code": "ASM",
+   "name": "ASM International",
+   "sector": "반도체",
+   "upcoming": true,
+   "est": false
+  },
+  {
+   "date": "2027-02-24",
+   "code": "ITP",
+   "name": "Interparfums",
+   "sector": "화장품·미용",
+   "upcoming": true,
+   "est": false
+  },
+  {
+   "date": "2027-02-24",
+   "code": "NEX",
+   "name": "Nexans",
+   "sector": "전력기기·전선",
+   "upcoming": true,
+   "est": false
+  },
+  {
+   "date": "2027-02-24",
+   "code": "PUM",
+   "name": "Puma",
+   "sector": "명품·의류",
+   "upcoming": true,
+   "est": false
+  },
+  {
+   "date": "2027-02-25",
+   "code": "BESI",
+   "name": "BE Semiconductor",
+   "sector": "반도체",
+   "upcoming": true,
+   "est": false
+  },
+  {
+   "date": "2027-02-25",
+   "code": "GALD",
+   "name": "Galderma",
+   "sector": "화장품·미용",
+   "upcoming": true,
+   "est": false
+  },
+  {
+   "date": "2027-03-01",
+   "code": "BEI",
+   "name": "Beiersdorf",
+   "sector": "화장품·미용",
+   "upcoming": true,
+   "est": false
+  },
+  {
+   "date": "2027-03-03",
+   "code": "ADS",
+   "name": "adidas",
+   "sector": "명품·의류",
+   "upcoming": true,
+   "est": false
+  },
+  {
+   "date": "2027-03-04",
+   "code": "PRY",
+   "name": "Prysmian",
+   "sector": "전력기기·전선",
+   "upcoming": true,
+   "est": false
+  }
+ ]
+}
