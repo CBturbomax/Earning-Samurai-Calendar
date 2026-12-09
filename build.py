@@ -9985,15 +9985,15 @@ function finChart(f) {
       '" x2="' + (cx(i) - step / 2).toFixed(1) + '" y2="' + (H - 2) + '" style="stroke:rgba(255,255,255,.22);stroke-width:1"/>' : '';
     const t = rot
       ? '<text class="fx' + (i === n - 1 ? ' now' : '') + '" transform="translate(' + (cx(i) + 4).toFixed(1) + ',' + (y0 + 8) +
-        ') rotate(-90)" text-anchor="end" style="font-size:16px">' + p[0] + '</text>'
+        ') rotate(-90)" text-anchor="end" style="font-size:15px">' + p[0] + '</text>'
       : '<text class="fx' + (i === n - 1 ? ' now' : '') + '" x="' + cx(i).toFixed(1) + '" y="' + (y0 + 20) +
-        '" text-anchor="middle" style="font-size:16px">' + p[0] + '</text>';
+        '" text-anchor="middle" style="font-size:15px">' + p[0] + '</text>';
     return sep + t;
   }).join('');
   // 숫자가 칸보다 넓으면 한 칸 걸러 한 줄 위로 — 옆 숫자와 붙지 않게
-  const wide = txt => String(txt).length * 17 * 0.6 > step * 0.96;
+  const wide = txt => String(txt).length * 16 * 0.6 > step * 0.96;
   // 숫자 자리 잡기 — 이미 놓인 숫자와 겹치면 한 층씩 비켜 놓는다(회원님 12/9: 키워도 뭉개지거나 겹치지 않게)
-  const tw = t => { t = String(t); const k = t.replace(/[,.]/g, '').length; return (k * 0.64 + (t.length - k) * 0.32) * 17; };
+  const tw = t => { t = String(t); const k = t.replace(/[,.]/g, '').length; return (k * 0.64 + (t.length - k) * 0.32) * 16; };
   const placer = () => {
     const box = [];                                   // [x0, x1, y0, y1]
     const lap = r => box.reduce((a, b) => a + Math.max(0, Math.min(r[1], b[1]) - Math.max(r[0], b[0])) *
@@ -10058,13 +10058,13 @@ function finChart(f) {
     bars += '<rect class="fb" x="' + x.toFixed(1) + '" y="' + ry(v).toFixed(1) +
       '" width="' + (step * 0.68).toFixed(1) + '" height="' + h.toFixed(1) + '"/>' +
       '<text class="vn rev" x="' + cx(i).toFixed(1) +
-      '" y="' + ty.toFixed(1) + '" text-anchor="middle" style="font-size:17px;font-weight:800">' + fmtN(v) + '</text>';
+      '" y="' + ty.toFixed(1) + '" text-anchor="middle" style="font-size:16px;font-weight:800">' + fmtN(v) + '</text>';
   });
   const rAxis = [0, rmax / 2, rmax].map(v =>
     '<line class="fz" x1="' + L + '" y1="' + ry(v).toFixed(1) + '" x2="' + (W - R) +
     '" y2="' + ry(v).toFixed(1) + '"/>' +
     '<text class="fx" x="' + (L - 8) + '" y="' + (ry(v) + 5).toFixed(1) +
-    '" text-anchor="end" style="font-size:16px">' + fmtN(v) + '</text>').join('');
+    '" text-anchor="end" style="font-size:15px">' + fmtN(v) + '</text>').join('');
 
   // 영업이익률 — 오른쪽 축. 값 언저리로 좁게 잡아야 등락이 보인다.
   let opmSvg = '', opmAxis = '';
@@ -10075,9 +10075,9 @@ function finChart(f) {
       '"/>' + opm.map(o =>
       '<circle class="dot opm" cx="' + cx(o[0]).toFixed(1) + '" cy="' + oy(o[1]).toFixed(1) + '" r="3.5"/>' +
       '<text class="vn opm" x="' + cx(o[0]).toFixed(1) + '" y="' + opmTy[o[0]].toFixed(1) +
-      '" text-anchor="middle" style="font-size:17px;font-weight:800">' + pcN(o[1]) + '</text>').join('');
+      '" text-anchor="middle" style="font-size:16px;font-weight:800">' + pcN(o[1]) + '</text>').join('');
     opmAxis = [lo, (lo + hi) / 2, hi].map(v =>
-      '<text class="fx opm" x="' + (W - R + 8) + '" y="' + (oy(v) + 5).toFixed(1) + '" style="font-size:16px">' +
+      '<text class="fx opm" x="' + (W - R + 8) + '" y="' + (oy(v) + 5).toFixed(1) + '" style="font-size:15px">' +
       pcN(v) + '</text>').join('');
   }
 
@@ -10098,7 +10098,7 @@ function finChart(f) {
       '<line class="' + (v === 0 ? 'fzero' : 'fz') + '" x1="' + L + '" y1="' + gy(v).toFixed(1) +
       '" x2="' + (W - R) + '" y2="' + gy(v).toFixed(1) + '"/>' +
       '<text class="fx" x="' + (L - 8) + '" y="' + (gy(v) + 5).toFixed(1) +
-      '" text-anchor="end" style="font-size:16px">' + pcN(v) + '</text>').join('');
+      '" text-anchor="end" style="font-size:15px">' + pcN(v) + '</text>').join('');
     yoySvg = '<div class="finhead sub">매출 성장률 <span class="dim">(YoY)</span></div>' +
       '<div class="finbox"><svg viewBox="0 0 ' + W + ' ' + H2 + '" class="finsvg">' + axis +
       '<path class="fl yoy" d="' +
@@ -10106,7 +10106,7 @@ function finChart(f) {
       '" style="stroke-width:2.6"/>' + have.map(o =>
         '<circle class="dot yoy" cx="' + cx(o[0]).toFixed(1) + '" cy="' + gy(o[1]).toFixed(1) + '" r="3.8"/>' +
         '<text class="vn yoy" x="' + cx(o[0]).toFixed(1) + '" y="' + yTy(o).toFixed(1) +
-        '" text-anchor="middle" style="font-size:17px;font-weight:800' + (o[1] < 0 ? ';fill:#5fb3ff' : '') + '">' + pcN(o[1]) + '</text>').join('') +
+        '" text-anchor="middle" style="font-size:16px;font-weight:800' + (o[1] < 0 ? ';fill:#5fb3ff' : '') + '">' + pcN(o[1]) + '</text>').join('') +
       xlab(H2) + '</svg></div>';
   }
 
