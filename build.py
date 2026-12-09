@@ -9010,7 +9010,7 @@ function surpChart(key, f) {
   rows = rows.filter(r => r[0] >= '2017-10').slice(-36);
   if (rows.length < 2) return '';
   const lab = p => { const y = +p.slice(0, 4), m = +p.slice(5, 7); return Math.ceil(m / 3) + 'Q' + String(y % 100).padStart(2, '0'); };
-  const n = rows.length, W = Math.max(880, n * 30), L = 58, R = 30, H = 230, T = 30, B = 56;
+  const n = rows.length, W = Math.max(820, n * 28), L = 58, R = 30, H = 230, T = 30, B = 56;
   const step = (W - L - R) / n, cx = i => L + step * (i + 0.5);
   const vals = rows.map(r => r[1]);
   const cap = Math.max(5, Math.min(50, Math.max(...vals.map(Math.abs))));       // ±50% 넘는 칸은 끝에 붙이고 숫자는 그대로
@@ -9021,7 +9021,7 @@ function surpChart(key, f) {
     const v = r[1], up = v >= 0, c = up ? '#ff5b5b' : '#4ea3ff', x = cx(i), yy = y(v), bw = Math.min(step * 0.62, 22);
     s += '<rect x="' + (x - bw / 2).toFixed(1) + '" y="' + Math.min(yy, mid).toFixed(1) + '" width="' + bw.toFixed(1) +
       '" height="' + Math.max(1, Math.abs(yy - mid)).toFixed(1) + '" style="fill:' + c + '"/>' +
-      '<text class="vn" x="' + x.toFixed(1) + '" y="' + (up ? yy - 6 : yy + 15).toFixed(1) + '" text-anchor="middle" style="font-size:14px;font-weight:800;fill:' +
+      '<text class="vn" x="' + x.toFixed(1) + '" y="' + (up ? yy - 6 : yy + 15).toFixed(1) + '" text-anchor="middle" style="font-size:16px;font-weight:800;fill:' +
       c + '">' + (up ? '+' : '') + (Math.abs(v) >= 10 ? v.toFixed(0) : v.toFixed(1)) + '</text>';
     const q = lab(r[0]);
     if (i > 0 && /^1Q/.test(q)) s += '<line x1="' + (x - step / 2).toFixed(1) + '" y1="' + (H - B + 3) + '" x2="' + (x - step / 2).toFixed(1) + '" y2="' + (H - 2) + '" style="stroke:rgba(255,255,255,.22)"/>';
@@ -9469,7 +9469,7 @@ function tgGuideQ(q, title, f, key) {
     const raw = cs.flatMap(c => [c.fc[k], c.act ? c.act[k] : null]).filter(v => v != null);
     const U = unitFor(Math.max(...raw.map(Math.abs)), 'JPY');
     const n = cs.length * 2;
-    const W = Math.max(880, n * 30), L = 58, R = 20, B = 40, T = 40, H = 360, BASE = H - B;
+    const W = Math.max(820, n * 28), L = 58, R = 20, B = 40, T = 40, H = 360, BASE = H - B;
     const step = (W - L - R) / n, cx = i => L + step * i + step / 2;
     const mx = niceMax(Math.max(...raw.map(v => v / U.div), 1));
     const y = v => BASE - (BASE - T) * Math.max(v, 0) / mx;
@@ -9487,7 +9487,7 @@ function tgGuideQ(q, title, f, key) {
         if (wide(fmtN(v)) && j) ty -= 15;
         s += '<rect x="' + (cx(i) - step * 0.36).toFixed(1) + '" y="' + y(v).toFixed(1) + '" width="' + (step * 0.72).toFixed(1) +
           '" height="' + Math.max(BASE - y(v), 1).toFixed(1) + '" style="fill:' + fill + '"/>' +
-          '<text class="vn rev" x="' + cx(i).toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="middle" style="font-size:15px;font-weight:800' +
+          '<text class="vn rev" x="' + cx(i).toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="middle" style="font-size:16px;font-weight:800' +
           (hot ? ';fill:#FFCB05' : '') + '">' + fmtN(v) + '</text>';
       });
       const x0 = cx(ci * 2) - step / 2;
@@ -9552,7 +9552,7 @@ function tgGuide(gh, title, mkt, key) {
     if (raw.filter((v, i) => v != null && cols[i].s !== '실제').length < 2) return '';   // 실제만 있는 칸은 안 그린다
     const U = k === 2 && mkt === 'us' ? { div: 1, ko: 'USD/주' }
             : unitFor(Math.max(...raw.filter(v => v != null).map(Math.abs)), mkt === 'jp' ? 'JPY' : 'USD');
-    const W = Math.max(880, n * 30), L = 58, R = 20, B = 80, T = 40, H = 400, BASE = H - B;
+    const W = Math.max(820, n * 28), L = 58, R = 20, B = 80, T = 40, H = 400, BASE = H - B;
     const step = (W - L - R) / n, cx = i => L + step * i + step / 2;
     const vals = raw.map(v => v == null ? null : v / U.div);
     const mx = niceMax(Math.max(...vals.filter(v => v != null), 1));
@@ -9583,7 +9583,7 @@ function tgGuide(gh, title, mkt, key) {
       if (wide(fmtN(v)) && i % 2) ty -= 15;
       s += '<rect x="' + (cx(i) - step * 0.34).toFixed(1) + '" y="' + y(v).toFixed(1) + '" width="' + (step * 0.68).toFixed(1) +
         '" height="' + Math.max(BASE - y(v), 1).toFixed(1) + '" style="fill:' + fill + '"/>' +
-        '<text class="vn rev" x="' + cx(i).toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="middle" style="font-size:15px;font-weight:800' +
+        '<text class="vn rev" x="' + cx(i).toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="middle" style="font-size:16px;font-weight:800' +
         (now ? ';fill:#FFCB05' : '') + '">' + fmtN(v) + '</text>';
     });
     Object.keys(grp).forEach(f => {
@@ -9788,7 +9788,7 @@ function segLines(names, pts, vis, opt) {
   // 생김새는 finChart 와 똑같이(회원님 11/02): 칸 30px · 좁으면 분기 이름을 세워 쓰고 · 글씨 13px 굵게 · 해마다 칸막이.
   const n = pts.length;
   const FS = opt.fs || 16, AX = opt.ax || 15;   // 실적 비교는 글씨를 키운다(회원님 12/9) — 다른 곳은 그대로 13px
-  const W = opt.W || Math.max(880, n * 30), L = 58, R = 52, T = opt.pct ? 36 : 46, H = opt.H || 420;   // opt.W: 실적 비교의 작은 그림(폭 고정)
+  const W = opt.W || Math.max(820, n * 28), L = 58, R = 52, T = opt.pct ? 36 : 46, H = opt.H || 420;   // opt.W: 실적 비교의 작은 그림(폭 고정)
   const step = (W - L - R) / n, rot = step < 40, B = rot ? 58 : 44, BASE = H - B;
   const cx = i => L + step * i + step / 2;
   const all = [];
@@ -10016,24 +10016,6 @@ function finChart(f) {
   }).join('');
   // 숫자가 칸보다 넓으면 한 칸 걸러 한 줄 위로 — 옆 숫자와 붙지 않게
   const wide = txt => String(txt).length * 16 * 0.6 > step * 0.96;
-  // 숫자 자리 잡기 — 이미 놓인 숫자와 겹치면 한 층씩 비켜 놓는다(회원님 12/9: 키워도 뭉개지거나 겹치지 않게)
-  const tw = t => { t = String(t); const k = t.replace(/[,.]/g, '').length; return (k * 0.64 + (t.length - k) * 0.32) * 16; };
-  const placer = () => {
-    const box = [];                                   // [x0, x1, y0, y1]
-    const lap = r => box.reduce((a, b) => a + Math.max(0, Math.min(r[1], b[1]) - Math.max(r[0], b[0])) *
-      Math.max(0, Math.min(r[3], b[3]) - Math.max(r[2], b[2])), 0);
-    const put = (x, ys, t) => {
-      const w = tw(t) / 2 + 2;   // 글자 테두리(paint-order)만큼 여유
-      const rr = y => [x - w, x + w, y - 15, y + 4];
-      // 안 겹치는 첫 자리 — 없으면 가장 덜 겹치는 자리(멀리 떠서 어느 막대 숫자인지 헷갈리는 것보다 낫다)
-      let y = ys.find(y => !lap(rr(y)));
-      if (y === undefined) y = ys.reduce((m, y, k) => { const c = lap(rr(y)) + k * 40; return c < m[0] ? [c, y] : m; }, [Infinity, ys[0]])[1];
-      box.push(rr(y));
-      return y;
-    };
-    return put;
-  };
-  const put1 = placer();
 
   /* ── (1) 매출 + 영업이익률 ───────────────────────────────── */
   const H1 = 420, T1 = 46, BASE1 = H1 - B;
@@ -10065,7 +10047,7 @@ function finChart(f) {
   const opmTy = {};
   if (oy) opm.forEach(o => {
     const y = oy(o[1]), a = o[0] % 2 ? [y + 21, y - 10] : [y - 10, y + 21];
-    opmTy[o[0]] = put1(cx(o[0]), a.concat([y - 30, y + 41]), pcN(o[1]));
+    opmTy[o[0]] = a[0];
   });
 
   let bars = '';
@@ -10076,9 +10058,7 @@ function finChart(f) {
     // 무엇 위에 놓이든 읽히게 한다(paint-order).
     const oyy = opmAt[i];
     let ty = (oyy != null && Math.abs(oyy - ry(v)) < 22) ? ry(v) - 19 : ry(v) - 6;
-    { const t0 = ty;   // 위로 한 칸, 막대 안으로 한 칸 번갈아 — 막대에서 너무 멀어지지 않게, 그림 밖으로 안 나가게
-      const c = [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, 6].map(k => t0 - k * 19).filter(y => y > 14 && y < BASE1 - 4);
-      ty = put1(cx(i), c.length ? c : [t0], fmtN(v)); }
+    if (wide(fmtN(v)) && i % 2) ty -= 17;   // 칸보다 넓으면 한 칸 걸러 한 줄 위로만(회원님 12/9: 겹침 피하려 뒤죽박죽 만들지 말 것)
     bars += '<rect class="fb" x="' + x.toFixed(1) + '" y="' + ry(v).toFixed(1) +
       '" width="' + (step * 0.68).toFixed(1) + '" height="' + h.toFixed(1) + '"/>' +
       '<text class="vn rev" x="' + cx(i).toFixed(1) +
@@ -10113,9 +10093,8 @@ function finChart(f) {
     const vs = have.map(o => o[1]);
     const M = yoyMap(vs, vs.slice(-12)), lo = M.lo, hi = Infinity;
     const gy = v => BASE2 - (BASE2 - T2) * M.pos(v);
-    const put2 = placer();
     const yTy = o => { const y = gy(o[1]), dn = (o[1] < 0 && o[1] >= lo) || o[1] > hi;
-      return put2(cx(o[0]), dn ? [y + 21, y - 10, y + 41, y - 30] : [y - 10, y + 21, y - 30, y + 41], pcN(o[1])); };
+      return dn ? y + 21 : y - 10; };
     const ticks = M.ticks;
     const axis = M.breaks.map(v => '<line x1="' + L + '" y1="' + gy(v).toFixed(1) + '" x2="' + (W - R) + '" y2="' + gy(v).toFixed(1) +
       '" style="stroke:rgba(255,255,255,.35);stroke-dasharray:4 4"/>').join('') + ticks.map(v =>
