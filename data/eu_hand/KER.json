@@ -1,0 +1,345 @@
+{
+ "code": "KER",
+ "cur": "EUR",
+ "unit": "million",
+ "basis": "영업이익 = Recurring operating income (회사 정의). 순이익 = Net income attributable to the Group (Group share, 중단영업 포함 합계)",
+ "periods": [
+  {
+   "end": "2018-03-31",
+   "months": 3,
+   "rev": 3106.2,
+   "op": null,
+   "ni": null,
+   "src": "FY2019 results release (revenue for Q1–Q4 table)"
+  },
+  {
+   "end": "2018-06-30",
+   "months": 3,
+   "rev": 3325.7,
+   "op": null,
+   "ni": null,
+   "src": "FY2019 results release (revenue for Q1–Q4 table)"
+  },
+  {
+   "end": "2018-06-30",
+   "months": 6,
+   "rev": 6431.9,
+   "op": 1797.7,
+   "ni": 2344.9,
+   "src": "H1 2019 results release (H1 2018 restated IFRS 16; Puma = discontinued)"
+  },
+  {
+   "end": "2018-09-30",
+   "months": 3,
+   "rev": 3402.0,
+   "op": null,
+   "ni": null,
+   "src": "FY2019 results release (revenue for Q1–Q4 table)"
+  },
+  {
+   "end": "2018-12-31",
+   "months": 3,
+   "rev": 3831.3,
+   "op": null,
+   "ni": null,
+   "src": "FY2019 results release (revenue for Q1–Q4 table)"
+  },
+  {
+   "end": "2018-12-31",
+   "months": 6,
+   "rev": 7233.3,
+   "op": 2197.2,
+   "ni": 1343.1,
+   "src": "H2 = FY2018 restated IFRS16 (FY2019 release) − H1 2018 restated"
+  },
+  {
+   "end": "2019-03-31",
+   "months": 3,
+   "rev": 3785.3,
+   "op": null,
+   "ni": null,
+   "src": "FY2019 results release (revenue for Q1–Q4 table)"
+  },
+  {
+   "end": "2019-06-30",
+   "months": 3,
+   "rev": 3853.1,
+   "op": null,
+   "ni": null,
+   "src": "FY2019 results release (revenue for Q1–Q4 table)"
+  },
+  {
+   "end": "2019-06-30",
+   "months": 6,
+   "rev": 7638.4,
+   "op": 2252.7,
+   "ni": 579.7,
+   "src": "H1 2019 results release"
+  },
+  {
+   "end": "2019-09-30",
+   "months": 3,
+   "rev": 3884.6,
+   "op": null,
+   "ni": null,
+   "src": "FY2019 results release (revenue for Q1–Q4 table)"
+  },
+  {
+   "end": "2019-12-31",
+   "months": 3,
+   "rev": 4360.5,
+   "op": null,
+   "ni": null,
+   "src": "FY2019 results release (revenue for Q1–Q4 table)"
+  },
+  {
+   "end": "2019-12-31",
+   "months": 6,
+   "rev": 8245.1,
+   "op": 2525.6,
+   "ni": 1728.9,
+   "src": "H2 = FY2019 release − H1 2019"
+  },
+  {
+   "end": "2020-03-31",
+   "months": 3,
+   "rev": 3203.2,
+   "op": null,
+   "ni": null,
+   "src": "FY2021 results release (revenue for Q1–Q4 table)"
+  },
+  {
+   "end": "2020-06-30",
+   "months": 3,
+   "rev": 2175.1,
+   "op": null,
+   "ni": null,
+   "src": "FY2021 results release (revenue for Q1–Q4 table)"
+  },
+  {
+   "end": "2020-06-30",
+   "months": 6,
+   "rev": 5378.3,
+   "op": 952.4,
+   "ni": 272.6,
+   "src": "2020 First-Half Report"
+  },
+  {
+   "end": "2020-09-30",
+   "months": 3,
+   "rev": 3717.7,
+   "op": null,
+   "ni": null,
+   "src": "FY2021 results release (revenue for Q1–Q4 table)"
+  },
+  {
+   "end": "2020-12-31",
+   "months": 3,
+   "rev": 4004.2,
+   "op": null,
+   "ni": null,
+   "src": "FY2021 results release (revenue for Q1–Q4 table)"
+  },
+  {
+   "end": "2020-12-31",
+   "months": 6,
+   "rev": 7721.9,
+   "op": 2182.8,
+   "ni": 1877.8,
+   "src": "H2 = FY2020 (FY2021 release) − H1 2020"
+  },
+  {
+   "end": "2021-03-31",
+   "months": 3,
+   "rev": 3890.0,
+   "op": null,
+   "ni": null,
+   "src": "FY2021 results release (revenue for Q1–Q4 table)"
+  },
+  {
+   "end": "2021-06-30",
+   "months": 3,
+   "rev": 4157.2,
+   "op": null,
+   "ni": null,
+   "src": "FY2021 results release (revenue for Q1–Q4 table)"
+  },
+  {
+   "end": "2021-06-30",
+   "months": 6,
+   "rev": 8047.2,
+   "op": 2237.0,
+   "ni": 1479.0,
+   "src": "H1 2021 results release"
+  },
+  {
+   "end": "2021-09-30",
+   "months": 3,
+   "rev": 4187.8,
+   "op": null,
+   "ni": null,
+   "src": "FY2021 results release (revenue for Q1–Q4 table)"
+  },
+  {
+   "end": "2021-12-31",
+   "months": 3,
+   "rev": 5410.2,
+   "op": null,
+   "ni": null,
+   "src": "FY2021 results release (revenue for Q1–Q4 table)"
+  },
+  {
+   "end": "2022-03-31",
+   "months": 3,
+   "rev": 4956,
+   "op": null,
+   "ni": null,
+   "src": "FY2023 results release (revenue for Q1–Q4 table)"
+  },
+  {
+   "end": "2022-06-30",
+   "months": 3,
+   "rev": 4974,
+   "op": null,
+   "ni": null,
+   "src": "FY2023 results release (revenue for Q1–Q4 table)"
+  },
+  {
+   "end": "2022-09-30",
+   "months": 3,
+   "rev": 5137,
+   "op": null,
+   "ni": null,
+   "src": "FY2023 results release (revenue for Q1–Q4 table)"
+  },
+  {
+   "end": "2022-12-31",
+   "months": 3,
+   "rev": 5284,
+   "op": null,
+   "ni": null,
+   "src": "FY2023 results release (revenue for Q1–Q4 table)"
+  },
+  {
+   "end": "2023-03-31",
+   "months": 3,
+   "rev": 5077,
+   "op": null,
+   "ni": null,
+   "src": "FY2023 results release (revenue for Q1–Q4 table)"
+  },
+  {
+   "end": "2023-06-30",
+   "months": 3,
+   "rev": 5058,
+   "op": null,
+   "ni": null,
+   "src": "FY2023 results release (revenue for Q1–Q4 table)"
+  },
+  {
+   "end": "2023-09-30",
+   "months": 3,
+   "rev": 4464,
+   "op": null,
+   "ni": null,
+   "src": "FY2023 results release (revenue for Q1–Q4 table)"
+  },
+  {
+   "end": "2023-12-31",
+   "months": 3,
+   "rev": 4967,
+   "op": null,
+   "ni": null,
+   "src": "FY2023 results release (revenue for Q1–Q4 table)"
+  },
+  {
+   "end": "2024-03-31",
+   "months": 3,
+   "rev": 4438,
+   "op": null,
+   "ni": null,
+   "src": "FY2025 results release (Q1–Q4 table, Kering Beauté excluded/IFRS 5)"
+  },
+  {
+   "end": "2024-06-30",
+   "months": 3,
+   "rev": 4443,
+   "op": null,
+   "ni": null,
+   "src": "FY2025 results release (Q1–Q4 table, Kering Beauté excluded/IFRS 5)"
+  },
+  {
+   "end": "2024-09-30",
+   "months": 3,
+   "rev": 3698,
+   "op": null,
+   "ni": null,
+   "src": "FY2025 results release (Q1–Q4 table, Kering Beauté excluded/IFRS 5)"
+  },
+  {
+   "end": "2024-12-31",
+   "months": 3,
+   "rev": 4295,
+   "op": null,
+   "ni": null,
+   "src": "FY2025 results release (Q1–Q4 table, Kering Beauté excluded/IFRS 5)"
+  },
+  {
+   "end": "2025-03-31",
+   "months": 3,
+   "rev": 3813,
+   "op": null,
+   "ni": null,
+   "src": "FY2025 results release (Q1–Q4 table, Kering Beauté excluded/IFRS 5)"
+  },
+  {
+   "end": "2025-06-30",
+   "months": 3,
+   "rev": 3626,
+   "op": null,
+   "ni": null,
+   "src": "FY2025 results release (Q1–Q4 table, Kering Beauté excluded/IFRS 5)"
+  },
+  {
+   "end": "2025-09-30",
+   "months": 3,
+   "rev": 3331,
+   "op": null,
+   "ni": null,
+   "src": "FY2025 results release (Q1–Q4 table, Kering Beauté excluded/IFRS 5)"
+  },
+  {
+   "end": "2025-12-31",
+   "months": 3,
+   "rev": 3905,
+   "op": null,
+   "ni": null,
+   "src": "FY2025 results release (Q1–Q4 table, Kering Beauté excluded/IFRS 5)"
+  },
+  {
+   "end": "2026-03-31",
+   "months": 3,
+   "rev": 3568,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2026 revenue release"
+  },
+  {
+   "end": "2026-06-30",
+   "months": 3,
+   "rev": 3652,
+   "op": null,
+   "ni": null,
+   "src": "H1 2026 results release (Q2 revenue)"
+  },
+  {
+   "end": "2026-09-30",
+   "months": 3,
+   "rev": 3345,
+   "op": null,
+   "ni": null,
+   "src": "Q3 2026 revenue release (9M 10,565)"
+  }
+ ],
+ "note": "분기 매출은 연간 발표의 'Revenue for the first, second, third and fourth quarters' 표(계속영업 기준). 2018 은 Puma 를 중단영업으로 뺀 값. 2024·2025 분기는 FY2025 발표의 재작성값(Kering Beauté 중단영업, IFRS 5) — 2024 재작성 합 16,874. 2022·2023 은 재작성 없음(Beauté 포함, 서로 기준이 다름). 2018 손익은 IFRS 16 소급 재작성값(ROI 3,994.9 / NI 3,688.0; 원래 3,943.8 / 3,714.9). H1 2018 순이익 2,344.9 는 Puma 분배 차익(중단영업) 포함 — 계속영업 귀속 순이익은 FY2018 2,630.6(IAS17 기준), FY2019 2,166.9. H1 2019 순이익 579.7 은 이탈리아 세무 합의 일회성 세금 포함. H2 행은 FY − H1. 주의: 이미 있는 2Q24 행(rev 9,018)은 Beauté 포함 원래값이라 위 재작성 분기(H1 2024 = 8,881)와 기준이 다르다. 2H24·2H25 반기 행은 이미 있는 구간에도 없다(이번 범위 밖, 채우지 않음). 2026 Q3 3,345 는 보도 인용(9M 10,565 − H1 7,220 = 3,345 검산)."
+}

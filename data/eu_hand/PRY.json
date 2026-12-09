@@ -1,0 +1,145 @@
+{
+ "code": "PRY",
+ "cur": "EUR",
+ "unit": "million",
+ "basis": "매출 = Sales (Revenues). 영업이익 = Operating income (법정 손익계산서 EBIT, Adjusted EBITDA 아님 — 2018~2021 모든 분기에 Operating income 공시 있음). 순이익 = Net profit attributable to owners of the parent (Group share).",
+ "periods": [
+  {
+   "end": "2018-03-31",
+   "months": 3,
+   "rev": 1879,
+   "op": 57,
+   "ni": 28,
+   "src": "Q1 2019 results presentation (Q1 2018 reported column) / H1 2019 press release (H1 2018 restated: op 158, NI 80, less Q2 2018)"
+  },
+  {
+   "end": "2018-06-30",
+   "months": 3,
+   "rev": 2485,
+   "op": 101,
+   "ni": 52,
+   "src": "H1 2019 press release, Consolidated income statement - 2Q results (2Q 2018 restated for GC PPA)"
+  },
+  {
+   "end": "2018-09-30",
+   "months": 3,
+   "rev": 2929,
+   "op": 158,
+   "ni": 98,
+   "src": "9M 2019 press release, Consolidated income statement - 3Q results (3Q 2018 restated)"
+  },
+  {
+   "end": "2018-12-31",
+   "months": 3,
+   "rev": 2811,
+   "op": -101,
+   "ni": -120,
+   "src": "FY 2019 press release: FY 2018 restated (sales 10104, op 215, NI 58) minus 9M 2018 restated (7293/316/178)"
+  },
+  {
+   "end": "2019-03-31",
+   "months": 3,
+   "rev": 2771,
+   "op": 160,
+   "ni": 88,
+   "src": "Q1 2019 results presentation P&L; = H1 2019 (5849/335/190) minus 2Q 2019"
+  },
+  {
+   "end": "2019-06-30",
+   "months": 3,
+   "rev": 3078,
+   "op": 175,
+   "ni": 102,
+   "src": "H1 2020 press release, 2Q results table (2Q 2019 comparative)"
+  },
+  {
+   "end": "2019-09-30",
+   "months": 3,
+   "rev": 2786,
+   "op": 144,
+   "ni": 81,
+   "src": "9M 2020 press release, 3Q results table (3Q 2019 comparative)"
+  },
+  {
+   "end": "2019-12-31",
+   "months": 3,
+   "rev": 2884,
+   "op": 90,
+   "ni": 21,
+   "src": "FY 2020 release/presentation: FY 2019 (11519/569/292) minus 9M 2019 (8635/479/271)"
+  },
+  {
+   "end": "2020-03-31",
+   "months": 3,
+   "rev": 2587,
+   "op": 58,
+   "ni": 23,
+   "src": "Q1 2021 press release, Consolidated highlights (3 months 2020 comparative)"
+  },
+  {
+   "end": "2020-06-30",
+   "months": 3,
+   "rev": 2398,
+   "op": 115,
+   "ni": 55,
+   "src": "H1 2020 press release, 2Q results table"
+  },
+  {
+   "end": "2020-09-30",
+   "months": 3,
+   "rev": 2503,
+   "op": 121,
+   "ni": 62,
+   "src": "9M 2021 press release, 3Q results table (3Q 2020 comparative)"
+  },
+  {
+   "end": "2020-12-31",
+   "months": 3,
+   "rev": 2528,
+   "op": 59,
+   "ni": 38,
+   "src": "H1 2021 half-year report: FY 2020 (10016/353/178) minus 9M 2020 (7488/294/140, 9M 2021 press release)"
+  },
+  {
+   "end": "2021-03-31",
+   "months": 3,
+   "rev": 2810,
+   "op": 123,
+   "ni": 76,
+   "src": "Q1 2022 press release, Consolidated income statement (3 months 2021 comparative)"
+  },
+  {
+   "end": "2021-06-30",
+   "months": 3,
+   "rev": 3224,
+   "op": 155,
+   "ni": 86,
+   "src": "H1 2022 half-year report: H1 2021 (6034/278/162) minus Q1 2021"
+  },
+  {
+   "end": "2021-09-30",
+   "months": 3,
+   "rev": 3260,
+   "op": 170,
+   "ni": 93,
+   "src": "9M 2021 press release, 3Q results table"
+  },
+  {
+   "end": "2021-12-31",
+   "months": 3,
+   "rev": 3442,
+   "op": 124,
+   "ni": 53,
+   "src": "H1 2022 half-year report: FY 2021 (12736/572/308) minus 9M 2021 (9294/448/255)"
+  },
+  {
+   "end": "2025-09-30",
+   "months": 3,
+   "rev": 5030,
+   "op": 809,
+   "ni": 595,
+   "src": "3Q26 press release & presentation (Q3 2025 revenues 5030; 9M 2025 restated EBIT 1550, group NP 1019) minus 2Q26 presentation 1H 2025 restated (EBIT 741, group NP 424)"
+  }
+ ],
+ "note": "2Q·3Q 는 회사 보도자료의 분기 손익표(2Q/3Q results) 값을 그대로, 1Q 는 1분기 보도자료, 4Q 는 연간 − 9개월(회사 표에 4Q 표가 없어서) 계산값. 2018 은 General Cable(2018-06-06 인수) 포함 reported 기준이고 PPA 확정으로 재작성된 값(FY18 영업이익 215·순이익 58). 2019 부터 IFRS16 적용(2018 재작성 안 됨). 검산: 2018 합 10104/215/58, 2019 11519/569/292, 2020 10016/353/178, 2021 12736/572/308 — 연간과 정확히 일치. 2019·2020·2021 1Q~3Q 는 1Q/H1/9M 누계와도 맞음. 3Q25 는 이미 있는 구간에서 빠진 분기: 회사가 2026년에 재작성한 9M25·1H25 로 계산(원 발표 기준이면 EBIT 811·순이익 596). 4Q21 은 겹치는 검산용(사이트 SA 4Q21 매출 3497 은 회사 Sales 3442 와 다름 — SA 쪽이 기타수익 등 포함으로 보임). 참고: SA 'opi' 는 회사 Operating income 과 다르다(예 1Q22 SA 197 vs 회사 209)."
+}

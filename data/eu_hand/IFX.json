@@ -1,0 +1,153 @@
+{
+ "code": "IFX",
+ "cur": "EUR",
+ "unit": "million",
+ "basis": "IFRS 연결손익계산서(분기 보도자료 'Consolidated Statement of Operations/Profit or Loss'). 영업이익 = Operating income / Operating profit (IFRS, Segment Result 아님). 순이익 = Net income attributable to shareholders and hybrid capital investors of Infineon (회사 표의 귀속 줄, 중단영업 포함).",
+ "periods": [
+  {
+   "end": "2017-12-31",
+   "months": 3,
+   "rev": 1775,
+   "op": 248,
+   "ni": 205,
+   "src": "Q1 FY19 press release (INFXX201902-33e), prior-year column"
+  },
+  {
+   "end": "2018-03-31",
+   "months": 3,
+   "rev": 1836,
+   "op": 532,
+   "ni": 457,
+   "src": "Half-Year Financial Report 31 Mar 2019, prior-year 3-month column"
+  },
+  {
+   "end": "2018-06-30",
+   "months": 3,
+   "rev": 1941,
+   "op": 319,
+   "ni": 271,
+   "src": "Q3 FY19 press release, prior-year column"
+  },
+  {
+   "end": "2018-09-30",
+   "months": 3,
+   "rev": 2047,
+   "op": 370,
+   "ni": 141,
+   "src": "Q1 FY19 press release (INFXX201902-33e), prior-quarter column"
+  },
+  {
+   "end": "2018-12-31",
+   "months": 3,
+   "rev": 1970,
+   "op": 327,
+   "ni": 254,
+   "src": "Q1 FY20 press release (INFXX202002-025e), prior-year column"
+  },
+  {
+   "end": "2019-03-31",
+   "months": 3,
+   "rev": 1983,
+   "op": 305,
+   "ni": 231,
+   "src": "Q3 FY19 press release, prior-quarter column"
+  },
+  {
+   "end": "2019-06-30",
+   "months": 3,
+   "rev": 2015,
+   "op": 283,
+   "ni": 224,
+   "src": "Q3 FY20 press release (INFXX202008.085e), prior-year column"
+  },
+  {
+   "end": "2019-09-30",
+   "months": 3,
+   "rev": 2062,
+   "op": 246,
+   "ni": 161,
+   "src": "Q1 FY20 press release (INFXX202002-025e), prior-quarter column"
+  },
+  {
+   "end": "2019-12-31",
+   "months": 3,
+   "rev": 1916,
+   "op": 266,
+   "ni": 210,
+   "src": "Q1 FY21 press release (INFXX202101.035e), prior-year column"
+  },
+  {
+   "end": "2020-03-31",
+   "months": 3,
+   "rev": 1986,
+   "op": 226,
+   "ni": 178,
+   "src": "Q3 FY20 press release (INFXX202008.085e), prior-quarter column"
+  },
+  {
+   "end": "2020-06-30",
+   "months": 3,
+   "rev": 2174,
+   "op": -93,
+   "ni": -128,
+   "src": "Q3 FY21 press release (INFXX202108.089e), prior-year column"
+  },
+  {
+   "end": "2020-09-30",
+   "months": 3,
+   "rev": 2490,
+   "op": 182,
+   "ni": 109,
+   "src": "Q1 FY21 press release (INFXX202101.035e), prior-quarter column (op from text)"
+  },
+  {
+   "end": "2020-12-31",
+   "months": 3,
+   "rev": 2631,
+   "op": 332,
+   "ni": 256,
+   "src": "Q1 FY22 press release (INFXX202202.046e), prior-year column"
+  },
+  {
+   "end": "2021-03-31",
+   "months": 3,
+   "rev": 2700,
+   "op": 314,
+   "ni": 203,
+   "src": "Q3 FY21 press release (INFXX202108.089e), prior-quarter column"
+  },
+  {
+   "end": "2021-06-30",
+   "months": 3,
+   "rev": 2722,
+   "op": 347,
+   "ni": 245,
+   "src": "Q3 FY21 press release (INFXX202108.089e)"
+  },
+  {
+   "end": "2021-09-30",
+   "months": 3,
+   "rev": 3007,
+   "op": 478,
+   "ni": 464,
+   "src": "Q1 FY22 press release (INFXX202202.046e), prior-quarter column"
+  },
+  {
+   "end": "2025-03-31",
+   "months": 3,
+   "rev": 3591,
+   "op": 318,
+   "ni": 232,
+   "src": "Q3 FY25 press release (INFXX202508-130e), prior-quarter column"
+  },
+  {
+   "end": "2026-03-31",
+   "months": 3,
+   "rev": 3812,
+   "op": 458,
+   "ni": 301,
+   "src": "Q3 FY26 press release (infpr202608-125e), prior-quarter column"
+  }
+ ],
+ "note": "출처 파일은 irpages2.eqs.com/download/companies/infineon/Quarterly Reports/DE0006231004-Qn-YYYY-EQ-E-00.pdf (파일 이름 YYYY 는 회계연도-1). 각 분기는 가장 나중에 나온 보도자료 열을 썼다. 검산: FY18 매출 합 7,599 = 연간 7,599, 영업이익 1,469, 순이익 1,074(연간 1,075 — 반올림); FY19 8,030 vs 8,029, OI 1,161, NI 870; FY20 8,566 vs 8,567, OI 581, NI 369; FY21 11,060, OI 1,471, NI 1,168. 주의: 기존 사이트(stockanalysis) 순이익은 하이브리드 자본 몫을 뺀 값이라 회사 표보다 분기당 약 €6~7M 작다(예: Jun24 회사 403 vs 기존 396). 2026-03-31 매출 3,812 + 1Q 3,662 = 7,474 vs 반기 7,475(반올림). 2020-09-30 영업이익 182 는 Q1 FY21 보도자료 본문('rose from €182 million to €332 million')."
+}

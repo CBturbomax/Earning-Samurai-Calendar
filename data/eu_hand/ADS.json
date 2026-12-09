@@ -1,0 +1,129 @@
+{
+ "code": "ADS",
+ "cur": "EUR",
+ "unit": "million",
+ "basis": "매출 = Net sales, 영업이익 = Operating profit (2020~ 계속영업 = 리복 제외 재작성). 순이익 = Net income attributable to shareholders (중단영업 리복 손익 포함 — 이미 있는 4Q21~ 값(201)과 같은 정의)",
+ "periods": [
+  {
+   "end": "2018-03-31",
+   "months": 3,
+   "rev": 5548,
+   "op": 746,
+   "ni": 540,
+   "src": "adidas Q1 2019 results release (prior-year col; Reebok 포함)"
+  },
+  {
+   "end": "2018-06-30",
+   "months": 3,
+   "rev": 5261,
+   "op": 592,
+   "ni": 396,
+   "src": "adidas Q2 2019 results release, German (prior-year col; Reebok 포함)"
+  },
+  {
+   "end": "2018-09-30",
+   "months": 3,
+   "rev": 5873,
+   "op": 901,
+   "ni": 658,
+   "src": "adidas Q3 2019 results release (prior-year col; Reebok 포함)"
+  },
+  {
+   "end": "2018-12-31",
+   "months": 3,
+   "rev": 5234,
+   "op": 129,
+   "ni": 108,
+   "src": "adidas FY2019 results release (Q4 2018 col; Reebok 포함)"
+  },
+  {
+   "end": "2019-03-31",
+   "months": 3,
+   "rev": 5883,
+   "op": 875,
+   "ni": 632,
+   "src": "adidas Fact Sheet 9M 2020 (2019 col; Reebok 포함)"
+  },
+  {
+   "end": "2019-06-30",
+   "months": 3,
+   "rev": 5509,
+   "op": 643,
+   "ni": 531,
+   "src": "adidas Fact Sheet 9M 2020 (2019 col; Reebok 포함)"
+  },
+  {
+   "end": "2019-09-30",
+   "months": 3,
+   "rev": 6410,
+   "op": 897,
+   "ni": 646,
+   "src": "adidas Fact Sheet 9M 2020 (2019 col; Reebok 포함)"
+  },
+  {
+   "end": "2019-12-31",
+   "months": 3,
+   "rev": 5838,
+   "op": 245,
+   "ni": 167,
+   "src": "adidas Fact Sheet 9M 2020 / FY2019 release (Reebok 포함)"
+  },
+  {
+   "end": "2020-03-31",
+   "months": 3,
+   "rev": 4381,
+   "op": 48,
+   "ni": 31,
+   "src": "adidas Fact Sheet Q1 2021 (2020 restated, continuing ops excl. Reebok)"
+  },
+  {
+   "end": "2020-06-30",
+   "months": 3,
+   "rev": 3352,
+   "op": -263,
+   "ni": -295,
+   "src": "adidas Fact Sheet Q1 2021 (2020 restated, continuing ops excl. Reebok)"
+  },
+  {
+   "end": "2020-09-30",
+   "months": 3,
+   "rev": 5561,
+   "op": 735,
+   "ni": 545,
+   "src": "adidas Fact Sheet Q1 2021 (2020 restated, continuing ops excl. Reebok)"
+  },
+  {
+   "end": "2020-12-31",
+   "months": 3,
+   "rev": 5142,
+   "op": 225,
+   "ni": 151,
+   "src": "adidas Fact Sheet Q1 2021 (2020 restated, continuing ops excl. Reebok) / FY2021 financial supplement"
+  },
+  {
+   "end": "2021-03-31",
+   "months": 3,
+   "rev": 5268,
+   "op": 704,
+   "ni": 558,
+   "src": "adidas Fact Sheet Q1 2021 (continuing ops)"
+  },
+  {
+   "end": "2021-06-30",
+   "months": 3,
+   "rev": 5077,
+   "op": 543,
+   "ni": 397,
+   "src": "adidas Financial Supplement Q2 2021 (continuing ops)"
+  },
+  {
+   "end": "2021-09-30",
+   "months": 3,
+   "rev": 5752,
+   "op": 672,
+   "ni": 960,
+   "src": "adidas Financial Supplement 9M 2021 (continuing ops)"
+  }
+ ],
+ "note": "2020·2021 분기는 리복 중단영업 분류(IFRS5) 재작성 값 — 2020 네 분기 합 매출 18,436(연간 18,435)·영업 745(746)·순 432 일치, 2021 네 분기(4Q21 5,137 포함) 매출 21,234 일치. 2018·2019 는 회사가 분기별 계속영업 재작성치를 낸 적이 없어 당시 발표(리복 포함) 값을 썼다 → 2019→2020 사이 리복 매출(분기 약 4~5억 유로)만큼 기준이 끊긴다. 2018 합 21,916(21,915)·2,368·1,702 / 2019 23,640·2,660·1,976 일치. 3Q21 순이익 960 은 리복 매각 관련 중단영업 이익 504 포함. 2019 부터 IFRS16(2018 재작성 없음)."
+}

@@ -1,0 +1,137 @@
+{
+ "code": "BESI",
+ "cur": "EUR",
+ "unit": "million",
+ "basis": "매출 = Revenue. 영업이익 = Operating income (as reported). 순이익 = Net income (보고값; 소수주주 몫 미미)",
+ "periods": [
+  {
+   "end": "2018-03-31",
+   "months": 3,
+   "rev": 154.9,
+   "op": 48.6,
+   "ni": 37.1,
+   "src": "Besi Q4-19 & FY2019 results press release (2020-02-20), Supplemental Information"
+  },
+  {
+   "end": "2018-06-30",
+   "months": 3,
+   "rev": 161.1,
+   "op": 59.3,
+   "ni": 47.2,
+   "src": "Besi Q4-19 & FY2019 results press release (2020-02-20), Supplemental Information"
+  },
+  {
+   "end": "2018-09-30",
+   "months": 3,
+   "rev": 116.7,
+   "op": 38.6,
+   "ni": 29.3,
+   "src": "Besi Q4-19 & FY2019 results press release (2020-02-20), Supplemental Information"
+  },
+  {
+   "end": "2018-12-31",
+   "months": 3,
+   "rev": 92.5,
+   "op": 26.3,
+   "ni": 22.7,
+   "src": "Besi Q4-19 & FY2019 results press release (2020-02-20), Supplemental Information"
+  },
+  {
+   "end": "2019-03-31",
+   "months": 3,
+   "rev": 81.4,
+   "op": 14.7,
+   "ni": 9.5,
+   "src": "Besi Q4-19 & FY2019 results press release (2020-02-20), Supplemental Information"
+  },
+  {
+   "end": "2019-06-30",
+   "months": 3,
+   "rev": 92.7,
+   "op": 25.1,
+   "ni": 18.9,
+   "src": "Besi Q4-19 & FY2019 results press release (2020-02-20), Supplemental Information"
+  },
+  {
+   "end": "2019-09-30",
+   "months": 3,
+   "rev": 89.7,
+   "op": 25.3,
+   "ni": 19.2,
+   "src": "Besi Q4-19 & FY2019 results press release (2020-02-20), Supplemental Information"
+  },
+  {
+   "end": "2019-12-31",
+   "months": 3,
+   "rev": 92.4,
+   "op": 26.8,
+   "ni": 33.7,
+   "src": "Besi Q4-19 & FY2019 results press release (2020-02-20), Supplemental Information"
+  },
+  {
+   "end": "2020-03-31",
+   "months": 3,
+   "rev": 91.3,
+   "op": 18.8,
+   "ni": 13.9,
+   "src": "Besi Q4-21 & FY2021 results press release (2022-02-18), Supplemental Information"
+  },
+  {
+   "end": "2020-06-30",
+   "months": 3,
+   "rev": 124.3,
+   "op": 48.4,
+   "ni": 39.8,
+   "src": "Besi Q4-21 & FY2021 results press release (2022-02-18), Supplemental Information"
+  },
+  {
+   "end": "2020-09-30",
+   "months": 3,
+   "rev": 108.3,
+   "op": 42.0,
+   "ni": 34.0,
+   "src": "Besi Q4-21 & FY2021 results press release (2022-02-18), Supplemental Information"
+  },
+  {
+   "end": "2020-12-31",
+   "months": 3,
+   "rev": 109.7,
+   "op": 40.7,
+   "ni": 44.6,
+   "src": "Besi Q4-21 & FY2021 results press release (2022-02-18), Supplemental Information"
+  },
+  {
+   "end": "2021-03-31",
+   "months": 3,
+   "rev": 143.2,
+   "op": 48.4,
+   "ni": 37.6,
+   "src": "Besi Q4-21 & FY2021 results press release (2022-02-18), Supplemental Information"
+  },
+  {
+   "end": "2021-06-30",
+   "months": 3,
+   "rev": 226.1,
+   "op": 106.7,
+   "ni": 93.5,
+   "src": "Besi Q4-21 & FY2021 results press release (2022-02-18), Supplemental Information"
+  },
+  {
+   "end": "2021-09-30",
+   "months": 3,
+   "rev": 208.3,
+   "op": 95.4,
+   "ni": 84.2,
+   "src": "Besi Q4-21 & FY2021 results press release (2022-02-18), Supplemental Information"
+  },
+  {
+   "end": "2021-12-31",
+   "months": 3,
+   "rev": 171.7,
+   "op": 67.2,
+   "ni": 67.1,
+   "src": "Besi Q4-21 & FY2021 results press release (2022-02-18), Supplemental Information"
+  }
+ ],
+ "note": "Besi 실적 보도자료 'Supplemental Information' 8분기 표 원문. 4Q21 은 이미 있는 구간과 겹침(검산용). 네 분기 합: 2018 매출 525.2·영업 172.8(연간 172.7, 반올림)·순 136.3 / 2019 356.2·91.9·81.3 / 2020 433.6·149.9·132.3 / 2021 749.3·317.7·282.4 — 연간 발표치와 일치. 4Q19 순이익 33.7 은 이연세 이익 11.6 포함."
+}

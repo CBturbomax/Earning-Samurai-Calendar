@@ -1,0 +1,129 @@
+{
+ "code": "ASM",
+ "cur": "EUR",
+ "unit": "million",
+ "basis": "매출 = Net sales/Revenue (IFRS). 영업이익 = Operating result. 순이익 = Net earnings (IFRS, 전액 지배주주; ASMPT 지분법 이익·환산손익 포함 — normalized 아님)",
+ "periods": [
+  {
+   "end": "2018-03-31",
+   "months": 3,
+   "rev": 159.0,
+   "op": 11.8,
+   "ni": 15.0,
+   "src": "ASMI Q1 2019 quarterly report, Financial highlights (Q1 2018 column)"
+  },
+  {
+   "end": "2018-06-30",
+   "months": 3,
+   "rev": 208.7,
+   "op": 38.3,
+   "ni": 59.4,
+   "src": "ASMI Q2 2019 quarterly report, Financial highlights (Q2 2018 column)"
+  },
+  {
+   "end": "2018-09-30",
+   "months": 3,
+   "rev": 195.7,
+   "op": 28.0,
+   "ni": 39.1,
+   "src": "ASMI Q3 2019 quarterly report, Financial highlights (Q3 2018 column)"
+  },
+  {
+   "end": "2018-12-31",
+   "months": 3,
+   "rev": 254.7,
+   "op": 46.2,
+   "ni": 43.7,
+   "src": "ASMI Q4 2019 quarterly report, Financial highlights (Q4 2018 column)"
+  },
+  {
+   "end": "2019-03-31",
+   "months": 3,
+   "rev": 248.8,
+   "op": 47.0,
+   "ni": 49.4,
+   "src": "ASMI Q1 2020 quarterly report, Financial highlights (Q1 2019 column)"
+  },
+  {
+   "end": "2019-06-30",
+   "months": 3,
+   "rev": 363.3,
+   "op": 150.2,
+   "ni": 121.6,
+   "src": "ASMI Q2 2020 quarterly report, Financial highlights (Q2 2019 column)"
+  },
+  {
+   "end": "2019-09-30",
+   "months": 3,
+   "rev": 271.2,
+   "op": 50.6,
+   "ni": 53.5,
+   "src": "ASMI Q3 2020 quarterly report, Financial highlights (Q3 2019 column)"
+  },
+  {
+   "end": "2019-12-31",
+   "months": 3,
+   "rev": 400.6,
+   "op": 130.9,
+   "ni": 104.5,
+   "src": "ASMI Q4 2020 quarterly report, Financial highlights (Q4 2019 column)"
+  },
+  {
+   "end": "2020-03-31",
+   "months": 3,
+   "rev": 325.1,
+   "op": 78.1,
+   "ni": 74.1,
+   "src": "ASMI Q1 2021 quarterly report, Financial highlights (Q1 2020 column)"
+  },
+  {
+   "end": "2020-06-30",
+   "months": 3,
+   "rev": 341.8,
+   "op": 87.6,
+   "ni": 74.1,
+   "src": "ASMI Q2 2020 quarterly report, Financial highlights (Q2 2020 column)"
+  },
+  {
+   "end": "2020-09-30",
+   "months": 3,
+   "rev": 314.6,
+   "op": 83.9,
+   "ni": 58.1,
+   "src": "ASMI Q3 2021 quarterly report, Financial highlights (Q3 2020 column)"
+  },
+  {
+   "end": "2020-12-31",
+   "months": 3,
+   "rev": 346.6,
+   "op": 77.5,
+   "ni": 79.1,
+   "src": "ASMI Q1 2021 quarterly report, Financial highlights (Q4 2020 column)"
+  },
+  {
+   "end": "2021-03-31",
+   "months": 3,
+   "rev": 394.0,
+   "op": 124.5,
+   "ni": 122.5,
+   "src": "ASMI Q1 2021 quarterly report, Financial highlights (Q1 2021 column)"
+  },
+  {
+   "end": "2021-06-30",
+   "months": 3,
+   "rev": 411.7,
+   "op": 118.4,
+   "ni": 108.4,
+   "src": "ASMI Q3 2021 quarterly report, Financial highlights (Q2 2021 column)"
+  },
+  {
+   "end": "2021-09-30",
+   "months": 3,
+   "rev": 432.9,
+   "op": 117.3,
+   "ni": 128.9,
+   "src": "ASMI Q3 2021 quarterly report, Financial highlights (Q3 2021 column)"
+  }
+ ],
+ "note": "ASMI 분기 보도자료 'Financial highlights' 표. 2018·2019 분기는 다음 해 같은 분기 보도자료의 전년 비교 열(나중 값)을 썼다 — 당해 발표치와 다른 곳은 보지 못함. 2019 2Q 는 특허 소송 합의 €103m(매출·영업), 4Q 는 중재 합의 €56m 포함(회사 보고값 그대로). 네 분기 합: 2018 매출 818.1·영업 124.3·순 157.2 / 2019 1283.9·378.7·329.0 / 2020 1328.1·327.1·285.4 — 연간 매출 일치. 2018 순이익에는 ASMPT 지분 관련 결과 포함(계속영업 구분 없음)."
+}

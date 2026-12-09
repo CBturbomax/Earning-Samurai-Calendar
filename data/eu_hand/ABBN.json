@@ -1,0 +1,145 @@
+{
+ "code": "ABBN",
+ "cur": "USD",
+ "unit": "million",
+ "basis": "US GAAP. 매출 = Total revenues. 영업이익 = Income from operations (US GAAP, Operational EBITA 아님). 순이익 = Net income attributable to ABB (중단영업 포함 총액). | 영업이익은 비움: stockanalysis 의 최근 구간과 정의가 달라 이어 붙이면 이익률 추세가 틀어진다",
+ "periods": [
+  {
+   "end": "2018-03-31",
+   "months": 3,
+   "rev": 6441,
+   "op": null,
+   "ni": 572,
+   "src": "Q1 2019 financial information (6-K 2019-04-17, restated comparatives)"
+  },
+  {
+   "end": "2018-06-30",
+   "months": 3,
+   "rev": 6731,
+   "op": null,
+   "ni": 681,
+   "src": "Q2 2019 financial information (6-K 2019-07-25, restated comparatives)"
+  },
+  {
+   "end": "2018-09-30",
+   "months": 3,
+   "rev": 7095,
+   "op": null,
+   "ni": 603,
+   "src": "Q3 2019 financial information (6-K 2019-10-23, restated comparatives)"
+  },
+  {
+   "end": "2018-12-31",
+   "months": 3,
+   "rev": 7395,
+   "op": null,
+   "ni": 317,
+   "src": "Q4 2019 financial information (6-K 2020-02-06)"
+  },
+  {
+   "end": "2019-03-31",
+   "months": 3,
+   "rev": 6847,
+   "op": null,
+   "ni": 535,
+   "src": "Q1 2020 financial information (6-K 2020-04-28)"
+  },
+  {
+   "end": "2019-06-30",
+   "months": 3,
+   "rev": 7171,
+   "op": null,
+   "ni": 64,
+   "src": "Q2 2020 financial information (6-K 2020-07-22)"
+  },
+  {
+   "end": "2019-09-30",
+   "months": 3,
+   "rev": 6892,
+   "op": null,
+   "ni": 515,
+   "src": "Q3 2020 financial information (6-K 2020-10-23)"
+  },
+  {
+   "end": "2019-12-31",
+   "months": 3,
+   "rev": 7068,
+   "op": null,
+   "ni": 325,
+   "src": "Q4 2020 financial information (6-K 2021-02-04)"
+  },
+  {
+   "end": "2020-03-31",
+   "months": 3,
+   "rev": 6216,
+   "op": null,
+   "ni": 376,
+   "src": "Q1 2020 financial information (6-K 2020-04-28)"
+  },
+  {
+   "end": "2020-06-30",
+   "months": 3,
+   "rev": 6154,
+   "op": null,
+   "ni": 319,
+   "src": "Q2 2020 financial information (6-K 2020-07-22)"
+  },
+  {
+   "end": "2020-09-30",
+   "months": 3,
+   "rev": 6582,
+   "op": null,
+   "ni": 4530,
+   "src": "Q3 2020 financial information (6-K 2020-10-23)"
+  },
+  {
+   "end": "2020-12-31",
+   "months": 3,
+   "rev": 7182,
+   "op": null,
+   "ni": -79,
+   "src": "Q4 2020 financial information (6-K 2021-02-04)"
+  },
+  {
+   "end": "2021-03-31",
+   "months": 3,
+   "rev": 6901,
+   "op": null,
+   "ni": 502,
+   "src": "Q1 2022 financial information (6-K 2022-04-21, comparative)"
+  },
+  {
+   "end": "2021-06-30",
+   "months": 3,
+   "rev": 7449,
+   "op": null,
+   "ni": 752,
+   "src": "Q2 2022 financial information (6-K 2022-07-21, comparative)"
+  },
+  {
+   "end": "2021-09-30",
+   "months": 3,
+   "rev": 7028,
+   "op": null,
+   "ni": 652,
+   "src": "Q3 2022 financial information (6-K 2022-10-20, comparative)"
+  },
+  {
+   "end": "2021-12-31",
+   "months": 3,
+   "rev": 7567,
+   "op": null,
+   "ni": 2640,
+   "src": "Q4 2022 financial information (6-K 2023-02-02, comparative)"
+  },
+  {
+   "end": "2024-12-31",
+   "months": 3,
+   "rev": 8590,
+   "op": null,
+   "ni": 987,
+   "src": "ABB Q4 2024 financial information (library.e.abb.com)"
+  }
+ ],
+ "note": "2018 4개 분기는 Power Grids 중단영업 재작성값(2019년 같은 분기 6-K 비교열). 2019·2020 분기는 이듬해 같은 분기 6-K 비교열(Power Grids 이미 중단영업), 2021 분기는 2022년 6-K 비교열(원 발표와 같음 — Turbocharging 은 재작성되지 않음). 검산: 2018 매출 27662·영업이익 2226·순이익 2173, 2019 27978/1938/1439, 2020 26134/1593/5146, 2021 28945/5718/4546, 2024 매출 32850 — 네 분기 합이 연간과 정확히 일치. 4Q24 는 이미 있는 구간에서 빠진 분기. 3Q20 순이익 4530 은 Power Grids 매각이익 포함, 4Q21 영업이익 2975 는 Mechanical Power Transmission 매각이익 포함. 참고: 사이트의 stockanalysis 'opi'(예 4Q21 897)는 Income from operations 와 다르다(매각이익 등 제외한 자체 계산). 또 SA 의 2025년 이후 매출(1Q25 7382 등)은 Robotics 중단영업 재작성값으로 보여 2024 이전과 기준이 다를 수 있다."
+}

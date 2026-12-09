@@ -1,0 +1,129 @@
+{
+ "code": "PUM",
+ "cur": "EUR",
+ "unit": "million",
+ "basis": "매출 = Sales. 영업이익 = Operating result (EBIT). 순이익 = Net earnings (지배주주 귀속; 소수주주 몫 차감 후)",
+ "periods": [
+  {
+   "end": "2018-03-31",
+   "months": 3,
+   "rev": 1131.1,
+   "op": 112.2,
+   "ni": 67.4,
+   "src": "PUMA Quarterly Statement Q1 2019 (prior-year col)"
+  },
+  {
+   "end": "2018-06-30",
+   "months": 3,
+   "rev": 1049.2,
+   "op": 57.6,
+   "ni": 31.1,
+   "src": "PUMA Q2 2019 results press release (prior-year col)"
+  },
+  {
+   "end": "2018-09-30",
+   "months": 3,
+   "rev": 1241.7,
+   "op": 129.9,
+   "ni": 77.5,
+   "src": "PUMA Quarterly Statement Q3 2019 (prior-year col)"
+  },
+  {
+   "end": "2018-12-31",
+   "months": 3,
+   "rev": 1226.4,
+   "op": 37.6,
+   "ni": 11.5,
+   "src": "PUMA Q4/FY2019 press release (prior-year col)"
+  },
+  {
+   "end": "2019-03-31",
+   "months": 3,
+   "rev": 1319.3,
+   "op": 142.5,
+   "ni": 94.4,
+   "src": "PUMA Quarterly Statement Q1 2020 (prior-year col) = Q1 2019 statement"
+  },
+  {
+   "end": "2019-06-30",
+   "months": 3,
+   "rev": 1226.8,
+   "op": 80.3,
+   "ni": 49.7,
+   "src": "PUMA Q2 2019 results press release"
+  },
+  {
+   "end": "2019-09-30",
+   "months": 3,
+   "rev": 1477.6,
+   "op": 162.2,
+   "ni": 100.5,
+   "src": "PUMA Quarterly Statement Q3 2019"
+  },
+  {
+   "end": "2019-12-31",
+   "months": 3,
+   "rev": 1478.6,
+   "op": 55.2,
+   "ni": 17.8,
+   "src": "PUMA Q4/FY2019 press release"
+  },
+  {
+   "end": "2020-03-31",
+   "months": 3,
+   "rev": 1299.8,
+   "op": 71.2,
+   "ni": 36.2,
+   "src": "PUMA Quarterly Statement Q1 2021 (prior-year col)"
+  },
+  {
+   "end": "2020-06-30",
+   "months": 3,
+   "rev": 831.1,
+   "op": -114.8,
+   "ni": -95.6,
+   "src": "PUMA Q2 2021 press release (prior-year col)"
+  },
+  {
+   "end": "2020-09-30",
+   "months": 3,
+   "rev": 1583.4,
+   "op": 189.5,
+   "ni": 113.6,
+   "src": "PUMA Quarterly Statement Q3 2021 (prior-year col)"
+  },
+  {
+   "end": "2020-12-31",
+   "months": 3,
+   "rev": 1520.1,
+   "op": 63.3,
+   "ni": 24.7,
+   "src": "PUMA Q4/FY2021 press release (prior-year col)"
+  },
+  {
+   "end": "2021-03-31",
+   "months": 3,
+   "rev": 1548.8,
+   "op": 154.3,
+   "ni": 109.2,
+   "src": "PUMA Quarterly Statement Q1 2021"
+  },
+  {
+   "end": "2021-06-30",
+   "months": 3,
+   "rev": 1589.1,
+   "op": 108.9,
+   "ni": 48.7,
+   "src": "PUMA Q2 2021 press release"
+  },
+  {
+   "end": "2021-09-30",
+   "months": 3,
+   "rev": 1900.4,
+   "op": 228.9,
+   "ni": 143.8,
+   "src": "PUMA Quarterly Statement Q3 2021"
+  }
+ ],
+ "note": "PUMA 분기 보고서 손익계산서 원문. 2018·2020 은 다음 해 같은 분기 보고서의 전년 비교 열. 네 분기 합: 2018 매출 4648.4(연간 4648.3)·EBIT 337.3(337.4)·순 187.5(187.4) — 반올림 차 / 2019 5502.3·440.2·262.4 / 2020 5234.4·209.2·78.9 — 연간 일치. 2019 부터 IFRS16(2018 재작성 없음)."
+}

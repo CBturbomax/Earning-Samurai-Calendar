@@ -1,0 +1,345 @@
+{
+ "code": "MC",
+ "cur": "EUR",
+ "unit": "million",
+ "basis": "영업이익 = Profit from recurring operations (회사 정의). 순이익 = Group share of net profit",
+ "periods": [
+  {
+   "end": "2018-03-31",
+   "months": 3,
+   "rev": 10854,
+   "op": null,
+   "ni": null,
+   "src": "FY2019 results release (annex: revenue by quarter)"
+  },
+  {
+   "end": "2018-06-30",
+   "months": 3,
+   "rev": 10896,
+   "op": null,
+   "ni": null,
+   "src": "FY2019 results release (annex: revenue by quarter)"
+  },
+  {
+   "end": "2018-06-30",
+   "months": 6,
+   "rev": 21750,
+   "op": 4648,
+   "ni": 3004,
+   "src": "H1 2018 results release"
+  },
+  {
+   "end": "2018-09-30",
+   "months": 3,
+   "rev": 11379,
+   "op": null,
+   "ni": null,
+   "src": "FY2019 results release (annex: revenue by quarter)"
+  },
+  {
+   "end": "2018-12-31",
+   "months": 3,
+   "rev": 13697,
+   "op": null,
+   "ni": null,
+   "src": "FY2019 results release (annex: revenue by quarter)"
+  },
+  {
+   "end": "2018-12-31",
+   "months": 6,
+   "rev": 25076,
+   "op": 5355,
+   "ni": 3350,
+   "src": "H2 = FY2018 (FY2019 release) - H1 2018"
+  },
+  {
+   "end": "2019-03-31",
+   "months": 3,
+   "rev": 12538,
+   "op": null,
+   "ni": null,
+   "src": "FY2019 results release (annex: revenue by quarter)"
+  },
+  {
+   "end": "2019-06-30",
+   "months": 3,
+   "rev": 12544,
+   "op": null,
+   "ni": null,
+   "src": "FY2019 results release (annex: revenue by quarter)"
+  },
+  {
+   "end": "2019-06-30",
+   "months": 6,
+   "rev": 25082,
+   "op": 5295,
+   "ni": 3268,
+   "src": "H1 2019 results release"
+  },
+  {
+   "end": "2019-09-30",
+   "months": 3,
+   "rev": 13316,
+   "op": null,
+   "ni": null,
+   "src": "FY2019 results release (annex: revenue by quarter)"
+  },
+  {
+   "end": "2019-12-31",
+   "months": 3,
+   "rev": 15272,
+   "op": null,
+   "ni": null,
+   "src": "FY2019 results release (annex: revenue by quarter)"
+  },
+  {
+   "end": "2019-12-31",
+   "months": 6,
+   "rev": 28588,
+   "op": 6209,
+   "ni": 3903,
+   "src": "H2 = FY2019 release - H1 2019"
+  },
+  {
+   "end": "2020-03-31",
+   "months": 3,
+   "rev": 10596,
+   "op": null,
+   "ni": null,
+   "src": "FY2021 results release (annex: revenue by quarter)"
+  },
+  {
+   "end": "2020-06-30",
+   "months": 3,
+   "rev": 7797,
+   "op": null,
+   "ni": null,
+   "src": "FY2021 results release (annex: revenue by quarter)"
+  },
+  {
+   "end": "2020-06-30",
+   "months": 6,
+   "rev": 18393,
+   "op": 1671,
+   "ni": 522,
+   "src": "H1 2021 results release (H1 2020 comparative)"
+  },
+  {
+   "end": "2020-09-30",
+   "months": 3,
+   "rev": 11955,
+   "op": null,
+   "ni": null,
+   "src": "FY2021 results release (annex: revenue by quarter)"
+  },
+  {
+   "end": "2020-12-31",
+   "months": 3,
+   "rev": 14303,
+   "op": null,
+   "ni": null,
+   "src": "FY2021 results release (annex: revenue by quarter)"
+  },
+  {
+   "end": "2020-12-31",
+   "months": 6,
+   "rev": 26258,
+   "op": 6634,
+   "ni": 4180,
+   "src": "H2 = FY2020 (FY2021 release) - H1 2020"
+  },
+  {
+   "end": "2021-03-31",
+   "months": 3,
+   "rev": 13959,
+   "op": null,
+   "ni": null,
+   "src": "FY2021 results release (annex: revenue by quarter)"
+  },
+  {
+   "end": "2021-06-30",
+   "months": 3,
+   "rev": 14706,
+   "op": null,
+   "ni": null,
+   "src": "FY2021 results release (annex: revenue by quarter)"
+  },
+  {
+   "end": "2021-06-30",
+   "months": 6,
+   "rev": 28665,
+   "op": 7632,
+   "ni": 5289,
+   "src": "H1 2021 results release"
+  },
+  {
+   "end": "2021-09-30",
+   "months": 3,
+   "rev": 15512,
+   "op": null,
+   "ni": null,
+   "src": "FY2021 results release (annex: revenue by quarter)"
+  },
+  {
+   "end": "2021-12-31",
+   "months": 3,
+   "rev": 20038,
+   "op": null,
+   "ni": null,
+   "src": "FY2021 results release (annex: revenue by quarter)"
+  },
+  {
+   "end": "2022-03-31",
+   "months": 3,
+   "rev": 18003,
+   "op": null,
+   "ni": null,
+   "src": "FY2023 results release (annex: revenue by quarter)"
+  },
+  {
+   "end": "2022-06-30",
+   "months": 3,
+   "rev": 18726,
+   "op": null,
+   "ni": null,
+   "src": "FY2023 results release (annex: revenue by quarter)"
+  },
+  {
+   "end": "2022-09-30",
+   "months": 3,
+   "rev": 19755,
+   "op": null,
+   "ni": null,
+   "src": "FY2023 results release (annex: revenue by quarter)"
+  },
+  {
+   "end": "2022-12-31",
+   "months": 3,
+   "rev": 22699,
+   "op": null,
+   "ni": null,
+   "src": "FY2023 results release (annex: revenue by quarter)"
+  },
+  {
+   "end": "2023-03-31",
+   "months": 3,
+   "rev": 21035,
+   "op": null,
+   "ni": null,
+   "src": "FY2023 results release (annex: revenue by quarter)"
+  },
+  {
+   "end": "2023-06-30",
+   "months": 3,
+   "rev": 21206,
+   "op": null,
+   "ni": null,
+   "src": "FY2023 results release (annex: revenue by quarter)"
+  },
+  {
+   "end": "2023-09-30",
+   "months": 3,
+   "rev": 19964,
+   "op": null,
+   "ni": null,
+   "src": "FY2023 results release (annex: revenue by quarter)"
+  },
+  {
+   "end": "2023-12-31",
+   "months": 3,
+   "rev": 23948,
+   "op": null,
+   "ni": null,
+   "src": "FY2023 results release (annex: revenue by quarter)"
+  },
+  {
+   "end": "2024-03-31",
+   "months": 3,
+   "rev": 20694,
+   "op": null,
+   "ni": null,
+   "src": "FY2025 results release (annex: revenue by quarter)"
+  },
+  {
+   "end": "2024-06-30",
+   "months": 3,
+   "rev": 20983,
+   "op": null,
+   "ni": null,
+   "src": "FY2025 results release (annex: revenue by quarter)"
+  },
+  {
+   "end": "2024-09-30",
+   "months": 3,
+   "rev": 19076,
+   "op": null,
+   "ni": null,
+   "src": "FY2025 results release (annex: revenue by quarter)"
+  },
+  {
+   "end": "2024-12-31",
+   "months": 3,
+   "rev": 23930,
+   "op": null,
+   "ni": null,
+   "src": "FY2025 results release (annex: revenue by quarter)"
+  },
+  {
+   "end": "2025-03-31",
+   "months": 3,
+   "rev": 20311,
+   "op": null,
+   "ni": null,
+   "src": "FY2025 results release (annex: revenue by quarter)"
+  },
+  {
+   "end": "2025-06-30",
+   "months": 3,
+   "rev": 19499,
+   "op": null,
+   "ni": null,
+   "src": "FY2025 results release (annex: revenue by quarter)"
+  },
+  {
+   "end": "2025-09-30",
+   "months": 3,
+   "rev": 18280,
+   "op": null,
+   "ni": null,
+   "src": "FY2025 results release (annex: revenue by quarter)"
+  },
+  {
+   "end": "2025-12-31",
+   "months": 3,
+   "rev": 22717,
+   "op": null,
+   "ni": null,
+   "src": "FY2025 results release (annex: revenue by quarter)"
+  },
+  {
+   "end": "2026-03-31",
+   "months": 3,
+   "rev": 19121,
+   "op": null,
+   "ni": null,
+   "src": "9M 2026 revenue release (annex: revenue by quarter)"
+  },
+  {
+   "end": "2026-06-30",
+   "months": 3,
+   "rev": 19524,
+   "op": null,
+   "ni": null,
+   "src": "9M 2026 revenue release (annex: revenue by quarter)"
+  },
+  {
+   "end": "2026-09-30",
+   "months": 3,
+   "rev": 18504,
+   "op": null,
+   "ni": null,
+   "src": "9M 2026 revenue release (annex: revenue by quarter)"
+  }
+ ],
+ "note": "분기 매출은 LVMH 연간·9M 보도자료 부록 'Revenue by business group and by quarter' 표 그대로. 연간 합 검산 모두 ±1 이내(반올림). H2(12-31 반기행)는 연간 − H1 로 계산(회사는 H2 를 따로 내지 않음). 2018 은 IFRS 9 적용값(H1 2017 만 재작성), 2019 부터 IFRS 16(2018 미재작성) — 2018/2019 사이 영업이익에 IFRS16 효과(+155m, 2019) 있음. 2Q21 행부터 이미 있는 구간과 겹침(검산용)."
+}

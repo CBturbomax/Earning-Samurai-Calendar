@@ -1,0 +1,345 @@
+{
+ "code": "MONC",
+ "cur": "EUR",
+ "unit": "million",
+ "basis": "영업이익 = EBIT (회사 정의; 2019 부터 IFRS 16 포함). 순이익 = Net result, Group share",
+ "periods": [
+  {
+   "end": "2018-03-31",
+   "months": 3,
+   "rev": 332.0,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2019 IMS (Q1 2018 comparative)"
+  },
+  {
+   "end": "2018-06-30",
+   "months": 3,
+   "rev": 161.5,
+   "op": null,
+   "ni": null,
+   "src": "= H1 − Q1 (H1 2019 release)"
+  },
+  {
+   "end": "2018-06-30",
+   "months": 6,
+   "rev": 493.5,
+   "op": 85.7,
+   "ni": 61.6,
+   "src": "H1 2019 release (H1 2018 comparative; pre-IFRS 16)"
+  },
+  {
+   "end": "2018-09-30",
+   "months": 3,
+   "rev": 379.2,
+   "op": null,
+   "ni": null,
+   "src": "= 9M − H1 (9M 2019 IMS)"
+  },
+  {
+   "end": "2018-12-31",
+   "months": 3,
+   "rev": 547.4,
+   "op": null,
+   "ni": null,
+   "src": "= FY − 9M (FY2019 release)"
+  },
+  {
+   "end": "2018-12-31",
+   "months": 6,
+   "rev": 926.6,
+   "op": 328.4,
+   "ni": 270.8,
+   "src": "H2 = FY2018 (FY2019 release) − H1 2018"
+  },
+  {
+   "end": "2019-03-31",
+   "months": 3,
+   "rev": 378.5,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2019 IMS"
+  },
+  {
+   "end": "2019-06-30",
+   "months": 3,
+   "rev": 191.7,
+   "op": null,
+   "ni": null,
+   "src": "= H1 − Q1 (H1 2019 release)"
+  },
+  {
+   "end": "2019-06-30",
+   "months": 6,
+   "rev": 570.2,
+   "op": 102.6,
+   "ni": 70.0,
+   "src": "H1 2019 release (IFRS 16 basis)"
+  },
+  {
+   "end": "2019-09-30",
+   "months": 3,
+   "rev": 425.1,
+   "op": null,
+   "ni": null,
+   "src": "= 9M − H1 (9M 2019 IMS)"
+  },
+  {
+   "end": "2019-12-31",
+   "months": 3,
+   "rev": 632.4,
+   "op": null,
+   "ni": null,
+   "src": "= FY − 9M (FY2019 release)"
+  },
+  {
+   "end": "2019-12-31",
+   "months": 6,
+   "rev": 1057.5,
+   "op": 389.2,
+   "ni": 288.7,
+   "src": "H2 = FY2019 IFRS16 (FY2019 release) − H1 2019 IFRS16"
+  },
+  {
+   "end": "2020-03-31",
+   "months": 3,
+   "rev": 310.1,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2021 IMS (Q1 2020 comparative)"
+  },
+  {
+   "end": "2020-06-30",
+   "months": 3,
+   "rev": 93.2,
+   "op": null,
+   "ni": null,
+   "src": "= H1 − Q1 (H1 2020 release)"
+  },
+  {
+   "end": "2020-06-30",
+   "months": 6,
+   "rev": 403.3,
+   "op": -35.5,
+   "ni": -31.6,
+   "src": "H1 2020 release"
+  },
+  {
+   "end": "2020-09-30",
+   "months": 3,
+   "rev": 361.8,
+   "op": null,
+   "ni": null,
+   "src": "= 9M − H1 (9M 2021 IMS)"
+  },
+  {
+   "end": "2020-12-31",
+   "months": 3,
+   "rev": 675.3,
+   "op": null,
+   "ni": null,
+   "src": "= FY − 9M (FY2021 release)"
+  },
+  {
+   "end": "2020-12-31",
+   "months": 6,
+   "rev": 1037.1,
+   "op": 404.3,
+   "ni": 332.0,
+   "src": "H2 = FY2020 (FY2021 release) − H1 2020"
+  },
+  {
+   "end": "2021-03-31",
+   "months": 3,
+   "rev": 365.5,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2021 IMS"
+  },
+  {
+   "end": "2021-06-30",
+   "months": 3,
+   "rev": 256.3,
+   "op": null,
+   "ni": null,
+   "src": "= H1 − Q1 (H1 2022 release)"
+  },
+  {
+   "end": "2021-06-30",
+   "months": 6,
+   "rev": 621.8,
+   "op": 92.8,
+   "ni": 58.7,
+   "src": "H1 2022 release (H1 2021 comparative)"
+  },
+  {
+   "end": "2021-09-30",
+   "months": 3,
+   "rev": 555.4,
+   "op": null,
+   "ni": null,
+   "src": "= 9M − H1 (9M 2022 IMS)"
+  },
+  {
+   "end": "2021-12-31",
+   "months": 3,
+   "rev": 868.9,
+   "op": null,
+   "ni": null,
+   "src": "= FY − 9M (FY2021/FY2022 release)"
+  },
+  {
+   "end": "2022-03-31",
+   "months": 3,
+   "rev": 589.9,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2023 IMS (Q1 2022 comparative)"
+  },
+  {
+   "end": "2022-06-30",
+   "months": 3,
+   "rev": 328.5,
+   "op": null,
+   "ni": null,
+   "src": "= H1 − Q1 (H1 2022 release)"
+  },
+  {
+   "end": "2022-09-30",
+   "months": 3,
+   "rev": 638.2,
+   "op": null,
+   "ni": null,
+   "src": "= 9M − H1 (9M 2022 IMS)"
+  },
+  {
+   "end": "2022-12-31",
+   "months": 3,
+   "rev": 1046.3,
+   "op": null,
+   "ni": null,
+   "src": "= FY − 9M (FY2022 release)"
+  },
+  {
+   "end": "2023-03-31",
+   "months": 3,
+   "rev": 726.4,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2023 IMS"
+  },
+  {
+   "end": "2023-06-30",
+   "months": 3,
+   "rev": 410.2,
+   "op": null,
+   "ni": null,
+   "src": "= H1 − Q1 (H1 2023 / FY2025 factsheet)"
+  },
+  {
+   "end": "2023-09-30",
+   "months": 3,
+   "rev": 669.7,
+   "op": null,
+   "ni": null,
+   "src": "= 9M − H1 (9M 2023 IMS)"
+  },
+  {
+   "end": "2023-12-31",
+   "months": 3,
+   "rev": 1177.9,
+   "op": null,
+   "ni": null,
+   "src": "= FY − 9M (FY2025 factsheet)"
+  },
+  {
+   "end": "2024-03-31",
+   "months": 3,
+   "rev": 818.0,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2025 IMS (Q1 2024 comparative)"
+  },
+  {
+   "end": "2024-06-30",
+   "months": 3,
+   "rev": 412.2,
+   "op": null,
+   "ni": null,
+   "src": "= H1 − Q1 (FY2025 factsheet)"
+  },
+  {
+   "end": "2024-09-30",
+   "months": 3,
+   "rev": 635.5,
+   "op": null,
+   "ni": null,
+   "src": "= 9M − H1 (9M 2025 IMS)"
+  },
+  {
+   "end": "2024-12-31",
+   "months": 3,
+   "rev": 1243.2,
+   "op": null,
+   "ni": null,
+   "src": "= FY − 9M (FY2025 factsheet)"
+  },
+  {
+   "end": "2025-03-31",
+   "months": 3,
+   "rev": 829.0,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2025 IMS"
+  },
+  {
+   "end": "2025-06-30",
+   "months": 3,
+   "rev": 396.7,
+   "op": null,
+   "ni": null,
+   "src": "= H1 − Q1 (FY2025 factsheet)"
+  },
+  {
+   "end": "2025-09-30",
+   "months": 3,
+   "rev": 615.6,
+   "op": null,
+   "ni": null,
+   "src": "= 9M − H1 (9M 2025 IMS)"
+  },
+  {
+   "end": "2025-12-31",
+   "months": 3,
+   "rev": 1290.8,
+   "op": null,
+   "ni": null,
+   "src": "= FY − 9M (FY2025 factsheet)"
+  },
+  {
+   "end": "2026-03-31",
+   "months": 3,
+   "rev": 880.6,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2026 IMS"
+  },
+  {
+   "end": "2026-06-30",
+   "months": 3,
+   "rev": 409.3,
+   "op": null,
+   "ni": null,
+   "src": "= H1 − Q1 (H1 2026 release)"
+  },
+  {
+   "end": "2026-09-30",
+   "months": 3,
+   "rev": 605.5,
+   "op": null,
+   "ni": null,
+   "src": "= 9M − H1 (9M 2026 IMS)"
+  }
+ ],
+ "note": "Moncler 는 분기 매출 금액을 따로 내지 않아 Q1(IMS)·H1·9M(IMS)·FY 누계 발표값의 차로 분기를 만들었다(Q2=H1−Q1, Q3=9M−H1, Q4=FY−9M). 연간 합은 정의상 FY 와 같다. 2025 Q3 615.6 은 회사 발표 Q3 값과 일치. Stone Island 는 2021-04-01 부터 연결(2021 Q1 이전은 Moncler 브랜드만). 2018 손익은 IFRS 16 이전(재작성 없음), 2019 손익은 IFRS 16 적용 발표값(IFRS16 제외 시 H1 EBIT 94.6·NI 71.3, FY EBIT 475.4·NI 361.5). 2018 순이익 332.4 에 일회성 세금 혜택 포함. H2 행은 FY − H1. Q1 2018/2019(332.0/378.5)·Q1 2020/2021(310.1/365.5)·9M 2020/2021·9M 2023·9M 2026·FY2020/2021/2022 는 회사 원문 PDF 를 직접 열지 못하고 원문을 인용한 보도·검색 결과로 확인한 값(서로 교차 검산됨: 예 2021 H1 621.8·9M 1,177.2 는 2022 원문 비교치와 일치)."
+}
