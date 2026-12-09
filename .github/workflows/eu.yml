@@ -1,0 +1,50 @@
+# 유럽 피어 회사(companies_eu.py, 회원님 12/9) — 분기(반기) 실적 · 다음 발표일 · 시총을 stockanalysis 에서 받는다.
+# 26곳 × 요청 둘이라 1분 남짓. 하루 두 번이면 발표 다음 날 안에 숫자가 들어온다.
+# 쓰는 파일: data/financials_eu.json · data/earnings_eu.json (이 워크플로가 주인). 페이지는 다른 루프가 다시 만들 때 함께 실린다.
+
+name: 유럽 실적
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 5,17 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: eu-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  eu:
+    runs-on: ubuntu-latest
+    if: github.ref_name == 'main'
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 🇪🇺 유럽 실적·발표일 (stockanalysis)
+        run: python scrape_eu.py
+      - name: 저장소에 반영
+        shell: bash
+        run: |
+          set +e
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp data/financials_eu.json data/earnings_eu.json "$RUNNER_TEMP/"
+          for i in 1 2 3 4 5 6; do
+            timeout 150 git fetch --depth=1 origin main || { sleep 3; continue; }
+            git reset -q --hard origin/main
+            cp "$RUNNER_TEMP/financials_eu.json" "$RUNNER_TEMP/earnings_eu.json" data/
+            git add data/financials_eu.json data/earnings_eu.json
+            if git diff --cached --quiet; then echo "달라진 게 없다"; exit 0; fi
+            git commit -qm "유럽 실적 $(date -u +%F' '%H:%M)"
+            timeout 120 git push origin HEAD:main && exit 0
+            sleep 3
+          done
+          exit 1
