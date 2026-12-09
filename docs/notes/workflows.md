@@ -26,6 +26,7 @@
 | `ai_fpi.yml` | **손으로만**(자동 꺼 둠) | `data/fpi_pr.json` (외국 기업 6-K 보도자료 — 분기 총매출·사업부) |
 | `ai_fill.yml` | 이어달리기 + 30분 | `data/ai_fill_s{0..3}.json` (AI 빈칸 메우기 1Q18~ — **네 갈래 동시**, 갈래마다 제 파일. 옛 `ai_fill.json` 은 읽기만) |
 | **(워크플로 없음 — 손으로)** | 세션에서 | `data/earnings_kr.json` · `data/financials_kr.json` · `data/kr_raw/` (한국 — 세션에서 MCP 로 받아 `kr_pack.py` 로 묶는다. 워크플로가 쓰지 않는다. 12/9) |
+| `eu.yml`(유럽 실적, 하루 두 번 05:41·17:41 UTC) | stockanalysis | `data/financials_eu.json` · `data/earnings_eu.json` (유럽 피어 26곳 — `scrape_eu.py`, 목록은 `companies_eu.py`. 12/9) |
 
 **작업 제한은 단계 제한의 합보다 커야 한다**(11/02). `numbers.yml` 은 단계 합이 35분인데 작업 제한이 29분이라 마지막 「저장소에
 반영」 이 늘 잘렸다 — 11/01 16:39 부터 여덟 시간 넘게 실적 수치(미국 SEC·일본·홍콩)가 한 번도 저장되지 않았고 홍콩 3Q26 이 통째로

@@ -20,6 +20,7 @@
 | 업종·거래소·발표시각 한글 표기 | `markets.py`의 `SECTOR_KO` / `MARKET_KO` / `TIMING_KO` |
 | 시장을 하나 더 붙인다 | `markets.py` 항목 추가 → `scrape_*.py` → `companies_*.py` → `build.py`의 `DICTS` |
 | **한국 회사**(12/9 — 소비재·메모리·기판·전력기기, 시총 1조↑) | 자료 `kr_pack.py`(data/kr_raw → `earnings_kr.json`·`financials_kr.json`) · 업종→테마 `companies_kr.py` · 줄 만들기 `build.py` 의 `pack_kr`(시각은 `to_kst` 의 kr — 지난 공시는 비움, 어닝콜 예정은 「경」) · 시총 `scrape_caps.py` 의 `load_codes_kr`(.KS/.KQ), 없으면 `kr_caps_fallback`(cap_krw) · 비교 탭 GP `gp_kr` → `D.gpKr` |
+| **유럽 회사**(12/9 — 화장품·명품·반도체·전력기기 피어 26곳) | 목록 `companies_eu.py`(더하고 빼기는 여기만) · 수집 `scrape_eu.py`(워크플로 `eu.yml`, stockanalysis 실적·다음 발표일·시총) · 줄 `build.py` 의 `pack_eu` · 시총 `eu_caps_fallback` · 반기 회사는 `pack_fin` 이 알아서 반기로. 할 일: 반기 회사의 분기 매출(1Q·3Q), 2021년 이전 실적 |
 | 규모 필터 눈금·환율 | `markets.py`의 `CAP_STEPS` / `USD_KRW` |
 | 발표 시각을 옮기는 규칙 | `markets.py`의 `US_BMO`/`US_AMC`/`JP_TYPICAL`, `build.py`의 `to_kst` |
 | 미국 실적 수치를 더 받는다 | `scrape_fin.py` — 매출 태그는 `REV_TAGS` |
