@@ -6690,6 +6690,8 @@ input[type=search]:focus { outline:2px solid var(--a1); border-color:var(--a1); 
 .cmpchip .bar i { display:block; height:3px; background:var(--mute); border-radius:2px; }
 .cmpchip.on { border-color:var(--c); box-shadow:inset 4px 0 0 var(--c); background:#1b2530; font-weight:700; }
 .cmpchip.on .bar i { background:var(--c); }
+.cmppair { display:inline-flex; gap:3px; margin-right:8px; }
+.cmppair .cmpb + .cmpb { font-size:15px; }
 .cmpgrid { display:grid; grid-template-columns:1fr; gap:2px; max-width:820px; }   /* 세로 한 줄 — 한 번에 세로로 캡처해 돌린다(회원님 12/9) */
 .cmpcell { min-width:0; }
 .cmpcell .finbox { overflow:hidden; margin-bottom:0; }
@@ -10316,7 +10318,9 @@ try {
   }
 } catch (e) {}
 CS.cos = CS.cos.filter(c => c && c.k && Array.isArray(c.on));
-CS.m = (CS.m || []).filter(id => CMP_MET.some(m => m.id === id));
+// YoY 는 지표마다 따로 고른다 — 'rev_y' 처럼(회원님 12/9: '+YoY' 는 무엇의 YoY 인지 모호). 예전 '+YoY' 켜 둔 상태는 고른 지표마다 YoY 로 옮긴다
+if (CS.yoy) { CS.m = CS.m.concat((CS.m || []).map(id => id + '_y')); delete CS.yoy; }
+CS.m = (CS.m || []).filter((id, n, A) => A.indexOf(id) === n && CMP_MET.some(m => m.id === id.replace(/_y$/, '')));
 const cmpSave = () => { try { localStorage.setItem(CMP_KEY, JSON.stringify(CS)); } catch (e) {} };
 const cmpQi = l => {
   let m = /^([1-4])Q(\d\d)$/.exec(l || '');
@@ -10446,17 +10450,18 @@ function cmpDraw() {
   const colorOf = (ci, it) => { const n = lines.findIndex(l => l.ci === ci && l.it === it); return SEG_COLORS[(n < 0 ? 0 : n) % SEG_COLORS.length]; };
   box.innerHTML = CS.cos.map((c, ci) => cmpCard(c, ci, colorOf)).join('');
   // 지표 단추
-  ctl.innerHTML = '<span class="lbl">지표</span>' + CMP_MET.map(m => '<button type="button" class="cmpb' + (CS.m.includes(m.id) ? ' on' : '') +
-    '" data-met="' + m.id + '">' + m.t + '</button>').join('') +
-    '<button type="button" class="cmpb yoy' + (CS.yoy ? ' on' : '') + '" data-yoy="1" title="고른 지표마다 YoY 그림을 바로 밑에 붙입니다 — 마진은 %p 변화">＋ YoY</button>' +
+  const mb = (id, t) => '<button type="button" class="cmpb' + (CS.m.includes(id) ? ' on' : '') + '" data-met="' + id + '">' + t + '</button>';
+  ctl.innerHTML = '<span class="lbl">지표</span>' + CMP_MET.map(m => '<span class="cmppair">' + mb(m.id, m.t) +
+    (m.id === 'mix' ? '' : mb(m.id + '_y', m.t + ' YoY')) + '</span>').join('') +
     (CS.cos.length ? ' <button type="button" class="cmpb" data-cmpclear="1">모두 비우기</button>' : '');
   if (!lines.length) {
     out.innerHTML = '';
     document.getElementById('cmpRange').innerHTML = '';
     return;
   }
-  const totOn = CMP_MET.some(m => m.tot && CS.m.includes(m.id));
-  if (CS.m.includes('gpm')) cmpLoadGP();
+  const has = id => CS.m.includes(id) || CS.m.includes(id + '_y');
+  const totOn = CMP_MET.some(m => m.tot && has(m.id));
+  if (has('gpm')) cmpLoadGP();
   const data = lines.map(l => cmpSeries(l.k, l.it)), bad = [];
   // 전사 지표(GPM·OP·OPM)는 회사마다 한 줄 — 그 회사의 첫 줄 색을 쓴다
   const cos = [];
@@ -10483,7 +10488,7 @@ function cmpDraw() {
     mix: x => x.tot && x.rev != null ? x.rev / x.tot : null,
   };
   const cells = [], skipped = [];
-  CMP_MET.filter(m => CS.m.includes(m.id)).forEach(m => {
+  CMP_MET.filter(m => has(m.id)).forEach(m => {
     // 이 지표가 쓰는 줄 — 전사 지표면 회사 줄, 아니면 켠 줄(비중은 사업부·지역만)
     const src = m.tot ? cdata : data;
     const names = m.tot ? cos.map(c => cmpCoName(c.k)) : lines.map(l => cmpLineName(l.k, l.it));
@@ -10498,8 +10503,8 @@ function cmpDraw() {
     }
     const pct = m.kind === 'pct', fmt = pct ? pcN : fmtN;
     const opt = { vals: val, fmt, pct, H: 230, W: 820, colors, lastOnly: n > 12 };
-    let cell = '<div class="cmpcell"><div class="finhead sub">' + m.t + '</div>' + segLines(names, labs, ok, opt) + '</div>';
-    if (CS.yoy) {
+    let cell = CS.m.includes(m.id) ? '<div class="cmpcell"><div class="finhead sub">' + m.t + '</div>' + segLines(names, labs, ok, opt) + '</div>' : '';
+    if (CS.m.includes(m.id + '_y')) {
       const yv = (i, j) => {
         const c = at(j, a + i), o = at(j, a + i - 4);
         if (!c || !o || c.sig !== o.sig) return null;      // 사업부를 다시 짠 분기는 YoY 를 안 그린다
@@ -10643,7 +10648,6 @@ function cmpAddCo(k, it) {
       if (n >= 0) CS.m.splice(n, 1); else CS.m.push(t.dataset.met);
       cmpSave(); cmpDraw(); return;
     }
-    if (t.dataset.yoy) { CS.yoy = !CS.yoy; cmpSave(); cmpDraw(); return; }
     if (t.dataset.rgw) {
       const el = document.getElementById('cmpRange'), lo = +el.dataset.lo, hi = +el.dataset.hi, w = +t.dataset.rgw;
       CS.from = cmpLab(Math.max(lo, hi - w)); CS.to = cmpLab(hi); CS.full = w === 999 ? 1 : 0; cmpSave(); cmpDraw();
