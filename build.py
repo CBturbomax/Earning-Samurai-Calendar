@@ -7247,10 +7247,10 @@ body.ph .md .ms { font-size:15px; }
 <div class="tools">
 </div>
 
-<h2><span class="n">2</span>📊 실적 비교 <span class="meta" id="cmpMeta">회사를 더하고 단추로 줄을 켜고 끈다 · mil USD(분기 평균 환율)</span></h2>
+<h2><span class="n">2</span>📊 실적 비교 <span class="meta" id="cmpMeta">단위: mil USD</span></h2>
 <section id="cmpSec">
 <div class="tools">
-  <div class="cmpfind"><input type="search" id="cmpQ" placeholder="회사 검색해서 더하기 — 무라타 / 6981 / TDK / NVDA" autocomplete="off" spellcheck="false">
+  <div class="cmpfind"><input type="search" id="cmpQ" placeholder="회사 검색" autocomplete="off" spellcheck="false">
     <div class="fqlist" id="cmpList" hidden></div></div>
 </div>
 <div class="cmpcards" id="cmpCards"></div>
@@ -10407,7 +10407,7 @@ function cmpCard(c, ci, colorOf) {
   const last = (f => f && f.points && f.points.length ? f.points[f.points.length - 1] : null)(D.fin && D.fin[k]);
   const usd = (v, lab) => { const i = cmpQi(lab), fx = i != null ? cmpFx(cur, i) : null; return v != null && fx ? fmtN(v / fx / 1e6) : '—'; };
   let h = '<div class="cmpcard"><div class="cmphd">' + FL(k.split(':')[0]) + ' <b>' + esc(r ? r[2] : k) + '</b>' +
-    '<span class="dim">' + esc(k.split(':')[1]) + ' · ' + esc(cur || '') + (cur && cur !== 'USD' ? '→USD' : '') + '</span>' +
+    '<span class="dim">' + esc(k.split(':')[1]) + '</span>' +
     '<button type="button" class="cmpx" data-cmpdel="' + ci + '" title="이 회사를 빼기">✕</button></div>';
   h += '<div class="cmprow"><span class="lb">회사</span>' +
     chip('tot', '회사 전체', last ? last[0] + ' ' + usd(last[1], last[0]) : '', null) + '</div>';
@@ -10418,7 +10418,7 @@ function cmpCard(c, ci, colorOf) {
     for (let n = S.pts.length - 1; n >= 0 && !row; n--) if (S.pts[n].slice(1).some(v => v != null)) row = S.pts[n];
     const sum = row ? row.slice(1).reduce((s, v) => s + (v != null && v > 0 ? v : 0), 0) : 0;
     const order = S.names.map((nm, j) => [nm, row ? row[j + 1] : null]).sort((a, b) => (b[1] || -1) - (a[1] || -1));
-    h += '<div class="cmprow"><span class="lb">' + lb + (row ? '<small>' + row[0] + ' · mil USD</small>' : '') + '</span>' +
+    h += '<div class="cmprow"><span class="lb">' + lb + (row ? '<small>' + row[0] + '</small>' : '') + '</span>' +
       order.map(([nm, v]) => {
         const j = S.names.indexOf(nm);
         if (v != null && row) return chip(p + ':' + nm, nm, usd(v, row[0]) + (sum > 0 && v > 0 ? ' · ' + Math.round(v / sum * 100) + '%' : ''), sum > 0 ? v / sum : null);
@@ -10452,9 +10452,7 @@ function cmpDraw() {
     '<button type="button" class="cmpb yoy' + (CS.yoy ? ' on' : '') + '" data-yoy="1" title="고른 지표마다 YoY 그림을 바로 밑에 붙입니다 — 마진은 %p 변화">＋ YoY</button>' +
     (CS.cos.length ? ' <button type="button" class="cmpb" data-cmpclear="1">모두 비우기</button>' : '');
   if (!lines.length) {
-    out.innerHTML = '<p class="cmpnote">' + (CS.cos.length ? '카드 안 단추를 눌러 그릴 줄을 켜세요.' :
-      '위 칸에서 회사를 검색해 더하세요(회사 상세창의 「📊 비교에 더하기」로도 됩니다). 회사마다 카드가 생기고, ' +
-      '「회사 전체」·사업부·지역 단추를 누르면 그 줄이 그림에 들어갑니다 — 한 번 더 누르면 빠집니다.') + '</p>';
+    out.innerHTML = '';
     document.getElementById('cmpRange').innerHTML = '';
     return;
   }
@@ -10484,7 +10482,7 @@ function cmpDraw() {
     mix: x => x.tot && x.rev != null ? x.rev / x.tot : null,
   };
   const nv = lines.filter((l, j) => vis(j)).length, lab = nv > 3 ? new Set() : null;   // 4줄 이상이면 숫자는 점에 마우스를 올려 본다
-  const head = (t, u) => '<div class="finhead sub">' + t + ' <span class="dim">(' + u + ')</span></div>';
+  const head = t => '<div class="finhead sub">' + t + '</div>';   // 회색 설명은 안 단다(회원님 12/9 — 단위는 칸 제목에 한 번)
   let h = '', skipped = [];
   CMP_MET.filter(m => CS.m.includes(m.id)).forEach(m => {
     const ok = j => vis(j) && (!m.tot || lines[j].it === 'tot') && (!m.part || lines[j].it !== 'tot');
@@ -10496,7 +10494,7 @@ function cmpDraw() {
         : (m.id === 'gp' || m.id === 'gpm') ? (GPQ_ST === 'loading' ? ' — 받는 중' : GPQ_ST === 'fail' ? ' — GP 자료를 못 받았습니다' : ' — 고른 회사에 GP 자료가 아직 없습니다') : ' — 값 없음'));
       return;
     }
-    h += head(m.t, m.u + (m.kind === 'abs' ? ' · 분기 평균 환율' : '')) +
+    h += head(m.t) +
       segLines(names, labs, ok, { vals: val, fmt: m.kind === 'pct' ? pcN : fmtN, pct: m.kind === 'pct', label: lab });
     if (CS.yoy) {
       const yv = (i, j) => {
@@ -10507,18 +10505,15 @@ function cmpDraw() {
         if (p == null || q == null) return null;
         return m.kind === 'pct' ? p - q : (q > 0 ? p / q - 1 : null);
       };
-      h += head(m.t + ' YoY', m.kind === 'pct' ? '1년 전보다 몇 %p — 축 숫자도 %p' : '달러 기준 — 환율 변화가 들어 있다') +
+      h += head(m.t + (m.kind === 'pct' ? ' YoY(%p)' : ' YoY')) +
         segLines(names, labs, ok, { vals: yv, fmt: m.kind === 'pct' ? (v => (v >= 0 ? '+' : '') + (v * 100).toFixed(1) + 'p') : pcN, pct: true, label: lab });
     }
   });
   h += '<div class="finlegend">' + names.map((nm, j) => !vis(j) ? '' :
     '<span class="lg" style="--c:' + SEG_COLORS[j % SEG_COLORS.length] + '">' + esc(nm) + '</span>').join('') + '</div>';
-  if (lab) h += '<p class="cmpnote">4줄 이상이면 숫자를 지웁니다 — 점에 마우스를 올리면 보입니다.</p>';
-  if (lines.some((l, j) => vis(j) && [...data[j].values()].some(v => v.h)))
-    h += '<p class="cmpnote">반기만 내는 회사는 반기 끝 칸(2Q·4Q)에 반기 값이 찍힙니다 — 분기 회사와 크기를 바로 견주지 마세요.</p>';
   if (skipped.length) h += '<p class="cmpnote">안 그린 지표: ' + esc(skipped.join(' · ')) + '</p>';
   if (bad.length) h += '<p class="cmpnote">못 그린 줄: ' + esc(bad.join(' · ')) + '</p>';
-  out.innerHTML = '<div class="finwrap">' + (h || '<p class="cmpnote">위에서 지표를 하나 이상 고르세요.</p>') + '</div>';
+  out.innerHTML = '<div class="finwrap">' + (h || '') + '</div>';
 }
 
 /* 기간 — 엑셀처럼 양 끝을 끌어 늘리고 줄인다. 손잡이 둘 + 시작·끝 고르기 + 빠른 단추. */
@@ -10532,7 +10527,7 @@ function cmpRangeUI(lo, hi, a, b) {
     '<input type="range" min="' + lo + '" max="' + hi + '" value="' + b + '" data-rg="b" aria-label="끝 분기"></span>' +
     [['2년', 7], ['3년', 11], ['5년', 19], ['전체', 999]].map(([t, w]) =>
       '<button type="button" class="cmpb' + (b === hi && (w === 999 ? a === lo : a === Math.max(lo, hi - w)) ? ' on' : '') + '" data-rgw="' + w + '">' + t + '</button>').join('') +
-    '<span class="dim">' + (b - a + 1) + '분기</span>';
+    '';
   el.dataset.lo = lo; el.dataset.hi = hi;
 }
 
@@ -10601,7 +10596,6 @@ function cmpAddCo(k, it) {
         const lo = +el.dataset.lo, hi = +el.dataset.hi, sp = Math.max(1, hi - lo), bar = el.querySelector('.trk i');
         bar.style.left = (x - lo) / sp * 100 + '%'; bar.style.width = (y - x) / sp * 100 + '%';
         const ss = el.querySelectorAll('select'); ss[0].value = cmpLab(x); ss[1].value = cmpLab(y);
-        el.querySelector('.dim').textContent = (y - x + 1) + '분기';
         return;
       }
     }
