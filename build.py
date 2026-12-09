@@ -6690,17 +6690,21 @@ input[type=search]:focus { outline:2px solid var(--a1); border-color:var(--a1); 
 .cmpchip .bar i { display:block; height:3px; background:var(--mute); border-radius:2px; }
 .cmpchip.on { border-color:var(--c); box-shadow:inset 4px 0 0 var(--c); background:#1b2530; font-weight:700; }
 .cmpchip.on .bar i { background:var(--c); }
-.cmpslide { position:relative; width:280px; height:28px; display:inline-block; margin:0 6px; }
-.cmpslide .trk { position:absolute; left:8px; right:8px; top:12px; height:4px; background:var(--line); border-radius:2px; }
-.cmpslide .trk i { position:absolute; top:0; height:4px; background:var(--a1); border-radius:2px; }
-.cmpslide input[type=range] { position:absolute; left:0; top:0; width:100%; height:28px; margin:0; background:none;
-           pointer-events:none; -webkit-appearance:none; appearance:none; }
-.cmpslide input[type=range]::-webkit-slider-thumb { pointer-events:auto; -webkit-appearance:none; width:16px; height:16px;
-           border-radius:50%; background:var(--a1); border:2px solid var(--bg); cursor:ew-resize; }
-.cmpslide input[type=range]::-moz-range-thumb { pointer-events:auto; width:14px; height:14px; border-radius:50%;
-           background:var(--a1); border:2px solid var(--bg); cursor:ew-resize; }
-.cmpslide input[type=range]::-webkit-slider-runnable-track { background:none; }
-.cmpslide input[type=range]::-moz-range-track { background:none; }
+.cmpgrid { display:grid; grid-template-columns:1fr; gap:4px 18px; }
+.cmpgrid.two { grid-template-columns:1fr 1fr; }
+.cmpcell { min-width:0; }
+.cmpcell .finbox { overflow:hidden; margin-bottom:0; }
+.cmpcell .finsvg { min-width:0; width:100%; cursor:crosshair; touch-action:pan-y; }
+.cmpcell .finhead { margin:4px 0 0; }
+.cmpbrush { fill:rgba(240,67,90,.18); stroke:var(--a1); stroke-width:1; }
+.cmpnav { position:relative; flex:1 1 100%; height:34px; margin:4px 0 0; background:var(--bg); border:1px solid var(--line);
+          border-radius:6px; cursor:pointer; touch-action:none; user-select:none; }
+.cmpnav .tk span { position:absolute; top:9px; font-size:12px; color:var(--mute); padding-left:3px; border-left:1px solid var(--line); height:24px; top:5px; line-height:24px; }
+.cmpnav .win { position:absolute; top:-1px; bottom:-1px; background:rgba(240,67,90,.16); border:2px solid var(--a1); border-radius:6px; cursor:grab; }
+.cmpnav .win i { position:absolute; top:0; bottom:0; width:12px; cursor:ew-resize; }
+.cmpnav .win .hl { left:-7px; } .cmpnav .win .hr { right:-7px; }
+.cmpnav .win i::after { content:''; position:absolute; left:4px; top:8px; bottom:8px; width:4px; border-radius:2px; background:var(--a1); }
+@media (max-width:900px) { .cmpgrid.two { grid-template-columns:1fr; } }
 .cmpnote { color:var(--mute); font-size:16px; margin:6px 0 0; }
 .cmpadd { margin-left:12px; font-size:16px; padding:6px 12px; vertical-align:middle; }
 .chk {
@@ -9470,7 +9474,7 @@ function segLines(names, pts, vis, opt) {
   // 선 그림 하나 — opt: { vals(i,j) -> 값|null, fmt, pct, H }
   // 생김새는 finChart 와 똑같이(회원님 11/02): 칸 30px · 좁으면 분기 이름을 세워 쓰고 · 글씨 13px 굵게 · 해마다 칸막이.
   const n = pts.length;
-  const W = Math.max(880, n * 30), L = 58, R = 52, T = opt.pct ? 36 : 46, H = opt.H || 420;
+  const W = opt.W || Math.max(880, n * 30), L = 58, R = 52, T = opt.pct ? 36 : 46, H = opt.H || 420;   // opt.W: 실적 비교의 작은 그림(폭 고정)
   const step = (W - L - R) / n, rot = step < 40, B = rot ? 58 : 44, BASE = H - B;
   const cx = i => L + step * i + step / 2;
   const all = [];
@@ -9493,7 +9497,7 @@ function segLines(names, pts, vis, opt) {
   const multi = names.filter((_, j) => vis(j)).length > 1;
   names.forEach((nm, j) => {
     if (!vis(j)) return;
-    const c = SEG_COLORS[j % SEG_COLORS.length];
+    const c = (opt.colors && opt.colors[j]) || SEG_COLORS[j % SEG_COLORS.length];
     const ps = pts.map((r, i) => { const v = opt.vals(i, j); return v == null ? null : [i, v]; }).filter(Boolean);
     if (!ps.length) return;
     let d = '', prev = null;
@@ -9505,7 +9509,7 @@ function segLines(names, pts, vis, opt) {
       const yy = y(v), x = cx(i);
       body += '<circle class="dot" cx="' + x.toFixed(1) + '" cy="' + yy.toFixed(1) + '" r="3.8" fill="' + c + '"><title>' +
         esc(nm) + ' ' + pts[i][0] + ' ' + opt.fmt(v) + '</title></circle>';
-      if (tiny || (opt.label && !opt.label.has(j))) return;   // 부문이 많으면 핵심 부문만 숫자를 적는다(선·점은 다 그린다)
+      if (tiny || (opt.label && !opt.label.has(j)) || (opt.lastOnly && i !== ps[ps.length - 1][0])) return;   // lastOnly: 칸이 많으면 끝 숫자만   // 부문이 많으면 핵심 부문만 숫자를 적는다(선·점은 다 그린다)
       const txt = opt.fmt(v), w = txt.length * 13 * 0.6;
       // 실적 YoY 와 같은 자리 규칙: 기본은 점 위, 음수·위로 넘친 점은 점 아래. 막히면 반대쪽·한 칸 더.
       const down = opt.pct && ((v < 0 && v >= lo) || v > hi);
@@ -9532,7 +9536,7 @@ function segLines(names, pts, vis, opt) {
         '" text-anchor="middle" style="font-size:13px' + uvS(r[0]) + '">' + r[0] + uvQ(r[0]) + '</text>';
     return sep + t;
   }).join('');
-  return '<div class="finbox"><svg viewBox="0 0 ' + W + ' ' + H + '" class="finsvg">' + axis + body + xlab + '</svg></div>';
+  return '<div class="finbox"><svg viewBox="0 0 ' + W + ' ' + H + '" class="finsvg" data-n="' + n + '">' + axis + body + xlab + '</svg></div>';
 }
 function segRender(id) {
   const { sg, names, pts, cur, tag, off } = SEGR[id];
@@ -10299,10 +10303,9 @@ function fqOpen(i) { openHit(fqHits[i]); }
 const CMP_KEY = 'es.cmp.v2', CMP_MAX_LINES = 10;
 const CMP_MET = [
   { id: 'rev', t: '매출', u: 'mil USD', kind: 'abs' },
-  { id: 'gp', t: 'GP(매출총이익)', u: 'mil USD · 회사 전체만', kind: 'abs', tot: 1 },
-  { id: 'gpm', t: 'GPM', u: 'GP ÷ 매출 · 회사 전체만', kind: 'pct', tot: 1 },
-  { id: 'op', t: 'OP(영업이익)', u: 'mil USD · 회사 전체만', kind: 'abs', tot: 1 },
-  { id: 'opm', t: 'OPM', u: 'OP ÷ 매출 · 회사 전체만', kind: 'pct', tot: 1 },
+  { id: 'gpm', t: 'GPM', kind: 'pct', tot: 1 },             // tot: 사업부·지역 줄을 골라도 그 회사 전사 값으로 그린다(회원님 12/9)
+  { id: 'op', t: 'OP', kind: 'abs', tot: 1 },
+  { id: 'opm', t: 'OPM', kind: 'pct', tot: 1 },
   { id: 'mix', t: '매출 비중', u: '사업부·지역이 회사 매출에서 차지하는 몫', kind: 'pct', part: 1 },
 ];
 let CS = { cos: [], m: ['rev', 'opm'], yoy: false, from: '', to: '' };
@@ -10319,6 +10322,7 @@ try {
   }
 } catch (e) {}
 CS.cos = CS.cos.filter(c => c && c.k && Array.isArray(c.on));
+CS.m = (CS.m || []).filter(id => CMP_MET.some(m => m.id === id));
 const cmpSave = () => { try { localStorage.setItem(CMP_KEY, JSON.stringify(CS)); } catch (e) {} };
 const cmpQi = l => {
   let m = /^([1-4])Q(\d\d)$/.exec(l || '');
@@ -10432,6 +10436,7 @@ function cmpCard(c, ci, colorOf) {
 
 function cmpRange(lo, hi) {
   let a = cmpQi(CS.from), b = cmpQi(CS.to);
+  if (CS.full) { a = lo; b = hi; }
   if (a == null || a < lo || a > hi) a = Math.max(lo, hi - 19);          // 처음엔 최근 5년
   if (b == null || b > hi || b < lo) b = hi;
   if (a > b) [a, b] = [b, a];
@@ -10456,11 +10461,16 @@ function cmpDraw() {
     document.getElementById('cmpRange').innerHTML = '';
     return;
   }
-  if (CS.m.some(m => m === 'gp' || m === 'gpm') && lines.some(l => l.it === 'tot')) cmpLoadGP();
+  const totOn = CMP_MET.some(m => m.tot && CS.m.includes(m.id));
+  if (CS.m.includes('gpm')) cmpLoadGP();
   const data = lines.map(l => cmpSeries(l.k, l.it)), bad = [];
+  // 전사 지표(GPM·OP·OPM)는 회사마다 한 줄 — 그 회사의 첫 줄 색을 쓴다
+  const cos = [];
+  lines.forEach((l, j) => { if (!cos.some(c => c.k === l.k)) cos.push({ k: l.k, col: SEG_COLORS[j % SEG_COLORS.length] }); });
+  const cdata = totOn ? cos.map(c => cmpSeries(c.k, 'tot')) : [];
   let lo = Infinity, hi = -Infinity;
-  data.forEach((d, j) => {
-    if (typeof d === 'string') { bad.push(cmpLineName(lines[j].k, lines[j].it) + ' — ' + d); return; }
+  [...data, ...cdata].forEach((d, j) => {
+    if (typeof d === 'string') { if (j < lines.length) bad.push(cmpLineName(lines[j].k, lines[j].it) + ' — ' + d); return; }
     d.forEach((v, i) => { lo = Math.min(lo, i); hi = Math.max(hi, i); });
   });
   lo = Math.max(lo, cmpQi('1Q16'));
@@ -10472,62 +10482,97 @@ function cmpDraw() {
   cmpRangeUI(lo, hi, a, b);
   const n = b - a + 1, labs = [];
   for (let i = 0; i < n; i++) labs.push([cmpLab(a + i)]);
-  const names = lines.map(l => cmpLineName(l.k, l.it));
-  const vis = j => typeof data[j] !== 'string';
-  const at = (j, i) => vis(j) ? data[j].get(i) || null : null;
   const metV = {
-    rev: x => x.rev, gp: x => x.gp, op: x => x.op,
+    rev: x => x.rev, op: x => x.op,
     gpm: x => x.gp != null && x.gpr > 0 ? x.gp / x.gpr : null,
     opm: x => x.op != null && x.rev > 0 ? x.op / x.rev : null,
     mix: x => x.tot && x.rev != null ? x.rev / x.tot : null,
   };
-  const nv = lines.filter((l, j) => vis(j)).length, lab = nv > 3 ? new Set() : null;   // 4줄 이상이면 숫자는 점에 마우스를 올려 본다
-  const head = t => '<div class="finhead sub">' + t + '</div>';   // 회색 설명은 안 단다(회원님 12/9 — 단위는 칸 제목에 한 번)
-  let h = '', skipped = [];
+  const cells = [], skipped = [];
   CMP_MET.filter(m => CS.m.includes(m.id)).forEach(m => {
-    const ok = j => vis(j) && (!m.tot || lines[j].it === 'tot') && (!m.part || lines[j].it !== 'tot');
-    const val = (i, j) => { if (!ok(j)) return null; const x = at(j, a + i); return x ? metV[m.id](x) : null; };
-    const any = lines.some((l, j) => ok(j) && labs.some((_, i) => val(i, j) != null));
-    if (!any) {
-      skipped.push(m.t + (m.tot && !lines.some(l => l.it === 'tot') ? ' — 「회사 전체」 줄을 켜야 나옵니다'
-        : m.part ? ' — 사업부·지역 줄을 켜야 나옵니다'
-        : (m.id === 'gp' || m.id === 'gpm') ? (GPQ_ST === 'loading' ? ' — 받는 중' : GPQ_ST === 'fail' ? ' — GP 자료를 못 받았습니다' : ' — 고른 회사에 GP 자료가 아직 없습니다') : ' — 값 없음'));
+    // 이 지표가 쓰는 줄 — 전사 지표면 회사 줄, 아니면 켠 줄(비중은 사업부·지역만)
+    const src = m.tot ? cdata : data;
+    const names = m.tot ? cos.map(c => cmpCoName(c.k)) : lines.map(l => cmpLineName(l.k, l.it));
+    const colors = m.tot ? cos.map(c => c.col) : lines.map((l, j) => SEG_COLORS[j % SEG_COLORS.length]);
+    const ok = j => typeof src[j] !== 'string' && (!m.part || lines[j].it !== 'tot');
+    const at = (j, i) => ok(j) ? src[j].get(i) || null : null;
+    const val = (i, j) => { const x = at(j, a + i); return x ? metV[m.id](x) : null; };
+    if (!names.some((_, j) => ok(j) && labs.some((_, i) => val(i, j) != null))) {
+      skipped.push(m.t + (m.part ? ' — 사업부·지역 줄을 켜야 나옵니다'
+        : m.id === 'gpm' ? (GPQ_ST === 'loading' ? ' — 받는 중' : ' — GP 자료가 아직 없습니다') : ' — 값 없음'));
       return;
     }
-    h += head(m.t) +
-      segLines(names, labs, ok, { vals: val, fmt: m.kind === 'pct' ? pcN : fmtN, pct: m.kind === 'pct', label: lab });
+    const pct = m.kind === 'pct', fmt = pct ? pcN : fmtN;
+    const opt = { vals: val, fmt, pct, H: 250, W: 900, colors, lastOnly: n > 12 };
+    let cell = '<div class="cmpcell"><div class="finhead sub">' + m.t + '</div>' + segLines(names, labs, ok, opt) + '</div>';
     if (CS.yoy) {
       const yv = (i, j) => {
-        if (!ok(j)) return null;
         const c = at(j, a + i), o = at(j, a + i - 4);
         if (!c || !o || c.sig !== o.sig) return null;      // 사업부를 다시 짠 분기는 YoY 를 안 그린다
         const p = metV[m.id](c), q = metV[m.id](o);
         if (p == null || q == null) return null;
-        return m.kind === 'pct' ? p - q : (q > 0 ? p / q - 1 : null);
+        return pct ? p - q : (q > 0 ? p / q - 1 : null);
       };
-      h += head(m.t + (m.kind === 'pct' ? ' YoY(%p)' : ' YoY')) +
-        segLines(names, labs, ok, { vals: yv, fmt: m.kind === 'pct' ? (v => (v >= 0 ? '+' : '') + (v * 100).toFixed(1) + 'p') : pcN, pct: true, label: lab });
+      cell += '<div class="cmpcell"><div class="finhead sub">' + m.t + (pct ? ' YoY(%p)' : ' YoY') + '</div>' +
+        segLines(names, labs, ok, Object.assign({}, opt, { vals: yv, pct: true,
+          fmt: pct ? (v => (v >= 0 ? '+' : '') + (v * 100).toFixed(1) + 'p') : pcN })) + '</div>';
     }
+    cells.push(cell);
   });
-  h += '<div class="finlegend">' + names.map((nm, j) => !vis(j) ? '' :
-    '<span class="lg" style="--c:' + SEG_COLORS[j % SEG_COLORS.length] + '">' + esc(nm) + '</span>').join('') + '</div>';
+  let h = '<div class="cmpgrid' + (CS.yoy ? ' two' : '') + '">' + cells.join('') + '</div>';
+  h += '<div class="finlegend">' + lines.map((l, j) => typeof data[j] === 'string' ? '' :
+    '<span class="lg" style="--c:' + SEG_COLORS[j % SEG_COLORS.length] + '">' + esc(cmpLineName(l.k, l.it)) + '</span>').join('') + '</div>';
   if (skipped.length) h += '<p class="cmpnote">안 그린 지표: ' + esc(skipped.join(' · ')) + '</p>';
   if (bad.length) h += '<p class="cmpnote">못 그린 줄: ' + esc(bad.join(' · ')) + '</p>';
-  out.innerHTML = '<div class="finwrap">' + (h || '') + '</div>';
+  out.innerHTML = cells.length ? '<div class="finwrap">' + h + '</div>' : '';
+  cmpBrush(a);
 }
 
-/* 기간 — 엑셀처럼 양 끝을 끌어 늘리고 줄인다. 손잡이 둘 + 시작·끝 고르기 + 빠른 단추. */
+/* 차트 위에서 끌면 그 구간으로 좁힌다(엑셀처럼) — 두 번 누르면 전체. */
+function cmpBrush(a0) {
+  document.querySelectorAll('#cmpOut .cmpcell svg').forEach(svg => {
+    const vb = svg.viewBox.baseVal, W = vb.width, L = 58, R = 52;
+    const n = +(svg.dataset.n || 0); if (!n) return;
+    const idx = ev => {
+      const r = svg.getBoundingClientRect(), x = (ev.clientX - r.left) * W / r.width;
+      return Math.max(0, Math.min(n - 1, Math.floor((x - L) / ((W - L - R) / n))));
+    };
+    let s0 = null, box = null;
+    svg.addEventListener('pointerdown', ev => {
+      if (ev.button !== 0) return;
+      s0 = idx(ev); svg.setPointerCapture(ev.pointerId);
+      box = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      box.setAttribute('class', 'cmpbrush'); box.setAttribute('y', 0); box.setAttribute('height', vb.height);
+      svg.appendChild(box); move(ev);
+    });
+    const move = ev => {
+      if (s0 == null) return;
+      const i = idx(ev), x0 = Math.min(s0, i), x1 = Math.max(s0, i), st = (W - L - R) / n;
+      box.setAttribute('x', L + st * x0); box.setAttribute('width', st * (x1 - x0 + 1));
+    };
+    svg.addEventListener('pointermove', move);
+    svg.addEventListener('pointerup', ev => {
+      if (s0 == null) return;
+      const i = idx(ev), x0 = Math.min(s0, i), x1 = Math.max(s0, i);
+      s0 = null; if (box) box.remove();
+      if (x1 - x0 >= 1) { CS.from = cmpLab(a0 + x0); CS.to = cmpLab(a0 + x1); cmpSave(); cmpDraw(); }
+    });
+    svg.addEventListener('dblclick', () => { CS.from = ''; CS.to = ''; CS.full = 1; cmpSave(); cmpDraw(); });
+  });
+}
+
+/* 기간 — 아래 막대(전체 기간)의 창을 끌어 늘리고 줄이고 옮긴다. 양 끝 손잡이 = 시작·끝, 가운데 = 통째로 옮기기. */
 function cmpRangeUI(lo, hi, a, b) {
   const el = document.getElementById('cmpRange');
   const opts = sel => { let s = ''; for (let i = lo; i <= hi; i++) s += '<option value="' + cmpLab(i) + '"' + (i === sel ? ' selected' : '') + '>' + cmpLab(i) + '</option>'; return s; };
-  const left = (a - lo) / Math.max(1, hi - lo) * 100, right = (b - lo) / Math.max(1, hi - lo) * 100;
+  const N = hi - lo + 1, pc = i => (i - lo) / N * 100;
+  let ticks = '';
+  for (let i = lo; i <= hi; i++) if (i % 4 === 0 || i === lo) ticks += '<span style="left:' + pc(i) + '%">' + (i % 4 === 0 ? "'" + String(Math.floor(i / 4) % 100).padStart(2, '0') : '') + '</span>';
   el.innerHTML = '<span class="lbl">기간</span><select data-rg="from">' + opts(a) + '</select> ~ <select data-rg="to">' + opts(b) + '</select>' +
-    '<span class="cmpslide"><span class="trk"><i style="left:' + left + '%;width:' + (right - left) + '%"></i></span>' +
-    '<input type="range" min="' + lo + '" max="' + hi + '" value="' + a + '" data-rg="a" aria-label="시작 분기">' +
-    '<input type="range" min="' + lo + '" max="' + hi + '" value="' + b + '" data-rg="b" aria-label="끝 분기"></span>' +
     [['2년', 7], ['3년', 11], ['5년', 19], ['전체', 999]].map(([t, w]) =>
       '<button type="button" class="cmpb' + (b === hi && (w === 999 ? a === lo : a === Math.max(lo, hi - w)) ? ' on' : '') + '" data-rgw="' + w + '">' + t + '</button>').join('') +
-    '';
+    '<div class="cmpnav"><div class="tk">' + ticks + '</div>' +
+    '<div class="win" style="left:' + pc(a) + '%;width:' + ((b - a + 1) / N * 100) + '%"><i class="hl"></i><i class="hr"></i></div></div>';
   el.dataset.lo = lo; el.dataset.hi = hi;
 }
 
@@ -10579,30 +10624,51 @@ function cmpAddCo(k, it) {
     if (t.dataset.yoy) { CS.yoy = !CS.yoy; cmpSave(); cmpDraw(); return; }
     if (t.dataset.rgw) {
       const el = document.getElementById('cmpRange'), lo = +el.dataset.lo, hi = +el.dataset.hi, w = +t.dataset.rgw;
-      CS.from = cmpLab(Math.max(lo, hi - w)); CS.to = cmpLab(hi); cmpSave(); cmpDraw();
+      CS.from = cmpLab(Math.max(lo, hi - w)); CS.to = cmpLab(hi); CS.full = w === 999 ? 1 : 0; cmpSave(); cmpDraw();
     }
   });
   const rg = document.getElementById('cmpRange');
-  const setRange = (t, live) => {
-    const el = rg, v = t.value;
-    if (t.dataset.rg === 'from') CS.from = v;
-    else if (t.dataset.rg === 'to') CS.to = v;
-    else {
-      const ins = el.querySelectorAll('input[type=range]');
-      let x = +ins[0].value, y = +ins[1].value;
-      if (x > y) { if (t === ins[0]) x = y; else y = x; }
-      CS.from = cmpLab(x); CS.to = cmpLab(y);
-      if (live) {                                               // 끄는 동안은 막대만 움직이고, 놓으면 그림을 다시 그린다
-        const lo = +el.dataset.lo, hi = +el.dataset.hi, sp = Math.max(1, hi - lo), bar = el.querySelector('.trk i');
-        bar.style.left = (x - lo) / sp * 100 + '%'; bar.style.width = (y - x) / sp * 100 + '%';
-        const ss = el.querySelectorAll('select'); ss[0].value = cmpLab(x); ss[1].value = cmpLab(y);
-        return;
-      }
-    }
-    cmpSave(); cmpDraw();
+  rg.addEventListener('change', e => {
+    const t = e.target; if (!t.dataset.rg) return;
+    if (t.dataset.rg === 'from') CS.from = t.value; else CS.to = t.value;
+    CS.full = 0; cmpSave(); cmpDraw();
+  });
+  // 창 끌기 — 손잡이(양 끝)는 늘리고 줄이기, 가운데는 옮기기, 빈 곳을 누르면 가까운 끝이 그리로
+  let drag = null;
+  const posI = ev => {
+    const nav = rg.querySelector('.cmpnav'), r = nav.getBoundingClientRect(), lo = +rg.dataset.lo, hi = +rg.dataset.hi;
+    return lo + Math.max(0, Math.min(hi - lo, Math.floor((ev.clientX - r.left) / r.width * (hi - lo + 1))));
   };
-  rg.addEventListener('input', e => { if (e.target.type === 'range') setRange(e.target, true); });
-  rg.addEventListener('change', e => setRange(e.target, false));
+  const show = (x, y) => {
+    const lo = +rg.dataset.lo, hi = +rg.dataset.hi, N = hi - lo + 1, w = rg.querySelector('.win'), ss = rg.querySelectorAll('select');
+    w.style.left = (x - lo) / N * 100 + '%'; w.style.width = (y - x + 1) / N * 100 + '%';
+    ss[0].value = cmpLab(x); ss[1].value = cmpLab(y);
+  };
+  rg.addEventListener('pointerdown', e => {
+    const nav = e.target.closest('.cmpnav'); if (!nav) return;
+    e.preventDefault();
+    const a = cmpQi(rg.querySelectorAll('select')[0].value), b = cmpQi(rg.querySelectorAll('select')[1].value), i = posI(e);
+    const kind = e.target.classList.contains('hl') ? 'l' : e.target.classList.contains('hr') ? 'r'
+      : e.target.closest('.win') ? 'm' : (Math.abs(i - a) < Math.abs(i - b) ? 'l' : 'r');
+    drag = { kind, a, b, i0: i, x: a, y: b };
+    nav.setPointerCapture(e.pointerId);
+    if (kind !== 'm') mv(e);
+  });
+  const mv = e => {
+    if (!drag) return;
+    const lo = +rg.dataset.lo, hi = +rg.dataset.hi, i = posI(e);
+    let x = drag.a, y = drag.b;
+    if (drag.kind === 'l') x = Math.min(i, y - 1);
+    else if (drag.kind === 'r') y = Math.max(i, x + 1);
+    else { const d = Math.max(lo - drag.a, Math.min(hi - drag.b, i - drag.i0)); x = drag.a + d; y = drag.b + d; }
+    drag.x = x; drag.y = y; show(x, y);
+  };
+  rg.addEventListener('pointermove', mv);
+  rg.addEventListener('pointerup', () => {
+    if (!drag) return;
+    const { x, y } = drag; drag = null;
+    CS.from = cmpLab(x); CS.to = cmpLab(y); CS.full = 0; cmpSave(); cmpDraw();
+  });
   document.addEventListener('click', e => {                     // 상세창의 「📊 비교에 더하기」
     const m = e.target.closest && e.target.closest('.cmpadd');
     if (m) { cmpAddCo(m.dataset.k, 'tot'); m.textContent = '✓ 비교에 들어감 — 「실적 비교」 칸'; }
