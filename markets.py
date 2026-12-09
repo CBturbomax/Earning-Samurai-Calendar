@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-시장 레지스트리 — 일본 / 미국 / 홍콩.
+시장 레지스트리 — 일본 / 미국 / 홍콩 / 한국.
 
 시장마다 수집 소스도 다르고 원본 언어도 다르고 휴장일도 다르다.
 그 차이를 여기 한 군데 모아두고, build.py 는 이 표만 보고 합친다.
@@ -65,10 +65,28 @@ MARKETS = {
         "note": "공시 기준입니다. 이미 발표된 실적이며 앞으로의 예정일이 아닙니다.",
         "past_only": True,
     },
+    # 한국(회원님 12/9, docs/intent/korea.md) — 해외 피어와 나란히 보려고 넣은 소비재·메모리·기판·전력기기 회사만(시총 1조 원↑).
+    # 수집기가 없다: kr_pack.py 가 세션에서 MCP 로 받은 것(data/kr_raw)을 earnings_kr.json · financials_kr.json 으로 묶는다.
+    # 지난 발표일은 DART 잠정실적·정기보고서 접수일, 앞날은 어닝콜 일정이 잡힌 회사만 있다 — 그래서 홍콩처럼 past_only.
+    "kr": {
+        "ko": "한국",
+        "flag": "🇰🇷",
+        "accent": "#3FC1A5",
+        "data": "earnings_kr.json",
+        "tz": "Asia/Seoul",
+        "scraper": "kr_pack.py",
+        "timing": False,
+        # 시총은 earnings_kr.json 의 cap_krw(받아 둔 값) → scrape_caps.py 가 야후(.KS/.KQ)로 갈아 쓴다.
+        "cap": False,
+        "note": "DART 공시 기준(잠정실적·정기보고서 접수일). 앞날은 어닝콜 일정이 잡힌 회사만 '예정'으로 보입니다. "
+                "실적 숫자는 한 번 받아 둔 것이며 자동 갱신은 아직 없습니다.",
+        "past_only": True,
+        "auto": False,          # 자동 수집이 없다 — 화면이 '회사가 발표하면 그날 채워진다'고 말하지 않게
+    },
 }
 
 # 화면에 나오는 순서. 시가총액이 아니라 '한국 투자자가 자주 보는 순서'다.
-MARKET_ORDER = ["us", "jp", "hk"]
+MARKET_ORDER = ["us", "jp", "hk", "kr"]
 
 # ── 한국 시간 환산 ─────────────────────────────────────────────────
 # 캘린더 칸을 '그 시장의 현지 날짜'로 나누면 한국에서 볼 때 어긋난다.
@@ -167,7 +185,25 @@ HOLIDAYS_HK = {
     "2026-12-25": "聖誕節",
 }
 
-HOLIDAYS = {"jp": HOLIDAYS_JP, "us": HOLIDAYS_US, "hk": HOLIDAYS_HK}
+# 한국(KRX) 2026년 휴장일. 설·추석·부처님오신날은 음력 — 해가 바뀌면 KRX 휴장일표로 검산할 것.
+# 확실치 않은 날은 넣지 않는다(위 홍콩과 같은 원칙). 한국 화면은 지난 공시가 대부분이라 영향이 작다.
+HOLIDAYS_KR = {
+    "2026-01-01": "신정",
+    "2026-02-16": "설날 연휴", "2026-02-17": "설날", "2026-02-18": "설날 연휴",   # 음력 — 검산 대상
+    "2026-03-02": "삼일절(대체)",
+    "2026-05-01": "근로자의 날",
+    "2026-05-05": "어린이날",
+    "2026-05-25": "부처님오신날(대체)",                                          # 음력 — 검산 대상
+    "2026-06-03": "지방선거",
+    "2026-08-17": "광복절(대체)",
+    "2026-09-24": "추석 연휴", "2026-09-25": "추석",                             # 음력 — 검산 대상
+    "2026-10-05": "개천절(대체)",
+    "2026-10-09": "한글날",
+    "2026-12-25": "성탄절",
+    "2026-12-31": "연말 휴장",
+}
+
+HOLIDAYS = {"jp": HOLIDAYS_JP, "us": HOLIDAYS_US, "hk": HOLIDAYS_HK, "kr": HOLIDAYS_KR}
 
 # 휴장일 한글 표기. 닫힌 집합이라 전량 대역한다.
 HOLIDAY_KO = {
@@ -254,6 +290,8 @@ MARKET_KO = {
     "NASDAQ": "나스닥", "NYSE": "뉴욕", "AMEX": "아멕스", "NYSE American": "아멕스",
     # 홍콩
     "Main Board": "메인보드", "GEM": "GEM",
+    # 한국
+    "KOSPI": "코스피", "KOSDAQ": "코스닥",
 }
 
 # 발표 시각. 미국만 원본에 있다.
@@ -688,6 +726,8 @@ def excluded(mkt, name="", sector="", industry="", key=""):
         return sector == "Real Estate" and bool(_US_NAME_REIT.search(name or ""))
     if mkt == "hk":
         return bool(_HK_NAME_OUT.search(name or ""))
+    if mkt == "kr":                     # 한국은 손으로 고른 목록(소비재·메모리·기판·전력기기)이라 은행·리츠가 없다 — 업종 이름으로만 한 번 더
+        return bool(_re.search(r"은행|리츠|부동산|금융지주", (sector or "") + " " + (name or "")))
     return False
 
 

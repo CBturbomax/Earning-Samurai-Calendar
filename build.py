@@ -24,6 +24,7 @@ from pathlib import Path
 
 import companies
 import companies_hk
+import companies_kr
 import companies_us
 import rtget
 from descriptions import DESC_KO
@@ -39,7 +40,7 @@ VERSION = HERE / "version.txt"
 
 # 시장별 주목종목 사전. 코드가 시장 사이에 겹치므로(일본 8035 / 홍콩 08035)
 # 합칠 때는 "jp:8035" 처럼 시장을 앞에 붙여 키를 만든다.
-DICTS = {"jp": companies, "us": companies_us, "hk": companies_hk}
+DICTS = {"jp": companies, "us": companies_us, "hk": companies_hk, "kr": companies_kr}
 
 # 결산종별 표기를 짧게. 원문은 第１/第２/第３/本.
 KIND_MAP = {"第１": "1Q", "第２": "2Q", "第３": "3Q", "本": "본결산"}
@@ -124,6 +125,17 @@ FLAG_SVG = {
            '<ellipse cx="0" cy="-3.3" rx="1.2" ry="2.2" transform="rotate(216)"/>'
            '<ellipse cx="0" cy="-3.3" rx="1.2" ry="2.2" transform="rotate(288)"/>'
            '</g></svg>'),
+    # 태극기 — 16px 에서는 괘의 마디가 안 보이므로 태극과 네 괘의 자리만 그린다.
+    "kr": ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 15">'
+           '<rect width="21" height="15" fill="#fff"/>'
+           '<g transform="translate(10.5,7.5) rotate(33.7)">'
+           '<path d="M-3.6,0a3.6,3.6 0 0 1 7.2,0z" fill="#CD2E3A"/>'
+           '<path d="M-3.6,0a3.6,3.6 0 0 0 7.2,0z" fill="#0047A0"/>'
+           '<circle cx="-1.8" cy="0" r="1.8" fill="#CD2E3A"/><circle cx="1.8" cy="0" r="1.8" fill="#0047A0"/></g>'
+           '<g fill="#000"><rect x="2.2" y="1.6" width="3.2" height="2.2" transform="rotate(-56 3.8 2.7)"/>'
+           '<rect x="15.6" y="11.2" width="3.2" height="2.2" transform="rotate(-56 17.2 12.3)"/>'
+           '<rect x="15.6" y="1.6" width="3.2" height="2.2" transform="rotate(56 17.2 2.7)"/>'
+           '<rect x="2.2" y="11.2" width="3.2" height="2.2" transform="rotate(56 3.8 12.3)"/></g></svg>'),
 }
 
 
@@ -200,6 +212,10 @@ def to_kst(mkt: str, day: str, hhmm: str, timing: str):
     모르는 걸 아는 척하면 캘린더가 조용히 거짓말을 한다.
     """
     d = date.fromisoformat(day)
+    if mkt == "kr":
+        # 한국은 이미 KST 다. 시각이 있으면(어닝콜 일정의 예정 시각) 그대로 쓰되 정확도는 0(「경」) —
+        # 공시로 확정된 시각이 아니다. 없으면(DART 접수일만 있는 지난 공시) 날짜만 두고 시각은 비운다. 지어내지 않는다.
+        return day, (hhmm or ""), 0
     if mkt == "jp":
         # JST 와 KST 는 둘 다 UTC+9 라 시차가 없다. 날짜도 그대로다.
         # TDnet 공시에는 실제 시각이 찍혀 온다 — 그럴 때만 정확도 1 이다.
@@ -256,6 +272,16 @@ def load(mkt: str):
         merge_jp_sched(raw)
     if mkt == "us":
         merge_us_fpi(raw)
+    if mkt == "kr":
+        # DART 공시 목록은 회사별로 받아 그 기간이 통째로 덮인다 — 첫 공시일부터 오늘까지가 '받은 날'이다.
+        # 앞날(어닝콜 예정)은 잡힌 회사만 있으므로 받은 날로 치지 않는다(past_only — 오늘 뒤는 '아직 공시 전').
+        days = sorted(r["date"] for r in raw["rows"] if r.get("date") and not r.get("upcoming"))
+        today = (datetime.now(timezone.utc) + timedelta(hours=9)).date()
+        if days:
+            d0 = date.fromisoformat(days[0])
+            raw["ok_days"] = [(d0 + timedelta(days=i)).isoformat() for i in range((today - d0).days + 1)]
+        else:
+            raw["ok_days"] = []
     return raw
 
 
@@ -389,6 +415,26 @@ def load_extra():
 
 
 CAPS, SECTORS = load_extra()
+
+
+def kr_caps_fallback():
+    """caps.json 에 한국 시총이 없으면 earnings_kr.json 의 cap_krw(받아 둔 값)를 caps.json 단위(십억 달러)로 옮겨 쓴다.
+    환율은 caps.json 의 rates.KRW — 없으면 넣지 않는다(지어 넣지 않는다). scrape_caps.py 가 야후로 받으면 그쪽이 이긴다."""
+    try:
+        cos = json.loads((HERE / "data" / "earnings_kr.json").read_text(encoding="utf-8")).get("companies") or {}
+        krw = float(json.loads((HERE / "data" / "caps.json").read_text(encoding="utf-8")).get("rates", {}).get("KRW") or 0)
+    except (OSError, ValueError):
+        return 0
+    n = 0
+    for code, c in cos.items():
+        k = "kr:" + code
+        if k not in CAPS and c.get("cap_krw") and krw > 0:
+            CAPS[k] = round(c["cap_krw"] / krw / 1e9, 3)
+            n += 1
+    return n
+
+
+KR_CAP_FALLBACK = kr_caps_fallback()
 try:
     INDUSTRIES = json.loads((HERE / "data" / "caps.json").read_text(encoding="utf-8")).get("industries", {})
 except (ValueError, OSError):
@@ -670,7 +716,8 @@ def load_fin():
     for name, prefix in (("financials.json", "us:"),
                          ("financials_intl.json", ""),
                          ("financials_fpi.json", ""),
-                         ("financials_jp.json", "")):
+                         ("financials_jp.json", ""),
+                         ("financials_kr.json", "")):       # 한국 — kr_pack.py 가 만든다(열쇠 kr:코드, 원)
         p = HERE / "data" / name
         if not p.exists():
             continue
@@ -3151,7 +3198,7 @@ def write_seg_holes(screen=None):
     # 그 분기를 '있다'고 보고 영영 안 물었다.
     shown = {k: {r[0] for r in v.get("pts") or [] if any(x is not None for x in r[1:])} for k, v in (screen or {}).items()}
     for key, f in FIN.items():
-        if f.get("freq") not in ("Q", "H"):
+        if f.get("freq") not in ("Q", "H") or key.startswith("kr:"):     # 한국은 수집기가 없다 — 다른 수집기가 kr: 열쇠를 두드리지 않게
             continue
         if screen is not None and key in shown:
             miss = [p["end"] for p in f.get("points") or []
@@ -5408,6 +5455,30 @@ def pack_en(r, mkt):
             ] + list(est or to_kst(mkt, r["date"], hhmm, timing))
 
 
+KR_KIND = {"잠정실적": "잠정실적", "분기보고서": "분기보고서", "반기보고서": "반기보고서", "사업보고서": "사업보고서",
+           "IR예정": "예정(어닝콜 일정)"}
+
+
+def kr_period(q):
+    """'3Q26' -> '2026년 9월 분기'(달력 분기 — 다른 시장 결산기 칸과 같은 말). 못 읽으면 빈 문자열."""
+    m = re.match(r"^([1-4])Q(\d\d)$", q or "")
+    return f"20{m.group(2)}년 {int(m.group(1)) * 3}월 분기" if m else ""
+
+
+def pack_kr(r):
+    """한국 — 이름이 이미 한글이라 음차하지 않는다. 결산기 칸에 '2026년 9월 분기 · 잠정실적', 분기 칸에 '3Q'.
+    시각: 지난 공시는 DART 접수일만 있어 비운다. 앞날(어닝콜 일정)은 예정 시각을 「경」으로(to_kst)."""
+    q = r.get("q") or ""
+    kind = KR_KIND.get(r.get("kind") or "", r.get("kind") or "")
+    fy = " · ".join(x for x in (kr_period(q), kind) if x)
+    k = "kr:" + r["code"]
+    return [r["date"], r["code"], r.get("name") or r["code"], fy, q[:2] if kr_period(q) else q,
+            r.get("sector", "") or SECTORS.get(k, ""),
+            MARKET_KO.get(r.get("market", ""), r.get("market", "")),
+            r.get("name") or "", 2, "kr", "", CAPS.get(k, 0)
+            ] + list(to_kst("kr", r["date"], r.get("time") or "", ""))
+
+
 try:
     RATES_NOW = json.loads((HERE / "data" / "caps.json").read_text(encoding="utf-8")).get("rates", {})
 except (OSError, ValueError):
@@ -5452,6 +5523,30 @@ def nocap_keep_jp(packed):
             keep.add(k)
     print(f"  시총 없는 일본 회사 중 규모 필터를 통과시키는 큰 회사: {len(keep):,}곳 — {' '.join(sorted(k[3:] for k in keep))}")
     return sorted(keep)
+
+
+def gp_kr(on_screen):
+    """한국 회사 GP — data/gp_q.json(stockanalysis, scrape_fin_intl.write_gp)과 같은 꼴 {열쇠: [통화, 첫 분기 번호, [GP…], [매출…]]}(백만 단위).
+    financials_kr.json 의 points 에 gp 가 있다. 작아서(회사 수십 곳) 페이지에 싣고, 화면의 cmpLoadGP 가 gp_q.json 과 합친다."""
+    def mil(v):
+        x = v / 1e6
+        return round(x) if abs(x) >= 100 else round(x, 2)
+    out = {}
+    for k, rec in FIN.items():
+        if not k.startswith("kr:") or k not in on_screen:
+            continue
+        cells = {}
+        for p_ in rec.get("points") or []:
+            lab = q_label(p_["end"]) if p_.get("end") else p_.get("label")
+            m_ = re.match(r"^([1-4])Q(\d\d)$", lab or "")
+            if not m_ or p_.get("gp") is None or not p_.get("rev"):
+                continue
+            cells[(2000 + int(m_.group(2))) * 4 + int(m_.group(1)) - 1] = (mil(p_["gp"]), mil(p_["rev"]))
+        if cells:
+            a, b = min(cells), max(cells)
+            out[k] = [rec.get("cur") or "KRW", a, [cells.get(i, (None, None))[0] for i in range(a, b + 1)],
+                      [cells.get(i, (None, None))[1] for i in range(a, b + 1)]]
+    return out
 
 
 def load_fx(fin_packed):
@@ -5675,6 +5770,9 @@ def ann_fallback(ann, packed, fcst):
     # 결산 달은 캘린더 줄의 결산기 표기(「3월 결산」)에서. 회원님(10/30): "왜 저 표는 안 그려주는 거야?"
     fy_mon = {}
     for r in packed:
+        # 한국 줄의 결산기 칸은 '2025년 9월 분기 · 잠정실적'(분기 끝 달)이다 — 결산 달은 사업보고서 줄에서만 읽는다
+        if r[9] == "kr" and "사업보고서" not in (r[3] or ""):
+            continue
         m = re.search(r"(\d{1,2})\s*월", r[3] or "")
         if m:
             fy_mon[r[9] + ":" + r[1]] = int(m.group(1))
@@ -5771,7 +5869,7 @@ def build():
             rows = [r for r in rows if not HK_NOT_RESULT.search(r.get("fy") or "")]
             if len(rows) < n0:
                 print(f"  hk: 설명회·콜 안내 공시 {n0 - len(rows):,}건 뺌")
-        got = [pack_jp(r) if m == "jp" else pack_en(r, m) for r in rows]
+        got = [pack_jp(r) if m == "jp" else pack_kr(r) if m == "kr" else pack_en(r, m) for r in rows]
         if m == "us":
             got = dedupe_moved(got)
         packed += got
@@ -5883,7 +5981,19 @@ def build():
         ko = cur[0] if cur else getattr(DICTS["us"], "NAMES", {}).get(c, "") or (NAMES_AI.get("us:" + c) or [""])[0]
         sec = r["sector"] or SECTORS.get("us:" + c, "")
         nodate.append(["", c, ko or r["name"], "", "", US_SECTOR_KO.get(sec, sec), "", r["name"], 2, "us", "", r["cap"], "", "", 0])
-    on_screen |= {"us:" + p[1] for p in nodate}
+    # 한국 — 발표 줄이 아직 없는 회사도 검색·상세창·비교 탭에는 나온다(위 미국 nodate 와 같은 길). 목록은 earnings_kr.json companies.
+    have_kr = {p[1] for p in packed if p[9] == "kr"}
+    kr_nodate = 0
+    for c, v in companies_kr.COMPANIES.items():
+        if c in have_kr or "kr:" + c in OUT_KEYS or excluded("kr", v.get("name", ""), v.get("sector", "")) or blocked("kr", c):
+            continue
+        nodate.append(["", c, v.get("name") or c, "", "", v.get("sector", ""), MARKET_KO.get(v.get("mkt", ""), v.get("mkt", "")),
+                       v.get("name") or "", 2, "kr", "", CAPS.get("kr:" + c, 0), "", "", 0])
+        kr_nodate += 1
+    if companies_kr.COMPANIES:
+        print(f"  한국: 회사 {len(companies_kr.COMPANIES):,}곳 · 발표 줄 있는 회사 {len(have_kr):,} · 줄 없이 검색·상세창에만 {kr_nodate:,}"
+              + (f" · 시총은 earnings_kr.json 의 cap_krw 로 {KR_CAP_FALLBACK:,}곳(야후 시총 없음)" if KR_CAP_FALLBACK else ""))
+    on_screen |= {p[9] + ":" + p[1] for p in nodate}
     print(f"  상장은 했는데 실적 발표일이 없는 미국 회사(검색·상세창에만): {len(nodate):,}곳"
           + (" — " + " ".join(p[1] for p in nodate[:12]) if nodate else "")
           + f" · 과거 실적이 없어 안 실은 곳 {len(nodate_skip):,}" + (" — " + " ".join(nodate_skip[:20]) if nodate_skip else ""))
@@ -6157,6 +6267,10 @@ def build():
         "geo": geo_out,
         # 분기 평균 환율(1 USD = x 통화, 열쇠 "YYYY-MM" 분기 끝 달) — 「실적 비교」가 mil USD 로 통일할 때만 쓴다(scrape_fx.py)
         "fx": load_fx(FIN_PK),
+        # 한국 GP(gp_q.json 과 같은 꼴) — 비교 탭 GPM. 화면이 gp_q.json 을 받을 때 합친다.
+        "gpKr": gp_kr(on_screen),
+        # 자동 수집이 없는 시장(한국) — 푸터가 '회사가 발표하면 그날 채워진다'고 말하지 않게
+        "noAuto": [m for m in MARKET_ORDER if MARKETS[m].get("auto") is False],
         "ord": ord_out,
         # 일본 월매출(月次). [날짜, 시각, 코드, 한글명, 원문명, 대상월, 달정확도,
         #                  제목, 첨부, 시총, 업종] — 여기는 '무엇을 언제 냈나'고
@@ -6171,7 +6285,8 @@ def build():
     except Exception as e:                        # noqa: BLE001
         print(f"  ! 빈 분기 목록 실패: {e!r}")
     try:
-        audit_gaps(packed, payload["fin"], payload["seg"])
+        # 한국은 수집기가 없다(kr_pack.py 로 손으로 묶는다) — 빈칸 목록에 올리면 다른 시장 수집기가 kr: 열쇠를 두드린다
+        audit_gaps([p for p in packed if p[9] != "kr"], {k: v for k, v in payload["fin"].items() if not k.startswith("kr:")}, payload["seg"])
     except Exception as e:                        # noqa: BLE001 — 점검이 실패해도 페이지는 만든다
         print(f"  ! 빈칸 점검 실패: {e!r}")
 
@@ -7315,7 +7430,7 @@ body.ph .md .ms { font-size:15px; }
 <h2><span class="n">5</span>📈 실적 스크리너 <span class="meta" id="scrMeta"></span></h2>
 <div class="tools scrtools">
   <span class="scrpre" id="scrPre"></span>
-  <select id="scrMkt"><option value="">미국·일본·홍콩</option><option value="us">미국</option><option value="jp">일본</option><option value="hk">홍콩</option></select>
+  <select id="scrMkt"><option value="">전체 시장</option><option value="us">미국</option><option value="jp">일본</option><option value="hk">홍콩</option><option value="kr">한국</option></select>
   <select id="scrCap">
     <option value="0">시총 가리지 않기</option><option value="0.5" selected>5,000억원 이상</option>
     <option value="1">1조원 이상</option><option value="3">3조원 이상</option><option value="10">10조원 이상</option>
@@ -8606,6 +8721,8 @@ function links(m, code) {
                           'SEC 공시',
                           'https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&ticker=' +
                           code + '&type=10-&dateb=&owner=include&count=40'];
+  if (m === 'kr') return ['네이버 증권', 'https://finance.naver.com/item/main.naver?code=' + code,
+                          'DART 공시', 'https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=' + encodeURIComponent((rowOfKey('kr:' + code) || [])[2] || code)];
   return ['HKEX 종목정보',
           'https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sym=' +
           String(code).replace(/^0+/, '') + '&sc_lang=en',
@@ -8671,7 +8788,7 @@ function openModal(k, dt) {
   const dd = Math.round((parse(r[0]) - parse(D.today)) / 86400000);
   const dn = doneInfo(r);
   document.getElementById('mdList').innerHTML =      // 발표일·분기·테마 줄은 뺐다(회원님 11/03)
-    (!r[0] ? '<dt>실적 발표일</dt><dd>아직 잡히지 않음 <span class="dim">(실적 캘린더에 날짜가 없는 회사 — 갓 상장했거나 일정을 못 받은 회사)</span></dd>' : '') +
+    (!r[0] ? '<dt>실적 발표일</dt><dd>아직 잡히지 않음 <span class="dim">' + (m === 'kr' ? '(발표일 공시를 아직 못 받은 회사)' : '(실적 캘린더에 날짜가 없는 회사 — 갓 상장했거나 일정을 못 받은 회사)') + '</span></dd>' : '') +
     (r[10] ? '<dt>발표 시각</dt><dd>' + esc(r[10]) +
              (r[10] === '장전' ? ' (Before Open)' : r[10] === '장중' ? ' (Market Hours)' : ' (After Close)') +
              (r[13] ? ' · 한국 ' + esc(r[12].slice(5).replace('-', '/')) + ' ' + r[13] + (r[14] === 2 ? ' (회사 예정 시각)' : r[14] ? ' (실제 공시 시각)' : '경') : '') + '</dd>' : '') +
@@ -9011,7 +9128,7 @@ function finBlock(m, code) {
   const biz = bizLine(m, code) + fcstTable(m, code) + pxSlot(key);
   // 실적 수치가 없어도 부문은 있을 수 있다. 그때 통화를 'USD' 로 박아 두면
   // 일본 회사의 엔화 막대에 '단위: bil USD' 라고 적히는 거짓말이 된다.
-  const MKT_CUR = { jp: 'JPY', hk: 'HKD' };
+  const MKT_CUR = { jp: 'JPY', hk: 'HKD', kr: 'KRW' };
   SEG_AXIS = null;
   if (!f) return biz + (sg
     ? '<div class="finwrap">' + segChart(sg, MKT_CUR[m] || 'USD') + '</div>'
@@ -9437,7 +9554,7 @@ function segChart(sg, cur) {
   }
   // 합쳐 이은 줄이 있으면 YoY 는 그린 값끼리만 견준다(names 를 복사해 넘기면 segRender 가 원자료를 안 섞는다 — 섞으면 합친 첫 해 YoY 가 +96% 로 튄다)
   let html = segDraw(sg, joinTag ? names.slice() : names, onAxis(nowPts, names.length), cur,
-    cut ? '지금 기준 · ' + nowSpan + (carried ? ' · 그대로 이어지는 ' + carried + '개는 앞 분기부터' : '') + joinTag : '');
+    '');   // 회원님 12/9: '지금 기준 · … 앞 분기부터' 같은 안내 배지는 안 단다
   if (cut && oldPts.length >= 2) {
     // 옛 기준 그림: 안에서 이름만 바뀐 줄(끝난 다음 분기에 다른 이름이 같은 크기로 시작)은 한 줄로, 쪼개진 부문(④)은 새 부문들의 합으로 지금까지 잇는다.
     let op = oldPts.map(r => r.slice());
@@ -9615,8 +9732,7 @@ function segRender(id) {
     '<div class="finlegend">' + names.map((nm, j) => !has(j) ? '' :
       '<span class="lg seglg' + (off.has(j) ? ' off' : '') + '" data-sid="' + id + '" data-j="' + j + '" style="--c:' +
       SEG_COLORS[j % SEG_COLORS.length] + '">' + esc(nm) + '</span>').join('') +
-    '<span class="src" style="font-size:15px">범례를 누르면 끄고 켭니다' +
-    (SEG_UVSET && pts.some(r => SEG_UVSET.has(r[0])) ? ' · <span style="color:#f0a030">? 붙은 분기는 검산 안 된 값(원문과 총매출이 안 맞음)</span>' : '') + '</span></div>';
+    (SEG_UVSET && pts.some(r => SEG_UVSET.has(r[0])) ? '<span class="src" style="font-size:15px"><span style="color:#f0a030">? 붙은 분기는 검산 안 된 값(원문과 총매출이 안 맞음)</span></span>' : '') + '</div>';
 }
 document.addEventListener('click', e => {
   const t = e.target.closest && e.target.closest('.seglg');
@@ -10072,7 +10188,8 @@ function renderFoot() {
     // 시장 이름(일본·미국·홍콩)은 셋 다 받침으로 끝나므로 조사는 '은'이다.
     out += FL(m) + ' ' + MKT[m].ko + '은 <b>이미 나온 공시</b>를 모읍니다. ' +
       lastOk[m] + ' 까지가 지금 가진 전부이고, 그 뒤는 못 받은 게 아니라 ' +
-      '<b>아직 공시가 없는 것</b>입니다. 회사가 발표하면 그날 채워집니다.<br>';
+      '<b>아직 공시가 없는 것</b>입니다. ' +
+      ((D.noAuto || []).includes(m) ? '자동 수집은 아직 없어 손으로 다시 받을 때 채워집니다.<br>' : '회사가 발표하면 그날 채워집니다.<br>');
   }
   document.getElementById('gapNote').innerHTML = out;
 }
@@ -10111,7 +10228,7 @@ function bdDraw() {
      줄 = 업종, 위에서 아래로 3개월 지수 대비 강한 순. 상태 한 단어 + 고점 대비 + RS 선(52주). */
   const B = D.board || [], el = document.getElementById('board');
   if (!B.length) { el.innerHTML = '<p class="meta">주가를 아직 모으는 중입니다.</p>'; return; }
-  const MK = { us: FL('us') + ' 미국', jp: FL('jp') + ' 일본', hk: FL('hk') + ' 홍콩' };
+  const MK = { us: FL('us') + ' 미국', jp: FL('jp') + ' 일본', hk: FL('hk') + ' 홍콩', kr: FL('kr') + ' 한국' };
   const pf = v => v == null ? '—' : (v > 0 ? '+' : '') + (Math.abs(v) >= 10 ? Math.round(v) : v.toFixed(1));
   const cls = v => v == null ? '' : v >= 0 ? 'up' : 'dn';
   const ST = t => {
@@ -10374,7 +10491,7 @@ function cmpFx(cur, i) {
   Object.keys(R).sort().forEach(x => { if (x <= key) best = R[x]; });
   return best;
 }
-const cmpCur = k => (D.fin && D.fin[k] && D.fin[k].cur) || (k.startsWith('us:') ? 'USD' : k.startsWith('jp:') ? 'JPY' : null);
+const cmpCur = k => (D.fin && D.fin[k] && D.fin[k].cur) || (k.startsWith('us:') ? 'USD' : k.startsWith('jp:') ? 'JPY' : k.startsWith('kr:') ? 'KRW' : null);
 const cmpCoName = k => { const r = rowOfKey(k); return r ? r[2] : k; };
 const cmpLineName = (k, it) => cmpCoName(k) + (it === 'tot' ? '' : ' · ' + it.slice(2));
 
@@ -10384,8 +10501,8 @@ function cmpLoadGP() {
   if (GPQ || GPQ_ST) return;
   GPQ_ST = 'loading';
   fetch('./data/gp_q.json?t=' + Math.floor(Date.now() / 36e5)).then(r => r.ok ? r.json() : Promise.reject(r.status))
-    .then(j => { GPQ = j.q || {}; GPQ_ST = ''; cmpDraw(); })
-    .catch(() => { GPQ_ST = 'fail'; cmpDraw(); });
+    .then(j => { GPQ = Object.assign({}, j.q || {}, D.gpKr || {}); GPQ_ST = ''; cmpDraw(); })    // 한국 GP 는 페이지에 실려 온다(D.gpKr)
+    .catch(() => { if (D.gpKr && Object.keys(D.gpKr).length) { GPQ = Object.assign({}, D.gpKr); GPQ_ST = ''; } else GPQ_ST = 'fail'; cmpDraw(); });
 }
 
 /* 선 하나의 분기 값 — Map(분기 번호 → {rev, op, gp, gpr, tot, h, sig}) mil USD. 못 그리면 이유 문자열. */
