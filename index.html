@@ -22,7 +22,7 @@ try { localStorage.removeItem('esFit'); } catch (e) {}
 <script>
 /* GitHub Pages/CDN 이 예전 index.html 을 잡고 있어도, 한 번 최신판을 받은 뒤부터는
    version.txt 를 no-store 로 확인해 새 빌드가 있으면 query string 을 바꿔 강제 갱신한다. */
-const ES_BUILD = "20261209011013";
+const ES_BUILD = "20261209011106";
 setTimeout(() => {
   fetch('./version.txt?t=' + Date.now(), {cache:'no-store'})
     .then(r => r.ok ? r.text() : '')
@@ -480,15 +480,23 @@ input[type=search]:focus { outline:2px solid var(--a1); border-color:var(--a1); 
 .cmpchip.on .bar i { background:var(--c); }
 .cmppair { display:inline-flex; gap:3px; margin-right:8px; }
 .cmppair .cmpb + .cmpb { font-size:15px; }
-.cmpgrid { display:grid; grid-template-columns:1fr; gap:2px; }   /* 세로 한 줄 — 한 번에 세로로 캡처해 돌린다(회원님 12/9) */
+.cmprlab { font-size:17px; margin-left:6px; }
+.cmpruler { position:relative; flex:1 1 100%; max-width:760px; margin-top:6px; border:1px solid var(--line); border-radius:6px;
+            background:var(--bg); user-select:none; touch-action:none; cursor:cell; font-size:12px; color:var(--mute); }
+.cmpruler .yr, .cmpruler .qs { display:flex; }
+.cmpruler .yr span { text-align:center; border-left:1px solid var(--line); padding:3px 0; color:var(--fg); }
+.cmpruler .qs span { flex:1; text-align:center; padding:3px 0; border-top:1px solid var(--line); }
+.cmpruler .qs span.y0 { border-left:1px solid var(--line); }
+.cmpruler .yr span:first-child, .cmpruler .qs span:first-child { border-left:none; }
+.cmpruler .box { position:absolute; top:-2px; bottom:-2px; border:2px solid var(--a1); background:rgba(240,67,90,.14); border-radius:4px; cursor:grab; }
+.cmpruler .box .e { position:absolute; top:-2px; bottom:-2px; width:10px; cursor:ew-resize; }
+.cmpruler .box .l { left:-6px; } .cmpruler .box .r { right:-6px; }
+.cmpgrid { display:grid; grid-template-columns:1fr; gap:2px; max-width:760px; }   /* 세로 한 줄 — 한 번에 세로로 캡처해 돌린다(회원님 12/9) */
 .cmpcell { min-width:0; }
 .cmpcell .finbox { overflow:hidden; margin-bottom:0; }
 .cmpcell .finsvg { min-width:0; width:100%; cursor:crosshair; touch-action:pan-y; }
 .cmpcell .finhead { margin:4px 0 0; }
-.cmpbrush { fill:rgba(240,67,90,.18); stroke:var(--a1); stroke-width:1; }
           border-radius:6px; cursor:pointer; touch-action:none; user-select:none; }
-.cmph { cursor:ew-resize; } .cmph .bar { display:none; }
-.cmph .tag { font-size:13px; font-weight:800; fill:var(--a1); display:none; } .cmph.drag .tag { display:inline; }   /* 캡처에 안 찍히게 — 끌 때만 */
 .cmpnote { color:var(--mute); font-size:16px; margin:6px 0 0; }
 .cmpadd { margin-left:12px; font-size:16px; padding:6px 12px; vertical-align:middle; }
 .chk {
@@ -983,7 +991,7 @@ body.ph .md .ms { font-size:15px; }
 <body>
 <div class="wrap">
 
-<div class="topline"><span class="fl fl-us" role="img" aria-label="미국"></span> 미국 <b>14,136</b> · <span class="fl fl-jp" role="img" aria-label="일본"></span> 일본 <b>8,753</b> · <span class="fl fl-hk" role="img" aria-label="홍콩"></span> 홍콩 <b>9,927</b> · 합계 <b>22,296건</b> · 수집 <b>2025-07-09 ~ 2027-02-07</b> · 갱신 2026-12-09 10:10 KST</div>
+<div class="topline"><span class="fl fl-us" role="img" aria-label="미국"></span> 미국 <b>14,136</b> · <span class="fl fl-jp" role="img" aria-label="일본"></span> 일본 <b>8,753</b> · <span class="fl fl-hk" role="img" aria-label="홍콩"></span> 홍콩 <b>9,927</b> · 합계 <b>22,296건</b> · 수집 <b>2025-07-09 ~ 2027-02-07</b> · 갱신 2026-12-09 10:11 KST</div>
 <div class="hero">
 <aside class="feed" aria-label="방금 실적을 발표한 회사">
   <div class="fdhead"><span class="fddot" aria-hidden="true"></span>방금 발표
@@ -4290,7 +4298,7 @@ function cmpDraw() {
       return;
     }
     const pct = m.kind === 'pct', fmt = pct ? pcN : fmtN;
-    const opt = { vals: val, fmt, pct, H: 260, W: Math.max(820, n * 36), colors };   // 점마다 숫자를 다 적는다(회원님 12/9) — 칸이 많으면 그림을 넓혀 숫자 자리를 낸다
+    const opt = { vals: val, fmt, pct, H: 280, W: Math.max(640, n * 30), colors };   // 화면에선 폭 760 안으로 — 캡처해 폰으로 봐도 읽히게(12/9)   // 점마다 숫자를 다 적는다(회원님 12/9) — 칸이 많으면 그림을 넓혀 숫자 자리를 낸다
     let cell = CS.m.includes(m.id) ? '<div class="cmpcell"><div class="finhead sub">' + m.t + '</div>' + segLines(names, labs, ok, opt) + '</div>' : '';
     if (CS.m.includes(m.id + '_y')) {
       const yv = (i, j) => {
@@ -4312,83 +4320,29 @@ function cmpDraw() {
   if (skipped.length) h += '<p class="cmpnote">안 그린 지표: ' + esc(skipped.join(' · ')) + '</p>';
   if (bad.length) h += '<p class="cmpnote">못 그린 줄: ' + esc(bad.join(' · ')) + '</p>';
   out.innerHTML = cells.length ? '<div class="finwrap">' + h + '</div>' : '';
-  cmpBrush(a, lo, hi);
 }
 
-/* 기간은 차트 안에서 바로 고친다(회원님 12/9 — 엑셀처럼).
-   · 그림 양 끝의 손잡이(빨간 세로 막대)를 끌면 시작·끝 분기가 한 칸씩 늘고 준다 — 바깥으로 끌면 안 보이던 앞 분기가 들어온다.
-   · 그림 가운데를 끌면 그 구간만 남긴다. 두 번 누르면 전체 기간. */
-function cmpBrush(a0, lo, hi) {
-  const b0 = a0 + (+((document.querySelector('#cmpOut .cmpcell svg') || {}).dataset || {}).n || 1) - 1;
-  document.querySelectorAll('#cmpOut .cmpcell svg').forEach(svg => {
-    const vb = svg.viewBox.baseVal, W = vb.width, H = vb.height, L = 58, R = 52;
-    const n = +(svg.dataset.n || 0); if (!n) return;
-    const st = (W - L - R) / n, NS = 'http://www.w3.org/2000/svg';
-    const ux = ev => { const r = svg.getBoundingClientRect(); return (ev.clientX - r.left) * W / r.width; };
-    const el = (tag, at) => { const e = document.createElementNS(NS, tag); Object.keys(at).forEach(k => e.setAttribute(k, at[k])); svg.appendChild(e); return e; };
-    // 손잡이 둘 — 끄는 동안 붙은 이름표가 새 분기를 보여 준다
-    const grip = (side) => {
-      const x = side === 'l' ? L : W - R;
-      const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'cmph'); svg.appendChild(g);
-      const hit = document.createElementNS(NS, 'rect');
-      Object.entries({ x: x - 9, y: 20, width: 18, height: H - 70, fill: 'transparent' }).forEach(([k, v]) => hit.setAttribute(k, v));
-      const bar = document.createElementNS(NS, 'rect');
-      Object.entries({ x: x - 3, y: H / 2 - 40, width: 6, height: 80, rx: 3, class: 'bar' }).forEach(([k, v]) => bar.setAttribute(k, v));
-      const tag = document.createElementNS(NS, 'text');
-      Object.entries({ x: x, y: 16, 'text-anchor': side === 'l' ? 'start' : 'end', class: 'tag' }).forEach(([k, v]) => tag.setAttribute(k, v));
-      tag.textContent = cmpLab(side === 'l' ? a0 : b0);
-      g.append(hit, bar, tag);
-      g.addEventListener('pointerdown', ev => {
-        ev.preventDefault(); ev.stopPropagation(); g.classList.add('drag');
-        const x0 = ux(ev);
-        let a = a0, b = b0;
-        const mv = e => {
-          const d = Math.round((ux(e) - x0) / st);
-          if (side === 'l') a = Math.max(lo, Math.min(b0 - 1, a0 + d)); else b = Math.min(hi, Math.max(a0 + 1, b0 + d));
-          tag.textContent = cmpLab(side === 'l' ? a : b);
-          g.setAttribute('transform', 'translate(' + (side === 'l' ? (a - a0) : (b - b0)) * st + ',0)');
-        };
-        const up = () => {
-          document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', up);
-          if (a !== a0 || b !== b0) { CS.from = cmpLab(a); CS.to = cmpLab(b); CS.full = 0; cmpSave(); cmpDraw(); }
-          else { g.removeAttribute('transform'); g.classList.remove('drag'); }
-        };
-        document.addEventListener('pointermove', mv); document.addEventListener('pointerup', up);
-      });
-    };
-    // 가운데 끌기 = 그 구간만
-    let s0 = null, box = null;
-    const qi = x => Math.max(0, Math.min(n - 1, Math.floor((x - L) / st)));
-    svg.addEventListener('pointerdown', ev => {
-      if (ev.button !== 0 || ev.target.closest('.cmph')) return;
-      s0 = qi(ux(ev)); svg.setPointerCapture(ev.pointerId);
-      box = el('rect', { class: 'cmpbrush', y: 0, height: H, x: L + st * s0, width: st });
-    });
-    svg.addEventListener('pointermove', ev => {
-      if (s0 == null) return;
-      const i = qi(ux(ev)), x0 = Math.min(s0, i), x1 = Math.max(s0, i);
-      box.setAttribute('x', L + st * x0); box.setAttribute('width', st * (x1 - x0 + 1));
-    });
-    svg.addEventListener('pointerup', ev => {
-      if (s0 == null) return;
-      const i = qi(ux(ev)), x0 = Math.min(s0, i), x1 = Math.max(s0, i);
-      s0 = null; if (box) box.remove();
-      if (x1 - x0 >= 1) { CS.from = cmpLab(a0 + x0); CS.to = cmpLab(a0 + x1); CS.full = 0; cmpSave(); cmpDraw(); }
-    });
-    svg.addEventListener('dblclick', () => { CS.from = ''; CS.to = ''; CS.full = 1; cmpSave(); cmpDraw(); });
-    grip('l'); grip('r');
-  });
-}
-
-/* 기간 — 아래 막대(전체 기간)의 창을 끌어 늘리고 줄이고 옮긴다. 양 끝 손잡이 = 시작·끝, 가운데 = 통째로 옮기기. */
+/* 기간 — 엑셀처럼(회원님 12/9). 분기 눈금(연도 줄 + 1Q·2Q·3Q·4Q 줄)에 고른 구간이 테두리 상자로 보인다.
+   상자 양 끝을 끌면 늘리고 줄이고, 상자 가운데를 끌면 옮기고, 상자 밖을 누른 채 끌면 그 구간을 새로 고른다. */
 function cmpRangeUI(lo, hi, a, b) {
   const el = document.getElementById('cmpRange');
-  const opts = sel => { let s = ''; for (let i = lo; i <= hi; i++) s += '<option value="' + cmpLab(i) + '"' + (i === sel ? ' selected' : '') + '>' + cmpLab(i) + '</option>'; return s; };
-  el.innerHTML = '<span class="lbl">기간</span><select data-rg="from">' + opts(a) + '</select> ~ <select data-rg="to">' + opts(b) + '</select>' +
+  const N = hi - lo + 1;
+  let yr = '', qs = '';
+  for (let i = lo; i <= hi; i++) {
+    if (i === lo || i % 4 === 0) {
+      const span = Math.min(hi + 1, (Math.floor(i / 4) + 1) * 4) - i;
+      yr += '<span style="flex:' + span + '">' + (span >= 2 ? Math.floor(i / 4) : "'" + String(Math.floor(i / 4) % 100)) + '</span>';
+    }
+    qs += '<span class="' + (i % 4 === 0 ? 'y0' : '') + '">' + (i % 4 + 1) + 'Q</span>';
+  }
+  el.innerHTML = '<span class="lbl">기간</span>' +
     [['2년', 7], ['3년', 11], ['5년', 19], ['전체', 999]].map(([t, w]) =>
       '<button type="button" class="cmpb' + (b === hi && (w === 999 ? a === lo : a === Math.max(lo, hi - w)) ? ' on' : '') + '" data-rgw="' + w + '">' + t + '</button>').join('') +
-    '';
-  el.dataset.lo = lo; el.dataset.hi = hi;
+    '<b class="cmprlab">' + cmpLab(a) + ' ~ ' + cmpLab(b) + '</b>' +
+    '<div style="flex-basis:100%;height:0"></div>' +
+    '<div class="cmpruler"><div class="yr">' + yr + '</div><div class="qs">' + qs + '</div>' +
+    '<div class="box" style="left:' + ((a - lo) / N * 100) + '%;width:' + ((b - a + 1) / N * 100) + '%"><i class="e l"></i><i class="e r"></i></div></div>';
+  el.dataset.lo = lo; el.dataset.hi = hi; el.dataset.a = a; el.dataset.b = b;
 }
 
 function cmpAddCo(k, it) {
@@ -4442,10 +4396,41 @@ function cmpAddCo(k, it) {
     }
   });
   const rg = document.getElementById('cmpRange');
-  rg.addEventListener('change', e => {
-    const t = e.target; if (!t.dataset.rg) return;
-    if (t.dataset.rg === 'from') CS.from = t.value; else CS.to = t.value;
-    CS.full = 0; cmpSave(); cmpDraw();
+  let drag = null;
+  const qAt = ev => {
+    const r = rg.querySelector('.cmpruler').getBoundingClientRect(), lo = +rg.dataset.lo, hi = +rg.dataset.hi;
+    return lo + Math.max(0, Math.min(hi - lo, Math.floor((ev.clientX - r.left) / r.width * (hi - lo + 1))));
+  };
+  const paint = (x, y) => {
+    const lo = +rg.dataset.lo, N = +rg.dataset.hi - lo + 1, bx = rg.querySelector('.box');
+    bx.style.left = (x - lo) / N * 100 + '%'; bx.style.width = (y - x + 1) / N * 100 + '%';
+    rg.querySelector('.cmprlab').textContent = cmpLab(x) + ' ~ ' + cmpLab(y);
+  };
+  rg.addEventListener('pointerdown', e => {
+    const ru = e.target.closest('.cmpruler'); if (!ru) return;
+    e.preventDefault();
+    const a = +rg.dataset.a, b = +rg.dataset.b, i = qAt(e);
+    const kind = e.target.classList.contains('l') ? 'l' : e.target.classList.contains('r') ? 'r'
+      : (i >= a && i <= b && e.target.closest('.box')) ? 'm' : 'new';
+    drag = { kind, a, b, i0: i, x: kind === 'new' ? i : a, y: kind === 'new' ? i : b };
+    ru.setPointerCapture(e.pointerId);
+    paint(drag.x, drag.y);
+  });
+  rg.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const lo = +rg.dataset.lo, hi = +rg.dataset.hi, i = qAt(e);
+    let x = drag.a, y = drag.b;
+    if (drag.kind === 'l') x = Math.min(i, y - 1);
+    else if (drag.kind === 'r') y = Math.max(i, x + 1);
+    else if (drag.kind === 'm') { const d = Math.max(lo - drag.a, Math.min(hi - drag.b, i - drag.i0)); x = drag.a + d; y = drag.b + d; }
+    else { x = Math.min(drag.i0, i); y = Math.max(drag.i0, i); }
+    drag.x = x; drag.y = y; paint(x, y);
+  });
+  rg.addEventListener('pointerup', () => {
+    if (!drag) return;
+    let { x, y } = drag; drag = null;
+    if (y - x < 1) { if (y < +rg.dataset.hi) y = x + 1; else x = y - 1; }   // 적어도 두 분기
+    CS.from = cmpLab(x); CS.to = cmpLab(y); CS.full = 0; cmpSave(); cmpDraw();
   });
   document.addEventListener('click', e => {                     // 상세창의 「📊 비교에 더하기」
     const m = e.target.closest && e.target.closest('.cmpadd');
