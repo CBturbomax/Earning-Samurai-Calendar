@@ -83,10 +83,24 @@ MARKETS = {
         "past_only": True,
         "auto": False,          # 자동 수집이 없다 — 화면이 '회사가 발표하면 그날 채워진다'고 말하지 않게
     },
+    # 유럽(회원님 12/9, docs/intent/europe.md) — 피어로 볼 화장품·미용 / 명품·의류 / 반도체 / 전력기기 회사만(companies_eu.py).
+    # scrape_eu.py(워크플로 eu.yml)가 stockanalysis 에서 실적·다음 발표일·시총을 받는다. 지난 발표일은 받을 곳이 없어 앞날만 있다.
+    "eu": {
+        "ko": "유럽",
+        "flag": "🇪🇺",
+        "accent": "#5B8DEF",
+        "data": "earnings_eu.json",
+        "tz": "Europe/Paris",
+        "scraper": "scrape_eu.py",
+        "timing": False,
+        "cap": False,
+        "note": "다음 발표 예정일만 있습니다(지난 발표일은 받을 곳이 없음). 반기에만 이익을 내는 회사는 반기로 보입니다.",
+        "past_only": False,
+    },
 }
 
 # 화면에 나오는 순서. 시가총액이 아니라 '한국 투자자가 자주 보는 순서'다.
-MARKET_ORDER = ["us", "jp", "hk", "kr"]
+MARKET_ORDER = ["us", "jp", "hk", "kr", "eu"]
 
 # ── 한국 시간 환산 ─────────────────────────────────────────────────
 # 캘린더 칸을 '그 시장의 현지 날짜'로 나누면 한국에서 볼 때 어긋난다.
@@ -203,7 +217,7 @@ HOLIDAYS_KR = {
     "2026-12-31": "연말 휴장",
 }
 
-HOLIDAYS = {"jp": HOLIDAYS_JP, "us": HOLIDAYS_US, "hk": HOLIDAYS_HK, "kr": HOLIDAYS_KR}
+HOLIDAYS = {"jp": HOLIDAYS_JP, "us": HOLIDAYS_US, "hk": HOLIDAYS_HK, "kr": HOLIDAYS_KR, "eu": {}}
 
 # 휴장일 한글 표기. 닫힌 집합이라 전량 대역한다.
 HOLIDAY_KO = {
