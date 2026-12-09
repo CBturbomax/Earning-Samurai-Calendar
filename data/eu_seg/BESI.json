@@ -1,0 +1,346 @@
+{
+ "code": "BESI",
+ "cur": "EUR",
+ "unit": "million",
+ "geo": {
+  "names": [
+   "China",
+   "Asia Pacific ex China",
+   "Asia Pacific",
+   "EU/USA/Other"
+  ],
+  "periods": [
+   {
+    "end": "2018-03-31",
+    "months": 3,
+    "v": {
+     "Asia Pacific": 120.5,
+     "EU/USA/Other": 34.4
+    },
+    "src": "Besi Q4-19 & FY2019 press release (Q4-2019.pdf), Supplemental Information, Revenue per geography"
+   },
+   {
+    "end": "2018-06-30",
+    "months": 3,
+    "v": {
+     "Asia Pacific": 88.6,
+     "EU/USA/Other": 72.5
+    },
+    "src": "Besi Q4-19 & FY2019 press release (Q4-2019.pdf), Supplemental Information, Revenue per geography"
+   },
+   {
+    "end": "2018-09-30",
+    "months": 3,
+    "v": {
+     "Asia Pacific": 71.2,
+     "EU/USA/Other": 45.5
+    },
+    "src": "Besi Q4-19 & FY2019 press release (Q4-2019.pdf), Supplemental Information, Revenue per geography"
+   },
+   {
+    "end": "2018-12-31",
+    "months": 3,
+    "v": {
+     "Asia Pacific": 66.6,
+     "EU/USA/Other": 25.9
+    },
+    "src": "Besi Q4-19 & FY2019 press release (Q4-2019.pdf), Supplemental Information, Revenue per geography"
+   },
+   {
+    "end": "2019-03-31",
+    "months": 3,
+    "v": {
+     "Asia Pacific": 58.6,
+     "EU/USA/Other": 22.8
+    },
+    "src": "Besi Q4-20 & FY2020 press release (Q4-2020.pdf), Supplemental Information, Revenue per geography"
+   },
+   {
+    "end": "2019-06-30",
+    "months": 3,
+    "v": {
+     "Asia Pacific": 68.6,
+     "EU/USA/Other": 24.1
+    },
+    "src": "Besi Q4-20 & FY2020 press release (Q4-2020.pdf), Supplemental Information, Revenue per geography"
+   },
+   {
+    "end": "2019-09-30",
+    "months": 3,
+    "v": {
+     "Asia Pacific": 67.3,
+     "EU/USA/Other": 22.4
+    },
+    "src": "Besi Q4-20 & FY2020 press release (Q4-2020.pdf), Supplemental Information, Revenue per geography"
+   },
+   {
+    "end": "2019-12-31",
+    "months": 3,
+    "v": {
+     "Asia Pacific": 63.8,
+     "EU/USA/Other": 28.6
+    },
+    "src": "Besi Q4-20 & FY2020 press release (Q4-2020.pdf), Supplemental Information, Revenue per geography"
+   },
+   {
+    "end": "2020-03-31",
+    "months": 3,
+    "v": {
+     "Asia Pacific": 77.6,
+     "EU/USA/Other": 13.7
+    },
+    "src": "Besi Q4-20 & FY2020 press release (Q4-2020.pdf), Supplemental Information, Revenue per geography"
+   },
+   {
+    "end": "2020-06-30",
+    "months": 3,
+    "v": {
+     "Asia Pacific": 105.7,
+     "EU/USA/Other": 18.6
+    },
+    "src": "Besi Q4-20 & FY2020 press release (Q4-2020.pdf), Supplemental Information, Revenue per geography"
+   },
+   {
+    "end": "2020-09-30",
+    "months": 3,
+    "v": {
+     "Asia Pacific": 86.6,
+     "EU/USA/Other": 21.7
+    },
+    "src": "Besi Q4-20 & FY2020 press release (Q4-2020.pdf), Supplemental Information, Revenue per geography"
+   },
+   {
+    "end": "2020-12-31",
+    "months": 3,
+    "v": {
+     "Asia Pacific": 91.1,
+     "EU/USA/Other": 18.6
+    },
+    "src": "Besi Q4-20 & FY2020 press release (Q4-2020.pdf), Supplemental Information, Revenue per geography"
+   },
+   {
+    "end": "2021-03-31",
+    "months": 3,
+    "v": {
+     "Asia Pacific": 113.4,
+     "EU/USA/Other": 29.8
+    },
+    "src": "Besi Q4-22 & FY2022 press release (Q4-2022.pdf), Supplemental Information, Revenue per geography"
+   },
+   {
+    "end": "2021-06-30",
+    "months": 3,
+    "v": {
+     "Asia Pacific": 175.7,
+     "EU/USA/Other": 50.4
+    },
+    "src": "Besi Q4-22 & FY2022 press release (Q4-2022.pdf), Supplemental Information, Revenue per geography"
+   },
+   {
+    "end": "2021-09-30",
+    "months": 3,
+    "v": {
+     "Asia Pacific": 164.3,
+     "EU/USA/Other": 44.0
+    },
+    "src": "Besi Q4-22 & FY2022 press release (Q4-2022.pdf), Supplemental Information, Revenue per geography"
+   },
+   {
+    "end": "2021-12-31",
+    "months": 3,
+    "v": {
+     "Asia Pacific": 129.1,
+     "EU/USA/Other": 42.6
+    },
+    "src": "Besi Q4-22 & FY2022 press release (Q4-2022.pdf), Supplemental Information, Revenue per geography"
+   },
+   {
+    "end": "2022-03-31",
+    "months": 3,
+    "v": {
+     "Asia Pacific": 159.3,
+     "EU/USA/Other": 43.1
+    },
+    "src": "Besi Q4-22 & FY2022 press release (Q4-2022.pdf), Supplemental Information, Revenue per geography"
+   },
+   {
+    "end": "2022-06-30",
+    "months": 3,
+    "v": {
+     "Asia Pacific": 164.1,
+     "EU/USA/Other": 49.9
+    },
+    "src": "Besi Q4-22 & FY2022 press release (Q4-2022.pdf), Supplemental Information, Revenue per geography"
+   },
+   {
+    "end": "2022-09-30",
+    "months": 3,
+    "v": {
+     "Asia Pacific": 126.9,
+     "EU/USA/Other": 41.9
+    },
+    "src": "Besi Q4-22 & FY2022 press release (Q4-2022.pdf), Supplemental Information, Revenue per geography"
+   },
+   {
+    "end": "2022-12-31",
+    "months": 3,
+    "v": {
+     "Asia Pacific": 98.2,
+     "EU/USA/Other": 39.5
+    },
+    "src": "Besi Q4-22 & FY2022 press release (Q4-2022.pdf), Supplemental Information, Revenue per geography"
+   },
+   {
+    "end": "2023-03-31",
+    "months": 3,
+    "v": {
+     "China": 37.6,
+     "Asia Pacific ex China": 58.2,
+     "EU/USA/Other": 37.6
+    },
+    "src": "Besi Q4-24 & FY2024 press release (Q4-2024.pdf), Supplemental Information, Revenue per geography"
+   },
+   {
+    "end": "2023-06-30",
+    "months": 3,
+    "v": {
+     "China": 64.9,
+     "Asia Pacific ex China": 59.2,
+     "EU/USA/Other": 38.4
+    },
+    "src": "Besi Q4-24 & FY2024 press release (Q4-2024.pdf), Supplemental Information, Revenue per geography"
+   },
+   {
+    "end": "2023-09-30",
+    "months": 3,
+    "v": {
+     "China": 40.8,
+     "Asia Pacific ex China": 42.3,
+     "EU/USA/Other": 40.2
+    },
+    "src": "Besi Q4-24 & FY2024 press release (Q4-2024.pdf), Supplemental Information, Revenue per geography"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 3,
+    "v": {
+     "China": 62.0,
+     "Asia Pacific ex China": 57.9,
+     "EU/USA/Other": 39.7
+    },
+    "src": "Besi Q4-24 & FY2024 press release (Q4-2024.pdf), Supplemental Information, Revenue per geography"
+   },
+   {
+    "end": "2024-03-31",
+    "months": 3,
+    "v": {
+     "China": 58.5,
+     "Asia Pacific ex China": 43.6,
+     "EU/USA/Other": 44.2
+    },
+    "src": "Besi Q4-24 & FY2024 press release (Q4-2024.pdf), Supplemental Information, Revenue per geography"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 3,
+    "v": {
+     "China": 57.5,
+     "Asia Pacific ex China": 54.1,
+     "EU/USA/Other": 39.6
+    },
+    "src": "Besi Q4-24 & FY2024 press release (Q4-2024.pdf), Supplemental Information, Revenue per geography"
+   },
+   {
+    "end": "2024-09-30",
+    "months": 3,
+    "v": {
+     "China": 45.5,
+     "Asia Pacific ex China": 51.6,
+     "EU/USA/Other": 59.5
+    },
+    "src": "Besi Q4-24 & FY2024 press release (Q4-2024.pdf), Supplemental Information, Revenue per geography"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 3,
+    "v": {
+     "China": 42.8,
+     "Asia Pacific ex China": 53.5,
+     "EU/USA/Other": 57.1
+    },
+    "src": "Besi Q4-24 & FY2024 press release (Q4-2024.pdf), Supplemental Information, Revenue per geography"
+   },
+   {
+    "end": "2025-03-31",
+    "months": 3,
+    "v": {
+     "China": 40.5,
+     "Asia Pacific ex China": 56.3,
+     "EU/USA/Other": 47.3
+    },
+    "src": "Besi Q3-2026 press release (PR_Q3-2026.pdf), Supplemental Information, Revenue per geography"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 3,
+    "v": {
+     "China": 37.5,
+     "Asia Pacific ex China": 66.1,
+     "EU/USA/Other": 44.5
+    },
+    "src": "Besi Q3-2026 press release (PR_Q3-2026.pdf), Supplemental Information, Revenue per geography"
+   },
+   {
+    "end": "2025-09-30",
+    "months": 3,
+    "v": {
+     "China": 54.5,
+     "Asia Pacific ex China": 54.3,
+     "EU/USA/Other": 23.9
+    },
+    "src": "Besi Q3-2026 press release (PR_Q3-2026.pdf), Supplemental Information, Revenue per geography"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 3,
+    "v": {
+     "China": 74.7,
+     "Asia Pacific ex China": 65.6,
+     "EU/USA/Other": 26.1
+    },
+    "src": "Besi Q3-2026 press release (PR_Q3-2026.pdf), Supplemental Information, Revenue per geography"
+   },
+   {
+    "end": "2026-03-31",
+    "months": 3,
+    "v": {
+     "China": 84.2,
+     "Asia Pacific ex China": 75.2,
+     "EU/USA/Other": 25.5
+    },
+    "src": "Besi Q3-2026 press release (PR_Q3-2026.pdf), Supplemental Information, Revenue per geography"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 3,
+    "v": {
+     "China": 98.3,
+     "Asia Pacific ex China": 120.9,
+     "EU/USA/Other": 30.7
+    },
+    "src": "Besi Q3-2026 press release (PR_Q3-2026.pdf), Supplemental Information, Revenue per geography"
+   },
+   {
+    "end": "2026-09-30",
+    "months": 3,
+    "v": {
+     "China": 97.1,
+     "Asia Pacific ex China": 158.6,
+     "EU/USA/Other": 27.7
+    },
+    "src": "Besi Q3-2026 press release (PR_Q3-2026.pdf), Supplemental Information, Revenue per geography"
+   }
+  ]
+ },
+ "note": "Besi 는 단일 사업부(조립장비)라 seg 생략(제품군 Die Attach/Packaging/Plating 은 분기 금액 공시 없음). geo = 분기 보도자료 Supplemental Information 'Revenue per geography'(고객 위치), 2018Q1~2026Q3 35분기. 지역 구분 변화: 2018~2022 는 'Asia Pacific'(중국 포함) + 'EU / USA'(2021 부터 이름이 'EU / USA / Other', 같은 줄로 봄) 두 줄. 2023 이후는 China 를 따로 떼어 'China' + 'Asia Pacific (excl. China)' + 'EU / USA / Other'. 2023 이전 중국 값은 회사가 안 내서 없음(Asia Pacific 안에 포함). 검산: 매 분기 지역합 = Total ±0.1(반올림), Total 은 hand/BESI.json 매출과 일치(2018~2021)."
+}

@@ -1,0 +1,436 @@
+{
+ "code": "NEX",
+ "cur": "EUR",
+ "unit": "million",
+ "seg": {
+  "names": [
+   "Building & Territories",
+   "PWR-Transmission",
+   "PWR-Grid",
+   "PWR-Connect",
+   "Industry & Solutions",
+   "Telecom & Data",
+   "Other activities"
+  ],
+  "periods": [
+   {
+    "end": "2018-03-31",
+    "months": 3,
+    "v": {
+     "Building & Territories": 645,
+     "PWR-Transmission": 149,
+     "Telecom & Data": 138,
+     "Industry & Solutions": 348,
+     "Other activities": 257
+    },
+    "src": "Q1 2019 press release appendix (Q1 2018 col), sales at current metal prices"
+   },
+   {
+    "end": "2018-06-30",
+    "months": 3,
+    "v": {
+     "Building & Territories": 729,
+     "PWR-Transmission": 230,
+     "Telecom & Data": 145,
+     "Industry & Solutions": 357,
+     "Other activities": 284
+    },
+    "src": "H1 2019 press release segment table (H1 2018) − Q1"
+   },
+   {
+    "end": "2018-09-30",
+    "months": 3,
+    "v": {
+     "Building & Territories": 695,
+     "PWR-Transmission": 194,
+     "Telecom & Data": 137,
+     "Industry & Solutions": 345,
+     "Other activities": 242
+    },
+    "src": "Q3 2019 press release appendix (Q3 2018 col)"
+   },
+   {
+    "end": "2018-12-31",
+    "months": 3,
+    "v": {
+     "Building & Territories": 705,
+     "PWR-Transmission": 172,
+     "Telecom & Data": 141,
+     "Industry & Solutions": 340,
+     "Other activities": 237
+    },
+    "src": "FY 2019 press release segment table (FY 2018) − H1 − Q3"
+   },
+   {
+    "end": "2019-03-31",
+    "months": 3,
+    "v": {
+     "Building & Territories": 709,
+     "PWR-Transmission": 136,
+     "Telecom & Data": 147,
+     "Industry & Solutions": 350,
+     "Other activities": 322
+    },
+    "src": "Q1 2019 press release appendix (Q1 2019 col), sales at current metal prices"
+   },
+   {
+    "end": "2019-06-30",
+    "months": 3,
+    "v": {
+     "Building & Territories": 714,
+     "PWR-Transmission": 214,
+     "Telecom & Data": 154,
+     "Industry & Solutions": 364,
+     "Other activities": 322
+    },
+    "src": "H1 2019 press release segment table (H1 2019) − Q1"
+   },
+   {
+    "end": "2019-09-30",
+    "months": 3,
+    "v": {
+     "Building & Territories": 697,
+     "PWR-Transmission": 216,
+     "Telecom & Data": 137,
+     "Industry & Solutions": 351,
+     "Other activities": 273
+    },
+    "src": "Q3 2019 press release appendix (Q3 2019 col)"
+   },
+   {
+    "end": "2019-12-31",
+    "months": 3,
+    "v": {
+     "Building & Territories": 679,
+     "PWR-Transmission": 213,
+     "Telecom & Data": 134,
+     "Industry & Solutions": 309,
+     "Other activities": 295
+    },
+    "src": "FY 2019 press release segment table (FY 2019) − H1 − Q3"
+   },
+   {
+    "end": "2020-03-31",
+    "months": 3,
+    "v": {
+     "Building & Territories": 677,
+     "PWR-Transmission": 196,
+     "Telecom & Data": 115,
+     "Industry & Solutions": 335,
+     "Other activities": 290
+    },
+    "src": "Q1 2021 press release appendix (Q1 2020 col)"
+   },
+   {
+    "end": "2020-06-30",
+    "months": 3,
+    "v": {
+     "Building & Territories": 601,
+     "PWR-Transmission": 186,
+     "Telecom & Data": 105,
+     "Industry & Solutions": 268,
+     "Other activities": 180
+    },
+    "src": "Q3 2021 press release appendix: 9M 2020 − Q1 − Q3"
+   },
+   {
+    "end": "2020-09-30",
+    "months": 3,
+    "v": {
+     "Building & Territories": 639,
+     "PWR-Transmission": 159,
+     "Telecom & Data": 102,
+     "Industry & Solutions": 301,
+     "Other activities": 279
+    },
+    "src": "Q3 2021 press release appendix (Q3 2020 col)"
+   },
+   {
+    "end": "2020-12-31",
+    "months": 3,
+    "v": {
+     "Building & Territories": 661,
+     "PWR-Transmission": 166,
+     "Telecom & Data": 73,
+     "Industry & Solutions": 318,
+     "Other activities": 329
+    },
+    "src": "FY 2021 press release segment info (FY 2020) − 9M"
+   },
+   {
+    "end": "2021-03-31",
+    "months": 3,
+    "v": {
+     "Building & Territories": 723,
+     "PWR-Transmission": 149,
+     "Telecom & Data": 75,
+     "Industry & Solutions": 359,
+     "Other activities": 451
+    },
+    "src": "Q1 2021 press release appendix (Q1 2021 col)"
+   },
+   {
+    "end": "2021-06-30",
+    "months": 3,
+    "v": {
+     "Building & Territories": 834,
+     "PWR-Transmission": 199,
+     "Telecom & Data": 88,
+     "Industry & Solutions": 380,
+     "Other activities": 476
+    },
+    "src": "Q3 2021 press release appendix: 9M 2021 − Q1 − Q3"
+   },
+   {
+    "end": "2021-09-30",
+    "months": 3,
+    "v": {
+     "Building & Territories": 770,
+     "PWR-Transmission": 176,
+     "Telecom & Data": 84,
+     "Industry & Solutions": 339,
+     "Other activities": 344
+    },
+    "src": "Q3 2021 press release appendix (Q3 2021 col)"
+   },
+   {
+    "end": "2021-12-31",
+    "months": 3,
+    "v": {
+     "Building & Territories": 814,
+     "PWR-Transmission": 280,
+     "Telecom & Data": 83,
+     "Industry & Solutions": 395,
+     "Other activities": 355
+    },
+    "src": "FY 2021 press release segment info (FY 2021) − 9M"
+   },
+   {
+    "end": "2022-03-31",
+    "months": 3,
+    "v": {
+     "PWR-Transmission": 229,
+     "PWR-Grid": 292,
+     "PWR-Connect": 611,
+     "Industry & Solutions": 405,
+     "Telecom & Data": 89,
+     "Other activities": 438
+    },
+    "src": "Q1 2022 press release appendix (G&T/Distribution/Usages = later PWR-Transmission/Grid/Connect)"
+   },
+   {
+    "end": "2022-06-30",
+    "months": 3,
+    "v": {
+     "PWR-Transmission": 223,
+     "PWR-Grid": 376,
+     "PWR-Connect": 681,
+     "Industry & Solutions": 442,
+     "Telecom & Data": 94,
+     "Other activities": 463
+    },
+    "src": "Q3 2023 press release appendix 9M 2022 reported − Q1 − Q3"
+   },
+   {
+    "end": "2022-09-30",
+    "months": 3,
+    "v": {
+     "PWR-Transmission": 194,
+     "PWR-Grid": 334,
+     "PWR-Connect": 640,
+     "Industry & Solutions": 440,
+     "Telecom & Data": 80,
+     "Other activities": 305
+    },
+    "src": "Q3 2023 press release appendix (Q3 2022 reported)"
+   },
+   {
+    "end": "2022-12-31",
+    "months": 3,
+    "v": {
+     "PWR-Transmission": 287,
+     "PWR-Grid": 293,
+     "PWR-Connect": 560,
+     "Industry & Solutions": 431,
+     "Telecom & Data": 71,
+     "Other activities": 391
+    },
+    "src": "FY 2023 press release appendix (FY 2022 reported) − 9M 2022"
+   },
+   {
+    "end": "2023-03-31",
+    "months": 3,
+    "v": {
+     "PWR-Transmission": 206,
+     "PWR-Grid": 323,
+     "PWR-Connect": 619,
+     "Industry & Solutions": 484,
+     "Other activities": 402
+    },
+    "src": "Q1 2024 PR (Q1 2023 reported)"
+   },
+   {
+    "end": "2023-06-30",
+    "months": 3,
+    "v": {
+     "PWR-Transmission": 190,
+     "PWR-Grid": 372,
+     "PWR-Connect": 558,
+     "Industry & Solutions": 496,
+     "Other activities": 358
+    },
+    "src": "9M 2024 PR appendix: 9M 2023 − Q1 − Q3"
+   },
+   {
+    "end": "2023-09-30",
+    "months": 3,
+    "v": {
+     "PWR-Transmission": 215,
+     "PWR-Grid": 331,
+     "PWR-Connect": 527,
+     "Industry & Solutions": 479,
+     "Other activities": 344
+    },
+    "src": "9M 2024 PR appendix (Q3 2023)"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 3,
+    "v": {
+     "PWR-Transmission": 285,
+     "PWR-Grid": 340,
+     "PWR-Connect": 510,
+     "Industry & Solutions": 427,
+     "Other activities": 324
+    },
+    "src": "FY 2024 PR appendix (Q4 2023)"
+   },
+   {
+    "end": "2024-03-31",
+    "months": 3,
+    "v": {
+     "PWR-Transmission": 264,
+     "PWR-Grid": 345,
+     "PWR-Connect": 581,
+     "Industry & Solutions": 480,
+     "Other activities": 302
+    },
+    "src": "Q1 2024 PR"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 3,
+    "v": {
+     "PWR-Transmission": 371,
+     "PWR-Grid": 388,
+     "PWR-Connect": 695,
+     "Industry & Solutions": 483,
+     "Other activities": 314
+    },
+    "src": "9M 2024 PR appendix: 9M 2024 − Q1 − Q3"
+   },
+   {
+    "end": "2024-09-30",
+    "months": 3,
+    "v": {
+     "PWR-Transmission": 284,
+     "PWR-Grid": 344,
+     "PWR-Connect": 730,
+     "Industry & Solutions": 443,
+     "Other activities": 273
+    },
+    "src": "9M 2024 PR appendix (Q3 2024)"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 3,
+    "v": {
+     "PWR-Transmission": 396,
+     "PWR-Grid": 380,
+     "PWR-Connect": 739,
+     "Industry & Solutions": 447,
+     "Other activities": 285
+    },
+    "src": "FY 2024 PR appendix (Q4 2024)"
+   },
+   {
+    "end": "2025-03-31",
+    "months": 3,
+    "v": {
+     "PWR-Transmission": 315.9,
+     "PWR-Grid": 374.3,
+     "PWR-Connect": 826.4,
+     "Other activities": 415.2
+    },
+    "src": "Q3 2026 PR quarterly current sales (Q1 2025 restated IFRS 5)"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 3,
+    "v": {
+     "PWR-Transmission": 442.2,
+     "PWR-Grid": 433.1,
+     "PWR-Connect": 808.7,
+     "Other activities": 361.4
+    },
+    "src": "Q3 2026 PR (Q2 2025 restated)"
+   },
+   {
+    "end": "2025-09-30",
+    "months": 3,
+    "v": {
+     "PWR-Transmission": 376.6,
+     "PWR-Grid": 373.1,
+     "PWR-Connect": 762.5,
+     "Other activities": 272.0
+    },
+    "src": "Q3 2026 PR (Q3 2025 restated)"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 3,
+    "v": {
+     "PWR-Transmission": 556,
+     "PWR-Grid": 398,
+     "PWR-Connect": 857,
+     "Other activities": 238
+    },
+    "src": "FY 2025 PR 2025 current sales table (Q4 2025)"
+   },
+   {
+    "end": "2026-03-31",
+    "months": 3,
+    "v": {
+     "PWR-Transmission": 359.3,
+     "PWR-Grid": 404.5,
+     "PWR-Connect": 1016.7,
+     "Other activities": 365.6
+    },
+    "src": "Q3 2026 PR quarterly current sales"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 3,
+    "v": {
+     "PWR-Transmission": 479.4,
+     "PWR-Grid": 491.8,
+     "PWR-Connect": 1183.2,
+     "Other activities": 435.6
+    },
+    "src": "Q3 2026 PR quarterly current sales"
+   },
+   {
+    "end": "2026-09-30",
+    "months": 3,
+    "v": {
+     "PWR-Transmission": 391.3,
+     "PWR-Grid": 479.9,
+     "PWR-Connect": 1261.2,
+     "Other activities": 452.0
+    },
+    "src": "Q3 2026 PR quarterly current sales"
+   }
+  ]
+ },
+ "note": "매출 = Sales at current metal prices(손익계산서 net sales 기준, 표준 금속가 아님). 부문 합 = 분기 총매출(±0.5%) 전 분기 검산(3Q26 총매출 2,584.5). 이름: 회사가 바꿔 부른 같은 부문을 최신 이름으로 통일 — High Voltage & Projects→Generation & Transmission→PWR-Transmission, Territories→Distribution→PWR-Grid, Building→Usages→PWR-Connect(회사 표에 '(High Voltage & Projects)' 식으로 대응 표기). 2018~2021 은 회사가 Building & Territories 를 한 부문으로 공시 → 그대로(2022 부터 PWR-Grid/PWR-Connect 로 나뉨). Telecom & Data 는 2022 까지(2023 매각 후 Other 로). 2025~ 는 Industry & Solutions 중단영업(IFRS 5) 재작성치 — 2025 분기 총매출도 재작성 기준(1,932 등). 2024 이전은 당시 보고 기준(I&S 포함). 2Q·4Q 다수는 누계(H1·9M·FY)에서 뺀 계산값. 지역(geo) 비움: 분기 지역 공시 없음(반기·연간에 자산 소재국 France/Germany/Norway/Other 만 있음)."
+}

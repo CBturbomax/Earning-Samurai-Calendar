@@ -1,0 +1,724 @@
+{
+ "code": "PUM",
+ "cur": "EUR",
+ "unit": "million",
+ "seg": {
+  "names": [
+   "Footwear",
+   "Apparel",
+   "Accessories"
+  ],
+  "periods": [
+   {
+    "end": "2018-03-31",
+    "months": 3,
+    "v": {
+     "Footwear": 580.4,
+     "Apparel": 364.1,
+     "Accessories": 186.6
+    },
+    "src": "PUMA Q2 2019 interim report (Q2·H1 2018 cols), Q3 2018 quarterly statement, Q4 2018 press release; Q1 = H1 - Q2"
+   },
+   {
+    "end": "2018-06-30",
+    "months": 3,
+    "v": {
+     "Footwear": 511.1,
+     "Apparel": 349.6,
+     "Accessories": 188.4
+    },
+    "src": "PUMA Q2 2019 interim report (Q2·H1 2018 cols), Q3 2018 quarterly statement, Q4 2018 press release; Q1 = H1 - Q2"
+   },
+   {
+    "end": "2018-09-30",
+    "months": 3,
+    "v": {
+     "Footwear": 558.2,
+     "Apparel": 482.7,
+     "Accessories": 200.8
+    },
+    "src": "PUMA Q2 2019 interim report (Q2·H1 2018 cols), Q3 2018 quarterly statement, Q4 2018 press release; Q1 = H1 - Q2"
+   },
+   {
+    "end": "2018-12-31",
+    "months": 3,
+    "v": {
+     "Footwear": 535.0,
+     "Apparel": 491.1,
+     "Accessories": 200.3
+    },
+    "src": "PUMA Q2 2019 interim report (Q2·H1 2018 cols), Q3 2018 quarterly statement, Q4 2018 press release; Q1 = H1 - Q2"
+   },
+   {
+    "end": "2019-03-31",
+    "months": 3,
+    "v": {
+     "Footwear": 639.3,
+     "Apparel": 468.3,
+     "Accessories": 211.6
+    },
+    "src": "PUMA Q2 2019 interim report, Q3 2019 quarterly statement, FY2019 press release; Q1 = H1 - Q2, Q4 = FY - 9M"
+   },
+   {
+    "end": "2019-06-30",
+    "months": 3,
+    "v": {
+     "Footwear": 590.1,
+     "Apparel": 432.1,
+     "Accessories": 204.6
+    },
+    "src": "PUMA Q2 2019 interim report, Q3 2019 quarterly statement, FY2019 press release; Q1 = H1 - Q2, Q4 = FY - 9M"
+   },
+   {
+    "end": "2019-09-30",
+    "months": 3,
+    "v": {
+     "Footwear": 660.1,
+     "Apparel": 584.9,
+     "Accessories": 232.6
+    },
+    "src": "PUMA Q2 2019 interim report, Q3 2019 quarterly statement, FY2019 press release; Q1 = H1 - Q2, Q4 = FY - 9M"
+   },
+   {
+    "end": "2019-12-31",
+    "months": 3,
+    "v": {
+     "Footwear": 663.1,
+     "Apparel": 583.4,
+     "Accessories": 232.2
+    },
+    "src": "PUMA Q2 2019 interim report, Q3 2019 quarterly statement, FY2019 press release; Q1 = H1 - Q2, Q4 = FY - 9M"
+   },
+   {
+    "end": "2020-03-31",
+    "months": 3,
+    "v": {
+     "Footwear": 648.3,
+     "Apparel": 439.2,
+     "Accessories": 212.1
+    },
+    "src": "PUMA Q2/Q3/Q4 2021 releases (2020 prior-year cols); Q1 = H1 - Q2"
+   },
+   {
+    "end": "2020-06-30",
+    "months": 3,
+    "v": {
+     "Footwear": 377.8,
+     "Apparel": 286.8,
+     "Accessories": 166.6
+    },
+    "src": "PUMA Q2/Q3/Q4 2021 releases (2020 prior-year cols); Q1 = H1 - Q2"
+   },
+   {
+    "end": "2020-09-30",
+    "months": 3,
+    "v": {
+     "Footwear": 700.5,
+     "Apparel": 607.0,
+     "Accessories": 275.9
+    },
+    "src": "PUMA Q2/Q3/Q4 2021 releases (2020 prior-year cols); Q1 = H1 - Q2"
+   },
+   {
+    "end": "2020-12-31",
+    "months": 3,
+    "v": {
+     "Footwear": 640.9,
+     "Apparel": 641.1,
+     "Accessories": 238.2
+    },
+    "src": "PUMA Q2/Q3/Q4 2021 releases (2020 prior-year cols); Q1 = H1 - Q2"
+   },
+   {
+    "end": "2021-03-31",
+    "months": 3,
+    "v": {
+     "Footwear": 773.8,
+     "Apparel": 532.0,
+     "Accessories": 243.0
+    },
+    "src": "PUMA Q2 2021 release, Q3 2021 quarterly statement, Q4 2021 release; Q1 = H1 - Q2"
+   },
+   {
+    "end": "2021-06-30",
+    "months": 3,
+    "v": {
+     "Footwear": 787.8,
+     "Apparel": 522.8,
+     "Accessories": 278.5
+    },
+    "src": "PUMA Q2 2021 release, Q3 2021 quarterly statement, Q4 2021 release; Q1 = H1 - Q2"
+   },
+   {
+    "end": "2021-09-30",
+    "months": 3,
+    "v": {
+     "Footwear": 846.9,
+     "Apparel": 735.2,
+     "Accessories": 318.3
+    },
+    "src": "PUMA Q2 2021 release, Q3 2021 quarterly statement, Q4 2021 release; Q1 = H1 - Q2"
+   },
+   {
+    "end": "2021-12-31",
+    "months": 3,
+    "v": {
+     "Footwear": 755.0,
+     "Apparel": 727.3,
+     "Accessories": 284.7
+    },
+    "src": "PUMA Q2 2021 release, Q3 2021 quarterly statement, Q4 2021 release; Q1 = H1 - Q2"
+   },
+   {
+    "end": "2022-03-31",
+    "months": 3,
+    "v": {
+     "Footwear": 941.3,
+     "Apparel": 638.7,
+     "Accessories": 332.1
+    },
+    "src": "PUMA Q2/Q3/Q4 2023 releases (2022 prior-year cols); Q1 = H1 - Q2"
+   },
+   {
+    "end": "2022-06-30",
+    "months": 3,
+    "v": {
+     "Footwear": 1007.3,
+     "Apparel": 665.7,
+     "Accessories": 329.0
+    },
+    "src": "PUMA Q2/Q3/Q4 2023 releases (2022 prior-year cols); Q1 = H1 - Q2"
+   },
+   {
+    "end": "2022-09-30",
+    "months": 3,
+    "v": {
+     "Footwear": 1192.5,
+     "Apparel": 855.0,
+     "Accessories": 306.8
+    },
+    "src": "PUMA Q2/Q3/Q4 2023 releases (2022 prior-year cols); Q1 = H1 - Q2"
+   },
+   {
+    "end": "2022-12-31",
+    "months": 3,
+    "v": {
+     "Footwear": 1176.8,
+     "Apparel": 736.8,
+     "Accessories": 283.0
+    },
+    "src": "PUMA Q2/Q3/Q4 2023 releases (2022 prior-year cols); Q1 = H1 - Q2"
+   },
+   {
+    "end": "2023-03-31",
+    "months": 3,
+    "v": {
+     "Footwear": 1210.4,
+     "Apparel": 647.7,
+     "Accessories": 329.6
+    },
+    "src": "PUMA Q2/Q3/Q4 2023 releases; Q1 = H1 - Q2"
+   },
+   {
+    "end": "2023-06-30",
+    "months": 3,
+    "v": {
+     "Footwear": 1126.0,
+     "Apparel": 663.3,
+     "Accessories": 331.3
+    },
+    "src": "PUMA Q2/Q3/Q4 2023 releases; Q1 = H1 - Q2"
+   },
+   {
+    "end": "2023-09-30",
+    "months": 3,
+    "v": {
+     "Footwear": 1215.0,
+     "Apparel": 794.6,
+     "Accessories": 301.6
+    },
+    "src": "PUMA Q2/Q3/Q4 2023 releases; Q1 = H1 - Q2"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 3,
+    "v": {
+     "Footwear": 1031.9,
+     "Apparel": 657.4,
+     "Accessories": 292.9
+    },
+    "src": "PUMA Q2/Q3/Q4 2023 releases; Q1 = H1 - Q2"
+   },
+   {
+    "end": "2024-03-31",
+    "months": 3,
+    "v": {
+     "Footwear": 1181.5,
+     "Apparel": 608.2,
+     "Accessories": 312.7
+    },
+    "src": "PUMA Q2/Q3 2025 releases (2024 prior-year cols, as originally reported) + FY2024 fact sheet; Q1 = 9M - Q2 - Q3, Q4 = FY - 9M"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 3,
+    "v": {
+     "Footwear": 1097.0,
+     "Apparel": 705.6,
+     "Accessories": 314.8
+    },
+    "src": "PUMA Q2/Q3 2025 releases (2024 prior-year cols, as originally reported) + FY2024 fact sheet; Q1 = 9M - Q2 - Q3, Q4 = FY - 9M"
+   },
+   {
+    "end": "2024-09-30",
+    "months": 3,
+    "v": {
+     "Footwear": 1240.3,
+     "Apparel": 763.6,
+     "Accessories": 304.2
+    },
+    "src": "PUMA Q2/Q3 2025 releases (2024 prior-year cols, as originally reported) + FY2024 fact sheet; Q1 = 9M - Q2 - Q3, Q4 = FY - 9M"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 3,
+    "v": {
+     "Footwear": 1214.8,
+     "Apparel": 736.5,
+     "Accessories": 338.0
+    },
+    "src": "PUMA Q2/Q3 2025 releases (2024 prior-year cols, as originally reported) + FY2024 fact sheet; Q1 = 9M - Q2 - Q3, Q4 = FY - 9M"
+   },
+   {
+    "end": "2025-03-31",
+    "months": 3,
+    "v": {
+     "Footwear": 1186.0,
+     "Apparel": 568.8,
+     "Accessories": 235.1
+    },
+    "src": "PUMA Q2/Q3 2026 releases (2025 cols adjusted for discontinued operation) + Q4/FY2025 release; Q1 = H1 - Q2"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 3,
+    "v": {
+     "Footwear": 1061.1,
+     "Apparel": 579.2,
+     "Accessories": 230.9
+    },
+    "src": "PUMA Q2/Q3 2026 releases (2025 cols adjusted for discontinued operation) + Q4/FY2025 release; Q1 = H1 - Q2"
+   },
+   {
+    "end": "2025-09-30",
+    "months": 3,
+    "v": {
+     "Footwear": 1045.8,
+     "Apparel": 611.7,
+     "Accessories": 212.7
+    },
+    "src": "PUMA Q2/Q3 2026 releases (2025 cols adjusted for discontinued operation) + Q4/FY2025 release; Q1 = H1 - Q2"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 3,
+    "v": {
+     "Footwear": 820.9,
+     "Apparel": 568.8,
+     "Accessories": 175.3
+    },
+    "src": "PUMA Q2/Q3 2026 releases (2025 cols adjusted for discontinued operation) + Q4/FY2025 release; Q1 = H1 - Q2"
+   },
+   {
+    "end": "2026-03-31",
+    "months": 3,
+    "v": {
+     "Footwear": 1089.6,
+     "Apparel": 546.3,
+     "Accessories": 228.0
+    },
+    "src": "PUMA Q2/Q3 2026 releases; Q1 = H1 - Q2"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 3,
+    "v": {
+     "Footwear": 935.6,
+     "Apparel": 552.1,
+     "Accessories": 202.8
+    },
+    "src": "PUMA Q2/Q3 2026 releases; Q1 = H1 - Q2"
+   },
+   {
+    "end": "2026-09-30",
+    "months": 3,
+    "v": {
+     "Footwear": 1010.9,
+     "Apparel": 557.1,
+     "Accessories": 208.1
+    },
+    "src": "PUMA Q2/Q3 2026 releases; Q1 = H1 - Q2"
+   }
+  ]
+ },
+ "geo": {
+  "names": [
+   "EMEA",
+   "Americas",
+   "Asia/Pacific"
+  ],
+  "periods": [
+   {
+    "end": "2018-03-31",
+    "months": 3,
+    "v": {
+     "EMEA": 480.7,
+     "Americas": 347.7,
+     "Asia/Pacific": 302.6
+    },
+    "src": "PUMA Q2 2019 interim report (Q2·H1 2018 cols), Q3 2018 quarterly statement, Q4 2018 press release; Q1 = H1 - Q2"
+   },
+   {
+    "end": "2018-06-30",
+    "months": 3,
+    "v": {
+     "EMEA": 416.0,
+     "Americas": 377.3,
+     "Asia/Pacific": 255.9
+    },
+    "src": "PUMA Q2 2019 interim report (Q2·H1 2018 cols), Q3 2018 quarterly statement, Q4 2018 press release; Q1 = H1 - Q2"
+   },
+   {
+    "end": "2018-09-30",
+    "months": 3,
+    "v": {
+     "EMEA": 528.3,
+     "Americas": 414.4,
+     "Asia/Pacific": 299.0
+    },
+    "src": "PUMA Q2 2019 interim report (Q2·H1 2018 cols), Q3 2018 quarterly statement, Q4 2018 press release; Q1 = H1 - Q2"
+   },
+   {
+    "end": "2018-12-31",
+    "months": 3,
+    "v": {
+     "EMEA": 375.3,
+     "Americas": 473.1,
+     "Asia/Pacific": 378.0
+    },
+    "src": "PUMA Q2 2019 interim report (Q2·H1 2018 cols), Q3 2018 quarterly statement, Q4 2018 press release; Q1 = H1 - Q2"
+   },
+   {
+    "end": "2019-03-31",
+    "months": 3,
+    "v": {
+     "EMEA": 501.7,
+     "Americas": 416.6,
+     "Asia/Pacific": 401.0
+    },
+    "src": "PUMA Q2 2019 interim report, Q3 2019 quarterly statement, FY2019 press release; Q1 = H1 - Q2, Q4 = FY - 9M"
+   },
+   {
+    "end": "2019-06-30",
+    "months": 3,
+    "v": {
+     "EMEA": 449.2,
+     "Americas": 462.8,
+     "Asia/Pacific": 314.8
+    },
+    "src": "PUMA Q2 2019 interim report, Q3 2019 quarterly statement, FY2019 press release; Q1 = H1 - Q2, Q4 = FY - 9M"
+   },
+   {
+    "end": "2019-09-30",
+    "months": 3,
+    "v": {
+     "EMEA": 582.2,
+     "Americas": 498.6,
+     "Asia/Pacific": 396.8
+    },
+    "src": "PUMA Q2 2019 interim report, Q3 2019 quarterly statement, FY2019 press release; Q1 = H1 - Q2, Q4 = FY - 9M"
+   },
+   {
+    "end": "2019-12-31",
+    "months": 3,
+    "v": {
+     "EMEA": 468.3,
+     "Americas": 566.1,
+     "Asia/Pacific": 444.3
+    },
+    "src": "PUMA Q2 2019 interim report, Q3 2019 quarterly statement, FY2019 press release; Q1 = H1 - Q2, Q4 = FY - 9M"
+   },
+   {
+    "end": "2020-03-31",
+    "months": 3,
+    "v": {
+     "EMEA": 518.2,
+     "Americas": 426.6,
+     "Asia/Pacific": 355.0
+    },
+    "src": "PUMA Q2/Q3/Q4 2021 releases (2020 prior-year cols); Q1 = H1 - Q2"
+   },
+   {
+    "end": "2020-06-30",
+    "months": 3,
+    "v": {
+     "EMEA": 308.5,
+     "Americas": 254.3,
+     "Asia/Pacific": 268.3
+    },
+    "src": "PUMA Q2/Q3/Q4 2021 releases (2020 prior-year cols); Q1 = H1 - Q2"
+   },
+   {
+    "end": "2020-09-30",
+    "months": 3,
+    "v": {
+     "EMEA": 664.1,
+     "Americas": 546.8,
+     "Asia/Pacific": 372.5
+    },
+    "src": "PUMA Q2/Q3/Q4 2021 releases (2020 prior-year cols); Q1 = H1 - Q2"
+   },
+   {
+    "end": "2020-12-31",
+    "months": 3,
+    "v": {
+     "EMEA": 492.1,
+     "Americas": 547.5,
+     "Asia/Pacific": 480.5
+    },
+    "src": "PUMA Q2/Q3/Q4 2021 releases (2020 prior-year cols); Q1 = H1 - Q2"
+   },
+   {
+    "end": "2021-03-31",
+    "months": 3,
+    "v": {
+     "EMEA": 572.4,
+     "Americas": 533.9,
+     "Asia/Pacific": 442.4
+    },
+    "src": "PUMA Q2 2021 release, Q3 2021 quarterly statement, Q4 2021 release; Q1 = H1 - Q2"
+   },
+   {
+    "end": "2021-06-30",
+    "months": 3,
+    "v": {
+     "EMEA": 572.4,
+     "Americas": 675.6,
+     "Asia/Pacific": 341.2
+    },
+    "src": "PUMA Q2 2021 release, Q3 2021 quarterly statement, Q4 2021 release; Q1 = H1 - Q2"
+   },
+   {
+    "end": "2021-09-30",
+    "months": 3,
+    "v": {
+     "EMEA": 813.7,
+     "Americas": 700.1,
+     "Asia/Pacific": 386.6
+    },
+    "src": "PUMA Q2 2021 release, Q3 2021 quarterly statement, Q4 2021 release; Q1 = H1 - Q2"
+   },
+   {
+    "end": "2021-12-31",
+    "months": 3,
+    "v": {
+     "EMEA": 573.3,
+     "Americas": 727.3,
+     "Asia/Pacific": 466.5
+    },
+    "src": "PUMA Q2 2021 release, Q3 2021 quarterly statement, Q4 2021 release; Q1 = H1 - Q2"
+   },
+   {
+    "end": "2022-03-31",
+    "months": 3,
+    "v": {
+     "EMEA": 708.9,
+     "Americas": 815.9,
+     "Asia/Pacific": 387.5
+    },
+    "src": "PUMA Q2/Q3/Q4 2023 releases (2022 prior-year cols); Q1 = H1 - Q2"
+   },
+   {
+    "end": "2022-06-30",
+    "months": 3,
+    "v": {
+     "EMEA": 706.2,
+     "Americas": 940.6,
+     "Asia/Pacific": 355.1
+    },
+    "src": "PUMA Q2/Q3/Q4 2023 releases (2022 prior-year cols); Q1 = H1 - Q2"
+   },
+   {
+    "end": "2022-09-30",
+    "months": 3,
+    "v": {
+     "EMEA": 971.7,
+     "Americas": 931.8,
+     "Asia/Pacific": 450.9
+    },
+    "src": "PUMA Q2/Q3/Q4 2023 releases (2022 prior-year cols); Q1 = H1 - Q2"
+   },
+   {
+    "end": "2022-12-31",
+    "months": 3,
+    "v": {
+     "EMEA": 727.1,
+     "Americas": 997.6,
+     "Asia/Pacific": 471.9
+    },
+    "src": "PUMA Q2/Q3/Q4 2023 releases (2022 prior-year cols); Q1 = H1 - Q2"
+   },
+   {
+    "end": "2023-03-31",
+    "months": 3,
+    "v": {
+     "EMEA": 883.7,
+     "Americas": 827.9,
+     "Asia/Pacific": 475.9
+    },
+    "src": "PUMA Q2/Q3/Q4 2023 releases; Q1 = H1 - Q2"
+   },
+   {
+    "end": "2023-06-30",
+    "months": 3,
+    "v": {
+     "EMEA": 846.0,
+     "Americas": 861.5,
+     "Asia/Pacific": 413.3
+    },
+    "src": "PUMA Q2/Q3/Q4 2023 releases; Q1 = H1 - Q2"
+   },
+   {
+    "end": "2023-09-30",
+    "months": 3,
+    "v": {
+     "EMEA": 1020.7,
+     "Americas": 854.6,
+     "Asia/Pacific": 435.9
+    },
+    "src": "PUMA Q2/Q3/Q4 2023 releases; Q1 = H1 - Q2"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 3,
+    "v": {
+     "EMEA": 667.9,
+     "Americas": 846.0,
+     "Asia/Pacific": 468.3
+    },
+    "src": "PUMA Q2/Q3/Q4 2023 releases; Q1 = H1 - Q2"
+   },
+   {
+    "end": "2024-03-31",
+    "months": 3,
+    "v": {
+     "EMEA": 855.8,
+     "Americas": 790.0,
+     "Asia/Pacific": 456.6
+    },
+    "src": "PUMA Q2/Q3 2025 releases (2024 prior-year cols, as originally reported) + FY2024 fact sheet; Q1 = 9M - Q2 - Q3, Q4 = FY - 9M"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 3,
+    "v": {
+     "EMEA": 817.9,
+     "Americas": 887.5,
+     "Asia/Pacific": 411.9
+    },
+    "src": "PUMA Q2/Q3 2025 releases (2024 prior-year cols, as originally reported) + FY2024 fact sheet; Q1 = 9M - Q2 - Q3, Q4 = FY - 9M"
+   },
+   {
+    "end": "2024-09-30",
+    "months": 3,
+    "v": {
+     "EMEA": 1005.5,
+     "Americas": 872.2,
+     "Asia/Pacific": 430.4
+    },
+    "src": "PUMA Q2/Q3 2025 releases (2024 prior-year cols, as originally reported) + FY2024 fact sheet; Q1 = 9M - Q2 - Q3, Q4 = FY - 9M"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 3,
+    "v": {
+     "EMEA": 796.5,
+     "Americas": 986.3,
+     "Asia/Pacific": 506.6
+    },
+    "src": "PUMA Q2/Q3 2025 releases (2024 prior-year cols, as originally reported) + FY2024 fact sheet; Q1 = 9M - Q2 - Q3, Q4 = FY - 9M"
+   },
+   {
+    "end": "2025-03-31",
+    "months": 3,
+    "v": {
+     "EMEA": 891.8,
+     "Americas": 667.5,
+     "Asia/Pacific": 430.6
+    },
+    "src": "PUMA Q2/Q3 2026 releases (2025 cols adjusted for discontinued operation) + Q4/FY2025 release; Q1 = H1 - Q2"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 3,
+    "v": {
+     "EMEA": 771.7,
+     "Americas": 709.0,
+     "Asia/Pacific": 390.5
+    },
+    "src": "PUMA Q2/Q3 2026 releases (2025 cols adjusted for discontinued operation) + Q4/FY2025 release; Q1 = H1 - Q2"
+   },
+   {
+    "end": "2025-09-30",
+    "months": 3,
+    "v": {
+     "EMEA": 910.6,
+     "Americas": 592.5,
+     "Asia/Pacific": 367.1
+    },
+    "src": "PUMA Q2/Q3 2026 releases (2025 cols adjusted for discontinued operation) + Q4/FY2025 release; Q1 = H1 - Q2"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 3,
+    "v": {
+     "EMEA": 569.1,
+     "Americas": 589.2,
+     "Asia/Pacific": 406.6
+    },
+    "src": "PUMA Q2/Q3 2026 releases (2025 cols adjusted for discontinued operation) + Q4/FY2025 release; Q1 = H1 - Q2"
+   },
+   {
+    "end": "2026-03-31",
+    "months": 3,
+    "v": {
+     "EMEA": 774.5,
+     "Americas": 655.6,
+     "Asia/Pacific": 433.8
+    },
+    "src": "PUMA Q2/Q3 2026 releases; Q1 = H1 - Q2"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 3,
+    "v": {
+     "EMEA": 674.1,
+     "Americas": 600.4,
+     "Asia/Pacific": 416.0
+    },
+    "src": "PUMA Q2/Q3 2026 releases; Q1 = H1 - Q2"
+   },
+   {
+    "end": "2026-09-30",
+    "months": 3,
+    "v": {
+     "EMEA": 801.2,
+     "Americas": 580.4,
+     "Asia/Pacific": 394.6
+    },
+    "src": "PUMA Q2/Q3 2026 releases; Q1 = H1 - Q2"
+   }
+  ]
+ },
+ "note": "seg = 제품 부문(Footwear/Apparel/Accessories), geo = 지역 부문(EMEA/Americas/Asia/Pacific, 고객 소재지 기준) — 2018~3Q26 내내 같은 구분. 검산: 매 분기 지역 합·제품 합 = 그 분기 그룹 매출(반올림 ±0.2). 계산 분기: 1Q(2018~2023, 2025, 2026) = H1 − 2Q, 2019 4Q·2024 4Q = 연간 − 9M, 2024 1Q = 9M − 2Q − 3Q. 기준 끊김: 2025 4Q 부터 회사가 한 사업을 중단영업으로 분류(Americas·Apparel·Accessories 에 속함)하고 2025 분기를 재작성 → 2025~ 는 계속영업 기준, 2024 이전은 당시 보고값(재작성 분기값이 4Q24 하나뿐이라 2024 은 원래 값으로 통일; 4Q24 재작성치 2,150.5 vs 원래 2,289.0)."
+}

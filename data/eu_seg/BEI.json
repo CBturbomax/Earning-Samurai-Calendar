@@ -1,0 +1,460 @@
+{
+ "code": "BEI",
+ "cur": "EUR",
+ "unit": "million",
+ "seg": {
+  "names": [
+   "Consumer",
+   "tesa"
+  ],
+  "periods": [
+   {
+    "end": "2021-03-31",
+    "months": 3,
+    "v": {
+     "Consumer": 1548,
+     "tesa": 397
+    },
+    "src": "Q1 2022 PR / HY report 2022 / 9M 2022 PR / AR 2022 (prior-year columns)"
+   },
+   {
+    "end": "2021-06-30",
+    "months": 3,
+    "v": {
+     "Consumer": 1553,
+     "tesa": 376
+    },
+    "src": "Q1 2022 PR / HY report 2022 / 9M 2022 PR / AR 2022 (prior-year columns) — derived from cumulatives"
+   },
+   {
+    "end": "2021-09-30",
+    "months": 3,
+    "v": {
+     "Consumer": 1505,
+     "tesa": 380
+    },
+    "src": "Q1 2022 PR / HY report 2022 / 9M 2022 PR / AR 2022 (prior-year columns) — derived from cumulatives"
+   },
+   {
+    "end": "2021-12-31",
+    "months": 3,
+    "v": {
+     "Consumer": 1523,
+     "tesa": 345
+    },
+    "src": "Q1 2022 PR / HY report 2022 / 9M 2022 PR / AR 2022 (prior-year columns) — derived from cumulatives"
+   },
+   {
+    "end": "2022-03-31",
+    "months": 3,
+    "v": {
+     "Consumer": 1789,
+     "tesa": 426
+    },
+    "src": "Q1 2022 PR / HY report 2022 / 9M 2022 PR / AR 2022"
+   },
+   {
+    "end": "2022-06-30",
+    "months": 3,
+    "v": {
+     "Consumer": 1849,
+     "tesa": 412
+    },
+    "src": "Q1 2022 PR / HY report 2022 / 9M 2022 PR / AR 2022 — derived from cumulatives"
+   },
+   {
+    "end": "2022-09-30",
+    "months": 3,
+    "v": {
+     "Consumer": 1802,
+     "tesa": 452
+    },
+    "src": "Q1 2022 PR / HY report 2022 / 9M 2022 PR / AR 2022 — derived from cumulatives"
+   },
+   {
+    "end": "2022-12-31",
+    "months": 3,
+    "v": {
+     "Consumer": 1691,
+     "tesa": 378
+    },
+    "src": "Q1 2022 PR / HY report 2022 / 9M 2022 PR / AR 2022 — derived from cumulatives"
+   },
+   {
+    "end": "2023-03-31",
+    "months": 3,
+    "v": {
+     "Consumer": 2057,
+     "tesa": 424
+    },
+    "src": "Q1 2024 PR / HY report 2024 / 9M 2024 PR / AR 2024 (prior-year, Türkiye restated)"
+   },
+   {
+    "end": "2023-06-30",
+    "months": 3,
+    "v": {
+     "Consumer": 2051,
+     "tesa": 404
+    },
+    "src": "Q1 2024 PR / HY report 2024 / 9M 2024 PR / AR 2024 (prior-year, Türkiye restated) — derived from cumulatives"
+   },
+   {
+    "end": "2023-09-30",
+    "months": 3,
+    "v": {
+     "Consumer": 1886,
+     "tesa": 434
+    },
+    "src": "Q1 2024 PR / HY report 2024 / 9M 2024 PR / AR 2024 (prior-year, Türkiye restated) — derived from cumulatives"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 3,
+    "v": {
+     "Consumer": 1786,
+     "tesa": 405
+    },
+    "src": "Q1 2024 PR / HY report 2024 / 9M 2024 PR / AR 2024 (prior-year, Türkiye restated) — derived from cumulatives"
+   },
+   {
+    "end": "2024-03-31",
+    "months": 3,
+    "v": {
+     "Consumer": 2207,
+     "tesa": 397
+    },
+    "src": "Q1 2024 PR / HY report 2024 / 9M 2024 PR / AR 2025"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 3,
+    "v": {
+     "Consumer": 2124,
+     "tesa": 447
+    },
+    "src": "Q1 2024 PR / HY report 2024 / 9M 2024 PR / AR 2025 — derived from cumulatives"
+   },
+   {
+    "end": "2024-09-30",
+    "months": 3,
+    "v": {
+     "Consumer": 1930,
+     "tesa": 445
+    },
+    "src": "Q1 2024 PR / HY report 2024 / 9M 2024 PR / AR 2025 — derived from cumulatives"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 3,
+    "v": {
+     "Consumer": 1901,
+     "tesa": 399
+    },
+    "src": "Q1 2024 PR / HY report 2024 / 9M 2024 PR / AR 2025 — derived from cumulatives"
+   },
+   {
+    "end": "2025-03-31",
+    "months": 3,
+    "v": {
+     "Consumer": 2250,
+     "tesa": 441
+    },
+    "src": "Q1 2026 PR / 9M 2025 PR / AR 2025"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 3,
+    "v": {
+     "Consumer": 2081,
+     "tesa": 416
+    },
+    "src": "Q1 2026 PR / 9M 2025 PR / AR 2025 — derived from cumulatives"
+   },
+   {
+    "end": "2025-09-30",
+    "months": 3,
+    "v": {
+     "Consumer": 1920,
+     "tesa": 432
+    },
+    "src": "Q1 2026 PR / 9M 2025 PR / AR 2025"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 3,
+    "v": {
+     "Consumer": 1925,
+     "tesa": 387
+    },
+    "src": "Q1 2026 PR / 9M 2025 PR / AR 2025 — derived from cumulatives"
+   },
+   {
+    "end": "2026-03-31",
+    "months": 3,
+    "v": {
+     "Consumer": 2077,
+     "tesa": 407
+    },
+    "src": "Q1/H1/9M 2026 PR"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 3,
+    "v": {
+     "Consumer": 2036,
+     "tesa": 433
+    },
+    "src": "Q1/H1/9M 2026 PR"
+   },
+   {
+    "end": "2026-09-30",
+    "months": 3,
+    "v": {
+     "Consumer": 1940,
+     "tesa": 422
+    },
+    "src": "Q1/H1/9M 2026 PR"
+   }
+  ]
+ },
+ "geo": {
+  "names": [
+   "Europe",
+   "Americas",
+   "Africa/Asia/Australia"
+  ],
+  "periods": [
+   {
+    "end": "2021-03-31",
+    "months": 3,
+    "v": {
+     "Europe": 936,
+     "Americas": 380,
+     "Africa/Asia/Australia": 629
+    },
+    "src": "Q1 2022 PR / HY report 2022 / 9M 2022 PR / AR 2022 (prior-year columns)"
+   },
+   {
+    "end": "2021-06-30",
+    "months": 3,
+    "v": {
+     "Europe": 949,
+     "Americas": 396,
+     "Africa/Asia/Australia": 584
+    },
+    "src": "Q1 2022 PR / HY report 2022 / 9M 2022 PR / AR 2022 (prior-year columns) — derived from cumulatives"
+   },
+   {
+    "end": "2021-09-30",
+    "months": 3,
+    "v": {
+     "Europe": 903,
+     "Americas": 377,
+     "Africa/Asia/Australia": 605
+    },
+    "src": "Q1 2022 PR / HY report 2022 / 9M 2022 PR / AR 2022 (prior-year columns) — derived from cumulatives"
+   },
+   {
+    "end": "2021-12-31",
+    "months": 3,
+    "v": {
+     "Europe": 888,
+     "Americas": 374,
+     "Africa/Asia/Australia": 606
+    },
+    "src": "Q1 2022 PR / HY report 2022 / 9M 2022 PR / AR 2022 (prior-year columns) — derived from cumulatives"
+   },
+   {
+    "end": "2022-03-31",
+    "months": 3,
+    "v": {
+     "Europe": 993,
+     "Americas": 508,
+     "Africa/Asia/Australia": 714
+    },
+    "src": "Q1 2022 PR / HY report 2022 / 9M 2022 PR / AR 2022"
+   },
+   {
+    "end": "2022-06-30",
+    "months": 3,
+    "v": {
+     "Europe": 1045,
+     "Americas": 559,
+     "Africa/Asia/Australia": 657
+    },
+    "src": "Q1 2022 PR / HY report 2022 / 9M 2022 PR / AR 2022 — derived from cumulatives"
+   },
+   {
+    "end": "2022-09-30",
+    "months": 3,
+    "v": {
+     "Europe": 955,
+     "Americas": 551,
+     "Africa/Asia/Australia": 748
+    },
+    "src": "Q1 2022 PR / HY report 2022 / 9M 2022 PR / AR 2022 — derived from cumulatives"
+   },
+   {
+    "end": "2022-12-31",
+    "months": 3,
+    "v": {
+     "Europe": 907,
+     "Americas": 508,
+     "Africa/Asia/Australia": 654
+    },
+    "src": "Q1 2022 PR / HY report 2022 / 9M 2022 PR / AR 2022 — derived from cumulatives"
+   },
+   {
+    "end": "2023-03-31",
+    "months": 3,
+    "v": {
+     "Europe": 1082,
+     "Americas": 646,
+     "Africa/Asia/Australia": 753
+    },
+    "src": "Q1 2024 PR / HY report 2024 / 9M 2024 PR / AR 2024 (prior-year, Türkiye restated)"
+   },
+   {
+    "end": "2023-06-30",
+    "months": 3,
+    "v": {
+     "Europe": 1125,
+     "Americas": 653,
+     "Africa/Asia/Australia": 677
+    },
+    "src": "Q1 2024 PR / HY report 2024 / 9M 2024 PR / AR 2024 (prior-year, Türkiye restated) — derived from cumulatives"
+   },
+   {
+    "end": "2023-09-30",
+    "months": 3,
+    "v": {
+     "Europe": 1004,
+     "Americas": 610,
+     "Africa/Asia/Australia": 706
+    },
+    "src": "Q1 2024 PR / HY report 2024 / 9M 2024 PR / AR 2024 (prior-year, Türkiye restated) — derived from cumulatives"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 3,
+    "v": {
+     "Europe": 924,
+     "Americas": 575,
+     "Africa/Asia/Australia": 693
+    },
+    "src": "Q1 2024 PR / HY report 2024 / 9M 2024 PR / AR 2024 (prior-year, Türkiye restated) — derived from cumulatives"
+   },
+   {
+    "end": "2024-03-31",
+    "months": 3,
+    "v": {
+     "Europe": 1176,
+     "Americas": 685,
+     "Africa/Asia/Australia": 743
+    },
+    "src": "Q1 2024 PR / HY report 2024 / 9M 2024 PR / AR 2025"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 3,
+    "v": {
+     "Europe": 1155,
+     "Americas": 659,
+     "Africa/Asia/Australia": 757
+    },
+    "src": "Q1 2024 PR / HY report 2024 / 9M 2024 PR / AR 2025 — derived from cumulatives"
+   },
+   {
+    "end": "2024-09-30",
+    "months": 3,
+    "v": {
+     "Europe": 1022,
+     "Americas": 625,
+     "Africa/Asia/Australia": 728
+    },
+    "src": "Q1 2024 PR / HY report 2024 / 9M 2024 PR / AR 2025 — derived from cumulatives"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 3,
+    "v": {
+     "Europe": 960,
+     "Americas": 598,
+     "Africa/Asia/Australia": 742
+    },
+    "src": "Q1 2024 PR / HY report 2024 / 9M 2024 PR / AR 2025 — derived from cumulatives"
+   },
+   {
+    "end": "2025-03-31",
+    "months": 3,
+    "v": {
+     "Europe": 1198,
+     "Americas": 684,
+     "Africa/Asia/Australia": 809
+    },
+    "src": "Q1 2026 PR / 9M 2025 PR / AR 2025"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 3,
+    "v": {
+     "Europe": 1154,
+     "Americas": 609,
+     "Africa/Asia/Australia": 734
+    },
+    "src": "Q1 2026 PR / 9M 2025 PR / AR 2025 — derived from cumulatives"
+   },
+   {
+    "end": "2025-09-30",
+    "months": 3,
+    "v": {
+     "Europe": 1035,
+     "Americas": 607,
+     "Africa/Asia/Australia": 710
+    },
+    "src": "Q1 2026 PR / 9M 2025 PR / AR 2025"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 3,
+    "v": {
+     "Europe": 960,
+     "Americas": 605,
+     "Africa/Asia/Australia": 747
+    },
+    "src": "Q1 2026 PR / 9M 2025 PR / AR 2025 — derived from cumulatives"
+   },
+   {
+    "end": "2026-03-31",
+    "months": 3,
+    "v": {
+     "Europe": 1110,
+     "Americas": 630,
+     "Africa/Asia/Australia": 744
+    },
+    "src": "Q1/H1/9M 2026 PR"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 3,
+    "v": {
+     "Europe": 1123,
+     "Americas": 629,
+     "Africa/Asia/Australia": 717
+    },
+    "src": "Q1/H1/9M 2026 PR"
+   },
+   {
+    "end": "2026-09-30",
+    "months": 3,
+    "v": {
+     "Europe": 991,
+     "Americas": 656,
+     "Africa/Asia/Australia": 715
+    },
+    "src": "Q1/H1/9M 2026 PR"
+   }
+  ]
+ },
+ "note": "Beiersdorf press releases, half-year reports and annual reports (beiersdorf.com, reports.beiersdorf.com). Q1 reported; Q2=H1-Q1, Q3=9M-H1 (or reported), Q4=FY-9M (cumulative subtraction; 2025 Q2 = 9M-Q1-Q3). Geo = Group sales by region. From 2023 on, figures use the 2024 definition (tesa Türkiye moved from Europe to Africa/Asia/Australia, prior year restated); 2021-2022 use the old definition (small break). Segment sum vs region sum within ±3 (rounding of €m integers). 2018-2020 not filled (time; sources: older quarterly statements not retrieved)."
+}

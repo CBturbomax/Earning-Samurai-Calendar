@@ -1,0 +1,976 @@
+{
+ "code": "OR",
+ "cur": "EUR",
+ "unit": "million",
+ "seg": {
+  "names": [
+   "Professional Products",
+   "Consumer Products",
+   "Luxe",
+   "Dermatological Beauty"
+  ],
+  "periods": [
+   {
+    "end": "2018-03-31",
+    "months": 3,
+    "v": {
+     "Professional Products": 797.3,
+     "Consumer Products": 3070.5,
+     "Luxe": 2252.5,
+     "Dermatological Beauty": 658.4
+    },
+    "src": "Q1 2019 sales (prior year)"
+   },
+   {
+    "end": "2018-06-30",
+    "months": 3,
+    "v": {
+     "Professional Products": 834.2,
+     "Consumer Products": 3066.3,
+     "Luxe": 2138.9,
+     "Dermatological Beauty": 572.5
+    },
+    "src": "derived: 9M 2018 - Q1 - Q3"
+   },
+   {
+    "end": "2018-09-30",
+    "months": 3,
+    "v": {
+     "Professional Products": 773.7,
+     "Consumer Products": 2853.7,
+     "Luxe": 2324.3,
+     "Dermatological Beauty": 521.6
+    },
+    "src": "Sales at 30 Sep 2018"
+   },
+   {
+    "end": "2018-12-31",
+    "months": 3,
+    "v": {
+     "Professional Products": 857.2,
+     "Consumer Products": 3041.7,
+     "Luxe": 2651.5,
+     "Dermatological Beauty": 523.0
+    },
+    "src": "2018 annual results"
+   },
+   {
+    "end": "2019-03-31",
+    "months": 3,
+    "v": {
+     "Professional Products": 835.3,
+     "Consumer Products": 3284.5,
+     "Luxe": 2679.6,
+     "Dermatological Beauty": 751.0
+    },
+    "src": "Q1 2019 sales"
+   },
+   {
+    "end": "2019-06-30",
+    "months": 3,
+    "v": {
+     "Professional Products": 878.9,
+     "Consumer Products": 3246.0,
+     "Luxe": 2470.5,
+     "Dermatological Beauty": 665.7
+    },
+    "src": "derived: 9M 2019 - Q1 - Q3"
+   },
+   {
+    "end": "2019-09-30",
+    "months": 3,
+    "v": {
+     "Professional Products": 821.1,
+     "Consumer Products": 3003.4,
+     "Luxe": 2751.9,
+     "Dermatological Beauty": 606.4
+    },
+    "src": "Sales at 30 Sep 2019"
+   },
+   {
+    "end": "2019-12-31",
+    "months": 3,
+    "v": {
+     "Professional Products": 906.6,
+     "Consumer Products": 3214.3,
+     "Luxe": 3117.8,
+     "Dermatological Beauty": 640.6
+    },
+    "src": "2019 annual results"
+   },
+   {
+    "end": "2020-03-31",
+    "months": 3,
+    "v": {
+     "Professional Products": 751.1,
+     "Consumer Products": 3169.8,
+     "Luxe": 2464.4,
+     "Dermatological Beauty": 839.9
+    },
+    "src": "Q1 2021 sales (prior year)"
+   },
+   {
+    "end": "2020-06-30",
+    "months": 3,
+    "v": {
+     "Professional Products": 590.6,
+     "Consumer Products": 2680.9,
+     "Luxe": 1917.8,
+     "Dermatological Beauty": 662.0
+    },
+    "src": "derived: 9M 2020 - Q1 - Q3"
+   },
+   {
+    "end": "2020-09-30",
+    "months": 3,
+    "v": {
+     "Professional Products": 861.7,
+     "Consumer Products": 2861.8,
+     "Luxe": 2575.6,
+     "Dermatological Beauty": 737.7
+    },
+    "src": "Sales at 30 Sep 2020"
+   },
+   {
+    "end": "2020-12-31",
+    "months": 3,
+    "v": {
+     "Professional Products": 893.8,
+     "Consumer Products": 2991.3,
+     "Luxe": 3222.1,
+     "Dermatological Beauty": 771.5
+    },
+    "src": "2020 annual results"
+   },
+   {
+    "end": "2021-03-31",
+    "months": 3,
+    "v": {
+     "Professional Products": 848.3,
+     "Consumer Products": 2973.3,
+     "Luxe": 2769.7,
+     "Dermatological Beauty": 1023.3
+    },
+    "src": "Q1 2022 sales (prior year, restated zones)"
+   },
+   {
+    "end": "2021-06-30",
+    "months": 3,
+    "v": {
+     "Professional Products": 930.4,
+     "Consumer Products": 2990.1,
+     "Luxe": 2702.4,
+     "Dermatological Beauty": 959.1
+    },
+    "src": "derived: 9M 2021 - Q1 - Q3"
+   },
+   {
+    "end": "2021-09-30",
+    "months": 3,
+    "v": {
+     "Professional Products": 945.6,
+     "Consumer Products": 2979.5,
+     "Luxe": 3120.1,
+     "Dermatological Beauty": 951.3
+    },
+    "src": "Sales at 30 Sep 2021"
+   },
+   {
+    "end": "2021-12-31",
+    "months": 3,
+    "v": {
+     "Professional Products": 1059.6,
+     "Consumer Products": 3290.5,
+     "Luxe": 3753.9,
+     "Dermatological Beauty": 990.3
+    },
+    "src": "2021 annual results"
+   },
+   {
+    "end": "2022-03-31",
+    "months": 3,
+    "v": {
+     "Professional Products": 1041.3,
+     "Consumer Products": 3302.9,
+     "Luxe": 3463.7,
+     "Dermatological Beauty": 1252.7
+    },
+    "src": "Q1 2023 sales (prior year)"
+   },
+   {
+    "end": "2022-06-30",
+    "months": 3,
+    "v": {
+     "Professional Products": 1122.6,
+     "Consumer Products": 3491.4,
+     "Luxe": 3407.9,
+     "Dermatological Beauty": 1284.0
+    },
+    "src": "derived: 9M 2022 - Q1 - Q3"
+   },
+   {
+    "end": "2022-09-30",
+    "months": 3,
+    "v": {
+     "Professional Products": 1094.3,
+     "Consumer Products": 3548.3,
+     "Luxe": 3612.3,
+     "Dermatological Beauty": 1320.2
+    },
+    "src": "Sales at 30 Sep 2022"
+   },
+   {
+    "end": "2022-12-31",
+    "months": 3,
+    "v": {
+     "Professional Products": 1218.6,
+     "Consumer Products": 3678.6,
+     "Luxe": 4154.2,
+     "Dermatological Beauty": 1267.7
+    },
+    "src": "2022 annual results"
+   },
+   {
+    "end": "2023-03-31",
+    "months": 3,
+    "v": {
+     "Professional Products": 1143.6,
+     "Consumer Products": 3821.5,
+     "Luxe": 3729.6,
+     "Dermatological Beauty": 1685.7
+    },
+    "src": "Q1 2024 sales (prior year)"
+   },
+   {
+    "end": "2023-06-30",
+    "months": 3,
+    "v": {
+     "Professional Products": 1170.1,
+     "Consumer Products": 3865.6,
+     "Luxe": 3558.9,
+     "Dermatological Beauty": 1599.1
+    },
+    "src": "derived: 9M 2023 - Q1 - Q3"
+   },
+   {
+    "end": "2023-09-30",
+    "months": 3,
+    "v": {
+     "Professional Products": 1109.8,
+     "Consumer Products": 3771.2,
+     "Luxe": 3496.4,
+     "Dermatological Beauty": 1625.7
+    },
+    "src": "Sales at 30 Sep 2023"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 3,
+    "v": {
+     "Professional Products": 1230.3,
+     "Consumer Products": 3714.3,
+     "Luxe": 4139.1,
+     "Dermatological Beauty": 1521.5
+    },
+    "src": "2023 annual results"
+   },
+   {
+    "end": "2024-03-31",
+    "months": 3,
+    "v": {
+     "Professional Products": 1243.3,
+     "Consumer Products": 4172.8,
+     "Luxe": 3813.0,
+     "Dermatological Beauty": 2015.9
+    },
+    "src": "Q1 2024 sales"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 3,
+    "v": {
+     "Professional Products": 1183.4,
+     "Consumer Products": 4149.4,
+     "Luxe": 3765.8,
+     "Dermatological Beauty": 1777.1
+    },
+    "src": "derived: 9M 2024 - Q1 - Q3"
+   },
+   {
+    "end": "2024-09-30",
+    "months": 3,
+    "v": {
+     "Professional Products": 1162.5,
+     "Consumer Products": 3748.0,
+     "Luxe": 3774.6,
+     "Dermatological Beauty": 1599.9
+    },
+    "src": "Sales at 30 Sep 2024"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 3,
+    "v": {
+     "Professional Products": 1296.9,
+     "Consumer Products": 3912.2,
+     "Luxe": 4237.7,
+     "Dermatological Beauty": 1634.2
+    },
+    "src": "2024 annual results"
+   },
+   {
+    "end": "2025-03-31",
+    "months": 3,
+    "v": {
+     "Professional Products": 1277.2,
+     "Consumer Products": 4278.7,
+     "Luxe": 4092.8,
+     "Dermatological Beauty": 2086.1
+    },
+    "src": "Q1 2026 sales (prior year)"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 3,
+    "v": {
+     "Professional Products": 1269.4,
+     "Consumer Products": 4134.3,
+     "Luxe": 3565.1,
+     "Dermatological Beauty": 1769.7
+    },
+    "src": "derived: 9M 2025 - Q1 - Q3"
+   },
+   {
+    "end": "2025-09-30",
+    "months": 3,
+    "v": {
+     "Professional Products": 1233.0,
+     "Consumer Products": 3763.4,
+     "Luxe": 3719.7,
+     "Dermatological Beauty": 1617.6
+    },
+    "src": "Sales at 30 Sep 2025"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 3,
+    "v": {
+     "Professional Products": 1383.5,
+     "Consumer Products": 3913.3,
+     "Luxe": 4217.5,
+     "Dermatological Beauty": 1730.7
+    },
+    "src": "2025 annual results"
+   },
+   {
+    "end": "2026-03-31",
+    "months": 3,
+    "v": {
+     "Professional Products": 1462.0,
+     "Consumer Products": 4368.4,
+     "Luxe": 4106.5,
+     "Dermatological Beauty": 2215.4
+    },
+    "src": "Q1 2026 sales"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 3,
+    "v": {
+     "Professional Products": 1458.8,
+     "Consumer Products": 4274.4,
+     "Luxe": 3890.3,
+     "Dermatological Beauty": 2000.4
+    },
+    "src": "2026 half-year results"
+   },
+   {
+    "end": "2026-09-30",
+    "months": 3,
+    "v": {
+     "Professional Products": 1469.1,
+     "Consumer Products": 4044.3,
+     "Luxe": 4176.6,
+     "Dermatological Beauty": 1871.6
+    },
+    "src": "Sales at 30 Sep 2026"
+   }
+  ]
+ },
+ "geo": {
+  "names": [
+   "Europe",
+   "Western Europe",
+   "Eastern Europe",
+   "North America",
+   "North Asia",
+   "Asia Pacific",
+   "SAPMENA-SSA",
+   "Africa Middle East",
+   "Latin America"
+  ],
+  "periods": [
+   {
+    "end": "2018-03-31",
+    "months": 3,
+    "v": {
+     "Europe": null,
+     "Western Europe": 2124.8,
+     "Eastern Europe": 477.5,
+     "North America": 1735.7,
+     "North Asia": null,
+     "Asia Pacific": 1838.5,
+     "SAPMENA-SSA": null,
+     "Africa Middle East": 175.6,
+     "Latin America": 426.6
+    },
+    "src": "Q1 2019 sales (prior year)"
+   },
+   {
+    "end": "2018-06-30",
+    "months": 3,
+    "v": {
+     "Europe": null,
+     "Western Europe": 2009.2,
+     "Eastern Europe": 421.9,
+     "North America": 1828.7,
+     "North Asia": null,
+     "Asia Pacific": 1709.6,
+     "SAPMENA-SSA": null,
+     "Africa Middle East": 186.5,
+     "Latin America": 456.0
+    },
+    "src": "derived: 9M 2018 - Q1 - Q3"
+   },
+   {
+    "end": "2018-09-30",
+    "months": 3,
+    "v": {
+     "Europe": null,
+     "Western Europe": 1855.9,
+     "Eastern Europe": 400.6,
+     "North America": 1820.7,
+     "North Asia": null,
+     "Asia Pacific": 1794.2,
+     "SAPMENA-SSA": null,
+     "Africa Middle East": 163.2,
+     "Latin America": 438.7
+    },
+    "src": "Sales at 30 Sep 2018"
+   },
+   {
+    "end": "2018-12-31",
+    "months": 3,
+    "v": {
+     "Europe": null,
+     "Western Europe": 2075.1,
+     "Eastern Europe": 454.2,
+     "North America": 1849.2,
+     "North Asia": null,
+     "Asia Pacific": 2063.3,
+     "SAPMENA-SSA": null,
+     "Africa Middle East": 168.2,
+     "Latin America": 463.4
+    },
+    "src": "2018 annual results"
+   },
+   {
+    "end": "2019-03-31",
+    "months": 3,
+    "v": {
+     "Europe": null,
+     "Western Europe": 2169.0,
+     "Eastern Europe": 483.5,
+     "North America": 1895.5,
+     "North Asia": null,
+     "Asia Pacific": 2398.0,
+     "SAPMENA-SSA": null,
+     "Africa Middle East": 182.1,
+     "Latin America": 422.3
+    },
+    "src": "Q1 2019 sales"
+   },
+   {
+    "end": "2019-06-30",
+    "months": 3,
+    "v": {
+     "Europe": null,
+     "Western Europe": 2043.7,
+     "Eastern Europe": 447.8,
+     "North America": 1910.2,
+     "North Asia": null,
+     "Asia Pacific": 2228.4,
+     "SAPMENA-SSA": null,
+     "Africa Middle East": 174.6,
+     "Latin America": 456.3
+    },
+    "src": "derived: 9M 2019 - Q1 - Q3"
+   },
+   {
+    "end": "2019-09-30",
+    "months": 3,
+    "v": {
+     "Europe": null,
+     "Western Europe": 1928.7,
+     "Eastern Europe": 467.8,
+     "North America": 1894.6,
+     "North Asia": null,
+     "Asia Pacific": 2280.5,
+     "SAPMENA-SSA": null,
+     "Africa Middle East": 167.3,
+     "Latin America": 443.9
+    },
+    "src": "Sales at 30 Sep 2019"
+   },
+   {
+    "end": "2019-12-31",
+    "months": 3,
+    "v": {
+     "Europe": null,
+     "Western Europe": 2135.7,
+     "Eastern Europe": 510.6,
+     "North America": 1866.6,
+     "North Asia": null,
+     "Asia Pacific": 2751.0,
+     "SAPMENA-SSA": null,
+     "Africa Middle East": 164.7,
+     "Latin America": 450.6
+    },
+    "src": "2019 annual results"
+   },
+   {
+    "end": "2020-03-31",
+    "months": 3,
+    "v": {
+     "Europe": null,
+     "Western Europe": 1997.7,
+     "Eastern Europe": 479.6,
+     "North America": 1847.2,
+     "North Asia": null,
+     "Asia Pacific": 2335.1,
+     "SAPMENA-SSA": null,
+     "Africa Middle East": 170.7,
+     "Latin America": 394.8
+    },
+    "src": "Q1 2021 sales (prior year)"
+   },
+   {
+    "end": "2020-06-30",
+    "months": 3,
+    "v": {
+     "Europe": null,
+     "Western Europe": 1555.8,
+     "Eastern Europe": 319.3,
+     "North America": 1460.5,
+     "North Asia": null,
+     "Asia Pacific": 2133.4,
+     "SAPMENA-SSA": null,
+     "Africa Middle East": 118.0,
+     "Latin America": 264.4
+    },
+    "src": "derived: 9M 2020 - Q1 - Q3"
+   },
+   {
+    "end": "2020-09-30",
+    "months": 3,
+    "v": {
+     "Europe": null,
+     "Western Europe": 1915.4,
+     "Eastern Europe": 455.4,
+     "North America": 1854.3,
+     "North Asia": null,
+     "Asia Pacific": 2236.2,
+     "SAPMENA-SSA": null,
+     "Africa Middle East": 167.3,
+     "Latin America": 408.1
+    },
+    "src": "Sales at 30 Sep 2020"
+   },
+   {
+    "end": "2020-12-31",
+    "months": 3,
+    "v": {
+     "Europe": null,
+     "Western Europe": 2045.0,
+     "Eastern Europe": 431.0,
+     "North America": 1741.4,
+     "North Asia": null,
+     "Asia Pacific": 3094.7,
+     "SAPMENA-SSA": null,
+     "Africa Middle East": 164.6,
+     "Latin America": 402.1
+    },
+    "src": "2020 annual results"
+   },
+   {
+    "end": "2021-03-31",
+    "months": 3,
+    "v": {
+     "Europe": 2465.0,
+     "Western Europe": null,
+     "Eastern Europe": null,
+     "North America": 1813.6,
+     "North Asia": 2374.4,
+     "Asia Pacific": null,
+     "SAPMENA-SSA": 573.8,
+     "Africa Middle East": null,
+     "Latin America": 387.8
+    },
+    "src": "Q1 2022 sales (prior year, restated zones)"
+   },
+   {
+    "end": "2021-06-30",
+    "months": 3,
+    "v": {
+     "Europe": 2392.1,
+     "Western Europe": null,
+     "Eastern Europe": null,
+     "North America": 1952.1,
+     "North Asia": 2296.4,
+     "Asia Pacific": null,
+     "SAPMENA-SSA": 520.1,
+     "Africa Middle East": null,
+     "Latin America": 421.2
+    },
+    "src": "derived: 9M 2021 - Q1 - Q3"
+   },
+   {
+    "end": "2021-09-30",
+    "months": 3,
+    "v": {
+     "Europe": 2567.9,
+     "Western Europe": null,
+     "Eastern Europe": null,
+     "North America": 2210.9,
+     "North Asia": 2165.9,
+     "Asia Pacific": null,
+     "SAPMENA-SSA": 556.8,
+     "Africa Middle East": null,
+     "Latin America": 495.1
+    },
+    "src": "Sales at 30 Sep 2021"
+   },
+   {
+    "end": "2021-12-31",
+    "months": 3,
+    "v": {
+     "Europe": 2759.8,
+     "Western Europe": null,
+     "Eastern Europe": null,
+     "North America": 2179.3,
+     "North Asia": 3026.6,
+     "Asia Pacific": null,
+     "SAPMENA-SSA": 661.3,
+     "Africa Middle East": null,
+     "Latin America": 467.4
+    },
+    "src": "2021 annual results"
+   },
+   {
+    "end": "2022-03-31",
+    "months": 3,
+    "v": {
+     "Europe": 2854.5,
+     "Western Europe": null,
+     "Eastern Europe": null,
+     "North America": 2203.9,
+     "North Asia": 2801.8,
+     "Asia Pacific": null,
+     "SAPMENA-SSA": 681.1,
+     "Africa Middle East": null,
+     "Latin America": 519.2
+    },
+    "src": "Q1 2023 sales (prior year)"
+   },
+   {
+    "end": "2022-06-30",
+    "months": 3,
+    "v": {
+     "Europe": 2712.7,
+     "Western Europe": null,
+     "Eastern Europe": null,
+     "North America": 2446.6,
+     "North Asia": 2818.3,
+     "Asia Pacific": null,
+     "SAPMENA-SSA": 722.3,
+     "Africa Middle East": null,
+     "Latin America": 606.1
+    },
+    "src": "derived: 9M 2022 - Q1 - Q3"
+   },
+   {
+    "end": "2022-09-30",
+    "months": 3,
+    "v": {
+     "Europe": 2878.7,
+     "Western Europe": null,
+     "Eastern Europe": null,
+     "North America": 2822.7,
+     "North Asia": 2410.4,
+     "Asia Pacific": null,
+     "SAPMENA-SSA": 787.7,
+     "Africa Middle East": null,
+     "Latin America": 675.6
+    },
+    "src": "Sales at 30 Sep 2022"
+   },
+   {
+    "end": "2022-12-31",
+    "months": 3,
+    "v": {
+     "Europe": 2990.8,
+     "Western Europe": null,
+     "Eastern Europe": null,
+     "North America": 2690.9,
+     "North Asia": 3290.9,
+     "Asia Pacific": null,
+     "SAPMENA-SSA": 771.3,
+     "Africa Middle East": null,
+     "Latin America": 575.3
+    },
+    "src": "2022 annual results"
+   },
+   {
+    "end": "2023-03-31",
+    "months": 3,
+    "v": {
+     "Europe": 3327.6,
+     "Western Europe": null,
+     "Eastern Europe": null,
+     "North America": 2693.8,
+     "North Asia": 2833.8,
+     "Asia Pacific": null,
+     "SAPMENA-SSA": 840.8,
+     "Africa Middle East": null,
+     "Latin America": 684.4
+    },
+    "src": "Q1 2024 sales (prior year)"
+   },
+   {
+    "end": "2023-06-30",
+    "months": 3,
+    "v": {
+     "Europe": 3163.4,
+     "Western Europe": null,
+     "Eastern Europe": null,
+     "North America": 2638.6,
+     "North Asia": 2818.7,
+     "Asia Pacific": null,
+     "SAPMENA-SSA": 807.1,
+     "Africa Middle East": null,
+     "Latin America": 766.0
+    },
+    "src": "derived: 9M 2023 - Q1 - Q3"
+   },
+   {
+    "end": "2023-09-30",
+    "months": 3,
+    "v": {
+     "Europe": 3249.5,
+     "Western Europe": null,
+     "Eastern Europe": null,
+     "North America": 2978.6,
+     "North Asia": 2045.4,
+     "Asia Pacific": null,
+     "SAPMENA-SSA": 885.4,
+     "Africa Middle East": null,
+     "Latin America": 844.1
+    },
+    "src": "Sales at 30 Sep 2023"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 3,
+    "v": {
+     "Europe": 3267.3,
+     "Western Europe": null,
+     "Eastern Europe": null,
+     "North America": 2836.2,
+     "North Asia": 2965.0,
+     "Asia Pacific": null,
+     "SAPMENA-SSA": 914.4,
+     "Africa Middle East": null,
+     "Latin America": 622.4
+    },
+    "src": "2023 annual results"
+   },
+   {
+    "end": "2024-03-31",
+    "months": 3,
+    "v": {
+     "Europe": 3733.2,
+     "Western Europe": null,
+     "Eastern Europe": null,
+     "North America": 3015.0,
+     "North Asia": 2722.7,
+     "Asia Pacific": null,
+     "SAPMENA-SSA": 961.5,
+     "Africa Middle East": null,
+     "Latin America": 812.6
+    },
+    "src": "Q1 2024 sales"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 3,
+    "v": {
+     "Europe": 3550.1,
+     "Western Europe": null,
+     "Eastern Europe": null,
+     "North America": 2783.6,
+     "North Asia": 2752.0,
+     "Asia Pacific": null,
+     "SAPMENA-SSA": 922.5,
+     "Africa Middle East": null,
+     "Latin America": 867.6
+    },
+    "src": "derived: 9M 2024 - Q1 - Q3"
+   },
+   {
+    "end": "2024-09-30",
+    "months": 3,
+    "v": {
+     "Europe": 3417.2,
+     "Western Europe": null,
+     "Eastern Europe": null,
+     "North America": 3106.5,
+     "North Asia": 1955.5,
+     "Asia Pacific": null,
+     "SAPMENA-SSA": 955.4,
+     "Africa Middle East": null,
+     "Latin America": 850.3
+    },
+    "src": "Sales at 30 Sep 2024"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 3,
+    "v": {
+     "Europe": 3510.9,
+     "Western Europe": null,
+     "Eastern Europe": null,
+     "North America": 2900.0,
+     "North Asia": 2873.2,
+     "Asia Pacific": null,
+     "SAPMENA-SSA": 1023.6,
+     "Africa Middle East": null,
+     "Latin America": 773.4
+    },
+    "src": "2024 annual results"
+   },
+   {
+    "end": "2025-03-31",
+    "months": 3,
+    "v": {
+     "Europe": 3914.8,
+     "Western Europe": null,
+     "Eastern Europe": null,
+     "North America": 2972.6,
+     "North Asia": 2952.5,
+     "Asia Pacific": null,
+     "SAPMENA-SSA": 1079.0,
+     "Africa Middle East": null,
+     "Latin America": 815.8
+    },
+    "src": "Q1 2026 sales (prior year)"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 3,
+    "v": {
+     "Europe": 3619.7,
+     "Western Europe": null,
+     "Eastern Europe": null,
+     "North America": 2851.5,
+     "North Asia": 2440.2,
+     "Asia Pacific": null,
+     "SAPMENA-SSA": 979.2,
+     "Africa Middle East": null,
+     "Latin America": 848.0
+    },
+    "src": "derived: 9M 2025 - Q1 - Q3"
+   },
+   {
+    "end": "2025-09-30",
+    "months": 3,
+    "v": {
+     "Europe": 3572.9,
+     "Western Europe": null,
+     "Eastern Europe": null,
+     "North America": 2972.4,
+     "North Asia": 1953.2,
+     "Asia Pacific": null,
+     "SAPMENA-SSA": 1010.2,
+     "Africa Middle East": null,
+     "Latin America": 825.0
+    },
+    "src": "Sales at 30 Sep 2025"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 3,
+    "v": {
+     "Europe": 3757.2,
+     "Western Europe": null,
+     "Eastern Europe": null,
+     "North America": 2921.6,
+     "North Asia": 2729.2,
+     "Asia Pacific": null,
+     "SAPMENA-SSA": 1045.9,
+     "Africa Middle East": null,
+     "Latin America": 791.1
+    },
+    "src": "2025 annual results"
+   },
+   {
+    "end": "2026-03-31",
+    "months": 3,
+    "v": {
+     "Europe": 4365.3,
+     "Western Europe": null,
+     "Eastern Europe": null,
+     "North America": 3032.3,
+     "North Asia": 2686.9,
+     "Asia Pacific": null,
+     "SAPMENA-SSA": 1210.0,
+     "Africa Middle East": null,
+     "Latin America": 857.8
+    },
+    "src": "Q1 2026 sales"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 3,
+    "v": {
+     "Europe": 3768.5,
+     "Western Europe": null,
+     "Eastern Europe": null,
+     "North America": 3034.8,
+     "North Asia": 2827.5,
+     "Asia Pacific": null,
+     "SAPMENA-SSA": 1037.3,
+     "Africa Middle East": null,
+     "Latin America": 955.7
+    },
+    "src": "2026 half-year results"
+   },
+   {
+    "end": "2026-09-30",
+    "months": 3,
+    "v": {
+     "Europe": 4043.2,
+     "Western Europe": null,
+     "Eastern Europe": null,
+     "North America": 3151.1,
+     "North Asia": 2229.0,
+     "Asia Pacific": null,
+     "SAPMENA-SSA": 1222.7,
+     "Africa Middle East": null,
+     "Latin America": 915.5
+    },
+    "src": "Sales at 30 Sep 2026"
+   }
+  ]
+ },
+ "note": "Source: L'Oreal quarterly sales releases (loreal-finance.com). Q1,Q3,Q4 as published; Q2 = 9M - Q1 - Q3 (cumulative subtraction). 'Dermatological Beauty' was named 'Active Cosmetics' until 2022 (same division, renamed). Regions: zones reorganised in 2021 (Europe/North America/North Asia/SAPMENA-SSA/Latin America); 2021 Q1 uses restated figures from Q1 2022 release, 2021 onward new zones. 2018-2020 old zones (Western Europe, Eastern Europe, North America, Asia Pacific, Latin America, Africa Middle East = 'New Markets' split) - no quarterly restatement available, so new-zone fields null there and vice versa. Segment sum = geo sum = group total every quarter (checked). Q3 2022 includes EUR94.7m insurance benefit as reported."
+}

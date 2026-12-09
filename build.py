@@ -2380,7 +2380,7 @@ SEG = load_seg()
 # 축을 섞지 않는다는 규칙은 그대로다 — 사업부 그림과 지역 그림이 각자 축 하나씩이다.
 def eu_seg_hand():
     """data/eu_seg/<코드>.json → {eu:코드: {seg:{names,pts}, geo:{names,pts}}} — 한국 segments_kr.json 과 같은 모양.
-    값은 백만 단위로 적혀 있어 1e6 을 곱한다. 분기(months 3)만 그린다 — 반기 행은 분기 막대와 섞지 않는다."""
+    값은 백만 단위로 적혀 있어 1e6 을 곱한다. 분기(months 3)로 그리고, 분기가 없는 축만 반기(1H·2H)로 — 둘을 섞지 않는다."""
     from scrape_fin_intl import label_of
     out = {}
     for p in sorted((HERE / "data" / "eu_seg").glob("*.json")):
@@ -2393,12 +2393,14 @@ def eu_seg_hand():
         for ax in ("seg", "geo"):
             g = rec.get(ax) or {}
             names = g.get("names") or []
-            rows = {}
+            byk = {3: {}, 6: {}}
             for r in g.get("periods") or []:
-                if r.get("months") != 3 or not r.get("end"):
+                if r.get("months") not in byk or not r.get("end"):
                     continue
                 v = r.get("v") or {}
-                rows[label_of(r["end"])] = [(None if v.get(n) is None or v[n] < 0 else round(v[n] * 1e6)) for n in names]
+                lab = label_of(r["end"]) if r["months"] == 3 else h_label(r["end"])
+                byk[r["months"]][lab] = [(None if v.get(n) is None or v[n] < 0 else round(v[n] * 1e6)) for n in names]
+            rows = byk[3] if len(byk[3]) >= 2 else byk[6]   # 분기 숫자가 없는 축(인디텍스 브랜드 · ASML 지역)은 반기로
             keep = [j for j in range(len(names)) if any(x[j] is not None for x in rows.values())]
             if len(keep) < 2:
                 continue
@@ -7279,6 +7281,7 @@ td.dim { color:var(--mute); font-size:18px; }
    좁으면 이 칸 안에서만 옆으로 밀리게 한다 — 페이지 전체가 밀리면 안 된다. */
 .finbox { overflow-x:auto; overflow-y:hidden; margin-bottom:6px; }
 .finsvg { height:auto; display:block; min-width:880px; }
+body:not(.ph) .md .finsvg { max-width:900px; min-width:0; }   /* 회원님 12/9: 캡처해 폰으로 봐도 한눈에 — 살짝 좁게 */
 .finsvg .fb { fill:#5B9BD5; }
 .finsvg .fl { fill:none; stroke-width:2.2; }
 .finsvg .fl.opm { stroke:#ED7D31; }
@@ -9964,13 +9967,13 @@ function finChart(f) {
   const rmaxRaw = Math.max(...pts.map(p => p[1]), 1);
   // 막대 숫자는 두~네 자리로 — 5자리(25,908 mil JPY)면 칸이 좁아 겹친다. 10 이상이 되는 가장 큰 단위(25.9 bil JPY).
   const hitU = SCALES.find(([d]) => rmaxRaw / d >= 10) || SCALES[SCALES.length - 1];
-  const U = f.cur === 'KRW' ? { div: 1e8, ko: '억 원' }       // 회원님 12/9: 한국은 억 원
+  const U = f.cur === 'KRW' ? (rmaxRaw >= 1e12 ? { div: 1e12, ko: '조 원' } : { div: 1e8, ko: '억 원' })  // 한국은 억 원(회원님 12/9) — 분기 1조 넘는 회사는 조 원(7자리 숫자가 겹쳐서)
     : { div: hitU[0], ko: (hitU[1] ? hitU[1] + ' ' : '') + (f.cur || 'USD') };
   const sc = v => v / U.div;
 
   const n = pts.length;
   // 칸을 촘촘히(30px) 두고 글씨를 키운다 — 36칸을 46px 로 넓게 그려 화면에 줄여 넣으니 글씨가 깨알 같았다(회원님 10/31).
-  const W = Math.max(880, n * 30), L = 58, R = 52;
+  const W = Math.max(820, n * 28), L = 62, R = 56;   // 회원님 12/9: 숫자 키우고 그래프는 살짝 좁게
   const step = (W - L - R) / n;
   const rot = step < 40;                       // 칸이 좁으면 분기 이름을 세워 쓴다(엑셀처럼)
   const B = rot ? 58 : 44;
@@ -9982,16 +9985,38 @@ function finChart(f) {
       '" x2="' + (cx(i) - step / 2).toFixed(1) + '" y2="' + (H - 2) + '" style="stroke:rgba(255,255,255,.22);stroke-width:1"/>' : '';
     const t = rot
       ? '<text class="fx' + (i === n - 1 ? ' now' : '') + '" transform="translate(' + (cx(i) + 4).toFixed(1) + ',' + (y0 + 8) +
-        ') rotate(-90)" text-anchor="end" style="font-size:15px">' + p[0] + '</text>'
+        ') rotate(-90)" text-anchor="end" style="font-size:16px">' + p[0] + '</text>'
       : '<text class="fx' + (i === n - 1 ? ' now' : '') + '" x="' + cx(i).toFixed(1) + '" y="' + (y0 + 20) +
-        '" text-anchor="middle" style="font-size:15px">' + p[0] + '</text>';
+        '" text-anchor="middle" style="font-size:16px">' + p[0] + '</text>';
     return sep + t;
   }).join('');
   // 숫자가 칸보다 넓으면 한 칸 걸러 한 줄 위로 — 옆 숫자와 붙지 않게
-  const wide = txt => String(txt).length * 13 * 0.6 > step * 0.96;
+  const wide = txt => String(txt).length * 17 * 0.6 > step * 0.96;
+  // 숫자 자리 잡기 — 이미 놓인 숫자와 겹치면 한 층씩 비켜 놓는다(회원님 12/9: 키워도 뭉개지거나 겹치지 않게)
+  const tw = t => { t = String(t); const k = t.replace(/[,.]/g, '').length; return (k * 0.64 + (t.length - k) * 0.32) * 17; };
+  const placer = () => {
+    const box = [];                                   // [x0, x1, y0, y1]
+    const lap = r => box.reduce((a, b) => a + Math.max(0, Math.min(r[1], b[1]) - Math.max(r[0], b[0])) *
+      Math.max(0, Math.min(r[3], b[3]) - Math.max(r[2], b[2])), 0);
+    const put = (x, ys, t) => {
+      const w = tw(t) / 2 + 2;   // 글자 테두리(paint-order)만큼 여유
+      const rr = y => [x - w, x + w, y - 15, y + 4];
+      // 안 겹치는 첫 자리 — 없으면 가장 덜 겹치는 자리(멀리 떠서 어느 막대 숫자인지 헷갈리는 것보다 낫다)
+      let y = ys.find(y => !lap(rr(y)));
+      if (y === undefined) y = ys.reduce((m, y, k) => { const c = lap(rr(y)) + k * 40; return c < m[0] ? [c, y] : m; }, [Infinity, ys[0]])[1];
+      box.push(rr(y));
+      return y;
+    };
+    put.rect = r => box.push(r);
+    return put;
+  };
+  // 매출 숫자가 칸 한 개 반보다 넓으면(삼양 1,235 · 0.25 처럼) 막대 위에 세로로 세워 쓴다 — 옆 숫자와 절대 안 겹친다
+  const vrot = pts.some(p => tw(fmtN(sc(p[1]))) > step * 1.5);
+  const vlen = Math.max(...pts.map(p => tw(fmtN(sc(p[1])))), 0);
+  const put1 = placer();
 
   /* ── (1) 매출 + 영업이익률 ───────────────────────────────── */
-  const H1 = 420, T1 = 46, BASE1 = H1 - B;
+  const H1 = 420, T1 = vrot ? Math.min(120, 22 + vlen) : 46, BASE1 = H1 - B;
   const rmax = niceMax(sc(rmaxRaw));
   const ry = v => BASE1 - (BASE1 - T1) * v / rmax;
 
@@ -10017,6 +10042,12 @@ function finChart(f) {
   const opmAt = {};
   // 이익률 점이 하나뿐이면 축(oy)을 안 만든다 — 그때 부르면 화면이 통째로 멈춘다.
   if (oy) opm.forEach(o => { opmAt[o[0]] = oy(o[1]); });
+  const opmTy = {};
+  if (vrot) pts.forEach((p, i) => { const y = ry(sc(p[1])) - 5; put1.rect([cx(i) - 9, cx(i) + 12, y - tw(fmtN(sc(p[1]))) - 3, y + 2]); });
+  if (oy) opm.forEach(o => {
+    const y = oy(o[1]), a = o[0] % 2 ? [y + 21, y - 10] : [y - 10, y + 21];
+    opmTy[o[0]] = put1(cx(o[0]), a.concat([y - 30, y + 41]), pcN(o[1]));
+  });
 
   let bars = '';
   pts.forEach((p, i) => {
@@ -10026,17 +10057,22 @@ function finChart(f) {
     // 무엇 위에 놓이든 읽히게 한다(paint-order).
     const oyy = opmAt[i];
     let ty = (oyy != null && Math.abs(oyy - ry(v)) < 22) ? ry(v) - 19 : ry(v) - 6;
-    if (wide(fmtN(v)) && i % 2) ty -= 15;
+    if (vrot) ty = ry(v) - 5;
+    else { const t0 = ty;   // 위로 한 칸, 막대 안으로 한 칸 번갈아 — 막대에서 너무 멀어지지 않게, 그림 밖으로 안 나가게
+      const c = [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, 6].map(k => t0 - k * 19).filter(y => y > 14 && y < BASE1 - 4);
+      ty = put1(cx(i), c.length ? c : [t0], fmtN(v)); }
     bars += '<rect class="fb" x="' + x.toFixed(1) + '" y="' + ry(v).toFixed(1) +
       '" width="' + (step * 0.68).toFixed(1) + '" height="' + h.toFixed(1) + '"/>' +
-      '<text class="vn rev" x="' + cx(i).toFixed(1) +
-      '" y="' + ty.toFixed(1) + '" text-anchor="middle" style="font-size:15px;font-weight:800">' + fmtN(v) + '</text>';
+      (vrot ? '<text class="vn rev" transform="translate(' + (cx(i) + 6).toFixed(1) + ',' + ty.toFixed(1) +
+        ') rotate(-90)" text-anchor="start" style="font-size:17px;font-weight:800">'
+        : '<text class="vn rev" x="' + cx(i).toFixed(1) +
+      '" y="' + ty.toFixed(1) + '" text-anchor="middle" style="font-size:17px;font-weight:800">') + fmtN(v) + '</text>';
   });
   const rAxis = [0, rmax / 2, rmax].map(v =>
     '<line class="fz" x1="' + L + '" y1="' + ry(v).toFixed(1) + '" x2="' + (W - R) +
     '" y2="' + ry(v).toFixed(1) + '"/>' +
     '<text class="fx" x="' + (L - 8) + '" y="' + (ry(v) + 5).toFixed(1) +
-    '" text-anchor="end" style="font-size:15px">' + fmtN(v) + '</text>').join('');
+    '" text-anchor="end" style="font-size:16px">' + fmtN(v) + '</text>').join('');
 
   // 영업이익률 — 오른쪽 축. 값 언저리로 좁게 잡아야 등락이 보인다.
   let opmSvg = '', opmAxis = '';
@@ -10046,10 +10082,10 @@ function finChart(f) {
       opm.map((o, j) => (j ? 'L' : 'M') + cx(o[0]).toFixed(1) + ',' + oy(o[1]).toFixed(1)).join(' ') +
       '"/>' + opm.map(o =>
       '<circle class="dot opm" cx="' + cx(o[0]).toFixed(1) + '" cy="' + oy(o[1]).toFixed(1) + '" r="3.5"/>' +
-      '<text class="vn opm" x="' + cx(o[0]).toFixed(1) + '" y="' + (oy(o[1]) + (o[0] % 2 ? 19 : -10)).toFixed(1) +
-      '" text-anchor="middle" style="font-size:15px;font-weight:800">' + pcN(o[1]) + '</text>').join('');
+      '<text class="vn opm" x="' + cx(o[0]).toFixed(1) + '" y="' + opmTy[o[0]].toFixed(1) +
+      '" text-anchor="middle" style="font-size:17px;font-weight:800">' + pcN(o[1]) + '</text>').join('');
     opmAxis = [lo, (lo + hi) / 2, hi].map(v =>
-      '<text class="fx opm" x="' + (W - R + 8) + '" y="' + (oy(v) + 5).toFixed(1) + '" style="font-size:15px">' +
+      '<text class="fx opm" x="' + (W - R + 8) + '" y="' + (oy(v) + 5).toFixed(1) + '" style="font-size:16px">' +
       pcN(v) + '</text>').join('');
   }
 
@@ -10061,21 +10097,24 @@ function finChart(f) {
     const vs = have.map(o => o[1]);
     const M = yoyMap(vs, vs.slice(-12)), lo = M.lo, hi = Infinity;
     const gy = v => BASE2 - (BASE2 - T2) * M.pos(v);
+    const put2 = placer();
+    const yTy = o => { const y = gy(o[1]), dn = (o[1] < 0 && o[1] >= lo) || o[1] > hi;
+      return put2(cx(o[0]), dn ? [y + 21, y - 10, y + 41, y - 30] : [y - 10, y + 21, y - 30, y + 41], pcN(o[1])); };
     const ticks = M.ticks;
     const axis = M.breaks.map(v => '<line x1="' + L + '" y1="' + gy(v).toFixed(1) + '" x2="' + (W - R) + '" y2="' + gy(v).toFixed(1) +
       '" style="stroke:rgba(255,255,255,.35);stroke-dasharray:4 4"/>').join('') + ticks.map(v =>
       '<line class="' + (v === 0 ? 'fzero' : 'fz') + '" x1="' + L + '" y1="' + gy(v).toFixed(1) +
       '" x2="' + (W - R) + '" y2="' + gy(v).toFixed(1) + '"/>' +
       '<text class="fx" x="' + (L - 8) + '" y="' + (gy(v) + 5).toFixed(1) +
-      '" text-anchor="end" style="font-size:15px">' + pcN(v) + '</text>').join('');
+      '" text-anchor="end" style="font-size:16px">' + pcN(v) + '</text>').join('');
     yoySvg = '<div class="finhead sub">매출 성장률 <span class="dim">(YoY)</span></div>' +
       '<div class="finbox"><svg viewBox="0 0 ' + W + ' ' + H2 + '" class="finsvg">' + axis +
       '<path class="fl yoy" d="' +
       have.map((o, j) => (j ? 'L' : 'M') + cx(o[0]).toFixed(1) + ',' + gy(o[1]).toFixed(1)).join(' ') +
       '" style="stroke-width:2.6"/>' + have.map(o =>
         '<circle class="dot yoy" cx="' + cx(o[0]).toFixed(1) + '" cy="' + gy(o[1]).toFixed(1) + '" r="3.8"/>' +
-        '<text class="vn yoy" x="' + cx(o[0]).toFixed(1) + '" y="' + (gy(o[1]) + ((o[1] < 0 && o[1] >= lo) || o[1] > hi ? 19 : -10)).toFixed(1) +
-        '" text-anchor="middle" style="font-size:15px;font-weight:800' + (o[1] < 0 ? ';fill:#5fb3ff' : '') + '">' + pcN(o[1]) + '</text>').join('') +
+        '<text class="vn yoy" x="' + cx(o[0]).toFixed(1) + '" y="' + yTy(o).toFixed(1) +
+        '" text-anchor="middle" style="font-size:17px;font-weight:800' + (o[1] < 0 ? ';fill:#5fb3ff' : '') + '">' + pcN(o[1]) + '</text>').join('') +
       xlab(H2) + '</svg></div>';
   }
 
