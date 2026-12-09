@@ -677,6 +677,9 @@ def pack_fin(rec):
         last = [p["end"] for p in pts if p.get("end")]
         if last:
             out["last"] = max(last)
+    if rec.get("half"):            # 유럽 반기 회사(scrape_eu.merge_hand) — 분기 매출은 points, 반기 손익은 여기(상세창이 차트를 하나 더 그린다)
+        hp = dedup_points(rec["half"])
+        out["half"] = {"freq": "H", "cur": rec.get("cur"), "points": [[h_label(p["end"], p.get("mid", "")), p["rev"], p.get("opi")] for p in hp]}
     return out
 
 
@@ -9248,6 +9251,10 @@ function finBlock(m, code) {
   // 아래 사업부·지역·수주 그림이 실적 차트와 **같은 분기 칸**을 쓰게 축을 넘겨준다(회원님 11/02: "다 똑같은 형태").
   SEG_AXIS = pts.length >= 2 ? pts.map(p => p[0]).filter(labFrom18).slice(-36) : null;
   if (pts.length >= 2) html += finChart(f);
+  // 반기에만 이익을 내는 유럽 회사 — 위는 분기 매출, 아래에 반기 매출·영업이익률을 따로(회원님 12/9 '분기 매출 + 반기 이익')
+  if (f.half && (f.half.points || []).length >= 2)
+    html += '<h4 class="finh">반기 매출 · 영업이익률 <span class="dim">(이익은 반기에만 발표)</span></h4>' + finChart(f.half);
+  if (pts.length >= 2) {}
   else if (f.freq === 'A')
     html += '<p class="finnote">이 종목은 <b>분기 실적을 못 구했습니다.</b> ' +
             '연 1회만 공시하는 회사이거나 아직 분기 자료를 받지 못한 경우입니다. ' +

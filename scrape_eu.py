@@ -80,6 +80,51 @@ def overview(txt):
     return found
 
 
+HAND = HERE / "data" / "eu_hand"
+
+
+def _days(a, b):
+    return abs((date.fromisoformat(a) - date.fromisoformat(b)).days)
+
+
+def merge_hand(code, rec):
+    """data/eu_hand/<코드>.json(회사 발표에서 손으로 모은 2018~ 값, 백만 단위)을 stockanalysis 값과 합친다.
+    - 분기(months 3): stockanalysis 에 없는 분기만 더한다(겹치면 stockanalysis 가 이긴다 — 날짜 20일 안이면 같은 분기).
+    - 반기만 이익을 내는 회사: stockanalysis 가 반기로 준다. 그때는 손으로 모은 **분기 매출**을 points 로 세우고
+      (영업이익은 비움 — 분기 이익은 발표가 없다), 반기 손익은 half 에 따로 둔다(상세창이 반기 차트를 하나 더 그린다)."""
+    try:
+        h = json.loads((HAND / f"{code}.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return rec
+    mul = 1e6 if (h.get("unit") or "million") == "million" else 1.0
+    def pt(x):
+        f = lambda v: None if v is None else float(v) * mul
+        return {"label": label_of(x["end"]), "end": x["end"], "rev": f(x.get("rev")), "opi": f(x.get("op")),
+                "ni": f(x.get("ni")), "gp": None, "hand": 1}
+    hq = [pt(x) for x in h.get("periods") or [] if x.get("months") == 3 and x.get("rev") is not None]
+    hh = [pt(x) for x in h.get("periods") or [] if x.get("months") == 6 and x.get("rev") is not None]
+    rec = dict(rec or {"freq": "Q", "cur": h.get("cur", ""), "src": "hand", "gpv": 1, "points": []})
+    sa = rec.get("points") or []
+    ends = sorted(p["end"] for p in sa)
+    gaps = sorted(_days(a, b) for a, b in zip(ends, ends[1:]))
+    semi = bool(gaps) and 150 <= gaps[len(gaps) // 2] <= 220
+    def union(base, extra):
+        out = list(base)
+        for e in extra:
+            if not any(_days(e["end"], b["end"]) <= 20 for b in base):
+                out.append(e)
+        return sorted(out, key=lambda p: p["end"])
+    if semi:
+        rec["half"] = union(sa, hh)
+        if len(hq) >= 4:
+            rec["points"] = [dict(p, opi=None, ni=None) for p in sorted(hq, key=lambda p: p["end"])]
+            rec["qrev_only"] = 1
+    else:
+        rec["points"] = union(sa, hq)
+    rec["hand_basis"] = h.get("basis", "")
+    return rec
+
+
 def load(p):
     try:
         return json.loads(p.read_text(encoding="utf-8"))
@@ -110,7 +155,7 @@ def main():
                        "points": [{"label": label_of(e), "end": e, "rev": v[0], "opi": v[1], "ni": v[2], "gp": v[3]}
                                   for e, v in sorted(got.items())]}
                 ok_fin += 1
-        fin[k] = rec or old_fin.get(k)
+        fin[k] = merge_hand(code, rec) if rec else old_fin.get(k)
         time.sleep(PAUSE)
         ov = None
         txt = fetch(SA_OV.format(sa=c["sa"]))
