@@ -7027,11 +7027,11 @@ td.dim { color:var(--mute); font-size:18px; }
 /* 막대와 점에 붙는 숫자. 서로 겹쳐도 읽히도록 바탕색 테두리를 두른다 —
    테두리를 글자 아래에 깔아야(paint-order) 획이 굵어 보이지 않는다. */
 .finsvg .vn {
-  font-size:14px; font-weight:800; font-variant-numeric:tabular-nums;
-  stroke:var(--panel); stroke-width:4px; stroke-linejoin:round;
+  font-size:14px; font-weight:800; font-variant-numeric:tabular-nums; text-rendering:geometricPrecision;
+  stroke:#0b0f14; stroke-width:3.5px; stroke-linejoin:round;
   paint-order:stroke fill;
 }
-.finsvg .vn.rev { fill:#dce9f5; }
+.finsvg .vn.rev { fill:#ffffff; }   /* 매출 숫자 — 푸르스름한 흰색이 흐려 보여 순백으로(12/9) */
 /* 쌓은 막대 조각 안에 적는 숫자. 조각 색이 다 다르니 흰 글씨에 어두운 테두리. */
 .finsvg .vn.seg { fill:#ffffff; stroke:rgba(0,0,0,.6); stroke-width:3px; font-size:13px; }
 .finsvg .vn.opm { fill:#ED7D31; }
@@ -9182,7 +9182,7 @@ function tgGuideQ(q, title, f, key) {
         if (wide(fmtN(v)) && j) ty -= 15;
         s += '<rect x="' + (cx(i) - step * 0.36).toFixed(1) + '" y="' + y(v).toFixed(1) + '" width="' + (step * 0.72).toFixed(1) +
           '" height="' + Math.max(BASE - y(v), 1).toFixed(1) + '" style="fill:' + fill + '"/>' +
-          '<text class="vn rev" x="' + cx(i).toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="middle" style="font-size:15px;font-weight:700' +
+          '<text class="vn rev" x="' + cx(i).toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="middle" style="font-size:15px;font-weight:800' +
           (hot ? ';fill:#FFCB05' : '') + '">' + fmtN(v) + '</text>';
       });
       const x0 = cx(ci * 2) - step / 2;
@@ -9278,7 +9278,7 @@ function tgGuide(gh, title, mkt, key) {
       if (wide(fmtN(v)) && i % 2) ty -= 15;
       s += '<rect x="' + (cx(i) - step * 0.34).toFixed(1) + '" y="' + y(v).toFixed(1) + '" width="' + (step * 0.68).toFixed(1) +
         '" height="' + Math.max(BASE - y(v), 1).toFixed(1) + '" style="fill:' + fill + '"/>' +
-        '<text class="vn rev" x="' + cx(i).toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="middle" style="font-size:15px;font-weight:700' +
+        '<text class="vn rev" x="' + cx(i).toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="middle" style="font-size:15px;font-weight:800' +
         (now ? ';fill:#FFCB05' : '') + '">' + fmtN(v) + '</text>';
     });
     Object.keys(grp).forEach(f => {
@@ -9751,7 +9751,7 @@ function finChart(f) {
     bars += '<rect class="fb" x="' + x.toFixed(1) + '" y="' + ry(v).toFixed(1) +
       '" width="' + (step * 0.68).toFixed(1) + '" height="' + h.toFixed(1) + '"/>' +
       '<text class="vn rev" x="' + cx(i).toFixed(1) +
-      '" y="' + ty.toFixed(1) + '" text-anchor="middle" style="font-size:15px;font-weight:700">' + fmtN(v) + '</text>';
+      '" y="' + ty.toFixed(1) + '" text-anchor="middle" style="font-size:15px;font-weight:800">' + fmtN(v) + '</text>';
   });
   const rAxis = [0, rmax / 2, rmax].map(v =>
     '<line class="fz" x1="' + L + '" y1="' + ry(v).toFixed(1) + '" x2="' + (W - R) +
