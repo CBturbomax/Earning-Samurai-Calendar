@@ -6692,15 +6692,15 @@ input[type=search]:focus { outline:2px solid var(--a1); border-color:var(--a1); 
 .cmpchip.on .bar i { background:var(--c); }
 .cmppair { display:inline-flex; gap:3px; margin-right:8px; }
 .cmppair .cmpb + .cmpb { font-size:15px; }
-.cmpgrid { display:grid; grid-template-columns:1fr; gap:2px; max-width:820px; }   /* 세로 한 줄 — 한 번에 세로로 캡처해 돌린다(회원님 12/9) */
+.cmpgrid { display:grid; grid-template-columns:1fr; gap:2px; }   /* 세로 한 줄 — 한 번에 세로로 캡처해 돌린다(회원님 12/9) */
 .cmpcell { min-width:0; }
 .cmpcell .finbox { overflow:hidden; margin-bottom:0; }
 .cmpcell .finsvg { min-width:0; width:100%; cursor:crosshair; touch-action:pan-y; }
 .cmpcell .finhead { margin:4px 0 0; }
 .cmpbrush { fill:rgba(240,67,90,.18); stroke:var(--a1); stroke-width:1; }
           border-radius:6px; cursor:pointer; touch-action:none; user-select:none; }
-.cmph { cursor:ew-resize; } .cmph .bar { fill:var(--a1); opacity:.3; } .cmph:hover .bar, .cmph.drag .bar { opacity:1; }
-.cmph .tag { font-size:13px; font-weight:800; fill:var(--a1); display:none; } .cmph:hover .tag, .cmph.drag .tag { display:inline; }   /* 캡처에 안 찍히게 — 끌 때만 */
+.cmph { cursor:ew-resize; } .cmph .bar { display:none; }
+.cmph .tag { font-size:13px; font-weight:800; fill:var(--a1); display:none; } .cmph.drag .tag { display:inline; }   /* 캡처에 안 찍히게 — 끌 때만 */
 .cmpnote { color:var(--mute); font-size:16px; margin:6px 0 0; }
 .cmpadd { margin-left:12px; font-size:16px; padding:6px 12px; vertical-align:middle; }
 .chk {
@@ -10502,7 +10502,7 @@ function cmpDraw() {
       return;
     }
     const pct = m.kind === 'pct', fmt = pct ? pcN : fmtN;
-    const opt = { vals: val, fmt, pct, H: 230, W: 820, colors, lastOnly: n > 12 };
+    const opt = { vals: val, fmt, pct, H: 260, W: Math.max(820, n * 36), colors };   // 점마다 숫자를 다 적는다(회원님 12/9) — 칸이 많으면 그림을 넓혀 숫자 자리를 낸다
     let cell = CS.m.includes(m.id) ? '<div class="cmpcell"><div class="finhead sub">' + m.t + '</div>' + segLines(names, labs, ok, opt) + '</div>' : '';
     if (CS.m.includes(m.id + '_y')) {
       const yv = (i, j) => {
