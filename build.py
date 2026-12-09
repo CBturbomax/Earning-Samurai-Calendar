@@ -7018,7 +7018,7 @@ td.dim { color:var(--mute); font-size:18px; }
 .finsvg .dot.yoy { fill:#5B9BD5; }
 .finsvg .fz { stroke:#28323c; }
 .finsvg .fzero { stroke:#4a5661; }
-.finsvg .fx { fill:var(--mute); font-size:12px; }
+.finsvg .fx { fill:#c3ccd6; font-size:14px; }   /* 축 글씨 — 회색이 흐려 안 읽힌다(회원님 12/9) */
 .finsvg .fx.opm { fill:#c98a4e; }
 /* 맨 오른쪽 = 가장 최근 발표 분기. 어디까지 나온 건지 한눈에 보이게 표시한다. */
 .finsvg .fx.now { fill:var(--fg); font-weight:800; }
@@ -7027,15 +7027,15 @@ td.dim { color:var(--mute); font-size:18px; }
 /* 막대와 점에 붙는 숫자. 서로 겹쳐도 읽히도록 바탕색 테두리를 두른다 —
    테두리를 글자 아래에 깔아야(paint-order) 획이 굵어 보이지 않는다. */
 .finsvg .vn {
-  font-size:12px; font-weight:700; font-variant-numeric:tabular-nums;
-  stroke:var(--panel); stroke-width:3.5px; stroke-linejoin:round;
+  font-size:14px; font-weight:800; font-variant-numeric:tabular-nums;
+  stroke:var(--panel); stroke-width:4px; stroke-linejoin:round;
   paint-order:stroke fill;
 }
 .finsvg .vn.rev { fill:#dce9f5; }
 /* 쌓은 막대 조각 안에 적는 숫자. 조각 색이 다 다르니 흰 글씨에 어두운 테두리. */
-.finsvg .vn.seg { fill:#ffffff; stroke:rgba(0,0,0,.55); stroke-width:2.5px; font-size:11px; }
+.finsvg .vn.seg { fill:#ffffff; stroke:rgba(0,0,0,.6); stroke-width:3px; font-size:13px; }
 .finsvg .vn.opm { fill:#ED7D31; }
-.finsvg .vn.yoy { fill:#8fc0ea; }
+.finsvg .vn.yoy { fill:#a9d2f5; }
 .finlegend { display:flex; gap:14px; flex-wrap:wrap; font-size:15px; color:var(--mute);
              align-items:center;
              margin-top:6px; align-items:center; }
@@ -8167,11 +8167,11 @@ function mnHot(list, months) {
       seq.map((v, i) => {
         const cx = cw * i + cw / 2, on = i === 5;
         const tip = '<title>' + mnPeriod(L - 5 + i) + ' ' + (v === null ? '—' : fmt(v) + '%') + '</title>';
-        if (v === null) return '<text x="' + cx.toFixed(1) + '" y="' + (H - 3) + '" text-anchor="middle" font-size="12" fill="#5c6b78">—' + tip + '</text>';
+        if (v === null) return '<text x="' + cx.toFixed(1) + '" y="' + (H - 3) + '" text-anchor="middle" font-size="14" fill="#5c6b78">—' + tip + '</text>';
         const h = Math.max(1.5, Math.abs(v) * sc);
         return '<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + (v >= 0 ? mid - h : mid).toFixed(1) + '" width="' + bw + '" height="' + h.toFixed(1) +
           '" rx="1.5" fill="' + (v >= 0 ? '#F0435A' : '#7FD1A4') + '" opacity="' + (on ? .95 : .38) + '">' + tip + '</rect>' +
-          '<text x="' + cx.toFixed(1) + '" y="' + (H - 3) + '" text-anchor="middle" font-size="13" font-weight="' + (on ? 700 : 500) +
+          '<text x="' + cx.toFixed(1) + '" y="' + (H - 3) + '" text-anchor="middle" font-size="15" font-weight="' + (on ? 700 : 500) +
           '" fill="' + (v >= 0 ? (on ? '#ff6b7d' : '#b98b92') : (on ? '#7FD1A4' : '#86a89a')) + '">' + fmt(v) + '</text>';   // % 는 머리말에
       }).join('') + '</svg>';
   };
@@ -8715,16 +8715,16 @@ function surpChart(key, f) {
   const cap = Math.max(5, Math.min(50, Math.max(...vals.map(Math.abs))));       // ±50% 넘는 칸은 끝에 붙이고 숫자는 그대로
   const mid = T + (H - T - B) / 2, half = (H - T - B) / 2, y = v => mid - half * Math.max(-1, Math.min(1, v / cap));
   let s = '<line class="fzero" x1="' + L + '" y1="' + mid + '" x2="' + (W - R) + '" y2="' + mid + '"/>' +
-    '<text class="fx" x="' + (L - 8) + '" y="' + (mid + 5) + '" text-anchor="end" style="font-size:13px">0%</text>';
+    '<text class="fx" x="' + (L - 8) + '" y="' + (mid + 5) + '" text-anchor="end" style="font-size:15px">0%</text>';
   rows.forEach((r, i) => {
     const v = r[1], up = v >= 0, c = up ? '#ff5b5b' : '#4ea3ff', x = cx(i), yy = y(v), bw = Math.min(step * 0.62, 22);
     s += '<rect x="' + (x - bw / 2).toFixed(1) + '" y="' + Math.min(yy, mid).toFixed(1) + '" width="' + bw.toFixed(1) +
       '" height="' + Math.max(1, Math.abs(yy - mid)).toFixed(1) + '" style="fill:' + c + '"/>' +
-      '<text class="vn" x="' + x.toFixed(1) + '" y="' + (up ? yy - 6 : yy + 15).toFixed(1) + '" text-anchor="middle" style="font-size:12px;font-weight:800;fill:' +
+      '<text class="vn" x="' + x.toFixed(1) + '" y="' + (up ? yy - 6 : yy + 15).toFixed(1) + '" text-anchor="middle" style="font-size:14px;font-weight:800;fill:' +
       c + '">' + (up ? '+' : '') + (Math.abs(v) >= 10 ? v.toFixed(0) : v.toFixed(1)) + '</text>';
     const q = lab(r[0]);
     if (i > 0 && /^1Q/.test(q)) s += '<line x1="' + (x - step / 2).toFixed(1) + '" y1="' + (H - B + 3) + '" x2="' + (x - step / 2).toFixed(1) + '" y2="' + (H - 2) + '" style="stroke:rgba(255,255,255,.22)"/>';
-    s += '<text class="fx' + (i === n - 1 ? ' now' : '') + '" transform="translate(' + (x + 4).toFixed(1) + ',' + (H - B + 8) + ') rotate(-90)" text-anchor="end" style="font-size:13px">' + q + '</text>';
+    s += '<text class="fx' + (i === n - 1 ? ' now' : '') + '" transform="translate(' + (x + 4).toFixed(1) + ',' + (H - B + 8) + ') rotate(-90)" text-anchor="end" style="font-size:15px">' + q + '</text>';
   });
   const beat = vals.filter(v => v > 0).length;
   return '<div class="finwrap"><div class="finhead">EPS 서프라이즈 <span class="dim">(컨센서스 대비 % · 웃돈 분기 ' + beat + '/' + n + ')</span></div>' +
@@ -8877,7 +8877,7 @@ function pxRender(key) {
   let s = '';
   for (let v = lo; v <= hi + 1e-9; v += st)
     s += '<line class="fz" x1="' + L + '" y1="' + ty(v).toFixed(1) + '" x2="' + (W - R) + '" y2="' + ty(v).toFixed(1) + '"/>' +
-      '<text class="fx" x="' + (L - 8) + '" y="' + (ty(v) + 5).toFixed(1) + '" text-anchor="end" style="font-size:13px">' + fmtP(v) + '</text>';
+      '<text class="fx" x="' + (L - 8) + '" y="' + (ty(v) + 5).toFixed(1) + '" text-anchor="end" style="font-size:15px">' + fmtP(v) + '</text>';
   // 아래 이름 — 1년 남짓이면 달마다(1월은 「26년 1월」), 길면 해마다. 해가 바뀌는 자리에 이름 줄에만 칸막이.
   const long = d1 - d0 > 400, every = (d1 - d0) > 200 ? 2 : 1;
   let prev = '';
@@ -8888,7 +8888,7 @@ function pxRender(key) {
       const x = tx(p[0]);
       if (m === 1) s += '<line x1="' + x.toFixed(1) + '" y1="' + (BASE + 3) + '" x2="' + x.toFixed(1) + '" y2="' + (H - 2) + '" style="stroke:rgba(255,255,255,.22)"/>';
       s += '<text class="fx" x="' + (x + (m === 1 ? 4 : 0)).toFixed(1) + '" y="' + (H - B + 22) + '" text-anchor="' + (m === 1 ? 'start' : 'middle') +
-        '" style="font-size:13px' + (m === 1 ? ';font-weight:700' : '') + '">' + (long ? y : (m === 1 ? (y % 100) + '년 ' : '') + m + '월') + '</text>';
+        '" style="font-size:15px' + (m === 1 ? ';font-weight:700' : '') + '">' + (long ? y : (m === 1 ? (y % 100) + '년 ' : '') + m + '월') + '</text>';
     }
     prev = k;
   });
@@ -8910,9 +8910,9 @@ function pxRender(key) {
     s += '<line x1="' + x.toFixed(1) + '" y1="' + (T - 8) + '" x2="' + x.toFixed(1) + '" y2="' + BASE + '" style="stroke:' +
       (lastEv ? '#ED7D31' : 'rgba(255,255,255,.28)') + ';stroke-dasharray:4 4;stroke-width:' + (lastEv ? 1.8 : 1.2) + '"/>';
     if (many && !lastEv) return;
-    s += '<text class="fx' + (lastEv ? ' now' : '') + '" x="' + x.toFixed(1) + '" y="' + (T - 34) + '" text-anchor="middle" style="font-size:13px;font-weight:700">' +
+    s += '<text class="fx' + (lastEv ? ' now' : '') + '" x="' + x.toFixed(1) + '" y="' + (T - 34) + '" text-anchor="middle" style="font-size:15px;font-weight:700">' +
       (+e[0].slice(5, 7)) + '/' + e[0].slice(8, 10) + '</text>' +
-      '<text class="vn" x="' + x.toFixed(1) + '" y="' + (T - 14) + '" text-anchor="middle" style="font-size:15px;font-weight:800;fill:' +
+      '<text class="vn" x="' + x.toFixed(1) + '" y="' + (T - 14) + '" text-anchor="middle" style="font-size:17px;font-weight:800;fill:' +
       (r >= 0 ? '#ff6b6b' : '#5fb3ff') + '">' + (r >= 0 ? '+' : '') + (r * 100).toFixed(1) + '%</text>';
   });
   if (ohlc && bars.length) {
@@ -8932,7 +8932,7 @@ function pxRender(key) {
   }
   const lp = pts[n - 1];
   s += '<circle cx="' + tx(lp[0]).toFixed(1) + '" cy="' + ty(lp[1]).toFixed(1) + '" r="4" style="fill:#FFCB05"/>' +
-       '<text class="vn" x="' + (tx(lp[0]) + 8).toFixed(1) + '" y="' + (ty(lp[1]) + 5).toFixed(1) + '" style="font-size:15px;font-weight:800;fill:#FFCB05">' + fmtP(lp[1]) + '</text>';
+       '<text class="vn" x="' + (tx(lp[0]) + 8).toFixed(1) + '" y="' + (ty(lp[1]) + 5).toFixed(1) + '" style="font-size:17px;font-weight:800;fill:#FFCB05">' + fmtP(lp[1]) + '</text>';
   // 끌어서 고른 구간
   if (S.sel && S.sel[0] !== S.sel[1]) {
     const [i0, i1] = S.sel[0] < S.sel[1] ? S.sel : [S.sel[1], S.sel[0]];
@@ -8942,11 +8942,11 @@ function pxRender(key) {
       [x0, x1].map(x => '<line x1="' + x.toFixed(1) + '" y1="' + T + '" x2="' + x.toFixed(1) + '" y2="' + BASE + '" style="stroke:rgba(255,255,255,.5);stroke-dasharray:2 3"/>').join('');
     const mx = Math.min(Math.max((x0 + x1) / 2, L + 120), W - R - 120);
     s += '<rect x="' + (mx - 118) + '" y="' + (BASE - 34) + '" width="236" height="28" rx="6" style="fill:#1c2530;stroke:' + c + '"/>' +
-      '<text x="' + mx + '" y="' + (BASE - 15) + '" text-anchor="middle" style="font-size:14px;font-weight:800;fill:' + c + '">' +
-      (r >= 0 ? '+' : '') + (r * 100).toFixed(1) + '%  <tspan style="fill:#9fb0c0;font-weight:600;font-size:12px">' + dd(a[0]) + ' → ' + dd(b[0]) + '</tspan></text>';
+      '<text x="' + mx + '" y="' + (BASE - 15) + '" text-anchor="middle" style="font-size:16px;font-weight:800;fill:' + c + '">' +
+      (r >= 0 ? '+' : '') + (r * 100).toFixed(1) + '%  <tspan style="fill:#9fb0c0;font-weight:600;font-size:14px">' + dd(a[0]) + ' → ' + dd(b[0]) + '</tspan></text>';
   }
-  if (ev.length) s += '<text class="fx now" x="4" y="' + (T - 34) + '" style="font-size:12px;font-weight:700">실적 발표일</text>' +   // 회원님 11/03 — 줄머리에 이름만
-    '<text class="fx" x="4" y="' + (T - 14) + '" style="font-size:12px;font-weight:700">주가 반응</text>';
+  if (ev.length) s += '<text class="fx now" x="4" y="' + (T - 34) + '" style="font-size:14px;font-weight:700">실적 발표일</text>' +   // 회원님 11/03 — 줄머리에 이름만
+    '<text class="fx" x="4" y="' + (T - 14) + '" style="font-size:14px;font-weight:700">주가 반응</text>';
   S.view = { pts, tx, L, R, W };
   const r1 = pts[n - 1][1] / pts[0][1] - 1;
   const btn = ['YTD', '1년', '2년', '3년', '5년', '10년'].map(k => '<button class="pxb' + (k === S.range ? ' on' : '') + '" data-pxk="' + key + '" data-r="' + k + '">' + k + '</button>').join('');
@@ -9171,7 +9171,7 @@ function tgGuideQ(q, title, f, key) {
     const wide = t => String(t).length * 13 * 0.6 > step * 0.96;
     let s = [0, mx / 2, mx].map(v => '<line class="fz" x1="' + L + '" y1="' + y(v).toFixed(1) + '" x2="' + (W - R) +
       '" y2="' + y(v).toFixed(1) + '"/><text class="fx" x="' + (L - 8) + '" y="' + (y(v) + 5).toFixed(1) +
-      '" text-anchor="end" style="font-size:13px">' + fmtN(v) + '</text>').join('');
+      '" text-anchor="end" style="font-size:15px">' + fmtN(v) + '</text>').join('');
     cs.forEach((c, ci) => {
       const now = c.end === last;
       [[c.fc[k], now && !c.act ? '#FFCB05' : '#5B9BD5', '전망'], [c.act ? c.act[k] : null, '#d7dde3', '실제']].forEach(([raw1, fill, tag], j) => {
@@ -9182,13 +9182,13 @@ function tgGuideQ(q, title, f, key) {
         if (wide(fmtN(v)) && j) ty -= 15;
         s += '<rect x="' + (cx(i) - step * 0.36).toFixed(1) + '" y="' + y(v).toFixed(1) + '" width="' + (step * 0.72).toFixed(1) +
           '" height="' + Math.max(BASE - y(v), 1).toFixed(1) + '" style="fill:' + fill + '"/>' +
-          '<text class="vn rev" x="' + cx(i).toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="middle" style="font-size:13px;font-weight:700' +
+          '<text class="vn rev" x="' + cx(i).toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="middle" style="font-size:15px;font-weight:700' +
           (hot ? ';fill:#FFCB05' : '') + '">' + fmtN(v) + '</text>';
       });
       const x0 = cx(ci * 2) - step / 2;
       if (ci > 0) s += '<line x1="' + x0.toFixed(1) + '" y1="' + (BASE + 3) + '" x2="' + x0.toFixed(1) + '" y2="' + (H - 2) +
         '" style="stroke:rgba(255,255,255,.22);stroke-width:1"/>';
-      s += '<text class="fx" x="' + (x0 + step).toFixed(1) + '" y="' + (BASE + 24) + '" text-anchor="middle" style="font-size:13px;font-weight:800;fill:' +
+      s += '<text class="fx" x="' + (x0 + step).toFixed(1) + '" y="' + (BASE + 24) + '" text-anchor="middle" style="font-size:15px;font-weight:800;fill:' +
         (now ? '#FFCB05' : '#e6edf3') + '">' + c.lab + '</text>';
     });
     return '<div class="finhead sub">' + name + ' <span class="dim">(단위: ' + U.ko + ')</span></div>' +
@@ -9255,7 +9255,7 @@ function tgGuide(gh, title, mkt, key) {
     const wide = t => String(t).length * 13 * 0.6 > step * 0.96;
     let s = [0, mx / 2, mx].map(v => '<line class="fz" x1="' + L + '" y1="' + y(v).toFixed(1) + '" x2="' + (W - R) +
       '" y2="' + y(v).toFixed(1) + '"/><text class="fx" x="' + (L - 8) + '" y="' + (y(v) + 5).toFixed(1) +
-      '" text-anchor="end" style="font-size:13px">' + fmtN(v) + '</text>').join('');
+      '" text-anchor="end" style="font-size:15px">' + fmtN(v) + '</text>').join('');
     const grp = {};
     cols.forEach((c, i) => {
       (grp[c.f] = grp[c.f] || []).push(i);
@@ -9269,7 +9269,7 @@ function tgGuide(gh, title, mkt, key) {
       if (c.first && i > 0) s += '<line x1="' + (cx(i) - step / 2).toFixed(1) + '" y1="' + (BASE + 3) + '" x2="' + (cx(i) - step / 2).toFixed(1) +
         '" y2="' + (H - 2) + '" style="stroke:rgba(255,255,255,.22);stroke-width:1"/>';
       s += '<text class="fx' + (c.id === last ? ' now' : '') + '" transform="translate(' + (cx(i) + 4).toFixed(1) + ',' + (BASE + 8) +
-        ') rotate(-90)" text-anchor="end" style="font-size:13px' + (c.s === '수정' ? ';fill:#F28C28' : c.s === '실제' ? ';fill:#e6edf3' : '') + '">' + lab + '</text>';
+        ') rotate(-90)" text-anchor="end" style="font-size:15px' + (c.s === '수정' ? ';fill:#F28C28' : c.s === '실제' ? ';fill:#e6edf3' : '') + '">' + lab + '</text>';
       const v = vals[i];
       if (v == null) return;
       const now = c.id === last;
@@ -9278,12 +9278,12 @@ function tgGuide(gh, title, mkt, key) {
       if (wide(fmtN(v)) && i % 2) ty -= 15;
       s += '<rect x="' + (cx(i) - step * 0.34).toFixed(1) + '" y="' + y(v).toFixed(1) + '" width="' + (step * 0.68).toFixed(1) +
         '" height="' + Math.max(BASE - y(v), 1).toFixed(1) + '" style="fill:' + fill + '"/>' +
-        '<text class="vn rev" x="' + cx(i).toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="middle" style="font-size:13px;font-weight:700' +
+        '<text class="vn rev" x="' + cx(i).toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="middle" style="font-size:15px;font-weight:700' +
         (now ? ';fill:#FFCB05' : '') + '">' + fmtN(v) + '</text>';
     });
     Object.keys(grp).forEach(f => {
       const ix = grp[f], xm = (cx(ix[0]) + cx(ix[ix.length - 1])) / 2;
-      s += '<text class="fx" x="' + xm.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" style="font-size:14px;font-weight:800;fill:#e6edf3">FY' +
+      s += '<text class="fx" x="' + xm.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" style="font-size:16px;font-weight:800;fill:#e6edf3">FY' +
         f.slice(2, 4) + ' 연간</text>';
     });
     return '<div class="finhead sub">' + name + ' <span class="dim">(단위: ' + U.ko + ')</span></div>' +
@@ -9482,7 +9482,7 @@ function segLines(names, pts, vis, opt) {
   // 선 그림 하나 — opt: { vals(i,j) -> 값|null, fmt, pct, H }
   // 생김새는 finChart 와 똑같이(회원님 11/02): 칸 30px · 좁으면 분기 이름을 세워 쓰고 · 글씨 13px 굵게 · 해마다 칸막이.
   const n = pts.length;
-  const FS = opt.fs || 13, AX = opt.ax || 13;   // 실적 비교는 글씨를 키운다(회원님 12/9) — 다른 곳은 그대로 13px
+  const FS = opt.fs || 15, AX = opt.ax || 14;   // 실적 비교는 글씨를 키운다(회원님 12/9) — 다른 곳은 그대로 13px
   const W = opt.W || Math.max(880, n * 30), L = 58, R = 52, T = opt.pct ? 36 : 46, H = opt.H || 420;   // opt.W: 실적 비교의 작은 그림(폭 고정)
   const step = (W - L - R) / n, rot = step < 40, B = rot ? 58 : 44, BASE = H - B;
   const cx = i => L + step * i + step / 2;
@@ -9596,7 +9596,7 @@ function segRender(id) {
     '<div class="finlegend">' + names.map((nm, j) => !has(j) ? '' :
       '<span class="lg seglg' + (off.has(j) ? ' off' : '') + '" data-sid="' + id + '" data-j="' + j + '" style="--c:' +
       SEG_COLORS[j % SEG_COLORS.length] + '">' + esc(nm) + '</span>').join('') +
-    '<span class="src" style="font-size:13px">범례를 누르면 끄고 켭니다' +
+    '<span class="src" style="font-size:15px">범례를 누르면 끄고 켭니다' +
     (SEG_UVSET && pts.some(r => SEG_UVSET.has(r[0])) ? ' · <span style="color:#f0a030">? 붙은 분기는 검산 안 된 값(원문과 총매출이 안 맞음)</span>' : '') + '</span></div>';
 }
 document.addEventListener('click', e => {
@@ -9703,9 +9703,9 @@ function finChart(f) {
       '" x2="' + (cx(i) - step / 2).toFixed(1) + '" y2="' + (H - 2) + '" style="stroke:rgba(255,255,255,.22);stroke-width:1"/>' : '';
     const t = rot
       ? '<text class="fx' + (i === n - 1 ? ' now' : '') + '" transform="translate(' + (cx(i) + 4).toFixed(1) + ',' + (y0 + 8) +
-        ') rotate(-90)" text-anchor="end" style="font-size:13px">' + p[0] + '</text>'
+        ') rotate(-90)" text-anchor="end" style="font-size:15px">' + p[0] + '</text>'
       : '<text class="fx' + (i === n - 1 ? ' now' : '') + '" x="' + cx(i).toFixed(1) + '" y="' + (y0 + 20) +
-        '" text-anchor="middle" style="font-size:13px">' + p[0] + '</text>';
+        '" text-anchor="middle" style="font-size:15px">' + p[0] + '</text>';
     return sep + t;
   }).join('');
   // 숫자가 칸보다 넓으면 한 칸 걸러 한 줄 위로 — 옆 숫자와 붙지 않게
@@ -9751,13 +9751,13 @@ function finChart(f) {
     bars += '<rect class="fb" x="' + x.toFixed(1) + '" y="' + ry(v).toFixed(1) +
       '" width="' + (step * 0.68).toFixed(1) + '" height="' + h.toFixed(1) + '"/>' +
       '<text class="vn rev" x="' + cx(i).toFixed(1) +
-      '" y="' + ty.toFixed(1) + '" text-anchor="middle" style="font-size:13px;font-weight:700">' + fmtN(v) + '</text>';
+      '" y="' + ty.toFixed(1) + '" text-anchor="middle" style="font-size:15px;font-weight:700">' + fmtN(v) + '</text>';
   });
   const rAxis = [0, rmax / 2, rmax].map(v =>
     '<line class="fz" x1="' + L + '" y1="' + ry(v).toFixed(1) + '" x2="' + (W - R) +
     '" y2="' + ry(v).toFixed(1) + '"/>' +
     '<text class="fx" x="' + (L - 8) + '" y="' + (ry(v) + 5).toFixed(1) +
-    '" text-anchor="end" style="font-size:13px">' + fmtN(v) + '</text>').join('');
+    '" text-anchor="end" style="font-size:15px">' + fmtN(v) + '</text>').join('');
 
   // 영업이익률 — 오른쪽 축. 값 언저리로 좁게 잡아야 등락이 보인다.
   let opmSvg = '', opmAxis = '';
@@ -9768,9 +9768,9 @@ function finChart(f) {
       '"/>' + opm.map(o =>
       '<circle class="dot opm" cx="' + cx(o[0]).toFixed(1) + '" cy="' + oy(o[1]).toFixed(1) + '" r="3.5"/>' +
       '<text class="vn opm" x="' + cx(o[0]).toFixed(1) + '" y="' + (oy(o[1]) + (o[0] % 2 ? 19 : -10)).toFixed(1) +
-      '" text-anchor="middle" style="font-size:13px;font-weight:800">' + pcN(o[1]) + '</text>').join('');
+      '" text-anchor="middle" style="font-size:15px;font-weight:800">' + pcN(o[1]) + '</text>').join('');
     opmAxis = [lo, (lo + hi) / 2, hi].map(v =>
-      '<text class="fx opm" x="' + (W - R + 8) + '" y="' + (oy(v) + 5).toFixed(1) + '" style="font-size:13px">' +
+      '<text class="fx opm" x="' + (W - R + 8) + '" y="' + (oy(v) + 5).toFixed(1) + '" style="font-size:15px">' +
       pcN(v) + '</text>').join('');
   }
 
@@ -9788,7 +9788,7 @@ function finChart(f) {
       '<line class="' + (v === 0 ? 'fzero' : 'fz') + '" x1="' + L + '" y1="' + gy(v).toFixed(1) +
       '" x2="' + (W - R) + '" y2="' + gy(v).toFixed(1) + '"/>' +
       '<text class="fx" x="' + (L - 8) + '" y="' + (gy(v) + 5).toFixed(1) +
-      '" text-anchor="end" style="font-size:13px">' + pcN(v) + '</text>').join('');
+      '" text-anchor="end" style="font-size:15px">' + pcN(v) + '</text>').join('');
     yoySvg = '<div class="finhead sub">매출 성장률 <span class="dim">(YoY)</span></div>' +
       '<div class="finbox"><svg viewBox="0 0 ' + W + ' ' + H2 + '" class="finsvg">' + axis +
       '<path class="fl yoy" d="' +
@@ -9796,7 +9796,7 @@ function finChart(f) {
       '" style="stroke-width:2.6"/>' + have.map(o =>
         '<circle class="dot yoy" cx="' + cx(o[0]).toFixed(1) + '" cy="' + gy(o[1]).toFixed(1) + '" r="3.8"/>' +
         '<text class="vn yoy" x="' + cx(o[0]).toFixed(1) + '" y="' + (gy(o[1]) + ((o[1] < 0 && o[1] >= lo) || o[1] > hi ? 19 : -10)).toFixed(1) +
-        '" text-anchor="middle" style="font-size:13px;font-weight:800' + (o[1] < 0 ? ';fill:#5fb3ff' : '') + '">' + pcN(o[1]) + '</text>').join('') +
+        '" text-anchor="middle" style="font-size:15px;font-weight:800' + (o[1] < 0 ? ';fill:#5fb3ff' : '') + '">' + pcN(o[1]) + '</text>').join('') +
       xlab(H2) + '</svg></div>';
   }
 
@@ -10380,7 +10380,7 @@ function cmpSeries(k, it) {
     const half = /H/.test(lab), a = cmpFx(cur, i), b = half ? cmpFx(cur, i - 1) : a;
     if (!a || !b) return;
     const r = (half ? (a + b) / 2 : a) * 1e6, x = { h: half };
-    Object.keys(o).forEach(q => { x[q] = o[q] == null ? null : (q === 'sig' ? o[q] : o[q] / r); });
+    Object.keys(o).forEach(q => { x[q] = o[q] == null ? null : (q === 'brk' ? o[q] : o[q] / r); });
     out.set(i, x);
   };
   if (it === 'tot') {
@@ -10402,11 +10402,25 @@ function cmpSeries(k, it) {
     const G = (it[0] === 's' ? D.seg : D.geo) || {}, S = G[k];
     const j = S ? (S.names || []).indexOf(it.slice(2)) : -1;
     if (j < 0) return '그 줄이 이제 없음';
-    // 줄 이름이 같아도 회사가 사업부를 다시 짠 분기(무라타 2Q22 처럼 옆 줄이 생기고 사라짐)는 1년 전과 견줄 수 없다 — 채워진 줄 모양을 같이 넘긴다
-    S.pts.forEach(p => {
-      const v = p.slice(1);
-      const tot = v.reduce((s, x) => s + (x != null && x > 0 ? x : 0), 0);
-      put(p[0], { rev: p[j + 1], tot: tot || null, sig: v.map(x => x == null ? 0 : 1).join('') });
+    // 회사가 사업부를 다시 짠 분기(brk)는 1년 전과 견줄 수 없다. 다만 옆 줄 이름이 바뀌기만 해도 막으면
+    // 반다이남코처럼 3년치 YoY 가 통째로 빈다(12/9 회원님). 그래서 '이 줄 자체가 바뀌었다'고 볼 때만 막는다:
+    //   ① 생기거나 사라진 옆 줄이 회사 매출의 10% 넘게 크고(무라타 모듈 23% → 디바이스·모듈)
+    //   ② 그 분기에 이 줄의 전 분기 대비 변화가 회사 전체 변화와 10%p 넘게 어긋날 때(무라타 컴포넌트 -24% vs 전체 +1%).
+    const sum = v => v.reduce((s, x) => s + (x != null && x > 0 ? x : 0), 0);
+    S.pts.forEach((p, n) => {
+      const v = p.slice(1), tot = sum(v);
+      let brk = false;
+      const q = n > 0 ? S.pts[n - 1].slice(1) : null;
+      if (q && v[j] != null && q[j] != null && q[j] > 0 && tot > 0) {
+        const qt = sum(q);
+        // 한두 칸 빈 것(수집 구멍·첫 분기)은 재편이 아니다 — 사라진 줄은 뒤 두 칸도 비어 있어야, 생긴 줄은 앞 두 칸이 다 비어 있어야 친다
+        const P = (d, m) => { const r = S.pts[n + d]; return r ? r[m + 1] : undefined; };
+        const gone = m => v[m] == null && q[m] != null && P(1, m) == null && P(2, m) == null;
+        const born = m => v[m] != null && q[m] == null && n >= 2 && P(-2, m) == null;
+        const churn = v.some((x, m) => m !== j && (gone(m) ? q[m] / qt > 0.10 : born(m) ? x / tot > 0.10 : false));
+        brk = churn && qt > 0 && Math.abs(v[j] / q[j] - tot / qt) > 0.10;
+      }
+      put(p[0], { rev: p[j + 1], tot: tot || null, brk: brk ? 1 : 0 });
     });
   }
   return out.size ? out : '분기 값 없음';
@@ -10523,7 +10537,8 @@ function cmpDraw() {
     if (CS.m.includes(m.id + '_y')) {
       const yv = (i, j) => {
         const c = at(j, a + i), o = at(j, a + i - 4);
-        if (!c || !o || c.sig !== o.sig) return null;      // 사업부를 다시 짠 분기는 YoY 를 안 그린다
+        if (!c || !o) return null;
+        for (let t = a + i - 3; t <= a + i; t++) if ((at(j, t) || {}).brk) return null;   // 그 사이에 이 줄이 다시 짜였으면 안 그린다
         const p = metV[m.id](c), q = metV[m.id](o);
         if (p == null || q == null) return null;
         return pct ? p - q : (q > 0 ? p / q - 1 : null);
