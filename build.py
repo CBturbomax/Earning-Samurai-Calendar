@@ -1126,7 +1126,8 @@ def hand_fin():
             pts.append({"label": lab, "q": lab, "end": en, "mid": (_d.fromisoformat(en) - _td(days=45)).isoformat(),
                         "rev": rev, "opi": opi, "ni": ni})
         if len(pts) >= 2:
-            out[key] = {"v": 1, "freq": "Q", "cur": rec.get("cur") or "USD", "src": "hand", "points": pts}
+            # win: 다른 소스가 틀린 칸이 있어 원문 값이 이겨야 하는 회사(리프트오프 — stockanalysis 가 1H24 를 반으로 나눠 1Q·2Q 에 같은 값)
+            out[key] = {"v": 1, "freq": "Q", "cur": rec.get("cur") or "USD", "src": "handw" if rec.get("win") else "hand", "points": pts}
     print(f"  손으로 옮긴 분기 실적(공시 원문): {len(out):,}종목 · {sum(len(v['points']) for v in out.values()):,}분기")
     return out
 
@@ -1206,7 +1207,7 @@ def merge_fin(a, b):
     # 예전에는 'sec 이면 뼈대' 하나로만 갈랐는데, 일본은 sec 이 없어서 그 규칙이
     # 아무 일도 안 했다. 그러면 TDnet 이 방금 받아온 새 분기가 stockanalysis 의
     # 헌 줄에 덮여 사라진다.
-    rank = {"sec": 3, "tdnet": 2, "mix": 1, "sa": 1, "yahoo": 0, "tdold": -1, "wiki": -2, "hand": -2}
+    rank = {"sec": 3, "tdnet": 2, "mix": 1, "sa": 1, "yahoo": 0, "tdold": -1, "wiki": -2, "hand": -2, "handw": 2.5}
     pa, pb = rank.get(a.get("src"), 0), rank.get(b.get("src"), 0)
     base, extra = (a, b) if len(a.get("points") or []) >= len(b.get("points") or []) else (b, a)
     win = a if pa >= pb else b               # 겹치는 분기를 가져갈 쪽
