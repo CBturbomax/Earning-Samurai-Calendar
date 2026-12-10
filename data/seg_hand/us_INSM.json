@@ -1,0 +1,198 @@
+{
+ "key": "us:INSM",
+ "cur": "USD",
+ "unit": "million",
+ "seg": {
+  "names": [
+   "브린수프리",
+   "ARIKAYCE"
+  ],
+  "periods": [
+   {
+    "end": "2018-12-31",
+    "months": 3,
+    "v": {
+     "ARIKAYCE": 9.835
+    },
+    "src": "10-Q/10-K 제품매출(순) — ARIKAYCE 단일 제품"
+   },
+   {
+    "end": "2019-03-31",
+    "months": 3,
+    "v": {
+     "ARIKAYCE": 21.902
+    },
+    "src": "10-Q/10-K 제품매출(순) — ARIKAYCE 단일 제품"
+   },
+   {
+    "end": "2019-06-30",
+    "months": 3,
+    "v": {
+     "ARIKAYCE": 29.972
+    },
+    "src": "10-Q/10-K 제품매출(순) — ARIKAYCE 단일 제품"
+   },
+   {
+    "end": "2019-09-30",
+    "months": 3,
+    "v": {
+     "ARIKAYCE": 38.885
+    },
+    "src": "10-Q/10-K 제품매출(순) — ARIKAYCE 단일 제품"
+   },
+   {
+    "end": "2019-12-31",
+    "months": 3,
+    "v": {
+     "ARIKAYCE": 45.708
+    },
+    "src": "10-Q/10-K 제품매출(순) — ARIKAYCE 단일 제품"
+   },
+   {
+    "end": "2020-03-31",
+    "months": 3,
+    "v": {
+     "ARIKAYCE": 36.86
+    },
+    "src": "10-Q/10-K 제품매출(순) — ARIKAYCE 단일 제품"
+   },
+   {
+    "end": "2020-06-30",
+    "months": 3,
+    "v": {
+     "ARIKAYCE": 42.495
+    },
+    "src": "10-Q/10-K 제품매출(순) — ARIKAYCE 단일 제품"
+   },
+   {
+    "end": "2020-09-30",
+    "months": 3,
+    "v": {
+     "ARIKAYCE": 43.643
+    },
+    "src": "10-Q/10-K 제품매출(순) — ARIKAYCE 단일 제품"
+   },
+   {
+    "end": "2020-12-31",
+    "months": 3,
+    "v": {
+     "ARIKAYCE": 41.415
+    },
+    "src": "10-Q/10-K 제품매출(순) — ARIKAYCE 단일 제품"
+   },
+   {
+    "end": "2021-03-31",
+    "months": 3,
+    "v": {
+     "ARIKAYCE": 40.214
+    },
+    "src": "10-Q/10-K 제품매출(순) — ARIKAYCE 단일 제품"
+   },
+   {
+    "end": "2021-06-30",
+    "months": 3,
+    "v": {
+     "ARIKAYCE": 45.366
+    },
+    "src": "10-Q/10-K 제품매출(순) — ARIKAYCE 단일 제품"
+   },
+   {
+    "end": "2021-09-30",
+    "months": 3,
+    "v": {
+     "ARIKAYCE": 46.757
+    },
+    "src": "10-Q/10-K 제품매출(순) — ARIKAYCE 단일 제품"
+   },
+   {
+    "end": "2021-12-31",
+    "months": 3,
+    "v": {
+     "ARIKAYCE": 56.124
+    },
+    "src": "10-Q/10-K 제품매출(순) — ARIKAYCE 단일 제품"
+   },
+   {
+    "end": "2022-03-31",
+    "months": 3,
+    "v": {
+     "ARIKAYCE": 53.107
+    },
+    "src": "10-Q/10-K 제품매출(순) — ARIKAYCE 단일 제품"
+   },
+   {
+    "end": "2022-06-30",
+    "months": 3,
+    "v": {
+     "ARIKAYCE": 65.221
+    },
+    "src": "10-Q/10-K 제품매출(순) — ARIKAYCE 단일 제품"
+   },
+   {
+    "end": "2022-09-30",
+    "months": 3,
+    "v": {
+     "ARIKAYCE": 67.73
+    },
+    "src": "10-Q/10-K 제품매출(순) — ARIKAYCE 단일 제품"
+   },
+   {
+    "end": "2022-12-31",
+    "months": 3,
+    "v": {
+     "ARIKAYCE": 59.3
+    },
+    "src": "10-Q/10-K 제품매출(순) — ARIKAYCE 단일 제품"
+   },
+   {
+    "end": "2023-03-31",
+    "months": 3,
+    "v": {
+     "ARIKAYCE": 65.214
+    },
+    "src": "10-Q/10-K 제품매출(순) — ARIKAYCE 단일 제품"
+   },
+   {
+    "end": "2023-06-30",
+    "months": 3,
+    "v": {
+     "ARIKAYCE": 77.229
+    },
+    "src": "10-Q/10-K 제품매출(순) — ARIKAYCE 단일 제품"
+   },
+   {
+    "end": "2023-09-30",
+    "months": 3,
+    "v": {
+     "ARIKAYCE": 79.072
+    },
+    "src": "10-Q/10-K 제품매출(순) — ARIKAYCE 단일 제품"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 3,
+    "v": {
+     "ARIKAYCE": 83.693
+    },
+    "src": "10-Q/10-K 제품매출(순) — ARIKAYCE 단일 제품"
+   },
+   {
+    "end": "2024-03-31",
+    "months": 3,
+    "v": {
+     "ARIKAYCE": 75.5
+    },
+    "src": "10-Q/10-K 제품매출(순) — ARIKAYCE 단일 제품"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 3,
+    "v": {
+     "ARIKAYCE": 90.34
+    },
+    "src": "10-Q/10-K 제품매출(순) — ARIKAYCE 단일 제품"
+   }
+  ]
+ },
+ "note": "2025년 3분기 브린수프리 출시 전까지 매출 전부가 ARIKAYCE 제품매출(2018년 10월 출시). 이후 분기는 수집기 값."
+}
