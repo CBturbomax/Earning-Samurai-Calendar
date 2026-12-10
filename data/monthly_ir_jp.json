@@ -5,7 +5,7 @@
   "8267": {
    "page": "https://www.aeon.info/ir/library/monthly/",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-09T23:48:55+00:00"
+   "parse_miss": "2026-12-10T00:39:47+00:00"
   },
   "3086": {
    "page": "https://www.j-front-retailing.com/ir/finance/monthly.html",
@@ -33,7 +33,7 @@
   },
   "9831": {
    "page": "https://www.yamada-holdings.jp/ir/monthly.html",
-   "fetch_failed": "2026-12-09T23:48:55+00:00"
+   "fetch_failed": "2026-12-10T00:39:47+00:00"
   },
   "3563": {
    "page": "https://food-and-life.co.jp/investor/monthly-information",
@@ -55,14 +55,14 @@
   },
   "3097": {
    "page": "https://www.monogatari.co.jp/ir/date/",
-   "parse_miss": "2026-12-09T23:48:55+00:00"
+   "parse_miss": "2026-12-10T00:39:47+00:00"
   },
   "3197": {
    "page": "https://corp.skylark.co.jp/ir/financial/performance/"
   },
   "4666": {
    "page": "https://www.park24.co.jp/ir/financial/monthly.html",
-   "fetch_failed": "2026-12-09T23:48:55+00:00"
+   "fetch_failed": "2026-12-10T00:39:47+00:00"
   },
   "8016": {
    "page": "https://www.onward-hd.co.jp/ir/finance/monthly.html",
@@ -235,7 +235,7 @@
   },
   "2502": {
    "page": "https://www.asahigroup-holdings.com/en/ir/financial_data/monthly_data/",
-   "parse_miss": "2026-12-09T23:48:55+00:00"
+   "parse_miss": "2026-12-10T00:39:47+00:00"
   },
   "2590": {
    "page": "https://www.dydo-ghd.co.jp/ir/data/monthly_report/",
@@ -244,7 +244,7 @@
   "2593": {
    "page": "https://www.itoen.co.jp/ir/library/monthly_sales_backnumber/",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-09T23:48:55+00:00"
+   "parse_miss": "2026-12-10T00:39:47+00:00"
   },
   "262A": {
    "page": "https://www.zoff.com/ir/monthly/",
@@ -305,7 +305,7 @@
   },
   "2730": {
    "page": "https://www.edion.co.jp/ir/library/monthly",
-   "fetch_failed": "2026-12-09T23:48:55+00:00"
+   "fetch_failed": "2026-12-10T00:39:47+00:00"
   },
   "2736": {
    "page": "https://www.festaria.co.jp/company/ir/",
@@ -317,7 +317,7 @@
   "274A": {
    "page": "https://ir-gardengroup.jp/",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-09T23:33:19+00:00"
+   "parse_miss": "2026-12-10T00:39:47+00:00"
   },
   "2750": {
    "miss": "2026-12-09"
@@ -511,7 +511,7 @@
   },
   "3544": {
    "page": "https://satudora-hd.co.jp/ir/monthly/",
-   "parse_miss": "2026-12-09T23:33:19+00:00"
+   "parse_miss": "2026-12-10T00:39:47+00:00"
   },
   "3547": {
    "miss": "2026-12-09"
@@ -530,7 +530,7 @@
   },
   "3591": {
    "page": "https://www.wacoalholdings.jp/ir/monthlydata/",
-   "parse_miss": "2026-12-09T23:48:55+00:00"
+   "parse_miss": "2026-12-10T00:39:47+00:00"
   },
   "9962": {
    "page": "https://www.misumi.co.jp/ir/library/monthly_sales",
@@ -546,7 +546,7 @@
   },
   "9142": {
    "page": "https://www.jrkyushu.co.jp/company/ir/finance/monthly/",
-   "fetch_failed": "2026-12-09T23:48:55+00:00"
+   "fetch_failed": "2026-12-10T00:39:47+00:00"
   },
   "8985": {
    "page": "https://www.jhrth.co.jp/ja/portfolio/review.html",
@@ -555,7 +555,7 @@
   "8963": {
    "page": "https://www.invincible-inv.co.jp",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-09T23:48:55+00:00"
+   "parse_miss": "2026-12-10T00:39:47+00:00"
   },
   "9989": {
    "page": "https://www.sundrug.co.jp/ir/irdata/monthly"
@@ -567,7 +567,7 @@
   "3923": {
    "page": "https://www.rakus.co.jp/ir/monthly-sales/",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-09T23:48:55+00:00"
+   "parse_miss": "2026-12-10T00:39:47+00:00"
   },
   "8242": {
    "page": "https://www.h2o-retailing.co.jp/ja/ir/library/monthly.html",
@@ -576,12 +576,12 @@
   "4680": {
    "page": "https://www.round1-group.co.jp/en/ir/financial-affairs/sales/",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-09T23:48:55+00:00"
+   "parse_miss": "2026-12-10T00:39:47+00:00"
   },
   "8628": {
    "page": "https://www.matsui.co.jp/company/ir/disclosure/business/",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-09T23:48:55+00:00"
+   "parse_miss": "2026-12-10T00:39:47+00:00"
   },
   "8282": {
    "miss": "2026-12-09"
@@ -593,12 +593,12 @@
   "9627": {
    "page": "https://www.ainj.co.jp/corporate/ir/",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-09T23:48:55+00:00"
+   "parse_miss": "2026-12-10T00:39:47+00:00"
   },
   "7630": {
    "page": "https://www.ichibanya.jp/ir/finance/monthly/",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-09T23:48:55+00:00"
+   "parse_miss": "2026-12-10T00:39:47+00:00"
   },
   "2154": {
    "page": "https://www.openupgroup.co.jp",
@@ -1078,7 +1078,7 @@
   },
   "9616": {
    "page": "https://www.kyoritsugroup.co.jp/ir/library/?category=16",
-   "parse_miss": "2026-12-09T23:48:55+00:00"
+   "parse_miss": "2026-12-10T00:39:47+00:00"
   },
   "3088": {
    "miss": "2026-12-09"
@@ -1172,11 +1172,11 @@
   },
   "9020": {
    "page": "https://www.jreast.co.jp/company/ir/library/monthly/",
-   "fetch_failed": "2026-12-09T23:48:55+00:00"
+   "fetch_failed": "2026-12-10T00:39:47+00:00"
   },
   "7453": {
    "page": "https://www.ryohin-keikaku.jp/ir/monthly",
-   "fetch_failed": "2026-12-09T23:48:55+00:00"
+   "fetch_failed": "2026-12-10T00:39:47+00:00"
   },
   "2752": {
    "fetch_failed": "2026-12-10T00:05:52+00:00"
@@ -1188,7 +1188,7 @@
    "fetch_failed": "2026-12-10T00:05:52+00:00"
   },
   "8165": {
-   "fetch_failed": "2026-12-09T23:48:55+00:00"
+   "fetch_failed": "2026-12-10T00:39:47+00:00"
   },
   "8200": {
    "page": "https://www.ringerhut.co.jp/ir/release/monthly.php",
@@ -2174,15 +2174,15 @@
      "doc": "https://www.nitorihd.co.jp/ir/performance/sales.html"
     }
    },
-   "ts": "2026-12-09T23:48:55+00:00"
+   "ts": "2026-12-10T00:39:47+00:00"
   },
   "9983": {
    "name": "ファストリ",
    "page": "https://www.fastretailing.com/jp/ir/monthly/",
    "months": {},
-   "ts": "2026-12-09T23:48:55+00:00",
+   "ts": "2026-12-10T00:39:47+00:00",
    "updated": "2026-12-02",
-   "pdf_ts": "2026-12-09T01:06:11+00:00",
+   "pdf_ts": "2026-12-10T00:39:47+00:00",
    "pdf": {
     "2025-09": {
      "doc": "https://www.fastretailing.com/jp/ir/monthly/pdf/comment2025_08.pdf",
@@ -3585,12 +3585,12 @@
      "2026-09": [
       110.8,
       "https://www.fastretailing.com/jp/ir/monthly/pdf/MonthlySales_2027.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-10": [
       94.5,
       "https://www.fastretailing.com/jp/ir/monthly/pdf/MonthlySales_2027.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2025-09": [
       99.0,
@@ -3715,19 +3715,19 @@
      "2026-11": [
       105.3,
       "https://www.fastretailing.com/jp/ir/monthly/pdf/MonthlySales_2027.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ]
     },
     "＋Ｅコマース客数": {
      "2026-09": [
       99.5,
       "https://www.fastretailing.com/jp/ir/monthly/pdf/MonthlySales_2027.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-10": [
       90.2,
       "https://www.fastretailing.com/jp/ir/monthly/pdf/MonthlySales_2027.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2025-09": [
       96.7,
@@ -3852,7 +3852,7 @@
      "2026-11": [
       102.3,
       "https://www.fastretailing.com/jp/ir/monthly/pdf/MonthlySales_2027.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ]
     },
     "（既存店計748店舗）客単価": {
@@ -3871,12 +3871,12 @@
      "2026-09": [
       109.9,
       "https://www.fastretailing.com/jp/ir/monthly/pdf/MonthlySales_2027.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-10": [
       93.5,
       "https://www.fastretailing.com/jp/ir/monthly/pdf/MonthlySales_2027.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2025-09": [
       100.1,
@@ -4001,19 +4001,19 @@
      "2026-11": [
       105.5,
       "https://www.fastretailing.com/jp/ir/monthly/pdf/MonthlySales_2027.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ]
     },
     "＋Ｅコマース客数#2": {
      "2026-09": [
       98.7,
       "https://www.fastretailing.com/jp/ir/monthly/pdf/MonthlySales_2027.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-10": [
       89.5,
       "https://www.fastretailing.com/jp/ir/monthly/pdf/MonthlySales_2027.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2025-09": [
       97.6,
@@ -4138,7 +4138,7 @@
      "2026-11": [
       102.5,
       "https://www.fastretailing.com/jp/ir/monthly/pdf/MonthlySales_2027.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ]
     },
     "（直営店計774店舗）客単価": {
@@ -4279,17 +4279,17 @@
      "2026-09": [
       111.4,
       "https://www.fastretailing.com/jp/ir/monthly/pdf/MonthlySales_2027.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-10": [
       104.5,
       "https://www.fastretailing.com/jp/ir/monthly/pdf/MonthlySales_2027.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-11": [
       102.9,
       "https://www.fastretailing.com/jp/ir/monthly/pdf/MonthlySales_2027.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ]
     },
     "（既存店計714店舗）客単価": {
@@ -8698,17 +8698,17 @@
      "2026-09": [
       111.3,
       "https://www.fastretailing.com/jp/ir/monthly/pdf/MonthlySales_2027.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-10": [
       104.8,
       "https://www.fastretailing.com/jp/ir/monthly/pdf/MonthlySales_2027.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-11": [
       102.9,
       "https://www.fastretailing.com/jp/ir/monthly/pdf/MonthlySales_2027.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ]
     }
    }
@@ -8758,7 +8758,7 @@
      "doc": "https://www.7andi.com/ir/financial/monthly_highlight.html"
     }
    },
-   "ts": "2026-12-09T23:48:55+00:00",
+   "ts": "2026-12-10T00:39:47+00:00",
    "updated": "2026-11-16"
   },
   "3563": {
@@ -9224,7 +9224,7 @@
      "doc": "https://www.workman.co.jp/ir%e6%83%85%e5%a0%b1/%e6%9c%88%e6%ac%a1%e5%a0%b1%e5%91%8a"
     }
    },
-   "ts": "2026-12-09T23:48:55+00:00",
+   "ts": "2026-12-10T00:39:47+00:00",
    "pdf_ts": "2026-11-23T06:39:26+00:00",
    "pdf": {
     "2026-04": {
@@ -28985,7 +28985,7 @@
      "doc": "https://www.arcs-g.co.jp/ir/monthly-performance/index.html"
     }
    },
-   "ts": "2026-12-09T23:48:55+00:00"
+   "ts": "2026-12-10T00:39:47+00:00"
   },
   "7532": {
    "name": "ＰＰＩＨ",
@@ -29002,7 +29002,7 @@
      "doc": "https://ppih.co.jp/ir/highlight/monthly/"
     }
    },
-   "ts": "2026-12-09T23:48:55+00:00",
+   "ts": "2026-12-10T00:39:47+00:00",
    "pdf_ts": "2026-12-09T01:06:11+00:00",
    "pdf": {
     "2018-01": {
@@ -40939,13 +40939,13 @@
      "doc": "https://www.toridoll.com/ir/finance/report/"
     }
    },
-   "ts": "2026-12-09T23:48:55+00:00"
+   "ts": "2026-12-10T00:39:47+00:00"
   },
   "9007": {
    "name": "小田急電鉄",
    "page": "https://www.odakyu.jp",
    "months": {},
-   "ts": "2026-12-09T23:48:55+00:00",
+   "ts": "2026-12-10T00:39:47+00:00",
    "pdf_ts": "2026-12-07T00:29:58+00:00",
    "pdf": {
     "2026-04": {
@@ -44806,7 +44806,7 @@
      "doc": "https://www.nsd.co.jp/ir/irmaterial/sokuhou.html"
     }
    },
-   "ts": "2026-12-09T23:48:55+00:00"
+   "ts": "2026-12-10T00:39:47+00:00"
   },
   "8173": {
    "name": "Ｊｏｓｈｉｎ",
@@ -52697,14 +52697,14 @@
      "doc": "https://www.vega-c.com/ir/library/monthly-report/"
     }
    },
-   "ts": "2026-12-09T23:33:19+00:00"
+   "ts": "2026-12-10T00:39:47+00:00"
   },
   "2818": {
    "name": "ピエトロ",
    "page": "https://www.pietro.co.jp",
    "months": {},
-   "ts": "2026-12-09T23:33:19+00:00",
-   "pdf_ts": "2026-12-09T07:12:13+00:00",
+   "ts": "2026-12-10T00:39:47+00:00",
+   "pdf_ts": "2026-12-10T00:39:47+00:00",
    "pdf": {
     "2026-04": {
      "doc": "https://www.pietro.co.jp/assets/upload/news/getsuji_202611.pdf",
@@ -53026,7 +53026,7 @@
    "name": "Ｈ２Ｏリテイリング",
    "page": "https://www.h2o-retailing.co.jp/ja/ir/library/monthly.html",
    "months": {},
-   "ts": "2026-12-09T23:48:55+00:00",
+   "ts": "2026-12-10T00:39:47+00:00",
    "pdf_ts": "2026-12-09T02:35:52+00:00",
    "pdf": {
     "2020-04": {
@@ -53322,8 +53322,8 @@
    "name": "ペッパーフードサービス",
    "page": "https://www.pepper-fs.co.jp/ir/monthly_report/library.php",
    "months": {},
-   "ts": "2026-12-09T23:33:19+00:00",
-   "pdf_ts": "2026-12-09T00:50:31+00:00",
+   "ts": "2026-12-10T00:39:47+00:00",
+   "pdf_ts": "2026-12-10T00:39:47+00:00",
    "pdf": {
     "2026-01": {
      "doc": "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260313.pdf",
@@ -54096,32 +54096,32 @@
      "2026-01": [
       105.6,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260313.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-02": [
       111.2,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260313.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-03": [
       103.9,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260414.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-04": [
       113.3,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260519.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-05": [
       113.5,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260612.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-06": [
       111.7,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260715.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2025-01": [
       97.6,
@@ -54188,32 +54188,32 @@
      "2026-01": [
       96.6,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260313.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-02": [
       101.5,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260313.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-03": [
       95.4,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260414.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-04": [
       107.5,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260519.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-05": [
       107.3,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260612.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-06": [
       100.8,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260715.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2025-01": [
       89.6,
@@ -54280,32 +54280,32 @@
      "2026-01": [
       109.3,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260313.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-02": [
       109.6,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260313.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-03": [
       109.0,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260414.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-04": [
       105.4,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260519.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-05": [
       105.7,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260612.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-06": [
       110.8,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260715.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2025-01": [
       108.9,
@@ -54372,32 +54372,32 @@
      "2026-01": [
       107.8,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260313.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-02": [
       114.6,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260313.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-03": [
       107.1,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260414.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-04": [
       116.1,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260519.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-05": [
       115.1,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260612.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-06": [
       112.2,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260715.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2025-01": [
       103.4,
@@ -54464,32 +54464,32 @@
      "2026-01": [
       99.0,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260313.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-02": [
       105.1,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260313.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-03": [
       98.8,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260414.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-04": [
       110.5,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260519.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-05": [
       109.3,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260612.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-06": [
       102.2,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260715.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2025-01": [
       95.1,
@@ -54556,32 +54556,32 @@
      "2026-01": [
       108.9,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260313.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-02": [
       109.1,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260313.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-03": [
       108.4,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260414.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-04": [
       105.1,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260519.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-05": [
       105.2,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260612.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-06": [
       109.9,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260715.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2025-01": [
       108.7,
@@ -54648,32 +54648,32 @@
      "2026-01": [
       168.0,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260313.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-02": [
       168.0,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260313.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-03": [
       168.0,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260414.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-04": [
       169.0,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260519.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-05": [
       169.0,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260612.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-06": [
       168.0,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260715.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2025-01": [
       175.0,
@@ -54740,32 +54740,32 @@
      "2026-01": [
       168.3,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260313.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-02": [
       180.3,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260313.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-03": [
       95.4,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260414.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-04": [
       94.3,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260519.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-05": [
       101.1,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260612.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-06": [
       106.2,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260715.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2025-01": [
       106.5,
@@ -54832,32 +54832,32 @@
      "2026-01": [
       123.5,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260313.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-02": [
       129.6,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260313.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-03": [
       97.8,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260414.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-04": [
       99.4,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260519.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-05": [
       98.7,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260612.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-06": [
       103.0,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260715.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2025-01": [
       108.0,
@@ -54924,32 +54924,32 @@
      "2026-01": [
       136.3,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260313.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-02": [
       139.1,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260313.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-03": [
       97.6,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260414.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-04": [
       94.9,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260519.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-05": [
       102.5,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260612.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-06": [
       103.0,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260715.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2025-01": [
       98.6,
@@ -55016,32 +55016,32 @@
      "2026-01": [
       108.0,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260313.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-02": [
       115.2,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260313.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-03": [
       107.5,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260414.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-04": [
       105.1,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260519.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-05": [
       97.4,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260612.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-06": [
       102.2,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260715.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2025-01": [
       98.1,
@@ -55108,32 +55108,32 @@
      "2026-01": [
       104.3,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260313.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-02": [
       109.1,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260313.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-03": [
       102.0,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260414.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-04": [
       103.3,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260519.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-05": [
       96.8,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260612.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-06": [
       101.1,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260715.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2025-01": [
       100.5,
@@ -55200,32 +55200,32 @@
      "2026-01": [
       103.5,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260313.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-02": [
       105.6,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260313.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-03": [
       105.4,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260414.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-04": [
       101.7,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260519.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-05": [
       100.6,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260612.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-06": [
       101.0,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260715.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2025-01": [
       97.6,
@@ -55292,22 +55292,22 @@
      "2026-07": [
       117.5,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260914-1.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-08": [
       109.9,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260914-1.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-09": [
       108.6,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20261015-1.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-10": [
       112.0,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20261116.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2025-07": [
       104.3,
@@ -55374,22 +55374,22 @@
      "2026-07": [
       104.7,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260914-1.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-08": [
       99.2,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260914-1.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-09": [
       98.0,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20261015-1.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-10": [
       100.9,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20261116.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2025-07": [
       99.0,
@@ -55456,22 +55456,22 @@
      "2026-07": [
       112.2,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260914-1.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-08": [
       110.8,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260914-1.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-09": [
       110.8,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20261015-1.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-10": [
       111.1,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20261116.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2025-07": [
       105.3,
@@ -55538,22 +55538,22 @@
      "2026-07": [
       118.2,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260914-1.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-08": [
       111.7,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260914-1.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-09": [
       111.5,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20261015-1.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-10": [
       113.9,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20261116.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2025-07": [
       108.7,
@@ -55620,22 +55620,22 @@
      "2026-07": [
       106.5,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260914-1.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-08": [
       101.5,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260914-1.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-09": [
       101.3,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20261015-1.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-10": [
       103.1,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20261116.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2025-07": [
       103.4,
@@ -55702,22 +55702,22 @@
      "2026-07": [
       111.0,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260914-1.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-08": [
       110.0,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260914-1.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-09": [
       110.1,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20261015-1.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-10": [
       110.5,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20261116.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2025-07": [
       105.1,
@@ -55784,22 +55784,22 @@
      "2026-07": [
       169.0,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260914-1.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-08": [
       167.0,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260914-1.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-09": [
       167.0,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20261015-1.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-10": [
       167.0,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20261116.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2025-07": [
       172.0,
@@ -55866,22 +55866,22 @@
      "2026-07": [
       112.0,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260914-1.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-08": [
       106.2,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260914-1.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-09": [
       81.3,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20261015-1.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-10": [
       94.8,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20261116.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2025-07": [
       142.5,
@@ -55948,22 +55948,22 @@
      "2026-07": [
       104.4,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260914-1.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-08": [
       101.1,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260914-1.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-09": [
       73.3,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20261015-1.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-10": [
       84.2,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20261116.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2025-07": [
       121.6,
@@ -56030,22 +56030,22 @@
      "2026-07": [
       107.3,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260914-1.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-08": [
       105.0,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260914-1.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-09": [
       111.0,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20261015-1.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-10": [
       112.7,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20261116.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2025-07": [
       117.2,
@@ -56112,22 +56112,22 @@
      "2026-07": [
       107.4,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260914-1.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-08": [
       102.4,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260914-1.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-09": [
       91.0,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20261015-1.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-10": [
       105.7,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20261116.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2025-07": [
       104.7,
@@ -56194,22 +56194,22 @@
      "2026-07": [
       102.4,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260914-1.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-08": [
       98.7,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260914-1.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-09": [
       88.7,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20261015-1.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-10": [
       100.5,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20261116.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2025-07": [
       104.2,
@@ -56276,22 +56276,22 @@
      "2026-07": [
       104.9,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260914-1.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-08": [
       103.8,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260914-1.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-09": [
       102.6,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20261015-1.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-10": [
       105.2,
       "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20261116.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2025-07": [
       100.4,
@@ -69857,7 +69857,7 @@
      "doc": "https://www.sundrug.co.jp/ir/irdata/monthly"
     }
    },
-   "ts": "2026-12-09T23:48:55+00:00"
+   "ts": "2026-12-10T00:39:47+00:00"
   },
   "7616": {
    "name": "コロワイド",
@@ -70739,7 +70739,7 @@
      "doc": "https://ssl4.eir-parts.net/V4Public/eir/7616/ja/announcement/announcement_0.js"
     }
    },
-   "ts": "2026-12-09T23:48:55+00:00"
+   "ts": "2026-12-10T00:39:47+00:00"
   },
   "3148": {
    "name": "クリエイトＳＤＨＤ",
@@ -70771,7 +70771,7 @@
      "doc": "https://www.createsdhd.co.jp/ir/monthly/"
     }
    },
-   "ts": "2026-12-09T23:48:55+00:00"
+   "ts": "2026-12-10T00:39:47+00:00"
   },
   "8273": {
    "name": "イズミ",
@@ -70818,7 +70818,7 @@
      "doc": "https://www.izumi.co.jp/ir/finance/monthly/"
     }
    },
-   "ts": "2026-12-09T23:48:55+00:00"
+   "ts": "2026-12-10T00:39:47+00:00"
   },
   "7476": {
    "name": "アズワン",
@@ -72028,8 +72028,8 @@
    "name": "東和フード",
    "page": "https://www.towafood-net.co.jp/investor/monthly/",
    "months": {},
-   "ts": "2026-12-09T23:33:19+00:00",
-   "pdf_ts": "2026-12-09T00:50:31+00:00",
+   "ts": "2026-12-10T00:39:47+00:00",
+   "pdf_ts": "2026-12-10T00:39:47+00:00",
    "pdf": {
     "2025-10": {
      "doc": "https://www.towafood-net.co.jp/wp-content/uploads/2025/11/2025年10月度売上高速報（前期対比）.pdf",
@@ -72161,28 +72161,28 @@
     "売上": {
      "2026-05": [
       107.6,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/07/2026年6月度売上高速報（前期対比）.pdf",
-      "2026-07-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2026-06": [
       99.0,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/07/2026年6月度売上高速報（前期対比）.pdf",
-      "2026-07-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2026-07": [
       106.6,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/08/2026年7月度売上高速報（前期対比）.pdf",
-      "2026-08-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2026-08": [
       102.1,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/09/2026年8月度売上高速報（前期対比）.pdf",
-      "2026-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2026-09": [
       103.2,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/10/2026年9月度売上高速報（前期対比）.pdf",
-      "2026-10-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2025-05": [
       106.0,
@@ -72476,43 +72476,43 @@
      ],
      "2016-05": [
       98.8,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2016年8月度%20売上高速報（前期対比）.pdf",
-      "2016-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年10月度売上高速報（前期対比）.pdf",
+      "2016-11-01"
      ],
      "2016-06": [
       100.8,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2016年8月度%20売上高速報（前期対比）.pdf",
-      "2016-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年10月度売上高速報（前期対比）.pdf",
+      "2016-11-01"
      ],
      "2016-07": [
       101.6,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2016年8月度%20売上高速報（前期対比）.pdf",
-      "2016-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年10月度売上高速報（前期対比）.pdf",
+      "2016-11-01"
      ],
      "2016-08": [
       97.1,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2016年8月度%20売上高速報（前期対比）.pdf",
-      "2016-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年10月度売上高速報（前期対比）.pdf",
+      "2016-11-01"
      ],
      "2016-09": [
       102.7,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2016年9月度%20売上高速報（前期対比）.pdf",
-      "2016-10-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年10月度売上高速報（前期対比）.pdf",
+      "2016-11-01"
      ],
      "2016-10": [
       102.6,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2017年1月度%20売上高速報（前期対比）.pdf",
-      "2017-02-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年10月度売上高速報（前期対比）.pdf",
+      "2016-11-01"
      ],
      "2016-11": [
       101.3,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2017年1月度%20売上高速報（前期対比）.pdf",
-      "2017-02-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年11月度売上高速報（前期対比）.pdf",
+      "2016-12-01"
      ],
      "2016-12": [
       103.5,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2017年1月度%20売上高速報（前期対比）.pdf",
-      "2017-02-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年12月度売上高速報（前期対比）.pdf",
+      "2017-01-01"
      ],
      "2017-01": [
       103.4,
@@ -72536,52 +72536,52 @@
      ],
      "2015-05": [
       106.8,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年8月度%20売上高速報（前期対比）.pdf",
-      "2015-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-06": [
       102.1,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年8月度%20売上高速報（前期対比）.pdf",
-      "2015-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-07": [
       106.8,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年8月度%20売上高速報（前期対比）.pdf",
-      "2015-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-08": [
       101.3,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年8月度%20売上高速報（前期対比）.pdf",
-      "2015-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-09": [
       104.5,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年9月度%20売上高速報（前期対比）.pdf",
-      "2015-10-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-10": [
       107.7,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年10月度%20売上高速報（前期対比）.pdf",
-      "2015-11-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-11": [
       100.2,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年11月度%20売上高速報（前期対比）.pdf",
-      "2015-12-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-12": [
       100.4,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年12月度%20売上高速報（前期対比）.pdf",
-      "2016-01-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2016-01": [
       99.0,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2016年1月度%20売上高速報（前期対比）.pdf",
-      "2016-02-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2016-02": [
       98.8,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2016年2月度%20売上高速報（前期対比）.pdf",
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
       "2016-03-01"
      ],
      "2016-03": [
@@ -72596,8 +72596,8 @@
      ],
      "2026-10": [
       106.7,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/11/2026年10月度売上高速報（前期対比）.pdf",
-      "2026-11-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2026-11": [
       105.3,
@@ -72608,28 +72608,28 @@
     "売上#2": {
      "2026-05": [
       107.4,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/07/2026年6月度売上高速報（前期対比）.pdf",
-      "2026-07-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2026-06": [
       98.7,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/07/2026年6月度売上高速報（前期対比）.pdf",
-      "2026-07-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2026-07": [
       106.4,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/08/2026年7月度売上高速報（前期対比）.pdf",
-      "2026-08-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2026-08": [
       102.1,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/09/2026年8月度売上高速報（前期対比）.pdf",
-      "2026-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2026-09": [
       103.4,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/10/2026年9月度売上高速報（前期対比）.pdf",
-      "2026-10-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2025-05": [
       106.2,
@@ -72923,43 +72923,43 @@
      ],
      "2016-05": [
       99.0,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2016年8月度%20売上高速報（前期対比）.pdf",
-      "2016-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年10月度売上高速報（前期対比）.pdf",
+      "2016-11-01"
      ],
      "2016-06": [
       100.0,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2016年8月度%20売上高速報（前期対比）.pdf",
-      "2016-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年10月度売上高速報（前期対比）.pdf",
+      "2016-11-01"
      ],
      "2016-07": [
       101.5,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2016年8月度%20売上高速報（前期対比）.pdf",
-      "2016-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年10月度売上高速報（前期対比）.pdf",
+      "2016-11-01"
      ],
      "2016-08": [
       96.6,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2016年8月度%20売上高速報（前期対比）.pdf",
-      "2016-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年10月度売上高速報（前期対比）.pdf",
+      "2016-11-01"
      ],
      "2016-09": [
       102.4,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2016年9月度%20売上高速報（前期対比）.pdf",
-      "2016-10-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年10月度売上高速報（前期対比）.pdf",
+      "2016-11-01"
      ],
      "2016-10": [
       102.6,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2017年1月度%20売上高速報（前期対比）.pdf",
-      "2017-02-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年10月度売上高速報（前期対比）.pdf",
+      "2016-11-01"
      ],
      "2016-11": [
       101.3,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2017年1月度%20売上高速報（前期対比）.pdf",
-      "2017-02-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年11月度売上高速報（前期対比）.pdf",
+      "2016-12-01"
      ],
      "2016-12": [
       103.2,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2017年1月度%20売上高速報（前期対比）.pdf",
-      "2017-02-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年12月度売上高速報（前期対比）.pdf",
+      "2017-01-01"
      ],
      "2017-01": [
       103.3,
@@ -72983,52 +72983,52 @@
      ],
      "2015-05": [
       106.4,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年8月度%20売上高速報（前期対比）.pdf",
-      "2015-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-06": [
       104.5,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年8月度%20売上高速報（前期対比）.pdf",
-      "2015-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-07": [
       105.9,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年8月度%20売上高速報（前期対比）.pdf",
-      "2015-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-08": [
       101.5,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年8月度%20売上高速報（前期対比）.pdf",
-      "2015-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-09": [
       104.6,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年9月度%20売上高速報（前期対比）.pdf",
-      "2015-10-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-10": [
       107.5,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年10月度%20売上高速報（前期対比）.pdf",
-      "2015-11-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-11": [
       99.5,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年11月度%20売上高速報（前期対比）.pdf",
-      "2015-12-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-12": [
       100.2,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年12月度%20売上高速報（前期対比）.pdf",
-      "2016-01-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2016-01": [
       98.5,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2016年1月度%20売上高速報（前期対比）.pdf",
-      "2016-02-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2016-02": [
       98.3,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2016年2月度%20売上高速報（前期対比）.pdf",
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
       "2016-03-01"
      ],
      "2016-03": [
@@ -73043,8 +73043,8 @@
      ],
      "2026-10": [
       107.2,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/11/2026年10月度売上高速報（前期対比）.pdf",
-      "2026-11-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2026-11": [
       105.6,
@@ -73055,28 +73055,28 @@
     "客数": {
      "2026-05": [
       103.4,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/07/2026年6月度売上高速報（前期対比）.pdf",
-      "2026-07-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2026-06": [
       95.0,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/07/2026年6月度売上高速報（前期対比）.pdf",
-      "2026-07-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2026-07": [
       101.9,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/08/2026年7月度売上高速報（前期対比）.pdf",
-      "2026-08-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2026-08": [
       97.9,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/09/2026年8月度売上高速報（前期対比）.pdf",
-      "2026-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2026-09": [
       98.7,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/10/2026年9月度売上高速報（前期対比）.pdf",
-      "2026-10-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2025-05": [
       103.5,
@@ -73430,43 +73430,43 @@
      ],
      "2016-05": [
       99.2,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2016年8月度%20売上高速報（前期対比）.pdf",
-      "2016-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年10月度売上高速報（前期対比）.pdf",
+      "2016-11-01"
      ],
      "2016-06": [
       101.8,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2016年8月度%20売上高速報（前期対比）.pdf",
-      "2016-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年10月度売上高速報（前期対比）.pdf",
+      "2016-11-01"
      ],
      "2016-07": [
       103.5,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2016年8月度%20売上高速報（前期対比）.pdf",
-      "2016-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年10月度売上高速報（前期対比）.pdf",
+      "2016-11-01"
      ],
      "2016-08": [
       99.6,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2016年8月度%20売上高速報（前期対比）.pdf",
-      "2016-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年10月度売上高速報（前期対比）.pdf",
+      "2016-11-01"
      ],
      "2016-09": [
       105.1,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2016年9月度%20売上高速報（前期対比）.pdf",
-      "2016-10-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年10月度売上高速報（前期対比）.pdf",
+      "2016-11-01"
      ],
      "2016-10": [
       106.7,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2017年1月度%20売上高速報（前期対比）.pdf",
-      "2017-02-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年10月度売上高速報（前期対比）.pdf",
+      "2016-11-01"
      ],
      "2016-11": [
       104.0,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2017年1月度%20売上高速報（前期対比）.pdf",
-      "2017-02-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年11月度売上高速報（前期対比）.pdf",
+      "2016-12-01"
      ],
      "2016-12": [
       104.8,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2017年1月度%20売上高速報（前期対比）.pdf",
-      "2017-02-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年12月度売上高速報（前期対比）.pdf",
+      "2017-01-01"
      ],
      "2017-01": [
       104.9,
@@ -73490,52 +73490,52 @@
      ],
      "2015-05": [
       105.9,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年8月度%20売上高速報（前期対比）.pdf",
-      "2015-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-06": [
       103.1,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年8月度%20売上高速報（前期対比）.pdf",
-      "2015-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-07": [
       102.0,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年8月度%20売上高速報（前期対比）.pdf",
-      "2015-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-08": [
       99.2,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年8月度%20売上高速報（前期対比）.pdf",
-      "2015-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-09": [
       101.7,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年9月度%20売上高速報（前期対比）.pdf",
-      "2015-10-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-10": [
       103.6,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年10月度%20売上高速報（前期対比）.pdf",
-      "2015-11-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-11": [
       97.1,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年11月度%20売上高速報（前期対比）.pdf",
-      "2015-12-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-12": [
       97.5,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年12月度%20売上高速報（前期対比）.pdf",
-      "2016-01-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2016-01": [
       96.3,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2016年1月度%20売上高速報（前期対比）.pdf",
-      "2016-02-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2016-02": [
       92.9,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2016年2月度%20売上高速報（前期対比）.pdf",
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
       "2016-03-01"
      ],
      "2016-03": [
@@ -73550,8 +73550,8 @@
      ],
      "2026-10": [
       101.6,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/11/2026年10月度売上高速報（前期対比）.pdf",
-      "2026-11-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2026-11": [
       101.4,
@@ -73562,28 +73562,28 @@
     "客単価": {
      "2026-05": [
       103.8,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/07/2026年6月度売上高速報（前期対比）.pdf",
-      "2026-07-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2026-06": [
       104.0,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/07/2026年6月度売上高速報（前期対比）.pdf",
-      "2026-07-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2026-07": [
       104.4,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/08/2026年7月度売上高速報（前期対比）.pdf",
-      "2026-08-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2026-08": [
       104.1,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/09/2026年8月度売上高速報（前期対比）.pdf",
-      "2026-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2026-09": [
       104.8,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/10/2026年9月度売上高速報（前期対比）.pdf",
-      "2026-10-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2025-05": [
       102.6,
@@ -74002,43 +74002,43 @@
      ],
      "2016-05": [
       99.7,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2016年8月度%20売上高速報（前期対比）.pdf",
-      "2016-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年10月度売上高速報（前期対比）.pdf",
+      "2016-11-01"
      ],
      "2016-06": [
       98.4,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2016年8月度%20売上高速報（前期対比）.pdf",
-      "2016-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年10月度売上高速報（前期対比）.pdf",
+      "2016-11-01"
      ],
      "2016-07": [
       98.8,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2016年8月度%20売上高速報（前期対比）.pdf",
-      "2016-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年10月度売上高速報（前期対比）.pdf",
+      "2016-11-01"
      ],
      "2016-08": [
       97.1,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2016年8月度%20売上高速報（前期対比）.pdf",
-      "2016-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年10月度売上高速報（前期対比）.pdf",
+      "2016-11-01"
      ],
      "2016-09": [
       97.8,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2016年9月度%20売上高速報（前期対比）.pdf",
-      "2016-10-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年10月度売上高速報（前期対比）.pdf",
+      "2016-11-01"
      ],
      "2016-10": [
       98.0,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2017年1月度%20売上高速報（前期対比）.pdf",
-      "2017-02-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年10月度売上高速報（前期対比）.pdf",
+      "2016-11-01"
      ],
      "2016-11": [
       97.5,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2017年1月度%20売上高速報（前期対比）.pdf",
-      "2017-02-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年11月度売上高速報（前期対比）.pdf",
+      "2016-12-01"
      ],
      "2016-12": [
       98.5,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2017年1月度%20売上高速報（前期対比）.pdf",
-      "2017-02-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年12月度売上高速報（前期対比）.pdf",
+      "2017-01-01"
      ],
      "2017-01": [
       98.5,
@@ -74062,52 +74062,52 @@
      ],
      "2015-05": [
       100.5,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年8月度%20売上高速報（前期対比）.pdf",
-      "2015-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-06": [
       101.4,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年8月度%20売上高速報（前期対比）.pdf",
-      "2015-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-07": [
       104.0,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年8月度%20売上高速報（前期対比）.pdf",
-      "2015-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-08": [
       102.3,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年8月度%20売上高速報（前期対比）.pdf",
-      "2015-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-09": [
       102.8,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年9月度%20売上高速報（前期対比）.pdf",
-      "2015-10-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-10": [
       103.7,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年10月度%20売上高速報（前期対比）.pdf",
-      "2015-11-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-11": [
       102.4,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年11月度%20売上高速報（前期対比）.pdf",
-      "2015-12-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-12": [
       102.7,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年12月度%20売上高速報（前期対比）.pdf",
-      "2016-01-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2016-01": [
       102.2,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2016年1月度%20売上高速報（前期対比）.pdf",
-      "2016-02-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2016-02": [
       101.7,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2016年2月度%20売上高速報（前期対比）.pdf",
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
       "2016-03-01"
      ],
      "2016-03": [
@@ -74122,8 +74122,8 @@
      ],
      "2026-10": [
       105.4,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/11/2026年10月度売上高速報（前期対比）.pdf",
-      "2026-11-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2026-11": [
       104.4,
@@ -74134,28 +74134,28 @@
     "売上#3": {
      "2026-05": [
       109.6,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/07/2026年6月度売上高速報（前期対比）.pdf",
-      "2026-07-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2026-06": [
       99.2,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/07/2026年6月度売上高速報（前期対比）.pdf",
-      "2026-07-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2026-07": [
       107.3,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/08/2026年7月度売上高速報（前期対比）.pdf",
-      "2026-08-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2026-08": [
       103.3,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/09/2026年8月度売上高速報（前期対比）.pdf",
-      "2026-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2026-09": [
       103.0,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/10/2026年9月度売上高速報（前期対比）.pdf",
-      "2026-10-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2025-05": [
       107.4,
@@ -74449,43 +74449,43 @@
      ],
      "2016-05": [
       97.3,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2016年8月度%20売上高速報（前期対比）.pdf",
-      "2016-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年10月度売上高速報（前期対比）.pdf",
+      "2016-11-01"
      ],
      "2016-06": [
       98.6,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2016年8月度%20売上高速報（前期対比）.pdf",
-      "2016-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年10月度売上高速報（前期対比）.pdf",
+      "2016-11-01"
      ],
      "2016-07": [
       100.4,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2016年8月度%20売上高速報（前期対比）.pdf",
-      "2016-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年10月度売上高速報（前期対比）.pdf",
+      "2016-11-01"
      ],
      "2016-08": [
       95.7,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2016年8月度%20売上高速報（前期対比）.pdf",
-      "2016-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年10月度売上高速報（前期対比）.pdf",
+      "2016-11-01"
      ],
      "2016-09": [
       100.4,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2016年9月度%20売上高速報（前期対比）.pdf",
-      "2016-10-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年10月度売上高速報（前期対比）.pdf",
+      "2016-11-01"
      ],
      "2016-10": [
       100.3,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2017年1月度%20売上高速報（前期対比）.pdf",
-      "2017-02-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年10月度売上高速報（前期対比）.pdf",
+      "2016-11-01"
      ],
      "2016-11": [
       98.6,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2017年1月度%20売上高速報（前期対比）.pdf",
-      "2017-02-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年11月度売上高速報（前期対比）.pdf",
+      "2016-12-01"
      ],
      "2016-12": [
       101.6,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2017年1月度%20売上高速報（前期対比）.pdf",
-      "2017-02-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年12月度売上高速報（前期対比）.pdf",
+      "2017-01-01"
      ],
      "2017-01": [
       101.9,
@@ -74509,52 +74509,52 @@
      ],
      "2015-05": [
       105.0,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年8月度%20売上高速報（前期対比）.pdf",
-      "2015-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-06": [
       103.3,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年8月度%20売上高速報（前期対比）.pdf",
-      "2015-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-07": [
       106.1,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年8月度%20売上高速報（前期対比）.pdf",
-      "2015-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-08": [
       101.9,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年8月度%20売上高速報（前期対比）.pdf",
-      "2015-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-09": [
       103.8,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年9月度%20売上高速報（前期対比）.pdf",
-      "2015-10-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-10": [
       106.7,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年10月度%20売上高速報（前期対比）.pdf",
-      "2015-11-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-11": [
       99.3,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年11月度%20売上高速報（前期対比）.pdf",
-      "2015-12-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-12": [
       101.2,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年12月度%20売上高速報（前期対比）.pdf",
-      "2016-01-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2016-01": [
       99.7,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2016年1月度%20売上高速報（前期対比）.pdf",
-      "2016-02-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2016-02": [
       94.4,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2016年2月度%20売上高速報（前期対比）.pdf",
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
       "2016-03-01"
      ],
      "2016-03": [
@@ -74569,8 +74569,8 @@
      ],
      "2026-10": [
       106.9,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/11/2026年10月度売上高速報（前期対比）.pdf",
-      "2026-11-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2026-11": [
       104.2,
@@ -74581,28 +74581,28 @@
     "客数#2": {
      "2026-05": [
       105.6,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/07/2026年6月度売上高速報（前期対比）.pdf",
-      "2026-07-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2026-06": [
       95.4,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/07/2026年6月度売上高速報（前期対比）.pdf",
-      "2026-07-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2026-07": [
       102.8,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/08/2026年7月度売上高速報（前期対比）.pdf",
-      "2026-08-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2026-08": [
       99.1,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/09/2026年8月度売上高速報（前期対比）.pdf",
-      "2026-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2026-09": [
       98.4,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/10/2026年9月度売上高速報（前期対比）.pdf",
-      "2026-10-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2025-05": [
       104.3,
@@ -74956,43 +74956,43 @@
      ],
      "2016-05": [
       98.5,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2016年8月度%20売上高速報（前期対比）.pdf",
-      "2016-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年10月度売上高速報（前期対比）.pdf",
+      "2016-11-01"
      ],
      "2016-06": [
       100.9,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2016年8月度%20売上高速報（前期対比）.pdf",
-      "2016-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年10月度売上高速報（前期対比）.pdf",
+      "2016-11-01"
      ],
      "2016-07": [
       102.1,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2016年8月度%20売上高速報（前期対比）.pdf",
-      "2016-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年10月度売上高速報（前期対比）.pdf",
+      "2016-11-01"
      ],
      "2016-08": [
       98.4,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2016年8月度%20売上高速報（前期対比）.pdf",
-      "2016-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年10月度売上高速報（前期対比）.pdf",
+      "2016-11-01"
      ],
      "2016-09": [
       103.0,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2016年9月度%20売上高速報（前期対比）.pdf",
-      "2016-10-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年10月度売上高速報（前期対比）.pdf",
+      "2016-11-01"
      ],
      "2016-10": [
       102.4,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2017年1月度%20売上高速報（前期対比）.pdf",
-      "2017-02-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年10月度売上高速報（前期対比）.pdf",
+      "2016-11-01"
      ],
      "2016-11": [
       100.6,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2017年1月度%20売上高速報（前期対比）.pdf",
-      "2017-02-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年11月度売上高速報（前期対比）.pdf",
+      "2016-12-01"
      ],
      "2016-12": [
       102.3,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2017年1月度%20売上高速報（前期対比）.pdf",
-      "2017-02-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年12月度売上高速報（前期対比）.pdf",
+      "2017-01-01"
      ],
      "2017-01": [
       102.8,
@@ -75016,52 +75016,52 @@
      ],
      "2015-05": [
       102.4,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年8月度%20売上高速報（前期対比）.pdf",
-      "2015-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-06": [
       100.4,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年8月度%20売上高速報（前期対比）.pdf",
-      "2015-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-07": [
       101.3,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年8月度%20売上高速報（前期対比）.pdf",
-      "2015-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-08": [
       100.1,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年8月度%20売上高速報（前期対比）.pdf",
-      "2015-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-09": [
       101.5,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年9月度%20売上高速報（前期対比）.pdf",
-      "2015-10-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-10": [
       103.9,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年10月度%20売上高速報（前期対比）.pdf",
-      "2015-11-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-11": [
       98.0,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年11月度%20売上高速報（前期対比）.pdf",
-      "2015-12-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-12": [
       99.6,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年12月度%20売上高速報（前期対比）.pdf",
-      "2016-01-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2016-01": [
       98.5,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2016年1月度%20売上高速報（前期対比）.pdf",
-      "2016-02-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2016-02": [
       94.2,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2016年2月度%20売上高速報（前期対比）.pdf",
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
       "2016-03-01"
      ],
      "2016-03": [
@@ -75076,8 +75076,8 @@
      ],
      "2026-10": [
       101.3,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/11/2026年10月度売上高速報（前期対比）.pdf",
-      "2026-11-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2026-11": [
       100.1,
@@ -75088,28 +75088,28 @@
     "客単価#2": {
      "2026-05": [
       103.8,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/08/2026年7月度売上高速報（前期対比）.pdf",
-      "2026-08-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2026-06": [
       104.0,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/08/2026年7月度売上高速報（前期対比）.pdf",
-      "2026-08-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2026-07": [
       104.5,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/08/2026年7月度売上高速報（前期対比）.pdf",
-      "2026-08-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2026-08": [
       104.2,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/09/2026年8月度売上高速報（前期対比）.pdf",
-      "2026-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2026-09": [
       104.7,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/10/2026年9月度売上高速報（前期対比）.pdf",
-      "2026-10-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2025-05": [
       103.1,
@@ -75528,43 +75528,43 @@
      ],
      "2016-05": [
       98.7,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2016年8月度%20売上高速報（前期対比）.pdf",
-      "2016-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年10月度売上高速報（前期対比）.pdf",
+      "2016-11-01"
      ],
      "2016-06": [
       97.7,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2016年8月度%20売上高速報（前期対比）.pdf",
-      "2016-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年10月度売上高速報（前期対比）.pdf",
+      "2016-11-01"
      ],
      "2016-07": [
       98.3,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2016年8月度%20売上高速報（前期対比）.pdf",
-      "2016-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年10月度売上高速報（前期対比）.pdf",
+      "2016-11-01"
      ],
      "2016-08": [
       97.2,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2016年8月度%20売上高速報（前期対比）.pdf",
-      "2016-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年10月度売上高速報（前期対比）.pdf",
+      "2016-11-01"
      ],
      "2016-09": [
       97.5,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2016年9月度%20売上高速報（前期対比）.pdf",
-      "2016-10-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年10月度売上高速報（前期対比）.pdf",
+      "2016-11-01"
      ],
      "2016-10": [
       98.0,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2017年1月度%20売上高速報（前期対比）.pdf",
-      "2017-02-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年10月度売上高速報（前期対比）.pdf",
+      "2016-11-01"
      ],
      "2016-11": [
       97.6,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2017年1月度%20売上高速報（前期対比）.pdf",
-      "2017-02-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年11月度売上高速報（前期対比）.pdf",
+      "2016-12-01"
      ],
      "2016-12": [
       98.9,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2017年1月度%20売上高速報（前期対比）.pdf",
-      "2017-02-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年12月度売上高速報（前期対比）.pdf",
+      "2017-01-01"
      ],
      "2017-01": [
       99.0,
@@ -75588,52 +75588,52 @@
      ],
      "2015-05": [
       102.5,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年8月度%20売上高速報（前期対比）.pdf",
-      "2015-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-06": [
       102.8,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年8月度%20売上高速報（前期対比）.pdf",
-      "2015-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-07": [
       104.4,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年8月度%20売上高速報（前期対比）.pdf",
-      "2015-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-08": [
       101.9,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年8月度%20売上高速報（前期対比）.pdf",
-      "2015-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-09": [
       102.2,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年9月度%20売上高速報（前期対比）.pdf",
-      "2015-10-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-10": [
       102.6,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年10月度%20売上高速報（前期対比）.pdf",
-      "2015-11-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-11": [
       101.3,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年11月度%20売上高速報（前期対比）.pdf",
-      "2015-12-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2015-12": [
       101.7,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2015年12月度%20売上高速報（前期対比）.pdf",
-      "2016-01-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2016-01": [
       101.3,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2016年1月度%20売上高速報（前期対比）.pdf",
-      "2016-02-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
+      "2016-03-01"
      ],
      "2016-02": [
       100.6,
-      "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2016年2月度%20売上高速報（前期対比）.pdf",
+      "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf",
       "2016-03-01"
      ],
      "2016-03": [
@@ -75648,8 +75648,8 @@
      ],
      "2026-10": [
       105.5,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/11/2026年10月度売上高速報（前期対比）.pdf",
-      "2026-11-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2026-11": [
       104.3,
@@ -75660,28 +75660,28 @@
     "総店舗数": {
      "2026-05": [
       109.0,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/07/2026年6月度売上高速報（前期対比）.pdf",
-      "2026-07-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2026-06": [
       109.0,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/07/2026年6月度売上高速報（前期対比）.pdf",
-      "2026-07-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2026-07": [
       109.0,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/08/2026年7月度売上高速報（前期対比）.pdf",
-      "2026-08-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2026-08": [
       109.0,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/09/2026年8月度売上高速報（前期対比）.pdf",
-      "2026-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2026-09": [
       109.0,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/10/2026年9月度売上高速報（前期対比）.pdf",
-      "2026-10-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2025-05": [
       110.0,
@@ -75745,8 +75745,8 @@
      ],
      "2026-10": [
       109.0,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/11/2026年10月度売上高速報（前期対比）.pdf",
-      "2026-11-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2026-11": [
       109.0,
@@ -75757,28 +75757,28 @@
     "既存店舗数": {
      "2026-05": [
       106.0,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/07/2026年6月度売上高速報（前期対比）.pdf",
-      "2026-07-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2026-06": [
       106.0,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/07/2026年6月度売上高速報（前期対比）.pdf",
-      "2026-07-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2026-07": [
       107.0,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/08/2026年7月度売上高速報（前期対比）.pdf",
-      "2026-08-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2026-08": [
       107.0,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/09/2026年8月度売上高速報（前期対比）.pdf",
-      "2026-09-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2026-09": [
       107.0,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/10/2026年9月度売上高速報（前期対比）.pdf",
-      "2026-10-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2025-05": [
       107.0,
@@ -75842,8 +75842,8 @@
      ],
      "2026-10": [
       107.0,
-      "https://www.towafood-net.co.jp/wp-content/uploads/2026/11/2026年10月度売上高速報（前期対比）.pdf",
-      "2026-11-01"
+      "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf",
+      "2026-12-01"
      ],
      "2026-11": [
       107.0,
@@ -78584,7 +78584,7 @@
    "name": "トライアルホールディングス",
    "page": "https://www.trial-holdings.inc/news/release/3346/",
    "months": {},
-   "ts": "2026-12-09T23:48:55+00:00",
+   "ts": "2026-12-10T00:39:47+00:00",
    "pdf_ts": "2026-11-04T01:34:23+00:00",
    "pdf": {
     "2026-07": {
@@ -78848,8 +78848,8 @@
    "name": "パルグループＨＤ",
    "page": "https://www.palgroup.holdings",
    "months": {},
-   "ts": "2026-12-09T23:48:55+00:00",
-   "pdf_ts": "2026-12-09T00:16:39+00:00",
+   "ts": "2026-12-10T00:39:47+00:00",
+   "pdf_ts": "2026-12-10T00:39:47+00:00",
    "pdf": {
     "2026-02": {
      "doc": "https://www.palgroup.holdings/wp/wp-content/uploads/2026/10/5b6c0842f4d058e04740f702a20904d5.pdf",
@@ -80595,7 +80595,7 @@
      "doc": "https://www.yoshinoya-holdings.com/ir/report/yoshinoya/"
     }
    },
-   "ts": "2026-12-09T23:48:55+00:00"
+   "ts": "2026-12-10T00:39:47+00:00"
   },
   "3050": {
    "name": "ＤＣＭ",
@@ -80638,7 +80638,7 @@
      "doc": "https://www.dcm-hldgs.co.jp/grp/ir/performance/monthly-report.html"
     }
    },
-   "ts": "2026-12-09T23:48:55+00:00",
+   "ts": "2026-12-10T00:39:47+00:00",
    "updated": "2026-12-08"
   },
   "9956": {
@@ -84878,7 +84878,7 @@
      "doc": "https://japanir.jp/wp-content/uploads/2026/10/8267-20261013-05.pdf"
     }
    },
-   "ts": "2026-12-09T23:48:55+00:00"
+   "ts": "2026-12-10T00:39:47+00:00"
   },
   "4666": {
    "name": "パーク２４",
@@ -86437,7 +86437,7 @@
      "doc": "https://kabubiz.com/getuji/getuji_stock.php?c=7630"
     }
    },
-   "ts": "2026-12-09T23:48:55+00:00"
+   "ts": "2026-12-10T00:39:47+00:00"
   },
   "2502": {
    "name": "アサヒグループ",
@@ -86448,7 +86448,7 @@
      "doc": "https://www.asahigroup-holdings.com/pdf/en/ir/financial_data/monthly_data/2026/09.pdf"
     }
    },
-   "ts": "2026-12-09T23:48:55+00:00",
+   "ts": "2026-12-10T00:39:47+00:00",
    "pdf_ts": "2026-12-09T03:09:14+00:00"
   },
   "2678": {
@@ -87523,8 +87523,8 @@
      "doc": "https://www.baroque-global.com/jp/notice/download/428/7583"
     }
    },
-   "ts": "2026-12-09T23:33:19+00:00",
-   "pdf_ts": "2026-12-09T00:50:31+00:00",
+   "ts": "2026-12-10T00:39:47+00:00",
+   "pdf_ts": "2026-12-10T00:39:47+00:00",
    "pdf": {
     "2026-03": {
      "doc": "https://www.baroque-global.com/jp/notice/download/428/7650",
@@ -89465,8 +89465,8 @@
      "doc": "https://tdnet-pdf.kabutan.jp/20260603/140120260603561631.pdf"
     }
    },
-   "ts": "2026-12-09T23:33:19+00:00",
-   "pdf_ts": "2026-12-09T00:50:31+00:00",
+   "ts": "2026-12-10T00:39:47+00:00",
+   "pdf_ts": "2026-12-10T00:39:47+00:00",
    "pdf": {
     "2025-04": {
      "doc": "https://www.anrakutei.co.jp/ir/2026/20260522_01.pdf",
@@ -110765,8 +110765,8 @@
      "doc": "https://www.lifecorp.jp/company/ir/financial/monthly/"
     }
    },
-   "ts": "2026-12-09T23:48:55+00:00",
-   "pdf_ts": "2026-12-09T01:24:57+00:00",
+   "ts": "2026-12-10T00:39:47+00:00",
+   "pdf_ts": "2026-12-10T00:39:47+00:00",
    "pdf": {
     "2024-08": {
      "doc": "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
@@ -110789,136 +110789,136 @@
      "2024-08": [
       105.3,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2025-08": [
       104.3,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-08": [
       102.2,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ]
     },
     "客数": {
      "2024-08": [
       103.7,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2025-08": [
       103.0,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-08": [
       101.1,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ]
     },
     "客単価": {
      "2024-08": [
       101.6,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2025-08": [
       101.3,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-08": [
       101.1,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ]
     },
     "買上点数": {
      "2024-08": [
       98.8,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2025-08": [
       99.1,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-08": [
       97.2,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ]
     },
     "点単価": {
      "2024-08": [
       102.8,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2025-08": [
       104.7,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-08": [
       102.0,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ]
     },
     "惣菜": {
      "2024-08": [
       54.6,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2025-08": [
       54.6,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-08": [
       54.7,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ]
     },
     "自己資本比率": {
      "2024-08": [
       45.3,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2025-08": [
       42.6,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-08": [
       50.1,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ]
     },
     "自己資本比率#2": {
      "2024-08": [
       43.9,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2025-08": [
       41.4,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ],
      "2026-08": [
       48.2,
       "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf",
-      "2026-12-09"
+      "2026-12-10"
      ]
     }
    }
@@ -110972,8 +110972,8 @@
      "doc": "https://www.ainj.co.jp/corporate/assets/upload/news/monthly_report_202608_English_Consolidated.pdf"
     }
    },
-   "ts": "2026-12-09T23:48:55+00:00",
-   "pdf_ts": "2026-12-09T00:16:39+00:00"
+   "ts": "2026-12-10T00:39:47+00:00",
+   "pdf_ts": "2026-12-10T00:39:47+00:00"
   },
   "7585": {
    "name": "かんなん丸",
@@ -111188,7 +111188,7 @@
      "doc": "https://www.matsui.co.jp/company/ir/xls/disclose_data.xls?202610"
     }
    },
-   "ts": "2026-12-09T23:48:55+00:00",
+   "ts": "2026-12-10T00:39:47+00:00",
    "pdf_ts": "2026-12-09T00:16:39+00:00"
   },
   "7550": {
@@ -111356,7 +111356,7 @@
      "doc": "https://www.zensho.co.jp/jp/ir/finance/monthly/sukiya/"
     }
    },
-   "ts": "2026-12-09T23:48:55+00:00",
+   "ts": "2026-12-10T00:39:47+00:00",
    "updated": "2026-12-03"
   },
   "3608": {
@@ -112220,7 +112220,7 @@
      "doc": "https://kusuri-aoki-hd.co.jp/ir/finance/monthry/"
     }
    },
-   "ts": "2026-12-09T23:48:55+00:00"
+   "ts": "2026-12-10T00:39:47+00:00"
   },
   "3543": {
    "name": "コメダＨＤ",
@@ -112286,7 +112286,7 @@
      "doc": "https://www.kobebussan.co.jp/ir/monthly.php"
     }
    },
-   "ts": "2026-12-09T23:48:55+00:00"
+   "ts": "2026-12-10T00:39:47+00:00"
   },
   "262A": {
    "name": "インターメスティック",
@@ -114094,7 +114094,7 @@
      "doc": "https://www.release.tdnet.info/inbs/140120261007547012.pdf"
     }
    },
-   "ts": "2026-12-09T23:33:19+00:00"
+   "ts": "2026-12-10T00:39:47+00:00"
   },
   "3058": {
    "name": "三洋堂ホールディングス",
@@ -114250,7 +114250,7 @@
      "doc": "https://www.release.tdnet.info/inbs/140120260914535500.pdf"
     }
    },
-   "ts": "2026-12-09T23:48:55+00:00"
+   "ts": "2026-12-10T00:39:47+00:00"
   },
   "6036": {
    "name": "ＫｅｅＰｅｒ技研",
@@ -116480,8 +116480,8 @@
      "doc": "https://www.invincible-inv.co.jp/news/upd/140120260925540060.pdf"
     }
    },
-   "ts": "2026-12-09T23:48:55+00:00",
-   "pdf_ts": "2026-12-09T01:24:57+00:00"
+   "ts": "2026-12-10T00:39:47+00:00",
+   "pdf_ts": "2026-12-10T00:39:47+00:00"
   },
   "2294": {
    "name": "柿安本店",
@@ -116511,7 +116511,7 @@
      "doc": "https://ssl4.eir-parts.net/doc/2593/ir_material_for_fiscal_ym4/211815/00.pdf"
     }
    },
-   "ts": "2026-12-09T23:48:55+00:00"
+   "ts": "2026-12-10T00:39:47+00:00"
   },
   "2654": {
    "name": "アスモ",
@@ -121468,7 +121468,7 @@
      "doc": "https://www.wacoalholdings.jp/ir/monthlydata/"
     }
    },
-   "ts": "2026-12-09T23:48:55+00:00",
+   "ts": "2026-12-10T00:39:47+00:00",
    "pdf_ts": "2026-12-09T00:16:39+00:00",
    "series": {
     "（株）ワコール": {
@@ -129050,7 +129050,7 @@
      "doc": "https://www.jhrth.co.jp/ja/portfolio/review.html"
     }
    },
-   "ts": "2026-12-09T23:48:55+00:00",
+   "ts": "2026-12-10T00:39:47+00:00",
    "pdf_ts": "2026-12-09T01:24:57+00:00",
    "series": {
     "データカバー率%": {
@@ -130119,7 +130119,7 @@
      "doc": "https://ircms.irstreet.com/contents/data_file.php?template=2063&brand=257&data=501774&filename=pdf_file.pdf"
     }
    },
-   "ts": "2026-12-09T23:48:55+00:00"
+   "ts": "2026-12-10T00:39:47+00:00"
   },
   "3093": {
    "name": "トレファク",
@@ -141062,7 +141062,7 @@
      "doc": "https://ssl4.eir-parts.net/doc/3544/ir_material_for_fiscal_ym/213475/00.pdf"
     }
    },
-   "ts": "2026-12-09T23:33:19+00:00"
+   "ts": "2026-12-10T00:39:47+00:00"
   },
   "4680": {
    "name": "ラウンドワン",
@@ -141093,7 +141093,7 @@
      "doc": "https://www.round1-group.co.jp/docs/pdf/2026/20261008_uriage_eng.pdf"
     }
    },
-   "ts": "2026-12-09T23:48:55+00:00"
+   "ts": "2026-12-10T00:39:47+00:00"
   },
   "7522": {
    "name": "ワタミ",
@@ -145368,8 +145368,8 @@
      "doc": "https://www.komeri.bit.or.jp/ir/monthlytrend/"
     }
    },
-   "ts": "2026-12-09T23:48:55+00:00",
-   "pdf_ts": "2026-12-09T00:16:39+00:00",
+   "ts": "2026-12-10T00:39:47+00:00",
+   "pdf_ts": "2026-12-10T00:39:47+00:00",
    "pdf": {
     "2026-04": {
      "doc": "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202606.pdf",
@@ -147432,7 +147432,7 @@
      "doc": "https://www.kyoritsugroup.co.jp/Portals/0/pdf/ir/library/2026_8_monthly-report_jp.pdf"
     }
    },
-   "ts": "2026-12-09T23:48:55+00:00"
+   "ts": "2026-12-10T00:39:47+00:00"
   },
   "9993": {
    "name": "ヤマザワ",
@@ -150949,7 +150949,7 @@
  "note": "회사가 제 사이트에 올린 월차 표에서 읽는다. 값은 전년동월비(%)뿐이고 금액은 없다. 회계연도가 적힌 표는 그 해로 읽으므로 옛 회계연도 표를 함께 싣는 회사는 이력이 길다.",
  "companies": 184,
  "months": 3709,
- "ts": "2026-12-10T00:32:50+00:00",
+ "ts": "2026-12-10T00:49:48+00:00",
  "done": [
   "https://amiyakitei.co.jp/prd/wordpress/wp-content/uploads/2025/04/●連結開示-202503.pdf",
   "https://amiyakitei.co.jp/prd/wordpress/wp-content/uploads/2026/04/monthly_newsflash1097.pdf",
@@ -167603,119 +167603,119 @@
   },
   "https://www.anrakutei.co.jp/ir/2009/20090514.pdf": {
    "reason": "표없음",
-   "day": "2026-12-07"
+   "day": "2026-12-10"
   },
   "https://www.anrakutei.co.jp/ir/2008/20080208.pdf": {
    "reason": "표없음",
-   "day": "2026-12-07"
+   "day": "2026-12-10"
   },
   "https://www.anrakutei.co.jp/ir/2007/20070813b.pdf": {
    "reason": "표없음",
-   "day": "2026-12-07"
+   "day": "2026-12-10"
   },
   "https://www.anrakutei.co.jp/ir/2007/20070209b.pdf": {
    "reason": "표없음",
-   "day": "2026-12-07"
+   "day": "2026-12-10"
   },
   "https://www.anrakutei.co.jp/ir/2006/20061215d.pdf": {
    "reason": "표없음",
-   "day": "2026-12-07"
+   "day": "2026-12-10"
   },
   "https://www.anrakutei.co.jp/ir/2006/20061215b.pdf": {
    "reason": "표없음",
-   "day": "2026-12-07"
+   "day": "2026-12-10"
   },
   "https://www.anrakutei.co.jp/ir/2006/20061124a.pdf": {
    "reason": "표없음",
-   "day": "2026-12-07"
+   "day": "2026-12-10"
   },
   "https://www.anrakutei.co.jp/ir/2006/20061117a.pdf": {
    "reason": "표없음",
-   "day": "2026-12-07"
+   "day": "2026-12-10"
   },
   "https://www.anrakutei.co.jp/ir/2006/20060731.pdf": {
    "reason": "표없음",
-   "day": "2026-12-07"
+   "day": "2026-12-10"
   },
   "https://www.anrakutei.co.jp/ir/2006/20060526_2.pdf": {
    "reason": "표없음",
-   "day": "2026-12-07"
+   "day": "2026-12-10"
   },
   "https://www.anrakutei.co.jp/ir/2006/20060210_1.pdf": {
    "reason": "표없음",
-   "day": "2026-12-07"
+   "day": "2026-12-10"
   },
   "https://www.anrakutei.co.jp/ir/20051125/20051125_1.pdf": {
    "reason": "표없음",
-   "day": "2026-12-07"
+   "day": "2026-12-10"
   },
   "https://www.anrakutei.co.jp/ir/20050729/20050729.pdf": {
    "reason": "표없음",
-   "day": "2026-12-07"
+   "day": "2026-12-10"
   },
   "https://www.anrakutei.co.jp/ir/20050520/20050520_1.pdf": {
    "reason": "표없음",
-   "day": "2026-12-07"
+   "day": "2026-12-10"
   },
   "https://www.anrakutei.co.jp/ir/20050128/20050128_1.pdf": {
    "reason": "표없음",
-   "day": "2026-12-07"
+   "day": "2026-12-10"
   },
   "https://www.anrakutei.co.jp/ir/20041126/20041126_1.pdf": {
    "reason": "표없음",
-   "day": "2026-12-07"
+   "day": "2026-12-10"
   },
   "https://www.anrakutei.co.jp/ir/20040723/20040723.pdf": {
    "reason": "표없음",
-   "day": "2026-12-07"
+   "day": "2026-12-10"
   },
   "https://www.anrakutei.co.jp/ir/20040521/20040521_2.pdf": {
    "reason": "표없음",
-   "day": "2026-12-07"
+   "day": "2026-12-10"
   },
   "https://www.anrakutei.co.jp/ir/20040131/20040131.pdf": {
    "reason": "표없음",
-   "day": "2026-12-07"
+   "day": "2026-12-10"
   },
   "https://www.anrakutei.co.jp/ir/20031122/20031121a.pdf": {
    "reason": "표없음",
-   "day": "2026-12-07"
+   "day": "2026-12-10"
   },
   "https://www.anrakutei.co.jp/ir/20030726/20030726.pdf": {
    "reason": "표없음",
-   "day": "2026-12-07"
+   "day": "2026-12-10"
   },
   "https://www.anrakutei.co.jp/ir/20030524/20030524b.pdf": {
    "reason": "표없음",
-   "day": "2026-12-07"
+   "day": "2026-12-10"
   },
   "https://www.anrakutei.co.jp/ir/20021122/14-9kobetsu.pdf": {
    "reason": "표없음",
-   "day": "2026-12-07"
+   "day": "2026-12-10"
   },
   "https://www.anrakutei.co.jp/ir/20021015/20021015b.pdf": {
    "reason": "표없음",
-   "day": "2026-12-07"
+   "day": "2026-12-10"
   },
   "https://www.anrakutei.co.jp/ir/20020524/20020524d.pdf": {
    "reason": "표없음",
-   "day": "2026-12-07"
+   "day": "2026-12-10"
   },
   "https://www.anrakutei.co.jp/ir/1123/20011123_kobetsu.pdf": {
    "reason": "표없음",
-   "day": "2026-12-07"
+   "day": "2026-12-10"
   },
   "https://www.anrakutei.co.jp/ir/pdf/05_24_kobetsu.pdf": {
    "reason": "표없음",
-   "day": "2026-12-07"
+   "day": "2026-12-10"
   },
   "https://www.anrakutei.co.jp/ir/pdf/koteishisan.pdf": {
    "reason": "표없음",
-   "day": "2026-12-07"
+   "day": "2026-12-10"
   },
   "https://www.anrakutei.co.jp/ir/pdf/kinen.pdf": {
    "reason": "표없음",
-   "day": "2026-12-07"
+   "day": "2026-12-10"
   },
   "https://www.towafood-net.co.jp/pdf/monthly_report/2021_4/2021年4月度 売上高速報（前期対比）.pdf": {
    "reason": "표없음",
@@ -167899,15 +167899,15 @@
   },
   "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年12月度売上高速報（前期対比）.pdf": {
    "reason": "표없음",
-   "day": "2026-12-07"
+   "day": "2026-12-10"
   },
   "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年11月度売上高速報（前期対比）.pdf": {
    "reason": "표없음",
-   "day": "2026-12-07"
+   "day": "2026-12-10"
   },
   "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/2016年10月度売上高速報（前期対比）.pdf": {
    "reason": "표없음",
-   "day": "2026-12-07"
+   "day": "2026-12-10"
   },
   "https://www.towafood-net.co.jp/pdf/monthly_report/2017_4/2016年9月度 売上高速報（前期対比）.pdf": {
    "reason": "표없음",
@@ -167927,7 +167927,7 @@
   },
   "https://www.towafood-net.co.jp/wp-content/uploads/2023/03/（訂正）2016年2月度-売上高速報（前期対比）.pdf": {
    "reason": "표없음",
-   "day": "2026-12-07"
+   "day": "2026-12-10"
   },
   "https://www.towafood-net.co.jp/pdf/monthly_report/2016_4/2016年2月度 売上高速報（前期対比）.pdf": {
    "reason": "표없음",
@@ -168187,7 +168187,7 @@
   },
   "https://www.pietro.co.jp/assets/upload/newsrelease/newsrelease_20261103.pdf": {
    "reason": "표없음",
-   "day": "2026-12-07"
+   "day": "2026-12-10"
   },
   "https://www.fgarden.co.jp/common/sysfile/irs/ID00000168binary1.pdf?1793807338": {
    "reason": "표없음",
@@ -172623,7 +172623,7 @@
   },
   "https://www.pietro.co.jp/assets/upload/news/20261113_IR_kessan_03.pdf": {
    "reason": "표없음",
-   "day": "2026-12-07"
+   "day": "2026-12-10"
   },
   "https://www.fgarden.co.jp/common/sysfile/irs/ID00000171binary1.pdf?1794558162": {
    "reason": "표없음",
@@ -173923,7 +173923,7 @@
   },
   "https://www.ainj.co.jp/corporate/assets/upload/news/monthly_report_202610_English_Consolidated.pdf": {
    "reason": "표없음",
-   "day": "2026-12-07"
+   "day": "2026-12-10"
   },
   "https://www.fgarden.co.jp/common/sysfile/irs/ID00000171binary1.pdf?1794812018": {
    "reason": "표없음",
@@ -174979,7 +174979,7 @@
   },
   "https://www.pietro.co.jp/assets/upload/newsrelease/newsrelease_20261118.pdf": {
    "reason": "표없음",
-   "day": "2026-12-07"
+   "day": "2026-12-10"
   },
   "https://www.fgarden.co.jp/common/sysfile/irs/ID00000171binary1.pdf?1794970952": {
    "reason": "표없음",
@@ -177839,7 +177839,7 @@
   },
   "https://www.pietro.co.jp/assets/upload/news/20261125_IR.pdf": {
    "reason": "표없음",
-   "day": "2026-12-07"
+   "day": "2026-12-10"
   },
   "https://www.fgarden.co.jp/common/sysfile/irs/ID00000171binary1.pdf?1795573975": {
    "reason": "표없음",
@@ -177891,7 +177891,7 @@
   },
   "https://www.pietro.co.jp/assets/upload/newsrelease/newsrelease_20261125.pdf": {
    "reason": "표없음",
-   "day": "2026-12-07"
+   "day": "2026-12-10"
   },
   "https://www.fgarden.co.jp/common/sysfile/irs/ID00000171binary1.pdf?1795585816": {
    "reason": "표없음",
@@ -177919,7 +177919,7 @@
   },
   "https://www.invincible-inv.co.jp/news/upd/140120261125585601.pdf": {
    "reason": "표없음",
-   "day": "2026-12-07"
+   "day": "2026-12-10"
   },
   "https://www.wacoalholdings.jp/ir/files/monthlydataxlsx_2026_16.pdf": {
    "reason": "표없음",
@@ -180507,7 +180507,7 @@
   },
   "https://www.towafood-net.co.jp/wp-content/uploads/2026/12/2026年11月度売上高速報（前期対比）.pdf": {
    "reason": "표없음",
-   "day": "2026-12-07"
+   "day": "2026-12-10"
   },
   "https://www.fgarden.co.jp/common/sysfile/irs/ID00000171binary1.pdf?1796092128": {
    "reason": "표없음",
@@ -184892,23 +184892,23 @@
  },
  "cursor": 56,
  "attempts": {
-  "9020": "2026-12-09T23:48:55+00:00",
-  "7453": "2026-12-09T23:48:55+00:00",
+  "9020": "2026-12-10T00:39:47+00:00",
+  "7453": "2026-12-10T00:39:47+00:00",
   "8237": "2026-12-09T22:42:52+00:00",
   "1379": "2026-12-10T00:22:49+00:00",
   "2752": "2026-12-10T00:05:52+00:00",
   "9251": "2026-12-10T00:22:49+00:00",
   "2735": "2026-12-10T00:05:52+00:00",
   "3069": "2026-12-09T22:42:52+00:00",
-  "8165": "2026-12-09T23:48:55+00:00",
+  "8165": "2026-12-10T00:39:47+00:00",
   "8798": "2026-12-09T22:42:52+00:00",
-  "9983": "2026-12-09T23:48:55+00:00",
-  "3382": "2026-12-09T23:48:55+00:00",
-  "8267": "2026-12-09T23:48:55+00:00",
-  "2502": "2026-12-09T23:48:55+00:00",
-  "7532": "2026-12-09T23:48:55+00:00",
-  "7550": "2026-12-09T23:48:55+00:00",
-  "9843": "2026-12-09T23:48:55+00:00",
+  "9983": "2026-12-10T00:39:47+00:00",
+  "3382": "2026-12-10T00:39:47+00:00",
+  "8267": "2026-12-10T00:39:47+00:00",
+  "2502": "2026-12-10T00:39:47+00:00",
+  "7532": "2026-12-10T00:39:47+00:00",
+  "7550": "2026-12-10T00:39:47+00:00",
+  "9843": "2026-12-10T00:39:47+00:00",
   "9021": "2026-12-10T00:05:52+00:00",
   "3563": "2026-12-10T00:05:52+00:00",
   "3099": "2026-12-10T00:05:52+00:00",
@@ -184916,11 +184916,11 @@
   "3197": "2026-12-10T00:05:52+00:00",
   "2670": "2026-12-10T00:05:52+00:00",
   "3086": "2026-12-10T00:05:52+00:00",
-  "3038": "2026-12-09T23:48:55+00:00",
+  "3038": "2026-12-10T00:39:47+00:00",
   "8233": "2026-12-10T00:05:52+00:00",
-  "9007": "2026-12-09T23:48:55+00:00",
-  "9142": "2026-12-09T23:48:55+00:00",
-  "9831": "2026-12-09T23:48:55+00:00",
+  "9007": "2026-12-10T00:39:47+00:00",
+  "9142": "2026-12-10T00:39:47+00:00",
+  "9831": "2026-12-10T00:39:47+00:00",
   "3189": "2026-12-09T00:00:51+00:00",
   "4015": "2026-12-09T00:00:51+00:00",
   "6059": "2026-12-09T00:00:51+00:00",
@@ -184954,39 +184954,39 @@
   "3287": "2026-12-09T00:00:51+00:00",
   "3064": "2026-12-09T00:00:51+00:00",
   "2702": "2026-12-10T00:05:52+00:00",
-  "8985": "2026-12-09T23:48:55+00:00",
+  "8985": "2026-12-10T00:39:47+00:00",
   "7649": "2026-12-09T02:35:52+00:00",
-  "8963": "2026-12-09T23:48:55+00:00",
-  "141A": "2026-12-09T23:48:55+00:00",
-  "7564": "2026-12-09T23:48:55+00:00",
-  "9989": "2026-12-09T23:48:55+00:00",
-  "3923": "2026-12-09T23:48:55+00:00",
-  "3549": "2026-12-09T23:48:55+00:00",
-  "3397": "2026-12-09T23:48:55+00:00",
-  "2593": "2026-12-09T23:48:55+00:00",
-  "4680": "2026-12-09T23:48:55+00:00",
-  "8242": "2026-12-09T23:48:55+00:00",
-  "9616": "2026-12-09T23:48:55+00:00",
-  "4666": "2026-12-09T23:48:55+00:00",
-  "8628": "2026-12-09T23:48:55+00:00",
-  "9861": "2026-12-09T23:48:55+00:00",
-  "2730": "2026-12-09T23:48:55+00:00",
-  "2726": "2026-12-09T23:48:55+00:00",
-  "9759": "2026-12-09T23:48:55+00:00",
-  "7616": "2026-12-09T23:48:55+00:00",
-  "3050": "2026-12-09T23:48:55+00:00",
-  "3097": "2026-12-09T23:48:55+00:00",
-  "8194": "2026-12-09T23:48:55+00:00",
-  "3148": "2026-12-09T23:48:55+00:00",
-  "8273": "2026-12-09T23:48:55+00:00",
-  "9627": "2026-12-09T23:48:55+00:00",
-  "9948": "2026-12-09T23:48:55+00:00",
+  "8963": "2026-12-10T00:39:47+00:00",
+  "141A": "2026-12-10T00:39:47+00:00",
+  "7564": "2026-12-10T00:39:47+00:00",
+  "9989": "2026-12-10T00:39:47+00:00",
+  "3923": "2026-12-10T00:39:47+00:00",
+  "3549": "2026-12-10T00:39:47+00:00",
+  "3397": "2026-12-10T00:39:47+00:00",
+  "2593": "2026-12-10T00:39:47+00:00",
+  "4680": "2026-12-10T00:39:47+00:00",
+  "8242": "2026-12-10T00:39:47+00:00",
+  "9616": "2026-12-10T00:39:47+00:00",
+  "4666": "2026-12-10T00:39:47+00:00",
+  "8628": "2026-12-10T00:39:47+00:00",
+  "9861": "2026-12-10T00:39:47+00:00",
+  "2730": "2026-12-10T00:39:47+00:00",
+  "2726": "2026-12-10T00:39:47+00:00",
+  "9759": "2026-12-10T00:39:47+00:00",
+  "7616": "2026-12-10T00:39:47+00:00",
+  "3050": "2026-12-10T00:39:47+00:00",
+  "3097": "2026-12-10T00:39:47+00:00",
+  "8194": "2026-12-10T00:39:47+00:00",
+  "3148": "2026-12-10T00:39:47+00:00",
+  "8273": "2026-12-10T00:39:47+00:00",
+  "9627": "2026-12-10T00:39:47+00:00",
+  "9948": "2026-12-10T00:39:47+00:00",
   "9956": "2026-12-09T23:48:55+00:00",
   "7476": "2026-12-08T04:59:15+00:00",
-  "3591": "2026-12-09T23:48:55+00:00",
-  "8218": "2026-12-09T23:48:55+00:00",
+  "3591": "2026-12-10T00:39:47+00:00",
+  "8218": "2026-12-10T00:39:47+00:00",
   "7685": "2026-12-09T00:00:51+00:00",
-  "7630": "2026-12-09T23:48:55+00:00",
+  "7630": "2026-12-10T00:39:47+00:00",
   "8278": "2026-12-09T23:48:55+00:00",
   "3222": "2026-12-09T23:48:55+00:00",
   "9936": "2026-12-09T23:48:55+00:00",
@@ -185132,7 +185132,7 @@
   "8203": "2026-12-10T00:22:49+00:00",
   "2294": "2026-12-10T00:22:49+00:00",
   "3199": "2026-12-10T00:22:49+00:00",
-  "3548": "2026-12-09T23:33:19+00:00",
+  "3548": "2026-12-10T00:39:47+00:00",
   "7554": "2026-12-09T00:00:51+00:00",
   "7185": "2026-12-09T00:00:51+00:00",
   "9990": "2026-12-10T00:22:49+00:00",
@@ -185142,22 +185142,22 @@
   "7678": "2026-12-09T00:00:51+00:00",
   "3068": "2026-12-10T00:22:49+00:00",
   "7643": "2026-12-10T00:22:49+00:00",
-  "3329": "2026-12-09T23:33:19+00:00",
-  "3544": "2026-12-09T23:33:19+00:00",
+  "3329": "2026-12-10T00:39:47+00:00",
+  "3544": "2026-12-10T00:39:47+00:00",
   "5892": "2026-12-09T23:48:55+00:00",
   "6571": "2026-12-10T00:05:52+00:00",
-  "7562": "2026-12-09T23:33:19+00:00",
+  "7562": "2026-12-10T00:39:47+00:00",
   "3193": "2026-12-10T00:05:52+00:00",
   "6045": "2026-12-09T23:48:55+00:00",
-  "3542": "2026-12-09T23:33:19+00:00",
-  "274A": "2026-12-09T23:33:19+00:00",
+  "3542": "2026-12-10T00:39:47+00:00",
+  "274A": "2026-12-10T00:39:47+00:00",
   "3415": "2026-12-09T00:00:51+00:00",
-  "3053": "2026-12-09T23:33:19+00:00",
+  "3053": "2026-12-10T00:39:47+00:00",
   "7561": "2026-12-09T23:48:55+00:00",
   "7686": "2026-12-09T23:48:55+00:00",
   "3175": "2026-12-09T00:00:51+00:00",
   "9145": "2026-12-09T00:00:51+00:00",
-  "2818": "2026-12-09T23:33:19+00:00",
+  "2818": "2026-12-10T00:39:47+00:00",
   "6073": "2026-12-09T23:48:55+00:00",
   "7646": "2026-12-09T23:48:55+00:00",
   "9993": "2026-12-09T23:48:55+00:00",
@@ -185230,23 +185230,23 @@
   "6072": "2026-12-08T04:59:15+00:00"
  },
  "pdf_turns": {
-  "9020": "2026-12-09T23:48:55+00:00",
-  "7453": "2026-12-09T23:48:55+00:00",
+  "9020": "2026-12-10T00:39:47+00:00",
+  "7453": "2026-12-10T00:39:47+00:00",
   "8237": "2026-12-09T22:42:52+00:00",
   "1379": "2026-12-10T00:22:49+00:00",
   "2752": "2026-12-10T00:05:52+00:00",
   "9251": "2026-12-10T00:22:49+00:00",
   "2735": "2026-12-10T00:05:52+00:00",
   "3069": "2026-12-09T22:42:52+00:00",
-  "8165": "2026-12-09T23:48:55+00:00",
+  "8165": "2026-12-10T00:39:47+00:00",
   "8798": "2026-12-09T22:42:52+00:00",
-  "9983": "2026-12-09T23:48:55+00:00",
-  "3382": "2026-12-09T23:48:55+00:00",
-  "8267": "2026-12-09T23:48:55+00:00",
-  "2502": "2026-12-09T23:48:55+00:00",
-  "7532": "2026-12-09T23:48:55+00:00",
-  "7550": "2026-12-09T23:48:55+00:00",
-  "9843": "2026-12-09T23:48:55+00:00",
+  "9983": "2026-12-10T00:39:47+00:00",
+  "3382": "2026-12-10T00:39:47+00:00",
+  "8267": "2026-12-10T00:39:47+00:00",
+  "2502": "2026-12-10T00:39:47+00:00",
+  "7532": "2026-12-10T00:39:47+00:00",
+  "7550": "2026-12-10T00:39:47+00:00",
+  "9843": "2026-12-10T00:39:47+00:00",
   "9021": "2026-12-10T00:05:52+00:00",
   "3563": "2026-12-10T00:05:52+00:00",
   "3099": "2026-12-10T00:05:52+00:00",
@@ -185254,11 +185254,11 @@
   "3197": "2026-12-10T00:05:52+00:00",
   "2670": "2026-12-10T00:05:52+00:00",
   "3086": "2026-12-10T00:05:52+00:00",
-  "3038": "2026-12-09T23:48:55+00:00",
+  "3038": "2026-12-10T00:39:47+00:00",
   "8233": "2026-12-10T00:05:52+00:00",
-  "9007": "2026-12-09T23:48:55+00:00",
-  "9142": "2026-12-09T23:48:55+00:00",
-  "9831": "2026-12-09T23:48:55+00:00",
+  "9007": "2026-12-10T00:39:47+00:00",
+  "9142": "2026-12-10T00:39:47+00:00",
+  "9831": "2026-12-10T00:39:47+00:00",
   "3189": "2026-12-09T00:00:51+00:00",
   "4015": "2026-12-09T00:00:51+00:00",
   "6059": "2026-12-09T00:00:51+00:00",
@@ -185292,39 +185292,39 @@
   "3287": "2026-12-09T00:00:51+00:00",
   "3064": "2026-12-09T00:00:51+00:00",
   "2702": "2026-12-10T00:05:52+00:00",
-  "8985": "2026-12-09T23:48:55+00:00",
+  "8985": "2026-12-10T00:39:47+00:00",
   "7649": "2026-12-09T02:35:52+00:00",
-  "8963": "2026-12-09T23:48:55+00:00",
-  "141A": "2026-12-09T23:48:55+00:00",
-  "7564": "2026-12-09T23:48:55+00:00",
-  "9989": "2026-12-09T23:48:55+00:00",
-  "3923": "2026-12-09T23:48:55+00:00",
-  "3549": "2026-12-09T23:48:55+00:00",
-  "3397": "2026-12-09T23:48:55+00:00",
-  "2593": "2026-12-09T23:48:55+00:00",
-  "4680": "2026-12-09T23:48:55+00:00",
-  "8242": "2026-12-09T23:48:55+00:00",
-  "9616": "2026-12-09T23:48:55+00:00",
-  "4666": "2026-12-09T23:48:55+00:00",
-  "8628": "2026-12-09T23:48:55+00:00",
-  "9861": "2026-12-09T23:48:55+00:00",
-  "2730": "2026-12-09T23:48:55+00:00",
-  "2726": "2026-12-09T23:48:55+00:00",
-  "9759": "2026-12-09T23:48:55+00:00",
-  "7616": "2026-12-09T23:48:55+00:00",
-  "3050": "2026-12-09T23:48:55+00:00",
-  "3097": "2026-12-09T23:48:55+00:00",
-  "8194": "2026-12-09T23:48:55+00:00",
-  "3148": "2026-12-09T23:48:55+00:00",
-  "8273": "2026-12-09T23:48:55+00:00",
-  "9627": "2026-12-09T23:48:55+00:00",
-  "9948": "2026-12-09T23:48:55+00:00",
+  "8963": "2026-12-10T00:39:47+00:00",
+  "141A": "2026-12-10T00:39:47+00:00",
+  "7564": "2026-12-10T00:39:47+00:00",
+  "9989": "2026-12-10T00:39:47+00:00",
+  "3923": "2026-12-10T00:39:47+00:00",
+  "3549": "2026-12-10T00:39:47+00:00",
+  "3397": "2026-12-10T00:39:47+00:00",
+  "2593": "2026-12-10T00:39:47+00:00",
+  "4680": "2026-12-10T00:39:47+00:00",
+  "8242": "2026-12-10T00:39:47+00:00",
+  "9616": "2026-12-10T00:39:47+00:00",
+  "4666": "2026-12-10T00:39:47+00:00",
+  "8628": "2026-12-10T00:39:47+00:00",
+  "9861": "2026-12-10T00:39:47+00:00",
+  "2730": "2026-12-10T00:39:47+00:00",
+  "2726": "2026-12-10T00:39:47+00:00",
+  "9759": "2026-12-10T00:39:47+00:00",
+  "7616": "2026-12-10T00:39:47+00:00",
+  "3050": "2026-12-10T00:39:47+00:00",
+  "3097": "2026-12-10T00:39:47+00:00",
+  "8194": "2026-12-10T00:39:47+00:00",
+  "3148": "2026-12-10T00:39:47+00:00",
+  "8273": "2026-12-10T00:39:47+00:00",
+  "9627": "2026-12-10T00:39:47+00:00",
+  "9948": "2026-12-10T00:39:47+00:00",
   "9956": "2026-12-09T23:48:55+00:00",
   "7476": "2026-12-08T04:59:15+00:00",
-  "3591": "2026-12-09T23:48:55+00:00",
-  "8218": "2026-12-09T23:48:55+00:00",
+  "3591": "2026-12-10T00:39:47+00:00",
+  "8218": "2026-12-10T00:39:47+00:00",
   "7685": "2026-12-09T00:00:51+00:00",
-  "7630": "2026-12-09T23:48:55+00:00",
+  "7630": "2026-12-10T00:39:47+00:00",
   "8278": "2026-12-09T23:48:55+00:00",
   "3222": "2026-12-09T23:48:55+00:00",
   "9936": "2026-12-09T23:48:55+00:00",
@@ -185470,7 +185470,7 @@
   "8203": "2026-12-10T00:22:49+00:00",
   "2294": "2026-12-10T00:22:49+00:00",
   "3199": "2026-12-10T00:22:49+00:00",
-  "3548": "2026-12-09T23:33:19+00:00",
+  "3548": "2026-12-10T00:39:47+00:00",
   "7554": "2026-12-09T00:00:51+00:00",
   "7185": "2026-12-09T00:00:51+00:00",
   "9990": "2026-12-10T00:22:49+00:00",
@@ -185480,22 +185480,22 @@
   "7678": "2026-12-09T00:00:51+00:00",
   "3068": "2026-12-10T00:22:49+00:00",
   "7643": "2026-12-10T00:22:49+00:00",
-  "3329": "2026-12-09T23:33:19+00:00",
-  "3544": "2026-12-09T23:33:19+00:00",
+  "3329": "2026-12-10T00:39:47+00:00",
+  "3544": "2026-12-10T00:39:47+00:00",
   "5892": "2026-12-09T23:48:55+00:00",
   "6571": "2026-12-10T00:05:52+00:00",
-  "7562": "2026-12-09T23:33:19+00:00",
+  "7562": "2026-12-10T00:39:47+00:00",
   "3193": "2026-12-10T00:05:52+00:00",
   "6045": "2026-12-09T23:48:55+00:00",
-  "3542": "2026-12-09T23:33:19+00:00",
-  "274A": "2026-12-09T23:33:19+00:00",
+  "3542": "2026-12-10T00:39:47+00:00",
+  "274A": "2026-12-10T00:39:47+00:00",
   "3415": "2026-12-09T00:00:51+00:00",
-  "3053": "2026-12-09T23:33:19+00:00",
+  "3053": "2026-12-10T00:39:47+00:00",
   "7561": "2026-12-09T23:48:55+00:00",
   "7686": "2026-12-09T23:48:55+00:00",
   "3175": "2026-12-09T00:00:51+00:00",
   "9145": "2026-12-09T00:00:51+00:00",
-  "2818": "2026-12-09T23:33:19+00:00",
+  "2818": "2026-12-10T00:39:47+00:00",
   "6073": "2026-12-09T23:48:55+00:00",
   "7646": "2026-12-09T23:48:55+00:00",
   "9993": "2026-12-09T23:48:55+00:00",
@@ -185568,9 +185568,9 @@
   "6072": "2026-12-08T04:59:15+00:00"
  },
  "pdf_checked": {
-  "https://www.fastretailing.com/jp/ir/monthly/pdf/MonthlySales_2026.pdf": "2026-12-09",
-  "https://www.fastretailing.com/jp/ir/monthly/pdf/MonthlySales_2025.pdf": "2026-12-09",
-  "https://www.fastretailing.com/jp/ir/monthly/pdf/comment2025_08.pdf": "2026-12-09",
+  "https://www.fastretailing.com/jp/ir/monthly/pdf/MonthlySales_2026.pdf": "2026-12-10",
+  "https://www.fastretailing.com/jp/ir/monthly/pdf/MonthlySales_2025.pdf": "2026-12-10",
+  "https://www.fastretailing.com/jp/ir/monthly/pdf/comment2025_08.pdf": "2026-12-10",
   "https://www.westjr.co.jp/company/ir/finance/monthly/pdf/27.pdf": "2026-12-10",
   "https://www.westjr.co.jp/company/ir/finance/monthly/pdf/26.pdf": "2026-12-10",
   "https://www.westjr.co.jp/company/ir/finance/monthly/pdf/25.pdf": "2026-12-10",
@@ -185770,22 +185770,22 @@
   "https://contents.xj-storage.jp/xcontents/AS99965/ff7bc483/7906/461f/9038/5d8363184a38/140120250610585600.pdf": "2026-12-10",
   "https://contents.xj-storage.jp/xcontents/AS99965/6d62002d/8d1a/4e9d/9a5c/b9f4cfabf300/140120250512539975.pdf": "2026-12-10",
   "https://www.baroque-global.com/jp/notice/download/428/7583": "2026-11-04",
-  "https://www.baroque-global.com/jp/notice/download/428/7316": "2026-12-09",
-  "https://www.baroque-global.com/jp/notice/download/428/7317": "2026-12-09",
+  "https://www.baroque-global.com/jp/notice/download/428/7316": "2026-12-10",
+  "https://www.baroque-global.com/jp/notice/download/428/7317": "2026-12-10",
   "https://www.sacs-bar.co.jp/pdf/20251126.pdf": "2026-10-28",
   "https://www.chimney.co.jp/prd/wordpress/wp-content/uploads/2026/10/uriage202609.pdf": "2026-11-10",
   "https://www.chimney.co.jp/pdf/ir/sales/tenpo/month_202603.pdf": "2026-12-10",
   "https://www.daiichi-d.co.jp/sys/wp-content/uploads/1a6b3a323228ddb53605304ab24d3c86.pdf": "2026-12-09",
   "https://www.daiichi-d.co.jp/sys/wp-content/uploads/kessan-hosoku_202303.pdf?20230511": "2026-10-17",
   "https://www.daiichi-d.co.jp/sys/wp-content/uploads/kessan-hosoku_202211.pdf": "2026-10-17",
-  "https://www.towafood-net.co.jp/wp-content/uploads/2025/11/2025年10月度売上高速報（前期対比）.pdf": "2026-12-09",
-  "https://www.towafood-net.co.jp/wp-content/uploads/2025/10/2025年9月度売上高速報（前期対比）.pdf": "2026-12-09",
-  "https://www.towafood-net.co.jp/wp-content/uploads/2025/09/2025年8月度売上高速報（前期対比）-1.pdf": "2026-12-09",
-  "https://www.towafood-net.co.jp/wp-content/uploads/2025/08/2025年7月度売上高速報（前期対比）.pdf": "2026-12-09",
-  "https://www.towafood-net.co.jp/wp-content/uploads/2025/05/2025年4月度売上高速報（前期対比）.pdf": "2026-12-09",
-  "https://www.towafood-net.co.jp/wp-content/uploads/2025/04/2025年3月度売上高速報（前期対比）.pdf": "2026-12-09",
-  "https://www.towafood-net.co.jp/wp-content/uploads/2025/03/2025年2月度売上高速報（前期対比）.pdf": "2026-12-09",
-  "https://www.towafood-net.co.jp/wp-content/uploads/2025/02/2025年1月度売上高速報（前期対比）.pdf": "2026-12-09",
+  "https://www.towafood-net.co.jp/wp-content/uploads/2025/11/2025年10月度売上高速報（前期対比）.pdf": "2026-12-10",
+  "https://www.towafood-net.co.jp/wp-content/uploads/2025/10/2025年9月度売上高速報（前期対比）.pdf": "2026-12-10",
+  "https://www.towafood-net.co.jp/wp-content/uploads/2025/09/2025年8月度売上高速報（前期対比）-1.pdf": "2026-12-10",
+  "https://www.towafood-net.co.jp/wp-content/uploads/2025/08/2025年7月度売上高速報（前期対比）.pdf": "2026-12-10",
+  "https://www.towafood-net.co.jp/wp-content/uploads/2025/05/2025年4月度売上高速報（前期対比）.pdf": "2026-12-10",
+  "https://www.towafood-net.co.jp/wp-content/uploads/2025/04/2025年3月度売上高速報（前期対比）.pdf": "2026-12-10",
+  "https://www.towafood-net.co.jp/wp-content/uploads/2025/03/2025年2月度売上高速報（前期対比）.pdf": "2026-12-10",
+  "https://www.towafood-net.co.jp/wp-content/uploads/2025/02/2025年1月度売上高速報（前期対比）.pdf": "2026-12-10",
   "https://contents.xj-storage.jp/xcontents/AS09313/e64ce307/d84f/4639/afb0/b53ce1a70eed/20260407151118523s.pdf": "2026-12-09",
   "https://contents.xj-storage.jp/xcontents/AS09313/a2be5fa3/2e37/4dfd/b561/a97d9667f62d/20260306115501751s.pdf": "2026-12-09",
   "https://contents.xj-storage.jp/xcontents/AS09313/bd4cc4c7/8b1b/44fa/bf76/b6e8de705201/20260205172008884s.pdf": "2026-12-09",
@@ -185799,8 +185799,8 @@
   "https://contents.xj-storage.jp/xcontents/AS09313/c19a570d/940b/4b11/ae8f/3089192be9f9/20250606114856523s.pdf": "2026-12-09",
   "https://contents.xj-storage.jp/xcontents/AS09313/7a6fc0b7/6a94/45ad/88d7/4c96219a74fc/20250407140903551s.pdf": "2026-12-09",
   "https://contents.xj-storage.jp/xcontents/AS09313/cc2fd8b9/05e6/48e7/b12e/1c1e482bb6d3/20250307104246491s.pdf": "2026-12-09",
-  "https://www.anrakutei.co.jp/ir/2026/20260603_01.pdf": "2026-12-09",
-  "https://www.anrakutei.co.jp/ir/2025/20250530_02.pdf": "2026-12-09",
+  "https://www.anrakutei.co.jp/ir/2026/20260603_01.pdf": "2026-12-10",
+  "https://www.anrakutei.co.jp/ir/2025/20250530_02.pdf": "2026-12-10",
   "https://www.anrakutei.co.jp/ir/2024/20240605_01.pdf": "2026-10-17",
   "https://www.anrakutei.co.jp/ir/2023/20230605_02.pdf": "2026-10-17",
   "https://www.anrakutei.co.jp/ir/2022/20220506_01.pdf": "2026-10-17",
@@ -185812,11 +185812,11 @@
   "https://www.anrakutei.co.jp/ir/2016/20160502.pdf": "2026-10-17",
   "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20261015.pdf": "2026-10-21",
   "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260914.pdf": "2026-10-21",
-  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260715.pdf": "2026-12-09",
-  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260612.pdf": "2026-12-09",
-  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260519.pdf": "2026-12-09",
-  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260414.pdf": "2026-12-09",
-  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260313.pdf": "2026-12-09",
+  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260715.pdf": "2026-12-10",
+  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260612.pdf": "2026-12-10",
+  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260519.pdf": "2026-12-10",
+  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260414.pdf": "2026-12-10",
+  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260313.pdf": "2026-12-10",
   "https://www.pietro.co.jp/assets/upload/news/getsuji_202610.pdf": "2026-11-13",
   "https://www.pietro.co.jp/assets/upload/news/getsuji_202609.pdf": "2026-11-13",
   "https://www.plant-co.jp/corp/pdf/uriselm_202509.pdf": "2026-12-09",
@@ -186076,8 +186076,8 @@
   "https://contents.xj-storage.jp/xcontents/AS99965/8f1b6d45/b19d/4e4e/8340/e2ad039cc354/140120230111587611.pdf": "2026-10-22",
   "https://contents.xj-storage.jp/xcontents/AS99965/125d639e/b3cb/41b9/88a4/86b1542eccb0/140120221209576764.pdf": "2026-10-22",
   "https://contents.xj-storage.jp/xcontents/AS99965/9b9d4de0/c3af/497a/970b/37db9c974c8c/140120221110562478.pdf": "2026-10-22",
-  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20261015-1.pdf": "2026-12-09",
-  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260914-1.pdf": "2026-12-09",
+  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20261015-1.pdf": "2026-12-10",
+  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260914-1.pdf": "2026-12-10",
   "https://www.ai-kei.co.jp/files/19e6d26f6a24179afb3aefb3fd0a2064.pdf": "2026-10-23",
   "https://www.ai-kei.co.jp/files/d85296295b5b6b42442e47ffc217416b.pdf": "2026-10-23",
   "https://www.ai-kei.co.jp/files/ed715bca0dfd6cc4f549519eab3fded3.pdf": "2026-10-23",
@@ -186603,28 +186603,28 @@
   "https://palemo.co.jp/wp-content/uploads/2025/07/000630.pdf": "2026-11-04",
   "https://palemo.co.jp/wp-content/uploads/2025/07/000620.pdf": "2026-11-04",
   "https://palemo.co.jp/wp-content/uploads/2025/07/000210.pdf": "2026-11-04",
-  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2025/PFS20260119.pdf": "2026-12-09",
-  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2025/PFS20251212.pdf": "2026-12-09",
-  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2025/PFS20251117.pdf": "2026-12-09",
-  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2025/PFS20251015.pdf": "2026-12-09",
-  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2025/PFS20250912.pdf": "2026-12-09",
-  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2025/PFS20250815.pdf": "2026-12-09",
-  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2025/PFS20250714.pdf": "2026-12-09",
-  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2025/PFS20250613.pdf": "2026-12-09",
-  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2025/PFS20250516.pdf": "2026-12-09",
-  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2025/PFS20250414.pdf": "2026-12-09",
-  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2025/PFS20250314.pdf": "2026-12-09",
-  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2024/PFS20250120.pdf": "2026-12-09",
-  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2024/PFS20241213.pdf": "2026-12-09",
-  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2024/PFS20241115.pdf": "2026-12-09",
-  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2024/PFS20241015.pdf": "2026-12-09",
-  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2024/PFS20240913.pdf": "2026-12-09",
-  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2024/PFS20240815.pdf": "2026-12-09",
-  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2024/PFS20240712.pdf": "2026-12-09",
-  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2024/PFS20240614.pdf": "2026-12-09",
-  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2024/PFS20240516.pdf": "2026-12-09",
-  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2024/PFS20240412.pdf": "2026-12-09",
-  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2024/PFS20240314.pdf": "2026-12-09",
+  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2025/PFS20260119.pdf": "2026-12-10",
+  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2025/PFS20251212.pdf": "2026-12-10",
+  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2025/PFS20251117.pdf": "2026-12-10",
+  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2025/PFS20251015.pdf": "2026-12-10",
+  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2025/PFS20250912.pdf": "2026-12-10",
+  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2025/PFS20250815.pdf": "2026-12-10",
+  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2025/PFS20250714.pdf": "2026-12-10",
+  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2025/PFS20250613.pdf": "2026-12-10",
+  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2025/PFS20250516.pdf": "2026-12-10",
+  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2025/PFS20250414.pdf": "2026-12-10",
+  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2025/PFS20250314.pdf": "2026-12-10",
+  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2024/PFS20250120.pdf": "2026-12-10",
+  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2024/PFS20241213.pdf": "2026-12-10",
+  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2024/PFS20241115.pdf": "2026-12-10",
+  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2024/PFS20241015.pdf": "2026-12-10",
+  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2024/PFS20240913.pdf": "2026-12-10",
+  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2024/PFS20240815.pdf": "2026-12-10",
+  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2024/PFS20240712.pdf": "2026-12-10",
+  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2024/PFS20240614.pdf": "2026-12-10",
+  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2024/PFS20240516.pdf": "2026-12-10",
+  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2024/PFS20240412.pdf": "2026-12-10",
+  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2024/PFS20240314.pdf": "2026-12-10",
   "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2023/PFS20240118.pdf": "2026-11-05",
   "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2023/PFS20231214.pdf": "2026-11-05",
   "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2023/PFS20231115.pdf": "2026-11-05",
@@ -186749,11 +186749,11 @@
   "https://corp.artnature.co.jp/ja/ir/finance/monthly_info/main/018/teaserItems1/00/linkList/0/link/20261113getsuji.pdf": "2026-12-09",
   "https://www.daiichi-d.co.jp/sys/wp-content/uploads/kessan-hosoku202611.pdf": "2026-12-09",
   "https://www.nissansec-g.co.jp/pdf/press20261116.pdf": "2026-12-09",
-  "https://www.pietro.co.jp/assets/upload/news/getsuji_202611.pdf": "2026-12-09",
+  "https://www.pietro.co.jp/assets/upload/news/getsuji_202611.pdf": "2026-12-10",
   "https://www.teraprobe.com/cwp/wp-content/uploads/20261116_monthlysales2610.pdf": "2026-12-09",
   "https://ssl4.eir-parts.net/doc/5888/tdnet/2918800/00.pdf": "2026-12-09",
   "https://www.takashimaya.co.jp/base/corp/topics/261116a.pdf": "2026-12-10",
-  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20261116.pdf": "2026-12-09",
+  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20261116.pdf": "2026-12-10",
   "https://contents.xj-storage.jp/xcontents/AS93479/e08ac842/5062/4017/abca/4c3ef926e360/140120261116581095.pdf": "2026-12-09",
   "https://www.festaria.jp/media/getsujisokuhou_202610.pdf": "2026-12-09",
   "https://www.kichiri.co.jp/_emdash/api/media/file/7MTZJGF6HDBHYCQRV7STX8KRDK.pdf": "2026-11-18",
@@ -186782,7 +186782,7 @@
   "https://contents.xj-storage.jp/xcontents/AS93479/50e50d72/6511/44de/ba9a/a24425a7e22a/140120210913497211.pdf": "2026-11-23",
   "https://contents.xj-storage.jp/xcontents/AS93479/7634b5b1/b4a9/4c69/bdec/1e51f9020665/140120210903494027.pdf": "2026-11-23",
   "https://contents.xj-storage.jp/xcontents/AS93479/1fef7ea0/cd6c/4f3a/979a/c899d81ecd62/140120210813486087.pdf": "2026-11-23",
-  "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202609.pdf": "2026-12-09",
+  "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202609.pdf": "2026-12-10",
   "https://ssl4.eir-parts.net/doc/9278/tdnet/2545616/00.pdf": "2026-12-10",
   "https://www.chiyodagrp.co.jp/ir/data/202608_getsuji_soku.pdf": "2026-12-10",
   "https://www.chiyodagrp.co.jp/ir/data/202607_getsuji_soku.pdf": "2026-12-10",
@@ -186790,7 +186790,7 @@
   "https://www.chiyodagrp.co.jp/ir/data/202602_getsuji_soku.pdf": "2026-12-10",
   "https://www.chiyodagrp.co.jp/ir/data/202601_getsuji_soku.pdf": "2026-12-10",
   "https://www.chiyodagrp.co.jp/ir/data/2026_3Q_kaku.pdf": "2026-12-10",
-  "https://www.fastretailing.com/jp/ir/monthly/pdf/MonthlySales_2027.pdf": "2026-12-09",
+  "https://www.fastretailing.com/jp/ir/monthly/pdf/MonthlySales_2027.pdf": "2026-12-10",
   "https://www.daiichi-d.co.jp/sys/wp-content/uploads/995a48a834f2b7e0568222e40aefe6ac.pdf": "2026-12-09",
   "https://www.daiichi-d.co.jp/sys/wp-content/uploads/fa9b2074952f0e68276e5796c0162675.pdf": "2026-12-09",
   "https://www.takashimaya.co.jp/base/corp/topics/260915a.pdf": "2026-12-10",
@@ -186812,8 +186812,8 @@
   "https://www.takashimaya.co.jp/base/corp/topics/250715b.pdf": "2026-12-09",
   "https://www.arclands.co.jp/ja/ir/library/getsuji/main/00/teaserItems1/00/linkList/00/link/2025getsujivf.pdf": "2026-12-09",
   "https://www.arclands.co.jp/ja/ir/library/getsuji/main/00/teaserItems1/03/linkList/06/link/2024ASHDv2.pdf": "2026-12-09",
-  "https://www.towafood-net.co.jp/wp-content/uploads/2025/01/2024年12月度売上高速報（前期対比.pdf": "2026-12-09",
-  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260817.pdf": "2026-12-09",
+  "https://www.towafood-net.co.jp/wp-content/uploads/2025/01/2024年12月度売上高速報（前期対比.pdf": "2026-12-10",
+  "https://www.pepper-fs.co.jp/_img/ir/monthly_report/2026/PFS20260817.pdf": "2026-12-10",
   "https://palemo.co.jp/wp-content/uploads/2026/09/月次売上高前年比情報に関するお知らせ202609.pdf": "2026-12-09",
   "https://www.takashimaya.co.jp/base/corp/topics/250616a.pdf": "2026-12-09",
   "https://www.takashimaya.co.jp/base/corp/topics/250515c.pdf": "2026-12-09",
@@ -186981,13 +186981,13 @@
   "https://www.fujitacorp.co.jp/files/201301DATA.pdf": "2026-11-24",
   "https://www.fujitacorp.co.jp/files/201302DATA.pdf": "2026-11-24",
   "https://www.fujitacorp.co.jp/files/201303DATA.pdf": "2026-11-24",
-  "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202602.pdf": "2026-12-09",
-  "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf": "2026-12-09",
+  "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202602.pdf": "2026-12-10",
+  "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202601.pdf": "2026-12-10",
   "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202512.pdf": "2026-12-08",
   "https://www.komeri.bit.or.jp/ir/monthlytrend/2025/202511.pdf": "2026-12-01",
-  "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202608.pdf": "2026-12-09",
+  "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202608.pdf": "2026-12-10",
   "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202607.pdf": "2026-12-08",
-  "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202606.pdf": "2026-12-09",
+  "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202606.pdf": "2026-12-10",
   "https://valorholdings.co.jp/wp-content/uploads/2021/05/wp_re_getsuji202103.pdf": "2026-11-24",
   "https://valorholdings.co.jp/wp-content/uploads/published/wp_re_getsuji201903.pdf": "2026-11-24",
   "https://valorholdings.co.jp/wp-content/uploads/published/wp_re_getsuji201803.pdf": "2026-11-24",
@@ -187032,9 +187032,9 @@
   "https://www.chimney.co.jp/pdf/ir/sales/tenpo/month_202403.pdf": "2026-11-24",
   "https://www.chimney.co.jp/pdf/ir/sales/tenpo/month_202303.pdf": "2026-11-24",
   "https://www.chimney.co.jp/pdf/ir/sales/tenpo/month_202203.pdf": "2026-11-24",
-  "https://www.anrakutei.co.jp/ir/2026/20260522_01.pdf": "2026-12-09",
-  "https://www.anrakutei.co.jp/ir/2025/20251128_01.pdf": "2026-12-09",
-  "https://www.anrakutei.co.jp/ir/2025/20250523_01.pdf": "2026-12-09",
+  "https://www.anrakutei.co.jp/ir/2026/20260522_01.pdf": "2026-12-10",
+  "https://www.anrakutei.co.jp/ir/2025/20251128_01.pdf": "2026-12-10",
+  "https://www.anrakutei.co.jp/ir/2025/20250523_01.pdf": "2026-12-10",
   "https://www.anrakutei.co.jp/ir/2024/20241126_01.pdf": "2026-11-27",
   "https://www.anrakutei.co.jp/ir/2024/20240524_01.pdf": "2026-11-24",
   "https://www.anrakutei.co.jp/ir/2023/20230605_01.pdf": "2026-11-24",
@@ -187101,8 +187101,8 @@
   "https://www.j-front-retailing.com/ir/pdf/monthly/matsuzakaya/h18_2006/getsuji_0604.pdf": "2026-11-24",
   "https://www.j-front-retailing.com/ir/pdf/monthly/daimaru/h17_2005/mon0602.pdf": "2026-11-24",
   "https://www.j-front-retailing.com/ir/pdf/monthly/daimaru/h17_2005/mon0601.pdf": "2026-11-24",
-  "https://www.palgroup.holdings/wp/wp-content/uploads/2026/10/a056bd50afbec1664e2b1ab26a070136.pdf": "2026-12-09",
-  "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf": "2026-12-09",
+  "https://www.palgroup.holdings/wp/wp-content/uploads/2026/10/a056bd50afbec1664e2b1ab26a070136.pdf": "2026-12-10",
+  "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q_sankou.pdf": "2026-12-10",
   "https://www.plant-co.jp/corp/pdf/uriselm_201209.pdf": "2026-11-24",
   "https://www.plant-co.jp/corp/pdf/uriselm_201109.pdf": "2026-11-24",
   "https://www.plant-co.jp/corp/pdf/uriselm_201009.pdf": "2026-11-24",
@@ -187242,7 +187242,7 @@
   "https://www.people-kk.co.jp/global-image/units/upfiles/26681-1-20210412145756_b6073e164ae883.pdf": "2026-11-24",
   "https://www.people-kk.co.jp/global-image/units/upfiles/147-1-20150609113308_b55765064bf6fa.pdf": "2026-11-24",
   "https://www.people-kk.co.jp/global-image/units/upfiles/148-1-20150609113408_b557650a02cdb2.pdf": "2026-11-24",
-  "https://www.palgroup.holdings/wp/wp-content/uploads/2026/11/9919e2ac0cc690eadc0a9ba11f43cf8c.pdf": "2026-12-09",
+  "https://www.palgroup.holdings/wp/wp-content/uploads/2026/11/9919e2ac0cc690eadc0a9ba11f43cf8c.pdf": "2026-12-10",
   "https://www.people-kk.co.jp/global-image/units/upfiles/22984-1-20201019143144_b5f8d24c014f67.pdf": "2026-11-24",
   "https://www.people-kk.co.jp/global-image/units/upfiles/22696-1-20201007145845_b5f7d59152bf75.pdf": "2026-11-24",
   "https://www.people-kk.co.jp/global-image/units/upfiles/20466-1-20200630152915_b5efadbbb673de.pdf": "2026-11-24",
@@ -187412,7 +187412,7 @@
   "https://palemo.co.jp/wp-content/uploads/2026/11/月次売上高前年比情報に関するお知らせ202611.pdf": "2026-12-09",
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2020-8.pdf": "2026-11-27",
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2020-3.pdf": "2026-11-27",
-  "https://www.anrakutei.co.jp/ir/2026/20261127_01.pdf": "2026-12-09",
+  "https://www.anrakutei.co.jp/ir/2026/20261127_01.pdf": "2026-12-10",
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-3.pdf": "2026-12-07",
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2020-7.pdf": "2026-11-30",
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2020-6.pdf": "2026-11-30",
@@ -187422,10 +187422,10 @@
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsujih30-12.pdf": "2026-11-30",
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsujih30-11.pdf": "2026-11-30",
   "https://www.takashimaya.co.jp/base/corp/topics/261201a.pdf": "2026-12-10",
-  "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202610.pdf": "2026-12-09",
+  "https://www.komeri.bit.or.jp/ir/monthlytrend/2026/202610.pdf": "2026-12-10",
   "https://gyet.co.jp/wp/wp-content/uploads/2026/06/202611前年比速報.pdf": "2026-12-07",
   "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/12/sokuho202611.pdf": "2026-12-09",
-  "https://www.baroque-global.com/jp/notice/download/428/7650": "2026-12-09",
+  "https://www.baroque-global.com/jp/notice/download/428/7650": "2026-12-10",
   "https://ssl4.eir-parts.net/doc/3083/ir_material2/291668/00.pdf": "2026-12-09",
   "https://amiyakitei.co.jp/prd/wordpress/wp-content/uploads/2026/12/連結月次売上前年比較推移表_202611.pdf": "2026-12-09",
   "https://www.chiyodagrp.co.jp/ir/data/202611_getsuji_soku.pdf": "2026-12-10",
