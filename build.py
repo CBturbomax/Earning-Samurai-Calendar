@@ -8979,6 +8979,7 @@ function openModal(k, dt) {
   const a1 = document.getElementById('mdLink1'), a2 = document.getElementById('mdLink2');
   a1.textContent = L[0]; a1.href = L[1];
   a2.textContent = L[2]; a2.href = L[3];
+  MD_FIN = [m, code];
   document.getElementById('mdFin').innerHTML =
     finBlock(m, code) + (m === 'jp' ? monthlyBlock(code) : '');
   document.getElementById('mdBack').hidden = false;
@@ -9309,7 +9310,7 @@ function finBlock(m, code) {
   // 실적 수치가 없어도 부문은 있을 수 있다. 그때 통화를 'USD' 로 박아 두면
   // 일본 회사의 엔화 막대에 '단위: bil USD' 라고 적히는 거짓말이 된다.
   const MKT_CUR = { jp: 'JPY', hk: 'HKD', kr: 'KRW' };
-  SEG_AXIS = null;
+  SEG_AXIS = null; SEG_RG = null;
   if (!f) return biz + (sg
     ? '<div class="finwrap">' + segChart(sg, MKT_CUR[m] || 'USD') + '</div>'
     : '<p class="finnote">이 종목은 아직 실적 수치를 받지 않았습니다. ' +
@@ -9328,8 +9329,25 @@ function finBlock(m, code) {
   // 나아졌나"를 볼 수 없어서 애초에 보려던 그림이 아니다. 분기(또는 홍콩 반기)만 낸다.
   const pts = (f.points || []).filter(() => f.freq === 'Q' || f.freq === 'H');
   // 아래 사업부·지역·수주 그림이 실적 차트와 **같은 분기 칸**을 쓰게 축을 넘겨준다(회원님 11/02: "다 똑같은 형태").
-  SEG_AXIS = pts.length >= 2 ? pts.map(p => p[0]).filter(labFrom18).slice(-36) : null;
-  if (pts.length >= 2) html += finChart(f);
+  let rg = null;
+  if (pts.length >= 2) {
+    // 기간은 엑셀처럼 끌어서 고른다(회원님 12/10) — 실적 비교 칸과 같은 막대. 아래 사업부·지역 그림도 같은 칸을 따른다.
+    const L18 = pts.map(p => p[0]).filter(labFrom18).slice(-36), Q = L18.map(cmpQi).filter(v => v != null);
+    if (Q.length >= 2) {
+      const lo = Math.min(...Q), hi = Math.max(...Q);
+      let a = cmpQi(FINRG.a), b = cmpQi(FINRG.b);
+      if (FINRG.full || a == null || a < lo || a > hi) a = FINRG.full || a == null ? lo : Math.max(lo, Math.min(hi - 1, a));
+      if (FINRG.full || b == null || b > hi || b < lo) b = hi;
+      if (FINRG.w) { b = hi; a = Math.max(lo, hi - FINRG.w); }
+      if (b - a < 1) a = Math.max(lo, b - 1);
+      rg = [a, b];
+      html += finRangeUI(lo, hi, a, b);
+    }
+  }
+  SEG_AXIS = pts.length >= 2 ? pts.map(p => p[0]).filter(labFrom18).slice(-36)
+    .filter(l => !rg || (cmpQi(l) != null && cmpQi(l) >= rg[0] && cmpQi(l) <= rg[1])) : null;
+  SEG_RG = rg;
+  if (pts.length >= 2) html += finChart(f, rg);
   // 반기에만 이익을 내는 유럽 회사 — 위는 분기 매출, 아래에 반기 매출·영업이익률을 따로(회원님 12/9 '분기 매출 + 반기 이익')
   if (f.half && (f.half.points || []).length >= 2)
     html += '<h4 class="finh">반기 매출 · 영업이익률 <span class="dim">(이익은 반기에만 발표)</span></h4>' + finChart(f.half);
@@ -9771,7 +9789,12 @@ let SEG_AXIS = null;
 const qIx = l => { const m = /^(\d)([QH])(\d\d)$/.exec(l || ''); return m ? { k: m[2], i: (+m[3]) * (m[2] === 'Q' ? 4 : 2) + (+m[1]) - 1 } : null; };
 const qLab = (k, i) => k === 'Q' ? (i % 4 + 1) + 'Q' + String(Math.floor(i / 4)).padStart(2, '0')
                                  : (i % 2 + 1) + 'H' + String(Math.floor(i / 2)).padStart(2, '0');
+let SEG_RG = null;   // 상세창 기간 막대가 고른 칸(분기 번호) — 사업부·지역 그림도 그 기간만(12/10)
 function onAxis(rows, nn) {
+  const r0 = onAxis0(rows, nn);
+  return SEG_RG ? r0.filter(r => { const q = cmpQi(r[0]); return q == null || (q >= SEG_RG[0] && q <= SEG_RG[1]); }) : r0;
+}
+function onAxis0(rows, nn) {
   if (!rows.length) return rows;
   const k0 = (qIx(rows[0][0]) || {}).k;
   if (!k0 || rows.some(r => (qIx(r[0]) || {}).k !== k0)) return rows;
@@ -9994,7 +10017,83 @@ function yoyRange(vals, recent) {
 }
 
 
-function finChart(f) {
+/* 상세창 기간 막대 — 고른 기간은 모든 회사에 같이 쓴다(이 브라우저에 남는다). w: '최근 n분기' 단추 */
+var MD_FIN = null, FINRG = { full: 1 };
+try { FINRG = JSON.parse(localStorage.getItem('es.finrg') || 'null') || FINRG; } catch (e) {}
+function finRangeUI(lo, hi, a, b) {
+  const N = hi - lo + 1;
+  let yr = '', qs = '';
+  for (let i = lo; i <= hi; i++) {
+    if (i === lo || i % 4 === 0) {
+      const span = Math.min(hi + 1, (Math.floor(i / 4) + 1) * 4) - i;
+      yr += '<span style="flex:' + span + '">' + (span >= 2 ? Math.floor(i / 4) : "'" + String(Math.floor(i / 4) % 100)) + '</span>';
+    }
+    qs += '<span class="' + (i % 4 === 0 ? 'y0' : '') + '">' + (i % 4 + 1) + 'Q</span>';
+  }
+  return '<div class="cmpsel" id="finRange" data-lo="' + lo + '" data-hi="' + hi + '" data-a="' + a + '" data-b="' + b + '"><span class="lbl">기간</span>' +
+    [['2년', 7], ['3년', 11], ['5년', 19], ['전체', 999]].map(([t, w]) =>
+      '<button type="button" class="cmpb' + (b === hi && (w === 999 ? a === lo : a === Math.max(lo, hi - w) && a > lo) ? ' on' : '') + '" data-frw="' + w + '">' + t + '</button>').join('') +
+    '<b class="cmprlab">' + cmpLab(a) + ' ~ ' + cmpLab(b) + '</b>' +
+    '<div style="flex-basis:100%;height:0"></div>' +
+    '<div class="cmpruler"><div class="yr">' + yr + '</div><div class="qs">' + qs + '</div>' +
+    '<div class="box" style="left:' + ((a - lo) / N * 100) + '%;width:' + ((b - a + 1) / N * 100) + '%"><i class="e l"></i><i class="e r"></i></div></div></div>';
+}
+function finRgSet(o) {
+  FINRG = o;
+  try { localStorage.setItem('es.finrg', JSON.stringify(o)); } catch (e) {}
+  if (MD_FIN) document.getElementById('mdFin').innerHTML = finBlock(MD_FIN[0], MD_FIN[1]) + (MD_FIN[0] === 'jp' ? monthlyBlock(MD_FIN[1]) : '');
+}
+(function finRgInit() {
+  let drag = null;
+  const rgEl = () => document.getElementById('finRange');
+  const qAt = (rg, ev) => {
+    const r = rg.querySelector('.cmpruler').getBoundingClientRect(), lo = +rg.dataset.lo, hi = +rg.dataset.hi;
+    return lo + Math.max(0, Math.min(hi - lo, Math.floor((ev.clientX - r.left) / r.width * (hi - lo + 1))));
+  };
+  const paint = (rg, x, y) => {
+    const lo = +rg.dataset.lo, N = +rg.dataset.hi - lo + 1, bx = rg.querySelector('.box');
+    bx.style.left = (x - lo) / N * 100 + '%'; bx.style.width = (y - x + 1) / N * 100 + '%';
+    rg.querySelector('.cmprlab').textContent = cmpLab(x) + ' ~ ' + cmpLab(y);
+  };
+  document.addEventListener('click', e => {
+    const t = e.target.closest && e.target.closest('#finRange [data-frw]');
+    if (!t) return;
+    const w = +t.dataset.frw;
+    finRgSet(w === 999 ? { full: 1 } : { w });
+  });
+  document.addEventListener('pointerdown', e => {
+    const ru = e.target.closest && e.target.closest('#finRange .cmpruler'); if (!ru) return;
+    const rg = rgEl(); e.preventDefault();
+    const a = +rg.dataset.a, b = +rg.dataset.b, i = qAt(rg, e);
+    const kind = e.target.classList.contains('l') ? 'l' : e.target.classList.contains('r') ? 'r'
+      : (i >= a && i <= b && e.target.closest('.box')) ? 'm' : 'new';
+    drag = { kind, a, b, i0: i, x: kind === 'new' ? i : a, y: kind === 'new' ? i : b };
+    ru.setPointerCapture(e.pointerId);
+    paint(rg, drag.x, drag.y);
+  });
+  document.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const rg = rgEl(); if (!rg) return;
+    const lo = +rg.dataset.lo, hi = +rg.dataset.hi, i = qAt(rg, e);
+    let x = drag.a, y = drag.b;
+    if (drag.kind === 'l') x = Math.min(i, y - 1);
+    else if (drag.kind === 'r') y = Math.max(i, x + 1);
+    else if (drag.kind === 'm') { const d = Math.max(lo - drag.a, Math.min(hi - drag.b, i - drag.i0)); x = drag.a + d; y = drag.b + d; }
+    else { x = Math.min(drag.i0, i); y = Math.max(drag.i0, i); }
+    drag.x = x; drag.y = y; paint(rg, x, y);
+  });
+  document.addEventListener('pointerup', () => {
+    if (!drag) return;
+    const rg = rgEl();
+    let { x, y } = drag; drag = null;
+    if (!rg) return;
+    const lo = +rg.dataset.lo, hi = +rg.dataset.hi;
+    if (y - x < 1) { if (y < hi) y = x + 1; else x = y - 1; }
+    finRgSet(x === lo && y === hi ? { full: 1 } : { a: cmpLab(x), b: cmpLab(y) });
+  });
+})();
+
+function finChart(f, rg) {
   /* 그림 둘.
        (1) 매출 막대(왼쪽 축) + 영업이익률 선(오른쪽 축)  — 한 그래프에 겹쳐 그린다
        (2) 매출 성장률(YoY)
@@ -10012,6 +10111,7 @@ function finChart(f) {
   const N = 36;                       // 1Q18 부터 다 보이게(회원님 10/30) — 칸은 46px 그대로, 그림이 넓어진다
   // 1Q18 앞은 그리지 않는다(회원님 10/30: "1Q18 부터 하라니까"). 2017 분기는 1Q18 전년비 계산에만 쓴다.
   let keep = all.map((p, i) => i).filter(i => labFrom18(all[i][0])).slice(-N);
+  if (rg) keep = keep.filter(i => { const q = cmpQi(all[i][0]); return q != null && q >= rg[0] && q <= rg[1]; });   // 기간 막대(12/10)
   const pts = keep.map(i => all[i]), yoy = keep.map(i => yoyAll[i]);
   const latest = pts.length ? pts[pts.length - 1][0] : '';
 
