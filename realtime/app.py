@@ -860,13 +860,38 @@ MID_KRW = float(os.environ.get("TG_MID_KRW", "1e12"))      # 1조 원 — 5,000�
 TG_SMALL_KEEP = {"us:KRUS", "us:LWAY", "us:LSF", "us:TDUP", "us:RENT", "us:SERV", "us:ARBE", "us:LIDR", "us:SLNH",
                  "us:TP", "us:FATN", "us:CXDO", "us:NYXH", "us:HYPR", "us:CLPT", "us:STIM",
                  "us:SY", "us:NUS", "us:SKIN", "us:YSG", "us:SLSN",
-                 "us:HNST", "us:VITL", "us:HDL", "us:FLNC", "us:ADSE", "us:SLDP", "us:ENVX"}   # 5,000억~1조에서 살린 곳(12/10)
+                 "us:HNST", "us:VITL", "us:HDL", "us:FLNC", "us:ADSE", "us:SLDP", "us:ENVX",
+                 "jp:8029"}   # 5,000억~1조에서 살린 곳(12/10)
 SMALL_GROW = re.compile(r"(?i)semiconductor|\bchips?\b|data cent|artificial intelligence|\bAI\b|\bGPU|optical|photonic|"
                         r"power (equipment|generation|grid)|electrical (products|equipment)|aerospace|defen[cs]e|drone|space|satellite|"
                         r"energy storage|batter(y|ies)|\brestaurants?\b|"
-                        r"반도체|데이터센터|인공지능|전력|방산|우주|드론|광통신|배터리|에너지 ?저장|레스토랑|외식")   # 식당 브랜드도 살린다(12/10)
+                        r"반도체|데이터센터|인공지능|전력|방산|우주|드론|광통신|배터리|에너지 ?저장|레스토랑|외식|"
+                        r"robot|로봇|클라우드|자율주행|생성형|半導体|データセンター|人工知能|生成AI|電力|防衛|宇宙|ドローン|光通信|蓄電|電池|ロボット")   # 식당 브랜드도 살린다(12/10)
 SMALL_BEAUTY = re.compile(r"(?i)cosmetic|skin ?care|beauty|aesthetic|fragrance|hair care|화장품|미용|뷰티|에스테틱|성형|스킨케어")
 SMALL_DIG = re.compile(r"(?i)\bmining\b|\bmine\b|copper|gold|silver|lithium|uranium|oil|natural gas|광산|구리|금광|석유|채굴")
+
+
+# 일본·홍콩도 1,000억~1조 원은 거른다(회원님 12/10). 단 **소비재는 다 남긴다**("난 기본적으로 소비재들을 좋아하잖아").
+# 업종이 소비재면 남기고, 업종이 상사·기계·전기기기로 잡혀도 하는 일이 소비재(의류·가전 매장·밥솥·악기 …)면 사업 설명으로 살린다.
+# 지워지는 것은 주로 상사·기계·전기부품·건설·자동차부품 — 업황은 1조 원 넘는 대형주(화낙·덴소 …)로 본다. 사이트에는 그대로 뜬다.
+CONS_SECTOR = {"식품", "식료품", "소매업", "섬유", "섬유제품", "서비스", "情報通信", "정보·통신", "통신", "정보통신", "의약품",
+               "食料品", "小売業", "繊維製品", "サービス業", "情報・通信業", "医薬品",
+               "경기소비재", "필수소비재"}          # 홍콩 업종(경기·필수소비재)
+CONS_DESC = re.compile(r"의류|패션|여성복|남성복|아동복|스포츠웨어|속옷|신발|가전 양판|가전 매장|조리가전|생활가전|가전제품|소매|매장|점포|"
+                       r"가발|낚시|골프|스포츠 용품|보석|장신구|주얼리|액세서리|자동차 판매|자동차용품|중고차|항공 운송|"
+                       r"체인점|편의점|슈퍼|드러그|약국|식품|음료|주스|과즙|주류|외식|도시락|떡|즉석|잡화|완구|악기|피아노|문구|"
+                       r"통신판매|온라인 판매|게임|애니|캐릭터|엔터|콘텐츠|여행|호텔|레저|교육|학원|생활용품|가구|인테리어|반려|"
+                       r"食品|フーズ|ストア|スーパー|ドラッグ|薬局|"
+                       r"(?i:apparel|retail|restaurant|consumer|beverage|food|toys?|gaming|hotel|travel|education)")
+
+
+def asia_ok(ev, desc):
+    """일본·홍콩 시총 1,000억~1조 원 — 소비재이거나 미국과 같은 '좋은 회사' 기준에 들면 보낸다."""
+    if not ev.get("sector") and ev["mkt"] == "jp":
+        return True              # 업종을 모르면(TDnet 줄) 지우지 않는다 — 잘못 지우는 것이 놓치는 것보다 나쁘다
+    if (ev.get("sector") or "") in CONS_SECTOR or ev["key"] in TG_SMALL_KEEP or CONS_DESC.search(f"{ev.get('orig') or ''} {ev.get('name') or ''} {desc}"):
+        return True
+    return small_ok(ev, desc)
 
 
 def small_ok(ev, desc):
@@ -966,6 +991,8 @@ def tg_pick(ev, pts):
         return False, "시총 1,000억 원 미만" if krw else "시총 모름"
     if ev["mkt"] == "us" and krw < MID_KRW and not small_ok(ev, desc):
         return False, "미국 시총 1조 원 미만(성장·미용·식당·고성장 아님)"
+    if ev["mkt"] in ("jp", "hk") and krw < MID_KRW and not asia_ok(ev, desc):
+        return False, "시총 1조 원 미만(소비재·성장·고성장 아님)"
     return True, cap_won(ev)
 
 
