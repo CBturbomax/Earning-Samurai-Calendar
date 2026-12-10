@@ -1207,7 +1207,7 @@ def merge_fin(a, b):
     # 예전에는 'sec 이면 뼈대' 하나로만 갈랐는데, 일본은 sec 이 없어서 그 규칙이
     # 아무 일도 안 했다. 그러면 TDnet 이 방금 받아온 새 분기가 stockanalysis 의
     # 헌 줄에 덮여 사라진다.
-    rank = {"sec": 3, "tdnet": 2, "mix": 1, "sa": 1, "yahoo": 0, "tdold": -1, "wiki": -2, "hand": -2, "handw": 2.5}
+    rank = {"sec": 3, "tdnet": 2, "mix": 1, "sa": 1, "yahoo": 0, "tdold": -1, "wiki": -2, "hand": -2, "handw": 4}
     pa, pb = rank.get(a.get("src"), 0), rank.get(b.get("src"), 0)
     base, extra = (a, b) if len(a.get("points") or []) >= len(b.get("points") or []) else (b, a)
     win = a if pa >= pb else b               # 겹치는 분기를 가져갈 쪽
@@ -1222,6 +1222,8 @@ def merge_fin(a, b):
     lose_pts = [p for p in lose.get("points") or [] if p.get("end") and p.get("opi") is not None]
     filled = 0
     for i, p in enumerate(pts):
+        if win.get("src") == "handw":   # 원문 값이 이기는 회사는 빈 영업이익을 남의 기준(중단사업 포함 등)으로 채우지 않는다
+            break
         if p.get("opi") is not None or not p.get("end"):
             continue
         e = date.fromisoformat(p["end"])
@@ -10047,15 +10049,24 @@ function finChart(f) {
     // 반영하면 나머지 스무 분기가 한 줄로 눌려 아무것도 안 보인다. 축은
     // -100%~100% 안쪽 값들로만 잡고, 벗어난 점은 가장자리에 붙이되 **숫자는
     // 실제 값을 적는다** — 눌러 담되 속이지는 않는다.
+    // 회원님 12/10: 이익률은 -10% 밑은 큰 의미가 없고 100% 위는 오류 같은 값 — 축은 -10%~100% 안에서만 잡고
+    // 그 밖의 점은 가장자리(점선)에 붙인다. 숫자는 실제 값을 적는다.
+    const OPM_LO = -0.10, OPM_HI = 1.0;
     const all = opm.map(o => o[1]);
-    const inr = all.filter(v => v >= -1 && v <= 1);
-    const vs = inr.length >= 2 ? inr : all;
-    const mn = Math.min(...vs), mx = Math.max(...vs);
+    const mn = Math.max(OPM_LO, Math.min(...all)), mx = Math.min(OPM_HI, Math.max(...all));
     const span = (mx - mn) || 0.04;
     // 이익률 선은 아래쪽 절반쯤을 지나게 — 막대 꼭대기의 매출 숫자와 부딪히지 않게(회원님 10/31 가독성)
-    const lo = mn - span * 0.25, hi = mx + span * 1.15;
-    oy = v => BASE1 - (BASE1 - T1) * (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo);
-    oy.lo = lo; oy.hi = hi;
+    // -10% 밑 점은 YoY 처럼 아래 띠(25%)에 눌러 담는다(-100% 까지) — 한 줄로 납작해지지 않고 오르내림은 보이게.
+    const low = Math.max(-1, Math.min(...all)), hasLow = low < OPM_LO;
+    const lo = hasLow ? OPM_LO : mn - span * 0.25, hi = mx + span * 1.15, BAND = hasLow ? 0.25 : 0;
+    const pos = v => {
+      v = Math.min(OPM_HI, v);
+      if (v >= lo) return BAND + (1 - BAND) * (Math.min(hi, v) - lo) / (hi - lo);
+      return BAND * (Math.max(low, v) - low) / ((OPM_LO - low) || 1);
+    };
+    oy = v => BASE1 - (BASE1 - T1) * pos(v);
+    oy.lo = lo; oy.hi = hi; oy.mn = mn; oy.mx = mx; oy.low = hasLow ? low : null;
+    oy.cut = [hasLow ? OPM_LO : null, all.some(v => v > OPM_HI) ? OPM_HI : null].filter(v => v != null);
   }
   const opmAt = {};
   // 이익률 점이 하나뿐이면 축(oy)을 안 만든다 — 그때 부르면 화면이 통째로 멈춘다.
@@ -10094,7 +10105,12 @@ function finChart(f) {
       '<circle class="dot opm" cx="' + cx(o[0]).toFixed(1) + '" cy="' + oy(o[1]).toFixed(1) + '" r="3.5"/>' +
       '<text class="vn opm" x="' + cx(o[0]).toFixed(1) + '" y="' + opmTy[o[0]].toFixed(1) +
       '" text-anchor="middle" style="font-size:16px;font-weight:800">' + pcN(o[1]) + '</text>').join('');
-    opmAxis = [lo, (lo + hi) / 2, hi].map(v =>
+    const tk = [oy.mn, oy.mx];
+    if (oy.mn < 0 && oy.mx > 0) tk.splice(1, 0, 0);
+    if (oy.low != null) tk.unshift(oy.low);
+    opmSvg = oy.cut.map(v => '<line x1="' + L + '" y1="' + oy(v).toFixed(1) + '" x2="' + (W - R) + '" y2="' + oy(v).toFixed(1) +
+      '" style="stroke:rgba(255,140,66,.45);stroke-dasharray:4 4"/>').join('') + opmSvg;
+    opmAxis = tk.map(v =>
       '<text class="fx opm" x="' + (W - R + 8) + '" y="' + (oy(v) + 5).toFixed(1) + '" style="font-size:15px">' +
       pcN(v) + '</text>').join('');
   }
