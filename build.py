@@ -2447,7 +2447,8 @@ def eu_seg_hand(sub="eu_seg", prefix="eu:"):
                 if r.get("months") not in byk or not r.get("end"):
                     continue
                 v = r.get("v") or {}
-                lab = label_of(r["end"]) if r["months"] == 3 else h_label(r["end"])
+                # "label" 을 주면 그 이름을 쓴다 — 크로거처럼 1분기가 16주라 종료일로 잡은 이름이 사이트 총매출 줄과 어긋나는 회사.
+                lab = r.get("label") or (label_of(r["end"]) if r["months"] == 3 else h_label(r["end"]))
                 byk[r["months"]][lab] = [(None if v.get(n) is None or v[n] < 0 else round(v[n] * 1e6)) for n in names]
             rows = byk[3] if len(byk[3]) >= 2 else byk[6]   # 분기 숫자가 없는 축(인디텍스 브랜드 · ASML 지역)은 반기로
             keep = [j for j in range(len(names)) if any(x[j] is not None for x in rows.values())]
