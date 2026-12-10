@@ -9344,6 +9344,7 @@ function finBlock(m, code) {
   const pts = (f.points || []).filter(() => f.freq === 'Q' || f.freq === 'H');
   // 아래 사업부·지역·수주 그림이 실적 차트와 **같은 분기 칸**을 쓰게 축을 넘겨준다(회원님 11/02: "다 똑같은 형태").
   let rg = null;
+  FINRG_UI = null;
   if (pts.length >= 2) {
     // 기간은 엑셀처럼 끌어서 고른다(회원님 12/10) — 실적 비교 칸과 같은 막대. 아래 사업부·지역 그림도 같은 칸을 따른다.
     const L18 = pts.map(p => p[0]).filter(labFrom18).slice(-36), Q = L18.map(cmpQi).filter(v => v != null);
@@ -9356,6 +9357,7 @@ function finBlock(m, code) {
       if (b - a < 1) a = Math.max(lo, b - 1);
       rg = [a, b];
       html += finRangeUI(lo, hi, a, b);
+      FINRG_UI = [lo, hi, a, b];
     }
   }
   SEG_AXIS = pts.length >= 2 ? pts.map(p => p[0]).filter(labFrom18).slice(-36)
@@ -9391,6 +9393,8 @@ function finBlock(m, code) {
   const gg = D.geo && D.geo[key], og = D.ord && D.ord[key];
   if (gg) html += segChart(gg, f.cur || 'USD');
   if (og) html += segChart(og, f.cur || 'USD');
+  // 사업부·지역 그림 밑에도 같은 기간 막대 — 맨 위까지 올라가지 않고 고치게(회원님 12/10)
+  if (FINRG_UI && (sg || gg || og)) html += finRangeUI(...FINRG_UI);
   html += rtSegBlock(key);
   if (m === 'jp' || m === 'us') { html += '<div class="ghslot" data-key="' + key + '"></div>'; setTimeout(ghFill, 0); }
   // 맨 아래 실적 브리핑 — 차트를 못 읽고 지나가도 요점은 남게.
@@ -10032,7 +10036,7 @@ function yoyRange(vals, recent) {
 
 
 /* 상세창 기간 막대 — 고른 기간은 모든 회사에 같이 쓴다(이 브라우저에 남는다). w: '최근 n분기' 단추 */
-var MD_FIN = null, FINRG = { full: 1 };
+var FINRG_UI = null, MD_FIN = null, FINRG = { full: 1 };
 try { FINRG = JSON.parse(localStorage.getItem('es.finrg') || 'null') || FINRG; } catch (e) {}
 function finRangeUI(lo, hi, a, b) {
   const N = hi - lo + 1;
@@ -10044,7 +10048,7 @@ function finRangeUI(lo, hi, a, b) {
     }
     qs += '<span class="' + (i % 4 === 0 ? 'y0' : '') + '">' + (i % 4 + 1) + 'Q</span>';
   }
-  return '<div class="cmpsel" id="finRange" data-lo="' + lo + '" data-hi="' + hi + '" data-a="' + a + '" data-b="' + b + '"><span class="lbl">기간</span>' +
+  return '<div class="cmpsel finRange" data-lo="' + lo + '" data-hi="' + hi + '" data-a="' + a + '" data-b="' + b + '"><span class="lbl">기간</span>' +
     [['2년', 7], ['3년', 11], ['5년', 19], ['전체', 999]].map(([t, w]) =>
       '<button type="button" class="cmpb' + (b === hi && (w === 999 ? a === lo : a === Math.max(lo, hi - w) && a > lo) ? ' on' : '') + '" data-frw="' + w + '">' + t + '</button>').join('') +
     '<b class="cmprlab">' + cmpLab(a) + ' ~ ' + cmpLab(b) + '</b>' +
@@ -10055,11 +10059,15 @@ function finRangeUI(lo, hi, a, b) {
 function finRgSet(o) {
   FINRG = o;
   try { localStorage.setItem('es.finrg', JSON.stringify(o)); } catch (e) {}
-  if (MD_FIN) document.getElementById('mdFin').innerHTML = finBlock(MD_FIN[0], MD_FIN[1]) + (MD_FIN[0] === 'jp' ? monthlyBlock(MD_FIN[1]) : '');
+  if (!MD_FIN) return;
+  const el = document.getElementById('mdFin'), keep = [];
+  for (let p = el; p; p = p.parentElement) if (p.scrollTop) keep.push([p, p.scrollTop]);
+  el.innerHTML = finBlock(MD_FIN[0], MD_FIN[1]) + (MD_FIN[0] === 'jp' ? monthlyBlock(MD_FIN[1]) : '');
+  keep.forEach(([p, t]) => { p.scrollTop = t; });
 }
 (function finRgInit() {
-  let drag = null;
-  const rgEl = () => document.getElementById('finRange');
+  let drag = null, cur = null;
+  const rgEl = () => cur;
   const qAt = (rg, ev) => {
     const r = rg.querySelector('.cmpruler').getBoundingClientRect(), lo = +rg.dataset.lo, hi = +rg.dataset.hi;
     return lo + Math.max(0, Math.min(hi - lo, Math.floor((ev.clientX - r.left) / r.width * (hi - lo + 1))));
@@ -10070,14 +10078,14 @@ function finRgSet(o) {
     rg.querySelector('.cmprlab').textContent = cmpLab(x) + ' ~ ' + cmpLab(y);
   };
   document.addEventListener('click', e => {
-    const t = e.target.closest && e.target.closest('#finRange [data-frw]');
+    const t = e.target.closest && e.target.closest('.finRange [data-frw]');
     if (!t) return;
     const w = +t.dataset.frw;
     finRgSet(w === 999 ? { full: 1 } : { w });
   });
   document.addEventListener('pointerdown', e => {
-    const ru = e.target.closest && e.target.closest('#finRange .cmpruler'); if (!ru) return;
-    const rg = rgEl(); e.preventDefault();
+    const ru = e.target.closest && e.target.closest('.finRange .cmpruler'); if (!ru) return;
+    const rg = cur = ru.closest('.finRange'); e.preventDefault();
     const a = +rg.dataset.a, b = +rg.dataset.b, i = qAt(rg, e);
     const kind = e.target.classList.contains('l') ? 'l' : e.target.classList.contains('r') ? 'r'
       : (i >= a && i <= b && e.target.closest('.box')) ? 'm' : 'new';
