@@ -741,6 +741,46 @@
     "rev": 6882761000000,
     "src": "DART 2022 1분기 보고서 전년 동기"
    }
+  },
+  "us:TTE": {
+   "1Q22": {
+    "rev": 63950000000,
+    "src": "6-K Revenues from sales(소비세 차감) — 수집기는 소비세 포함 Sales"
+   },
+   "1Q23": {
+    "rev": 58233000000,
+    "src": "6-K Revenues from sales(소비세 차감) — 수집기는 소비세 포함 Sales"
+   },
+   "2Q23": {
+    "rev": 51534000000,
+    "src": "6-K Revenues from sales(소비세 차감) — 수집기는 소비세 포함 Sales"
+   },
+   "1Q24": {
+    "rev": 51883000000,
+    "src": "6-K Revenues from sales(소비세 차감) — 수집기는 소비세 포함 Sales"
+   },
+   "2Q24": {
+    "rev": 49183000000,
+    "src": "6-K Revenues from sales(소비세 차감) — 수집기는 소비세 포함 Sales"
+   },
+   "1Q25": {
+    "rev": 47899000000,
+    "src": "6-K Revenues from sales(소비세 차감) — 수집기는 소비세 포함 Sales"
+   },
+   "2Q25": {
+    "rev": 44676000000,
+    "src": "6-K Revenues from sales(소비세 차감) — 수집기는 소비세 포함 Sales"
+   }
+  },
+  "us:BABA": {
+   "2Q21": {
+    "rev": 205740000000,
+    "src": "6-K 분기 매출 — 사이트에 빈 분기"
+   },
+   "3Q21": {
+    "rev": 200690000000,
+    "src": "6-K 분기 매출 — 사이트에 빈 분기"
+   }
   }
  }
 }
