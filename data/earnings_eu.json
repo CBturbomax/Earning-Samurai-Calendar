@@ -1,34 +1,34 @@
 {
  "source": "stockanalysis.com 개요 페이지의 다음 발표일 (scrape_eu.py)",
- "ts": "2026-12-09T07:01",
+ "ts": "2026-12-10T07:08",
  "companies": {
   "OR": {
    "name": "로레알",
    "en": "L'Oréal",
    "sector": "화장품·미용",
    "cur": "EUR",
-   "cap": 247479888443.0
+   "cap": 247698138281.0
   },
   "BEI": {
    "name": "바이어스도르프",
    "en": "Beiersdorf",
    "sector": "화장품·미용",
    "cur": "EUR",
-   "cap": 17764195055.0
+   "cap": 17498146467.0
   },
   "GALD": {
    "name": "갈더마",
    "en": "Galderma",
    "sector": "화장품·미용",
-   "cur": "USD",
-   "cap": 45192015991.0
+   "cur": "CHF",
+   "cap": 44655681436.0
   },
   "ITP": {
    "name": "인터파퓸",
    "en": "Interparfums",
    "sector": "화장품·미용",
    "cur": "EUR",
-   "cap": 3222225906.0
+   "cap": 3229249831.0
   },
   "PUIG": {
    "name": "푸이그",
@@ -42,147 +42,147 @@
    "en": "LVMH",
    "sector": "명품·의류",
    "cur": "EUR",
-   "cap": 194798844695.0
+   "cap": 195193333939.0
   },
   "RMS": {
    "name": "에르메스",
    "en": "Hermès",
    "sector": "명품·의류",
    "cur": "EUR",
-   "cap": 131660599725.0
+   "cap": 130613180475.0
   },
   "KER": {
    "name": "케링",
    "en": "Kering",
    "sector": "명품·의류",
    "cur": "EUR",
-   "cap": 21109975308.0
+   "cap": 21080546904.0
   },
   "MONC": {
    "name": "몽클레르",
    "en": "Moncler",
    "sector": "명품·의류",
    "cur": "EUR",
-   "cap": 10430804113.0
+   "cap": 10335607726.0
   },
   "ITX": {
    "name": "인디텍스",
    "en": "Inditex",
    "sector": "명품·의류",
    "cur": "EUR",
-   "cap": 185592248732.0
+   "cap": 186215250574.0
   },
   "HM.B": {
    "name": "H&M",
    "en": "H&M",
    "sector": "명품·의류",
    "cur": "SEK",
-   "cap": 282158928280.0
+   "cap": 281201104478.0
   },
   "ADS": {
    "name": "아디다스",
    "en": "adidas",
    "sector": "명품·의류",
    "cur": "EUR",
-   "cap": 29413273457.0
+   "cap": 29318445827.0
   },
   "PUM": {
    "name": "퓨마",
    "en": "Puma",
    "sector": "명품·의류",
    "cur": "EUR",
-   "cap": 3387276904.0
+   "cap": 3319560808.0
   },
   "ASML": {
    "name": "ASML",
    "en": "ASML",
    "sector": "반도체",
    "cur": "EUR",
-   "cap": 467670355697.0
+   "cap": 458875246800.0
   },
   "ASM": {
    "name": "ASMI",
    "en": "ASM International",
    "sector": "반도체",
    "cur": "EUR",
-   "cap": 30559186688.0
+   "cap": 29846690624.0
   },
   "BESI": {
    "name": "BE세미컨덕터",
    "en": "BE Semiconductor",
    "sector": "반도체",
    "cur": "EUR",
-   "cap": 11311066610.0
+   "cap": 10919079758.0
   },
   "IFX": {
    "name": "인피니언",
    "en": "Infineon",
    "sector": "반도체",
    "cur": "EUR",
-   "cap": 59524494061.0
+   "cap": 60122795541.0
   },
   "STMPA": {
    "name": "ST마이크로",
    "en": "STMicroelectronics",
    "sector": "반도체",
-   "cur": "USD",
-   "cap": 33339314391.0
+   "cur": "EUR",
+   "cap": 33822298422.0
   },
   "ATS": {
    "name": "AT&S",
    "en": "AT&S",
    "sector": "반도체",
    "cur": "EUR",
-   "cap": 3970470000.0
+   "cap": 3954930000.0
   },
   "ENR": {
    "name": "지멘스에너지",
    "en": "Siemens Energy",
    "sector": "전력기기·전선",
    "cur": "EUR",
-   "cap": 108183314538.0
+   "cap": 110082167781.0
   },
   "SU": {
    "name": "슈나이더",
    "en": "Schneider Electric",
    "sector": "전력기기·전선",
    "cur": "EUR",
-   "cap": 133398794040.0
+   "cap": 135147315597.0
   },
   "ABBN": {
    "name": "ABB",
    "en": "ABB",
    "sector": "전력기기·전선",
-   "cur": "USD",
-   "cap": 124964616068.0
+   "cur": "CHF",
+   "cap": 125646934889.0
   },
   "PRY": {
    "name": "프리즈미안",
    "en": "Prysmian",
    "sector": "전력기기·전선",
    "cur": "EUR",
-   "cap": 30974866038.0
+   "cap": 30600773453.0
   },
   "NEX": {
    "name": "넥상스",
    "en": "Nexans",
    "sector": "전력기기·전선",
    "cur": "EUR",
-   "cap": 5430542908.0
+   "cap": 4311203951.0
   },
   "NKT": {
    "name": "NKT",
    "en": "NKT",
    "sector": "전력기기·전선",
-   "cur": "EUR",
-   "cap": 40943045466.0
+   "cur": "DKK",
+   "cap": 40461991407.0
   },
   "SIE": {
    "name": "지멘스",
    "en": "Siemens",
    "sector": "전력기기·전선",
    "cur": "EUR",
-   "cap": 203337814541.0
+   "cap": 204949459483.0
   }
  },
  "rows": [
@@ -230,6 +230,14 @@
    "date": "2027-02-02",
    "code": "ATS",
    "name": "AT&S",
+   "sector": "반도체",
+   "upcoming": true,
+   "est": false
+  },
+  {
+   "date": "2027-02-03",
+   "code": "IFX",
+   "name": "Infineon",
    "sector": "반도체",
    "upcoming": true,
    "est": false
