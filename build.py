@@ -10048,11 +10048,7 @@ function finRangeUI(lo, hi, a, b) {
     }
     qs += '<span class="' + (i % 4 === 0 ? 'y0' : '') + '">' + (i % 4 + 1) + 'Q</span>';
   }
-  return '<div class="cmpsel finRange" data-lo="' + lo + '" data-hi="' + hi + '" data-a="' + a + '" data-b="' + b + '"><span class="lbl">기간</span>' +
-    [['2년', 7], ['3년', 11], ['5년', 19], ['전체', 999]].map(([t, w]) =>
-      '<button type="button" class="cmpb' + (b === hi && (w === 999 ? a === lo : a === Math.max(lo, hi - w) && a > lo) ? ' on' : '') + '" data-frw="' + w + '">' + t + '</button>').join('') +
-    '<b class="cmprlab">' + cmpLab(a) + ' ~ ' + cmpLab(b) + '</b>' +
-    '<div style="flex-basis:100%;height:0"></div>' +
+  return '<div class="cmpsel finRange" data-lo="' + lo + '" data-hi="' + hi + '" data-a="' + a + '" data-b="' + b + '">' +
     '<div class="cmpruler"><div class="yr">' + yr + '</div><div class="qs">' + qs + '</div>' +
     '<div class="box" style="left:' + ((a - lo) / N * 100) + '%;width:' + ((b - a + 1) / N * 100) + '%"><i class="e l"></i><i class="e r"></i></div></div></div>';
 }
@@ -10075,7 +10071,6 @@ function finRgSet(o) {
   const paint = (rg, x, y) => {
     const lo = +rg.dataset.lo, N = +rg.dataset.hi - lo + 1, bx = rg.querySelector('.box');
     bx.style.left = (x - lo) / N * 100 + '%'; bx.style.width = (y - x + 1) / N * 100 + '%';
-    rg.querySelector('.cmprlab').textContent = cmpLab(x) + ' ~ ' + cmpLab(y);
   };
   document.addEventListener('click', e => {
     const t = e.target.closest && e.target.closest('.finRange [data-frw]');
