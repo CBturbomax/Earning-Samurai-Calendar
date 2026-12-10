@@ -1269,9 +1269,12 @@ def _fin_cells():
             FIN_DROP[key] = drop
             n += len(drop)
         # 사이트에 아예 없는 분기(TSMC 2Q20 등)는 새 줄로 넣는다 — 영업이익은 원문에 있을 때만.
-        if FIN_PK.get(key) and FIN_PK[key].get("freq") == "Q":
+        # 반기(H) 회사도 같다(골드필즈 2H22) — 칸 이름의 Q/H 가 freq 와 맞는 것만.
+        fq = (FIN_PK.get(key) or {}).get("freq")
+        if fq in ("Q", "H"):
             have = {p[0] for p in FIN_PK[key]["points"]}
-            add = [[lab, c["rev"], c.get("opi")] for lab, c in by.items() if c.get("rev") and lab not in have]
+            add = [[lab, c["rev"], c.get("opi")] for lab, c in by.items()
+                   if c.get("rev") and lab not in have and lab[1:2] == fq]
             if add:
                 FIN_PK[key]["points"] = sorted(FIN_PK[key]["points"] + add, key=lambda p: _lab_key(p[0]))
                 n += len(add)
