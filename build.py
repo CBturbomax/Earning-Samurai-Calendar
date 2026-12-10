@@ -1252,6 +1252,9 @@ def merge_fin(a, b):
 FIN = load_fin()
 # 수집기가 틀린 분기 총매출을 공시 값으로 칸 단위로 덮는다 — 화면 분기 이름 기준이라 pack_fin 뒤에 부른다(data/fin_cells.json — 세븐&아이·다카시마야·어플라이드디지털, 12/10).
 # 사업부 손값을 채우다 '부문 합 ≠ 총매출'로 드러난 것. 틀린 값보다 원문 값.
+FIN_DROP = {}
+
+
 def _fin_cells():
     try:
         cells = json.loads((HERE / "data" / "fin_cells.json").read_text(encoding="utf-8"))["stocks"]
@@ -1259,9 +1262,22 @@ def _fin_cells():
         return
     n = 0
     for key, by in cells.items():
+        # "drop": true — 수집기가 한 분기 밀려 아직 안 낸 분기까지 세운 줄(테라다인 4Q26·1Q27)을 뺀다. 사업부 이어 붙이기도 그 분기는 건너뛴다.
+        drop = {lab for lab, c in by.items() if c.get("drop")}
+        if drop and FIN_PK.get(key):
+            FIN_PK[key]["points"] = [p for p in FIN_PK[key]["points"] if p[0] not in drop]
+            FIN_DROP[key] = drop
+            n += len(drop)
+        # 사이트에 아예 없는 분기(TSMC 2Q20 등)는 새 줄로 넣는다 — 영업이익은 원문에 있을 때만.
+        if FIN_PK.get(key) and FIN_PK[key].get("freq") == "Q":
+            have = {p[0] for p in FIN_PK[key]["points"]}
+            add = [[lab, c["rev"], c.get("opi")] for lab, c in by.items() if c.get("rev") and lab not in have]
+            if add:
+                FIN_PK[key]["points"] = sorted(FIN_PK[key]["points"] + add, key=lambda p: _lab_key(p[0]))
+                n += len(add)
         for p in (FIN_PK.get(key) or {}).get("points") or []:   # 화면에 쓰는 [분기, 매출, 영업이익]
             c = by.get(p[0])
-            if not c:
+            if not c or c.get("drop"):
                 continue
             p[1] = c["rev"]
             if "opi" in c:
@@ -6199,6 +6215,8 @@ def build():
             old_ = (seg if ax_ == "seg" else {}).get(k_) or (KR_SEG.get(k_) or {}).get(ax_) or {}
             last_ = _lab_key(h_["pts"][-1][0])
             for r_ in old_.get("pts") or []:
+                if r_[0] in FIN_DROP.get(k_, ()):
+                    continue
                 if _lab_key(r_[0]) > last_:
                     row_ = [r_[0]] + [None] * len(h_["names"])
                     for j_, nm_ in enumerate(old_.get("names") or []):
@@ -6372,9 +6390,13 @@ def build():
             r_ = json.loads(p_.read_text(encoding="utf-8"))
         except ValueError:
             continue
-        if r_.get("seg_drop") and r_.get("key") in seg:
+        if r_.get("seg_drop") and not r_.get("seg") and r_.get("key") in seg:   # 손값에 사업부가 있으면 그게 이미 이긴다
             del seg[r_["key"]]
             seg_geo_dup[0] += 1
+    for k_, dr_ in FIN_DROP.items():   # fin_cells 의 drop 분기는 사업부·지역 그림에서도 뺀다(ATI '3Q28' 같은 가짜 분기)
+        for G_ in (seg, geo_out):
+            if G_.get(k_):
+                G_[k_]["pts"] = [r_ for r_ in G_[k_]["pts"] if r_[0] not in dr_]
     print(f"  사업부 칸이 지역 숫자와 똑같아 뺌: 사업부 그림 통째로 {seg_geo_dup[0]:,}곳 · 지역 칸만 {seg_geo_dup[1]:,}곳")
     if SEG:
         note = f"  사업부별 매출 {len(seg):,}종목"
