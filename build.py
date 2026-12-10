@@ -677,6 +677,11 @@ def pack_fin(rec):
         last = [p["end"] for p in pts if p.get("end")]
         if last:
             out["last"] = max(last)
+        if rec.get("opmFix"):      # 손 기록의 이익률만(영업이익 숫자는 없는 분기 — 앱러빈 옛 분기 = 앱 포함 전사 기준)
+            fx = {lab: rec["opmFix"][p["end"]] for lab, p in zip(labs, pts) if p.get("end") in rec["opmFix"]}
+            if fx:
+                out["opmFix"] = fx
+                out["opmNote"] = rec.get("opmNote") or ""
     if rec.get("half"):            # 유럽 반기 회사(scrape_eu.merge_hand) — 분기 매출은 points, 반기 손익은 여기(상세창이 차트를 하나 더 그린다)
         hp = dedup_points(rec["half"])
         out["half"] = {"freq": "H", "cur": rec.get("cur"), "points": [[h_label(p["end"], p.get("mid", "")), p["rev"], p.get("opi")] for p in hp]}
@@ -785,6 +790,8 @@ def load_fin():
         got = merge_fin(cur if cur and cur.get("points") else None, v)
         if cur and cur.get("eps") and not got.get("eps"):
             got = dict(got, eps=cur["eps"])
+        if v.get("opmFix"):
+            got = dict(got, opmFix=v["opmFix"], opmNote=v.get("opmNote", ""))
         out[key] = got
     for key, v in jp_old_fin().items():          # 1Q18 부터 — 비어 있는 옛 분기만 메운다(rank 가 가장 낮다)
         out[key] = merge_fin(out.get(key), v)
@@ -1128,6 +1135,8 @@ def hand_fin():
         if len(pts) >= 2:
             # win: 다른 소스가 틀린 칸이 있어 원문 값이 이겨야 하는 회사(리프트오프 — stockanalysis 가 1H24 를 반으로 나눠 1Q·2Q 에 같은 값)
             out[key] = {"v": 1, "freq": "Q", "cur": rec.get("cur") or "USD", "src": "handw" if rec.get("win") else "hand", "points": pts}
+            if rec.get("opm"):
+                out[key]["opmFix"], out[key]["opmNote"] = rec["opm"], rec.get("opm_note", "")
     print(f"  손으로 옮긴 분기 실적(공시 원문): {len(out):,}종목 · {sum(len(v['points']) for v in out.values()):,}분기")
     return out
 
@@ -10042,7 +10051,8 @@ function finChart(f) {
 
   // 영업이익률 축을 먼저 정해 둔다 — 매출 숫자를 막대 위에 쓸지 안에 쓸지
   // 정하려면 선이 어디를 지나는지 알아야 한다.
-  const opm = pts.map((p, i) => (p[2] != null && p[1]) ? [i, p[2] / p[1]] : null).filter(Boolean);
+  const OF = f.opmFix || {};      // 영업이익 숫자는 없고 이익률만 원문에서 아는 분기(앱러빈 옛 분기 — 앱 포함 전사 기준)
+  const opm = pts.map((p, i) => (p[2] != null && p[1]) ? [i, p[2] / p[1]] : (OF[p[0]] != null ? [i, OF[p[0]]] : null)).filter(Boolean);
   let oy = null;
   if (opm.length >= 2) {
     // 적자 회사는 이익률이 한 분기만 -989% 로 튀기도 한다. 그걸 축에 그대로
@@ -10106,8 +10116,8 @@ function finChart(f) {
       '<text class="vn opm" x="' + cx(o[0]).toFixed(1) + '" y="' + opmTy[o[0]].toFixed(1) +
       '" text-anchor="middle" style="font-size:16px;font-weight:800">' + pcN(o[1]) + '</text>').join('');
     const tk = [oy.mn, oy.mx];
-    if (oy.mn < 0 && oy.mx > 0) tk.splice(1, 0, 0);
-    if (oy.low != null) tk.unshift(oy.low);
+    if (oy.mn < 0 && oy.mx > 0 && Math.abs(oy(0) - oy(oy.mn)) > 18 && Math.abs(oy(0) - oy(oy.mx)) > 18) tk.splice(1, 0, 0);
+    if (oy.low != null && Math.abs(oy(oy.low) - oy(oy.mn)) > 18) tk.unshift(oy.low);   // 눈금끼리 겹치면 뺀다
     opmSvg = oy.cut.map(v => '<line x1="' + L + '" y1="' + oy(v).toFixed(1) + '" x2="' + (W - R) + '" y2="' + oy(v).toFixed(1) +
       '" style="stroke:rgba(255,140,66,.45);stroke-dasharray:4 4"/>').join('') + opmSvg;
     opmAxis = tk.map(v =>
@@ -10160,7 +10170,7 @@ function finChart(f) {
     '<span class="lg opm">영업이익률 (오른쪽)</span></div>' +
     yoySvg +
     '<div class="finlegend"><span class="lg yoy">매출 성장률 (YoY)</span>' +
-    '<span class="src">출처 ' + (SRC_KO[f.src || 'sec'] || '회사 공시') + '</span></div></div>';
+    '<span class="src">' + (f.opmNote ? esc(f.opmNote) + ' · ' : '') + '출처 ' + (SRC_KO[f.src || 'sec'] || '회사 공시') + '</span></div></div>';
 }
 function closeModal() { document.getElementById('mdBack').hidden = true; mdKey = null; }
 document.getElementById('mdClose').onclick = closeModal;
