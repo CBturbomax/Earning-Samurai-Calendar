@@ -6170,7 +6170,9 @@ def build():
     KR_SEG.update(eu_seg_hand())   # 유럽 — 회사 IR 에서 손으로 모은 사업부·지역(data/eu_seg/<코드>.json · 회원님 12/9)
     # 수집기가 빵꾸 낸 회사를 공시 원문으로 통째로 채운 것(data/seg_hand/<시장_코드>.json · 스시 체인, 회원님 12/9).
     # 손 값이 이기고, 손 값 마지막 분기보다 **뒤** 분기는 수집기 값을 같은 이름 칸에 이어 붙인다(새 분기는 저절로 들어오게).
+    SEG_HAND_KEYS = set()
     for k_, v_ in eu_seg_hand("seg_hand", "").items():
+        SEG_HAND_KEYS.add(k_)
         for ax_ in ("seg", "geo"):
             h_ = v_.get(ax_)
             if not h_:
@@ -6229,7 +6231,19 @@ def build():
                 ord_out[s_] = got
     for k_, v_ in KR_SEG.items():
         if k_ in on_screen and (v_.get("geo") or {}).get("pts"):
-            geo_out[k_] = {"names": v_["geo"]["names"], "pts": v_["geo"]["pts"], "ax": "지역"}
+            pts_ = [list(r_) for r_ in v_["geo"]["pts"]]
+            auto_ = geo_out.get(k_) if k_ in SEG_HAND_KEYS else None
+            if auto_:   # 손 지역값 뒤 분기는 수집기 지역값을 같은 이름 칸에 이어 붙인다(3D매트릭스 12/10)
+                last_ = _lab_key(pts_[-1][0])
+                for r_ in auto_.get("pts") or []:
+                    if _lab_key(r_[0]) > last_:
+                        row_ = [r_[0]] + [None] * len(v_["geo"]["names"])
+                        for j_, nm_ in enumerate(auto_.get("names") or []):
+                            if nm_ in v_["geo"]["names"]:
+                                row_[v_["geo"]["names"].index(nm_) + 1] = r_[j_ + 1]
+                        if any(x_ is not None for x_ in row_[1:]):
+                            pts_.append(row_)
+            geo_out[k_] = {"names": v_["geo"]["names"], "pts": pts_, "ax": "지역"}
     by_m = Counter(k.split(":")[0] for k in geo_out)
     by_o = Counter(k.split(":")[0] for k in ord_out)
     print(f"  지역별 매출 {len(geo_out):,}종목 {dict(by_m)} · 수주 {len(ord_out):,}종목 {dict(by_o)}")
