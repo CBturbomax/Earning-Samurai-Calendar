@@ -1,0 +1,341 @@
+{
+ "key": "us:HTHT",
+ "cur": "CNY",
+ "unit": "million",
+ "seg": {
+  "names": [
+   "H World 중국",
+   "H World 인터내셔널",
+   "직영·임차 호텔(2019년까지 구분)",
+   "위탁·가맹 호텔(2019년까지 구분)",
+   "기타(2019년까지 구분)"
+  ],
+  "periods": [
+   {
+    "end": "2018-03-31",
+    "months": 3,
+    "v": {
+     "직영·임차 호텔(2019년까지 구분)": 1576.0,
+     "위탁·가맹 호텔(2019년까지 구분)": 508.8,
+     "기타(2019년까지 구분)": 6.5
+    },
+    "src": "사이트 수집값 그대로(합=총매출 확인) 매출 유형 표(부문 공시 전·부문값 없음)"
+   },
+   {
+    "end": "2018-06-30",
+    "months": 3,
+    "v": {
+     "직영·임차 호텔(2019년까지 구분)": 1899.7,
+     "위탁·가맹 호텔(2019년까지 구분)": 616.0,
+     "기타(2019년까지 구분)": 5.6
+    },
+    "src": "사이트 수집값 그대로(합=총매출 확인) 매출 유형 표(부문 공시 전·부문값 없음)"
+   },
+   {
+    "end": "2018-09-30",
+    "months": 3,
+    "v": {
+     "직영·임차 호텔(2019년까지 구분)": 2052.6,
+     "위탁·가맹 호텔(2019년까지 구분)": 699.2,
+     "기타(2019년까지 구분)": 15.8
+    },
+    "src": "사이트 수집값 그대로(합=총매출 확인) 매출 유형 표(부문 공시 전·부문값 없음)"
+   },
+   {
+    "end": "2018-12-31",
+    "months": 3,
+    "v": {
+     "직영·임차 호텔(2019년까지 구분)": 1942.0,
+     "위탁·가맹 호텔(2019년까지 구분)": 703.0,
+     "기타(2019년까지 구분)": 38.0
+    },
+    "src": "사이트 수집값 그대로(합=총매출 확인) 매출 유형 표(부문 공시 전·부문값 없음)"
+   },
+   {
+    "end": "2019-03-31",
+    "months": 3,
+    "v": {
+     "직영·임차 호텔(2019년까지 구분)": 1706.0,
+     "위탁·가맹 호텔(2019년까지 구분)": 663.0,
+     "기타(2019년까지 구분)": 18.0
+    },
+    "src": "사이트 수집값 그대로(합=총매출 확인) 매출 유형 표(부문 공시 전·부문값 없음)"
+   },
+   {
+    "end": "2019-06-30",
+    "months": 3,
+    "v": {
+     "직영·임차 호텔(2019년까지 구분)": 2001.0,
+     "위탁·가맹 호텔(2019년까지 구분)": 803.0,
+     "기타(2019년까지 구분)": 55.0
+    },
+    "src": "H World 실적 보도자료(6-K EX-99.1) 2Q20 매출 유형 표(부문 공시 전·부문값 없음)"
+   },
+   {
+    "end": "2019-09-30",
+    "months": 3,
+    "v": {
+     "직영·임차 호텔(2019년까지 구분)": 2089.0,
+     "위탁·가맹 호텔(2019년까지 구분)": 939.0,
+     "기타(2019년까지 구분)": 27.0
+    },
+    "src": "사이트 수집값 그대로(합=총매출 확인) 매출 유형 표(부문 공시 전·부문값 없음)"
+   },
+   {
+    "end": "2019-12-31",
+    "months": 3,
+    "v": {
+     "직영·임차 호텔(2019년까지 구분)": 1921.0,
+     "위탁·가맹 호텔(2019년까지 구분)": 938.0,
+     "기타(2019년까지 구분)": 51.0
+    },
+    "src": "사이트 수집값 그대로(합=총매출 확인) 매출 유형 표(부문 공시 전·부문값 없음)"
+   },
+   {
+    "end": "2020-03-31",
+    "months": 3,
+    "v": {
+     "H World 중국": 1288.0,
+     "H World 인터내셔널": 725.0
+    },
+    "src": "사이트 수집값 그대로(합=총매출 확인) 부문표(Legacy-Huazhu→HWC, Legacy-DH→HWI)"
+   },
+   {
+    "end": "2020-06-30",
+    "months": 3,
+    "v": {
+     "H World 중국": 1822.0,
+     "H World 인터내셔널": 131.0
+    },
+    "src": "H World 실적 보도자료(6-K EX-99.1) 2Q20 부문표(Legacy-Huazhu→HWC, Legacy-DH→HWI)"
+   },
+   {
+    "end": "2020-09-30",
+    "months": 3,
+    "v": {
+     "직영·임차 호텔(2019년까지 구분)": 2131.0,
+     "위탁·가맹 호텔(2019년까지 구분)": 995.0,
+     "기타(2019년까지 구분)": 32.0
+    },
+    "src": "H World 실적 보도자료(6-K EX-99.1) 3Q21 매출 유형 표(부문 공시 전·부문값 없음)"
+   },
+   {
+    "end": "2020-12-31",
+    "months": 3,
+    "v": {
+     "H World 중국": 2821.0,
+     "H World 인터내셔널": 250.0
+    },
+    "src": "H World 실적 보도자료(6-K EX-99.1) 4Q21 부문표(Legacy-Huazhu→HWC, Legacy-DH→HWI)"
+   },
+   {
+    "end": "2021-03-31",
+    "months": 3,
+    "v": {
+     "H World 중국": 2174.0,
+     "H World 인터내셔널": 153.0
+    },
+    "src": "사이트 수집값 그대로(합=총매출 확인) 부문표(Legacy-Huazhu→HWC, Legacy-DH→HWI)"
+   },
+   {
+    "end": "2021-06-30",
+    "months": 3,
+    "v": {
+     "H World 중국": 3363.0,
+     "H World 인터내셔널": 224.0
+    },
+    "src": "H World 실적 보도자료(6-K EX-99.1) 2Q22 부문표(Legacy-Huazhu→HWC, Legacy-DH→HWI)"
+   },
+   {
+    "end": "2021-09-30",
+    "months": 3,
+    "v": {
+     "H World 중국": 2934.0,
+     "H World 인터내셔널": 589.0
+    },
+    "src": "H World 실적 보도자료(6-K EX-99.1) 4Q21 부문표(Legacy-Huazhu→HWC, Legacy-DH→HWI)"
+   },
+   {
+    "end": "2021-12-31",
+    "months": 3,
+    "v": {
+     "H World 중국": 2776.0,
+     "H World 인터내셔널": 572.0
+    },
+    "src": "H World 실적 보도자료(6-K EX-99.1) 4Q22 부문표(Legacy-Huazhu→HWC, Legacy-DH→HWI)"
+   },
+   {
+    "end": "2022-03-31",
+    "months": 3,
+    "v": {
+     "H World 중국": 2275.0,
+     "H World 인터내셔널": 406.0
+    },
+    "src": "H World 실적 보도자료(6-K EX-99.1) 2Q22 부문표(Legacy-Huazhu→HWC, Legacy-DH→HWI)"
+   },
+   {
+    "end": "2022-06-30",
+    "months": 3,
+    "v": {
+     "H World 중국": 2461.0,
+     "H World 인터내셔널": 921.0
+    },
+    "src": "H World 실적 보도자료(6-K EX-99.1) 2Q23 부문표(Legacy-Huazhu→HWC, Legacy-DH→HWI)"
+   },
+   {
+    "end": "2022-09-30",
+    "months": 3,
+    "v": {
+     "H World 중국": 3161.0,
+     "H World 인터내셔널": 932.0
+    },
+    "src": "H World 실적 보도자료(6-K EX-99.1) 4Q22 부문표(Legacy-Huazhu→HWC, Legacy-DH→HWI)"
+   },
+   {
+    "end": "2022-12-31",
+    "months": 3,
+    "v": {
+     "H World 중국": 2757.0,
+     "H World 인터내셔널": 949.0
+    },
+    "src": "H World 실적 보도자료(6-K EX-99.1) 4Q23 부문표(Legacy-Huazhu→HWC, Legacy-DH→HWI)"
+   },
+   {
+    "end": "2023-03-31",
+    "months": 3,
+    "v": {
+     "H World 중국": 3594.0,
+     "H World 인터내셔널": 886.0
+    },
+    "src": "H World 실적 보도자료(6-K EX-99.1) 2Q23 부문표(Legacy-Huazhu→HWC, Legacy-DH→HWI)"
+   },
+   {
+    "end": "2023-06-30",
+    "months": 3,
+    "v": {
+     "H World 중국": 4347.0,
+     "H World 인터내셔널": 1183.0
+    },
+    "src": "H World 실적 보도자료(6-K EX-99.1) 2Q23 부문표(Legacy-Huazhu→HWC, Legacy-DH→HWI)"
+   },
+   {
+    "end": "2023-09-30",
+    "months": 3,
+    "v": {
+     "H World 중국": 5113.0,
+     "H World 인터내셔널": 1175.0
+    },
+    "src": "H World 실적 보도자료(6-K EX-99.1) 4Q23 부문표(Legacy-Huazhu→HWC, Legacy-DH→HWI)"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 3,
+    "v": {
+     "H World 중국": 4384.0,
+     "H World 인터내셔널": 1201.0
+    },
+    "src": "H World 실적 보도자료(6-K EX-99.1) 4Q24 부문표(Legacy-Huazhu→HWC, Legacy-DH→HWI)"
+   },
+   {
+    "end": "2024-03-31",
+    "months": 3,
+    "v": {
+     "H World 중국": 4245.0,
+     "H World 인터내셔널": 1033.0
+    },
+    "src": "H World 실적 보도자료(6-K EX-99.1) 2Q24 부문표(Legacy-Huazhu→HWC, Legacy-DH→HWI)"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 3,
+    "v": {
+     "H World 중국": 4830.0,
+     "H World 인터내셔널": 1323.0
+    },
+    "src": "H World 실적 보도자료(6-K EX-99.1) 2Q25 부문표(Legacy-Huazhu→HWC, Legacy-DH→HWI)"
+   },
+   {
+    "end": "2024-09-30",
+    "months": 3,
+    "v": {
+     "H World 중국": 5162.0,
+     "H World 인터내셔널": 1280.0
+    },
+    "src": "H World 실적 보도자료(6-K EX-99.1) 4Q24 부문표(Legacy-Huazhu→HWC, Legacy-DH→HWI)"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 3,
+    "v": {
+     "H World 중국": 4789.0,
+     "H World 인터내셔널": 1241.0
+    },
+    "src": "H World 실적 보도자료(6-K EX-99.1) 4Q25 부문표(Legacy-Huazhu→HWC, Legacy-DH→HWI)"
+   },
+   {
+    "end": "2025-03-31",
+    "months": 3,
+    "v": {
+     "H World 중국": 4481.0,
+     "H World 인터내셔널": 918.0
+    },
+    "src": "H World 실적 보도자료(6-K EX-99.1) 2Q25 부문표(Legacy-Huazhu→HWC, Legacy-DH→HWI)"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 3,
+    "v": {
+     "H World 중국": 5115.0,
+     "H World 인터내셔널": 1330.0
+    },
+    "src": "H World 실적 보도자료(6-K EX-99.1) 2Q26 부문표(Legacy-Huazhu→HWC, Legacy-DH→HWI)"
+   },
+   {
+    "end": "2025-09-30",
+    "months": 3,
+    "v": {
+     "H World 중국": 5714.0,
+     "H World 인터내셔널": 1253.0
+    },
+    "src": "H World 실적 보도자료(6-K EX-99.1) 3Q26 부문표(Legacy-Huazhu→HWC, Legacy-DH→HWI)"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 3,
+    "v": {
+     "H World 중국": 5225.0,
+     "H World 인터내셔널": 1307.0
+    },
+    "src": "H World 실적 보도자료(6-K EX-99.1) 4Q25 부문표(Legacy-Huazhu→HWC, Legacy-DH→HWI)"
+   },
+   {
+    "end": "2026-03-31",
+    "months": 3,
+    "v": {
+     "H World 중국": 5031.0,
+     "H World 인터내셔널": 972.0
+    },
+    "src": "H World 실적 보도자료(6-K EX-99.1) 2Q26 부문표(Legacy-Huazhu→HWC, Legacy-DH→HWI)"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 3,
+    "v": {
+     "H World 중국": 5876.0,
+     "H World 인터내셔널": 1253.0
+    },
+    "src": "H World 실적 보도자료(6-K EX-99.1) 3Q26 부문표(Legacy-Huazhu→HWC, Legacy-DH→HWI)"
+   },
+   {
+    "end": "2026-09-30",
+    "months": 3,
+    "v": {
+     "H World 중국": 6603.0,
+     "H World 인터내셔널": 1157.0
+    },
+    "src": "H World 실적 보도자료(6-K EX-99.1) 3Q26 부문표(Legacy-Huazhu→HWC, Legacy-DH→HWI)"
+   }
+  ]
+ },
+ "note": "2020년 독일 DH 인수 뒤 부문 2개(Legacy-Huazhu=H World 중국, Legacy-DH=H World 인터내셔널; 2026년 HWC/HWI로 이름만 바뀜). 2019년까지는 단일 부문이라 매출 유형(직영·임차/위탁·가맹/기타)으로 둔다. 3Q20은 부문값을 못 찾아 매출 유형. 2025년부터 부문값은 부문 간 제거 전(제거액 RMB 5~22백만)."
+}
