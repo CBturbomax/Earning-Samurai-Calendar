@@ -6308,6 +6308,46 @@ def build():
         ser_n += 1
     if AI:
         print(f"  사업부별 매출: 보도자료 AI 판독으로 이번 분기를 이은 종목 {ai_n:,} · 지금 기준 시계열로 바꾼 종목 {ser_n:,}")
+    # 사업부 칸에 지역 숫자가 그대로 들어간 것(클라우드플레어 — 사업부 그림이 지역 그림과 똑같이 두 번, 회원님 12/10).
+    # 지역 표에 같은 이름·같은 값(2% 안)으로 있는 사업부 칸은 뺀다. 남은 칸이 둘 미만이거나 남은 것도 다 지역 이름이면 사업부 그림을 통째로 뺀다.
+    GEO_WORD = re.compile(r"미국|북미|남미|중남미|중미|아메리카|미주|유럽|아시아|일본|중국|중화권|한국|대한민국|캐나다|해외|국내|기타|EMEA|중동|아프리카|태평양|"
+                          r"인터내셔널|글로벌|지역|PRC|영국|독일|호주|국가|콜롬비아|멕시코|브라질|인도|대만|홍콩")
+    seg_geo_dup = [0, 0]
+    for k_, g_ in geo_out.items():
+        sg_ = seg.get(k_)
+        if not sg_ or k_ in SEG_HAND_KEYS:
+            continue
+        gi_ = {n_: j_ for j_, n_ in enumerate(g_["names"])}
+        gm_ = {r_[0]: r_ for r_ in g_["pts"]}
+        drop_ = []
+        for j_, n_ in enumerate(sg_["names"]):
+            if n_ not in gi_:
+                continue
+            ok_ = bad_ = 0
+            for r_ in sg_["pts"]:
+                a_ = r_[j_ + 1]
+                q_ = gm_.get(r_[0])
+                b_ = q_[gi_[n_] + 1] if q_ else None
+                if a_ is None or b_ is None:
+                    continue
+                if abs(a_ - b_) <= 0.02 * max(abs(a_), abs(b_), 1):
+                    ok_ += 1
+                else:
+                    bad_ += 1
+            if ok_ >= 1 and ok_ >= bad_ * 3:
+                drop_.append(j_)
+        if not drop_:
+            continue
+        left_ = [j_ for j_ in range(len(sg_["names"])) if j_ not in drop_]
+        if len(left_) < 2 or all(GEO_WORD.search(sg_["names"][j_]) for j_ in left_):
+            del seg[k_]
+            seg_geo_dup[0] += 1
+            continue
+        rows_ = [[r_[0]] + [r_[j_ + 1] for j_ in left_] for r_ in sg_["pts"]]
+        sg_["names"] = [sg_["names"][j_] for j_ in left_]
+        sg_["pts"] = [r_ for r_ in rows_ if any(x_ is not None for x_ in r_[1:])]
+        seg_geo_dup[1] += 1
+    print(f"  사업부 칸이 지역 숫자와 똑같아 뺌: 사업부 그림 통째로 {seg_geo_dup[0]:,}곳 · 지역 칸만 {seg_geo_dup[1]:,}곳")
     if SEG:
         note = f"  사업부별 매출 {len(seg):,}종목"
         if tossed:
