@@ -856,13 +856,15 @@ MIN_KRW = float(os.environ.get("TG_MIN_KRW", "1e11"))      # 1,000억 원
 # 미국 1,000억~5,000억 원은 '좋은 회사'만 보낸다(회원님 12/10: "이런 병신 쓰레기 기업들이 왜 이렇게 많아 · 좋은 회사 빼고는 다 빼버려").
 # 남기는 것: ① 성장 업종(반도체·AI·데이터센터·전력·방산·우주) ② 미용·뷰티 ③ 최근 4분기 매출이 평균 +15%↑ · 매 분기 +5%↑
 # ④ 회원님이 직접 살린 회사(TG_SMALL_KEEP). 광산·석유는 업종 칸이 비어도 사업 설명으로 한 번 더 거른다.
-MID_KRW = float(os.environ.get("TG_MID_KRW", "5e11"))      # 5,000억 원
+MID_KRW = float(os.environ.get("TG_MID_KRW", "1e12"))      # 1조 원 — 5,000억~1조도 같은 기준(회원님 12/10)
 TG_SMALL_KEEP = {"us:KRUS", "us:LWAY", "us:LSF", "us:TDUP", "us:RENT", "us:SERV", "us:ARBE", "us:LIDR", "us:SLNH",
                  "us:TP", "us:FATN", "us:CXDO", "us:NYXH", "us:HYPR", "us:CLPT", "us:STIM",
-                 "us:SY", "us:NUS", "us:SKIN", "us:YSG", "us:SLSN"}
+                 "us:SY", "us:NUS", "us:SKIN", "us:YSG", "us:SLSN",
+                 "us:HNST", "us:VITL", "us:HDL", "us:FLNC", "us:ADSE", "us:SLDP", "us:ENVX"}   # 5,000억~1조에서 살린 곳(12/10)
 SMALL_GROW = re.compile(r"(?i)semiconductor|\bchips?\b|data cent|artificial intelligence|\bAI\b|\bGPU|optical|photonic|"
                         r"power (equipment|generation|grid)|electrical (products|equipment)|aerospace|defen[cs]e|drone|space|satellite|"
-                        r"반도체|데이터센터|인공지능|전력|방산|우주|드론|광통신")
+                        r"energy storage|batter(y|ies)|\brestaurants?\b|"
+                        r"반도체|데이터센터|인공지능|전력|방산|우주|드론|광통신|배터리|에너지 ?저장|레스토랑|외식")   # 식당 브랜드도 살린다(12/10)
 SMALL_BEAUTY = re.compile(r"(?i)cosmetic|skin ?care|beauty|aesthetic|fragrance|hair care|화장품|미용|뷰티|에스테틱|성형|스킨케어")
 SMALL_DIG = re.compile(r"(?i)\bmining\b|\bmine\b|copper|gold|silver|lithium|uranium|oil|natural gas|광산|구리|금광|석유|채굴")
 
@@ -963,7 +965,7 @@ def tg_pick(ev, pts):
     if krw < MIN_KRW:
         return False, "시총 1,000억 원 미만" if krw else "시총 모름"
     if ev["mkt"] == "us" and krw < MID_KRW and not small_ok(ev, desc):
-        return False, "미국 시총 5,000억 원 미만(성장·미용·고성장 아님)"
+        return False, "미국 시총 1조 원 미만(성장·미용·식당·고성장 아님)"
     return True, cap_won(ev)
 
 
