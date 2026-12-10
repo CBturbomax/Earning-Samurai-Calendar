@@ -10059,13 +10059,11 @@ function finChart(f) {
     // 이익률 선이 막대 꼭대기를 지나가는 자리에서는 숫자끼리 겹친다. 막대 안에
     // 넣어 보려 했더니 막대가 글자보다 좁아 잘렸다. 글자에 바탕색 테두리를 둘러
     // 무엇 위에 놓이든 읽히게 한다(paint-order).
-    const oyy = opmAt[i];
-    let ty = (oyy != null && Math.abs(oyy - ry(v)) < 22) ? ry(v) - 19 : ry(v) - 6;
-    if (wide(fmtN(v)) && i % 2) ty -= 17;   // 칸보다 넓으면 한 칸 걸러 한 줄 위로만(회원님 12/9: 겹침 피하려 뒤죽박죽 만들지 말 것)
+    const ty = ry(v) - 6;   // 막대 바로 위에 정갈하게(회원님 12/10: 조금 겹쳐도 괜찮다 — 들쭉날쭉 올리지 말 것)
     bars += '<rect class="fb" x="' + x.toFixed(1) + '" y="' + ry(v).toFixed(1) +
       '" width="' + (step * 0.68).toFixed(1) + '" height="' + h.toFixed(1) + '"/>' +
       '<text class="vn rev" x="' + cx(i).toFixed(1) +
-      '" y="' + ty.toFixed(1) + '" text-anchor="middle" style="font-size:16px;font-weight:800">' + fmtN(v) + '</text>';
+      '" y="' + ty.toFixed(1) + '" text-anchor="middle" style="font-size:14px;font-weight:800;letter-spacing:-0.3px">' + fmtN(v) + '</text>';
   });
   const rAxis = [0, rmax / 2, rmax].map(v =>
     '<line class="fz" x1="' + L + '" y1="' + ry(v).toFixed(1) + '" x2="' + (W - R) +
