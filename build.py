@@ -1250,6 +1250,24 @@ def merge_fin(a, b):
 
 
 FIN = load_fin()
+# 수집기가 틀린 분기 총매출을 공시 값으로 칸 단위로 덮는다 — 화면 분기 이름 기준이라 pack_fin 뒤에 부른다(data/fin_cells.json — 세븐&아이·다카시마야·어플라이드디지털, 12/10).
+# 사업부 손값을 채우다 '부문 합 ≠ 총매출'로 드러난 것. 틀린 값보다 원문 값.
+def _fin_cells():
+    try:
+        cells = json.loads((HERE / "data" / "fin_cells.json").read_text(encoding="utf-8"))["stocks"]
+    except (OSError, ValueError, KeyError):
+        return
+    n = 0
+    for key, by in cells.items():
+        for p in (FIN_PK.get(key) or {}).get("points") or []:   # 화면에 쓰는 [분기, 매출, 영업이익]
+            c = by.get(p[0])
+            if not c:
+                continue
+            p[1] = c["rev"]
+            if "opi" in c:
+                p[2] = c["opi"]
+            n += 1
+    print(f"  총매출 칸 고침(fin_cells.json): {n:,}칸")
 FIN_PK = {}
 NEWEST_MON = 0
 
@@ -6146,6 +6164,7 @@ def build():
     global FIN_PK
     FIN_PK = {s: pack_fin(rec) for s, rec in FIN.items()
               if (rec.get("points") or rec.get("eps")) and s in on_screen}
+    _fin_cells()
     names_of = {}
     for p in packed + nodate:
         names_of.setdefault(p[9] + ":" + p[1], set()).update([p[2], p[7]])
@@ -6347,6 +6366,15 @@ def build():
         sg_["names"] = [sg_["names"][j_] for j_ in left_]
         sg_["pts"] = [r_ for r_ in rows_ if any(x_ is not None for x_ in r_[1:])]
         seg_geo_dup[1] += 1
+    # 손값 파일에 "seg_drop": true — 수집기가 지역을 사업부 칸에 넣은 회사(넥스테이지·팩트셋, 12/10). 사업부 그림을 뺀다.
+    for p_ in (HERE / "data" / "seg_hand").glob("*.json"):
+        try:
+            r_ = json.loads(p_.read_text(encoding="utf-8"))
+        except ValueError:
+            continue
+        if r_.get("seg_drop") and r_.get("key") in seg:
+            del seg[r_["key"]]
+            seg_geo_dup[0] += 1
     print(f"  사업부 칸이 지역 숫자와 똑같아 뺌: 사업부 그림 통째로 {seg_geo_dup[0]:,}곳 · 지역 칸만 {seg_geo_dup[1]:,}곳")
     if SEG:
         note = f"  사업부별 매출 {len(seg):,}종목"
