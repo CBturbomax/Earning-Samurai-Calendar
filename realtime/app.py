@@ -853,6 +853,43 @@ TG_KEEP = {"jp:5802", "jp:5801", "jp:5803", "jp:5805", "jp:5016", "jp:5706",
 BIO_DESC = re.compile(r"創薬|新薬開発|バイオベンチャー|신약|바이오벤처|drug discovery|clinical[- ]stage|biopharmaceutical company",
                       re.I)
 MIN_KRW = float(os.environ.get("TG_MIN_KRW", "1e11"))      # 1,000억 원
+# 미국 1,000억~5,000억 원은 '좋은 회사'만 보낸다(회원님 12/10: "이런 병신 쓰레기 기업들이 왜 이렇게 많아 · 좋은 회사 빼고는 다 빼버려").
+# 남기는 것: ① 성장 업종(반도체·AI·데이터센터·전력·방산·우주) ② 미용·뷰티 ③ 최근 4분기 매출이 평균 +15%↑ · 매 분기 +5%↑
+# ④ 회원님이 직접 살린 회사(TG_SMALL_KEEP). 광산·석유는 업종 칸이 비어도 사업 설명으로 한 번 더 거른다.
+MID_KRW = float(os.environ.get("TG_MID_KRW", "5e11"))      # 5,000억 원
+TG_SMALL_KEEP = {"us:KRUS", "us:LWAY", "us:LSF", "us:TDUP", "us:RENT", "us:SERV", "us:ARBE", "us:LIDR", "us:SLNH",
+                 "us:TP", "us:FATN", "us:CXDO", "us:NYXH", "us:HYPR", "us:CLPT", "us:STIM",
+                 "us:SY", "us:NUS", "us:SKIN", "us:YSG", "us:SLSN"}
+SMALL_GROW = re.compile(r"(?i)semiconductor|\bchips?\b|data cent|artificial intelligence|\bAI\b|\bGPU|optical|photonic|"
+                        r"power (equipment|generation|grid)|electrical (products|equipment)|aerospace|defen[cs]e|drone|space|satellite|"
+                        r"반도체|데이터센터|인공지능|전력|방산|우주|드론|광통신")
+SMALL_BEAUTY = re.compile(r"(?i)cosmetic|skin ?care|beauty|aesthetic|fragrance|hair care|화장품|미용|뷰티|에스테틱|성형|스킨케어")
+SMALL_DIG = re.compile(r"(?i)\bmining\b|\bmine\b|copper|gold|silver|lithium|uranium|oil|natural gas|광산|구리|금광|석유|채굴")
+
+
+def small_ok(ev, desc):
+    """미국 시총 1,000억~5,000억 원 회사 — 보낼 만한가(성장 업종 · 미용 · 매출 고성장 · 회원님이 살린 회사)."""
+    k = ev["key"]
+    if k in TG_SMALL_KEEP:
+        return True
+    txt = (H.ind.get(k, "") or "") + " " + desc
+    if SMALL_BEAUTY.search(txt):
+        return True
+    if SMALL_DIG.search(txt):
+        return False
+    if SMALL_GROW.search(txt):
+        return True
+    with H.lock:
+        f = (H.D.get("fin") or {}).get(k) or {}
+    pts = {p[0]: p[1] for p in (f.get("points") or []) if len(p) > 1 and p[1]}
+    labs = [p[0] for p in (f.get("points") or []) if len(p) > 1 and p[1]][-4:]
+    ys = []
+    for lab in labs:
+        prev = pts.get(_prev_year(lab))
+        if not prev:
+            return False
+        ys.append(pts[lab] / prev - 1)
+    return len(ys) == 4 and sum(ys) / 4 > 0.15 and min(ys) > 0.05
 # 코인 관련 회사 — 회원님 11/24: "미국·홍콩·일본 공통으로 비트코인이나 코인 관련 회사들도 다 빼버려." 채굴·거래소·코인 사 모으는 회사·
 # 스테이블코인·웹3. 업종 칸에는 안 잡히는 회사가 많아(스트래티지 = 소프트웨어, 메타플래닛 = 업종 없음) 이름과 사업 설명으로 가른다.
 # 가이던스를 올려도 안 보낸다. **'digital asset' 만으로는 안 건다** — 방송국(그레이 미디어)·콘텐츠 회사가 제 사이트를 그렇게 부른다.
@@ -925,6 +962,8 @@ def tg_pick(ev, pts):
         return False, "신약 개발 바이오 제외"                          # 시총 10조 원 이상(대형 제약)은 보낸다
     if krw < MIN_KRW:
         return False, "시총 1,000억 원 미만" if krw else "시총 모름"
+    if ev["mkt"] == "us" and krw < MID_KRW and not small_ok(ev, desc):
+        return False, "미국 시총 5,000억 원 미만(성장·미용·고성장 아님)"
     return True, cap_won(ev)
 
 
