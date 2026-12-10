@@ -9802,11 +9802,17 @@ function segLines(names, pts, vis, opt) {
     const rec = [];                                          // 최근 12칸의 값으로 가운데 띠를 잡는다(yoyMap)
     names.forEach((nm, j) => { if (vis(j)) for (let i = Math.max(0, n - 12); i < n; i++) { const v = opt.vals(i, j); if (v != null) rec.push(v); } });
     var M = yoyMap(all, rec); lo = M.lo; hi = M.hi;
+  } else if (opt.log) {
+    // 로그 축(실적 비교 · 회원님 12/10): 매출 차이가 큰 회사끼리 견줘도 작은 회사 선이 바닥에 깔리지 않게
+    const pos = all.filter(v => v > 0);
+    hi = niceMax(Math.max(...pos, 1)); lo = Math.pow(10, Math.floor(Math.log10(Math.min(...pos))));
   } else {
     const mx = Math.max(...all, 1), mn = Math.min(...all, 0);
     hi = niceMax(mx); lo = mn < 0 ? -niceMax(-mn) : 0;
   }
-  const y = opt.pct ? (v => BASE - (BASE - T) * M.pos(v)) : (v => BASE - (BASE - T) * (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo));
+  const y = opt.pct ? (v => BASE - (BASE - T) * M.pos(v))
+    : opt.log ? (v => BASE - (BASE - T) * (Math.log(Math.max(lo, Math.min(hi, v))) - Math.log(lo)) / (Math.log(hi) - Math.log(lo)))
+    : (v => BASE - (BASE - T) * (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo));
   let body = opt.pct ? M.breaks.map(v => '<line x1="' + L + '" y1="' + y(v).toFixed(1) + '" x2="' + (W - R) + '" y2="' + y(v).toFixed(1) +
     '" style="stroke:rgba(255,255,255,.35);stroke-dasharray:4 4"/>').join('') : '';
   const placed = [];                                       // 적은 숫자의 자리 — 옆 칸·다른 선의 숫자와 겹치면 다른 자리를 찾는다
@@ -9815,13 +9821,13 @@ function segLines(names, pts, vis, opt) {
   names.forEach((nm, j) => {
     if (!vis(j)) return;
     const c = (opt.colors && opt.colors[j]) || SEG_COLORS[j % SEG_COLORS.length];
-    const ps = pts.map((r, i) => { const v = opt.vals(i, j); return v == null ? null : [i, v]; }).filter(Boolean);
+    const ps = pts.map((r, i) => { const v = opt.vals(i, j); return v == null || (opt.log && v <= 0) ? null : [i, v]; }).filter(Boolean);
     if (!ps.length) return;
     let d = '', prev = null;
     ps.forEach(([i, v]) => { d += (prev !== null && i === prev + 1 ? 'L' : 'M') + cx(i).toFixed(1) + ',' + y(v).toFixed(1); prev = i; });
     body += '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + (opt.sw || 3) + '"/>';
     // 바닥에 깔린 작은 부문(축 높이의 4% 밑)은 숫자를 안 적는다 — 아래 분기 이름과 겹쳐 둘 다 안 읽혔다(에스티로더 '기타').
-    const tiny = !opt.pct && multi && Math.max(...ps.map(q => Math.abs(q[1]))) < (hi - lo) * 0.04;
+    const tiny = !opt.pct && !opt.log && multi && Math.max(...ps.map(q => Math.abs(q[1]))) < (hi - lo) * 0.04;
     ps.forEach(([i, v]) => {
       const yy = y(v), x = cx(i);
       body += '<circle class="dot" cx="' + x.toFixed(1) + '" cy="' + yy.toFixed(1) + '" r="3.8" fill="' + c + '"><title>' +
@@ -9840,7 +9846,13 @@ function segLines(names, pts, vis, opt) {
         (opt.pct && !multi && v < 0 ? '#5fb3ff' : c) + '">' + txt + '</text>';
     });
   });
-  const ticks = opt.pct ? M.ticks : (lo < 0 ? [lo, 0, hi] : [0, hi / 2, hi]);
+  let ticks = opt.pct ? M.ticks : (lo < 0 ? [lo, 0, hi] : [0, hi / 2, hi]);
+  if (opt.log && !opt.pct) {                               // 1·2·5 눈금 — 너무 많으면 10배 눈금만
+    ticks = [];
+    for (let e = lo; e <= hi * 1.0001; e *= 10) [1, 2, 5].forEach(m => { if (e * m <= hi * 1.0001) ticks.push(e * m); });
+    if (ticks.length > 7) ticks = ticks.filter(v => Math.abs(Math.log10(v) % 1) < 1e-9);
+    if (!ticks.includes(hi)) ticks.push(hi);
+  }
   const axis = ticks.map(v =>
     '<line class="' + (v === 0 && (lo < 0 || opt.pct) ? 'fzero' : 'fz') + '" x1="' + L + '" y1="' + y(v).toFixed(1) + '" x2="' + (W - R) +
     '" y2="' + y(v).toFixed(1) + '"/><text class="fx" x="' + (L - 8) + '" y="' + (y(v) + 5).toFixed(1) +
@@ -10733,7 +10745,12 @@ function cmpSeries(k, it) {
         const gone = m => v[m] == null && q[m] != null && P(1, m) == null && P(2, m) == null;
         const born = m => v[m] != null && q[m] == null && n >= 2 && P(-2, m) == null;
         const churn = v.some((x, m) => m !== j && (gone(m) ? q[m] / qt > 0.10 : born(m) ? x / tot > 0.10 : false));
-        brk = churn && qt > 0 && Math.abs(v[j] / q[j] - tot / qt) > 0.10;
+        // 옆 줄이 **사라지기만** 하고(새 줄 없음) 이 줄이 그 몫을 떠안지 않았으면 매각이다 — 이 줄은 그대로라 YoY 를 그린다
+        // (앱러빈 2Q25: 앱 사업 매각, 광고 줄은 그대로인데 YoY 가 1년 통째로 비었다 · 회원님 12/10)
+        const bornAny = v.some((x, m) => m !== j && born(m) && x / tot > 0.10);
+        const goneV = q.reduce((s, x, m) => s + (m !== j && gone(m) && x > 0 ? x : 0), 0);
+        const sold = !bornAny && goneV > 0 && v[j] - q[j] < goneV * 0.5;
+        brk = churn && !sold && qt > 0 && Math.abs(v[j] / q[j] - tot / qt) > 0.10;
       }
       put(p[0], { rev: p[j + 1], tot: tot || null, brk: brk ? 1 : 0 });
     });
@@ -10847,8 +10864,15 @@ function cmpDraw() {
       return;
     }
     const pct = m.kind === 'pct', fmt = pct ? pcN : fmtN;
-    const opt = { vals: val, fmt, pct, H: 340, W: Math.max(1000, n * 34), colors, fs: 20, ax: 16, sw: 3.4, halo: 1 };   // 화면 폭 1000 안 · 글씨 크고 진하게(12/9)   // 점마다 숫자를 다 적는다(회원님 12/9) — 칸이 많으면 그림을 넓혀 숫자 자리를 낸다
-    let cell = CS.m.includes(m.id) ? '<div class="cmpcell"><div class="finhead sub">' + m.t + '</div>' + segLines(names, labs, ok, opt) + '</div>' : '';
+    let logOn = false;
+    if (!pct && m.id === 'rev') {                              // 큰 회사와 작은 회사 차이가 5배 넘으면 로그 축(회원님 12/10). '축' 단추로 바꾼다
+      const mx = names.map((_, j) => Math.max(0, ...labs.map((_, i) => val(i, j) || 0))).filter(v => v > 0);
+      logOn = CS.ax === 'log' || (CS.ax !== 'lin' && mx.length > 1 && Math.max(...mx) / Math.min(...mx) > 5);
+    }
+    const opt = { log: logOn, vals: val, fmt, pct, H: 340, W: Math.max(1000, n * 34), colors, fs: 20, ax: 16, sw: 3.4, halo: 1 };   // 화면 폭 1000 안 · 글씨 크고 진하게(12/9)   // 점마다 숫자를 다 적는다(회원님 12/9) — 칸이 많으면 그림을 넓혀 숫자 자리를 낸다
+    let cell = CS.m.includes(m.id) ? '<div class="cmpcell"><div class="finhead sub">' + m.t +
+      (m.id === 'rev' ? ' <button type="button" class="cmpb' + (logOn ? ' on' : '') + '" data-cmpax="' + (logOn ? 'lin' : 'log') + '" title="로그 축: 매출 차이가 큰 회사끼리도 선 모양(성장)이 같은 눈으로 보인다">' +
+        (logOn ? '로그 축 ✓' : '로그 축') + '</button>' : '') + '</div>' + segLines(names, labs, ok, opt) + '</div>' : '';
     if (CS.m.includes(m.id + '_y')) {
       const yv = (i, j) => {
         const c = at(j, a + i), o = at(j, a + i - 4);
@@ -10859,7 +10883,7 @@ function cmpDraw() {
         return pct ? p - q : (q > 0 ? p / q - 1 : null);
       };
       cell += '<div class="cmpcell"><div class="finhead sub">' + m.t + (pct ? ' YoY(%p)' : ' YoY') + '</div>' +
-        segLines(names, labs, ok, Object.assign({}, opt, { vals: yv, pct: true,
+        segLines(names, labs, ok, Object.assign({}, opt, { vals: yv, pct: true, log: false,
           fmt: pct ? (v => (v >= 0 ? '+' : '') + (v * 100).toFixed(1) + 'p') : pcN })) + '</div>';
     }
     cells.push(cell);
@@ -10935,6 +10959,7 @@ function cmpAddCo(k, it) {
     }
     if (t.dataset.cmpdel != null) { CS.cos.splice(+t.dataset.cmpdel, 1); cmpSave(); cmpDraw(); return; }
     if (t.dataset.cmpclear) { CS.cos = []; cmpSave(); cmpDraw(); return; }
+    if (t.dataset.cmpax) { CS.ax = t.dataset.cmpax; cmpSave(); cmpDraw(); return; }   // 로그 축 켜고 끄기
     if (t.dataset.met) {
       const n = CS.m.indexOf(t.dataset.met);
       if (n >= 0) CS.m.splice(n, 1); else CS.m.push(t.dataset.met);
