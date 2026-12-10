@@ -7488,8 +7488,11 @@ body.ph .md .ms { font-size:15px; }
 .fdnew { font-size:11px; font-weight:800; color:#fff; background:var(--a1); border-radius:4px;
          padding:1px 5px; letter-spacing:.3px; }
 .fdnone { color:var(--mute); font-size:15px; padding:18px 16px; }
+/* 시장 탭이 오른쪽 피드 밑으로 들어가 잘렸다(회원님 12/10 — 유럽 탭). 피드 폭만큼 비워 두고 줄바꿈한다. */
+.hero .mtabs { margin-right:calc(clamp(340px, calc(100% - 1030px), 560px) + 14px); }
 @media (max-width:1330px) {
   .feed { position:static; width:auto; height:300px; margin:14px 0 6px; }
+  .hero .mtabs { margin-right:0; }
 }
 
 .foot { color:var(--mute); font-size:17px; margin-top:56px; line-height:1.7;
