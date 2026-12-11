@@ -710,6 +710,22 @@ def hk_too_small(key, cap_usd_bn, krw_per_usd):
     return cap_usd_bn * 1e9 * krw_per_usd < HK_MIN_KRW
 
 
+# 시장별 시총 하한 — 이 밑은 사이트(캘린더·검색·상세창)에서 뺀다. 회원님 12/11: "일본, 홍콩, 미국 다 시총 500억 언더는 걍 싹 다 지워버려".
+# 홍콩은 12/3 부터 1,000억이라 그대로 둔다(더 높다). 시총을 모르는 회사(0)는 빼지 않는다 — 못 받은 큰 회사일 수 있다.
+MIN_KRW_BY_MKT = {"us": 5e10, "jp": 5e10, "hk": HK_MIN_KRW}
+
+
+def too_small(key, cap_usd_bn, krw_per_usd):
+    """시장별 하한(MIN_KRW_BY_MKT)보다 시총이 작은가. 홍콩 예외(HK_SMALL_KEEP)는 그대로."""
+    m = key.split(":")[0]
+    if m == "hk":
+        return hk_too_small(key, cap_usd_bn, krw_per_usd)
+    lo = MIN_KRW_BY_MKT.get(m)
+    if not lo or not cap_usd_bn or not krw_per_usd:
+        return False
+    return cap_usd_bn * 1e9 * krw_per_usd < lo
+
+
 # 홍콩 '짜치는 회사' 거름의 예외 — 회원님 12/3: IMAX차이나·퉁런탕은 남기고, 퍼펙트메디컬도 · "산업이 미용이면 다 빼(남겨) — 산업 순풍이 좋다".
 # 미용 여부는 build.py 의 hk_weak 가 한국어 사업 설명(미용·뷰티·화장품·성형·에스테틱)으로 본다.
 HK_WEAK_KEEP = {"hk:01970", "hk:01666", "hk:01830"}
