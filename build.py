@@ -3691,6 +3691,199 @@ try:
     load_fpi_seg()
 except Exception as _e:                      # noqa: BLE001
     print(f"  ! 외국 기업 사업부 싣기 실패: {_e!r}")
+
+
+def _seg_ratio(rec, fin_pts):
+    """부문 기록 하나의 '부문 합 ÷ 총매출' 평소값 — 고른 회사만(0.9~1.7 칸이 6개 이상, 그중 60% 가 가운뎃값 ±5%). 못 잡으면 None."""
+    rat = []
+    for r in rec.get("pts") or []:
+        if not re.match(r"\d{4}-\d\d-\d\d$", str(r[0])):
+            continue
+        d = date.fromisoformat(r[0])
+        c = min(fin_pts, key=lambda x: abs((x[0] - d).days), default=None)
+        sm = sum(v for v in r[1:] if v)
+        if c and abs((c[0] - d).days) <= 20 and c[1] and sm:
+            rat.append(sm / c[1])
+    good = sorted(x for x in rat if 0.9 <= x <= 1.7)
+    if len(good) < 6:
+        return None
+    m = good[len(good) // 2]
+    return m if sum(1 for x in good if abs(x / m - 1) <= 0.05) >= 0.6 * len(good) else None
+
+
+Q4FIX = {"rev": 0, "cos": set(), "ex": [], "jp": 0, "jpcos": set(), "jpex": []}
+
+
+def fin_rev_by_seg():
+    """**SEC 총매출이 틀린 분기를 stockanalysis 값으로 바꾼다 — 사업부 합이 그쪽을 가리킬 때만**(12/11 회원님: "4분기 빠진 회사가 너무 많다").
+    리바이스 4Q23: SEC 총매출 1,305(10-K 연간 재표시값 − 옛 9개월 — 도커스 매각으로 연간만 계속사업 기준이 됐다) · stockanalysis 1,642 ·
+    사업부 합(이력의 같은 분기) 1,642. 틀린 총매출과 대 보다 사업부 칸이 '합이 평소와 12% 넘게 어긋난 칸'으로 지워져 4분기만 비었다.
+    바꾸는 조건: stockanalysis 와 3% 넘게 다르고, 같은 분기 부문 줄(SEG·GEO·옛 이력) 하나가 '평소 비율 × stockanalysis' 의 2% 안이며
+    '평소 비율 × SEC' 와는 5% 넘게 어긋날 때. 두 소스 + 사업부 합이 한쪽을 가리키는 셈이라 지어낸 값이 아니다.
+    정의가 늘 다른 회사(셰브런 — 소비세 포함)는 평소 비율이 SEC 기준으로 잡혀 이 조건에 안 걸린다."""
+    intl = _read_stocks("financials_intl.json").get("stocks") or {}
+    hist = {}
+    for name in sorted(p.name for p in (HERE / "data").glob("segments_hist_us_s*.json")):
+        for k0, v in (_read_stocks(name).get("stocks") or {}).items():
+            hist.setdefault(k0 if ":" in k0 else "us:" + k0, []).append(v)
+    for k, f in FIN.items():
+        if not k.startswith("us:") or f.get("freq") != "Q" or (f.get("cur") or "USD") != "USD":
+            continue
+        w = intl.get(k) or {}
+        if (w.get("cur") or "USD") != "USD" or w.get("freq") not in (None, "Q"):
+            continue
+        wi = [(date.fromisoformat(p["end"]), p["rev"]) for p in w.get("points") or [] if p.get("end") and p.get("rev")]
+        if len(wi) < 4:
+            continue
+        fin_pts = [(date.fromisoformat(p["end"]), p.get("rev")) for p in f.get("points") or [] if p.get("end")]
+        recs = []
+        for src in (SEG.get(k), GEO.get(k)):
+            if src:
+                m = _seg_ratio(src, fin_pts)
+                if m:
+                    recs.append((m, [src] + (hist.get(k, []) if src is SEG.get(k) else [])))
+        if not recs:
+            continue
+        for p in f.get("points") or []:
+            rv, e = p.get("rev"), p.get("end")
+            if not (rv and e):
+                continue
+            d = date.fromisoformat(e)
+            iv = next((x[1] for x in wi if abs((x[0] - d).days) <= 10), None)
+            if not iv or iv <= 0 or abs(rv / iv - 1) <= 0.03:
+                continue
+            hit = False
+            for m, srcs in recs:
+                for s in srcs:
+                    for r in s.get("pts") or []:
+                        if not re.match(r"\d{4}-\d\d-\d\d$", str(r[0])) or abs((date.fromisoformat(r[0]) - d).days) > 20:
+                            continue
+                        sm = sum(v for v in r[1:] if v and v > 0)
+                        if sm and abs(sm / (m * iv) - 1) <= 0.02 and abs(sm / (m * rv) - 1) > 0.05:
+                            hit = True
+                            break
+                    if hit:
+                        break
+                if hit:
+                    break
+            if hit:
+                if len(Q4FIX["ex"]) < 10:
+                    Q4FIX["ex"].append(f"{k} {e} {rv / 1e6:,.0f}→{iv / 1e6:,.0f}M")
+                p["rev"] = iv
+                p["revfix"] = 1
+                Q4FIX["rev"] += 1
+                Q4FIX["cos"].add(k)
+    if Q4FIX["rev"]:
+        print(f"  SEC 총매출을 stockanalysis 값으로 바꾼 분기(사업부 합이 그쪽과 맞음): {Q4FIX['rev']:,}칸 · {len(Q4FIX['cos']):,}곳")
+        print("    예: " + " / ".join(Q4FIX["ex"]))
+
+
+def _jp_norm(n):
+    n = re.sub(r"[\s　「」『』()（）・㈱]", "", str(n))
+    n = re.sub(r"(事業|部門|セグメント|関連事業)$", "", n)
+    return n.lower()
+
+
+def jp_q4_from_annual():
+    """**일본 결산 분기 = 有報 연간 − 앞 세 분기**(12/11 회원님: "4분기 빠진 회사가 너무 많다"). 결산단신 첨부에 연간 부문 표가 없는
+    회사가 많아 결산 분기(3월 결산이면 1Q 칸)만 비었다. edinetdb 연간 부문(segments_jp_hist 의 rows)은 2014년치부터 있다.
+    지어 넣지 않게 거는 조건(하나라도 어긋나면 그 칸은 비운다):
+      · 그 해 연간 합이 우리 총매출 네 분기 합(× 평소 비율)과 3% 안 — 그래야 그 칸이 그 해의 결산 분기다
+      · 앞 세 분기 줄이 다 있고, 거기 값이 있는 부문이 전부 연간 줄과 짝지어진다(이름이 같거나, 아니면 '연간 ÷ 세 분기 합'이
+        1.15~1.8 인 연간 줄이 딱 하나)
+      · 되살린 값이 전부 양수이고 그 부문 세 분기 평균의 0.3~3배
+      · 되살린 칸의 합이 그 분기 총매출 × 평소 비율과 3% 안"""
+    ann_all = _read_stocks("segments_jp_hist.json").get("stocks") or {}
+    for k, rec in SEG.items():
+        if not k.startswith("jp:"):
+            continue
+        a, f = ann_all.get(k), FIN.get(k)
+        if not a or not a.get("rows") or not f or f.get("freq") != "Q":
+            continue
+        pts = [r for r in rec.get("pts") or [] if re.match(r"\d{4}-\d\d-\d\d$", str(r[0]))]
+        if len(pts) != len(rec.get("pts") or []) or len(pts) < 4:
+            continue
+        names = list(rec.get("names") or [])
+        fin = sorted((date.fromisoformat(p["end"]), p["rev"]) for p in f.get("points") or [] if p.get("end") and p.get("rev"))
+        m = _seg_ratio(rec, fin)
+        if not m or not 0.95 <= m <= 1.3:
+            continue
+        byyear = {}
+        for r in a["rows"]:
+            if len(r) >= 3 and r[2] is not None:
+                byyear.setdefault(r[0], {})[r[1]] = r[2]
+        rowd = [(date.fromisoformat(r[0]), r) for r in pts]
+
+        def near(lst, d):
+            return next((x for x in lst if abs((x[0] - d).days) <= 20), None)
+        add = []
+        for i, (d4, rv4) in enumerate(fin):
+            if i < 3 or near(rowd, d4) or d4 < date(2017, 1, 1):
+                continue
+            q123 = fin[i - 3:i]
+            if (d4 - q123[0][0]).days > 300:
+                continue
+            tot4 = rv4 + sum(x[1] for x in q123)
+            yr = next((y for y in (d4.year, d4.year - 1, d4.year + 1)
+                       if sum(v for v in byyear.get(y, {}).values() if v and v > 0)
+                       and abs(sum(v for v in byyear[y].values() if v and v > 0) / (tot4 * m) - 1) <= 0.03), None)
+            if yr is None:
+                continue
+            rows3 = [near(rowd, x[0]) for x in q123]
+            if any(r is None for r in rows3):
+                continue
+            live = [j for j in range(len(names)) if all(j + 1 < len(r[1]) and r[1][j + 1] for r in rows3)]
+            # 세 분기 중 어디든 값이 있는 부문이 live 밖에 있으면(한두 분기만 있는 부문) 칸이 반쪽이 된다 — 안 한다
+            if len(live) < 2 or any(j + 1 < len(r[1]) and r[1][j + 1] and j not in live for r in rows3 for j in range(len(names))):
+                continue
+            ay = byyear[yr]
+            amap = {}
+            for j in live:
+                nm = names[j]
+                hit = [an for an in ay if an == nm] or \
+                    [an for an in ay if _jp_norm(nm) and _jp_norm(an) == _jp_norm(nm)] or \
+                    [an for an in ay if seg_key(an) and seg_key(an) == seg_key(nm)]
+                if len(hit) == 1:
+                    amap[j] = hit[0]
+            # 이름이 안 맞는 부문은 값으로 — '연간 ÷ 세 분기 합'이 1.15~1.8 인 남은 연간 줄이 딱 하나이고, 그 줄도 이 부문 하나에만 맞을 때
+            left_a = [an for an in ay if an not in amap.values() and ay[an] and ay[an] > 0]
+            left_j = [j for j in live if j not in amap]
+            fits = {j: [an for an in left_a if 1.15 <= ay[an] / sum(r[1][j + 1] for r in rows3) <= 1.8] for j in left_j}
+            for j in left_j:
+                if len(fits[j]) == 1 and sum(1 for jj in left_j if fits[j][0] in fits[jj]) == 1:
+                    amap[j] = fits[j][0]
+            if len(amap) != len(live) or len(set(amap.values())) != len(amap):
+                continue
+            new = {}
+            for j, an in amap.items():
+                q3 = sum(r[1][j + 1] for r in rows3)
+                v = ay[an] - q3
+                if v <= 0 or not 0.3 <= v / (q3 / 3) <= 3:
+                    new = None
+                    break
+                new[j] = v
+            if not new or abs(sum(new.values()) / (rv4 * m) - 1) > 0.03:
+                continue
+            row = [d4.isoformat()] + [new.get(j) for j in range(len(names))]
+            add.append(row)
+            if len(Q4FIX["jpex"]) < 8:
+                Q4FIX["jpex"].append(f"{k} {row[0]}")
+        if add:
+            rec["pts"] = sorted([list(r) for r in rec["pts"]] + add, key=lambda r: str(r[0]))
+            Q4FIX["jp"] += len(add)
+            Q4FIX["jpcos"].add(k)
+    if Q4FIX["jp"]:
+        print(f"  일본 결산 분기를 '有報 연간 − 앞 세 분기'로 채운 칸: {Q4FIX['jp']:,}칸 · {len(Q4FIX['jpcos']):,}곳 (예: {' / '.join(Q4FIX['jpex'])})")
+
+
+try:
+    fin_rev_by_seg()
+except Exception as _e:                      # noqa: BLE001
+    print(f"  ! SEC 총매출 바로잡기 실패: {_e!r}")
+try:
+    jp_q4_from_annual()
+except Exception as _e:                      # noqa: BLE001
+    print(f"  ! 일본 결산 분기 되살리기 실패: {_e!r}")
 try:
     seg_repair()
 except Exception as _e:                      # noqa: BLE001 — 바로잡기가 죽어도 빌드는 간다
