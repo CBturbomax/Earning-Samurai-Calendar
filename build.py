@@ -32,7 +32,7 @@ from descriptions import DESC_KO
 from markets import (CAP_STEPS, HK_TYPICAL, HKT, HOLIDAYS, JP_TYPICAL, KST, ETF_TITLE,
                      MARKET_KO, MARKET_ORDER, MARKETS, SECTOR_KO, SEG_KO_CJK,
                      SEG_KO_EN, SEG_KO_FULL, TIMING_KO, US_AMC, US_BMO, US_EDT,
-                     US_EST, US_SECTOR_KO, USD_KRW, holiday_ko, excluded, us_listed_only, JP_NOCAP_KEEP, JP_NOCAP_DROP, US_LISTED_KEEP, blocked, blocked_set, hk_too_small, HK_WEAK_KEEP, HK_BEAUTY)
+                     US_EST, US_SECTOR_KO, USD_KRW, holiday_ko, excluded, us_listed_only, JP_NOCAP_KEEP, JP_NOCAP_DROP, US_LISTED_KEEP, blocked, blocked_set, hk_too_small, too_small, MIN_KRW_BY_MKT, HK_WEAK_KEEP, HK_BEAUTY)
 from translit import to_korean
 
 HERE = Path(__file__).parent
@@ -532,7 +532,7 @@ def drop_banks_reits(m, rows):
         sec = r.get("sector", "") or SECTORS.get(k, "")
         if excluded(m, r.get("name", ""), sec, ind, key=k) or blocked(m, c):
             bad.add(c)
-        elif hk_too_small(k, r.get("cap") or CAPS.get(k, 0), KRW_NOW):         # 홍콩 시총 1,000억 원 미만(회원님 12/3)
+        elif too_small(k, r.get("cap") or CAPS.get(k, 0), KRW_NOW):            # 시총 하한 — 홍콩 1,000억(12/3) · 미국·일본 500억(12/11) 원 미만
             bad.add(c)
             small.add(c)
         elif m == "hk" and hk_weak(k, r.get("cap") or CAPS.get(k, 0)):          # 홍콩 매출 정체·적자 지속(회원님 12/3)
@@ -549,7 +549,7 @@ def drop_banks_reits(m, rows):
             bad.add(c)
     OUT_KEYS.update(m + ":" + str(c) for c in bad)
     if small:
-        print(f"  {m}: 시총 1,000억 원 미만 {len(small):,}종목 뺌")
+        print(f"  {m}: 시총 {MIN_KRW_BY_MKT.get(m, 0) / 1e8:,.0f}억 원 미만 {len(small):,}종목 뺌")
     if weak:
         print(f"  {m}: 매출 정체·적자 지속 {len(weak):,}종목 뺌 — {' '.join(sorted(weak)[:15])}")
     return [r for r in rows if r.get("code") not in bad], len(bad)
