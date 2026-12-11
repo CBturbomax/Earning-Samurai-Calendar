@@ -433,6 +433,24 @@ def load_extra():
 CAPS, SECTORS = load_extra()
 
 
+def caps_hand_fallback():
+    """data/caps_hand.json — 야후가 시총을 안 준 회사를 세션에서 주가×발행주식수로 구해 둔 것(십억 달러, 12/11).
+    caps.json(수집기 담당)에 값이 생기면 그쪽이 이긴다. 시총 하한(500억 원)을 '모름'으로 빠져나가지 않게 하려는 것."""
+    try:
+        d = json.loads((HERE / "data" / "caps_hand.json").read_text(encoding="utf-8")).get("caps") or {}
+    except (OSError, ValueError):
+        return 0
+    n = 0
+    for k, v in d.items():
+        if v and not CAPS.get(k):
+            CAPS[k] = v
+            n += 1
+    return n
+
+
+CAPS_HAND_N = caps_hand_fallback()
+
+
 def kr_caps_fallback():
     """caps.json 에 한국 시총이 없으면 earnings_kr.json 의 cap_krw(받아 둔 값)를 caps.json 단위(십억 달러)로 옮겨 쓴다.
     환율은 caps.json 의 rates.KRW — 없으면 넣지 않는다(지어 넣지 않는다). scrape_caps.py 가 야후로 받으면 그쪽이 이긴다."""
