@@ -7631,7 +7631,10 @@ td.dim { color:var(--mute); font-size:18px; }
    좁으면 이 칸 안에서만 옆으로 밀리게 한다 — 페이지 전체가 밀리면 안 된다. */
 .finbox { overflow-x:auto; overflow-y:hidden; margin-bottom:6px; }
 .finsvg { height:auto; display:block; min-width:880px; }
-body:not(.ph) .md .finsvg { max-width:900px; min-width:0; }   /* 회원님 12/9: 캡처해 폰으로 봐도 한눈에 — 살짝 좁게 */
+body:not(.ph) .md .finsvg { max-width:900px; min-width:0; }
+/* 선 끝 이름표 자리만큼 넓게 그린 Breakdown 그림 — 배율을 위 실적 그림과 같게 해 분기 줄을 맞춘다(12/11) */
+.finsvg.endlab { min-width:calc(880px * var(--k)); }
+body:not(.ph) .md .finsvg.endlab { max-width:calc(900px * var(--k)); min-width:0; }   /* 회원님 12/9: 캡처해 폰으로 봐도 한눈에 — 살짝 좁게 */
 .finsvg .fb { fill:#5B9BD5; }
 .finsvg .fl { fill:none; stroke-width:2.2; }
 .finsvg .fl.opm { stroke:#ED7D31; }
@@ -10149,10 +10152,13 @@ function segLines(names, pts, vis, opt) {
   const n = pts.length;
   const FS = opt.fs || 16, AX = opt.ax || 15;   // 실적 비교는 글씨를 키운다(회원님 12/9) — 다른 곳은 그대로 13px
   // 선 끝 이름표(회원님 12/11 가독성): 선 오른쪽 끝에 부문 **이름만**(값은 점 숫자 그대로) — 범례를 찾아 내려가지 않게.
-  // '이름 + 값'으로 했더니 오른쪽이 길어져 캡처하기 나빠진다(회원님) — 이름만. 폭은 늘리지 않고 그림 칸을 그만큼 좁힌다.
-  const endW = !opt.endLab ? 0 : Math.min(230, 14 + Math.max(0, ...names.map((nm, j) => !vis(j) ? 0 :
-    [...nm].reduce((a, ch) => a + (ch.charCodeAt(0) > 0x2e80 ? FS : FS * 0.6), 0))));
-  const W = opt.W || Math.max(820, n * 28),   /* 폭은 그대로 — 넓히면 그림이 줄어 글씨가 작아진다 */ L = 58, R = 52 + endW, T = opt.pct ? 36 : 46, H = opt.H || 420;   // opt.W: 실적 비교의 작은 그림(폭 고정)
+  // '이름 + 값'으로 했더니 오른쪽이 길어져 캡처하기 나빠진다(회원님) — 이름만.
+  // **분기 줄은 위 실적 그림과 딱 맞춘다**(회원님 12/11): 그림 칸을 좁혔더니 3Q26 이 위 그림과 어긋났다. 그래서 그림 칸(W·L·R)은
+  // finChart 와 똑같이 두고, 이름표 자리(EX)만 오른쪽에 덧붙인다. SVG 를 그만큼 넓게 그려 배율을 위 그림과 같게(CSS --k).
+  // 이름표가 그 자리를 넘으면 글씨를 조금 줄이고(최소 12px), 그래도 길면 괄호 설명을 떼고, 마지막엔 말줄임.
+  const W = opt.W || Math.max(820, n * 28), L = opt.endLab ? 62 : 58, R = opt.endLab ? 56 : 52, T = opt.pct ? 36 : 46, H = opt.H || 420;   // opt.W: 실적 비교의 작은 그림(폭 고정)
+  // 이름표 자리 — 상세창 칸(950px)이 그림(900px)보다 50px 넓은 만큼만. 더 넓히면 칸에 막혀 배율이 어긋난다(플래닛랩스 8px).
+  const EX = opt.endLab ? Math.floor(W * 0.055) : 0;
   const step = (W - L - R) / n, rot = step < 40, B = rot ? 58 : 44, BASE = H - B;
   const cx = i => L + step * i + step / 2;
   const all = [];
@@ -10218,9 +10224,21 @@ function segLines(names, pts, vis, opt) {
     for (let k = 1; k < ends.length; k++) ends[k].y = Math.max(ends[k].y, ends[k - 1].y + gap);
     const over = ends[ends.length - 1].y - (BASE - 2);
     if (over > 0) { ends[ends.length - 1].y -= over; for (let k = ends.length - 2; k >= 0; k--) ends[k].y = Math.min(ends[k].y, ends[k + 1].y - gap); }
-    const ex = W - R + 10;
-    body += ends.map(e => '<text class="vn sl" data-j="' + e.j + '" x="' + ex + '" y="' + (e.y + FS * 0.35).toFixed(1) + '" style="font-size:' + FS +
-      'px;font-weight:800;paint-order:stroke;stroke:#0b0f14;stroke-width:4px;fill:' + e.c + '">' + esc(e.nm) + '</text>').join('');
+    const ex = W - R + 8, room = R - 8 + EX - 2;
+    const wid = (s, f) => [...s].reduce((a, ch) => a + (ch.charCodeAt(0) > 0x2e80 ? f : f * 0.6), 0);
+    const fit = nm => {
+      let s = nm;
+      for (const cand of [nm, nm.replace(/\s*[(（][^)）]*[)）]\s*/g, '').trim() || nm]) {
+        s = cand;
+        const f = Math.max(12, Math.min(FS, Math.floor(FS * room / wid(s, FS))));
+        if (wid(s, f) <= room) return [s, f];
+      }
+      while (s.length > 1 && wid(s + '…', 12) > room) s = s.slice(0, -1);
+      return [s + '…', 12];
+    };
+    body += ends.map(e => { const [s, f] = fit(e.nm);
+      return '<text class="vn sl" data-j="' + e.j + '" x="' + ex + '" y="' + (e.y + f * 0.35).toFixed(1) + '" style="font-size:' + f +
+      'px;font-weight:800;paint-order:stroke;stroke:#0b0f14;stroke-width:4px;fill:' + e.c + '"><title>' + esc(e.nm) + '</title>' + esc(s) + '</text>'; }).join('');
   }
   let ticks = opt.pct ? M.ticks : (lo < 0 ? [lo, 0, hi] : [0, hi / 2, hi]);
   if (opt.log && !opt.pct) {                               // 1·2·5 눈금 — 너무 많으면 10배 눈금만
@@ -10243,7 +10261,8 @@ function segLines(names, pts, vis, opt) {
         '" text-anchor="middle" style="font-size:' + AX + 'px' + uvS(r[0]) + '">' + r[0] + uvQ(r[0]) + '</text>';
     return sep + t;
   }).join('');
-  return '<div class="finbox"><svg viewBox="0 0 ' + W + ' ' + H + '" class="finsvg" data-n="' + n + '">' + axis + body + xlab + '</svg></div>';
+  return '<div class="finbox"><svg viewBox="0 0 ' + (W + EX) + ' ' + H + '" class="finsvg' + (EX ? ' endlab" style="--k:' + ((W + EX) / W).toFixed(4) : '') +
+    '" data-n="' + n + '">' + axis + body + xlab + '</svg></div>';
 }
 function segRender(id) {
   const { sg, names, pts, cur, tag, off } = SEGR[id];

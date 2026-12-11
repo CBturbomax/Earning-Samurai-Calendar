@@ -150,6 +150,33 @@ def cum_rows(by_axis, by_pair):
     return out
 
 
+def alt_axes(by_axis, by_pair, rec, miss):
+    """**고른 축이 못 덮는 빈 분기를 다른 축이 덮으면 그 축도 한 벌 남긴다**(12/11 회원님: "4분기 빠진 회사가 너무 많다").
+    `build_stock` 은 축을 하나만 고른다(사업부문 > 제품, 같으면 분기 많은 쪽). 회사가 사업부 공시를 접고 제품 공시로 옮기면
+    (이베이 2020: 마켓플레이스·분류광고·스텁허브 → 제품 축만) 고른 옛 축이 2020년에서 끝나 2021~2024가 통째로 비었다 —
+    제품 축 값은 같은 서류에 그대로 있었다. 여기서 남긴 축은 `more` 로 가고, 빌드가 **빈칸만** 채우며 합이 총매출과 맞는지
+    (fits) 본다. 축을 섞어 한 줄로 쌓지 않는다 — 한 벌은 한 축이다. 지역 축(등급 1)은 지역 그림 몫이라 안 남긴다."""
+    if not rec or not miss:
+        return []
+    have = [date.fromisoformat(r[0]) for r in rec.get("pts") or [] if len(str(r[0])) == 10]
+    want = [date.fromisoformat(e) for e in miss if not any(abs((date.fromisoformat(e) - h).days) <= 20 for h in have)]
+    if not want:
+        return []
+    out = []
+    for axis, (series, (_n, _m, ends)) in ss.candidates(by_axis, by_pair).items():
+        if ss.axis_rank(axis) < 2:
+            continue
+        names, pts = ss.pack(series, ends)
+        if pts == rec.get("pts"):
+            continue                                   # 고른 축 그 자체
+        cover = [r for r in pts if sum(1 for x in r[1:] if x) >= 2
+                 and any(abs((date.fromisoformat(r[0]) - w).days) <= 20 for w in want)]
+        if cover:
+            out.append(ss.dedupe_names({"axis": ss.AXIS_KO.get(ss.axis_rank(axis), "사업부문"),
+                                        "names": names, "pts": pts, "src": "edgar-hist-alt"}))
+    return out
+
+
 def pick(fl, miss):
     """빈 종료일을 덮는 서류만 — 그 분기에 끝난 서류(없으면 한 해 뒤 서류: 전년 같은 분기 비교치), 결산 분기면 3분기 10-Q 도
     (연간 − 9개월). 회사마다 37장을 다 읽던 첫 판이 회사당 3분 반이라(11/02 실측) 이렇게 좁힌다."""
@@ -181,6 +208,10 @@ def main():
         db = {}
     st = db.setdefault("stocks", {})
     done_co = db.setdefault("done_co", {})
+    # **본 빈칸을 적어 둔다(12/11).** 예전에는 한 번 읽은 회사(done_co)를 영영 다시 안 봤다 — 그 뒤에 생긴 빈칸(벌크·edgar 가
+    # 놓친 결산 분기, 빌드가 반쪽이라 지운 칸)은 어느 길로도 안 왔다. 지금은 **아직 안 본 빈칸이 있으면** 그 빈칸을 덮는 서류만
+    # 다시 읽는다. 본 빈칸은 다시 안 본다(없는 칸을 날마다 두드리지 않게).
+    tried = db.setdefault("tried", {})
     if (db.get("gv") or 0) < 5:                              # 5(11/10): 누계(연간·9개월·반기) 줄을 같이 남긴다 — 결산 분기를 빌드가 되살린다
         done_co.clear(); db["gv"] = 5
     if False:                              # 4(11/10): 대상에 **화면 기준 빈칸**(seg_holes.json)을 더했다 — 한 번 다시 본다
@@ -220,12 +251,18 @@ def main():
     cands = only or sorted((t for t in gp if t in caps and not excluded("us", "", "", (ind.get("us:" + t) or "").replace("-", ""))),
                            key=lambda t: (t not in hot, -(caps.get(t) or 0)))
     todo, seen_cik = [], set()
+    ripe = (date.today() - __import__("datetime").timedelta(days=100)).isoformat()   # 서류가 나왔을 만큼 지난 분기만
     for t in cands:
         cik = ss.CIK_ALIAS.get(t) or cikmap.get(t) or cikmap.get(t.replace(".", "-"))
         if not cik or cik in seen_cik:
             continue
-        if not only and (t in done_co or zlib.crc32(t.encode()) % n_sh != i_sh):
+        if not only and zlib.crc32(t.encode()) % n_sh != i_sh:
             continue
+        if not only and t in done_co:
+            fresh = [e for e in gp.get(t) or [] if e <= ripe and e not in set(tried.get(t) or [])]
+            if not fresh:
+                continue
+            gp[t] = fresh
         seen_cik.add(cik)
         todo.append((t, cik))
     print(f"이력 받을 회사 {len(todo):,} (빈칸 있는 미국 회사 {len(gp):,} · 이 갈래 다 읽은 회사 {len(done_co):,})")
@@ -266,7 +303,9 @@ def main():
             continue
         rec = ss.build_stock(facts.get(cik, {}), pairs.get(cik, {}))
         cum = cum_rows(facts.get(cik, {}), pairs.get(cik, {}))
+        alts = alt_axes(facts.get(cik, {}), pairs.get(cik, {}), rec, gp.get(t) or [])
         done_co[t] = date.today().isoformat()
+        tried[t] = sorted(set(tried.get(t) or []) | set(gp.get(t) or []))
         if rec:
             rec = ss.dedupe_names(rec)
             if rec.get("geo"):
@@ -280,6 +319,10 @@ def main():
                 more.append({k: st[t][k] for k in ("names", "pts", "axis") if k in st[t]})
                 del more[:-4]
             st[t] = rec
+            if alts:
+                more = db.setdefault("more", {}).setdefault(t, [])
+                more.extend(alts)
+                del more[:-4]
             got += 1
             print(f"  {t}: 빈 분기 {len(gp.get(t) or [])} · 서류 {n} · 부문 {len(rec.get('pts') or [])}분기 {rec['pts'][0][0] if rec.get('pts') else ''}~"
                   + (f" · 지역 {len(rec['geo']['pts'])}" if rec.get("geo") else ""), flush=True)
