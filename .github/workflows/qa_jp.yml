@@ -12,6 +12,10 @@ on:
         description: '회사마다 최신 몇 분기까지 정리할까 (백필은 4)'
         required: false
         default: '1'
+      only:
+        description: '이 회사들만 다시 정리 (예: 4732 7203) — 비우면 새 것만'
+        required: false
+        default: ''
       skip_scan:
         description: '1 이면 IR 다시 안 뒤지고 AI 정리만'
         required: false
@@ -72,9 +76,10 @@ jobs:
         env:
           QA_BACK: ${{ github.event.inputs.back || '1' }}
           QA_AI_SECS: '1560'
+          ONLY: ${{ github.event.inputs.only }}
         run: |
           set -o pipefail
-          W=$PWD; (cd /tmp && python "$W/ai_qa_jp.py") | tee ai.log     # 저장소 밖에서 — CLAUDE.md 가 프롬프트에 붙지 않게
+          W=$PWD; (cd /tmp && python "$W/ai_qa_jp.py" $ONLY) | tee ai.log     # 저장소 밖에서 — CLAUDE.md 가 프롬프트에 붙지 않게
           { echo '### 질의응답 AI 정리'; echo '```'; tail -30 ai.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: 저장소에 반영
         if: always()
