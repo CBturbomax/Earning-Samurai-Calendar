@@ -3642,6 +3642,52 @@
     "src": "決算短信 サマリー 2026/11期 1Q — 12/11 반으로 가른 가짜 분기 바로잡음",
     "opi": 1152000000
    }
+  },
+  "us:ECX": {
+   "1Q26": {
+    "rev": 131500000,
+    "src": "SEC ECARX 6-K Q2'26 press release (2026-08-11): 6M 356.7 - Q2 225.2 (US$M); opi 6M -19.2 - Q2 -6.2 — 12/11 반으로 가른 가짜 분기 바로잡음",
+    "opi": -13000000
+   },
+   "2Q26": {
+    "rev": 225200000,
+    "src": "SEC ECARX 6-K Q2'26 press release (2026-08-11), three months ended Jun 30 2026 — 12/11 반으로 가른 가짜 분기 바로잡음",
+    "opi": -6200000
+   }
+  },
+  "us:CSHR": {
+   "1Q26": {
+    "rev": 26561000,
+    "src": "SEC CoinShares 6-K Q3'26 release (2026-11-18): 9M 79,131 - Q3 27,693 - Q2 24,877 ($K); opi 9M 23,296 - Q3 28,408 - Q2 (-5,900) — 12/11 반으로 가른 가짜 분기 바로잡음",
+    "opi": 788000
+   },
+   "2Q26": {
+    "rev": 24877000,
+    "src": "SEC CoinShares 6-K Q3'26 release (2026-11-18): three months ended Jun 30 2026 segment table; opi from Q3-vs-Q2 reconciliation — 12/11 반으로 가른 가짜 분기 바로잡음",
+    "opi": -5900000
+   }
+  },
+  "us:LU": {
+   "1Q26": {
+    "rev": 6262000000,
+    "src": "SEC Lufax 6-K Q2'26 release (2026-08-19): H1 total income RMB12,489M - Q2 6,227M (RMB, matches our stored currency; no operating-income line) — 12/11 반으로 가른 가짜 분기 바로잡음"
+   },
+   "2Q26": {
+    "rev": 6227000000,
+    "src": "SEC Lufax 6-K Q2'26 release (2026-08-19): three months ended Jun 30 2026 total income RMB6,227M — 12/11 반으로 가른 가짜 분기 바로잡음"
+   }
+  },
+  "us:WILC": {
+   "3Q25": {
+    "rev": 152849000,
+    "src": "SEC G. Willi-Food 6-K Q3'25 release (2025-11-17): three months sales NIS 152,849K, operating profit after other 18,289K — 12/11 반으로 가른 가짜 분기 바로잡음",
+    "opi": 18289000
+   },
+   "4Q25": {
+    "rev": 152436000,
+    "src": "SEC G. Willi-Food 6-K FY25 release (2026-03-24) FY 610,605K - 9M 458,169K (Q3 release); opi FY 74,431 - 9M 58,876 — 12/11 반으로 가른 가짜 분기 바로잡음",
+    "opi": 15555000
+   }
   }
  }
 }
