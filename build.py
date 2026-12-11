@@ -1529,7 +1529,7 @@ def attach_nq():
         if (c.get("cur") or "") != (f.get("cur") or "USD") or not 0.6 <= c["rev"] / pts[-1][1] <= 1.7:
             continue
         f["nq"] = [per_name(li + 1, "Q"), int(round(c["rev"])), "cons"]
-        if c.get("op") is not None and -0.5 <= c["op"] / c["rev"] <= 0.8:
+        if c.get("op") is not None and -0.5 <= c["op"] / c["rev"] <= 0.95:   # SK하이닉스 81% 같은 실제 고마진이 있다
             f["nq"].append(int(round(c["op"])))
         n["cons"] += 1
     NQ_STAT.update(n)
