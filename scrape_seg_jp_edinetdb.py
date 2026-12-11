@@ -258,9 +258,23 @@ def collect():
     # (4분기를 '연간 − 3분기 누계'로 되살리는 데 쓴다).
     qqueue = [c for c in uni if c not in qdone or qdone[c] < qcut]
     aqueue = [c for c in uni if c not in done or done[c] < cut]
-    plan = [(c, True) for c in qqueue[:PER_RUN]]
-    if len(plan) < PER_RUN:
-        plan += [(c, False) for c in aqueue[:PER_RUN - len(plan)]]
+    # **차례(12/11)**: 예전엔 '분기 다시 받기'가 늘 먼저라, 80일마다 3,000종목 남짓이 줄을 다시 서면 하루 90건이 몇 주 동안
+    # 거기에만 쓰였다 — **연간을 한 번도 못 받은 회사**(결산 분기를 '연간 − 앞 세 분기'로 되살릴 밑절미가 없는 회사, 화면 빈칸
+    # 489칸 · 185곳)가 그 뒤에서 기다렸다. 2024년부터는 四半期報告書가 없어져 분기 다시 받기로 새로 오는 것도 반기뿐이다.
+    # 지금 차례: 화면에 빈칸이 있는 회사의 처음 받기(연간 → 분기) → 나머지 처음 받기 → 빈칸 회사 다시 받기 → 나머지 다시 받기.
+    try:
+        holes = {k[3:] for k, v in (json.loads((HERE / "data" / "seg_holes.json").read_text(encoding="utf-8"))
+                                    .get("holes") or {}).items() if k.startswith("jp:") and v}
+    except (OSError, ValueError):
+        holes = set()
+    rank = {c: i for i, c in enumerate(uni)}
+    cand = [(c, False) for c in aqueue] + [(c, True) for c in qqueue]
+
+    def prio(x):
+        c, q = x
+        new = c not in (qdone if q else done)
+        return (not new, c not in holes, q, rank[c])
+    plan = sorted(cand, key=prio)[:PER_RUN]
     print(f"  대기줄 분기 {len(qqueue):,} · 연간 {len(aqueue):,}"
           f" · 이번 실행 {len(plan)}건(분기 {sum(1 for _c, q in plan if q)})")
 
