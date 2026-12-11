@@ -1,188 +1,188 @@
 {
  "source": "stockanalysis.com 개요 페이지의 다음 발표일 (scrape_eu.py)",
- "ts": "2026-12-10T07:08",
+ "ts": "2026-12-11T08:42",
  "companies": {
   "OR": {
    "name": "로레알",
    "en": "L'Oréal",
    "sector": "화장품·미용",
    "cur": "EUR",
-   "cap": 247698138281.0
+   "cap": 242391654319.0
   },
   "BEI": {
    "name": "바이어스도르프",
    "en": "Beiersdorf",
    "sector": "화장품·미용",
    "cur": "EUR",
-   "cap": 17498146467.0
+   "cap": 17354218542.0
   },
   "GALD": {
    "name": "갈더마",
    "en": "Galderma",
    "sector": "화장품·미용",
    "cur": "CHF",
-   "cap": 44655681436.0
+   "cap": 43909476837.0
   },
   "ITP": {
    "name": "인터파퓸",
    "en": "Interparfums",
    "sector": "화장품·미용",
    "cur": "EUR",
-   "cap": 3229249831.0
+   "cap": 3153742631.0
   },
   "PUIG": {
    "name": "푸이그",
    "en": "Puig Brands",
    "sector": "화장품·미용",
    "cur": "EUR",
-   "cap": 12854326064.0
+   "cap": 12426224057.0
   },
   "MC": {
    "name": "LVMH",
    "en": "LVMH",
    "sector": "명품·의류",
    "cur": "EUR",
-   "cap": 195193333939.0
+   "cap": 187944770371.0
   },
   "RMS": {
    "name": "에르메스",
    "en": "Hermès",
    "sector": "명품·의류",
    "cur": "EUR",
-   "cap": 130613180475.0
+   "cap": 125637939038.0
   },
   "KER": {
    "name": "케링",
    "en": "Kering",
    "sector": "명품·의류",
    "cur": "EUR",
-   "cap": 21080546904.0
+   "cap": 20040743287.0
   },
   "MONC": {
    "name": "몽클레르",
    "en": "Moncler",
    "sector": "명품·의류",
    "cur": "EUR",
-   "cap": 10335607726.0
+   "cap": 10001060424.0
   },
   "ITX": {
    "name": "인디텍스",
    "en": "Inditex",
    "sector": "명품·의류",
    "cur": "EUR",
-   "cap": 186215250574.0
+   "cap": 181667337127.0
   },
   "HM.B": {
    "name": "H&M",
    "en": "H&M",
    "sector": "명품·의류",
    "cur": "SEK",
-   "cap": 281201104478.0
+   "cap": 274017425965.0
   },
   "ADS": {
    "name": "아디다스",
    "en": "adidas",
    "sector": "명품·의류",
    "cur": "EUR",
-   "cap": 29318445827.0
+   "cap": 27792610804.0
   },
   "PUM": {
    "name": "퓨마",
    "en": "Puma",
    "sector": "명품·의류",
    "cur": "EUR",
-   "cap": 3319560808.0
+   "cap": 3273926047.0
   },
   "ASML": {
    "name": "ASML",
    "en": "ASML",
    "sector": "반도체",
    "cur": "EUR",
-   "cap": 458875246800.0
+   "cap": 438149400606.0
   },
   "ASM": {
    "name": "ASMI",
    "en": "ASM International",
    "sector": "반도체",
    "cur": "EUR",
-   "cap": 29846690624.0
+   "cap": 28646187000.0
   },
   "BESI": {
    "name": "BE세미컨덕터",
    "en": "BE Semiconductor",
    "sector": "반도체",
    "cur": "EUR",
-   "cap": 10919079758.0
+   "cap": 10563461279.0
   },
   "IFX": {
    "name": "인피니언",
    "en": "Infineon",
    "sector": "반도체",
    "cur": "EUR",
-   "cap": 60122795541.0
+   "cap": 56643542365.0
   },
   "STMPA": {
    "name": "ST마이크로",
    "en": "STMicroelectronics",
    "sector": "반도체",
    "cur": "EUR",
-   "cap": 33822298422.0
+   "cap": 32248128246.0
   },
   "ATS": {
    "name": "AT&S",
    "en": "AT&S",
    "sector": "반도체",
    "cur": "EUR",
-   "cap": 3954930000.0
+   "cap": 3877230000.0
   },
   "ENR": {
    "name": "지멘스에너지",
    "en": "Siemens Energy",
    "sector": "전력기기·전선",
    "cur": "EUR",
-   "cap": 110082167781.0
+   "cap": 102298580161.0
   },
   "SU": {
    "name": "슈나이더",
    "en": "Schneider Electric",
    "sector": "전력기기·전선",
    "cur": "EUR",
-   "cap": 135147315597.0
+   "cap": 129974218262.0
   },
   "ABBN": {
    "name": "ABB",
    "en": "ABB",
    "sector": "전력기기·전선",
    "cur": "CHF",
-   "cap": 125646934889.0
+   "cap": 121486147075.0
   },
   "PRY": {
    "name": "프리즈미안",
    "en": "Prysmian",
    "sector": "전력기기·전선",
    "cur": "EUR",
-   "cap": 30600773453.0
+   "cap": 29711929471.0
   },
   "NEX": {
    "name": "넥상스",
    "en": "Nexans",
    "sector": "전력기기·전선",
    "cur": "EUR",
-   "cap": 4311203951.0
+   "cap": 4442376485.0
   },
   "NKT": {
    "name": "NKT",
    "en": "NKT",
    "sector": "전력기기·전선",
    "cur": "DKK",
-   "cap": 40461991407.0
+   "cap": 39713685093.0
   },
   "SIE": {
    "name": "지멘스",
    "en": "Siemens",
    "sector": "전력기기·전선",
    "cur": "EUR",
-   "cap": 204949459483.0
+   "cap": 195432996862.0
   }
  },
  "rows": [
@@ -247,6 +247,14 @@
    "code": "KER",
    "name": "Kering",
    "sector": "명품·의류",
+   "upcoming": true,
+   "est": false
+  },
+  {
+   "date": "2027-02-11",
+   "code": "ENR",
+   "name": "Siemens Energy",
+   "sector": "전력기기·전선",
    "upcoming": true,
    "est": false
   },
