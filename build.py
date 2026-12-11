@@ -7431,6 +7431,10 @@ body:not(.ph) .md .finsvg { max-width:900px; min-width:0; }   /* 회원님 12/9:
 .finsvg .fl.opm { stroke:#ED7D31; }
 .finsvg .fl.yoy { stroke:#5B9BD5; }
 .finsvg .dot { stroke:#0f1419; stroke-width:1.2; }
+/* 한 줄 강조(회원님 12/11): 범례나 선에 올리면(폰은 누르면) 그 줄만 진하게, 나머지는 흐리게 */
+.segwrap.hl .finsvg .sl { opacity:.12; transition:opacity .12s; }
+.segwrap.hl .finsvg .sl.on { opacity:1; }
+.segwrap.hl .finsvg .sl.on path { stroke-width:4.5; }
 .finsvg .dot.opm { fill:#ED7D31; }
 .finsvg .dot.yoy { fill:#5B9BD5; }
 .finsvg .fz { stroke:#28323c; }
@@ -9938,7 +9942,11 @@ function segLines(names, pts, vis, opt) {
   // 생김새는 finChart 와 똑같이(회원님 11/02): 칸 30px · 좁으면 분기 이름을 세워 쓰고 · 글씨 13px 굵게 · 해마다 칸막이.
   const n = pts.length;
   const FS = opt.fs || 16, AX = opt.ax || 15;   // 실적 비교는 글씨를 키운다(회원님 12/9) — 다른 곳은 그대로 13px
-  const W = opt.W || Math.max(820, n * 28), L = 58, R = 52, T = opt.pct ? 36 : 46, H = opt.H || 420;   // opt.W: 실적 비교의 작은 그림(폭 고정)
+  // 선 끝 이름표(회원님 12/11 가독성): 선 오른쪽 끝에 부문 **이름만**(값은 점 숫자 그대로) — 범례를 찾아 내려가지 않게.
+  // '이름 + 값'으로 했더니 오른쪽이 길어져 캡처하기 나빠진다(회원님) — 이름만. 폭은 늘리지 않고 그림 칸을 그만큼 좁힌다.
+  const endW = !opt.endLab ? 0 : Math.min(230, 14 + Math.max(0, ...names.map((nm, j) => !vis(j) ? 0 :
+    [...nm].reduce((a, ch) => a + (ch.charCodeAt(0) > 0x2e80 ? FS : FS * 0.6), 0))));
+  const W = opt.W || Math.max(820, n * 28),   /* 폭은 그대로 — 넓히면 그림이 줄어 글씨가 작아진다 */ L = 58, R = 52 + endW, T = opt.pct ? 36 : 46, H = opt.H || 420;   // opt.W: 실적 비교의 작은 그림(폭 고정)
   const step = (W - L - R) / n, rot = step < 40, B = rot ? 58 : 44, BASE = H - B;
   const cx = i => L + step * i + step / 2;
   const all = [];
@@ -9962,6 +9970,7 @@ function segLines(names, pts, vis, opt) {
     : (v => BASE - (BASE - T) * (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo));
   let body = opt.pct ? M.breaks.map(v => '<line x1="' + L + '" y1="' + y(v).toFixed(1) + '" x2="' + (W - R) + '" y2="' + y(v).toFixed(1) +
     '" style="stroke:rgba(255,255,255,.35);stroke-dasharray:4 4"/>').join('') : '';
+  const ends = [];
   const placed = [];                                       // 적은 숫자의 자리 — 옆 칸·다른 선의 숫자와 겹치면 다른 자리를 찾는다
   const hit = (x, yy, w) => placed.some(q => Math.abs(q[0] - x) < (q[2] + w) / 2 + 1 && Math.abs(q[1] - yy) < FS + 1);
   const multi = names.filter((_, j) => vis(j)).length > 1;
@@ -9972,14 +9981,17 @@ function segLines(names, pts, vis, opt) {
     if (!ps.length) return;
     let d = '', prev = null;
     ps.forEach(([i, v]) => { d += (prev !== null && i === prev + 1 ? 'L' : 'M') + cx(i).toFixed(1) + ',' + y(v).toFixed(1); prev = i; });
-    body += '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + (opt.sw || 3) + '"/>';
+    body += '<g class="sl" data-j="' + j + '"><path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + (opt.sw || 3) + '"/>';
+    const lastP = ps[ps.length - 1];
+    if (opt.endLab && lastP[0] === n - 1) ends.push({ y: y(lastP[1]), c, j, nm, v: lastP[1] });
     // 바닥에 깔린 작은 부문(축 높이의 4% 밑)은 숫자를 안 적는다 — 아래 분기 이름과 겹쳐 둘 다 안 읽혔다(에스티로더 '기타').
     const tiny = !opt.pct && !opt.log && multi && Math.max(...ps.map(q => Math.abs(q[1]))) < (hi - lo) * 0.04;
     ps.forEach(([i, v]) => {
       const yy = y(v), x = cx(i);
       body += '<circle class="dot" cx="' + x.toFixed(1) + '" cy="' + yy.toFixed(1) + '" r="3.8" fill="' + c + '"><title>' +
         esc(nm) + ' ' + pts[i][0] + ' ' + opt.fmt(v) + '</title></circle>';
-      if (tiny || (opt.label && !opt.label.has(j)) || (opt.lastOnly && i !== ps[ps.length - 1][0])) return;   // lastOnly: 칸이 많으면 끝 숫자만   // 부문이 많으면 핵심 부문만 숫자를 적는다(선·점은 다 그린다)
+      if (tiny || (opt.label && !opt.label.has(j)) || (opt.lastOnly && i !== ps[ps.length - 1][0])) return;
+      // lastOnly: 칸이 많으면 끝 숫자만   // 부문이 많으면 핵심 부문만 숫자를 적는다(선·점은 다 그린다)
       const txt = opt.fmt(v), w = txt.length * FS * 0.6;
       // 실적 YoY 와 같은 자리 규칙: 기본은 점 위, 음수·위로 넘친 점은 점 아래. 막히면 반대쪽·한 칸 더.
       const down = opt.pct && ((v < 0 && v >= lo) || v > hi);
@@ -9992,7 +10004,18 @@ function segLines(names, pts, vis, opt) {
         'paint-order:stroke;stroke:#0b0f14;stroke-width:4px;stroke-linejoin:round;fill:' +   // 모든 선 그림 숫자에 어두운 테두리(12/9 가독성)
         (opt.pct && !multi && v < 0 ? '#5fb3ff' : c) + '">' + txt + '</text>';
     });
+    body += '</g>';
   });
+  if (ends.length) {                                         // 이름표끼리 겹치면 위아래로 민다
+    ends.sort((a, b) => a.y - b.y);
+    const gap = FS + 3;
+    for (let k = 1; k < ends.length; k++) ends[k].y = Math.max(ends[k].y, ends[k - 1].y + gap);
+    const over = ends[ends.length - 1].y - (BASE - 2);
+    if (over > 0) { ends[ends.length - 1].y -= over; for (let k = ends.length - 2; k >= 0; k--) ends[k].y = Math.min(ends[k].y, ends[k + 1].y - gap); }
+    const ex = W - R + 10;
+    body += ends.map(e => '<text class="vn sl" data-j="' + e.j + '" x="' + ex + '" y="' + (e.y + FS * 0.35).toFixed(1) + '" style="font-size:' + FS +
+      'px;font-weight:800;paint-order:stroke;stroke:#0b0f14;stroke-width:4px;fill:' + e.c + '">' + esc(e.nm) + '</text>').join('');
+  }
   let ticks = opt.pct ? M.ticks : (lo < 0 ? [lo, 0, hi] : [0, hi / 2, hi]);
   if (opt.log && !opt.pct) {                               // 1·2·5 눈금 — 너무 많으면 10배 눈금만
     ticks = [];
@@ -10023,7 +10046,7 @@ function segRender(id) {
   const vis = j => has(j) && !off.has(j);
   const allV = pts.flatMap(r => r.slice(1).filter(v => v != null));
   const U = unitFor(Math.max(...allV.filter((v, k) => true), 1), cur);
-  const top = segLines(names, pts, vis, { vals: (i, j) => pts[i][j + 1] == null ? null : pts[i][j + 1] / U.div, fmt: fmtN });
+  const top = segLines(names, pts, vis, { vals: (i, j) => pts[i][j + 1] == null ? null : pts[i][j + 1] / U.div, fmt: fmtN, endLab: true });
   // 전년 같은 기간과 견준 성장률 — 분기 회사는 4칸, 반기 회사는 2칸 전. 앞 기간이 없거나 0 이하면 비운다.
   // 전년 같은 분기·반기를 **이름으로** 찾는다(3Q26 -> 3Q25). 칸 수로 세면 빈 분기가 있는 회사에서 엉뚱한 칸과 견준다.
   // 그림은 1Q18 부터지만 2017년 값(sg.pts 전체)으로 1Q18 의 YoY 도 낸다.
@@ -10050,7 +10073,7 @@ function segRender(id) {
       if ((acc < 0.7 && label.size < 3) || sh >= 0.2) { label.add(j); acc += sh; }
     }
   }
-  const bot = segLines(names, pts, vis, { vals: yoy, fmt: pcS, pct: true, H: 300, label });
+  const bot = segLines(names, pts, vis, { vals: yoy, fmt: pcS, pct: true, H: 300, label, endLab: true });
   const ax = esc(sg.ax || '사업부');
   // 수주 지표(수주고·수주잔고·RPO)는 '…별 매출'이 아니다 — 제목을 따로 단다.
   const ttl = sg.ax === '수주' ? '수주 · 수주잔고' : ax + '별 매출';
@@ -10065,6 +10088,18 @@ function segRender(id) {
       SEG_COLORS[j % SEG_COLORS.length] + '">' + esc(nm) + '</span>').join('') +
     (SEG_UVSET && pts.some(r => SEG_UVSET.has(r[0])) ? '<span class="src" style="font-size:15px"><span style="color:#f0a030">? 붙은 분기는 검산 안 된 값(원문과 총매출이 안 맞음)</span></span>' : '') + '</div>';
 }
+// 한 줄 강조(회원님 12/11) — 범례 이름이나 선·숫자에 마우스를 올리면 그 줄만 진하게
+function segHl(e, on) {
+  const t = e.target.closest && (e.target.closest('.seglg') || e.target.closest('.segwrap .sl'));
+  const w = t && t.closest('.segwrap') || (t && document.querySelector('.segwrap[data-sid="' + t.dataset.sid + '"]'));
+  if (!w) return;
+  w.querySelectorAll('.sl.on').forEach(x => x.classList.remove('on'));
+  if (!on) { w.classList.remove('hl'); return; }
+  w.classList.add('hl');
+  w.querySelectorAll('.sl[data-j="' + t.dataset.j + '"]').forEach(x => x.classList.add('on'));
+}
+document.addEventListener('mouseover', e => segHl(e, true));
+document.addEventListener('mouseout', e => segHl(e, false));
 document.addEventListener('click', e => {
   const t = e.target.closest && e.target.closest('.seglg');
   if (!t) return;
