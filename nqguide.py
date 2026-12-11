@@ -12,6 +12,9 @@
 """
 import re
 
+# 읽는 규칙을 고치면 올린다 — scrape_pr_us 가 이 번호가 다른 보도자료를 다시 읽는다(12/11 v2: ADBE·SMCI·CIEN 꼴)
+VERSION = 2
+
 _N = r"\$\s?(\d[\d,]*(?:\.\d+)?)\s*(billion|million|bn|mn|b|m)?\b"
 _RANGE = _N + r"(?:\s*(?:to|and|-|–|—)\s*\$?\s?(\d[\d,]*(?:\.\d+)?)\s*(billion|million|bn|mn|b|m)?\b)?" \
     r"(?:\s*,?\s*(?:plus\s+or\s+minus|\+/-|±)\s*(?:(\d+(?:\.\d+)?)\s*%|\$\s?\d[\d,.]*\s*(?:billion|million|b|m)?))?"
@@ -30,7 +33,7 @@ PAST = re.compile(r"(?i)\b(?:was|were|increased|decreased|grew|rose|fell|decline
                   r"increase|decrease|delivered|achieved|totaled|posted|generated|compared\s+(?:to|with)|versus|vs\.?|results?|record|consensus|"
                   r"highlights?|included|includes|impact)\b")
 OTHER = re.compile(r"(?i)ebitda|income|margin|eps|earnings|expense|cash|growth|%|gmv|billings|bookings|arr\b|run[- ]rate")
-YEARLY = re.compile(r"(?i)full[\s-]year|fiscal\s+year\s+20\d\d(?!\s*(?:ending|,))|\bannual|\bfy\s?20\d\d\b(?!\s*guidance)|for\s+20\d\d\b")
+YEARLY = re.compile(r"(?i)full[\s-]year|fiscal\s+year\s+20\d\d(?!\s*(?:ending|,))|\bannual|\bfy\s?20\d\d\b(?!\s*guidance)|for\s+20\d\d\b|\bfor\s+(?:the\s+)?fiscal\s+(?:year\s+)?20\d\d\b")
 
 
 def _amt(num, unit):
@@ -98,12 +101,23 @@ def candidates(text):
             head_fc = r_fc > r_past
             if not (same_fc or (ranged and head_fc)):
                 continue
+            # 금액 바로 뒤 「for the second quarter of …」「for fiscal year 2027」 — 가장 가까운 기간 단서라 이것으로 정한다(SMCI 12/11)
+            ma = re.match(r"(?i)\s*,?\s*(?:for|in|during)\s+(?:the\s+)?(.{0,60})", seg[b:b + 100])
+            if ma and QCUE.match(ma.group(1)):
+                out.append((val, seg[max(0, a - 120):b + 60].strip()[:240]))
+                continue
+            if ma and (YEARLY.match(ma.group(1)) or re.match(r"(?i)(?:fiscal\s+)?(?:year\s+)?20\d\d\b|full|fy", ma.group(1))):
+                continue
             ctx = head[-160:] + before
             if not QCUE.search(ctx + seg[a:b]) and not QCUE.search(head):
                 continue
             # 가장 가까운 기간 단서가 연간이면 버린다
-            last_q = max((x.end() for x in QCUE.finditer(ctx)), default=-1)
-            last_y = max((x.end() for x in YEARLY.finditer(ctx)), default=-1)
+            q_ends = [x.end() for x in QCUE.finditer(ctx)]
+            last_q = max(q_ends, default=-1)
+            # 「first quarter FY2027」「Q1 fiscal year 2027」의 연도는 그 분기의 이름이지 연간 단서가 아니다(ADBE 12/11)
+            last_y = max((x.end() for x in YEARLY.finditer(ctx)
+                          if not any(re.fullmatch(r"\s*(?:of\s+)?(?:the\s+)?", ctx[e:x.start()]) for e in q_ends if e <= x.start())),
+                         default=-1)
             if last_y > last_q:
                 continue
             out.append((val, seg[max(0, a - 120):b].strip()[:240]))
