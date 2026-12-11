@@ -1,0 +1,89 @@
+# 일본 회사 결산설명회 질의응답 — 회사 IR 에서 찾고(scrape_qa_jp.py) AI 가 한글로 정리(ai_qa_jp.py)한다.
+# **이 워크플로가 data/qa_jp.json · data/qa_ai_jp.json · data/qa/*.json 의 주인이다.**
+# 화면은 상세창 '컨콜' 탭(build.py 가 회사마다 최신 분기만 싣고, 내용은 data/qa/jp_코드.json 을 그때 받아 온다).
+name: 일본 질의응답(컨콜)
+
+on:
+  schedule:
+    - cron: '23 1,9 * * *'     # 10:23·18:23 KST — 설명회 다음 날쯤 올라오는 자료를 하루 두 번 줍는다
+  workflow_dispatch:
+    inputs:
+      back:
+        description: '회사마다 최신 몇 분기까지 정리할까 (백필은 4)'
+        required: false
+        default: '1'
+      skip_scan:
+        description: '1 이면 IR 다시 안 뒤지고 AI 정리만'
+        required: false
+        default: '0'
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: qajp-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    if: github.ref_name == 'main'
+    timeout-minutes: 75
+    env:
+      CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
+      TOK1: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      TOK2: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN_2 }}
+      AI_ENGINE: codex
+      CODEX_EFFORT: low
+    steps:
+      - uses: actions/checkout@v4
+      - name: 최신 main 으로 맞춘다
+        run: |
+          git fetch --depth=1 origin main
+          git reset --hard FETCH_HEAD
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: poppler
+        run: command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils) || true
+      - name: 🔎 IR 에서 질의응답 자료 찾기
+        if: github.event.inputs.skip_scan != '1'
+        continue-on-error: true
+        timeout-minutes: 30
+        env:
+          QA_SECS: '1560'
+        run: |
+          set -o pipefail
+          python scrape_qa_jp.py | tee scan.log
+          { echo '### 질의응답 자료 찾기'; echo '```'; tail -25 scan.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Codex CLI
+        if: env.CODEX_AUTH_JSON != ''
+        run: |
+          mkdir -p ~/.codex && printf '%s' "$CODEX_AUTH_JSON" > ~/.codex/auth.json && chmod 600 ~/.codex/auth.json
+          npm install -g @openai/codex >/dev/null 2>&1 && codex --version
+          # Codex 가 막히면 Claude 로 넘어간다 — 그때 일꾼 셋이 동시에 설치하다 'Text file busy' 로 넘어졌다(12/11). 미리 깔아 둔다.
+          [ -n "$TOK1$TOK2" ] && npm install -g @anthropic-ai/claude-code >/dev/null 2>&1 || true
+      - name: 🤖 한글로 정리
+        id: ai
+        if: env.CODEX_AUTH_JSON != ''
+        continue-on-error: true
+        timeout-minutes: 30
+        env:
+          QA_BACK: ${{ github.event.inputs.back || '1' }}
+          QA_AI_SECS: '1560'
+        run: |
+          set -o pipefail
+          W=$PWD; (cd /tmp && python "$W/ai_qa_jp.py") | tee ai.log     # 저장소 밖에서 — CLAUDE.md 가 프롬프트에 붙지 않게
+          { echo '### 질의응답 AI 정리'; echo '```'; tail -30 ai.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: 저장소에 반영
+        if: always()
+        run: |
+          rm -f scan.log ai.log
+          bash .github/scripts/save_owned.sh "일본 질의응답 $(date -u +%F' '%H:%M) [skip ci]" \
+            data/qa_jp.json data/qa_ai_jp.json data/qa/*.json
+      - name: 다음 실행(남은 회사가 있으면 이어달리기)
+        if: always() && steps.ai.outputs.more == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run qa_jp.yml --repo "${{ github.repository }}" --ref main -f skip_scan=1 -f back="${{ github.event.inputs.back || '1' }}" || true

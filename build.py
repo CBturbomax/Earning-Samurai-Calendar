@@ -3335,6 +3335,26 @@ def _ma(cl, n):
     return [round(sum(cl[i - n + 1:i + 1]) / n, 2) if i >= n - 1 else None for i in range(len(cl))]
 
 
+def load_qa(keys):
+    """컨콜 탭이 있는 종목 → 최신 분기(예 '3Q26'). 알맹이는 data/qa/jp_<코드>.json 에 두고 탭을 열 때만 받는다(12/11)
+    — index.html 에 싣지 않는다(회사마다 수십 KB, 분기마다 쌓인다)."""
+    out = {}
+    for p in sorted((HERE / "data" / "qa").glob("*.json")):
+        m = re.fullmatch(r"(jp|us|hk)_([0-9A-Z.\-]+)", p.stem)
+        if not m:
+            continue
+        k = f"{m.group(1)}:{m.group(2)}"
+        if k not in keys:
+            continue
+        try:
+            ev = json.loads(p.read_text(encoding="utf-8")).get("events") or []
+        except ValueError:
+            continue
+        if ev:
+            out[k] = ev[0]["q"]
+    return out
+
+
 def load_board(packed):
     """시장 현황판(회원님 11/03) — 나라마다 지수·ETF 타일 + 우리 종목으로 만든 업종 지수(시총 가중) 타일.
     주가는 scrape_px.py 의 2년 주봉(w)·ETF 일봉(etf). 타일 = 2년 주봉 선(첫 주 = 100) + 30주선 + 일·주·월 추세 + 1·3개월 수익률."""
@@ -6966,6 +6986,7 @@ def build():
         "descKo": {k: drop_name_lead(v, names_of.get(k, ())) for k, v in dict(_desc_ai(), **DESC_KO).items() if k in on_screen},   # 사람이 쓴 것(DESC_KO)이 AI 번역을 이긴다
         "sur": load_surprise(on_screen),
         "px": load_px(on_screen),
+        "qa": load_qa(on_screen),
         "board": load_board(packed),
         "desc": {k: v["t"] for k, v in DESC.items()
                  if v.get("t") and k in on_screen and k not in DESC_KO},
@@ -7794,6 +7815,53 @@ td.dim { color:var(--mute); font-size:18px; }
 
 /* ── 실적 시계열 ───────────────────────────────────────────── */
 #mdFin { margin-top:18px; }
+/* 컨콜 탭(12/11 — 회원님이 닌텐도 예시를 보고 정한 모양 그대로). 질의응답이 있는 종목에만 탭이 붙는다. */
+.mdtabs { display:flex; border-bottom:2px solid var(--line); margin:14px 0 0; }
+.mdtabs[hidden], #mdCC[hidden], #mdFin[hidden] { display:none; }
+.mdtabs button { background:none; border:0; border-bottom:4px solid transparent; margin-bottom:-2px; color:#b8c4d0;
+  font-family:inherit; font-size:22px; font-weight:800; padding:10px 22px 12px; cursor:pointer; }
+.mdtabs button.on { color:#fff; border-bottom-color:#FFCB05; }
+#mdCC { margin-top:18px; }
+.cclg { display:flex; gap:18px; font-size:18px; font-weight:800; margin:0 0 10px; }
+.cclg i { display:inline-block; width:22px; height:16px; border-radius:4px; margin-right:7px; vertical-align:-2px; }
+.cctone { width:100%; border-collapse:separate; border-spacing:6px; margin:0 -6px 6px; table-layout:fixed; }
+.cctone th { font-size:18px; font-weight:800; color:#fff; text-align:left; padding:2px 6px; }
+.cctone thead th { color:#c9d4dc; }
+.cctone thead th:last-child { color:#FFCB05; }
+.cctone thead th .q { display:block; font-size:22px; } .cctone thead th .d { display:block; font-size:16px; font-weight:700; }
+.cctone thead th .now { display:inline-block; margin-left:6px; padding:0 7px; border-radius:4px; background:#FFCB05; color:#0f1419; font-size:15px; vertical-align:3px; }
+.cctone th.rn { width:150px; vertical-align:middle; }
+.cctone td { background:#141c24; border:1px solid var(--line); border-radius:8px; padding:10px 12px; font-size:17px; font-weight:700; color:#fff; line-height:1.45; vertical-align:top; }
+.cctone td.lk { cursor:pointer; } .cctone td.lk:hover { outline:2px solid #FFCB05; }
+.cctone .tg { background:#5B9BD5; border-color:#5B9BD5; }
+.cctone .tn { background:#35597a; border-color:#35597a; }
+.cctone .tw { background:#1d2c3a; border-color:#1d2c3a; }
+.cctone td.tx { background:transparent; border-color:transparent; color:#8fa0ad; }
+.ccflow, .ccsum { background:#1b232c; border-left:4px solid #FFCB05; border-radius:10px; padding:12px 16px; margin:8px 0 22px; font-size:19px; font-weight:700; line-height:1.65; }
+.ccflow b { color:#FFCB05; }
+.ccsum { margin:0 0 16px; padding:14px 18px; }
+.ccsum .lb { font-size:17px; font-weight:800; color:#FFCB05; margin-bottom:4px; }
+.ccsum p { margin:0; font-size:22px; font-weight:800; line-height:1.6; }
+.ccevt, .ccchips { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 14px; }
+.ccevt button { font-family:inherit; font-size:18px; font-weight:800; padding:8px 14px; border-radius:8px;
+  background:#0b1015; color:#c9d4dc; border:1px solid var(--line); cursor:pointer; }
+.ccevt button.on { border-color:#FFCB05; color:#0f1419; background:#FFCB05; }
+.ccevp[hidden], .ccqa[hidden] { display:none; }
+.ccchips { margin:4px 0 12px; }
+.ccchips button { font-family:inherit; font-size:18px; font-weight:700; padding:6px 13px; border-radius:20px;
+  background:#0b1015; color:#c9d4dc; border:1px solid var(--line); cursor:pointer; }
+.ccchips button.on { background:#FFCB05; color:#0f1419; border-color:#FFCB05; }
+.ccqa { border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:0 0 12px; background:#131a21; scroll-margin-top:10px; }
+.ccqa.flash { border-color:#FFCB05; }
+.ccqa .qhd { display:flex; gap:10px; align-items:center; margin-bottom:8px; }
+.ccqa .qn { font-size:22px; font-weight:800; color:#FFCB05; }
+.ccqa .tp { font-size:16px; font-weight:800; padding:2px 9px; border-radius:5px; background:#1e2a35; color:#9cc6ee; }
+.ccqa .turn { display:grid; grid-template-columns:62px 1fr; gap:12px; margin:8px 0; }
+.ccqa .tag { display:inline-block; text-align:center; font-size:16px; font-weight:800; border-radius:5px; padding:3px 0; height:fit-content; }
+.ccqa .tag.q { background:#1e3346; color:#9cc6ee; } .ccqa .tag.a { background:#3a3214; color:#FFCB05; }
+.ccqa .tx { font-size:19px; line-height:1.65; } .ccqa .turn:first-of-type .tx { font-weight:700; color:#dbe7f0; }
+.ccsrc { background:#141c24; border-left:3px solid var(--a2); border-radius:10px; padding:12px 16px; margin:16px 0 0; font-size:18px; line-height:1.7; }
+.ccsrc a { color:#9cc6ee; font-weight:700; margin-right:12px; }
 .finnote { color:var(--mute); font-size:17px; margin:10px 0 0; }
 .finwrap { border-top:1px solid var(--line); padding-top:14px; }
 .fcwrap { display:inline-block; max-width:100%; overflow-x:auto; margin:0 0 16px;
@@ -8182,7 +8250,9 @@ body.ph .md .ms { font-size:15px; }
     <p class="mt" id="mdTitle"></p>
     <p class="ms" id="mdSub"></p>
     <dl id="mdList"></dl>
+    <div class="mdtabs" id="mdTabs" hidden><button type="button" data-p="fin" class="on">실적</button><button type="button" data-p="cc">컨콜</button></div>
     <div id="mdFin"></div>
+    <div id="mdCC" hidden></div>
     <div class="mact">
       <a class="btn" id="mdLink1" target="_blank" rel="noopener">종목정보</a>
       <a class="btn" id="mdLink2" target="_blank" rel="noopener">공시</a>
@@ -9283,6 +9353,7 @@ function openMonthly(code) {
   a1.textContent = L[0]; a1.href = L[1];
   a2.textContent = L[2]; a2.href = L[3];
   document.getElementById('mdFin').innerHTML = monthlyBlock(code);
+  ccReset(null);
   document.getElementById('mdBack').hidden = false;
 }
 
@@ -9528,12 +9599,121 @@ function openModal(k, dt) {
   MD_FIN = [m, code];
   document.getElementById('mdFin').innerHTML =
     finBlock(m, code) + (m === 'jp' ? monthlyBlock(code) : '');
+  if (CC.k !== k || document.getElementById('mdBack').hidden) ccReset(k);
   document.getElementById('mdBack').hidden = false;
   // 새 회사는 늘 맨 위에서 — 앞 회사를 내려 보던 자리에서 시작하던 것(회원님 11/29). 그림이 늦게 차도 한 번 더.
   const mdEl = document.querySelector('#mdBack .md');
   mdEl.scrollTop = 0;
   requestAnimationFrame(() => { mdEl.scrollTop = 0; });
 }
+
+/* ── 컨콜 탭(12/11) ──────────────────────────────────────────
+   결산설명회 질의응답을 AI 가 한글로 정리한 것. 알맹이는 data/qa/<시장>_<코드>.json 에 있고 탭을 누를 때만 받는다.
+   D.qa 에 있는 종목에만 탭이 보인다. 분기별 톤 표: 자신 있음(진한 파랑) · 중립 · 자신 없음(옅은) — 회원님이 정한 색. */
+var CC = { k: null, j: {}, tab: 'fin' };
+function ccReset(k) {
+  CC.k = k; CC.tab = 'fin';
+  const has = !!(k && D.qa && D.qa[k]);
+  const tabs = document.getElementById('mdTabs');
+  tabs.hidden = !has;
+  tabs.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.p === 'fin'));
+  document.getElementById('mdFin').hidden = false;
+  const cc = document.getElementById('mdCC'); cc.hidden = true; cc.innerHTML = '';
+}
+function ccTab(p) {
+  CC.tab = p;
+  document.querySelectorAll('#mdTabs button').forEach(b => b.classList.toggle('on', b.dataset.p === p));
+  document.getElementById('mdFin').hidden = p !== 'fin';
+  const cc = document.getElementById('mdCC'); cc.hidden = p !== 'cc';
+  if (p !== 'cc') return;
+  const k = CC.k, f = k.replace(':', '_');
+  if (CC.j[k]) { cc.innerHTML = ccHtml(k, CC.j[k]); return; }
+  cc.innerHTML = '<p class="dim">불러오는 중…</p>';
+  fetch('./data/qa/' + encodeURIComponent(f) + '.json?t=' + Math.floor(Date.now() / 6e5)).then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(j => { CC.j[k] = j; if (CC.k === k && CC.tab === 'cc') cc.innerHTML = ccHtml(k, j); })
+    .catch(() => { if (CC.k === k) cc.innerHTML = '<p class="dim">컨콜 정리를 못 불러왔습니다.</p>'; });
+}
+function ccQs(last, n) {               // last 를 끝으로 하는 연속 n 분기(오래된 것부터)
+  const m = /^(\d)Q(\d\d)$/.exec(last); if (!m) return [];
+  let q = +m[1], y = +m[2]; const out = [];
+  for (let i = 0; i < n; i++) { out.unshift(q + 'Q' + String(y).padStart(2, '0')); if (--q < 1) { q = 4; y--; } }
+  return out;
+}
+function ccHtml(k, j) {
+  const evs = (j.events || []).slice().sort((a, b) => qkey(b.q) - qkey(a.q));
+  if (!evs.length) return '<p class="dim">정리된 설명회가 없습니다.</p>';
+  const byQ = {}; evs.forEach(e => { byQ[e.q] = e; });
+  const fin = D.fin && D.fin[k] && D.fin[k].points || [];
+  let last = evs[0].q;
+  if (fin.length && qkey(fin[fin.length - 1][0]) > qkey(last)) last = fin[fin.length - 1][0];
+  const oldest = evs[evs.length - 1].q;
+  const cols = ccQs(last, 5).filter(q => qkey(q) >= qkey(oldest));
+  // 줄(주제): 최신 설명회의 주제부터, 그다음 두 번 이상 나온 주제 — 다섯 줄까지
+  const seen = [], cnt = {};
+  evs.forEach(e => (e.tone || []).forEach(t => { cnt[t.theme] = (cnt[t.theme] || 0) + 1; }));
+  (evs[0].tone || []).forEach(t => { if (!seen.includes(t.theme)) seen.push(t.theme); });
+  Object.keys(cnt).filter(t => cnt[t] > 1 && !seen.includes(t)).forEach(t => seen.push(t));
+  const rows = seen.slice(0, 5);
+  let h = '';
+  if (rows.length) {
+    h += '<div class="finhead">분기별 톤 변화</div>' +
+      '<div class="cclg"><span><i style="background:#5B9BD5"></i>자신 있음</span><span><i style="background:#35597a"></i>중립</span><span><i style="background:#1d2c3a"></i>자신 없음</span></div>' +
+      '<table class="cctone"><thead><tr><th></th>' + cols.map((q, i) => {
+        const e = byQ[q];
+        return '<th><span class="q">' + q + (i === cols.length - 1 && e ? '<span class="now">이번</span>' : '') + '</span><span class="d">' +
+          (e && e.date ? esc(e.date.slice(2, 7).replace('-', '/')) + ' 발표' : '') + '</span></th>';
+      }).join('') + '</tr></thead><tbody>' + rows.map(th => '<tr><th class="rn">' + esc(th) + '</th>' + cols.map(q => {
+        const e = byQ[q];
+        if (!e) return '<td class="tx">자료 없음</td>';
+        const t = (e.tone || []).find(x => x.theme === th);
+        if (!t) return '<td class="tx lk" data-ev="' + q + '">언급 없음</td>';
+        return '<td class="t' + t.lv + ' lk" data-ev="' + q + '" data-th="' + esc(th) + '">' + esc(t.say) + '</td>';
+      }).join('') + '</tr>').join('') + '</tbody></table>';
+    if (evs[0].shift) h += '<div class="ccflow"><b>가장 크게 바뀐 것.</b> ' + esc(evs[0].shift) + '</div>';
+  }
+  h += '<div class="finhead">설명회별 질의응답</div><div class="ccevt">' +
+    evs.map((e, i) => '<button type="button" data-ev="' + e.q + '"' + (i ? '' : ' class="on"') + '>' + e.q + '</button>').join('') + '</div>';
+  evs.forEach((e, i) => {
+    const ts = []; (e.qa || []).forEach(x => { if (!ts.includes(x.t)) ts.push(x.t); });
+    h += '<div class="ccevp" data-ev="' + e.q + '"' + (i ? ' hidden' : '') + '>' +
+      '<div class="finhead">' + e.q + ' 실적' + (e.date ? ' · ' + esc(e.date.replace(/-/g, '/')) + ' 설명회' : '') + '</div>' +
+      ((e.core || []).length ? '<div class="ccsum"><div class="lb">핵심</div><p>' + e.core.map(esc).join('<br>') + '</p></div>' : '') +
+      '<div class="ccchips"><button type="button" class="on" data-f="">전체 ' + (e.qa || []).length + '</button>' +
+      ts.map(t => '<button type="button" data-f="' + esc(t) + '">' + esc(t) + '</button>').join('') + '</div>' +
+      (e.qa || []).map((x, n) => '<div class="ccqa" data-t="' + esc(x.t) + '"><div class="qhd"><span class="qn">Q' + (n + 1) + '</span><span class="tp">' + esc(x.t) + '</span></div>' +
+        '<div class="turn"><span class="tag q">질문</span><div class="tx">' + esc(x.q) + '</div></div>' +
+        '<div class="turn"><span class="tag a">답변</span><div class="tx">' + esc(x.a) + '</div></div></div>').join('') +
+      '<div class="ccsrc"><b>출처</b> · ' + (e.src || []).filter(u => /^https?:\/\//.test(u)).map((u, n) =>
+        '<a href="' + esc(u) + '" target="_blank" rel="noopener">질의응답 원문' + ((e.src || []).length > 1 ? ' ' + (n + 1) : '') + ' ↗</a>').join('') +
+      ' · AI 가 한글로 정리했습니다</div></div>';
+  });
+  return h;
+}
+document.addEventListener('click', ev => {
+  const t = ev.target.closest('#mdTabs button, #mdCC .ccevt button, #mdCC .ccchips button, #mdCC .cctone td.lk');
+  if (!t) return;
+  if (t.closest('#mdTabs')) return ccTab(t.dataset.p);
+  const cc = document.getElementById('mdCC');
+  const show = q => {
+    cc.querySelectorAll('.ccevt button').forEach(b => b.classList.toggle('on', b.dataset.ev === q));
+    cc.querySelectorAll('.ccevp').forEach(p => { p.hidden = p.dataset.ev !== q; });
+    return cc.querySelector('.ccevp[data-ev="' + q + '"]');
+  };
+  if (t.closest('.ccevt')) return void show(t.dataset.ev);
+  if (t.closest('.ccchips')) {
+    const box = t.closest('.ccchips');
+    box.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === t));
+    box.parentNode.querySelectorAll('.ccqa').forEach(q => { q.hidden = !!t.dataset.f && q.dataset.t !== t.dataset.f; });
+    return;
+  }
+  const p = show(t.dataset.ev);
+  if (!p) return;
+  const all = p.querySelector('.ccchips button'); if (all) all.click();
+  const th = t.dataset.th || '';
+  const hit = th && [...p.querySelectorAll('.ccqa')].find(q => q.dataset.t === th || q.textContent.includes(th)) || p;
+  hit.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  hit.classList.add('flash'); setTimeout(() => hit.classList.remove('flash'), 1600);
+});
 
 /* ── 실적 시계열 ──────────────────────────────────────────────
    매출 막대 + 영업이익률 선 + YoY. 수치는 SEC 가 받은 공식 재무제표다.
