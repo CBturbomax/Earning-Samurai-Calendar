@@ -674,7 +674,7 @@ except OSError:
     RT_URL = ""
 
 
-def pack_fin(rec):
+def pack_fin(rec, key=""):
     """화면에 실을 것만 골라 담는다. 점은 [라벨, 매출, 영업이익].
 
     라벨은 받아둔 값을 쓰지 않고 여기서 다시 매긴다 — 종료일만 있으면 되므로
@@ -683,6 +683,8 @@ def pack_fin(rec):
     out = {k: rec[k] for k in ("freq", "eps", "cur", "src", "prLast") if rec.get(k)}
     if rec.get("freq") in ("Q", "H"):
         pts = dedup_points(rec.get("points") or [])
+        if key.startswith("hk:"):   # 일본·미국의 같은 값 두 분기는 다른 탈(분기 하나가 겹쳐 들어옴)이다 — 반기 회사가 아니다
+            pts = fold_fake_quarters(pts)
         # **반기만 내는 회사는 반기답게 적는다.** 홍콩에 특히 많다. 점 사이가
         # 반년쯤이면 반기 보고다 — 그걸 2Q25·4Q25 로 적으면 사이가 빈 것처럼
         # 보여 헷갈린다. 화면 쪽은 이미 freq 가 'H' 면 「반기」로 쓰고 전년
@@ -749,6 +751,46 @@ def dedup_points(pts):
 
 DEDUP_N = [0]
 UNSTACK_OFF = [0]
+
+
+FAKE_Q = [0]
+
+
+def fold_fake_quarters(pts):
+    """**반을 갈라 만든 가짜 분기를 반기로 되돌린다**(회원님 12/11 — "홍콩이 왜 1H 가 아니라 2Q 냐").
+
+    stockanalysis 는 반기만 내는 홍콩 회사(중신그룹·스무어 등)도 분기 칸을 채운다 — 상반기를 반으로 갈라 1Q·2Q 에 **똑같은
+    값**을 넣고, 하반기는 9개월·연간에서 빼서 3Q·4Q 를 만든다(3Q 가 음수인 엉터리도 나온다). 회사가 낸 적 없는 숫자다.
+    최근 여섯 점 안에서 같은 반기의 두 분기(1·2 또는 3·4)가 매출이 정확히 같으면 그 회사는 반기 회사로 보고,
+    반기마다 두 분기를 더해 한 점으로 만든다. 한 분기만 있는 반기는 버린다 — 반쪽짜리를 반기라고 적지 않는다."""
+    q = [p for p in pts if p.get("end") and p.get("rev") is not None]
+    if len(q) < 4:
+        return pts
+    def half(p):     # (반기, 그 반기의 몇째 분기) — 분기 가운데 날로 가른다
+        mid = date.fromisoformat(p["end"]) - timedelta(days=45)
+        return (mid.year, mid.month > 6), (mid.month - 1) // 3 % 2
+    eq = 0
+    recent = q[-6:]   # 최근 1년 반만 본다 — 상장 전 옛 기간만 갈라 둔 분기 회사(CRH·토스트)는 그대로 분기다
+    for a, b in zip(recent, recent[1:]):
+        (ha, ia), (hb, ib) = half(a), half(b)
+        gap = (date.fromisoformat(b["end"]) - date.fromisoformat(a["end"])).days
+        if ha == hb and ia == 0 and ib == 1 and 80 <= gap <= 100 and a["rev"] == b["rev"] and a["rev"]:
+            eq += 1
+    if not eq:
+        return pts
+    groups = {}
+    for p in q:
+        groups.setdefault(half(p)[0], []).append(p)
+    out = []
+    for h in sorted(groups):
+        g = groups[h]
+        if len(g) != 2:
+            continue
+        a, b = sorted(g, key=lambda p: p["end"])
+        op = (a.get("opi") + b.get("opi")) if a.get("opi") is not None and b.get("opi") is not None else None
+        out.append({**b, "rev": a["rev"] + b["rev"], "opi": op, "label": "", "mid": "", "q": ""})
+    FAKE_Q[0] += 1
+    return out
 
 
 def half_yearly(pts):
@@ -6533,8 +6575,9 @@ def build():
           + (" — " + " ".join(p[1] for p in nodate[:12]) if nodate else "")
           + f" · 과거 실적이 없어 안 실은 곳 {len(nodate_skip):,}" + (" — " + " ".join(nodate_skip[:20]) if nodate_skip else ""))
     global FIN_PK
-    FIN_PK = {s: pack_fin(rec) for s, rec in FIN.items()
+    FIN_PK = {s: pack_fin(rec, s) for s, rec in FIN.items()
               if (rec.get("points") or rec.get("eps")) and s in on_screen}
+    print(f"  반을 갈라 만든 가짜 분기 → 반기로: {FAKE_Q[0]}곳")
     _fin_cells()
     attach_nq()
     names_of = {}
