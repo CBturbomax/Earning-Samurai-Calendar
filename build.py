@@ -11716,6 +11716,14 @@ function phFitWide(root) {
     t.style.fontSize = (fs * PH_TXT).toFixed(1) + 'px';
     t.dataset.ph = '1';
   });
+  // 글씨를 키우면 세워 쓴 분기 이름(4Q26E 등)이 그림 아래로 넘쳐 잘린다(회원님 12/11) — 글씨가 다 들어가게 그림 높이를 늘린다
+  root.querySelectorAll('svg').forEach(s => {
+    const vb = s.viewBox && s.viewBox.baseVal;
+    if (!vb || !vb.height) return;
+    let b; try { b = s.getBBox(); } catch (e) { return; }
+    const bot = b.y + b.height + 4;
+    if (b.height && bot > vb.y + vb.height) s.setAttribute('viewBox', [vb.x, vb.y, vb.width, (bot - vb.y).toFixed(1)].join(' '));
+  });
   root.querySelectorAll('.fcwrap').forEach(b => {
     const t = b.firstElementChild;
     if (!t) return;
