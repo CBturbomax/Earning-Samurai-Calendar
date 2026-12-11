@@ -32,7 +32,7 @@ from descriptions import DESC_KO
 from markets import (CAP_STEPS, HK_TYPICAL, HKT, HOLIDAYS, JP_TYPICAL, KST, ETF_TITLE,
                      MARKET_KO, MARKET_ORDER, MARKETS, SECTOR_KO, SEG_KO_CJK,
                      SEG_KO_EN, SEG_KO_FULL, TIMING_KO, US_AMC, US_BMO, US_EDT,
-                     US_EST, US_SECTOR_KO, USD_KRW, holiday_ko, excluded, us_listed_only, JP_NOCAP_KEEP, JP_NOCAP_DROP, US_LISTED_KEEP, blocked, blocked_set, hk_too_small, too_small, MIN_KRW_BY_MKT, HK_WEAK_KEEP, HK_BEAUTY)
+                     US_EST, US_SECTOR_KO, USD_KRW, holiday_ko, excluded, us_listed_only, JP_NOCAP_KEEP, JP_NOCAP_DROP, US_LISTED_KEEP, blocked, blocked_set, hk_too_small, too_small, MIN_KRW_BY_MKT, SMALL_KEEP, HK_WEAK_KEEP, HK_BEAUTY)
 from translit import to_korean
 
 HERE = Path(__file__).parent
@@ -533,6 +533,13 @@ def drop_banks_reits(m, rows):
         if excluded(m, r.get("name", ""), sec, ind, key=k) or blocked(m, c):
             bad.add(c)
         elif too_small(k, r.get("cap") or CAPS.get(k, 0), KRW_NOW):            # 시총 하한 — 홍콩 1,000억(12/3) · 미국·일본 500억(12/11) 원 미만
+            bad.add(c)
+            small.add(c)
+        elif not (r.get("cap") or CAPS.get(k, 0)) and k not in SMALL_KEEP and (
+                m == "us" or (m in ("jp", "hk") and not (FIN.get(k) or {}).get("points"))):
+            # 시총 모름도 뺀다(회원님 12/11: "아무리 그래도 500억 언더는 그냥 가져오지마" — 시총 44억 도미타전기).
+            # 미국: 나스닥 시총을 소수 첫째 자리(1억 달러)로 자르던 때 받은 줄은 0.05 미만이 0 으로 남았다 — 전부 소형(머서·레슬리스 등).
+            # 일본·홍콩: 시총도 실적도 없는 줄은 ETF·갓 상장·초소형이다. 실적이 있는 회사(아이치전기 등)는 남긴다.
             bad.add(c)
             small.add(c)
         elif m == "hk" and hk_weak(k, r.get("cap") or CAPS.get(k, 0)):          # 홍콩 매출 정체·적자 지속(회원님 12/3)
@@ -11899,6 +11906,11 @@ function rtApply(ev) {
     if (/\bREIT\b|\bETF\b|리츠|은행/.test(raw)) return false;
     // 이름은 우리가 이미 가진 같은 회사 줄의 한글 이름을 쓴다(실시간 서버는 TDnet 원문 이름을 보낸다)
     const known = rowOfKey(key);
+    // 사이트에 없던 회사는 시총이 하한(미국·일본 500억 · 홍콩 1,000억 원) 이상이라고 확인될 때만 싣는다 — 모르면 안 싣는다(회원님 12/11)
+    if (!known) {
+      const lo = { us: 5e10, jp: 5e10, hk: 1e11 }[m], cap = +ev.cap || 0;
+      if (lo && (!cap || cap * 1e9 * (D.usdKrw || 1400) < lo)) return false;
+    }
     r = [ev.date, code, known ? known[2] : (ev.name || code), ev.fy || '', ev.kind || '', ev.sector || (known ? known[5] : ''), '',
          ev.orig || ev.name || code, known ? known[8] : 2, m, '', ev.cap || (known ? known[11] : 0), ev.kstDate, ev.kstTime, 1];
     ROWS.push(r);
