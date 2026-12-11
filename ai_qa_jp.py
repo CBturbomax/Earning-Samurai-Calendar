@@ -198,6 +198,15 @@ def main():
         jobs.setdefault(it[1], []).append(it)
     jobs = sorted((sorted(v, reverse=True) for v in jobs.values()), key=lambda v: (v[-1][0], v[-1][1]))
     print(f"질의응답 정리 대상 {len(todo)}건 · {len(jobs)}곳")
+    if todo:
+        # 엔진을 일꾼 셋이 동시에 바꾸면 한 번 실패에 엔진 셋이 다 '써 봤다'로 찍혀 멈춘다(12/11 떠보기). 먼저 혼자 한 번 묻는다.
+        try:
+            ai_seg.claude("OK 라고만 답하라.")
+        except ai_seg.Limited as e:
+            print(f"  ! 쓸 수 있는 AI 가 없다 — 멈춘다: {e}"[:300])
+            todo, jobs = [], []
+        except Exception as e:                              # noqa: BLE001
+            print(f"  ! 시험 질문 실패 {e!r}"[:200])
     lock = threading.Lock()
     cnt = {"calls": 0, "ok": 0, "stop": False}
     t0 = time.time()
