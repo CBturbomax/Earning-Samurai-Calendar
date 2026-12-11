@@ -190,8 +190,13 @@ def main():
             if (led["fail"].get(key) or 0) >= 3 and not only:
                 continue
             todo.append((-qkey(q), code, q, ds, key))
-    todo.sort()
-    print(f"질의응답 정리 대상 {len(todo)}건")
+    # 회사 하나는 한 일꾼이 오래된 분기부터 — 앞 분기 주제 이름을 다음 분기가 이어 쓴다(톤 표의 줄이 이어지게).
+    # 회사끼리는 최신 분기가 새로운 회사부터.
+    jobs = {}
+    for it in todo:
+        jobs.setdefault(it[1], []).append(it)
+    jobs = sorted((sorted(v, reverse=True) for v in jobs.values()), key=lambda v: (v[-1][0], v[-1][1]))
+    print(f"질의응답 정리 대상 {len(todo)}건 · {len(jobs)}곳")
     lock = threading.Lock()
     cnt = {"calls": 0, "ok": 0, "stop": False}
     t0 = time.time()
@@ -258,8 +263,12 @@ def main():
             cnt["ok"] += 1
         print(f"  ✓ {code} {q} 문답 {len(got['qa'])} · 톤 {len(got['tone'])} · 숫자 탈락 {got['dropped']}")
 
+    def company(items):
+        for it in items:
+            one(it)
+
     with ThreadPoolExecutor(WORKERS) as ex:
-        list(ex.map(one, todo))
+        list(ex.map(company, jobs))
     more = not cnt["stop"] and (cnt["calls"] >= MAX_CALLS or time.time() - t0 > SECS)
     try:
         Path(os.environ.get("GITHUB_OUTPUT", "/dev/null")).open("a").write(f"more={1 if more else 0}\n")
