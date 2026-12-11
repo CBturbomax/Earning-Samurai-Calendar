@@ -24,6 +24,7 @@ import os
 import re
 import sys
 import time
+import unicodedata
 import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
@@ -88,8 +89,64 @@ def dates_in(text):
     return [x for _, x in sorted(out)]
 
 
+URL_Y_MD = re.compile(r"/(20\d{2})/(0[1-9]|1[0-2])/(0[1-9]|1[0-2])([0-3]\d)[a-z]?/")
+WEBCAST = re.compile(r"webcast|動画|音声|Listen|視聴|配信|ライブ|ウェブキャスト|video|audio", re.I)
+FY_JP = re.compile(r"(20\d{2})\s*年\s*(\d{1,2})\s*月期\s*(?:の)?\s*(第\s*([1-4１-４])\s*四半期|中間|上期|上半期|通期|期末|決算)?")
+FY_EN = re.compile(r"FY\s*'?(\d{2}|20\d{2})\s*[-_ ]?\s*(?:Q|第)\s*([1-4])|(?<![A-Za-z0-9])(20\d{2})[/_-]([1-4])Q(?![A-Za-z0-9])|"
+                   r"(?<![A-Za-z0-9])([1-4])Q\s*(?:FY)?\s*'?(\d{2}|20\d{2})(?![0-9])", re.I)
+
+
+def _qname(end):
+    """분기 끝 날짜 → 달력 분기 이름(기간 한가운데 = 끝 − 45일)."""
+    m = end - timedelta(days=45)
+    return f"{(m.month - 1) // 3 + 1}Q{m.year % 100:02d}"
+
+
+def _end_of(fy_y, fy_m, n):
+    """회계연도 끝(fy_y 년 fy_m 월)의 n 분기가 끝나는 달의 말일."""
+    k = fy_y * 12 + (fy_m - 1) - 3 * (4 - n)
+    y, m = divmod(k, 12)
+    nxt = date(y + (m + 1) // 12, (m + 1) % 12 + 1, 1)
+    return nxt - timedelta(days=1)
+
+
+def period_q(text, fy_m, today=None):
+    """「2027年3月期 第2四半期」·「FY27Q2」 같은 기간 표기 → 달력 분기. 못 읽으면 ''.
+    FY 숫자는 끝나는 해로 읽는 것이 일본 관례다(2027年3月期 = FY2027). 그렇게 읽은 기간이 아직 안 끝났으면
+    시작하는 해로 다시 읽는다(HOYA 의 FY26 = 2027年3月期). 둘 다 지난 기간이면 끝나는 해로 둔다."""
+    today = today or date.today()
+    t = unicodedata.normalize("NFKC", text or "")
+    m = FY_JP.search(t)
+    if m:
+        y, mo = int(m.group(1)), int(m.group(2))
+        tag = m.group(3) or ""
+        n = int(m.group(4)) if m.group(4) else (2 if re.search(r"中間|上", tag) else 4)
+        end = _end_of(y, mo, n)
+        return _qname(end) if end <= today else ""
+    if not fy_m:
+        return ""
+    m = FY_EN.search(t)
+    if not m:
+        return ""
+    if m.group(1):
+        y, n = int(m.group(1)), int(m.group(2))
+    elif m.group(3):
+        y, n = int(m.group(3)), int(m.group(4))
+    else:
+        n, y = int(m.group(5)), int(m.group(6))
+    y = y + 2000 if y < 100 else y
+    for fy_y in (y, y + 1) if fy_m != 12 else (y,):
+        end = _end_of(fy_y, fy_m, n)
+        if end <= today:
+            return _qname(end)
+    return ""
+
+
 def url_date(u):
     path = urllib.parse.urlparse(u).path
+    m = URL_Y_MD.search(path)
+    if m and m.group(2) == m.group(3):
+        return _d(m.group(1), m.group(3), m.group(4))
     m = URL_YMD8.search(path)
     if m:
         return _d(*m.groups())
@@ -152,7 +209,7 @@ def doc_date(u, lab, ctx, page_text=""):
     return url_date(u)
 
 
-def crawl(code, home, start_pages, log=print):
+def crawl(code, home, start_pages, fy_m=3, log=print):
     """홈(또는 지난번에 찾은 페이지)에서 시작해 질의응답 자료를 찾는다 → (자료들, 자료가 걸린 페이지들, 본 페이지 수)."""
     roots = {_root(home)} | {_root(p) for p in start_pages}
     seen, found, hosts = set(), {}, []
@@ -178,20 +235,26 @@ def crawl(code, home, start_pages, log=print):
             if len(re.findall(r"(?m)(?:^|\s)(?:Q|Ｑ|質問)\s*\d*\s*[\.:：．]", body)) >= 3:
                 d = doc_date(url, title + " " + h1, "", body) or (dates_in(body[:1500]) or [None])[0]
                 if d:
-                    found.setdefault(url, {"url": url, "label": (h1 or title)[:120], "date": d.isoformat(), "kind": "html"})
+                    found.setdefault(url, {"url": url, "label": (h1 or title)[:120], "date": d.isoformat(),
+                                           "q": period_q(title + " " + h1 + " " + body[:800], fy_m), "kind": "html"})
         hit_here = False
         for u, lab, ctx in ls:
-            if QA_RE.search(lab) or (QA_RE.search(u.rsplit("/", 1)[-1]) and re.search(r"説明会|決算", ctx)):
+            if QA_RE.search(lab) or (QA_RE.search(u.rsplit("/", 1)[-1]) and re.search(r"説明会|決算|Earning|Result", ctx, re.I)):
                 if FAQ_RE.search(lab) or FAQ_RE.search(ctx[-120:]):
                     continue
-                d = doc_date(u, lab, ctx)
-                if not d:
-                    log(f"    · 날짜 못 읽음 {u[:90]} [{lab[:30]}]")
-                    continue
-                if (date.today() - d).days > KEEP_DAYS or d > date.today() + timedelta(days=2):
-                    continue
                 kind = "pdf" if urllib.parse.urlparse(u).path.lower().endswith(".pdf") else "html"
-                found.setdefault(u, {"url": u, "label": lab[:120] or ctx[-80:], "date": d.isoformat(), "kind": kind})
+                if kind == "html" and WEBCAST.search(lab + " " + u):
+                    continue                                 # 동영상·음성은 글이 아니다
+                if u.split("#")[0].rstrip("/") in seen:
+                    continue                                 # 자료실 페이지 자체를 가리키는 소식 줄
+                q = period_q(lab + " " + ctx[-160:], fy_m) or ""
+                d = doc_date(u, lab, ctx)
+                if d and ((date.today() - d).days > KEEP_DAYS or d > date.today() + timedelta(days=2)):
+                    continue
+                if not q and not d:
+                    q = period_q(urllib.parse.unquote(u), fy_m)
+                found.setdefault(u, {"url": u, "label": (lab or ctx[-80:])[:120], "date": d.isoformat() if d else "",
+                                     "q": q, "kind": kind})
                 hit_here = True
                 continue
             if depth >= 3 or not _host_ok(u, roots) or NAV_SKIP.search(u):
@@ -208,13 +271,88 @@ def crawl(code, home, start_pages, log=print):
     return list(found.values()), hosts, n
 
 
+def html_text(raw):
+    body = raw.decode("utf-8", "ignore")
+    head = body[:3000].lower()
+    if "shift_jis" in head or "shift-jis" in head:
+        body = raw.decode("cp932", "ignore")
+    body = re.sub(r"(?is)<(script|style|noscript|header|footer|nav)[^>]*>.*?</\1>", " ", body)
+    body = re.sub(r"(?i)<br\s*/?>|</p>|</li>|</tr>|</h\d>|</dt>|</dd>|</div>", "\n", body)
+    body = re.sub(r"<[^>]+>", " ", body)
+    import html as _h
+    body = _h.unescape(body)
+    return "\n".join(l.strip() for l in body.splitlines() if l.strip())
+
+
+def doc_text(d, pages=60):
+    """자료 한 건의 글. PDF 는 poppler(있으면) → 우리 해석기 순. 못 읽으면 ''."""
+    import shutil
+    import subprocess
+    import pdftext
+    raw = mi.get_bytes(d["url"], timeout=40)
+    if not raw:
+        return ""
+    if raw[:5] == b"%PDF-" or d.get("kind") == "pdf":
+        if shutil.which("pdftotext"):
+            try:
+                r = subprocess.run(["pdftotext", "-q", "-l", str(pages), "-enc", "UTF-8", "-", "-"], input=raw,
+                                   capture_output=True, timeout=90)
+                t = r.stdout.decode("utf-8", "ignore")
+                if len(t.strip()) > 200:
+                    return t
+            except (subprocess.SubprocessError, OSError):
+                pass
+        try:
+            return pdftext.extract_text(raw, max_pages=pages)
+        except Exception:                                   # noqa: BLE001
+            return ""
+    return html_text(raw)
+
+
+def qkey(q):
+    return int(q[2:]) * 10 + int(q[0])
+
+
+def settle(docs, ann_dates, fy_m, today, log=print):
+    """찾은 자료에 분기를 붙이고 고른다.
+    - 기간 표기(2027年3月期 第2四半期)가 있으면 그것, 없으면 날짜 → 바로 앞 실적 발표일 → 달력 분기.
+    - 날짜도 기간도 없는 것은 앞에서부터 넷만 받아 첫 쪽에서 읽는다(자료실은 대개 새것이 위다). 그래도 모르면 버린다.
+    - 너무 옛 분기(다섯 분기 전보다 앞)는 버린다. 한 분기에 PDF 가 있으면 HTML 줄은 버린다(목록 페이지일 때가 많다)."""
+    looked = 0
+    for d in docs:
+        if d.get("q"):
+            continue
+        if d.get("date"):
+            d["q"] = cal_q(announce_for(date.fromisoformat(d["date"]), ann_dates))
+            continue
+        if looked >= 4:
+            continue
+        looked += 1
+        t = doc_text(d, pages=1)[:4000]
+        q = period_q(t, fy_m)
+        ds = [x for x in dates_in(t) if x <= today]
+        if not q and ds:
+            q = cal_q(announce_for(ds[0], ann_dates))
+        if ds:
+            d["date"] = ds[0].isoformat()
+        d["q"] = q
+        log(f"    · 첫 쪽에서 읽음 {q or '모름'} {d['url'][:90]}")
+    floor = qkey(cal_q(today)) - 13           # 다섯 분기 전까지
+    docs = [d for d in docs if d.get("q") and qkey(d["q"]) >= floor]
+    pdf_q = {d["q"] for d in docs if d["kind"] == "pdf"}
+    return [d for d in docs if d["kind"] == "pdf" or d["q"] not in pdf_q]
+
+
 def targets(today):
     e = json.load(open(HERE / "data" / "earnings.json", encoding="utf-8"))
     caps = json.load(open(HERE / "data" / "caps.json", encoding="utf-8"))
     caps = caps.get("caps", caps)
-    names, sects, ann = {}, {}, {}
+    names, sects, ann, fym = {}, {}, {}, {}
     for r in e["rows"]:
         names[r["code"]] = r["name"]
+        m = re.match(r"(\d{1,2})月", r.get("fy") or "")
+        if m:
+            fym[r["code"]] = int(m.group(1))
         sects[r["code"]] = r.get("sector", "")
         ann.setdefault(r["code"], []).append(r["date"])
     cand = []
@@ -225,7 +363,7 @@ def targets(today):
             continue
         cand.append((-v, code))
     cand.sort()
-    return [c for _, c in cand[:QA_N]], names, ann
+    return [c for _, c in cand[:QA_N]], names, ann, fym
 
 
 def announce_for(d, dates):
@@ -253,7 +391,7 @@ def main():
     today = date.today()
     only = [a for a in sys.argv[1:] if re.fullmatch(r"[0-9A-Z]{4}", a)]
     rec = load()
-    codes, names, ann = targets(today)
+    codes, names, ann, fym = targets(today)
     if only:
         codes = only
     try:
@@ -272,38 +410,51 @@ def main():
         s = rec["seen"].get(code)
         return not s or (now - datetime.fromisoformat(s)).total_seconds() > REVISIT_HOURS * 3600
 
+    IR_GUESS = ("/ir/", "/ja/ir/", "/jp/ir/", "/ir/index.html", "/investors/", "/corporate/ir/", "/company/ir/")
+
+    def starts(home):
+        page = mi.get(home)
+        ir = monir.find_ir(page, home) if page else ""
+        if ir:
+            return [ir, home]
+        root = "{0.scheme}://{0.netloc}".format(urllib.parse.urlparse(home))
+        return [root + g for g in IR_GUESS] + [home]       # 홈이 JS 로만 그리면 흔한 IR 자리를 두드려 본다
+
     def one(code):
         if time.time() - t0 > SECS:
             return code, None
         home = rec["homes"].get(code) or mon.get(code) or ""
         if not home:
-            home = mi.profile_home(code, rec, today)
-        if not home:
-            return code, ("홈페이지 모름", [], [], 0)
-        start = list(rec["sites"].get(code) or [])
-        if not start:
-            page = mi.get(home)
-            ir = monir.find_ir(page, home) if page else ""
-            start = [ir] if ir else []
-            start.append(home)
-        docs, hosts, n = crawl(code, home, start, log=(print if only else (lambda *_: None)))
+            return code, ("홈페이지 모름", [], [], 0, "")
+        lg = print if only else (lambda *_: None)
+        fm = fym.get(code, 3)
+        start = list(rec["sites"].get(code) or []) or starts(home)
+        docs, hosts, n = crawl(code, home, start, fm, log=lg)
         if not docs and rec["sites"].get(code):            # 적어 둔 페이지에서 안 나오면 홈부터 다시
-            page = mi.get(home)
-            ir = monir.find_ir(page, home) if page else ""
-            docs, hosts, n2 = crawl(code, home, [x for x in (ir, home) if x])
+            docs, hosts, n2 = crawl(code, home, starts(home), fm, log=lg)
             n += n2
+        docs = settle(docs, ann.get(code, []), fm, today, log=lg)
         return code, ("", docs, hosts, n, home)
 
     todo = [c for c in codes if due(c)]
+    # 홈페이지는 먼저 하나씩 — 야후를 여럿이 동시에 두드리면 HTTPError 로 튕긴다(12/11 떠보기: 18곳 중 3곳)
+    for code in todo:
+        if not (rec["homes"].get(code) or mon.get(code)):
+            for _ in range(2):
+                if mi.profile_home(code, rec, today):
+                    break
+                rec.get("profile_miss", {}).pop(code, None)
+                time.sleep(3)
+            time.sleep(0.5)
     print(f"질의응답 찾기: 대상 {len(codes)}곳 중 이번 {len(todo)}곳")
     got_new = 0
     with ThreadPoolExecutor(max_workers=int(os.environ.get("QA_WORKERS", "6"))) as ex:
         for code, res in ex.map(one, todo):
             if res is None:
                 continue
-            why, docs, hosts, n = res[:4]
-            if res[4:]:
-                rec["homes"][code] = res[4]
+            why, docs, hosts, n, home = res
+            if home:
+                rec["homes"][code] = home
             rec["seen"][code] = now.isoformat(timespec="seconds")
             if why or not docs:
                 rec["miss"][code] = today.isoformat() + " " + (why or f"못 찾음({n}쪽)")
@@ -312,18 +463,17 @@ def main():
             rec["miss"].pop(code, None)
             if hosts:
                 rec["sites"][code] = sorted(set(hosts))[:4]
-            have = {d["url"] for d in rec["docs"].get(code, [])}
+            old = {d["url"]: d for d in rec["docs"].get(code, [])}
             for d in docs:
-                d["q"] = cal_q(announce_for(date.fromisoformat(d["date"]), ann.get(code, [])))
-                if d["url"] not in have:
-                    rec["docs"].setdefault(code, []).append(d)
+                if d["url"] not in old:
                     got_new += 1
-            rec["docs"][code].sort(key=lambda d: d["date"], reverse=True)
-            qs = sorted({d["q"] for d in docs}, reverse=True)
+                old[d["url"]] = d
+            rec["docs"][code] = sorted(old.values(), key=lambda d: (qkey(d["q"]), d.get("date") or ""), reverse=True)
+            qs = sorted({d["q"] for d in docs}, key=qkey, reverse=True)
             print(f"  {code} {names.get(code, '')[:14]}: {len(docs)}건 {' '.join(qs)} ({n}쪽)")
             if only:
                 for d in docs:
-                    print(f"      {d['q']} {d['date']} {d['kind']} {d['label'][:40]} {d['url']}")
+                    print(f"      {d['q']} {d.get('date') or '-'} {d['kind']} {d['label'][:40]} {d['url']}")
     rec["ts"] = now.isoformat(timespec="seconds")
     rec["note"] = "결산설명회 질의응답 자료 주소 — 회사 IR 페이지에서 찾았다. 정리는 data/qa/ (ai_qa_jp.py)."
     have = sum(1 for c in codes if rec["docs"].get(c))

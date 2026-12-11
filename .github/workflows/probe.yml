@@ -17,14 +17,32 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: poppler
+        run: command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils) || true
       - name: 🔎 결산설명회 질의응답 찾기(12/11)
         continue-on-error: true
+        env:
+          QA_N: '40'
+          QA_SAVE: '1'
         run: |
-          QA_SAVE=1 timeout 900 python scrape_qa_jp.py 7974 6758 7203 6501 6098 8058 6857 6861 8035 8001 9432 4063 6367 7741 9983 8766 6702 4502 > /tmp/probe.txt 2>&1 || true
+          timeout 1000 python scrape_qa_jp.py > /tmp/probe.txt 2>&1 || true
           cp data/qa_jp.json /tmp/qa_jp.json || true
+      - name: 🤖 두 곳만 AI 정리(떠보기)
+        continue-on-error: true
+        env:
+          CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
+          TOK1: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          TOK2: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN_2 }}
+          AI_ENGINE: codex
+          CODEX_EFFORT: low
+        run: |
+          mkdir -p ~/.codex && printf '%s' "$CODEX_AUTH_JSON" > ~/.codex/auth.json && chmod 600 ~/.codex/auth.json
+          npm install -g @openai/codex >/dev/null 2>&1 && codex --version >> /tmp/probe.txt 2>&1
+          W=$PWD; (cd /tmp && timeout 600 python "$W/ai_qa_jp.py" 4063 7741) >> /tmp/probe.txt 2>&1 || true
+          mkdir -p /tmp/qa && cp data/qa/*.json /tmp/qa/ || true
       - name: 결과를 probe-out 가지에
         if: always()
         run: |
           cd /tmp && rm -rf po && mkdir po && cd po && git init -q
-          cp /tmp/probe.txt /tmp/qa_jp.json . ; git add . && git -c user.name=bot -c user.email=b@b commit -qm probe
+          cp -r /tmp/probe.txt /tmp/qa_jp.json /tmp/qa . ; git add . && git -c user.name=bot -c user.email=b@b commit -qm probe
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/probe-out
