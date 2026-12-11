@@ -28,6 +28,7 @@ import time
 from datetime import date, timedelta
 from pathlib import Path
 
+import nqguide
 import scrape_seg_sec as ss
 from scrape_seg_edgar import get          # gzip 켠 EDGAR fetch. 404 는 None.
 
@@ -169,7 +170,13 @@ def digest(txt):
         sents = GUIDE_SENT.findall(txt[:20000])
         if sents:
             out["outlook"] = tidy(" ".join(sents[:5]), 1000)
+    # 다음 분기 매출 전망 후보(전문에서) — 실적 차트 맨 오른쪽 E칸. 거르기는 build.py 의 attach_nq(직전 분기 매출과 대조).
+    # 빈 목록도 적는다 — '읽어 봤는데 없다'와 '아직 안 읽었다'를 가르려고(12/11 옛 보도자료 다시 읽기).
+    out["nq"] = [[round(v), w] for v, w in nqguide.candidates(txt)[:4]]
     return out
+
+
+T0 = time.time()
 
 
 def main():
@@ -235,6 +242,28 @@ def main():
             save(stocks, quiet=True)
     if probe:
         return
+    # 옛 보도자료 다시 읽기(12/11) — 다음 분기 매출 전망(nq)을 아직 안 읽은 것. 같은 접수번호를 다시 받아 전문에서 읽는다.
+    # 시총 큰 순, 남은 시간 안에서만(워크플로가 60초에 끊는다 — 끊기면 그동안 읽은 게 날아가니 시간을 스스로 잰다).
+    deadline = T0 + float(os.environ.get("PR_BUDGET", "48"))
+    order = {s: i for i, s in enumerate(want())}
+    back = sorted((s for s, v in stocks.items() if "nq" not in v and v.get("acc")), key=lambda s: order.get(s, 1e9))
+    redo = 0
+    for sym in back:
+        if time.time() > deadline:
+            break
+        cik = ss.cik_of(cikmap, sym)
+        if not cik:
+            stocks[sym]["nq"] = []
+            continue
+        try:
+            txt = press_release(cik, stocks[sym]["acc"])
+            time.sleep(PAUSE)
+        except ss.Blocked:
+            break
+        stocks[sym]["nq"] = [[round(v), w] for v, w in nqguide.candidates(txt or "")[:4]]
+        redo += 1
+    if back:
+        print(f"  다음 분기 전망 다시 읽기: {redo}건 (남은 {max(len(back) - redo, 0)}건)")
     save(stocks, got=got)
 
 
