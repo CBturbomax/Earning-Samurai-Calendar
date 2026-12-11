@@ -10773,10 +10773,7 @@ function finChart(f, rg) {
   // 반기만 내는 회사다. 홍콩에 특히 많지만 홍콩만은 아니므로 시장을 못박지 않는다.
   if (f.freq === 'H') notes.push('이 회사는 반기로만 공시합니다');
   if (pts.length - (iE >= 0 ? 1 : 0) < 8) notes.push('받을 수 있었던 건 ' + (pts.length - (iE >= 0 ? 1 : 0)) + '개뿐입니다');
-  const NQ_SRC = { us: '실적 보도자료의 다음 분기 매출 전망(범위면 중간값)', jp_q: '결산단신의 다음 분기 매출 전망',
-                   jp_fy: '연간 매출 전망 − 1~3분기 실적(자체 계산, 회사 공식 수치 아님)' };
-  const eNote = iE < 0 ? '' : '<p class="finnote" style="margin:2px 0 0"><b style="color:#FFCB05">' + esc(NQ[0]) + 'E</b> = 회사 가이던스 · ' +
-    (NQ_SRC[NQ[2]] || '회사 전망') + '</p>';
+  // E칸 설명 글씨는 두지 않는다(회원님 12/11 — 범례·노트는 전처럼)
 
   return '<div class="finwrap">' +
     '<div class="finhead">' + per + ' 매출 · 영업이익률' +
@@ -10786,8 +10783,7 @@ function finChart(f, rg) {
     '<div class="finbox"><svg viewBox="0 0 ' + W + ' ' + H1 + '" class="finsvg">' +
     band(BASE1, T1) + rAxis + bars + opmSvg + opmAxis + xlab(H1) + '</svg></div>' +
     '<div class="finlegend"><span class="lg rev">매출 (왼쪽)</span>' +
-    '<span class="lg opm">영업이익률 (오른쪽)</span>' +
-    (iE >= 0 ? '<span style="color:#FFCB05;font-weight:800">┆' + esc(NQ[0]) + 'E 가이던스</span>' : '') + '</div>' + eNote +
+    '<span class="lg opm">영업이익률 (오른쪽)</span></div>' +
     yoySvg +
     '<div class="finlegend"><span class="lg yoy">매출 성장률 (YoY)</span>' +
     '<span class="src">' + (f.opmNote ? esc(f.opmNote) + ' · ' : '') + '출처 ' + (SRC_KO[f.src || 'sec'] || '회사 공시') + '</span></div></div>';
