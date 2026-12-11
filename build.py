@@ -1463,7 +1463,8 @@ def attach_nq():
             except ValueError:
                 days = -1
             if 5 <= days <= 80:
-                got = b["nq"] if isinstance(b.get("nq"), list) else nqguide.candidates(b.get("outlook"))
+                # 전문에서 읽은 nq 가 비었으면 1,000자 발췌로 한 번 더(META "$73-76 billion" 이 빈 목록에 가려졌다 — 12/11)
+                got = (b["nq"] if isinstance(b.get("nq"), list) and b["nq"] else []) or nqguide.candidates(b.get("outlook"))
                 cand = [(v, "us", None) for v, _ in got]   # 미국 영업이익 전망은 GAAP·조정 기준이 섞여 안 싣는다
         elif mkt == "jp" and (f.get("cur") or "JPY") == "JPY":
             g = gs.get(key) or {}
@@ -1507,8 +1508,32 @@ def attach_nq():
                 f["nq"].append(int(round(op)))
                 n["op"] += 1
             n[mkt] += 1
+    # ── 회사 가이던스가 없으면 애널리스트 컨센서스(회원님 12/11: "컨센·가이던스·추정치 채워, 시총 상위부터") ──
+    # data/nq_cons.json = {"asof", "stocks": {key: {end, rev, op?, n?, cur, src}}}. 야후(미·일·홍)·FnGuide(한국) 분기 추정 평균.
+    # 다음 분기(우리 최신 분기 바로 뒤)·같은 통화·직전 분기의 0.6~1.7배일 때만. 화면 막대 위에 「컨센」이라고 적는다.
+    try:
+        cons = json.loads((HERE / "data" / "nq_cons.json").read_text(encoding="utf-8")).get("stocks", {})
+    except (OSError, ValueError):
+        cons = {}
+    n["cons"] = 0
+    for key, c in cons.items():
+        f = FIN_PK.get(key)
+        if not f or f.get("nq") or f.get("freq") != "Q" or not c.get("rev") or not c.get("end"):
+            continue
+        pts = f.get("points") or []
+        if not pts or not pts[-1][1] or pts[-1][1] <= 0:
+            continue
+        li = per_index(pts[-1][0])
+        if li is None or q_label(c["end"]) != per_name(li + 1, "Q"):
+            continue
+        if (c.get("cur") or "") != (f.get("cur") or "USD") or not 0.6 <= c["rev"] / pts[-1][1] <= 1.7:
+            continue
+        f["nq"] = [per_name(li + 1, "Q"), int(round(c["rev"])), "cons"]
+        if c.get("op") is not None and -0.5 <= c["op"] / c["rev"] <= 0.8:
+            f["nq"].append(int(round(c["op"])))
+        n["cons"] += 1
     NQ_STAT.update(n)
-    print(f"  다음 분기 가이던스(E칸): 미국 {n['us']:,} · 일본 {n['jp']:,} · 영업이익 전망까지 {n['op']:,}")
+    print(f"  다음 분기 가이던스(E칸): 미국 {n['us']:,} · 일본 {n['jp']:,} · 영업이익 전망까지 {n['op']:,} · 컨센서스 {n['cons']:,}")
 
 
 def load_live():
@@ -11008,9 +11033,9 @@ function finChart(f, rg) {
         '" style="fill:rgba(255,203,5,.22);stroke:#FFCB05;stroke-width:1.6;stroke-dasharray:5 3"/>' +
         '<text class="vn rev" x="' + cx(i).toFixed(1) + '" y="' + ty.toFixed(1) +
         '" text-anchor="middle" style="font-size:14px;font-weight:800;letter-spacing:-0.3px;fill:#FFCB05">' + fmtN(v) + '</text>' +
-        // 무엇인지 막대 위에 적는다(회원님 12/11) — 지금은 회사가 낸 전망만 싣는다(컨센서스 없음)
+        // 무엇인지 막대 위에 적는다(회원님 12/11) — 회사 전망이면 「가이던스」, 애널리스트 평균이면 「컨센」
         '<text x="' + cx(i).toFixed(1) + '" y="' + (T1 - 14) +   // 노란 띠 맨 위 — 옆 막대 숫자와 안 겹치게
-        '" text-anchor="middle" style="font-size:12px;font-weight:800;fill:#FFCB05;paint-order:stroke;stroke:#0f1419;stroke-width:3px">가이던스</text>';
+        '" text-anchor="middle" style="font-size:12px;font-weight:800;fill:#FFCB05;paint-order:stroke;stroke:#0f1419;stroke-width:3px">' + (NQ[2] === 'cons' ? '컨센' : '가이던스') + '</text>';
       return;
     }
     bars += '<rect class="fb" x="' + x.toFixed(1) + '" y="' + ry(v).toFixed(1) +
