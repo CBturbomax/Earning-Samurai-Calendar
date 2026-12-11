@@ -1418,7 +1418,7 @@ def attach_nq():
                 return abs(sum(four) / st["실제"][0] - 1) < 0.03
         return None
 
-    n = {"us": 0, "jp": 0}
+    n = {"us": 0, "jp": 0, "op": 0}
     for key, f in FIN_PK.items():
         pts = f.get("points") or []
         if f.get("freq") != "Q" or len(pts) < 5 or not pts[-1][1] or pts[-1][1] <= 0:
@@ -1437,21 +1437,24 @@ def attach_nq():
                 days = -1
             if 5 <= days <= 80:
                 got = b["nq"] if isinstance(b.get("nq"), list) else nqguide.candidates(b.get("outlook"))
-                cand = [(v, "us") for v, _ in got]
+                cand = [(v, "us", None) for v, _ in got]   # 미국 영업이익 전망은 GAAP·조정 기준이 섞여 안 싣는다
         elif mkt == "jp" and (f.get("cur") or "JPY") == "JPY":
             g = gs.get(key) or {}
             revs = {p[0]: p[1] for p in pts if p[1]}
+            ops = {p[0]: p[2] for p in pts if p[2] is not None}
             if jp_same_def(g, revs) is False:
                 continue
             for end, r in (g.get("_q") or {}).items():         # ① 다음 분기(누계) 전망
                 fc = r.get("fc") or []
                 if qlab(end) != nxt or not fc or fc[0] is None or (r.get("pub") or "") <= last_end:
                     continue
+                fo = fc[1] if len(fc) > 1 else None          # 영업이익 전망(같은 공시·같은 정의)
                 if r.get("src") == "ir" or (not r.get("base_end") and r.get("months") == 3):
-                    cand.append((fc[0], "jp_q"))
+                    cand.append((fc[0], "jp_q", fo))
                 elif (r.get("base") and r["base"][0] is not None and r.get("base_end") == last_end[:7]
                       and r.get("start") and r.get("months", 0) - mspan(r["start"][:7], r["base_end"]) == 3):
-                    cand.append((fc[0] - r["base"][0], "jp_q"))
+                    bo = r["base"][1] if len(r["base"]) > 1 else None
+                    cand.append((fc[0] - r["base"][0], "jp_q", fo - bo if fo is not None and bo is not None else None))
             if not cand:                                         # ② 3분기 발표 뒤 — 연간 전망 − 9개월 실적
                 for fy, st in g.items():
                     if fy.startswith("_") or not isinstance(st, dict) or qlab(fy) != nxt or "실제" in st:
@@ -1462,17 +1465,23 @@ def attach_nq():
                         fc = max(later, key=lambda x: x[0])[1]
                     nine = [revs.get(per_name(li - j, "Q")) for j in range(3)]
                     if fc and fc[0] and all(nine) and jp_same_def(g, revs):
-                        cand.append((fc[0] - sum(nine), "jp_fy"))
+                        nine_o = [ops.get(per_name(li - j, "Q")) for j in range(3)]
+                        fo = fc[1] if len(fc) > 1 and fc[1] is not None and all(o is not None for o in nine_o) else None
+                        cand.append((fc[0] - sum(nine), "jp_fy", fo - sum(nine_o) if fo is not None else None))
         vals = {}
-        for v, src in cand:
+        for v, src, op in cand:
             if v and 0.6 <= v / last_rev <= 1.7:
-                vals.setdefault(round(v / last_rev, 3), (v, src))
+                vals.setdefault(round(v / last_rev, 3), (v, src, op))
         if len(vals) == 1:
-            v, src = next(iter(vals.values()))
+            v, src, op = next(iter(vals.values()))
             f["nq"] = [nxt, int(round(v)), src]
+            # 영업이익률 가이던스(회원님 12/11) — 회사 전망에 영업이익이 있을 때만. -50%~80% 밖이면 정의가 섞인 것이라 버린다.
+            if op is not None and -0.5 <= op / v <= 0.8:
+                f["nq"].append(int(round(op)))
+                n["op"] += 1
             n[mkt] += 1
     NQ_STAT.update(n)
-    print(f"  다음 분기 가이던스(E칸): 미국 {n['us']:,} · 일본 {n['jp']:,}")
+    print(f"  다음 분기 가이던스(E칸): 미국 {n['us']:,} · 일본 {n['jp']:,} · 영업이익 전망까지 {n['op']:,}")
 
 
 def load_live():
@@ -10700,7 +10709,7 @@ function finChart(f, rg) {
       cmpQi(NQ[0]) === cmpQi(all[all.length - 1][0]) + 1) {
     const ly = NQ[0][0] + 'Q' + String((+NQ[0].slice(2) + 99) % 100).padStart(2, '0');
     const py = all.find(p => p[0] === ly);
-    pts.push([NQ[0] + 'E', NQ[1], null]);
+    pts.push([NQ[0] + 'E', NQ[1], NQ[3] != null ? NQ[3] : null]);   // [3] = 영업이익 전망(있을 때만)
     yoy.push(py && py[1] ? NQ[1] / py[1] - 1 : null);
     iE = pts.length - 1;
   }
@@ -10791,7 +10800,10 @@ function finChart(f, rg) {
       bars += '<rect x="' + x.toFixed(1) + '" y="' + ry(v).toFixed(1) + '" width="' + (step * 0.68).toFixed(1) + '" height="' + h.toFixed(1) +
         '" style="fill:rgba(255,203,5,.22);stroke:#FFCB05;stroke-width:1.6;stroke-dasharray:5 3"/>' +
         '<text class="vn rev" x="' + cx(i).toFixed(1) + '" y="' + ty.toFixed(1) +
-        '" text-anchor="middle" style="font-size:14px;font-weight:800;letter-spacing:-0.3px;fill:#FFCB05">' + fmtN(v) + '</text>';
+        '" text-anchor="middle" style="font-size:14px;font-weight:800;letter-spacing:-0.3px;fill:#FFCB05">' + fmtN(v) + '</text>' +
+        // 무엇인지 막대 위에 적는다(회원님 12/11) — 지금은 회사가 낸 전망만 싣는다(컨센서스 없음)
+        '<text x="' + cx(i).toFixed(1) + '" y="' + (T1 - 14) +   // 노란 띠 맨 위 — 옆 막대 숫자와 안 겹치게
+        '" text-anchor="middle" style="font-size:12px;font-weight:800;fill:#FFCB05;paint-order:stroke;stroke:#0f1419;stroke-width:3px">가이던스</text>';
       return;
     }
     bars += '<rect class="fb" x="' + x.toFixed(1) + '" y="' + ry(v).toFixed(1) +
@@ -10809,12 +10821,19 @@ function finChart(f, rg) {
   let opmSvg = '', opmAxis = '';
   if (oy) {
     const lo = oy.lo, hi = oy.hi;
+    // 가이던스 칸(iE)의 이익률은 노란 점선으로 따로 — 실제 선과 섞지 않는다
+    const act = opm.filter(o => o[0] !== iE), oE = opm.find(o => o[0] === iE), oP = act[act.length - 1];
     opmSvg = '<path class="fl opm" d="' +
-      opm.map((o, j) => (j ? 'L' : 'M') + cx(o[0]).toFixed(1) + ',' + oy(o[1]).toFixed(1)).join(' ') +
-      '"/>' + opm.map(o =>
+      act.map((o, j) => (j ? 'L' : 'M') + cx(o[0]).toFixed(1) + ',' + oy(o[1]).toFixed(1)).join(' ') +
+      '"/>' + act.map(o =>
       '<circle class="dot opm" cx="' + cx(o[0]).toFixed(1) + '" cy="' + oy(o[1]).toFixed(1) + '" r="3.5"/>' +
       '<text class="vn opm" x="' + cx(o[0]).toFixed(1) + '" y="' + opmTy[o[0]].toFixed(1) +
-      '" text-anchor="middle" style="font-size:16px;font-weight:800">' + pcN(o[1]) + '</text>').join('');
+      '" text-anchor="middle" style="font-size:16px;font-weight:800">' + pcN(o[1]) + '</text>').join('') +
+      (!oE ? '' : (oP && oP[0] === iE - 1 ? '<line x1="' + cx(oP[0]).toFixed(1) + '" y1="' + oy(oP[1]).toFixed(1) + '" x2="' + cx(iE).toFixed(1) +
+        '" y2="' + oy(oE[1]).toFixed(1) + '" style="stroke:#FFCB05;stroke-width:2;stroke-dasharray:4 3"/>' : '') +
+        '<circle cx="' + cx(iE).toFixed(1) + '" cy="' + oy(oE[1]).toFixed(1) + '" r="4.2" style="fill:#FFCB05;stroke:#0f1419;stroke-width:1.2"/>' +
+        '<text class="vn" x="' + cx(iE).toFixed(1) + '" y="' + opmTy[iE].toFixed(1) +
+        '" text-anchor="middle" style="font-size:16px;font-weight:800;fill:#FFCB05;paint-order:stroke;stroke:#0f1419;stroke-width:3px">' + pcN(oE[1]) + '</text>');
     const tk = [oy.mn, oy.mx];
     if (oy.mn < 0 && oy.mx > 0 && Math.abs(oy(0) - oy(oy.mn)) > 18 && Math.abs(oy(0) - oy(oy.mx)) > 18) tk.splice(1, 0, 0);
     if (oy.low != null && Math.abs(oy(oy.low) - oy(oy.mn)) > 18) tk.unshift(oy.low);   // 눈금끼리 겹치면 뺀다
@@ -10870,7 +10889,6 @@ function finChart(f, rg) {
   return '<div class="finwrap">' +
     '<div class="finhead">' + per + ' 매출 · 영업이익률' +
     '<span class="dim">(단위: ' + esc(U.ko) + ')</span>' +
-    (latest ? '<span class="now">최신 ' + esc(latest) + '</span>' : '') +
     (notes.length ? '<span class="warn">' + notes.join(' · ') + '</span>' : '') + '</div>' +
     '<div class="finbox"><svg viewBox="0 0 ' + W + ' ' + H1 + '" class="finsvg">' +
     band(BASE1, T1) + rAxis + bars + opmSvg + opmAxis + xlab(H1) + '</svg></div>' +
