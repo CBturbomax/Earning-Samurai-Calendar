@@ -582,3 +582,4 @@
 - 프로젝트: **Earning Samurai** `571e4a3e-f59d-4258-9322-344c3aa252a5`(옛 이름 lavish-celebration) ·
   **Trend Samurai** `71adf49c-82e2-49e4-ab9c-c34d7ef94a1d`(옛 이름 perfect-dedication, 저장소 CBturbomax/Trend-Samurai).
 - 토큰은 계정 전체 권한 — 회원님이 railway.com/account/tokens 에서 지우면 바로 막힌다.
+- 2026-12-11 분기 실적 차트에 다음 분기 가이던스 E칸(노란 띠·점선, 중간값) — `nqguide.py` · `attach_nq` · `docs/notes/screen.md` 끝.
