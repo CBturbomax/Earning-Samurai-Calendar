@@ -17,15 +17,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: 🔎 일본 결산 발표 예정 시각을 주는 곳(11/19)
+      - name: 🔎 결산설명회 질의응답 찾기(12/11)
         continue-on-error: true
         run: |
-          curl -sS -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0" -o /tmp/tr.html https://www.traders.co.jp/market_jp/earnings_calendar
-          curl -sS -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0" -o /tmp/tr2.html "https://www.traders.co.jp/market_jp/earnings_calendar/all/all/2" || true
-          ls -la /tmp/tr*.html > /tmp/probe.txt
+          QA_SAVE=1 timeout 900 python scrape_qa_jp.py 7974 6758 7203 6501 6098 8058 6857 6861 8035 8001 9432 4063 6367 7741 9983 8766 6702 4502 > /tmp/probe.txt 2>&1 || true
+          cp data/qa_jp.json /tmp/qa_jp.json || true
       - name: 결과를 probe-out 가지에
         if: always()
         run: |
           cd /tmp && rm -rf po && mkdir po && cd po && git init -q
-          cp /tmp/probe.txt /tmp/tr*.html . ; git add . && git -c user.name=bot -c user.email=b@b commit -qm probe
+          cp /tmp/probe.txt /tmp/qa_jp.json . ; git add . && git -c user.name=bot -c user.email=b@b commit -qm probe
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/probe-out
