@@ -19,17 +19,14 @@ jobs:
           python-version: '3.12'
       - name: poppler
         run: command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils) || true
-      - name: 🔎 못 찾은 19곳 들여다보기
+      - name: 🔎 세 곳 자료 찾기
         continue-on-error: true
         env:
-          QA_PAGES: '45'
-        run: timeout 600 python scrape_qa_jp.py 6758 8058 6857 6861 8766 9432 8031 4502 2914 7974 6503 8725 6752 6702 4578 8630 6178 4661 8015 > /tmp/miss.txt 2>&1 || true
-      - name: 🔎 200곳 전부
-        continue-on-error: true
+          QA_SAVE: '1'
         run: |
-          timeout 1700 python scrape_qa_jp.py > /tmp/probe.txt 2>&1 || true
+          timeout 600 python scrape_qa_jp.py 6981 8001 7203 7974 > /tmp/probe.txt 2>&1 || true
           cp data/qa_jp.json /tmp/qa_jp.json || true
-      - name: 🤖 여섯 곳 AI 정리
+      - name: 🤖 세 곳 지난 3분기까지 AI 정리
         continue-on-error: true
         env:
           CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
@@ -37,10 +34,11 @@ jobs:
           TOK2: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN_2 }}
           AI_ENGINE: codex
           CODEX_EFFORT: low
+          QA_BACK: '3'
         run: |
           mkdir -p ~/.codex && printf '%s' "$CODEX_AUTH_JSON" > ~/.codex/auth.json && chmod 600 ~/.codex/auth.json
-          npm install -g @openai/codex >/dev/null 2>&1
-          W=$PWD; (cd /tmp && timeout 900 python "$W/ai_qa_jp.py" 6501 8035 6981 6367 8001 7203) > /tmp/ai.txt 2>&1 || true
+          npm install -g @openai/codex @anthropic-ai/claude-code >/dev/null 2>&1
+          W=$PWD; (cd /tmp && timeout 1500 python "$W/ai_qa_jp.py" 6981 8001 7203) > /tmp/ai.txt 2>&1 || true
           mkdir -p /tmp/qa && cp data/qa/*.json data/qa_ai_jp.json /tmp/qa/ || true
       - name: 결과를 probe-out 가지에
         if: always()
