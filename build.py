@@ -3729,6 +3729,8 @@ def fin_rev_by_seg():
     for k, f in FIN.items():
         if not k.startswith("us:") or f.get("freq") != "Q" or (f.get("cur") or "USD") != "USD":
             continue
+        if k in ("us:VISN", "us:FWDI", "us:GFF"):    # 사업부 줄 자체가 엉망 — 총매출만 바꾸면 합이 1.2~1.6배인 칸이 검사를 통과해 새로 뜬다(12/11)
+            continue
         w = intl.get(k) or {}
         if (w.get("cur") or "USD") != "USD" or w.get("freq") not in (None, "Q"):
             continue
@@ -3767,8 +3769,19 @@ def fin_rev_by_seg():
                 if hit:
                     break
             if hit:
+                # **바꾼 값이 앞뒤 흐름에 맞아야 한다**(12/11): 정의가 다른 소스로 몇 칸만 갈아끼우면 실적 막대가 들쭉날쭉해진다
+                # (레이먼드제임스 4Q23: SEC 3,520 은 앞뒤 3,515·3,638 과 이어지는데 stockanalysis 3,034 는 순매출 기준이라 튄다).
+                # 기준 = SEC 앞뒤 분기 평균과 1년 전 같은 분기. 새 값이 둘 다에 옛 값보다 가깝고, 앞뒤 평균의 ±20% 안일 때만 바꾼다.
+                srt = sorted((date.fromisoformat(q["end"]), q.get("rev0", q.get("rev"))) for q in f.get("points") or [] if q.get("end") and q.get("rev"))
+                ix = next((i for i, x in enumerate(srt) if x[0] == d), None)
+                nb = [srt[i][1] for i in (ix - 1, ix + 1) if ix is not None and 0 <= i < len(srt) and abs((srt[i][0] - d).days) < 120 and srt[i][1] > 0]
+                ya = next((x[1] for x in srt if 330 <= (d - x[0]).days <= 400 and x[1] > 0), None)
+                refs = ([sum(nb) / len(nb)] if nb else []) + ([ya] if ya else [])
+                if not nb or not all(abs(iv / r - 1) < abs(rv / r - 1) for r in refs) or abs(iv / refs[0] - 1) > 0.20:
+                    continue
                 if len(Q4FIX["ex"]) < 10:
                     Q4FIX["ex"].append(f"{k} {e} {rv / 1e6:,.0f}→{iv / 1e6:,.0f}M")
+                p["rev0"] = rv                     # 바꾸기 전 값 — 뒷단속이 '원래 보이던 칸'을 가린다
                 p["rev"] = iv
                 p["revfix"] = 1
                 Q4FIX["rev"] += 1
@@ -9772,8 +9785,8 @@ const SRC_KO = { sec: 'SEC 공식 재무제표', sa: 'stockanalysis.com', yahoo:
                  mix: 'SEC 공식 재무제표 + stockanalysis.com' };
 
 /* 부문 색. 여덟이면 웬만한 회사는 덮는다. 그 이상은 되풀이한다. */
-const SEG_COLORS = ['#5B9BD5', '#ED7D31', '#C0504D', '#4BA893', '#8E7CC3',
-                    '#D6A02F', '#7BA7CC', '#B0736F'];
+// 매출 Breakdown 색(12/11 회원님): 엑셀 기본색은 어두운 바탕에서 탁하고 빨강·주황이 헷갈렸다 — 실적 비교 칸의 밝은 색(CMP_COLORS)과 같게.
+const SEG_COLORS = ['#4DA6FF', '#FF8C42', '#FF5C7A', '#3FD9A0', '#B98CFF', '#FFD34D', '#5CE1E6', '#FF9ECF', '#A3E635', '#F5F5F5'];
 
 /* 사업부별 매출 — 쌓은 막대.
    "매출이 늘었다"보다 "어디서 늘었다"가 중요할 때가 있다. 로켓랩은 발사 서비스와
