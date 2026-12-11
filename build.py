@@ -554,10 +554,11 @@ def drop_banks_reits(m, rows):
             bad.add(c)
             small.add(c)
         elif not (r.get("cap") or CAPS.get(k, 0)) and k not in SMALL_KEEP and (
-                m == "us" or (m in ("jp", "hk") and not (FIN.get(k) or {}).get("points"))):
+                m in ("us", "jp", "hk")):
             # 시총 모름도 뺀다(회원님 12/11: "아무리 그래도 500억 언더는 그냥 가져오지마" — 시총 44억 도미타전기).
             # 미국: 나스닥 시총을 소수 첫째 자리(1억 달러)로 자르던 때 받은 줄은 0.05 미만이 0 으로 남았다 — 전부 소형(머서·레슬리스 등).
-            # 일본·홍콩: 시총도 실적도 없는 줄은 ETF·갓 상장·초소형이다. 실적이 있는 회사(아이치전기 등)는 남긴다.
+            # 일본·홍콩: 야후 시세가 없는 지방 거래소 단독·PRO Market·상장폐지·ETF·채권이다(실측 149곳 중 주가×주식수로 구한 곳 1곳).
+            #   시총을 확인 못 하면 싣지 않는다. 큰 게 확실한 회사는 markets.SMALL_KEEP 에 넣는다(RIZAP 2928 — 삿포로).
             bad.add(c)
             small.add(c)
         elif m == "hk" and hk_weak(k, r.get("cap") or CAPS.get(k, 0)):          # 홍콩 매출 정체·적자 지속(회원님 12/3)
