@@ -219,10 +219,10 @@ def doc_date(u, lab, ctx, page_text=""):
 def crawl(code, home, start_pages, fy_m=3, log=print):
     """홈(또는 지난번에 찾은 페이지)에서 시작해 질의응답 자료를 찾는다 → (자료들, 자료가 걸린 페이지들, 본 페이지 수)."""
     roots = {_root(home)} | {_root(p) for p in start_pages}
-    seen, found, hosts = set(), {}, []
+    seen, found, hosts, bodies = set(), {}, [], set()
     queue = [(1000, 0, p) for p in start_pages]
-    n = 0
-    while queue and n < MAX_PAGES:
+    n = tries = 0
+    while queue and n < MAX_PAGES and tries < MAX_PAGES * 3:
         queue.sort(key=lambda x: (-x[0], x[1]))
         score, depth, url = queue.pop(0)
         key = url.split("#")[0].rstrip("/")
@@ -230,10 +230,15 @@ def crawl(code, home, start_pages, fy_m=3, log=print):
             continue
         seen.add(key)
         page = mi.get(url)
+        tries += 1
+        # 못 받았거나 이미 본 것과 똑같은 페이지(흔한 IR 자리 여럿이 한 곳으로 가는 경우)는 셈에 넣지 않는다 —
+        # 12/11 닌텐도: 28쪽 중 8쪽이 같은 IR 첫 페이지였다.
+        h = hash(page) if page else None
+        if not page or h in bodies:
+            continue
+        bodies.add(h)
         n += 1
         log(f"    ↳ {score} {url[:110]}")
-        if not page:
-            continue
         ls = links(page, url) + eir_links(page, url)
         # 페이지 자체가 질의응답이면(본문에 Q/A 가 여러 번) 그 페이지가 자료다
         title = _txt((re.search(r"(?is)<title[^>]*>(.*?)</title>", page) or [None, ""])[1] if re.search(r"(?is)<title", page) else "")
