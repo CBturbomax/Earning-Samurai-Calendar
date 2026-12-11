@@ -10155,7 +10155,7 @@ function segLines(names, pts, vis, opt) {
   // '이름 + 값'으로 했더니 오른쪽이 길어져 캡처하기 나빠진다(회원님) — 이름만.
   // **분기 줄은 위 실적 그림과 딱 맞춘다**(회원님 12/11): 그림 칸을 좁혔더니 3Q26 이 위 그림과 어긋났다. 그래서 그림 칸(W·L·R)은
   // finChart 와 똑같이 두고, 이름표 자리(EX)만 오른쪽에 덧붙인다. SVG 를 그만큼 넓게 그려 배율을 위 그림과 같게(CSS --k).
-  // 이름표가 그 자리를 넘으면 글씨를 조금 줄이고(최소 12px), 그래도 길면 괄호 설명을 떼고, 마지막엔 말줄임.
+  // 이름표가 그 자리를 넘으면 글씨를 조금 줄이고, 그래도 길면 두 줄로(아래 fit).
   const W = opt.W || Math.max(820, n * 28), L = opt.endLab ? 62 : 58, R = opt.endLab ? 56 : 52, T = opt.pct ? 36 : 46, H = opt.H || 420;   // opt.W: 실적 비교의 작은 그림(폭 고정)
   // 이름표 자리 — 상세창 칸(950px)이 그림(900px)보다 50px 넓은 만큼만. 더 넓히면 칸에 막혀 배율이 어긋난다(플래닛랩스 8px).
   const EX = opt.endLab ? Math.floor(W * 0.055) : 0;
@@ -10195,7 +10195,8 @@ function segLines(names, pts, vis, opt) {
     ps.forEach(([i, v]) => { d += (prev !== null && i === prev + 1 ? 'L' : 'M') + cx(i).toFixed(1) + ',' + y(v).toFixed(1); prev = i; });
     body += '<g class="sl" data-j="' + j + '"><path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + (opt.sw || 3) + '"/>';
     const lastP = ps[ps.length - 1];
-    if (opt.endLab && lastP[0] === n - 1) ends.push({ y: y(lastP[1]), c, j, nm, v: lastP[1] });
+    // 선이 맨 끝 분기 전에 끝나도(지역 숫자가 한 분기 늦게 오는 브로드컴 등) 이름표는 단다 — 높이는 그 선의 마지막 값(12/11 회원님)
+    if (opt.endLab) ends.push({ y: y(lastP[1]), c, j, nm, v: lastP[1] });
     // 바닥에 깔린 작은 부문(축 높이의 4% 밑)은 숫자를 안 적는다 — 아래 분기 이름과 겹쳐 둘 다 안 읽혔다(에스티로더 '기타').
     const tiny = !opt.pct && !opt.log && multi && Math.max(...ps.map(q => Math.abs(q[1]))) < (hi - lo) * 0.04;
     ps.forEach(([i, v]) => {
@@ -10218,27 +10219,44 @@ function segLines(names, pts, vis, opt) {
     });
     body += '</g>';
   });
-  if (ends.length) {                                         // 이름표끼리 겹치면 위아래로 민다
-    ends.sort((a, b) => a.y - b.y);
-    const gap = FS + 3;
-    for (let k = 1; k < ends.length; k++) ends[k].y = Math.max(ends[k].y, ends[k - 1].y + gap);
-    const over = ends[ends.length - 1].y - (BASE - 2);
-    if (over > 0) { ends[ends.length - 1].y -= over; for (let k = ends.length - 2; k >= 0; k--) ends[k].y = Math.min(ends[k].y, ends[k + 1].y - gap); }
+  if (ends.length) {
+    // 이름표 자리에 안 들어가면: 글씨를 조금 줄이고(최소 13px) → 그래도 길면 **두 줄로 내린다**(회원님 12/11 — '…'로 자르지 말 것).
     const ex = W - R + 8, room = R - 8 + EX - 2;
     const wid = (s, f) => [...s].reduce((a, ch) => a + (ch.charCodeAt(0) > 0x2e80 ? f : f * 0.6), 0);
-    const fit = nm => {
-      let s = nm;
-      for (const cand of [nm, nm.replace(/\s*[(（][^)）]*[)）]\s*/g, '').trim() || nm]) {
-        s = cand;
-        const f = Math.max(12, Math.min(FS, Math.floor(FS * room / wid(s, FS))));
-        if (wid(s, f) <= room) return [s, f];
+    const split2 = (s, f, word) => {                         // 두 줄로 — word 면 띄어쓰기·가운뎃점·괄호 자리에서만, 아니면 아무 글자 사이
+      const cuts = [];
+      for (let i = 1; i < s.length; i++) if (!word || /[\s·&(（/,]/.test(s[i]) || /[\s·&/,)）]/.test(s[i - 1])) cuts.push(i);
+      let best = null;
+      for (const i of cuts) {
+        const a = s.slice(0, i).trim(), b = s.slice(i).trim();
+        if (!a || !b || wid(a, f) > room || wid(b, f) > room) continue;
+        const sc = Math.max(wid(a, f), wid(b, f));
+        if (!best || sc < best[2] - 0.5) best = [a, b, sc];
       }
-      while (s.length > 1 && wid(s + '…', 12) > room) s = s.slice(0, -1);
-      return [s + '…', 12];
+      return best && [best[0], best[1]];
     };
-    body += ends.map(e => { const [s, f] = fit(e.nm);
-      return '<text class="vn sl" data-j="' + e.j + '" x="' + ex + '" y="' + (e.y + f * 0.35).toFixed(1) + '" style="font-size:' + f +
-      'px;font-weight:800;paint-order:stroke;stroke:#0b0f14;stroke-width:4px;fill:' + e.c + '"><title>' + esc(e.nm) + '</title>' + esc(s) + '</text>'; }).join('');
+    const fit = nm => {
+      for (let f = FS; f >= 13; f--) if (wid(nm, f) <= room) return { L: [nm], f };
+      // 낱말 중간('인프라 소 / 프트웨어')에서 끊지 않는다 — 낱말 자리로 먼저 다 해 보고, 안 될 때만 글자 사이
+      for (let f = FS; f >= 12; f--) { const two = split2(nm, f, true); if (two) return { L: two, f }; }
+      for (let f = FS; f >= 12; f--) { const two = split2(nm, f, false); if (two) return { L: two, f }; }
+      const f = 12; let a = '', i = 0;                       // 그래도 안 되면 두 줄을 꽉 채워 쓴다(자르지 않는다)
+      const ch = [...nm]; const lines = [''];
+      for (const c of ch) { if (wid(lines[lines.length - 1] + c, f) > room && lines[lines.length - 1]) lines.push(''); lines[lines.length - 1] += c; }
+      return { L: lines, f };
+    };
+    ends.forEach(e => { const r = fit(e.nm); e.L = r.L; e.f = r.f; e.h = r.L.length * (r.f + 2); });
+    ends.sort((a, b) => a.y - b.y);
+    // 가운데(e.y)가 선 끝 높이. 겹치면 아래로 밀고, 바닥을 넘으면 위로 되민다.
+    for (let k = 1; k < ends.length; k++) ends[k].y = Math.max(ends[k].y, ends[k - 1].y + (ends[k - 1].h + ends[k].h) / 2 + 2);
+    const last = ends[ends.length - 1], over = last.y + last.h / 2 - (BASE - 2);
+    if (over > 0) { last.y -= over; for (let k = ends.length - 2; k >= 0; k--) ends[k].y = Math.min(ends[k].y, ends[k + 1].y - (ends[k].h + ends[k + 1].h) / 2 - 2); }
+    body += ends.map(e => {
+      const y0 = e.y - e.h / 2 + e.f * 0.85;
+      return '<text class="vn sl" data-j="' + e.j + '" x="' + ex + '" y="' + y0.toFixed(1) + '" style="font-size:' + e.f +
+        'px;font-weight:800;paint-order:stroke;stroke:#0b0f14;stroke-width:4px;fill:' + e.c + '"><title>' + esc(e.nm) + '</title>' +
+        e.L.map((s, i) => '<tspan x="' + ex + '"' + (i ? ' dy="' + (e.f + 2) + '"' : '') + '>' + esc(s) + '</tspan>').join('') + '</text>';
+    }).join('');
   }
   let ticks = opt.pct ? M.ticks : (lo < 0 ? [lo, 0, hi] : [0, hi / 2, hi]);
   if (opt.log && !opt.pct) {                               // 1·2·5 눈금 — 너무 많으면 10배 눈금만
