@@ -47,7 +47,7 @@ KEEP_DAYS = 430                                         # 이보다 옛 자료�
 
 QA_RE = re.compile(r"質疑応答|質疑|Ｑ\s*＆\s*Ａ|Q\s*&(?:amp;)?\s*A|Q＆A|ＱＡ|主な(?:ご)?質問|一問一答|質問と回答|"
                    r"書き起こし|書起こし|ログミー|トランスクリプト|transcript", re.I)
-FAQ_RE = re.compile(r"よくある|FAQ|ＦＡＱ|お問い?合わせ|個人投資家向けQ|株式に関する|株主様からの|"
+FAQ_RE = re.compile(r"よくある|FAQ|ＦＡＱ|お問い?合わせ|個人投資家|株式に関する|株主様からの|"
                     r"株主総会|議決権|採用|サステナビリティ|ESG|人権", re.I)
 NAV_TXT = re.compile(r"IR|投資家|株主|ライブラリ|資料|説明会|イベント|プレゼン|決算|業績|財務|"
                      r"presentation|library|event|briefing|results|financial|investor", re.I)
@@ -90,7 +90,10 @@ def dates_in(text):
 
 
 URL_Y_MD = re.compile(r"/(20\d{2})/(0[1-9]|1[0-2])/(0[1-9]|1[0-2])([0-3]\d)[a-z]?/")
-WEBCAST = re.compile(r"webcast|動画|音声|Listen|視聴|配信|ライブ|ウェブキャスト|video|audio", re.I)
+WEBCAST = re.compile(r"webcast|動画|音声|Listen|視聴|配信|ライブ|ウェブキャスト|video|audio|irwebmeeting|/vod/|vimeo|youtu", re.I)
+FY_YM_Q = re.compile(r"(?<!\d)(20\d{2})(0[1-9]|1[0-2])[_-]?Q([1-4])(?!\d)", re.I)
+ENG = re.compile(r"英語|English|/en/|[_-]en[._/-]|[_-]E\.pdf|_E_|[_-]eng?\b", re.I)
+EARN = re.compile(r"決算|四半期|[1-4]Q|Q[1-4]|中間|通期|earning|results|financial", re.I)
 FY_JP = re.compile(r"(20\d{2})\s*年\s*(\d{1,2})\s*月期\s*(?:の)?\s*(第\s*([1-4１-４])\s*四半期|中間|上期|上半期|通期|期末|決算)?")
 FY_EN = re.compile(r"FY\s*'?(\d{2}|20\d{2})\s*[-_ ]?\s*(?:Q|第)\s*([1-4])|(?<![A-Za-z0-9])(20\d{2})[/_-]([1-4])Q(?![A-Za-z0-9])|"
                    r"(?<![A-Za-z0-9])([1-4])Q\s*(?:FY)?\s*'?(\d{2}|20\d{2})(?![0-9])", re.I)
@@ -122,6 +125,10 @@ def period_q(text, fy_m, today=None):
         tag = m.group(3) or ""
         n = int(m.group(4)) if m.group(4) else (2 if re.search(r"中間|上", tag) else 4)
         end = _end_of(y, mo, n)
+        return _qname(end) if end <= today else ""
+    m = FY_YM_Q.search(t)                                   # Recruit_202703Q2 = 2027年3月期 第2四半期
+    if m:
+        end = _end_of(int(m.group(1)), int(m.group(2)), int(m.group(3)))
         return _qname(end) if end <= today else ""
     if not fy_m:
         return ""
@@ -224,6 +231,7 @@ def crawl(code, home, start_pages, fy_m=3, log=print):
         seen.add(key)
         page = mi.get(url)
         n += 1
+        log(f"    ↳ {score} {url[:110]}")
         if not page:
             continue
         ls = links(page, url) + eir_links(page, url)
@@ -243,7 +251,7 @@ def crawl(code, home, start_pages, fy_m=3, log=print):
                 if FAQ_RE.search(lab) or FAQ_RE.search(ctx[-120:]):
                     continue
                 kind = "pdf" if urllib.parse.urlparse(u).path.lower().endswith(".pdf") else "html"
-                if kind == "html" and WEBCAST.search(lab + " " + u):
+                if WEBCAST.search(u) or (kind == "html" and WEBCAST.search(lab)):
                     continue                                 # 동영상·음성은 글이 아니다
                 if u.split("#")[0].rstrip("/") in seen:
                     continue                                 # 자료실 페이지 자체를 가리키는 소식 줄
@@ -339,6 +347,10 @@ def settle(docs, ann_dates, fy_m, today, log=print):
         log(f"    · 첫 쪽에서 읽음 {q or '모름'} {d['url'][:90]}")
     floor = qkey(cal_q(today)) - 13           # 다섯 분기 전까지
     docs = [d for d in docs if d.get("q") and qkey(d["q"]) >= floor]
+    if any(not ENG.search(d["label"] + " " + d["url"]) for d in docs):   # 일본어판이 있으면 영어판은 뺀다
+        docs = [d for d in docs if not ENG.search(d["label"] + " " + d["url"])]
+    for d in docs:
+        d["earn"] = 1 if EARN.search(d["label"] + " " + urllib.parse.unquote(d["url"])) else 0
     pdf_q = {d["q"] for d in docs if d["kind"] == "pdf"}
     return [d for d in docs if d["kind"] == "pdf" or d["q"] not in pdf_q]
 

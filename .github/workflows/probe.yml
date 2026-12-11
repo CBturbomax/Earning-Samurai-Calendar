@@ -22,24 +22,11 @@ jobs:
       - name: 🔎 결산설명회 질의응답 찾기(12/11)
         continue-on-error: true
         env:
-          QA_N: '40'
+          QA_PAGES: '45'
           QA_SAVE: '1'
         run: |
-          timeout 1000 python scrape_qa_jp.py > /tmp/probe.txt 2>&1 || true
+          timeout 1000 python scrape_qa_jp.py 6758 8058 6857 6861 8766 9432 8031 4502 2914 7974 6503 8725 6752 6702 4578 8630 6178 4661 8015 > /tmp/probe.txt 2>&1 || true
           cp data/qa_jp.json /tmp/qa_jp.json || true
-      - name: 🤖 두 곳만 AI 정리(떠보기)
-        continue-on-error: true
-        env:
-          CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
-          TOK1: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          TOK2: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN_2 }}
-          AI_ENGINE: codex
-          CODEX_EFFORT: low
-        run: |
-          mkdir -p ~/.codex && printf '%s' "$CODEX_AUTH_JSON" > ~/.codex/auth.json && chmod 600 ~/.codex/auth.json
-          npm install -g @openai/codex >/dev/null 2>&1 && codex --version >> /tmp/probe.txt 2>&1
-          W=$PWD; (cd /tmp && timeout 600 python "$W/ai_qa_jp.py" 4063 7741) >> /tmp/probe.txt 2>&1 || true
-          mkdir -p /tmp/qa && cp data/qa/*.json /tmp/qa/ || true
       - name: 결과를 probe-out 가지에
         if: always()
         run: |
