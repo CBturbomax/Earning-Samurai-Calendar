@@ -128,7 +128,8 @@ def quarter_of(fq: str):
     mon, year = MONTHS.get(m.group(1), 0), m.group(2)
     if not mon:
         return fq, ""
-    return f"{year}년 {mon}월 분기", f"{(mon - 1) // 3 + 1}Q"
+    mid = (mon - 2) % 12 + 1          # 석 달 중 두 달이 든 달력 분기(업계 관행 — 10월 끝 분기 = 3Q · build.us_cal_q 와 같다)
+    return f"{year}년 {mon}월 분기", f"{(mid - 1) // 3 + 1}Q"
 
 
 def load_exchanges() -> dict:

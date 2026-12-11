@@ -581,6 +581,17 @@ def drop_banks_reits(m, rows):
     return [r for r in rows if r.get("code") not in bad], len(bad)
 
 
+def us_cal_q(fy):
+    """'2026년 10월 분기' -> '3Q'. 나스닥은 분기가 **끝난 달**만 준다. 석 달 중 두 달이 든 달력 분기로 부른다(업계 관행 —
+    엔비디아 8~10월 분기 = 달력 3Q, 코스트코 9~11월 = 4Q · 회원님 12/11). 끝난 달로 가르던 때는 10월 분기 135곳이
+    4Q 로 찍혀 실적(3Q26)과 어긋났다. 한가운데 달 = 끝난 달 − 1 이다(13주 분기)."""
+    m = re.match(r"\d{4}년 (\d{1,2})월 분기", fy or "")
+    if not m:
+        return ""
+    mid = (int(m.group(1)) - 2) % 12 + 1
+    return f"{(mid - 1) // 3 + 1}Q"
+
+
 def q_label(end, mid="", q=""):
     """분기말 날짜 -> '2Q26'. **끝난 날이 아니라 기간의 한가운데**로 가른다.
 
@@ -1304,6 +1315,15 @@ def _fin_cells():
             if add:
                 FIN_PK[key]["points"] = sorted(FIN_PK[key]["points"] + add, key=lambda p: _lab_key(p[0]))
                 n += len(add)
+                # 새로 넣은 분기가 최신이면 last(분기 끝 날짜)도 올린다 — 안 그러면 「수치 있음 ✓」가 안 붙는다.
+                if fq == "Q":
+                    lab = FIN_PK[key]["points"][-1][0]
+                    m = re.match(r"([1-4])Q(\d\d)$", lab)
+                    if m:
+                        q, yy = int(m.group(1)), 2000 + int(m.group(2))
+                        end = f"{yy}-{q * 3:02d}-{30 if q in (2, 3) else 31}"
+                        if end > (FIN_PK[key].get("last") or ""):
+                            FIN_PK[key]["last"] = end
         for p in (FIN_PK.get(key) or {}).get("points") or []:   # 화면에 쓰는 [분기, 매출, 영업이익]
             c = by.get(p[0])
             if not c or c.get("drop"):
@@ -5908,8 +5928,11 @@ def pack_en(r, mkt):
     fy = r.get("fy", "")
     if mkt == "hk":
         fy = hk_period(fy) or fy
+    kind = r.get("kind", "")
+    if mkt == "us":
+        kind = us_cal_q(fy) or kind
     return [r["date"], r["code"], ko or name,
-            fy, r.get("kind", ""),
+            fy, kind,
             US_SECTOR_KO.get(sec, sec),
             MARKET_KO.get(r.get("market", ""), r.get("market", "")),
             name, 2, mkt, timing,
