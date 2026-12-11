@@ -535,13 +535,35 @@ def hk_weak(key, cap_usd_bn):
     return out
 
 
+# 광산(금·은·구리·우라늄·석탄·기타 금속 캐는 곳) — 회원님 12/11: "비즐라 실버 없애, 이런 광산 같은 회사 다 없애랬잖아."
+# 고른 범위: 시총 100억 달러 미만만(뉴몬트·프리포트·서던코퍼·쯔진 같은 대형은 남긴다). 석유·가스는 이 규칙에 안 든다.
+# 미국·홍콩은 caps.json 의 세부 업종(나스닥·야후), 일본은 업종 「鉱業」.
+MINER_IND = re.compile(r"(?i)^(precious metals|metal mining|other industrial metals & mining|other precious metals & mining|"
+                       r"other metals and minerals|gold|silver|copper|aluminum|uranium|coal mining|thermal coal|coking coal|"
+                       r"mining & quarrying of nonmetallic minerals.*)$")
+MINER_CAP_USD_BN = 10
+
+
+# 세부 업종은 광산인데 캐는 회사가 아닌 곳 — 가스 유틸리티(MDU)·골재·시멘트(나이프리버·US라임·타이탄아메리카)·핵연료 농축(센트러스),
+# 일본 「鉱業」 중 석유·가스(석유자원개발 1662 · K&O에너지 1663 — 석유·가스는 이 규칙 밖, 12/11 회원님 선택).
+MINER_KEEP = {"us:MDU", "us:KNF", "us:USLM", "us:TTAM", "us:LEU", "jp:1662", "jp:1663", "jp:1605"}
+
+
+def small_miner(m, sec, ind, cap, key=""):
+    if not cap or cap >= MINER_CAP_USD_BN or key in MINER_KEEP:
+        return False
+    if m == "jp":
+        return (sec or "") in ("鉱業", "광업")
+    return bool(ind and MINER_IND.match(ind.strip()))
+
+
 def drop_banks_reits(m, rows):
     """은행·리츠를 뺀다(회원님 지시, 세 시장 공통). 판별은 markets.excluded.
 
     **종목 단위로 뺀다.** 일본 TDnet 줄은 업종이 비어 오는 일이 많아서, 같은
     회사의 닛케이·JPX 줄 하나라도 `銀行業` 이면 그 회사의 모든 줄을 뺀다.
     """
-    bad, small, weak = set(), set(), set()
+    bad, small, weak, miner = set(), set(), set(), set()
     for r in rows:
         c = r.get("code")
         k = m + ":" + str(c)
@@ -561,6 +583,9 @@ def drop_banks_reits(m, rows):
             #   시총을 확인 못 하면 싣지 않는다. 큰 게 확실한 회사는 markets.SMALL_KEEP 에 넣는다(RIZAP 2928 — 삿포로).
             bad.add(c)
             small.add(c)
+        elif small_miner(m, sec, ind, r.get("cap") or CAPS.get(k, 0), k):
+            bad.add(c)
+            miner.add(c)
         elif m == "hk" and hk_weak(k, r.get("cap") or CAPS.get(k, 0)):          # 홍콩 매출 정체·적자 지속(회원님 12/3)
             bad.add(c)
             weak.add(c)        # blocked = 회원님이 영원히 빼라고 한 회사(data/blocked.json)
@@ -576,6 +601,8 @@ def drop_banks_reits(m, rows):
     OUT_KEYS.update(m + ":" + str(c) for c in bad)
     if small:
         print(f"  {m}: 시총 {MIN_KRW_BY_MKT.get(m, 0) / 1e8:,.0f}억 원 미만 {len(small):,}종목 뺌")
+    if miner:
+        print(f"  {m}: 작은 광산 {len(miner):,}종목 뺌 — {' '.join(sorted(map(str, miner))[:20])}")
     if weak:
         print(f"  {m}: 매출 정체·적자 지속 {len(weak):,}종목 뺌 — {' '.join(sorted(weak)[:15])}")
     return [r for r in rows if r.get("code") not in bad], len(bad)
