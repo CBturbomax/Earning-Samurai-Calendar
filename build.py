@@ -4322,6 +4322,32 @@ def load_fcst():
             # financials_jp.json 의 열쇠는 이미 "jp:코드" 다(예전엔 앞에 또 붙여
             # "jp:jp:3551" 이 되어 회사 예상이 화면에 한 번도 안 떴다).
             out[code if code.startswith("jp:") else "jp:" + code] = f
+    # 결산단신 요약에서 예상을 못 읽은 회사 — 가이던스 이력(data/guide_site.json, 상세창 「가이던스 변천」)의 **최신 수정치**로 메운다
+    # (회원님 12/12 "컨센·가이던스 안 채워진 회사 다 채워". 엑세디 7278·다카라스탠더드 7981 은 이력엔 2027-03 예상이 있는데 연간 표가 비었다).
+    # 아직 안 끝난 결산기(이번 달 이후)만. 같은 결산기 안에서는 최초 → 1Q → 2Q → 3Q 순으로 가장 뒤 것.
+    try:
+        gs = json.loads((HERE / "data" / "guide_site.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        gs = {}
+    now_ym = date.today().strftime("%Y-%m")
+    n_g = 0
+    for k, fys in gs.items():
+        if not k.startswith("jp:") or k in out or not isinstance(fys, dict):
+            continue
+        live = sorted(fy for fy in fys if re.fullmatch(r"\d{4}-\d{2}", fy) and fy >= now_ym)
+        if not live:
+            continue
+        fy = live[0]
+        st = fys[fy]
+        v = next((st[s] for s in ("3Q", "2Q", "1Q", "최초") if isinstance(st.get(s), list) and st[s] and st[s][0]), None)
+        if not v:
+            continue
+        y_, m_ = int(fy[:4]), int(fy[5:])
+        end = f"{fy}-{calendar.monthrange(y_, m_)[1]:02d}"
+        out[k] = {"end": end, "rev": v[0], "opi": v[1] if len(v) > 1 else None, "ni": v[2] if len(v) > 2 else None, "src": "guide_hist"}
+        n_g += 1
+    if n_g:
+        print(f"  회사 예상: 결산단신 요약에 없어 가이던스 이력으로 메운 일본 종목 {n_g:,}")
     return out
 
 
@@ -6427,6 +6453,26 @@ def ann_fallback(ann, packed, fcst):
                   "n": [None, None], "m": cap[k] * 1e9 * rate, "e": None, "p": None, "q": [], "b": [],
                   "k": KRW_NOW / rate, "ts": "", "own": 1}
         n += 1
+    # 소스 표(stockanalysis)가 **실적만** 있고 추정 칸이 하나도 없는 일본 회사 — 회사 통기 예상을 당해 칸으로 넣는다
+    # (회원님 12/12 "컨센 안 채워진 회사 다 채워". 가나모토 9678·PALTAC 같은 곳이 예상이 있는데도 실적 줄만 떴다 — 위 단계가 'k in ann' 이면 건너뛰었다).
+    n_add = 0
+    for k, G in fcst.items():
+        A = ann.get(k)
+        if not A or A.get("own") or not G.get("end") or G.get("rev") is None:
+            continue
+        ys = A.get("y") or []
+        if any(r[5] == 1 for r in ys) or A.get("b"):
+            continue
+        last_end = max((r[0] for r in ys), default="")
+        if G["end"][:7] <= last_end[:7]:
+            continue                                   # 예상 결산기가 이미 실적으로 나왔다 — 지난 예상
+        g_ni = G.get("ni")
+        if g_ni is None and WIKI_FC_NI.get(k, ("",))[0] == G["end"]:
+            g_ni = WIKI_FC_NI[k][1]
+        A["y"] = ys + [[G["end"], G["rev"], G.get("opi"), g_ni, None, 1]]
+        A["gd"] = 1                                    # 당해 칸 = 회사 예상(컨센서스 아님)
+        n_add += 1
+    print(f"  연간 표: 실적만 있던 일본 종목에 회사 예상을 당해 칸으로 {n_add:,}곳")
     # 회사 예상도 컨센서스도 없는 회사(재팬 티슈엔지니어링 7774 등) — 직전 결산기 실적만으로라도 표를 세운다.
     # 결산 달은 캘린더 줄의 결산기 표기(「3월 결산」)에서. 회원님(10/30): "왜 저 표는 안 그려주는 거야?"
     fy_mon = {}
