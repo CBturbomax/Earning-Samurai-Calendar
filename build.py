@@ -10915,7 +10915,7 @@ function segLines(names, pts, vis, opt) {
       names.forEach((nm, j) => { if (!vis(j)) return; const v = opt.vals(i, j); if (v > 0) ps += v; else if (v < 0) ng += v; });
       mx = Math.max(mx, ps); mn = Math.min(mn, ng);
     });
-    hi = niceMax(mx * 1.06); lo = mn < 0 ? -niceMax(-mn) : 0;   // 맨 위 합계 숫자 자리
+    hi = niceMax(mx * 1.1); lo = mn < 0 ? -niceMax(-mn) : 0;   // 맨 위 합계 숫자 자리
   } else {
     const mx = Math.max(...all, 1), mn = Math.min(...all, 0);
     hi = niceMax(mx); lo = mn < 0 ? -niceMax(-mn) : 0;
@@ -10930,11 +10930,16 @@ function segLines(names, pts, vis, opt) {
   const hit = (x, yy, w) => placed.some(q => Math.abs(q[0] - x) < (q[2] + w) / 2 + 1 && Math.abs(q[1] - yy) < FS + 1);
   const multi = names.filter((_, j) => vis(j)).length > 1;
   if (opt.stack) {
-    // 막대 폭은 칸의 64%(최대 40). 부문 숫자는 그 조각에 들어갈 때만 안에 적고, 맨 위에 분기 합계. 이름표는 마지막 막대의 그 조각 가운데 높이.
-    const bw = Math.min(step * 0.64, 40), pa = new Array(n).fill(0), na = new Array(n).fill(0), IF = Math.min(FS - 3, 13);
+    // 막대 폭은 칸의 80%(최대 48) — 64% 는 가늘어 '시원찮다'(회원님 12/12). 부문 숫자는 **되도록 다** 적는다:
+    // 가로로 안 들어가면 글씨를 9px 까지 줄이고, 그래도 안 되면 세로로 세운다(조각이 숫자 길이만큼 높을 때). 글씨 색은 조각 색의 밝기로
+    // (밝은 조각엔 검정, 어두운 조각엔 흰색) + 얇은 테두리 — 어느 색 위에서도 읽히게. 맨 위 합계는 옆 합계와 겹칠 때만 한 줄 위로.
+    const bw = Math.min(step * 0.8, 48), pa = new Array(n).fill(0), na = new Array(n).fill(0), IF = Math.min(FS - 2, 14);
+    const lum = c => { const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(c || ''); if (!m) return 0.5;
+      const [r, g, b] = [m[1], m[2], m[3]].map(h => parseInt(h, 16) / 255); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
     names.forEach((nm, j) => {
       if (!vis(j)) return;
       const c = (opt.colors && opt.colors[j]) || SEG_COLORS[j % SEG_COLORS.length];
+      const dark = lum(c) > 0.45, tf = dark ? '#0b0f14' : '#ffffff', ts = dark ? 'rgba(255,255,255,.35)' : 'rgba(0,0,0,.45)';
       let g = '<g class="sl" data-j="' + j + '">', li = -1, lm = 0, lv = 0;
       pts.forEach((r, i) => {
         const v = opt.vals(i, j);
@@ -10943,22 +10948,37 @@ function segLines(names, pts, vis, opt) {
         if (v > 0) { a = pa[i]; pa[i] += v; } else { a = na[i]; na[i] += v; }
         const ya = y(Math.max(a, a + v)), yb = y(Math.min(a, a + v)), h = Math.max(0.6, yb - ya), x = cx(i);
         g += '<rect x="' + (x - bw / 2).toFixed(1) + '" y="' + ya.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) +
-          '" fill="' + c + '" style="stroke:#0b0f14;stroke-width:.7"><title>' + esc(nm) + ' ' + r[0] + ' ' + opt.fmt(v) + '</title></rect>';
-        const txt = opt.fmt(v);
-        if (h >= IF + 4 && txt.length * IF * 0.6 <= bw + 2)
-          g += '<text x="' + x.toFixed(1) + '" y="' + ((ya + yb) / 2 + IF * 0.36).toFixed(1) + '" text-anchor="middle" style="font-size:' + IF +
-            'px;font-weight:700;fill:#0b0f14;pointer-events:none">' + txt + '</text>';
+          '" rx="1.5" fill="' + c + '" style="stroke:#0b0f14;stroke-width:1"><title>' + esc(nm) + ' ' + r[0] + ' ' + opt.fmt(v) + '</title></rect>';
+        const txt = opt.fmt(v), tw = f => txt.length * f * 0.58;
+        let f = IF;
+        while (f > 9 && (tw(f) > bw + 1 || h < f + 2)) f--;
+        const st = 'font-weight:800;fill:' + tf + ';paint-order:stroke;stroke:' + ts + ';stroke-width:2px;pointer-events:none';
+        if (tw(f) <= bw + 1 && h >= f + 2)
+          g += '<text x="' + x.toFixed(1) + '" y="' + ((ya + yb) / 2 + f * 0.36).toFixed(1) + '" text-anchor="middle" style="font-size:' + f + 'px;' + st + '">' + txt + '</text>';
+        else {
+          let fv = Math.min(IF, Math.floor(bw - 2));        // 세로 — 글씨 높이는 막대 폭 안, 길이는 조각 높이 안
+          while (fv > 9 && tw(fv) > h - 3) fv--;
+          if (fv >= 9 && tw(fv) <= h - 3)
+            g += '<text transform="translate(' + (x + fv * 0.36).toFixed(1) + ',' + ((ya + yb) / 2).toFixed(1) + ') rotate(-90)" text-anchor="middle" style="font-size:' + fv + 'px;' + st + '">' + txt + '</text>';
+        }
         li = i; lm = (ya + yb) / 2; lv = v;
       });
       body += g + '</g>';
       if (opt.endLab && li >= 0) ends.push({ y: lm, c, j, nm, v: lv });
     });
-    // 맨 위 합계 — 칸보다 넓으면 한 칸 걸러 한 줄 위(실적 막대 숫자와 같은 규칙)
+    // 맨 위 합계 — 글씨 크기는 모든 칸이 같게(가장 긴 숫자가 두 칸 안에 들게). 놓을 자리가 이미 적은 합계와 겹치면
+    // 겹치지 않을 때까지 한 줄씩 올린다(막대 높이가 서로 달라 '한 칸 걸러 위로'로는 겹쳤다 — 반다이 343·358).
+    const tots = pts.map((r, i) => pa[i] > 0 ? opt.fmt(pa[i]) : '');
+    const ml = Math.max(...tots.map(t => t.length), 1), TF = Math.max(11, Math.min(FS, Math.floor(step * 1.8 / (ml * 0.6))));
+    const boxes = [];
     pts.forEach((r, i) => {
-      if (!(pa[i] > 0)) return;
-      const txt = opt.fmt(pa[i]), wide = txt.length * FS * 0.6 > step, up = wide && i % 2 ? FS + 2 : 0;
-      body += '<text class="vn" x="' + cx(i).toFixed(1) + '" y="' + (y(pa[i]) - 6 - up).toFixed(1) + '" text-anchor="middle" style="font-size:' + FS +
-        'px;font-weight:800;paint-order:stroke;stroke:#0b0f14;stroke-width:4px;fill:#e6edf3">' + txt + '</text>';
+      if (!tots[i]) return;
+      const w = tots[i].length * TF * 0.6, x = cx(i);
+      let yy = y(pa[i]) - 6;
+      for (let k = 0; k < 6 && boxes.some(q => Math.abs(q[0] - x) < (q[2] + w) / 2 + 2 && Math.abs(q[1] - yy) < TF + 1); k++) yy -= TF + 1;
+      boxes.push([x, yy, w]);
+      body += '<text class="vn" x="' + x.toFixed(1) + '" y="' + yy.toFixed(1) + '" text-anchor="middle" style="font-size:' + TF +
+        'px;font-weight:800;paint-order:stroke;stroke:#0b0f14;stroke-width:4px;fill:#e6edf3">' + tots[i] + '</text>';
     });
   }
   if (!opt.stack) names.forEach((nm, j) => {
