@@ -7,20 +7,7 @@
    "q": "3Q26",
    "date": "2026-11-09",
    "title": "3Q26 실적 · 증권가 해석",
-   "src": [
-    "https://www.newsquest.co.kr/news/articleView.html?idxno=304641",
-    "https://www.newspim.com/news/view/20261110000048",
-    "https://www.businesspost.co.kr/BP?command=article_view&num=451570",
-    "https://www.businesspost.co.kr/BP?command=article_view&num=453508"
-   ],
-   "srcl": [
-    "뉴스퀘스트 11/10 기사(하나증권 리포트)",
-    "뉴스핌 11/10 기사(한화투자증권 리포트)",
-    "비즈니스포스트 11/10 기사(메리츠증권 리포트)",
-    "비즈니스포스트 12/6 기사",
-    "맥쿼리 리포트(11/13)"
-   ],
-   "srcnote": "증권사 리포트로 정리(회사 발언 아님)",
+   "src": [],
    "core": [
     {
      "h": "분기 최대·영업이익률 첫 20%대",
