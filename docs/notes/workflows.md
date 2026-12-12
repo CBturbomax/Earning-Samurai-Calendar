@@ -24,7 +24,9 @@
 | `segments_edinet.yml` | 하루 1번 | `data/segments_jp_hist.json` (EDINETDB_KEY 있을 때만 · 12/11 전엔 돌리는 워크플로가 없어 10월에 멈춰 있었다) |
 | `geo_jp.yml` | 30분 + 이어달리기 | `data/geo_jp.json` (일본 지역별 매출·수주 — 최근 TDnet + 옛 JPX 보관소 거슬러 받기, 세 갈래) |
 | `ai_seg.yml` | 30분 | `data/segments_aipr.json` (AI 사업부 판독 — 최근 분기 보도자료) |
-| `qa_jp.yml` | 하루 두 번(10:23·18:23 KST) + 이어달리기 | `data/qa_jp.json` · `data/qa_ai_jp.json` · `data/qa/*.json` (일본 결산설명회 질의응답 — 상세창 컨콜 탭) |
+| `qa_jp.yml` | 하루 두 번(10:23·18:23 KST) + 이어달리기 | `data/qa_jp.json` · `data/qa_ai_jp.json` · `data/qa/jp_*.json` (일본 결산설명회 질의응답 — 상세창 컨콜 탭) |
+| `qa_us.yml` | 하루 두 번(09:41·21:41 KST) + 이어달리기 | `data/qa_us.json` · `data/qa_ai_us.json` · `data/qa/us_*.json` (미국 컨콜 — 모틀리풀 원문, GPT 정리) |
+| `codex_refresh.yml` | 하루 한 번(06:17 KST) | Actions 캐시 `codex-auth-*` (코덱스 로그인 — 잠가 둔 auth.json, 공개 저장소라 커밋하지 않는다. 매일 일부러 갱신해 새 토큰 저장, 다른 코덱스 워크플로는 `.github/scripts/codex_auth.sh` 로 읽기만) |
 | `ai_fpi.yml` | **손으로만**(자동 꺼 둠) | `data/fpi_pr.json` (외국 기업 6-K 보도자료 — 분기 총매출·사업부) |
 | `ai_fill.yml` | 이어달리기 + 30분 | `data/ai_fill_s{0..3}.json` (AI 빈칸 메우기 1Q18~ — **네 갈래 동시**, 갈래마다 제 파일. 옛 `ai_fill.json` 은 읽기만) |
 | **(워크플로 없음 — 손으로)** | 세션에서 | `data/earnings_kr.json` · `data/financials_kr.json` · `data/kr_raw/` (한국 — 세션에서 MCP 로 받아 `kr_pack.py` 로 묶는다. 워크플로가 쓰지 않는다. 12/9) |
@@ -131,3 +133,12 @@ AES 로 풀다 실제로 그랬다). `MON_SECS` 처럼 스스로 끊고 저장�
 "KST" 만 붙여 놨더니 오후 5시에 본 페이지에 "갱신 07:49 KST" 라고 찍혔다. 아홉
 시간 뒤처진 시각이라 하루 종일 안 돌아간 것처럼 보인다. `build.py` 의 `stamp` 는
 UTC 에 아홉 시간을 더한다.
+
+## 코덱스 로그인 (12/12)
+- 죽던 까닭: 코덱스는 로그인이 8일 넘으면 스스로 갱신하는데 갱신 토큰은 **한 번만** 쓰인다. 여러 워크플로가 Secrets 의 같은
+  `CODEX_AUTH_JSON` 을 들고 각자 갱신하고 새 토큰은 아무도 저장하지 않아 며칠 만에 "refresh token was already used" 로 죽었다.
+- 지금: 회원님이 웹에서 기기 코드로 새로 로그인(코드는 공개키로 잠가 공개 로그에 안 남김) → Actions 캐시 `codex-auth-*`(~/.codex-store/auth.enc)에 잠가 둠 — 공개 저장소라 파일로 커밋하지 않는다
+  (열쇠 = sha256("codex-auth:"+EDINETDB_KEY), aes-256-cbc pbkdf2). 주인은 `codex_refresh.yml` 하나 — 매일 갱신·재저장.
+  코덱스 쓰는 워크플로 여덟(ai_desc·ai_fill·ai_fpi·ai_mon·ai_names·ai_seg·qa_jp·qa_us)은 `codex_auth.sh` 로 읽기만(못 열면 Secrets).
+- Railway 는 따로(Railway 변수의 CODEX_AUTH_JSON). 같은 로그인을 나눠 쓰면 서로 갱신 토큰을 죽이니 섞지 않는다.
+- 다시 죽으면: probe.yml 의 기기 코드 로그인을 가지에서 돌려 회원님께 주소·코드를 드리고, codex_refresh.yml 의 「처음 한 번」 단계처럼 캐시에 넣는다(캐시가 비면 probe-out 의 codex_auth.enc 를 받는다 — 넣은 뒤엔 probe-out 에서 지운다).

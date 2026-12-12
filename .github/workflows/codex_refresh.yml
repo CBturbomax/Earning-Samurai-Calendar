@@ -1,0 +1,74 @@
+# 코덱스 로그인 갱신(12/12) — Actions 캐시 codex-auth-* (잠근 auth.json)의 주인. 공개 저장소라 파일로 커밋하지 않는다. 하루 한 번 일부러 갱신해 새 토큰을 잠가 저장한다.
+# 왜: 코덱스는 로그인이 8일 넘으면 스스로 갱신하는데, 갱신 토큰은 한 번만 쓰인다. 예전엔 아무도 새 토큰을 저장하지 않아
+#     Secrets 의 CODEX_AUTH_JSON 이 며칠 만에 죽었다("refresh token was already used"). 여기서 매일 갱신해 두면
+#     다른 워크플로는 늘 하루 안쪽의 로그인을 읽으니 스스로 갱신할 일이 없다(읽기만 — codex_auth.sh).
+# 갱신이 실패하면 저장하지 않는다(멀쩡한 이전 파일을 덮지 않는다).
+name: 코덱스 로그인 갱신
+
+on:
+  schedule:
+    - cron: '17 21 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: codex-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
+      EDINETDB_KEY: ${{ secrets.EDINETDB_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/.codex-store
+          key: codex-auth-none
+          restore-keys: codex-auth-
+      - name: 처음 한 번 — 기기 코드 로그인 결과 받기
+        run: |
+          [ -s ~/.codex-store/auth.enc ] && exit 0
+          mkdir -p ~/.codex-store
+          curl -sfL "https://raw.githubusercontent.com/${{ github.repository }}/probe-out/codex_auth.enc" -o ~/.codex-store/auth.enc || true
+          ls -la ~/.codex-store
+      - name: 갱신
+        id: r
+        run: |
+          set -uo pipefail
+          [ -n "$EDINETDB_KEY" ] || { echo "EDINETDB_KEY 가 없다"; exit 1; }
+          npm install -g @openai/codex >/dev/null 2>&1 && codex --version
+          mkdir -p ~/.codex && bash .github/scripts/codex_auth.sh > ~/.codex/auth.json && chmod 600 ~/.codex/auth.json
+          before=$(python3 -c 'import json,hashlib;print(hashlib.sha256(json.load(open("'$HOME'/.codex/auth.json"))["tokens"]["refresh_token"].encode()).hexdigest())')
+          python3 - <<'PY'
+          import json, os
+          p = os.path.expanduser("~/.codex/auth.json"); j = json.load(open(p))
+          j["last_refresh"] = "2000-01-01T00:00:00Z"            # 일부러 오래된 것처럼 — 다음 호출에서 갱신된다
+          json.dump(j, open(p, "w"))
+          PY
+          (cd /tmp && timeout 300 codex exec --skip-git-repo-check -c model_reasoning_effort=\"low\" "Reply with exactly: OK") > /tmp/ok.txt 2>&1
+          grep -q '^OK' /tmp/ok.txt || { echo "코덱스 호출 실패"; tail -5 /tmp/ok.txt | grep -iv token; exit 1; }
+          python3 - <<'PY'
+          import json, os, base64, time, hashlib
+          j = json.load(open(os.path.expanduser("~/.codex/auth.json")))
+          a = j["tokens"]["access_token"].split(".")[1]; a += "=" * (-len(a) % 4)
+          exp = json.loads(base64.urlsafe_b64decode(a)).get("exp")
+          print("접근 토큰 남은 시간(시간):", round((exp - time.time()) / 3600, 1) if exp else "?")
+          print("last_refresh:", j.get("last_refresh"))
+          PY
+          after=$(python3 -c 'import json,hashlib;print(hashlib.sha256(json.load(open("'$HOME'/.codex/auth.json"))["tokens"]["refresh_token"].encode()).hexdigest())')
+          [ "$before" != "$after" ] && echo "갱신 토큰 바뀜" || echo "갱신 토큰 그대로"
+          K=$(printf 'codex-auth:%s' "$EDINETDB_KEY" | sha256sum | cut -c1-64)
+          K="$K" openssl enc -aes-256-cbc -pbkdf2 -salt -pass env:K -in ~/.codex/auth.json -out ~/.codex-store/auth.enc
+          rm -f ~/.codex/auth.json
+      - uses: actions/cache/save@v4
+        with:
+          path: ~/.codex-store
+          key: codex-auth-${{ github.run_id }}-${{ github.run_attempt }}

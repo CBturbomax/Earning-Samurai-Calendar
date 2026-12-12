@@ -1,5 +1,5 @@
 # 일본 회사 결산설명회 질의응답 — 회사 IR 에서 찾고(scrape_qa_jp.py) AI 가 한글로 정리(ai_qa_jp.py)한다.
-# **이 워크플로가 data/qa_jp.json · data/qa_ai_jp.json · data/qa/*.json 의 주인이다.**
+# **이 워크플로가 data/qa_jp.json · data/qa_ai_jp.json · data/qa/jp_*.json 의 주인이다.**
 # 화면은 상세창 '컨콜' 탭(build.py 가 회사마다 최신 분기만 싣고, 내용은 data/qa/jp_코드.json 을 그때 받아 온다).
 name: 일본 질의응답(컨콜)
 
@@ -36,11 +36,17 @@ jobs:
     timeout-minutes: 75
     env:
       CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
+      EDINETDB_KEY: ${{ secrets.EDINETDB_KEY }}
       TOK1: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       TOK2: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN_2 }}
       AI_ENGINE: codex
       CODEX_EFFORT: low
     steps:
+      - uses: actions/cache/restore@v4      # 코덱스 로그인(잠근 auth.json) — 주인은 codex_refresh.yml(12/12)
+        with:
+          path: ~/.codex-store
+          key: codex-auth-none
+          restore-keys: codex-auth-
       - uses: actions/checkout@v4
       - name: 최신 main 으로 맞춘다
         run: |
@@ -64,7 +70,7 @@ jobs:
       - name: Codex CLI
         if: env.CODEX_AUTH_JSON != ''
         run: |
-          mkdir -p ~/.codex && printf '%s' "$CODEX_AUTH_JSON" > ~/.codex/auth.json && chmod 600 ~/.codex/auth.json
+          mkdir -p ~/.codex && bash "$GITHUB_WORKSPACE/.github/scripts/codex_auth.sh" > ~/.codex/auth.json && chmod 600 ~/.codex/auth.json
           npm install -g @openai/codex >/dev/null 2>&1 && codex --version
           # Codex 가 막히면 Claude 로 넘어간다 — 그때 일꾼 셋이 동시에 설치하다 'Text file busy' 로 넘어졌다(12/11). 미리 깔아 둔다.
           [ -n "$TOK1$TOK2" ] && npm install -g @anthropic-ai/claude-code >/dev/null 2>&1 || true
@@ -86,7 +92,7 @@ jobs:
         run: |
           rm -f scan.log ai.log
           bash .github/scripts/save_owned.sh "일본 질의응답 $(date -u +%F' '%H:%M) [skip ci]" \
-            data/qa_jp.json data/qa_ai_jp.json data/qa/*.json
+            data/qa_jp.json data/qa_ai_jp.json data/qa/jp_*.json
       - name: 다음 실행(남은 회사가 있으면 이어달리기)
         if: always() && steps.ai.outputs.more == '1'
         env:

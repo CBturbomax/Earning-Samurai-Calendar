@@ -1,0 +1,250 @@
+# -*- coding: utf-8 -*-
+"""미국 회사 실적 컨퍼런스콜 원문(`scrape_qa_us.py` 가 찾은 모틀리풀 주소)을 AI 로 **한글 정리 + 주제별 톤** 으로 만든다.
+
+회원님(12/12): "미국 회사들은 지피티 6.3 으로 쓰면 안되나?" — 그래서 이 정리는 **코덱스(GPT)로만** 돈다.
+워크플로가 `AI_ENGINE=codex`·`CODEX_MODEL=gpt-6.3-astra` 를 주고 Claude 토큰(TOK1·TOK2)은 넘기지 않는다
+→ 코덱스가 막히면 Claude 로 넘어가지 않고 그 자리에서 멈춘다(Claude 한도를 미국 정리에 쓰지 않는다).
+
+모양·거르기는 일본(`ai_qa_jp.py`)과 같다 — 「핵심」 · 주제 칩 · 질문/답 · 분기별 톤 표. 같은 화면(컨콜 탭)에 그대로 뜬다.
+다른 점
+  - 원문이 영어 대본(사회자·경영진 발표·질의응답)이다. 경영진 발표 앞부분도 조금 넘긴다(가이던스 말투가 거기 있다).
+  - 숫자는 원문 그대로(달러·billion 표기 그대로) — 원문에 없는 숫자가 든 줄은 버린다(`nums_ok`).
+
+쓰는 파일: `data/qa/us_<티커>.json`(같은 회사 다른 티커 GOOGL 등에도 같은 내용) · `data/qa_ai_us.json`(물어본 장부).
+
+    python ai_qa_us.py              # 아직 정리 안 된 최신 분기 전부(시간·횟수 예산 안에서)
+    python ai_qa_us.py NVDA         # 한 곳만 — 넘긴 글 길이·답을 찍는다
+    QA_BACK=4 python ai_qa_us.py    # 지난 4분기까지 거슬러(백필)
+"""
+import html
+import json
+import os
+import re
+import shutil
+import sys
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, datetime, timezone
+from pathlib import Path
+
+import ai_seg
+from ai_qa_jp import _norm, clean, parse, prior_text
+from scrape_qa_jp import qkey
+from scrape_qa_us import get
+
+HERE = Path(__file__).resolve().parent
+SRC = HERE / "data" / "qa_us.json"
+DIR = HERE / "data" / "qa"
+LEDGER = HERE / "data" / "qa_ai_us.json"
+VER = 1
+SECS = int(os.environ.get("QA_AI_SECS", "1500"))
+MAX_CALLS = int(os.environ.get("QA_AI_MAX", "60"))
+WORKERS = int(os.environ.get("QA_AI_WORKERS", "3"))
+BACK = int(os.environ.get("QA_BACK", "1"))
+PREP_CHARS = 9000                 # 경영진 발표는 앞부분만
+QA_CHARS = 30000                  # 질의응답은 넉넉히
+
+PROMPT = """아래는 미국 상장사 「{name}」({code})의 {fq}(달력 기준 {q}) 실적 컨퍼런스콜 대본이다(영어).
+앞부분은 경영진 발표 일부, 뒷부분은 애널리스트 질의응답이다.
+한국 증권사 애널리스트가 빠르게 읽을 한국어 정리를 JSON 하나로만 답하라. 다른 글은 쓰지 마라.
+
+{{
+ "core": ["이번 콜 핵심 3~5줄. 회사가 무엇을 어떤 태도로 말했는지. 한 줄 50자 안팎"],
+ "qa": [{{"t": "주제 2~8자", "q": "질문 요지 한 문장", "a": "회사 답 요지 1~2문장"}}],
+ "tone": [{{"theme": "주제 이름", "lv": "g|n|w", "say": "회사가 한 말을 20자 안팎으로"}}],
+ "period": "",
+ "shift": "지난 분기들과 비교해 말투가 가장 크게 바뀐 점 한 문장(지난 분기 정보가 없으면 빈 글자)"
+}}
+
+규칙
+- 원문에 있는 내용만. 추측·일반론·덧붙임 금지.
+- 숫자는 원문에 적힌 숫자 그대로만 쓴다. 환산·반올림 금지($2.5 billion → 25억 달러처럼 바꾸지 말고 "$2.5 billion" 또는 "2.5 billion 달러"). 원문에 없는 숫자는 절대 쓰지 않는다.
+- qa 는 질의응답 부분에서 중요한 것부터 최대 10개. 인사·절차 문답은 뺀다. 질문한 애널리스트 이름은 쓰지 않는다.
+- core 에는 실적·가이던스 숫자를 다시 적지 않는다(실적 탭에 이미 있다). 회사가 무엇을 강조·걱정·바꿨는지, 질문이 어디에 몰렸는지를 쓴다.
+- tone 은 투자 판단에 중요한 주제 3~6개. lv: g=자신 있음(낙관·확신), n=중립, w=자신 없음(신중·우려·불확실).
+- 주제 이름은 짧게. 아래 지난 분기 주제와 같은 이야기면 **반드시 그 이름을 그대로** 쓴다.
+- 영어 낱말을 그대로 두지 말고 한국어로 옮긴다(guidance→가이던스, headwind→역풍, demand→수요, margin→마진). 제품·회사·사람 이름만 원문 표기를 살린다.
+- 원문이 실적 콜 대본이 아니면 {{"none": true}} 만 답한다.
+
+지난 분기 주제와 톤:
+{prior}
+
+경영진 발표(앞부분):
+{prep}
+
+질의응답:
+{qa}
+"""
+
+MON = {m: i + 1 for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"])}
+
+
+def page_text(raw):
+    body = re.sub(r"(?is)<script.*?</script>|<style.*?</style>|<noscript.*?</noscript>", " ", raw)
+    body = re.sub(r"(?i)<br\s*/?>|</p>|</h\d>|</li>|</div>", "\n", body)
+    t = html.unescape(re.sub(r"<[^>]+>", " ", body))
+    t = re.sub(r"[ \t\r\f\v]+", " ", t)
+    return re.sub(r"\n\s*\n+", "\n", t)
+
+
+def split_call(t):
+    """대본 → (경영진 발표, 질의응답). 못 가르면 ('', '')."""
+    i = t.find("Full Conference Call Transcript")
+    if i < 0:
+        m = re.search(r"\n\s*Operator\s*:", t)
+        i = m.start() if m else -1
+    if i < 0:
+        return "", ""
+    t = t[i:]
+    end = re.search(r"\n\s*(?:Should you invest|Read Next|Premium Investing Services|Motley Fool Returns|Related Articles)", t)
+    if end:
+        t = t[:end.start()]
+    # 인사말에도 "질문은 발표 뒤에" 가 나온다(애플 12/12) — 앞 2,000자 뒤에서, '첫 질문'을 먼저 찾는다
+    m = None
+    for pat in (r"(?i)(?:our|the|your) first question|first question (?:comes|is|will)",
+                r"(?i)question[- ]and[- ]answer|q\s*&\s*a (?:session|portion)|open (?:up )?(?:the (?:call|line|floor) )?(?:for|to) questions"):
+        m = next((x for x in re.finditer(pat, t) if x.start() >= 2000), None)
+        if m:
+            break
+    if not m:
+        return "", ""
+    return t[:m.start()].strip(), t[m.start():].strip()
+
+
+def call_date(raw):
+    """원문 페이지의 DATE 칸(콜 날짜) — 주소 날짜는 글이 올라온 날이라 며칠 늦을 수 있다. 못 읽으면 None."""
+    t = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", raw))
+    m = re.search(r"\bDATE (?:[A-Za-z]+\.?, )?([A-Z][a-z]{2})[a-z]*\.? (\d{1,2}), (20\d{2})", t)
+    if m and m.group(1).lower() in MON:
+        try:
+            return date(int(m.group(3)), MON[m.group(1).lower()], int(m.group(2)))
+        except ValueError:
+            pass
+    return None
+
+
+def main():
+    only = [a for a in sys.argv[1:] if re.fullmatch(r"[A-Z][A-Z0-9.\-]{0,6}", a)]
+    if not shutil.which("codex") and ai_seg.ENGINE == "codex":
+        print("codex CLI 가 없다 — 아무것도 안 한다.")
+        return
+    src = json.loads(SRC.read_text(encoding="utf-8"))
+    try:
+        led = json.loads(LEDGER.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        led = {}
+    if led.get("v") != VER:
+        led = {"v": VER, "asked": {}, "fail": {}}
+    DIR.mkdir(exist_ok=True)
+    names, alias = src.get("names") or {}, src.get("alias") or {}
+    todo = []
+    for code, docs in (src.get("docs") or {}).items():
+        if only and code not in only:
+            continue
+        for d in sorted(docs, key=lambda d: qkey(d["q"]), reverse=True)[:BACK]:
+            key = code + "|" + d["q"] + "|" + d["url"].rstrip("/").rsplit("/", 1)[-1][-60:]
+            if key in led["asked"] and not only:
+                continue
+            if (led["fail"].get(key) or 0) >= 3 and not only:
+                continue
+            todo.append((-qkey(d["q"]), code, d, key))
+    jobs = {}
+    for it in todo:
+        jobs.setdefault(it[1], []).append(it)
+    jobs = sorted((sorted(v, key=lambda x: x[0], reverse=True) for v in jobs.values()), key=lambda v: (v[-1][0], v[-1][1]))
+    print(f"미국 컨콜 정리 대상 {len(todo)}건 · {len(jobs)}곳 · 엔진 {ai_seg.ENGINE} {os.environ.get('CODEX_MODEL', '')}")
+    if todo:
+        try:
+            ai_seg.claude("OK 라고만 답하라.")
+        except ai_seg.Limited as e:
+            print(f"  ! 쓸 수 있는 AI 가 없다 — 멈춘다: {e}"[:300])
+            todo, jobs = [], []
+        except Exception as e:                              # noqa: BLE001
+            print(f"  ! 시험 질문 실패 — 멈춘다: {e!r}"[:300])     # 모델 이름이 안 맞는 등 — 한 건씩 계속 실패하지 않게
+            todo, jobs = [], []
+    lock = threading.Lock()
+    cnt = {"calls": 0, "ok": 0, "stop": False}
+    t0 = time.time()
+
+    def one(item):
+        _k, code, d, key = item
+        with lock:
+            if cnt["stop"] or (not only and (time.time() - t0 > SECS or cnt["calls"] >= MAX_CALLS)):
+                return
+        raw = get(d["url"])
+        prep, qa = split_call(page_text(raw)) if raw else ("", "")
+        if len(qa) < 1500:
+            with lock:
+                led["fail"][key] = (led["fail"].get(key) or 0) + 1
+            print(f"  {code} {d['q']}: 대본을 못 읽음({len(raw):,}자)")
+            return
+        path = DIR / f"us_{code}.json"
+        with lock:
+            try:
+                cur = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                cur = {"code": code, "events": []}
+            cnt["calls"] += 1
+        prompt = PROMPT.format(name=names.get(code, code), code=code, fq=d.get("fq", ""), q=d["q"],
+                               prior=prior_text(cur["events"], d["q"]), prep=prep[:PREP_CHARS], qa=qa[:QA_CHARS])
+        try:
+            ans = ai_seg.claude(prompt)
+        except ai_seg.Limited as e:
+            print(f"  ! 한도·로그인 — 여기서 멈춘다: {e}"[:300])
+            with lock:
+                cnt["stop"] = True
+                led["limited"] = datetime.now(timezone.utc).isoformat(timespec="minutes")
+            return
+        except Exception as e:                              # noqa: BLE001
+            print(f"  ! {code} {d['q']} {e!r}"[:200])
+            with lock:
+                led["fail"][key] = (led["fail"].get(key) or 0) + 1
+            return
+        text = prep[:PREP_CHARS] + "\n" + qa[:QA_CHARS]
+        got, why = clean(parse(ans), _norm(text))
+        if only:
+            print(f"  [{code} {d['q']}] 발표 {len(prep):,}자 · 질의응답 {len(qa):,}자 · 답 {len(ans):,}자")
+            print(ans[:3000])
+        cd = call_date(raw)
+        with lock:
+            led["asked"][key] = datetime.now(timezone.utc).isoformat(timespec="minutes")
+            if not got:
+                print(f"  {code} {d['q']}: 탈락 — {why}")
+                return
+            try:
+                cur = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                cur = {"code": code, "events": []}
+            ev = {"q": d["q"], "date": (cd.isoformat() if cd and cd <= date.fromisoformat(d["date"]) else d["date"]),
+                  "src": [d["url"]], "title": f"{d.get('fq', '')} Earnings Call",
+                  **{k: v for k, v in got.items() if k not in ("dropped", "period")}}
+            cur["events"] = sorted([e for e in cur["events"] if e["q"] != ev["q"]] + [ev], key=lambda e: qkey(e["q"]), reverse=True)
+            cur["name"] = names.get(code, cur.get("name", ""))
+            cur["v"] = VER
+            blob = json.dumps(cur, ensure_ascii=False, separators=(",", ":"))
+            path.write_text(blob, encoding="utf-8")
+            for a in alias.get(code, []):                   # GOOGL 도 같은 내용으로
+                (DIR / f"us_{a}.json").write_text(blob.replace(f'"code":"{code}"', f'"code":"{a}"', 1), encoding="utf-8")
+            cnt["ok"] += 1
+        print(f"  ✓ {code} {d['q']} 문답 {len(got['qa'])} · 톤 {len(got['tone'])} · 숫자 탈락 {got['dropped']}")
+
+    def company(items):
+        for it in items:
+            one(it)
+
+    with ThreadPoolExecutor(WORKERS) as ex:
+        list(ex.map(company, jobs))
+    more = not cnt["stop"] and (cnt["calls"] >= MAX_CALLS or time.time() - t0 > SECS)
+    try:
+        Path(os.environ.get("GITHUB_OUTPUT", "/dev/null")).open("a").write(f"more={1 if more else 0}\n")
+    except OSError:
+        pass
+    led["ts"] = datetime.now(timezone.utc).isoformat(timespec="minutes")
+    LEDGER.write_text(json.dumps(led, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    u = ai_seg.USED
+    print(f"미국 컨콜 정리: 물어본 {cnt['calls']} · 실은 {cnt['ok']} · 토큰 {u['in']:,}")
+
+
+if __name__ == "__main__":
+    main()
