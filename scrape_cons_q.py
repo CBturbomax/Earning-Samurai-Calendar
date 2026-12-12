@@ -1,0 +1,151 @@
+"""다음 분기 매출 컨센서스 — 실적 차트 맨 오른쪽 노란 E칸의 「컨센」(회원님 12/11~12).
+
+회원님: "컨센·가이던스·추정치 채우는 거 더 해봐, 시총 상위부터" → "자동으로 수집도 하는 거지? 응."
+
+소스: 야후 파이낸스 quoteSummary 의 earningsTrend(이번 분기 0q · 다음 분기 +1q 의 매출 추정 평균·애널리스트 수·기간 끝)와
+financialData.financialCurrency(추정치 통화). 쿠키 + crumb 이 있어야 열린다(scrape_caps.py 와 같은 방식).
+fcst.yml 의 stockanalysis 는 **연간**만 무료라 분기 E칸에는 못 쓴다(실측 12/12).
+
+대상: caps.json 의 미국·일본·홍콩 중 시총 CONS_MIN_CAP(십억 달러, 기본 2) 이상 — 큰 회사부터, CONS_SECS 초 안에서.
+결과: data/nq_cons_auto.json {"asof", "stocks": {key: {"cur", "src": "yahoo", "ts", "q": [{"end", "rev", "n"}, ...]}}}
+      이 파일의 주인은 cons.yml 하나다. 손으로 모은 스냅샷(data/nq_cons.json — 한국 FnGuide 포함)은 건드리지 않는다.
+쓰는 곳: build.py attach_nq — 회사 가이던스가 없고, 우리 최신 분기 바로 다음 분기이고, 통화가 같고,
+        직전 분기의 0.6~1.7배일 때만 붙인다. 애널리스트 2명 미만은 여기서 버린다.
+
+조용한 0건 금지: 50곳 넘게 물었는데 하나도 못 받으면 파일을 안 쓰고 실패로 끝낸다(야후가 막은 것이다).
+"""
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone, timedelta
+from http.cookiejar import CookieJar
+from pathlib import Path
+
+HERE = Path(__file__).parent
+OUT = HERE / "data" / "nq_cons_auto.json"
+CAPS = HERE / "data" / "caps.json"
+UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+      "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36")
+URL = "https://query1.finance.yahoo.com/v10/finance/quoteSummary/{sym}?modules=earningsTrend,financialData&crumb={crumb}"
+MIN_CAP = float(os.environ.get("CONS_MIN_CAP", "2"))
+SECS = int(os.environ.get("CONS_SECS", "1200"))
+PAUSE = float(os.environ.get("CONS_PAUSE", "0.35"))
+KEEP_DAYS = 21          # 이번에 못 받은 종목은 이만큼 옛 값을 둔다(build 가 분기 이름으로 다시 거른다)
+MIN_N = 2               # 애널리스트 1명은 컨센이라 부르기 어렵다
+
+_op = None
+_crumb = ""
+
+
+def boot():
+    global _op, _crumb
+    _op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(CookieJar()))
+    _op.addheaders = [("User-Agent", UA), ("Accept", "*/*")]
+    try:
+        _op.open("https://fc.yahoo.com", timeout=30).read()
+    except Exception:
+        pass
+    with _op.open("https://query1.finance.yahoo.com/v1/test/getcrumb", timeout=30) as r:
+        _crumb = r.read().decode("utf-8", "replace").strip()
+    if not _crumb or len(_crumb) > 40 or "<" in _crumb:
+        raise RuntimeError(f"crumb 을 못 받았다: {_crumb[:60]!r}")
+    print(f"  crumb 확보 ({len(_crumb)}자)", flush=True)
+
+
+def ysym(key):
+    m, code = key.split(":", 1)
+    if m == "us":
+        return code.replace(".", "-")
+    if m == "jp":
+        return code + ".T"
+    if m == "hk":
+        return f"{int(code):04d}.HK" if code.isdigit() else None
+    return None
+
+
+def fetch(sym):
+    """-> (통화, [{end, rev, n}]) 또는 None(추정 없음). 401·403 이면 crumb 을 다시 받고 한 번 더."""
+    for attempt in range(2):
+        try:
+            with _op.open(URL.format(sym=urllib.parse.quote(sym), crumb=_crumb), timeout=30) as r:
+                body = json.loads(r.read().decode("utf-8", "replace"))
+            break
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return None
+            if e.code in (401, 403) and attempt == 0:
+                boot()
+                continue
+            raise
+    res = ((body.get("quoteSummary") or {}).get("result") or [None])[0] or {}
+    cur = ((res.get("financialData") or {}).get("financialCurrency")) or ""
+    q = []
+    for t in (res.get("earningsTrend") or {}).get("trend") or []:
+        if t.get("period") not in ("0q", "+1q") or not t.get("endDate"):
+            continue
+        re_ = t.get("revenueEstimate") or {}
+        avg = (re_.get("avg") or {}).get("raw")
+        n = (re_.get("numberOfAnalysts") or {}).get("raw")
+        if avg and avg > 0 and (n or 0) >= MIN_N:
+            q.append({"end": t["endDate"], "rev": avg, "n": n})
+    return (cur, q) if q and cur else None
+
+
+def main():
+    caps = json.loads(CAPS.read_text(encoding="utf-8")).get("caps", {})
+    keys = sorted((k for k, v in caps.items() if k[:3] in ("us:", "jp:", "hk:") and (v or 0) >= MIN_CAP),
+                  key=lambda k: -caps[k])
+    try:
+        old = json.loads(OUT.read_text(encoding="utf-8")).get("stocks", {})
+    except (OSError, ValueError):
+        old = {}
+    now = datetime.now(timezone.utc)
+    # 오래 안 받은 것부터 — 한 번에 다 못 돌면 다음 실행이 이어 받는다
+    keys.sort(key=lambda k: (old.get(k) or {}).get("ts", ""))
+    print(f"대상 {len(keys):,}종목(시총 {MIN_CAP:g}십억 달러 이상) · {SECS}초", flush=True)
+    boot()
+    t0, asked, got, none, err = time.time(), 0, 0, 0, 0
+    out = dict(old)
+    for k in keys:
+        if time.time() - t0 > SECS:
+            break
+        sym = ysym(k)
+        if not sym:
+            continue
+        asked += 1
+        try:
+            r = fetch(sym)
+        except Exception as e:                       # noqa: BLE001 — 한 종목 실패로 멈추지 않는다
+            err += 1
+            if err <= 5:
+                print(f"  {k} {sym}: {str(e)[:100]}", file=sys.stderr, flush=True)
+            if err >= 30 and got == 0:
+                break
+            time.sleep(PAUSE * 4)
+            continue
+        if r:
+            cur, q = r
+            out[k] = {"cur": cur, "src": "yahoo", "ts": now.strftime("%Y-%m-%dT%H:%M"), "q": q}
+            got += 1
+        else:
+            none += 1
+            out.pop(k, None)                         # 추정이 사라졌으면 옛 값도 버린다
+        time.sleep(PAUSE)
+    print(f"물음 {asked:,} · 받음 {got:,} · 추정 없음 {none:,} · 오류 {err:,} · {time.time() - t0:.0f}초", flush=True)
+    if asked >= 50 and got == 0:
+        print("::error::하나도 못 받았다 — 야후가 막았거나 응답 형식이 바뀌었다. 파일을 안 쓴다.", flush=True)
+        sys.exit(1)
+    cut = (now - timedelta(days=KEEP_DAYS)).strftime("%Y-%m-%d")
+    out = {k: v for k, v in out.items() if (v.get("ts") or "") >= cut}
+    OUT.write_text(json.dumps({"asof": now.strftime("%Y-%m-%d %H:%M UTC"),
+                               "note": "다음 분기 매출 애널리스트 평균(야후 earningsTrend 0q·+1q). build.py attach_nq 가 가이던스 없는 회사에 「컨센」으로 붙인다.",
+                               "stocks": out}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"→ {OUT.name} {len(out):,}종목", flush=True)
+
+
+if __name__ == "__main__":
+    main()

@@ -1511,22 +1511,31 @@ def attach_nq():
     # ── 회사 가이던스가 없으면 애널리스트 컨센서스(회원님 12/11: "컨센·가이던스·추정치 채워, 시총 상위부터") ──
     # data/nq_cons.json = {"asof", "stocks": {key: {end, rev, op?, n?, cur, src}}}. 야후(미·일·홍)·FnGuide(한국) 분기 추정 평균.
     # 다음 분기(우리 최신 분기 바로 뒤)·같은 통화·직전 분기의 0.6~1.7배일 때만. 화면 막대 위에 「컨센」이라고 적는다.
-    try:
-        cons = json.loads((HERE / "data" / "nq_cons.json").read_text(encoding="utf-8")).get("stocks", {})
-    except (OSError, ValueError):
-        cons = {}
+    # 자동 수집(data/nq_cons_auto.json — cons.yml, 야후 0q·+1q)을 먼저, 없으면 손으로 모은 스냅샷(data/nq_cons.json — 한국 FnGuide 포함).
+    def _load(name):
+        try:
+            return json.loads((HERE / "data" / name).read_text(encoding="utf-8")).get("stocks", {})
+        except (OSError, ValueError):
+            return {}
+    cands = {}
+    for name in ("nq_cons.json", "nq_cons_auto.json"):          # 뒤엣것(자동)이 앞에 선다
+        for key, c in _load(name).items():
+            qs = c.get("q") or [c]
+            cands[key] = [dict(x, cur=c.get("cur"), src=c.get("src")) for x in qs] + cands.get(key, [])
     n["cons"] = 0
-    for key, c in cons.items():
+    for key, cs in cands.items():
         f = FIN_PK.get(key)
-        if not f or f.get("nq") or f.get("freq") != "Q" or not c.get("rev") or not c.get("end"):
+        if not f or f.get("nq") or f.get("freq") != "Q":
             continue
         pts = f.get("points") or []
         if not pts or not pts[-1][1] or pts[-1][1] <= 0:
             continue
         li = per_index(pts[-1][0])
-        if li is None or q_label(c["end"]) != per_name(li + 1, "Q"):
+        if li is None:
             continue
-        if (c.get("cur") or "") != (f.get("cur") or "USD") or not 0.6 <= c["rev"] / pts[-1][1] <= 1.7:
+        c = next((x for x in cs if x.get("rev") and x.get("end") and q_label(x["end"]) == per_name(li + 1, "Q")
+                  and (x.get("cur") or "") == (f.get("cur") or "USD") and 0.6 <= x["rev"] / pts[-1][1] <= 1.7), None)
+        if not c:
             continue
         f["nq"] = [per_name(li + 1, "Q"), int(round(c["rev"])), "cons"]
         if c.get("op") is not None and -0.5 <= c["op"] / c["rev"] <= 0.95:   # SK하이닉스 81% 같은 실제 고마진이 있다
