@@ -86,6 +86,16 @@ PROMPT = """아래는 일본 상장사 「{name}」({code})의 {q} 실적 결산
 {text}
 """
 
+# 질의응답 자료를 못 찾은 회사 — TDnet 결산설명 자료(슬라이드)만으로 정리한다(12/12 회원님 "일본 회사 컨콜이나
+# 실적발표 자료로 마저 채워 — AI·소비재 위주로 전부"). 질문이 없으니 qa 는 비워도 되고, 핵심·발언·톤만 받는다.
+PROMPT_P = PROMPT.replace("뒤는 질의응답 원문이다.", "질의응답 원문은 없다(회사가 공개하지 않았다).").replace(
+    "- qa 는 중요한 것부터 최대 10개. 인사·절차 문답은 뺀다.",
+    "- 질의응답 원문이 없으니 qa 는 빈 목록 [] 으로 둔다. 문답을 지어내지 않는다. quotes 는 자료에 적힌 회사 문장을 옮기고 n 은 0, who 는 빈 글자.").replace(
+    "- 원문이 질의응답이 아니면 {{\"none\": true}} 만 답한다.",
+    "- 자료가 결산설명 자료가 아니면 {{\"none\": true}} 만 답한다.")
+PRES_SECT = {"電気機器", "精密機器", "情報通信", "通信", "小売業", "食品", "繊維", "その他製造", "サービス"}   # AI·전자·인터넷 + 소비재
+PRES_DAYS = int(os.environ.get("QA_PRES_DAYS", "120"))   # 이보다 오래된 설명자료는 안 본다(최신 분기만)
+
 NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
 
 
@@ -119,7 +129,7 @@ def parse(ans):
         return None
 
 
-def clean(j, src_norm):
+def clean(j, src_norm, need_qa=True):
     """AI 답을 거른다 — 모양이 틀리거나 원문에 없는 숫자가 든 줄은 버린다."""
     if not isinstance(j, dict) or j.get("none"):
         return None, "질의응답 아님"
@@ -192,7 +202,10 @@ def clean(j, src_norm):
     shift = s(j.get("shift"), 200)
     if shift and not nums_ok(shift, src_norm):
         shift = ""
-    if len(qa) < 2:
+    if not need_qa:
+        if len(core) < 2 or not (quotes or tone):
+            return None, f"발표자료 정리가 빈약하다(핵심 {len(core)} · 발언 {len(quotes)})"
+    elif len(qa) < 2:
         return None, f"문답이 너무 적다({len(qa)} · 숫자 탈락 {dropped})"
     return {"core": core, "quotes": quotes, "qa": qa, "tone": tone, "shift": shift, "dropped": dropped,
             "period": s(j.get("period"), 40)}, ""
@@ -260,6 +273,33 @@ def pres_text(code, q, day=""):
 
 
 
+def latest_pres(code):
+    """그 회사의 가장 새 TDnet 결산설명 자료 → (분기, 파일, 제목, 날짜). 제목에서 분기를 못 읽으면 None
+    (분기를 지어 붙이지 않는다)."""
+    import scrape_qa_jp as S
+    try:
+        if code not in _TD:
+            raw = S.mi.get_bytes(f"https://webapi.yanoshin.jp/webapi/tdnet/list/{code}.json?limit=300", timeout=30)
+            _TD[code] = (json.loads(raw.decode("utf-8", "replace")) if raw else {}).get("items") or []
+    except Exception:                                       # noqa: BLE001
+        _TD[code] = []
+    best = None
+    for it in _TD[code]:
+        it = it.get("Tdnet", it)
+        du, ti, pd_ = it.get("document_url") or "", it.get("title") or "", (it.get("pubdate") or "")[:10]
+        if not du.lower().endswith(".pdf") or not re.search(r"決算説明|説明会資料|説明資料|プレゼンテーション|Presentation", ti, re.I) \
+                or re.search(r"質疑|Q\s*&\s*A|動画|書き起こし|訂正|英文|English", ti, re.I):
+            continue
+        try:
+            if (date.today() - date.fromisoformat(pd_)).days > PRES_DAYS:
+                continue
+        except ValueError:
+            continue
+        q = period_q(ti, FYM.get(code, 3))
+        if q and (best is None or pd_ > best[3]):
+            best = (q, du.rsplit("/", 1)[-1], ti, pd_)
+    return best
+
 def _cap(code, _c={}):
     """시총(달러 bn) — 정리 차례용. 모르면 0."""
     if not _c:
@@ -324,13 +364,41 @@ def main():
         jobs.setdefault(it[1], []).append(it)
     jobs = sorted((sorted(v, reverse=True) for v in jobs.values()), key=lambda v: (v[-1][0], -_cap(v[-1][1]), v[-1][1]))   # 같은 분기면 시총 큰 회사부터(12/12 — 전체로 넓혀서)
     print(f"질의응답 정리 대상 {len(todo)}건 · {len(jobs)}곳")
-    if todo:
+    # 질의응답 자료가 없는 AI·소비재 회사 — 결산설명 자료만으로(12/12). 우선 회사·시총 큰 순.
+    pres_jobs = []
+    if os.environ.get("QA_PRES", "1") != "0" and not only:
+        import markets
+        from scrape_qa_jp import PRIORITY
+        qa_codes = {it[1] for it in todo} | set((src.get("docs") or {}).keys())
+        sects = {}
+        try:
+            for r in json.loads((HERE / "data" / "earnings.json").read_text(encoding="utf-8"))["rows"]:
+                sects[r["code"]] = r.get("sector") or ""
+        except (OSError, ValueError, KeyError):
+            pass
+        chk = led.setdefault("pchk", {})
+        today = date.today().isoformat()
+        for c, sec in sects.items():
+            if c in qa_codes or not (sec in PRES_SECT or c in PRIORITY):
+                continue
+            if markets.excluded("jp", names.get(c, ""), sec, key="jp:" + c):
+                continue
+            last = chk.get(c) or ""
+            try:
+                if last and (date.today() - date.fromisoformat(last)).days < 5:   # 새 자료 없으면 5일에 한 번만 다시 본다
+                    continue
+            except ValueError:
+                pass
+            pres_jobs.append(c)
+        pres_jobs.sort(key=lambda c: (-_cap(c), c))
+        print(f"발표자료로 정리할 후보 {len(pres_jobs)}곳(AI·소비재, 질의응답 자료 없음)")
+    if todo or pres_jobs:
         # 엔진을 일꾼 셋이 동시에 바꾸면 한 번 실패에 엔진 셋이 다 '써 봤다'로 찍혀 멈춘다(12/11 떠보기). 먼저 혼자 한 번 묻는다.
         try:
             ai_seg.claude("OK 라고만 답하라.")
         except ai_seg.Limited as e:
             print(f"  ! 쓸 수 있는 AI 가 없다 — 멈춘다: {e}"[:300])
-            todo, jobs = [], []
+            todo, jobs, pres_jobs = [], [], []
         except Exception as e:                              # noqa: BLE001
             print(f"  ! 시험 질문 실패 {e!r}"[:200])
     lock = threading.Lock()
@@ -413,13 +481,80 @@ def main():
             cnt["ok"] += 1
         print(f"  ✓ {code} {q} 발표 {len(pres):,}자 · 문답 {len(got['qa'])} · 톤 {len(got['tone'])} · 숫자 탈락 {got['dropped']}")
 
+    def one_pres(code):
+        with lock:
+            if cnt["stop"] or time.time() - t0 > SECS or cnt["calls"] >= MAX_CALLS:
+                return
+        got_p = latest_pres(code)
+        with lock:
+            led["pchk"][code] = date.today().isoformat()
+        if not got_p:
+            return
+        q, fn, title, pd_ = got_p
+        key = f"{code}|P|{fn}"
+        path = DIR / f"jp_{code}.json"
+        try:
+            cur = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            cur = {"code": code, "events": []}
+        if key in led["asked"] or (led["fail"].get(key) or 0) >= 2 or any(e["q"] == q for e in cur["events"]):
+            return
+        url = f"https://www2.jpx.co.jp/disc/{code}0/{fn}"
+        try:
+            t = doc_text({"url": url, "kind": "pdf"}, pages=50)
+        except Exception:                                   # noqa: BLE001
+            t = ""
+        t = re.sub(r"\n\s*\n+", "\n", re.sub(r"[ \t\u3000]+", " ", t or "")).strip()[:PRES_CHARS]
+        if len(t) < 800:                                    # 그림뿐인 슬라이드 — 글이 없으면 묻지 않는다
+            with lock:
+                led["fail"][key] = (led["fail"].get(key) or 0) + 1
+            return
+        with lock:
+            if cnt["calls"] >= MAX_CALLS:
+                return
+            cnt["calls"] += 1
+        prompt = PROMPT_P.format(name=names.get(code, code), code=code, q=q, prior=prior_text(cur["events"], q), pres=t, text="(없음)")
+        try:
+            ans = ai_seg.claude(prompt)
+        except ai_seg.Limited as e:
+            print(f"  ! 한도·과부하 — 여기서 멈춘다: {e}"[:300])
+            with lock:
+                cnt["stop"] = True
+                led["limited"] = datetime.now(timezone.utc).isoformat(timespec="minutes")
+            return
+        except Exception as e:                              # noqa: BLE001
+            print(f"  ! {code} {q} {e!r}"[:200])
+            with lock:
+                led["fail"][key] = (led["fail"].get(key) or 0) + 1
+            return
+        got, why = clean(parse(ans), _norm(t), need_qa=False)
+        with lock:
+            led["asked"][key] = datetime.now(timezone.utc).isoformat(timespec="minutes")
+            if not got:
+                print(f"  {code} {q}: 탈락(발표자료) — {why}")
+                return
+            try:
+                cur = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                cur = {"code": code, "events": []}
+            ev = {"q": q, "date": pd_, "src": [url], "title": title[:80], "srcnote": "결산 설명자료로 정리(질의응답 없음)",
+                  **{k: v for k, v in got.items() if k not in ("dropped", "period")}}
+            cur["events"] = sorted([e for e in cur["events"] if e["q"] != q] + [ev], key=lambda e: qkey(e["q"]), reverse=True)
+            cur["name"] = names.get(code, cur.get("name", ""))
+            cur["v"] = VER
+            path.write_text(json.dumps(cur, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+            cnt["ok"] += 1
+        print(f"  ✓ {code} {q} 발표자료만 {len(t):,}자 · 핵심 {len(got['core'])} · 발언 {len(got['quotes'])} · 톤 {len(got['tone'])}")
+
     def company(items):
         for it in items:
             one(it)
 
     with ThreadPoolExecutor(WORKERS) as ex:
         list(ex.map(company, jobs))
-    more = not cnt["stop"] and (cnt["calls"] >= MAX_CALLS or time.time() - t0 > SECS)
+        list(ex.map(one_pres, pres_jobs))
+    left = [c for c in pres_jobs if led.get("pchk", {}).get(c) != date.today().isoformat()]
+    more = not cnt["stop"] and (cnt["calls"] >= MAX_CALLS or time.time() - t0 > SECS or bool(left and cnt["calls"]))
     try:
         Path(os.environ.get("GITHUB_OUTPUT", "/dev/null")).open("a").write(f"more={1 if more else 0}\n")
     except OSError:

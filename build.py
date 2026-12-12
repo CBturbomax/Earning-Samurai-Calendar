@@ -9990,8 +9990,8 @@ function ccHtml(k, j) {
     h += '<div class="ccevp" data-ev="' + e.q + '"' + (i ? ' hidden' : '') + '>' +
       '<div class="finhead">' + e.q + ' 실적' + (e.date ? ' · ' + esc(e.date.replace(/-/g, '/')) + ' 설명회' : '') + '</div>' +
       ccQuo(e) + ccCore(e.core) +
-      '<div class="ccchips"><button type="button" class="on" data-f="">전체 ' + (e.qa || []).length + '</button>' +
-      ts.map(t => '<button type="button" data-f="' + esc(t) + '">' + esc(t) + '</button>').join('') + '</div>' +
+      (!(e.qa || []).length ? '' : '<div class="ccchips"><button type="button" class="on" data-f="">전체 ' + (e.qa || []).length + '</button>' +
+      ts.map(t => '<button type="button" data-f="' + esc(t) + '">' + esc(t) + '</button>').join('') + '</div>') +   // 발표자료만으로 정리한 칸은 문답이 없다(12/12)
       (e.qa || []).map((x, n) => '<div class="ccqa" data-t="' + esc(x.t) + '"><div class="qhd"><span class="qn">Q' + (n + 1) + '</span><span class="tp">' + esc(x.t) + '</span></div>' +
         '<div class="turn"><span class="tag q">질문</span><div class="tx">' + ccTx(x.q) + '</div></div>' +
         '<div class="turn"><span class="tag a">답변</span><div class="tx">' + ccAns(x) + '</div></div></div>').join('') +
