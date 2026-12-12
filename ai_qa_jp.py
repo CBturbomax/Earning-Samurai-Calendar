@@ -26,7 +26,7 @@ import threading
 import time
 import unicodedata
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 import ai_seg
@@ -36,7 +36,7 @@ HERE = Path(__file__).resolve().parent
 SRC = HERE / "data" / "qa_jp.json"
 DIR = HERE / "data" / "qa"
 LEDGER = HERE / "data" / "qa_ai_jp.json"
-VER = 6                       # 올리면 정리를 통째로 다시 한다
+VER = 7                       # 올리면 정리를 통째로 다시 한다
 SECS = int(os.environ.get("QA_AI_SECS", "1500"))
 MAX_CALLS = int(os.environ.get("QA_AI_MAX", "60"))
 WORKERS = int(os.environ.get("QA_AI_WORKERS", "6"))
@@ -45,7 +45,7 @@ MAX_CHARS = 36000
 LV = {"g", "n", "w"}
 FYM = {}
 
-PROMPT = """아래는 일본 상장사 「{name}」({code})의 {q} 실적 결산설명회 질의응답 원문이다(일본어 또는 영어).
+PROMPT = """아래는 일본 상장사 「{name}」({code})의 {q} 실적 결산설명회 자료다(일본어 또는 영어). 앞은 회사가 발표한 결산설명 자료(슬라이드 글, 없으면 비어 있다), 뒤는 질의응답 원문이다.
 한국 증권사 애널리스트가 빠르게 읽을 한국어 정리를 JSON 하나로만 답하라. 다른 글은 쓰지 마라.
 
 {{
@@ -67,6 +67,7 @@ PROMPT = """아래는 일본 상장사 「{name}」({code})의 {q} 실적 결산
 - core 는 3~5개. 줄글로 길게 쓰지 않는다. h 는 한눈에 들어오는 짧은 제목(예: "신규 고객 유입 둔화"), s 는 그 까닭이나 회사 태도 한 줄. c: g=좋은 신호, w=주의·나쁜 신호, n=중립.
 - quotes 는 이번 설명회에서 꼭 봐야 할 경영진 발언을 **진짜 중요한 것은 빠짐없이** 담는다(보통 3~5개, 많아야 5개 — 한눈에 봐야 하니 정말 중요한 것만 고르고, 진짜 중요한 게 적으면 적게): 처음 듣는 재밌는 말(주목), 투자 판단에 꼭 필요한 말(필독), 엄중하거나 경고 신호인 말(경고). 중요도가 낮은 말로 채우지 않는다. 중요한 것부터 적는다. 요약하지 말고 원문 발언을 그 말 그대로 **한국어로 번역**한다(일본어·영어 원문을 그대로 두지 않는다), "~다" 체. n 은 그 말이 나온 qa 의 번호(1부터, 발표 부분이면 0). core 와 같은 말을 되풀이하지 않는다.
 - qa 는 중요한 것부터 최대 10개. 인사·절차 문답은 뺀다.
+- core·quotes 는 질의응답만 보지 말고 **발표 자료까지 전체**에서 고른다. 질문이 안 나왔어도 회사가 발표에서 새로 내놓거나 힘준 이야기(새 사업·신제품·AI·주주환원·중기계획·전망 변경 등)는 빠뜨리지 않는다. 발표 자료에서 고른 quotes 는 n 을 0 으로 둔다.
 - core 에는 실적·연간 예상 숫자를 다시 적지 않는다(실적 탭에 이미 있다). 회사가 무엇을 강조·걱정·바꿨는지, 질문이 어디에 몰렸는지를 쓴다.
 - shift 에서 지난 분기를 "제공된 요약"·"앞선 자료" 처럼 부르지 말고 "지난 분기"·"3Q26" 처럼 쓴다.
 - tone 은 투자 판단에 중요한 주제 3~6개. lv: g=자신 있음(낙관·확신), n=중립, w=자신 없음(신중·우려·불확실).
@@ -78,7 +79,10 @@ PROMPT = """아래는 일본 상장사 「{name}」({code})의 {q} 실적 결산
 지난 분기 주제와 톤:
 {prior}
 
-원문:
+결산설명 자료(발표):
+{pres}
+
+질의응답 원문:
 {text}
 """
 
@@ -204,6 +208,45 @@ def prior_text(events, q):
     return "\n".join(lines[:24]) or "(없음)"
 
 
+PRES_CHARS = 16000
+PRES_RE = re.compile(r"決算説明|説明会資料|説明資料|プレゼンテーション|Presentation", re.I)
+_TD = {}
+
+
+def pres_text(code, day):
+    """질의응답 날짜 앞뒤의 TDnet 결산설명 자료(슬라이드) 글 — 질의응답에 안 나온 발표 내용도 핵심에 넣으려고(12/12 회원님
+    "코스트코는 뷰티·AI 얘기도 했는데 Q&A 에 없다고 빠졌다"). 못 찾으면 ''."""
+    import scrape_qa_jp as S
+    try:
+        if code not in _TD:
+            raw = S.mi.get_bytes(f"https://webapi.yanoshin.jp/webapi/tdnet/list/{code}.json?limit=300", timeout=30)
+            _TD[code] = (json.loads(raw.decode("utf-8", "replace")) if raw else {}).get("items") or []
+        d0 = date.fromisoformat(day[:10])
+    except Exception:                                       # noqa: BLE001
+        _TD.setdefault(code, [])
+        return ""
+    best = None
+    for it in _TD[code]:
+        it = it.get("Tdnet", it)
+        du, ti, pd_ = it.get("document_url") or "", it.get("title") or "", (it.get("pubdate") or "")[:10]
+        if not du.lower().endswith(".pdf") or not PRES_RE.search(ti) or re.search(r"質疑|Q\s*&\s*A|動画|書き起こし", ti):
+            continue
+        try:
+            gap = (d0 - date.fromisoformat(pd_)).days
+        except ValueError:
+            continue
+        if -3 <= gap <= 45 and (best is None or abs(gap) < best[0]):
+            best = (abs(gap), du.rsplit("/", 1)[-1])
+    if not best:
+        return ""
+    try:
+        t = doc_text({"url": f"https://www2.jpx.co.jp/disc/{code}0/{best[1]}", "kind": "pdf"}, pages=50)
+    except Exception:                                       # noqa: BLE001
+        return ""
+    t = re.sub(r"[ \t\u3000]+", " ", t)
+    return re.sub(r"\n\s*\n+", "\n", t).strip()[:PRES_CHARS]
+
+
 def main():
     only = [a for a in sys.argv[1:] if re.fullmatch(r"[0-9A-Z]{4}", a)]
     if ai_seg.ENGINE == "codex":
@@ -288,7 +331,8 @@ def main():
             except (OSError, ValueError):
                 cur = {"code": code, "events": []}
             cnt["calls"] += 1
-        prompt = PROMPT.format(name=names.get(code, code), code=code, q=q, prior=prior_text(cur["events"], q), text=text)
+        pres = pres_text(code, max(d.get("date") or "" for d in ds))
+        prompt = PROMPT.format(name=names.get(code, code), code=code, q=q, prior=prior_text(cur["events"], q), pres=pres or "(없음)", text=text)
         try:
             ans = ai_seg.claude(prompt)
         except ai_seg.Limited as e:
@@ -302,7 +346,7 @@ def main():
             with lock:
                 led["fail"][key] = (led["fail"].get(key) or 0) + 1
             return
-        got, why = clean(parse(ans), _norm(text))
+        got, why = clean(parse(ans), _norm(pres + "\n" + text))
         if only:
             print(f"  [{code} {q}] 원문 {len(text):,}자 · 답 {len(ans):,}자")
             print(ans[:3000])
@@ -330,7 +374,7 @@ def main():
             cur["v"] = VER
             path.write_text(json.dumps(cur, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
             cnt["ok"] += 1
-        print(f"  ✓ {code} {q} 문답 {len(got['qa'])} · 톤 {len(got['tone'])} · 숫자 탈락 {got['dropped']}")
+        print(f"  ✓ {code} {q} 발표 {len(pres):,}자 · 문답 {len(got['qa'])} · 톤 {len(got['tone'])} · 숫자 탈락 {got['dropped']}")
 
     def company(items):
         for it in items:
