@@ -159,6 +159,32 @@ def _cap(code, _c={}):
     v = _c.get("us:" + code)
     return v if isinstance(v, (int, float)) else 0
 
+# 12/12 회원님 "미국은 소비재·B2C·인터넷 플랫폼(로블록스·에어비앤비·스포티파이·앱러빈·유니티) 시총 5조 원 이상부터 다"
+# — 이 회사들을 먼저 정리한다. 나스닥 분류의 '경기소비재'에는 B2B(결제망·지수·포장재·기계)도 섞여 있어 업종으로 거른다.
+NET = set("""GOOGL GOOG META AAPL AMZN RBLX APP U PINS SNAP RDDT MTCH DUOL EA TTWO ROKU ETSY EBAY CHWY PDD BABA JD SE MELI
+CPNG SHOP DKNG PYPL XYZ HOOD Z ZG CVNA YELP TRIP EXPE BKNG LYFT GRAB NU SPOT NFLX UBER DASH ABNB TCOM BIDU NTES TME BILI
+WB FUTU SOFI AFRM CART TOST BMBL IAC GDDY WIX SONY CLX""".split())
+B2B = ("Business Services", "Professional Services", "Containers/Packaging", "Industrial Machinery", "Paints/Coatings",
+       "Specialty Chemicals", "Miscellaneous manufactur", "Air Freight", "Farming", "Advertising", "Electrical Products",
+       "Trucking", "Office Equipment", "Building Products", "Metal Fabrications", "Industrial Specialties", "Engineering")
+MIN_CAP = 3.5                     # 십억 달러 — 5조 원쯤
+
+
+def consumer(code, _c={}):
+    if not _c:
+        try:
+            x = json.loads((Path(__file__).resolve().parent / "data" / "caps.json").read_text(encoding="utf-8"))
+            sec, ind = x.get("sectors", {}), x.get("industries", {})
+            for k, v in sec.items():
+                if k.startswith("us:") and v in ("Consumer Discretionary", "Consumer Staples") \
+                        and not any(b in (ind.get(k) or "") for b in B2B):
+                    _c[k[3:]] = 1
+        except (OSError, ValueError):
+            pass
+        _c["_"] = 1
+    return (code in NET or code in _c) and _cap(code) >= MIN_CAP
+
+
 def main():
     only = [a for a in sys.argv[1:] if re.fullmatch(r"[A-Z][A-Z0-9.\-]{0,6}", a)]
     if not shutil.which("codex") and ai_seg.ENGINE == "codex":
@@ -187,7 +213,7 @@ def main():
     jobs = {}
     for it in todo:
         jobs.setdefault(it[1], []).append(it)
-    jobs = sorted((sorted(v, key=lambda x: x[0], reverse=True) for v in jobs.values()), key=lambda v: (v[-1][0], -_cap(v[-1][1]), v[-1][1]))   # 같은 분기면 시총 큰 회사부터(12/12 — 전체로 넓혀서)
+    jobs = sorted((sorted(v, key=lambda x: x[0], reverse=True) for v in jobs.values()), key=lambda v: (not consumer(v[-1][1]), v[-1][0], -_cap(v[-1][1]), v[-1][1]))   # 소비재·B2C·인터넷(5조 원↑) 먼저, 같은 분기면 시총 큰 회사부터(12/12)
     print(f"미국 컨콜 정리 대상 {len(todo)}건 · {len(jobs)}곳 · 엔진 {ai_seg.ENGINE} {os.environ.get('CODEX_MODEL', '')}")
     if todo:
         try:
