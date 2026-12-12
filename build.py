@@ -6982,7 +6982,11 @@ def build():
             if (b_[0] - a_[0]) * 4 + (b_[1] - a_[1]) > 8:      # _lab_key 는 반기도 분기 단위(1H=2·2H=4)
                 del G_[k_]
                 stale_[i_] += 1
-    print(f"  두 해 넘게 멈춘 그림 뺌: 사업부 {stale_[0]:,} · 지역 {stale_[1]:,}")
+            # 최근 네 분기가 모두 **줄 하나**뿐인 그림 — 쪼갠 게 아니다(퀀타 서비스: 매출의 18% 짜리 줄 하나, GSK 29%). 회원님 12/12 "수상한 회사들".
+            elif all(sum(x_ is not None for x_ in r_[1:]) <= 1 for r_ in gp_[-4:]):
+                del G_[k_]
+                stale_[i_] += 1
+    print(f"  두 해 넘게 멈춘 그림·줄 하나뿐인 그림 뺌: 사업부 {stale_[0]:,} · 지역 {stale_[1]:,}")
     print(f"  사업부 칸이 지역 숫자와 똑같아 뺌: 사업부 그림 통째로 {seg_geo_dup[0]:,}곳 · 지역 칸만 {seg_geo_dup[1]:,}곳")
     if SEG:
         note = f"  사업부별 매출 {len(seg):,}종목"
