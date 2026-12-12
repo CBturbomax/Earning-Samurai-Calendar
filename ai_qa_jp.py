@@ -30,7 +30,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 import ai_seg
-from scrape_qa_jp import doc_text, in_shard, period_q, qkey
+from scrape_qa_jp import B2C, B2C_ONLY, doc_text, in_shard, period_q, qkey
 
 HERE = Path(__file__).resolve().parent
 SRC = HERE / "data" / "qa_jp.json"
@@ -342,7 +342,7 @@ def main():
         pass
     todo, irp = [], {}
     for code, docs in (src.get("docs") or {}).items():
-        if (only and code not in only) or not in_shard(code):
+        if (only and code not in only) or not in_shard(code) or (B2C_ONLY and code not in B2C):
             continue
         by_q = {}
         for d in docs:
@@ -379,8 +379,11 @@ def main():
             pass
         chk = led.setdefault("pchk", {})
         today = date.today().isoformat()
+        if B2C_ONLY:
+            for c in B2C:
+                sects.setdefault(c, "")
         for c, sec in sects.items():
-            if c in qa_codes or not in_shard(c) or not (sec in PRES_SECT or c in PRIORITY):
+            if c in qa_codes or not in_shard(c) or not ((c in B2C) if B2C_ONLY else (sec in PRES_SECT or c in PRIORITY)):
                 continue
             if markets.excluded("jp", names.get(c, ""), sec, key="jp:" + c):
                 continue

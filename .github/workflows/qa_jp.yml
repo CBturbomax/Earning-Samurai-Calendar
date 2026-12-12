@@ -47,6 +47,7 @@ jobs:
       TOK2: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN_2 }}
       AI_ENGINE: codex
       QA_SHARD: ${{ matrix.shard }}/12
+      QA_B2C: '1'                    # 12/12 회원님 "일단 소비재·B2C·인터넷 플랫폼, 시총 1조 원 이상만" — 목록은 scrape_qa_jp.B2C
       QA_WORKERS: '10'
       CODEX_MODEL: gpt-6.3-astra     # 12/12 회원님 "GPT 요금 써서 아스트라 6.3 으로 빠르게 다 채워"
       CODEX_EFFORT: low
