@@ -41,6 +41,18 @@ VER = 1
 QA_N = int(os.environ.get("QA_N", "100000"))   # 12/12 회원님 "시총 작은 회사까지 다" — 전체(시총 큰 순으로 차례가 온다)
 # 시총 200 다음 차례로 먼저 보는 회사 — 소비재·게임·시계·인터넷·AI/반도체 핵심(12/12 회원님 "반다이남코·시계회사·리크루트 같은 데 다").
 # 은행·리츠 거르기는 그대로 탄다. 실적 일정(earnings.json)에 없는 코드는 그냥 지나간다.
+SHARD = os.environ.get("QA_SHARD", "")             # "3/12" — 열둘이 나눠 돈다(12/12 회원님 "에이전트 스웜으로 개빠르게")
+
+
+def in_shard(code):
+    """이 일꾼 몫인가. 회사 코드로 나눠서 여러 일꾼이 같은 회사를 겹쳐 보지 않는다."""
+    if not SHARD:
+        return True
+    i, n = (int(x) for x in SHARD.split("/"))
+    import zlib
+    return zlib.crc32(code.encode()) % n == i
+
+
 PRIORITY = """
 7832 7974 9684 9697 9766 6460 3659 3635 3765 7867 9468 4816 9602 8136 5032 5253 9418 2121 2432 4751
 8050 7762 6952 2780
@@ -470,6 +482,7 @@ def main():
     codes, names, ann, fym = targets(today)
     if only:
         codes = only
+    codes = [c for c in codes if in_shard(c)]
     try:
         mon = json.load(open(MON_IR, encoding="utf-8")).get("homes") or {}
     except (OSError, ValueError):

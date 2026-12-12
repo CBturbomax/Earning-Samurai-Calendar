@@ -30,7 +30,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 import ai_seg
-from scrape_qa_jp import doc_text, period_q, qkey
+from scrape_qa_jp import doc_text, in_shard, period_q, qkey
 
 HERE = Path(__file__).resolve().parent
 SRC = HERE / "data" / "qa_jp.json"
@@ -94,7 +94,7 @@ PROMPT_P = PROMPT.replace("뒤는 질의응답 원문이다.", "질의응답 원
     "- 원문이 질의응답이 아니면 {{\"none\": true}} 만 답한다.",
     "- 자료가 결산설명 자료가 아니면 {{\"none\": true}} 만 답한다.")
 PRES_SECT = {"電気機器", "精密機器", "情報通信", "通信", "小売業", "食品", "繊維", "その他製造", "サービス"}   # AI·전자·인터넷 + 소비재
-PRES_DAYS = int(os.environ.get("QA_PRES_DAYS", "120"))   # 이보다 오래된 설명자료는 안 본다(최신 분기만)
+PRES_DAYS = int(os.environ.get("QA_PRES_DAYS", "430"))   # 4분기 + 여유
 
 NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
 
@@ -274,8 +274,8 @@ def pres_text(code, q, day=""):
 
 
 def latest_pres(code):
-    """그 회사의 가장 새 TDnet 결산설명 자료 → (분기, 파일, 제목, 날짜). 제목에서 분기를 못 읽으면 None
-    (분기를 지어 붙이지 않는다)."""
+    """그 회사의 최근 TDnet 결산설명 자료들 → [(분기, 파일, 제목, 날짜)] 최신 BACK 분기(12/12 회원님 "회사당 4분기 —
+    톤 변화를 보게"). 제목에서 분기를 못 읽은 자료는 버린다(분기를 지어 붙이지 않는다)."""
     import scrape_qa_jp as S
     try:
         if code not in _TD:
@@ -283,7 +283,7 @@ def latest_pres(code):
             _TD[code] = (json.loads(raw.decode("utf-8", "replace")) if raw else {}).get("items") or []
     except Exception:                                       # noqa: BLE001
         _TD[code] = []
-    best = None
+    best = {}
     for it in _TD[code]:
         it = it.get("Tdnet", it)
         du, ti, pd_ = it.get("document_url") or "", it.get("title") or "", (it.get("pubdate") or "")[:10]
@@ -296,9 +296,10 @@ def latest_pres(code):
         except ValueError:
             continue
         q = period_q(ti, FYM.get(code, 3))
-        if q and (best is None or pd_ > best[3]):
-            best = (q, du.rsplit("/", 1)[-1], ti, pd_)
-    return best
+        if q and (q not in best or pd_ > best[q][3]):
+            best[q] = (q, du.rsplit("/", 1)[-1], ti, pd_)
+    # 분기마다 가장 새 자료 하나, 최신 BACK 분기 — 오래된 분기부터(앞 분기 주제 이름을 다음 분기가 이어 쓰게)
+    return sorted(sorted(best.values(), key=lambda x: qkey(x[0]), reverse=True)[:BACK], key=lambda x: qkey(x[0]))
 
 def _cap(code, _c={}):
     """시총(달러 bn) — 정리 차례용. 모르면 0."""
@@ -341,7 +342,7 @@ def main():
         pass
     todo, irp = [], {}
     for code, docs in (src.get("docs") or {}).items():
-        if only and code not in only:
+        if (only and code not in only) or not in_shard(code):
             continue
         by_q = {}
         for d in docs:
@@ -379,7 +380,7 @@ def main():
         chk = led.setdefault("pchk", {})
         today = date.today().isoformat()
         for c, sec in sects.items():
-            if c in qa_codes or not (sec in PRES_SECT or c in PRIORITY):
+            if c in qa_codes or not in_shard(c) or not (sec in PRES_SECT or c in PRIORITY):
                 continue
             if markets.excluded("jp", names.get(c, ""), sec, key="jp:" + c):
                 continue
@@ -485,12 +486,16 @@ def main():
         with lock:
             if cnt["stop"] or time.time() - t0 > SECS or cnt["calls"] >= MAX_CALLS:
                 return
-        got_p = latest_pres(code)
+        for got_p in latest_pres(code):
+            one_pres_q(code, *got_p)
+        with lock:                                          # 시간·횟수에 걸려 덜 했으면 다음 실행이 이어서
+            if not (cnt["stop"] or time.time() - t0 > SECS or cnt["calls"] >= MAX_CALLS):
+                led["pchk"][code] = date.today().isoformat()
+
+    def one_pres_q(code, q, fn, title, pd_):
         with lock:
-            led["pchk"][code] = date.today().isoformat()
-        if not got_p:
-            return
-        q, fn, title, pd_ = got_p
+            if cnt["stop"] or time.time() - t0 > SECS or cnt["calls"] >= MAX_CALLS:
+                return
         key = f"{code}|P|{fn}"
         path = DIR / f"jp_{code}.json"
         try:
