@@ -7869,12 +7869,29 @@ td.dim { color:var(--mute); font-size:18px; }
 .cctone thead th .q { display:block; font-size:22px; } .cctone thead th .d { display:block; font-size:16px; font-weight:700; }
 .cctone thead th .now { display:inline-block; margin-left:6px; padding:0 7px; border-radius:4px; background:#FFCB05; color:#0f1419; font-size:15px; vertical-align:3px; }
 .cctone th.rn { width:150px; vertical-align:middle; }
-.cctone td { background:#141c24; border:1px solid var(--line); border-radius:8px; padding:10px 12px; font-size:17px; font-weight:700; color:#fff; line-height:1.45; vertical-align:top; }
-.cctone td.lk { cursor:pointer; } .cctone td.lk:hover { outline:2px solid #FFCB05; }
-.cctone .tg { background:#5B9BD5; border-color:#5B9BD5; }
-.cctone .tn { background:#35597a; border-color:#35597a; }
-.cctone .tw { background:#1d2c3a; border-color:#1d2c3a; }
-.cctone td.tx { background:transparent; border-color:transparent; color:#8fa0ad; }
+.cctone td { background:#141c24; border:1px solid var(--line); border-radius:8px; padding:9px 6px; font-size:17px; font-weight:800; color:#fff; line-height:1.3; text-align:center; vertical-align:middle; white-space:nowrap; overflow:hidden; text-overflow:clip; }
+.cctone tbody tr { cursor:pointer; }
+.cctone tbody tr:hover th.rn { color:#FFCB05; }
+.cctone tbody tr.on th.rn { color:#0f1419; background:#FFCB05; border-radius:6px; }
+.cctl { background:#131a21; border:1px solid var(--line); border-radius:10px; padding:12px 16px; margin:4px 0 14px; }
+.cctl .hd { font-size:20px; font-weight:800; color:#FFCB05; margin-bottom:6px; }
+.cctl .it { display:grid; grid-template-columns:62px 104px 1fr; gap:10px; align-items:start; padding:8px 0; border-top:1px solid var(--line); font-size:18px; line-height:1.6; }
+.cctl .it:first-of-type { border-top:0; }
+.cctl .it .q { font-weight:800; color:#c9d4dc; }
+.cctl .it:first-of-type .q { color:#FFCB05; }
+.cctl .it .lv { font-size:15px; font-weight:800; text-align:center; border-radius:5px; padding:2px 0; color:#fff; }
+.cctl .it .s { font-weight:700; color:#fff; white-space:normal; word-break:keep-all; overflow-wrap:anywhere; }
+.cctl .it.no .lv { color:#8fa0ad; }
+.cctl .it.lk { cursor:pointer; } .cctl .it.lk:hover .s { color:#FFCB05; }
+@media (max-width:600px) {
+  .cctone th.rn { width:84px; font-size:15px; }
+  .cctone td { font-size:12px; padding:8px 2px; }
+  .cctl .it { grid-template-columns:48px 1fr; } .cctl .it .lv { grid-column:2; justify-self:start; padding:2px 8px; } .cctl .it .s { grid-column:1 / -1; }
+}
+.cctone .tg, .cctl .lv.tg { background:#5B9BD5; border-color:#5B9BD5; }
+.cctone .tn, .cctl .lv.tn { background:#35597a; border-color:#35597a; }
+.cctone .tw, .cctl .lv.tw { background:#1d2c3a; border-color:#1d2c3a; }
+.cctone td.tx { background:transparent; border-color:transparent; color:#8fa0ad; font-weight:700; }
 .ccflow, .ccsum { background:#1b232c; border-left:4px solid #FFCB05; border-radius:10px; padding:12px 16px; margin:8px 0 22px; font-size:19px; font-weight:700; line-height:1.65; }
 .ccflow b { color:#FFCB05; }
 .ccsum { margin:0 0 16px; padding:14px 18px; }
@@ -9680,6 +9697,7 @@ function ccQs(last, n) {               // last 를 끝으로 하는 연속 n 분
 }
 /* 문장마다 줄바꿈 · ==핵심 구절== 은 노란 형광(12/12 — 닌텐도 예시 모양) */
 const ccTx = t => esc(t).replace(/==(.+?)==/g, '<mark>$1</mark>').replace(/\n/g, '<br>');
+const CCLV = { g: '자신 있음', n: '중립', w: '자신 없음' };
 function ccHtml(k, j) {
   const evs = (j.events || []).slice().sort((a, b) => qkey(b.q) - qkey(a.q));
   if (!evs.length) return '<p class="dim">정리된 설명회가 없습니다.</p>';
@@ -9703,13 +9721,22 @@ function ccHtml(k, j) {
         const e = byQ[q];
         return '<th><span class="q">' + q + (i === cols.length - 1 && e ? '<span class="now">이번</span>' : '') + '</span><span class="d">' +
           (e && e.date ? esc(e.date.slice(2, 7).replace('-', '/')) + ' 발표' : '') + '</span></th>';
-      }).join('') + '</tr></thead><tbody>' + rows.map(th => '<tr><th class="rn">' + esc(th) + '</th>' + cols.map(q => {
+      }).join('') + '</tr></thead><tbody>' + rows.map((th, ri) => '<tr data-th="' + esc(th) + '"' + (ri ? '' : ' class="on"') + '><th class="rn">' + esc(th) + '</th>' + cols.map(q => {
         const e = byQ[q];
         if (!e) return '<td class="tx">자료 없음</td>';
         const t = (e.tone || []).find(x => x.theme === th);
-        if (!t) return '<td class="tx lk" data-ev="' + q + '">언급 없음</td>';
-        return '<td class="t' + t.lv + ' lk" data-ev="' + q + '" data-th="' + esc(th) + '">' + esc(t.say) + '</td>';
-      }).join('') + '</tr>').join('') + '</tbody></table>';
+        if (!t) return '<td class="tx">언급 없음</td>';
+        return '<td class="t' + t.lv + '">' + CCLV[t.lv] + '</td>';
+      }).join('') + '</tr>').join('') + '</tbody></table>' +
+      // 칸에는 톤만, 문장은 아래에 — 칸에 문장을 넣으니 글씨가 칸 밖으로 넘쳤다(12/12 회원님 "글씨가 튀어나가고")
+      rows.map((th, ri) => '<div class="cctl" data-th="' + esc(th) + '"' + (ri ? ' hidden' : '') + '><div class="hd">' + esc(th) + '</div>' +
+        cols.slice().reverse().map(q => {
+          const e = byQ[q];
+          if (!e) return '';
+          const t = (e.tone || []).find(x => x.theme === th);
+          if (!t) return '<div class="it no"><span class="q">' + q + '</span><span class="lv">언급 없음</span><span class="s"></span></div>';
+          return '<div class="it lk" data-ev="' + q + '" data-th="' + esc(th) + '"><span class="q">' + q + '</span><span class="lv t' + t.lv + '">' + CCLV[t.lv] + '</span><span class="s">' + esc(t.say) + '</span></div>';
+        }).join('') + '</div>').join('');
     if (evs[0].shift) h += '<div class="ccflow"><b>가장 크게 바뀐 것.</b> ' + esc(evs[0].shift) + '</div>';
   }
   h += '<div class="finhead">설명회별 질의응답</div><div class="ccevt">' +
@@ -9731,7 +9758,7 @@ function ccHtml(k, j) {
   return h;
 }
 document.addEventListener('click', ev => {
-  const t = ev.target.closest('#mdTabs button, #mdCC .ccevt button, #mdCC .ccchips button, #mdCC .cctone td.lk');
+  const t = ev.target.closest('#mdTabs button, #mdCC .ccevt button, #mdCC .ccchips button, #mdCC .cctone tbody tr, #mdCC .cctl .lk');
   if (!t) return;
   if (t.closest('#mdTabs')) return ccTab(t.dataset.p);
   const cc = document.getElementById('mdCC');
@@ -9741,6 +9768,11 @@ document.addEventListener('click', ev => {
     return cc.querySelector('.ccevp[data-ev="' + q + '"]');
   };
   if (t.closest('.ccevt')) return void show(t.dataset.ev);
+  if (t.matches('.cctone tbody tr')) {          // 줄(주제)을 누르면 그 주제의 분기별 문장
+    cc.querySelectorAll('.cctone tbody tr').forEach(r => r.classList.toggle('on', r === t));
+    cc.querySelectorAll('.cctl').forEach(d => { d.hidden = d.dataset.th !== t.dataset.th; });
+    return;
+  }
   if (t.closest('.ccchips')) {
     const box = t.closest('.ccchips');
     box.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === t));
