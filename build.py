@@ -2730,6 +2730,85 @@ def _lab_key(lab):
     return (y, q * 2 if lab[1] == "H" else q)
 
 
+# ── 사업부 그림 손질(12/12 회원님 "남은 회사들도 쫙 다 메워봐") ──
+# ① 다른 두 분기 값이 통째로 같으면 하나는 복사된 것(펠로톤 4Q24=4Q25). 매출과 덜 맞는 쪽을 비운다.
+# ② 일본: 같은 사업부가 분기마다 다른 한글로 옮겨져 줄이 쪼개진 것(조명기기↔조명)을 잇는다.
+#    이름이 닮고(포함 관계·글자쌍 60%+) 값이 앞뒤 분기 ±50% 안일 때만. 값만 보고 잇기는 시험에서 틀린 게 많아 뺐다(화장품→피혁).
+import math
+def _seg_fix_dup_rows(g, rev):
+    """서로 다른 두 분기의 값이 (값 둘 이상) 완전히 같으면 하나는 복사된 것. 매출과 덜 맞는 쪽을 비운다."""
+    pts=g["pts"]; n=0
+    sig={}
+    for r in pts:
+        v=tuple(r[1:])
+        if sum(x is not None and x!=0 for x in v)>=2:
+            sig.setdefault(v,[]).append(r)
+    for v,rs in sig.items():
+        if len(rs)<2: continue
+        def err(r):
+            f=rev.get(r[0]); s=sum(x for x in r[1:] if x)
+            return abs(s/f-1) if f else 9
+        rs=sorted(rs,key=err)
+        for r in rs[1:]:
+            for i in range(1,len(r)): r[i]=None
+            n+=1
+    g["pts"]=[r for r in pts if any(x is not None for x in r[1:])]
+    return n
+def _seg_merge_split_cols(g):
+    """같은 사업부가 분기마다 다른 이름으로 옮겨져 줄이 쪼개진 것을 잇는다.
+    B(값 적은 줄)와 A 가 한 분기도 함께 값이 없고, B 의 분기가 A 의 처음~끝 사이에 끼어 있으며,
+    B 값이 A 의 앞뒤 분기 값과 ±50% 안일 때만."""
+    names=g["names"]; pts=g["pts"]; merged=[]
+    col=lambda i:[r[i+1] for r in pts]
+    changed=True
+    while changed:
+        changed=False
+        cnt=[sum(x is not None for x in col(i)) for i in range(len(names))]
+        for b in sorted(range(len(names)),key=lambda i:cnt[i]):
+            if cnt[b]==0: continue
+            B=col(b); bq=[j for j,x in enumerate(B) if x is not None]
+            best=None
+            for a in range(len(names)):
+                if a==b or cnt[a]<cnt[b]: continue
+                A=col(a); aq=[j for j,x in enumerate(A) if x is not None]
+                if not aq or set(aq)&set(bq): continue
+                if not any(aq[0]<j<aq[-1] for j in bq): continue
+                errs=[]
+                for j in bq:
+                    nb=[A[k] for k in (j-1,j+1) if 0<=k<len(A) and A[k] is not None]
+                    if not nb: continue
+                    m=sum(nb)/len(nb)
+                    if not m or not B[j] or (m>0)!=(B[j]>0): errs.append(9); continue
+                    errs.append(abs(math.log(B[j]/m)))
+                if not errs: continue
+                e=sorted(errs)[len(errs)//2]
+                lim=math.log(1.5) if similar(names[a],names[b]) else -1
+                if max(errs)<lim and (best is None or e<best[0]): best=(e,a)
+            if best:
+                a=best[1]
+                for r in pts:
+                    if r[b+1] is not None: r[a+1]=r[b+1]
+                merged.append((names[b],names[a]))
+                for r in pts: del r[b+1]
+                del names[b]
+                changed=True; break
+    return merged
+
+import re as _re
+def _norm(x):
+    return _re.sub(r"[\s·&()（）㈜\-/]|사업부문|사업부|사업|부문|및|등", "", x)
+def similar(x,y):
+    x,y=_norm(x),_norm(y)
+    if not x or not y or x == "기타" or y == "기타": return False
+    if x in y or y in x: return True
+    bx={x[i:i+2] for i in range(len(x)-1)} or {x}; by={y[i:i+2] for i in range(len(y)-1)} or {y}
+    return dice(x,y)>=0.6
+
+def dice(x,y):
+    bx={x[i:i+2] for i in range(len(x)-1)} or {x}; by={y[i:i+2] for i in range(len(y)-1)} or {y}
+    return 2*len(bx&by)/(len(bx)+len(by))
+
+
 def _read_stocks(name):
     p = HERE / "data" / name
     if not p.exists():
@@ -6968,6 +7047,20 @@ def build():
             for nm_, val_ in cells_.items():
                 if nm_ in g_["names"]:
                     row_[g_["names"].index(nm_) + 1] = val_
+    fixd_ = [0, 0]
+    for G_ in (seg, geo_out):
+        for k_, g_ in G_.items():
+            rev_ = {p_[0]: p_[1] for p_ in ((FIN_PK.get(k_) or {}).get("points") or [])}
+            if _seg_fix_dup_rows(g_, rev_):
+                fixd_[0] += 1
+            if k_.startswith("jp:") and _seg_merge_split_cols(g_):
+                fixd_[1] += 1
+            # 모든 분기가 빈 줄은 범례에서 뺀다(워터스 '유럽연합' — 손값으로 비운 줄이 이름만 남았다)
+            live_ = [j_ for j_ in range(len(g_["names"])) if any(r_[j_ + 1] is not None for r_ in g_["pts"])]
+            if g_["pts"] and len(live_) < len(g_["names"]):
+                g_["names"] = [g_["names"][j_] for j_ in live_]
+                g_["pts"] = [[r_[0]] + [r_[j_ + 1] for j_ in live_] for r_ in g_["pts"]]
+    print(f"  복사된 분기 비움 {fixd_[0]:,}곳 · 일본 쪼개진 이름 이음 {fixd_[1]:,}곳")
     # 멈춘 그림은 뺀다(회원님 12/12 "옛 브렉다운은 거추장스럽다"). 회사 최신 분기보다 **두 해(8분기) 넘게** 앞에서 끝난
     # 사업부·지역 그림은 옛 수집 찌꺼기다 — 필립모리스 지역 1Q21·도쿄일렉트론 사업부 4Q22 가 손값(2026 까지)과 나란히 떠 있었다.
     stale_ = [0, 0]
