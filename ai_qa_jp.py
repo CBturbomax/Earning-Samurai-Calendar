@@ -36,7 +36,7 @@ HERE = Path(__file__).resolve().parent
 SRC = HERE / "data" / "qa_jp.json"
 DIR = HERE / "data" / "qa"
 LEDGER = HERE / "data" / "qa_ai_jp.json"
-VER = 3                       # 올리면 정리를 통째로 다시 한다
+VER = 4                       # 올리면 정리를 통째로 다시 한다
 SECS = int(os.environ.get("QA_AI_SECS", "1500"))
 MAX_CALLS = int(os.environ.get("QA_AI_MAX", "60"))
 WORKERS = int(os.environ.get("QA_AI_WORKERS", "3"))
@@ -49,8 +49,9 @@ PROMPT = """아래는 일본 상장사 「{name}」({code})의 {q} 실적 결산
 한국 증권사 애널리스트가 빠르게 읽을 한국어 정리를 JSON 하나로만 답하라. 다른 글은 쓰지 마라.
 
 {{
- "core": ["이번 설명회 핵심 3~5줄. 회사가 무엇을 어떤 태도로 말했는지. 한 줄 50자 안팎"],
-  "qa": [{{"t": "주제 2~8자", "q": "질문 요지 1~2문장(두 문장이면 \\n 으로 줄을 나눈다)", "who": "답한 사람 이름·직함(원문에 있을 때만, 여럿이면 ' · ' 로 잇는다)", "a": "회사 답 3~8문장. 한 문장마다 \\n 으로 줄을 바꾼다. 가장 중요한 구절 1~2개를 ==구절== 로 감싼다"}}],
+ "core": [{{"h": "핵심을 8~16자 제목으로(명사형)", "s": "그 까닭·회사 태도 한 줄 40자 안팎", "c": "g|w|n"}}],
+ "quotes": [{{"tag": "주목|필독|경고", "why": "왜 봐야 하나 20자 안팎", "who": "말한 사람 이름·직함(원문에 있을 때만)", "q": "경영진이 한 말을 그대로 옮긴 1~2문장. 가장 중요한 구절 하나를 ==구절== 로", "n": 0}}],
+  "qa": [{{"t": "주제 2~8자", "q": "질문 요지 1~2문장(두 문장이면 \\n 으로 줄을 나눈다)", "a": [{{"who": "답한 사람 이름·직함(원문에 없으면 빈 글자)", "s": "이 사람이 한 말. 한 문장마다 \\n 으로 줄을 바꾼다. 가장 중요한 구절 하나를 ==구절== 로"}}]}}],
  "tone": [{{"theme": "주제 이름", "lv": "g|n|w", "say": "회사가 한 말을 20자 안팎으로"}}],
  "period": "원문에 적힌 결산 기간 표기를 원문 그대로(예: 2027年3月期 第2四半期 · FY2026 Q3). 없으면 빈 글자",
  "shift": "지난 분기들과 비교해 말투가 가장 크게 바뀐 점 한 문장(지난 분기 정보가 없으면 빈 글자)"
@@ -60,11 +61,14 @@ PROMPT = """아래는 일본 상장사 「{name}」({code})의 {q} 실적 결산
 - 원문에 있는 내용만. 추측·일반론·덧붙임 금지.
 - 숫자는 원문에 적힌 그대로만 쓴다(단위 바꾸기·환산·반올림 금지). 원문에 없는 숫자는 절대 쓰지 않는다.
 - qa 의 q·a 는 원문 말투 그대로 옮긴다: q 는 묻는 말("~인가?"), a 는 회사가 직접 말하는 "~다" 체. "~라고 답했다"·"~라고 했다" 같은 전하는 말투는 쓰지 않는다.
-- a 는 요지만 한두 문장으로 줄이지 말고, 회사가 든 까닭·숫자·조건을 살려 3~8문장으로 쓴다. 한 문장(뜻 단위)마다 \\n 으로 줄을 바꾼다.
-- a 에서 투자 판단에 가장 중요한 구절 1~2개(숫자·전망·태도가 바뀐 대목)를 ==구절== 로 감싼다. 문장 전체가 아니라 핵심 구절만.
-- 여러 사람이 답하면 who 에 모두 적고, a 에서 두 번째 사람부터는 그 사람 문장 앞에 (성) 을 붙인다.
+- a 는 말한 사람마다 한 덩어리({{"who","s"}})로 나눈다. 한 사람이 답하면 덩어리 하나. 이름을 문장 안에 (이름) 처럼 넣지 않는다.
+- a 는 요지만 한두 문장으로 줄이지 말고, 회사가 든 까닭·숫자·조건을 살려 덩어리를 합쳐 3~8문장으로 쓴다. 한 문장(뜻 단위)마다 \\n 으로 줄을 바꾼다.
+- 하이라이트(==구절==)는 덩어리마다 많아야 하나. 정말 중요한 구절만(숫자·전망이 바뀐 대목·처음 나온 말·경고). 문장 전체가 아니라 구절만.
+- core 는 3~5개. 줄글로 길게 쓰지 않는다. h 는 한눈에 들어오는 짧은 제목(예: "신규 고객 유입 둔화"), s 는 그 까닭이나 회사 태도 한 줄. c: g=좋은 신호, w=주의·나쁜 신호, n=중립.
+- quotes 는 이번 설명회에서 꼭 봐야 할 경영진 발언을 **진짜 중요한 것은 빠짐없이** 담는다(개수를 정해 두지 않는다 — 많으면 많은 대로, 적으면 적은 대로, 많아야 8개): 처음 듣는 재밌는 말(주목), 투자 판단에 꼭 필요한 말(필독), 엄중하거나 경고 신호인 말(경고). 중요도가 낮은 말로 채우지 않는다. 중요한 것부터 적는다. 요약하지 말고 원문 발언을 그대로 옮긴다. n 은 그 말이 나온 qa 의 번호(1부터, 발표 부분이면 0). core 와 같은 말을 되풀이하지 않는다.
 - qa 는 중요한 것부터 최대 10개. 인사·절차 문답은 뺀다.
 - core 에는 실적·연간 예상 숫자를 다시 적지 않는다(실적 탭에 이미 있다). 회사가 무엇을 강조·걱정·바꿨는지, 질문이 어디에 몰렸는지를 쓴다.
+- shift 에서 지난 분기를 "제공된 요약"·"앞선 자료" 처럼 부르지 말고 "지난 분기"·"3Q26" 처럼 쓴다.
 - tone 은 투자 판단에 중요한 주제 3~6개. lv: g=자신 있음(낙관·확신), n=중립, w=자신 없음(신중·우려·불확실).
 - 주제 이름은 짧게. 아래 지난 분기 주제와 같은 이야기면 **반드시 그 이름을 그대로** 쓴다.
 - 일본어 낱말을 그대로 두지 말고 한국어로 옮긴다(通期→연간, 据え置き→유지, 痛み→부담, 億円→억 엔, 7-9月→7~9월, 2028年→2028년). 제품·회사·사람 이름만 원문 표기를 살린다.
@@ -122,21 +126,57 @@ def clean(j, src_norm):
         ls = (re.sub(r"[ \t\u3000]+", " ", y).strip() for y in str(x or "").replace("\ufffd", "").replace("\\n", "\n").split("\n"))
         t = "\n".join(l for l in ls if l)[:n]
         return t if t.count("==") % 2 == 0 else t.replace("==", "")
-    core = [s(x, 120) for x in (j.get("core") or []) if s(x, 120) and nums_ok(str(x), src_norm)][:5]
+    def hl1(t):
+        """하이라이트는 덩어리마다 하나 — 둘째부터는 표시만 뗀다(12/12 회원님 "진짜 중요한 것만")."""
+        parts = t.split("==")
+        if len(parts) < 5:
+            return t
+        return "==".join(parts[:3]) + "".join(parts[3:])
+    core = []
+    for x in (j.get("core") or [])[:6]:
+        if isinstance(x, dict):
+            h, d, c = s(x.get("h"), 30), s(x.get("s"), 90), x.get("c") if x.get("c") in LV else "n"
+        else:
+            h, d, c = "", s(x, 120), "n"
+        if (h or d) and nums_ok(h + " " + d, src_norm):
+            core.append({"h": h, "s": d, "c": c})
+    core = core[:5]
     qa, dropped = [], 0
     for x in (j.get("qa") or [])[:12]:
         if not isinstance(x, dict):
             continue
-        q, a, t = lines(x.get("q"), 300), lines(x.get("a"), 1200), s(x.get("t"), 16)
-        if not (q and a):
+        q, t = lines(x.get("q"), 300), s(x.get("t"), 16)
+        raw = x.get("a")
+        if isinstance(raw, str):                                # 옛 모양(글 하나)도 받는다
+            raw = [{"who": x.get("who") or "", "s": raw}]
+        segs = []
+        for g in (raw or [])[:4] if isinstance(raw, list) else []:
+            if isinstance(g, dict) and lines(g.get("s"), 1000):
+                segs.append({"who": s(g.get("who"), 60), "s": hl1(lines(g.get("s"), 1000))})
+        if not (q and segs):
             continue
-        if not (nums_ok(q, src_norm) and nums_ok(a, src_norm)):
+        if not (nums_ok(q, src_norm) and all(nums_ok(g["s"], src_norm) for g in segs)):
             dropped += 1
             continue
-        r = {"t": t or "기타", "q": q.replace("==", ""), "a": a}
+        qa.append({"t": t or "기타", "q": q.replace("==", ""), "a": [g if g["who"] else {"s": g["s"]} for g in segs]})
+    quotes = []
+    for x in (j.get("quotes") or [])[:10]:
+        if not isinstance(x, dict):
+            continue
+        qt = hl1(lines(x.get("q"), 300))
+        if not qt or not nums_ok(qt, src_norm):
+            continue
+        r = {"tag": x.get("tag") if x.get("tag") in ("주목", "필독", "경고") else "주목", "why": s(x.get("why"), 40), "q": qt}
         if s(x.get("who"), 60):
             r["who"] = s(x.get("who"), 60)
-        qa.append(r)
+        try:
+            n = int(x.get("n") or 0)
+            if 1 <= n <= len(qa):
+                r["n"] = n
+        except (TypeError, ValueError):
+            pass
+        quotes.append(r)
+    quotes = quotes[:8]
     tone = []
     for x in (j.get("tone") or [])[:6]:
         if not isinstance(x, dict) or x.get("lv") not in LV:
@@ -149,7 +189,7 @@ def clean(j, src_norm):
         shift = ""
     if len(qa) < 2:
         return None, f"문답이 너무 적다({len(qa)} · 숫자 탈락 {dropped})"
-    return {"core": core, "qa": qa, "tone": tone, "shift": shift, "dropped": dropped,
+    return {"core": core, "quotes": quotes, "qa": qa, "tone": tone, "shift": shift, "dropped": dropped,
             "period": s(j.get("period"), 40)}, ""
 
 
