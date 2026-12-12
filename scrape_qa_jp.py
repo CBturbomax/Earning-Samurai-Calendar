@@ -39,6 +39,18 @@ OUT = HERE / "data" / "qa_jp.json"
 MON_IR = HERE / "data" / "monthly_ir_jp.json"
 VER = 1
 QA_N = int(os.environ.get("QA_N", "100000"))   # 12/12 회원님 "시총 작은 회사까지 다" — 전체(시총 큰 순으로 차례가 온다)
+# 시총 200 다음 차례로 먼저 보는 회사 — 소비재·게임·시계·인터넷·AI/반도체 핵심(12/12 회원님 "반다이남코·시계회사·리크루트 같은 데 다").
+# 은행·리츠 거르기는 그대로 탄다. 실적 일정(earnings.json)에 없는 코드는 그냥 지나간다.
+PRIORITY = """
+7832 7974 9684 9697 9766 6460 3659 3635 3765 7867 9468 4816 9602 8136 5032 5253 9418 2121 2432 4751
+8050 7762 6952 2780
+6098 4689 4755 3092 2413 4385 3994 4478 9449 4384 3923 4443 4483 3697 6027 4776 4194 2371 3769 3064 9984 9434
+8035 6857 6920 6146 7735 6723 6526 4062 6981 6762 6954 6861 6501 6701 6702 3778 5803 5801 6532 4307 9613 285A
+6525 3436 4063 6323 6315 6871 7741 6503 4704 4684 4768
+4911 4452 4922 4927 4919 4928 4912 4967 4917 8113 9983 7453 3088 3382 8267 7532 3141 9843 2267 2802 2801 2897
+2875 2212 2502 2503 2587 2914 7936 7956 7951 7272 3086 8233 3099 3197 3563 7550 9861 2702 4661 2229 2269 7846
+3349 7649 9989 3391 3038 2670 7581 2685 7564 2181
+""".split()
 SECS = int(os.environ.get("QA_SECS", "1500"))
 MAX_PAGES = int(os.environ.get("QA_PAGES", "28"))      # 한 회사에서 보는 페이지 수 상한
 MISS_DAYS = int(os.environ.get("QA_MISS_DAYS", "10"))
@@ -47,6 +59,10 @@ KEEP_DAYS = 430                                         # 이보다 옛 자료�
 
 QA_RE = re.compile(r"質疑応答|質疑|Ｑ\s*＆\s*Ａ|Q\s*&(?:amp;)?\s*A|Q＆A|ＱＡ|主な(?:ご)?質問|一問一答|質問と回答|"
                    r"書き起こし|書起こし|ログミー|トランスクリプト|transcript", re.I)
+# 결산설명 자료(슬라이드) — 질의응답에 안 나온 발표 내용도 핵심에 넣으려고 같이 모은다(12/12 회원님 "홈피에 있는 것도 뒤져서").
+# TDnet 에 안 올리는 회사(信越·東レ·キッコーマン 등)는 회사 IR 자료실에만 있다. ai_qa_jp 가 TDnet 것이 없을 때 쓴다.
+PRES_LINK = re.compile(r"決算説明(?:会)?資料|説明会資料|決算説明会|決算プレゼン|プレゼンテーション資料|決算補足説明|"
+                       r"説明資料|presentation", re.I)
 FAQ_RE = re.compile(r"よくある|FAQ|ＦＡＱ|お問い?合わせ|個人投資家|株式に関する|株主様からの|"
                     r"株主総会|議決権|採用|サステナビリティ|ESG|人権", re.I)
 NAV_TXT = re.compile(r"IR|投資家|株主|ライブラリ|資料|説明会|イベント|プレゼン|決算|業績|財務|"
@@ -270,6 +286,18 @@ def crawl(code, home, start_pages, fy_m=3, log=print):
                                      "q": q, "kind": kind})
                 hit_here = True
                 continue
+            if (PRES_LINK.search(lab) and urllib.parse.urlparse(u).path.lower().endswith(".pdf")
+                    and not WEBCAST.search(lab) and not ENG.search(lab + " " + u) and not FAQ_RE.search(lab)
+                    and not re.search(r"中期経営|経営計画|事業説明|個人投資家|株主総会|統合報告|ESG|サステナ|技術説明|R&D|研究開発", lab)):
+                q = period_q(lab + " " + ctx[-160:], fy_m) or ""
+                d = doc_date(u, lab, ctx)
+                if d and ((date.today() - d).days > KEEP_DAYS or d > date.today() + timedelta(days=2)):
+                    continue
+                if not q and not d:
+                    q = period_q(urllib.parse.unquote(u), fy_m)
+                found.setdefault(u, {"url": u, "label": (lab or ctx[-80:])[:120], "date": d.isoformat() if d else "",
+                                     "q": q, "kind": "pdf", "pres": 1})
+                continue
             if depth >= 3 or not _host_ok(u, roots) or NAV_SKIP.search(u):
                 continue
             s = 0
@@ -332,7 +360,7 @@ def settle(docs, ann_dates, fy_m, today, log=print):
     - 날짜도 기간도 없는 것은 앞에서부터 넷만 받아 첫 쪽에서 읽는다(자료실은 대개 새것이 위다). 그래도 모르면 버린다.
     - 너무 옛 분기(다섯 분기 전보다 앞)는 버린다. 한 분기에 PDF 가 있으면 HTML 줄은 버린다(목록 페이지일 때가 많다)."""
     looked = 0
-    for d in docs:
+    for d in sorted(docs, key=lambda d: bool(d.get("pres"))):        # 첫 쪽 읽기는 질의응답 자료부터
         if d.get("q"):
             continue
         if d.get("date"):
@@ -356,8 +384,17 @@ def settle(docs, ann_dates, fy_m, today, log=print):
         docs = [d for d in docs if not ENG.search(d["label"] + " " + d["url"])]
     for d in docs:
         d["earn"] = 1 if EARN.search(d["label"] + " " + urllib.parse.unquote(d["url"])) else 0
-    pdf_q = {d["q"] for d in docs if d["kind"] == "pdf"}
-    return [d for d in docs if d["kind"] == "pdf" or d["q"] not in pdf_q]
+    pdf_q = {d["q"] for d in docs if d["kind"] == "pdf" and not d.get("pres")}      # 슬라이드는 질의응답 HTML 을 밀어내지 않는다
+    docs = [d for d in docs if d["kind"] == "pdf" or d["q"] not in pdf_q]
+    # 슬라이드는 분기마다 하나(제목이 決算説明 인 것 먼저)
+    keep, seen_q = [], set()
+    for d in sorted(docs, key=lambda d: (not d.get("pres"), not re.search(r"決算説明|説明会資料", d["label"]))):
+        if d.get("pres"):
+            if d["q"] in seen_q:
+                continue
+            seen_q.add(d["q"])
+        keep.append(d)
+    return keep
 
 
 def targets(today):
@@ -372,6 +409,24 @@ def targets(today):
             fym[r["code"]] = int(m.group(1))
         sects[r["code"]] = r.get("sector", "")
         ann.setdefault(r["code"], []).append(r["date"])
+    # 7~11월 창 밖에 발표하는 회사(ユニクロ·セブン&アイ 등)는 earnings.json 에 없다 → TDnet 지난 일정·거래소 예정표로 채운다
+    for f in ("earnings_jp_past.json", "earnings_jp_sched.json"):
+        try:
+            rows = json.load(open(HERE / "data" / f, encoding="utf-8"))["rows"]
+        except Exception:
+            continue
+        for r in rows:
+            c = r["code"]
+            if c not in PRIORITY:
+                continue
+            names.setdefault(c, r["name"])
+            if c not in fym:
+                m = re.match(r"(\d{1,2})月", r.get("fy") or "")
+                if m:
+                    fym[c] = int(m.group(1))
+            sects.setdefault(c, r.get("sector", ""))
+            if r["date"] not in ann.setdefault(c, []):
+                ann[c].append(r["date"])
     cand = []
     for code in names:
         v = caps.get("jp:" + code)
@@ -380,7 +435,11 @@ def targets(today):
             continue
         cand.append((-v, code))
     cand.sort()
-    return [c for _, c in cand[:QA_N]], names, ann, fym
+    out = [c for _, c in cand]
+    # 전체로 넓혔어도(QA_N) 홈페이지 찾기가 시간 제한에 걸리면 시총 작은 회사는 늦게 온다 → 상위 200 바로 다음에 핵심 회사
+    pri = [c for c in PRIORITY if c in names and not markets.excluded("jp", names[c], sects[c], key="jp:" + c)]
+    out = out[:200] + [c for c in pri if c not in out[:200]] + [c for c in out[200:] if c not in pri]
+    return out[:max(QA_N, 200 + len(pri))], names, ann, fym
 
 
 def announce_for(d, dates):
@@ -424,6 +483,8 @@ def main():
         m = rec["miss"].get(code)
         if m and (today - date.fromisoformat(m[:10])).days < MISS_DAYS:
             return False
+        if code not in rec.setdefault("pres_seen", {}):                # 슬라이드를 아직 안 찾아본 회사는 한 번 더 돈다
+            return True
         s = rec["seen"].get(code)
         return not s or (now - datetime.fromisoformat(s)).total_seconds() > REVISIT_HOURS * 3600
 
@@ -479,6 +540,7 @@ def main():
             if home:
                 rec["homes"][code] = home
             rec["seen"][code] = now.isoformat(timespec="seconds")
+            rec.setdefault("pres_seen", {})[code] = today.isoformat()
             if why or not docs:
                 rec["miss"][code] = today.isoformat() + " " + (why or f"못 찾음({n}쪽)")
                 print(f"  {code} {names.get(code, '')[:14]}: {why or '질의응답 못 찾음'} ({n}쪽)")

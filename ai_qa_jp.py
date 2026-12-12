@@ -36,7 +36,7 @@ HERE = Path(__file__).resolve().parent
 SRC = HERE / "data" / "qa_jp.json"
 DIR = HERE / "data" / "qa"
 LEDGER = HERE / "data" / "qa_ai_jp.json"
-VER = 8                       # 올리면 정리를 통째로 다시 한다
+VER = 9                       # 올리면 정리를 통째로 다시 한다
 SECS = int(os.environ.get("QA_AI_SECS", "1500"))
 MAX_CALLS = int(os.environ.get("QA_AI_MAX", "60"))
 WORKERS = int(os.environ.get("QA_AI_WORKERS", "6"))
@@ -269,7 +269,9 @@ def _cap(code, _c={}):
         except (OSError, ValueError):
             _c["_"] = 0
     v = _c.get("jp:" + code)
-    return v if isinstance(v, (int, float)) else 0
+    v = v if isinstance(v, (int, float)) else 0
+    from scrape_qa_jp import PRIORITY                    # 소비재·게임·시계·인터넷·AI 핵심 회사는 시총이 작아도 앞으로
+    return v + (1e9 if code in PRIORITY else 0)
 
 def main():
     only = [a for a in sys.argv[1:] if re.fullmatch(r"[0-9A-Z]{4}", a)]
@@ -297,15 +299,18 @@ def main():
                 FYM[r["code"]] = int(m.group(1))
     except (OSError, ValueError, KeyError):
         pass
-    todo = []
+    todo, irp = [], {}
     for code, docs in (src.get("docs") or {}).items():
         if only and code not in only:
             continue
         by_q = {}
         for d in docs:
             by_q.setdefault(d["q"], []).append(d)
-        for q in sorted(by_q, key=qkey, reverse=True)[:BACK]:
-            ds = sorted(by_q[q], key=lambda d: d["url"])
+        # 회사 IR 에서 주운 결산설명 슬라이드(pres)는 질의응답이 아니다 — 질의응답이 있는 분기에 곁들이기만 한다
+        qs = [q for q in by_q if any(not d.get("pres") for d in by_q[q])]
+        for q in sorted(qs, key=qkey, reverse=True)[:BACK]:
+            ds = sorted((d for d in by_q[q] if not d.get("pres")), key=lambda d: d["url"])
+            irp[(code, q)] = [d for d in by_q[q] if d.get("pres")]
             key = code + "|" + q + "|" + hashlib.sha1(" ".join(d["url"] for d in ds).encode()).hexdigest()[:10]
             if key in led["asked"] and not only:
                 continue
@@ -356,6 +361,14 @@ def main():
                 cur = {"code": code, "events": []}
             cnt["calls"] += 1
         pres = pres_text(code, q, max(d.get("date") or "" for d in ds))
+        for d in ([] if pres else irp.get((code, q)) or []):          # TDnet 에 없으면 회사 홈페이지 슬라이드
+            try:
+                t = re.sub(r"[ \t\u3000]+", " ", doc_text(d))
+            except Exception:                               # noqa: BLE001
+                continue
+            pres = re.sub(r"\n\s*\n+", "\n", t).strip()[:PRES_CHARS]
+            if len(pres) > 500:
+                break
         prompt = PROMPT.format(name=names.get(code, code), code=code, q=q, prior=prior_text(cur["events"], q), pres=pres or "(없음)", text=text)
         try:
             ans = ai_seg.claude(prompt)
