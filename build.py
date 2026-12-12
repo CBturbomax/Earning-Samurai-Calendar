@@ -10869,7 +10869,9 @@ function finRangeUI(lo, hi, a, b) {
 }
 /* 차트 밑 분기 글씨 줄을 끌어서 기간 고르기(회원님 12/12: "밑에 1Q18 글씨를 건드려서 기간 조정 — 그 글씨는 그대로").
    글씨 위에 안 보이는 칸(axhit)만 얹는다 — 모양은 하나도 안 바뀐다. 끌면 옅은 띠로 고른 칸을 보여 주고, 놓으면 위 기간 막대와
-   같은 기간(FINRG)이 된다. 두 번 누르면 전체 기간. 상세창(#mdFin) 안의 차트에서만 — 실적 비교 화면은 제 막대를 쓴다. */
+   같은 기간(FINRG)이 된다. 두 번 누르면 전체 기간. 상세창(#mdFin) 안의 차트에서만 — 실적 비교 화면은 제 막대를 쓴다.
+   차트 프로그램처럼(회원님 12/12): **왼→오로 긁으면 확대, 오→왼으로 긁으면 한 단계 전으로**(확대 이력 AX_HIST, 없으면 전체). */
+var AX_HIST = [];
 function axHit(labs, L, step, y0, h) {
   return '<rect class="axhit" x="' + L + '" y="' + y0 + '" width="' + (step * labs.length).toFixed(1) + '" height="' + h +
     '" data-labs="' + labs.map(esc).join(',') + '" style="fill:transparent;cursor:ew-resize;touch-action:pan-y"/>';
@@ -10892,19 +10894,22 @@ function axHit(labs, L, step, y0, h) {
     paint();
   });
   const paint = () => { const st = d.w / d.labs.length, a = Math.min(d.i0, d.i1), b = Math.max(d.i0, d.i1);
+    d.hl.style.fill = d.i1 < d.i0 ? 'rgba(255,120,120,.10)' : 'rgba(255,255,255,.08)';   // 오→왼(되돌리기)은 붉은 띠
     d.hl.setAttribute('x', (d.x + st * a).toFixed(1)); d.hl.setAttribute('width', (st * (b - a + 1)).toFixed(1)); };
   document.addEventListener('pointermove', e => { if (!d) return; d.i1 = idx(e, d.r); paint(); });
   document.addEventListener('pointerup', () => {
     if (!d) return;
     const { labs, i0, i1, hl } = d; d = null; hl.remove();
+    if (i1 < i0) { finRgSet(AX_HIST.pop() || { full: 1 }); return; }     // 오→왼 = 전 단계로
     let a = Math.min(i0, i1), b = Math.max(i0, i1);
     while (a <= b && !ok(labs[a])) a++;
     while (b >= a && !ok(labs[b])) b--;
     if (b - a < 1) return;                      // 한 칸만 누른 것은 고르기가 아니다
+    AX_HIST.push(FINRG); if (AX_HIST.length > 20) AX_HIST.shift();
     finRgSet({ a: labs[a], b: labs[b] });
   });
   document.addEventListener('dblclick', e => {
-    if (e.target.closest && e.target.closest('#mdFin rect.axhit')) finRgSet({ full: 1 });
+    if (e.target.closest && e.target.closest('#mdFin rect.axhit')) { AX_HIST = []; finRgSet({ full: 1 }); }
   });
 })();
 function finRgSet(o) {
