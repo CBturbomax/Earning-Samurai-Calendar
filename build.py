@@ -7915,7 +7915,26 @@ td.dim { color:var(--mute); font-size:18px; }
 .ccqa .tag { display:inline-block; text-align:center; font-size:16px; font-weight:800; border-radius:5px; padding:3px 0; height:fit-content; }
 .ccqa .tag.q { background:#1e3346; color:#9cc6ee; } .ccqa .tag.a { background:#3a3214; color:#FFCB05; }
 .ccqa .tx { font-size:19px; line-height:1.65; }
-.ccqa .tx mark { background:rgba(255,203,5,.22); color:#fff; font-weight:800; padding:0 2px; border-radius:2px; }
+.ccqa .tx mark, .ccquo mark { background:#FFCB05; color:#0f1419; font-weight:800; padding:1px 4px; border-radius:3px; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+.ccqa .seg + .seg { margin-top:10px; }
+.ccqa .spk { display:inline-block; font-size:16px; font-weight:800; color:#0f1419; background:#9cc6ee; border-radius:5px; padding:1px 9px; margin-bottom:4px; }
+.cchd { font-size:18px; font-weight:800; color:#FFCB05; margin:2px 0 8px; }
+.ccquo { display:grid; gap:10px; margin:4px 0 18px; }
+.ccquo .qc { background:#1b232c; border-left:6px solid #5B9BD5; border-radius:10px; padding:14px 18px; }
+.ccquo .qc[data-n] { cursor:pointer; } .ccquo .qc[data-n]:hover { outline:2px solid #FFCB05; }
+.ccquo .qc.y { border-left-color:#FFCB05; } .ccquo .qc.r { border-left-color:#ED7D31; }
+.ccquo .hd { display:flex; gap:10px; align-items:center; margin-bottom:6px; }
+.ccquo .tg { font-size:16px; font-weight:800; padding:2px 10px; border-radius:5px; background:#5B9BD5; color:#0f1419; }
+.ccquo .qc.y .tg { background:#FFCB05; } .ccquo .qc.r .tg { background:#ED7D31; }
+.ccquo .hd b { font-size:19px; font-weight:800; color:#fff; }
+.ccquo .qt { font-size:22px; font-weight:800; line-height:1.6; color:#fff; }
+.ccquo .by { font-size:17px; font-weight:800; color:#9cc6ee; margin-top:6px; }
+.cccore { display:grid; gap:8px; margin:0 0 20px; }
+.cccore .it { display:grid; grid-template-columns:minmax(0, 300px) 1fr; gap:14px; align-items:baseline; background:#161d25; border:1px solid var(--line); border-left:6px solid #5B9BD5; border-radius:8px; padding:10px 14px; }
+.cccore .it.g { border-left-color:#FFCB05; } .cccore .it.w { border-left-color:#ED7D31; }
+.cccore .it b { font-size:20px; font-weight:800; color:#fff; } .cccore .it span { font-size:18px; font-weight:700; color:#fff; line-height:1.55; }
+.cccore .it.g b { color:#FFCB05; } .cccore .it.w b { color:#ED7D31; }
+@media (max-width:600px) { .cccore .it { grid-template-columns:1fr; gap:2px; } .ccquo .qt { font-size:19px; } }
 .ccqa .who { font-weight:800; color:#fff; margin-bottom:2px; } .ccqa .turn:first-of-type .tx { font-weight:700; color:#dbe7f0; }
 .ccsrc { background:#141c24; border-left:3px solid var(--a2); border-radius:10px; padding:12px 16px; margin:16px 0 0; font-size:18px; line-height:1.7; }
 .ccsrc a { color:#9cc6ee; font-weight:700; margin-right:12px; }
@@ -9698,6 +9717,23 @@ function ccQs(last, n) {               // last 를 끝으로 하는 연속 n 분
 /* 문장마다 줄바꿈 · ==핵심 구절== 은 노란 형광(12/12 — 닌텐도 예시 모양) */
 const ccTx = t => esc(t).replace(/==(.+?)==/g, '<mark>$1</mark>').replace(/\n/g, '<br>');
 const CCLV = { g: '자신 있음', n: '중립', w: '자신 없음' };
+// 12/12 회원님: 형광이 잘 안 보인다 · 말한 사람을 문장 속 (이름) 말고 · 핵심이 줄글이라 한눈에 안 들어온다 · 1분 브리프처럼 강조 인용을 먼저.
+// 새 판(일본 VER 4 · 미국 VER 3)은 a 가 [{who, s}] 덩어리, core 가 [{h, s, c}], quotes 가 따로 있다. 옛 판(글 하나)도 그린다.
+const ccAns = x => {
+  const segs = Array.isArray(x.a) ? x.a : [{ who: x.who || '', s: x.a || '' }];
+  return segs.map(g => '<div class="seg">' + (g.who ? '<span class="spk">' + esc(g.who) + '</span>' : '') + '<div>' + ccTx(g.s) + '</div></div>').join('');
+};
+const ccCore = core => {
+  if (!(core || []).length) return '';
+  return '<div class="cchd">핵심</div><div class="cccore">' + core.map(c => typeof c === 'string'
+    ? '<div class="it n"><b></b><span>' + esc(c) + '</span></div>'
+    : '<div class="it ' + (c.c || 'n') + '"><b>' + esc(c.h || '') + '</b><span>' + esc(c.s || '') + '</span></div>').join('') + '</div>';
+};
+const CCTAG = { 주목: 'g', 필독: 'y', 경고: 'r' };
+const ccQuo = e => (e.quotes || []).length ? '<div class="cchd">꼭 볼 말</div><div class="ccquo">' + e.quotes.map(x =>
+  '<div class="qc ' + (CCTAG[x.tag] || 'g') + '"' + (x.n ? ' data-ev="' + e.q + '" data-n="' + x.n + '"' : '') + '>' +
+  '<div class="hd"><span class="tg">' + esc(x.tag || '주목') + '</span>' + (x.why ? '<b>' + esc(x.why) + '</b>' : '') + '</div>' +
+  '<div class="qt">“' + ccTx(x.q) + '”</div>' + (x.who ? '<div class="by">' + esc(x.who) + '</div>' : '') + '</div>').join('') + '</div>' : '';
 function ccHtml(k, j) {
   const evs = (j.events || []).slice().sort((a, b) => qkey(b.q) - qkey(a.q));
   if (!evs.length) return '<p class="dim">정리된 설명회가 없습니다.</p>';
@@ -9745,12 +9781,12 @@ function ccHtml(k, j) {
     const ts = []; (e.qa || []).forEach(x => { if (!ts.includes(x.t)) ts.push(x.t); });
     h += '<div class="ccevp" data-ev="' + e.q + '"' + (i ? ' hidden' : '') + '>' +
       '<div class="finhead">' + e.q + ' 실적' + (e.date ? ' · ' + esc(e.date.replace(/-/g, '/')) + ' 설명회' : '') + '</div>' +
-      ((e.core || []).length ? '<div class="ccsum"><div class="lb">핵심</div><p>' + e.core.map(esc).join('<br>') + '</p></div>' : '') +
+      ccQuo(e) + ccCore(e.core) +
       '<div class="ccchips"><button type="button" class="on" data-f="">전체 ' + (e.qa || []).length + '</button>' +
       ts.map(t => '<button type="button" data-f="' + esc(t) + '">' + esc(t) + '</button>').join('') + '</div>' +
       (e.qa || []).map((x, n) => '<div class="ccqa" data-t="' + esc(x.t) + '"><div class="qhd"><span class="qn">Q' + (n + 1) + '</span><span class="tp">' + esc(x.t) + '</span></div>' +
         '<div class="turn"><span class="tag q">질문</span><div class="tx">' + ccTx(x.q) + '</div></div>' +
-        '<div class="turn"><span class="tag a">답변</span><div class="tx">' + (x.who ? '<div class="who">' + esc(x.who) + '</div>' : '') + ccTx(x.a) + '</div></div></div>').join('') +
+        '<div class="turn"><span class="tag a">답변</span><div class="tx">' + ccAns(x) + '</div></div></div>').join('') +
       '<div class="ccsrc"><b>출처</b> · ' + (e.src || []).filter(u => /^https?:\/\//.test(u)).map((u, n) =>
         '<a href="' + esc(u) + '" target="_blank" rel="noopener">질의응답 원문' + ((e.src || []).length > 1 ? ' ' + (n + 1) : '') + ' ↗</a>').join('') +
       ' · AI 가 한글로 정리했습니다</div></div>';
@@ -9758,7 +9794,7 @@ function ccHtml(k, j) {
   return h;
 }
 document.addEventListener('click', ev => {
-  const t = ev.target.closest('#mdTabs button, #mdCC .ccevt button, #mdCC .ccchips button, #mdCC .cctone tbody tr, #mdCC .cctl .lk');
+  const t = ev.target.closest('#mdTabs button, #mdCC .ccevt button, #mdCC .ccchips button, #mdCC .cctone tbody tr, #mdCC .cctl .lk, #mdCC .ccquo .qc[data-n]');
   if (!t) return;
   if (t.closest('#mdTabs')) return ccTab(t.dataset.p);
   const cc = document.getElementById('mdCC');
@@ -9783,7 +9819,8 @@ document.addEventListener('click', ev => {
   if (!p) return;
   const all = p.querySelector('.ccchips button'); if (all) all.click();
   const th = t.dataset.th || '';
-  const hit = th && [...p.querySelectorAll('.ccqa')].find(q => q.dataset.t === th || q.textContent.includes(th)) || p;
+  const hit = (t.dataset.n && p.querySelectorAll('.ccqa')[+t.dataset.n - 1]) ||
+    th && [...p.querySelectorAll('.ccqa')].find(q => q.dataset.t === th || q.textContent.includes(th)) || p;
   hit.scrollIntoView({ behavior: 'smooth', block: 'start' });
   hit.classList.add('flash'); setTimeout(() => hit.classList.remove('flash'), 1600);
 });
