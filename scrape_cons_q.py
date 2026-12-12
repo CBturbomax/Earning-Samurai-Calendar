@@ -31,7 +31,7 @@ CAPS = HERE / "data" / "caps.json"
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36")
 URL = "https://query1.finance.yahoo.com/v10/finance/quoteSummary/{sym}?modules=earningsTrend,financialData&crumb={crumb}"
-MIN_CAP = float(os.environ.get("CONS_MIN_CAP", "2"))
+MIN_CAP = float(os.environ.get("CONS_MIN_CAP", "0"))     # 회원님 12/12: 중소형까지 다 — 20억 달러 문턱에 미국 1,400·일본 2,000곳이 빠졌다
 SECS = int(os.environ.get("CONS_SECS", "1200"))
 PAUSE = float(os.environ.get("CONS_PAUSE", "0.35"))
 KEEP_DAYS = 21          # 이번에 못 받은 종목은 이만큼 옛 값을 둔다(build 가 분기 이름으로 다시 거른다)
@@ -64,6 +64,9 @@ def ysym(key):
         return code + ".T"
     if m == "hk":
         return f"{int(code):04d}.HK" if code.isdigit() else None
+    if m == "eu":
+        from companies_eu import COMPANIES as _EU
+        return (_EU.get(code) or {}).get("yh")
     return None
 
 
@@ -105,7 +108,13 @@ def main():
                 caps[k] = max(caps.get(k) or 0, float(r["cap"]))
     except (OSError, ValueError, TypeError):
         pass
-    keys = sorted((k for k, v in caps.items() if k[:3] in ("us:", "jp:", "hk:") and (v or 0) >= MIN_CAP),
+    try:                                             # 유럽은 caps.json 에 없다 — 손으로 고른 목록 전부
+        from companies_eu import COMPANIES as _EU
+        for c in _EU:
+            caps.setdefault("eu:" + c, 0)
+    except ImportError:
+        pass
+    keys = sorted((k for k, v in caps.items() if k[:3] in ("us:", "jp:", "hk:", "eu:") and (v or 0) >= MIN_CAP),
                   key=lambda k: -caps[k])
     try:
         old = json.loads(OUT.read_text(encoding="utf-8")).get("stocks", {})

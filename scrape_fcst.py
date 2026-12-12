@@ -49,7 +49,8 @@ MIN_CAP = float(os.environ.get("FCST_MIN_CAP", "0"))     # 시총 하한(십억 
 GIVE_UP_AFTER = 6
 FCST_VER = 2
 BI = "https://markets.businessinsider.com"
-BI_ISIN = {"jp": ("JP",), "hk": ("HK", "KY", "BM", "CN", "VG", "SG", "US", "GB")}
+BI_ISIN = {"jp": ("JP",), "hk": ("HK", "KY", "BM", "CN", "VG", "SG", "US", "GB"),
+           "eu": ("FR", "DE", "NL", "CH", "ES", "IT", "SE", "DK", "GB", "BE", "FI", "NO", "IE", "LU", "AT")}
 NASDAQ_FC = "https://api.nasdaq.com/api/analyst/{}/earnings-forecast"
 MONTHS = {m: i + 1 for i, m in enumerate(
     "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split())}
@@ -377,6 +378,12 @@ def universe():
                 gap = 9999
             oc, og = out.get(k, (0, 9999))
             out[k] = (max(cap, oc), min(gap, og))
+    try:                                                      # 유럽(회원님 12/12 "컨센 안 채워진 회사 다 채워") — 손으로 고른 목록 전부
+        from companies_eu import COMPANIES as _EU
+        for c in _EU:
+            out.setdefault("eu:" + c, (caps.get("eu:" + c) or 0, 9999))
+    except Exception as e:                                    # noqa: BLE001
+        print(f"  ! 유럽 목록 실패: {e!r}", file=sys.stderr)
     try:                                                      # 상장은 했는데 실적 발표일이 아직 없는 미국 회사(앤트로픽 12/1)
         for r in us_listed_only():
             out.setdefault("us:" + r["code"], (r["cap"], 9999))
