@@ -11,18 +11,19 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: 🔎 모틀리풀 컨콜 원문(12/12, CB 허락)
         continue-on-error: true
         run: |
           mkdir -p /tmp/out; cd /tmp/out
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
           g(){ curl -sS -L -m 30 -A "$UA" -o "$1" -w "$1 %{http_code} %{size_download} %{url_effective}\n" "$2" >> probe.txt 2>&1 || echo "$1 FAIL" >> probe.txt; }
-          g list.html https://www.fool.com/earnings-call-transcripts/
-          g sm.xml https://www.fool.com/sitemap/
-          g smr.xml https://www.fool.com/sitemap-recent.xml
-          g smn.xml https://www.fool.com/news-sitemap.xml
-          grep -oE '<loc>[^<]+</loc>' sm.xml | head -40 > sm_locs.txt || true
-          u=$(grep -oE 'https://www.fool.com/sitemap/2026/1[01][^<]*' sm.xml | head -1); [ -n "$u" ] && g sm_month.xml "$u"
+          g aapl.html https://www.fool.com/earnings/call-transcripts/2026/11/02/apple-aapl-q4-2026-earnings-call-transcript/
+          g nvda.html https://www.fool.com/earnings/call-transcripts/2026/11/18/nvidia-nvda-q3-2027-earnings-call-transcript/
+          cd $GITHUB_WORKSPACE && QA_MONTHS=4 python scrape_qa_us.py > /tmp/out/scan.log 2>&1; cp data/qa_us.json /tmp/out/ || true
       - name: 결과를 probe-out 가지에
         if: always()
         run: |
