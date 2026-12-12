@@ -2605,13 +2605,24 @@ def splice(base, fresh):
     fresh_last = max((date.fromisoformat(r[0]) for r in fresh["pts"] if re.match(r"\d{4}-\d\d-\d\d$", str(r[0]))),
                      default=date(1900, 1, 1))
     # 헌 기록이 거의 최근까지 오면(두 분기 안) 개편이 아니라 같은 부문의 다른 표기다(마이크론 CMBU = Cloud Memory) — 새 칸을 안 만든다
-    if have and (fresh_last - base_last).days >= 150:
+    # **헌 기록 끝 뒤에만 나타난 새 부문도 새 칸으로**(12/12 변호사닷컴 6027: EDINET 이력이 2026-06 까지, TDnet 이 2026-09 에
+    # 'Legal Finance' 를 새로 실었는데 석 달 차이라 버려져, 그 분기 합이 매출의 86% → 칸 통째로 지워졌다). 별칭이 아님을 보이려고,
+    # 헌 기록 끝 뒤 분기들에서 헌 기록의 살아 있는 부문이 **모두 값을 가질 때만**(빠진 부문의 다른 이름이 아니다).
+    def _after_full(j):
+        rows_ = [r for r in fresh["pts"] if re.match(r"\d{4}-\d\d-\d\d$", str(r[0]))
+                 and date.fromisoformat(r[0]) > base_last + timedelta(days=10) and j + 1 < len(r) and r[j + 1]]
+        return rows_ and all(hit[i] is not None and hit[i] + 1 < len(r) and r[hit[i] + 1] is not None
+                             for r in rows_ for i in liveb)
+    if have and (fresh_last - base_last).days >= 60:
+        far = (fresh_last - base_last).days >= 150
         for j, nm in enumerate(fresh["names"]):
             if j in mapped:
                 continue
             ds = [date.fromisoformat(r[0]) for r in fresh["pts"] if re.match(r"\d{4}-\d\d-\d\d$", str(r[0]))
                   and j + 1 < len(r) and r[j + 1]]
-            if ds and min(ds) >= base_last - timedelta(days=400) and max(ds) > base_last + timedelta(days=10):
+            if not ds or max(ds) <= base_last + timedelta(days=10):
+                continue
+            if (far and min(ds) >= base_last - timedelta(days=400)) or (min(ds) > base_last + timedelta(days=10) and _after_full(j)):
                 newcols.append(j)
     for p in sorted(fresh["pts"]):
         try:
