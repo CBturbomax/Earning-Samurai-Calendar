@@ -13,7 +13,7 @@
 import re
 
 # 읽는 규칙을 고치면 올린다 — scrape_pr_us 가 이 번호가 다른 보도자료를 다시 읽는다(12/11 v2: ADBE·SMCI·CIEN 꼴)
-VERSION = 2
+VERSION = 3   # 12/11 v3: 「fourth-quarter」 붙임표 · 표의 「(In millions)」 단위(INTC·AMAT)
 
 _N = r"\$\s?(\d[\d,]*(?:\.\d+)?)\s*(billion|million|bn|mn|b|m)?\b"
 _RANGE = _N + r"(?:\s*(?:to|and|-|–|—)\s*\$?\s?(\d[\d,]*(?:\.\d+)?)\s*(billion|million|bn|mn|b|m)?\b)?" \
@@ -26,7 +26,7 @@ OK_MARK = re.compile(r"(?:^|[:•◦▪●–\-(])\s*$")
 # 점 하나짜리 숫자는 같은 문장에 이 동사가 있어야 — 머리글의 "Guidance" 낱말만으로는 지난 분기 실적("Guidance Third quarter net revenues of $193 million")과 못 가른다
 VERB = re.compile(r"(?i)\b(?:expect\w*|anticipat\w+|forecast\w*|projects?|projected|projecting|guiding|estimates?|sees|targets?)\b")
 FCUE = re.compile(r"(?i)\b(?:expect\w*|guidance|guiding|outlook|anticipat\w+|forecast\w*|projects?|projected|projecting|estimates?)\b")
-QCUE = re.compile(r"(?i)\b(?:first|second|third|fourth|1st|2nd|3rd|4th|next|current|coming)\s+(?:fiscal\s+)?quarter\b|"
+QCUE = re.compile(r"(?i)\b(?:first|second|third|fourth|1st|2nd|3rd|4th|next|current|coming)[\s-]+(?:fiscal\s+)?quarter\b|"
                   r"\bfiscal\s+(?:first|second|third|fourth)\s+quarter\b|\bq[1-4]\b|\bfq[1-4]\b|\b[1-4]q\s?(?:fy)?\s?\d\d\b|"
                   r"\bquarter\s+end(?:ing|s)\b")
 PAST = re.compile(r"(?i)\b(?:was|were|increased|decreased|grew|rose|fell|declined|reported|reports|announces?|announced|"
@@ -74,11 +74,16 @@ def candidates(text):
         pos = max(pos, start)
         head = t[max(0, start - 300):start]                     # 글머리표 위 머리글("Q2 FY 2027 Guidance:")
         found = []
+        # 단위 없는 표 숫자(AMAT "(In millions, except per share amounts) Total revenue $ 11,100 +/- $ 500")는 바로 앞 「In millions」를 단위로
+        hint = None
+        um = list(re.finditer(r"(?i)\(\s*(?:\$\s*)?in\s+(millions|billions)", head[-200:] + seg))
+        if um:
+            hint = "million" if um[-1].group(1).lower() == "millions" else "billion"
         # 꼴 ① 매출 … 금액   ("Revenue is expected to be between $X and $Y", "Revenue: $X to $Y")
         for m in re.finditer(r"(?i)" + REV + r"(?P<mid>[^$]{0,70}?)" + _RANGE, seg):
             if OTHER.search(m.group("mid")) or not (OK_WORD.search(seg[:m.start()][-30:]) or OK_MARK.search(seg[:m.start()][-30:])):
                 continue
-            v = _val(m, 2)
+            v = _val(m, 2, hint)
             if v:
                 found.append((m.start(), m.end(), v))
         # 꼴 ② 금액 … 매출   ("expects to generate $260 - $270 million in total revenue")

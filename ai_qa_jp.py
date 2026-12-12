@@ -262,11 +262,16 @@ def main():
             except (OSError, ValueError):
                 cur = {"code": code, "events": []}
             pq = period_q(got.get("period", ""), FYM.get(code, 3))
+            # 찾을 때 정한 분기는 '○年3月期' 같은 연도 표기만으로 뒤집지 않는다 — 원문 머리말의 지난해 표기를 읽어
+            # 2Q26·3Q26 설명회가 둘 다 1Q26 으로 덮인 적이 있다(12/12 4732). 분기 표기(第N四半期·Q2)가 있을 때만 바꾼다.
+            if pq and not re.search(r"四半期|Q\s*\d|\dQ|[上下]期|半期|中間", got.get("period", ""), re.I):
+                pq = ""
             if pq and pq != q:
                 print(f"  ! {code} 분기 다름: 찾을 때 {q} · 원문 표기 {got['period']} → {pq} 로 싣는다")
             ev = {"q": pq or q, "date": max(d.get("date") or "" for d in ds), "src": [d["url"] for d in ds],
                   "title": ds[0].get("label", "")[:80], **{k: v for k, v in got.items() if k not in ("dropped", "period")}}
-            cur["events"] = sorted([e for e in cur["events"] if e["q"] != ev["q"]] + [ev], key=lambda e: qkey(e["q"]), reverse=True)
+            # 같은 자료로 만든 다른 분기 칸은 지운다 — 분기를 잘못 붙였던 것을 다시 정리할 때 옛 칸이 남지 않게
+            cur["events"] = sorted([e for e in cur["events"] if e["q"] != ev["q"] and sorted(e.get("src") or []) != sorted(ev["src"])] + [ev], key=lambda e: qkey(e["q"]), reverse=True)
             cur["name"] = names.get(code, cur.get("name", ""))
             cur["v"] = VER
             path.write_text(json.dumps(cur, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

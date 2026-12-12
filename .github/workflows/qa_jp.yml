@@ -12,6 +12,10 @@ on:
         description: '회사마다 최신 몇 분기까지 정리할까 (백필은 4)'
         required: false
         default: '1'
+      only:
+        description: '이 회사들만 다시 정리 (예: 4732 7203) — 비우면 새 것만'
+        required: false
+        default: ''
       skip_scan:
         description: '1 이면 IR 다시 안 뒤지고 AI 정리만'
         required: false
@@ -32,11 +36,17 @@ jobs:
     timeout-minutes: 75
     env:
       CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
+      EDINETDB_KEY: ${{ secrets.EDINETDB_KEY }}
       TOK1: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       TOK2: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN_2 }}
       AI_ENGINE: codex
       CODEX_EFFORT: low
     steps:
+      - uses: actions/cache/restore@v4      # 코덱스 로그인(잠근 auth.json) — 주인은 codex_refresh.yml(12/12)
+        with:
+          path: ~/.codex-store
+          key: codex-auth-none
+          restore-keys: codex-auth-
       - uses: actions/checkout@v4
       - name: 최신 main 으로 맞춘다
         run: |
@@ -60,7 +70,7 @@ jobs:
       - name: Codex CLI
         if: env.CODEX_AUTH_JSON != ''
         run: |
-          mkdir -p ~/.codex && printf '%s' "$CODEX_AUTH_JSON" > ~/.codex/auth.json && chmod 600 ~/.codex/auth.json
+          mkdir -p ~/.codex && bash "$GITHUB_WORKSPACE/.github/scripts/codex_auth.sh" > ~/.codex/auth.json && chmod 600 ~/.codex/auth.json
           npm install -g @openai/codex >/dev/null 2>&1 && codex --version
           # Codex 가 막히면 Claude 로 넘어간다 — 그때 일꾼 셋이 동시에 설치하다 'Text file busy' 로 넘어졌다(12/11). 미리 깔아 둔다.
           [ -n "$TOK1$TOK2" ] && npm install -g @anthropic-ai/claude-code >/dev/null 2>&1 || true
@@ -72,9 +82,10 @@ jobs:
         env:
           QA_BACK: ${{ github.event.inputs.back || '1' }}
           QA_AI_SECS: '1560'
+          ONLY: ${{ github.event.inputs.only }}
         run: |
           set -o pipefail
-          W=$PWD; (cd /tmp && python "$W/ai_qa_jp.py") | tee ai.log     # 저장소 밖에서 — CLAUDE.md 가 프롬프트에 붙지 않게
+          W=$PWD; (cd /tmp && python "$W/ai_qa_jp.py" $ONLY) | tee ai.log     # 저장소 밖에서 — CLAUDE.md 가 프롬프트에 붙지 않게
           { echo '### 질의응답 AI 정리'; echo '```'; tail -30 ai.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: 저장소에 반영
         if: always()
