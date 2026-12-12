@@ -7893,7 +7893,9 @@ td.dim { color:var(--mute); font-size:18px; }
 .ccqa .turn { display:grid; grid-template-columns:62px 1fr; gap:12px; margin:8px 0; }
 .ccqa .tag { display:inline-block; text-align:center; font-size:16px; font-weight:800; border-radius:5px; padding:3px 0; height:fit-content; }
 .ccqa .tag.q { background:#1e3346; color:#9cc6ee; } .ccqa .tag.a { background:#3a3214; color:#FFCB05; }
-.ccqa .tx { font-size:19px; line-height:1.65; } .ccqa .turn:first-of-type .tx { font-weight:700; color:#dbe7f0; }
+.ccqa .tx { font-size:19px; line-height:1.65; }
+.ccqa .tx mark { background:rgba(255,203,5,.22); color:#fff; font-weight:800; padding:0 2px; border-radius:2px; }
+.ccqa .who { font-weight:800; color:#fff; margin-bottom:2px; } .ccqa .turn:first-of-type .tx { font-weight:700; color:#dbe7f0; }
 .ccsrc { background:#141c24; border-left:3px solid var(--a2); border-radius:10px; padding:12px 16px; margin:16px 0 0; font-size:18px; line-height:1.7; }
 .ccsrc a { color:#9cc6ee; font-weight:700; margin-right:12px; }
 .finnote { color:var(--mute); font-size:17px; margin:10px 0 0; }
@@ -9673,6 +9675,8 @@ function ccQs(last, n) {               // last 를 끝으로 하는 연속 n 분
   for (let i = 0; i < n; i++) { out.unshift(q + 'Q' + String(y).padStart(2, '0')); if (--q < 1) { q = 4; y--; } }
   return out;
 }
+/* 문장마다 줄바꿈 · ==핵심 구절== 은 노란 형광(12/12 — 닌텐도 예시 모양) */
+const ccTx = t => esc(t).replace(/==(.+?)==/g, '<mark>$1</mark>').replace(/\n/g, '<br>');
 function ccHtml(k, j) {
   const evs = (j.events || []).slice().sort((a, b) => qkey(b.q) - qkey(a.q));
   if (!evs.length) return '<p class="dim">정리된 설명회가 없습니다.</p>';
@@ -9715,8 +9719,8 @@ function ccHtml(k, j) {
       '<div class="ccchips"><button type="button" class="on" data-f="">전체 ' + (e.qa || []).length + '</button>' +
       ts.map(t => '<button type="button" data-f="' + esc(t) + '">' + esc(t) + '</button>').join('') + '</div>' +
       (e.qa || []).map((x, n) => '<div class="ccqa" data-t="' + esc(x.t) + '"><div class="qhd"><span class="qn">Q' + (n + 1) + '</span><span class="tp">' + esc(x.t) + '</span></div>' +
-        '<div class="turn"><span class="tag q">질문</span><div class="tx">' + esc(x.q) + '</div></div>' +
-        '<div class="turn"><span class="tag a">답변</span><div class="tx">' + esc(x.a) + '</div></div></div>').join('') +
+        '<div class="turn"><span class="tag q">질문</span><div class="tx">' + ccTx(x.q) + '</div></div>' +
+        '<div class="turn"><span class="tag a">답변</span><div class="tx">' + (x.who ? '<div class="who">' + esc(x.who) + '</div>' : '') + ccTx(x.a) + '</div></div></div>').join('') +
       '<div class="ccsrc"><b>출처</b> · ' + (e.src || []).filter(u => /^https?:\/\//.test(u)).map((u, n) =>
         '<a href="' + esc(u) + '" target="_blank" rel="noopener">질의응답 원문' + ((e.src || []).length > 1 ? ' ' + (n + 1) : '') + ' ↗</a>').join('') +
       ' · AI 가 한글로 정리했습니다</div></div>';
