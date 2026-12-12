@@ -96,7 +96,15 @@ def fetch(sym):
 
 
 def main():
-    caps = json.loads(CAPS.read_text(encoding="utf-8")).get("caps", {})
+    caps = dict(json.loads(CAPS.read_text(encoding="utf-8")).get("caps", {}))
+    # 미국 시총은 caps.json 에 없다 — 나스닥 일정 줄(earnings_us.json 의 cap, 십억 달러)에서 가장 큰 값을 쓴다
+    try:
+        for r in json.loads((HERE / "data" / "earnings_us.json").read_text(encoding="utf-8")).get("rows") or []:
+            k = "us:" + str(r.get("code") or "")
+            if r.get("cap"):
+                caps[k] = max(caps.get(k) or 0, float(r["cap"]))
+    except (OSError, ValueError, TypeError):
+        pass
     keys = sorted((k for k, v in caps.items() if k[:3] in ("us:", "jp:", "hk:") and (v or 0) >= MIN_CAP),
                   key=lambda k: -caps[k])
     try:
