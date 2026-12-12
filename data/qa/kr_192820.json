@@ -7,7 +7,11 @@
    "q": "3Q26",
    "date": "2026-11-11",
    "title": "3Q26 실적 컨퍼런스콜·IR 통화",
-   "src": [],
+   "src": [
+    "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202611121101390760765",
+    "https://contents.premium.naver.com/ystreet/irnote/contents/261111172114467am",
+    "https://www.bigtanews.co.kr/article/view/big202611140004"
+   ],
    "core": [
     {
      "h": "분기 최대 실적",
@@ -147,7 +151,13 @@
      "say": "증설 절반 가동, 1월 완료 — 병목 우려 없다"
     }
    ],
-   "shift": ""
+   "shift": "",
+   "srcl": [
+    "대한경제 11/13 기사(ODM 3사 3분기 컨콜)",
+    "노다지 IR노트 11/11 IR통화",
+    "삼성증권 주간 추천 인용 기사(11/14)"
+   ],
+   "srcnote": "증권사 리포트·기사로 정리(컨콜 원문 아님)"
   }
  ]
 }

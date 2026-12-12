@@ -7,7 +7,10 @@
    "q": "3Q26",
    "date": "2026-11-19",
    "title": "3Q26 실적 발표·컨퍼런스콜",
-   "src": [],
+   "src": [
+    "https://investors.nkt.com/files/Public/23044/4426667/nkt-interim-report-q1-q3-2026.pdf",
+    "https://quartr.com/events/nkt-nkt-q3-2026_332h7s79"
+   ],
    "core": [
     {
      "h": "매출 줄었지만 이익률 개선",
@@ -94,7 +97,12 @@
      "say": "3Q FCF -1억 2,700만 유로"
     }
    ],
-   "shift": ""
+   "shift": "",
+   "srcl": [
+    "NKT 1~3분기 보고서(11/19)",
+    "Quartr 요약"
+   ],
+   "srcnote": "기사·리포트로 정리(컨콜 원문 아님)"
   }
  ]
 }

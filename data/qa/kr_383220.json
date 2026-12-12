@@ -7,7 +7,11 @@
    "q": "3Q26",
    "date": "2026-11-10",
    "title": "3Q26 실적 컨퍼런스콜",
-   "src": [],
+   "src": [
+    "https://www.thebell.co.kr/free/content/ArticleView.asp?key=202611110517510620104594",
+    "http://www.hansbiz.co.kr/news/articleView.html?idxno=881881",
+    "https://www.ziksir.com/news/articleView.html?idxno=152789"
+   ],
    "core": [
     {
      "h": "기대치 하회",
@@ -89,7 +93,13 @@
      "say": "연간 매출은 전년 대비 소폭 성장"
     }
    ],
-   "shift": ""
+   "shift": "",
+   "srcl": [
+    "더벨 11/11 기사",
+    "한스경제 11/10 기사",
+    "직썰 11/10 기사"
+   ],
+   "srcnote": "증권사 리포트·기사로 정리(컨콜 원문 아님)"
   }
  ]
 }

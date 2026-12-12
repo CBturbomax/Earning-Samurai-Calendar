@@ -7,7 +7,11 @@
    "q": "3Q26",
    "date": "2026-11-04",
    "title": "3Q26 실적 발표(회사 측 설명)",
-   "src": [],
+   "src": [
+    "https://www.bloter.net/news/articleView.html?idxno=677879",
+    "http://www.fieldnews.kr/news/articleView.html?idxno=32896",
+    "https://dealsite.co.kr/articles/172041"
+   ],
    "core": [
     {
      "h": "나보타 분기 최대",
@@ -95,7 +99,13 @@
      "say": "중동 진출 확대·기존 거점 성장"
     }
    ],
-   "shift": ""
+   "shift": "",
+   "srcl": [
+    "블로터 11/5 기사",
+    "필드뉴스 11/6 기사",
+    "딜사이트 11/4 기사"
+   ],
+   "srcnote": "증권사 리포트·기사로 정리(컨콜 원문 아님)"
   }
  ]
 }

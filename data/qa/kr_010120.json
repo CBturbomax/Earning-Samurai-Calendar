@@ -7,7 +7,11 @@
    "q": "3Q26",
    "date": "2026-10-21",
    "title": "3Q26 실적 컨퍼런스콜",
-   "src": [],
+   "src": [
+    "https://www.huffingtonpost.kr/article/261465",
+    "https://www.fntimes.com/html/view.php?ud=202610221137263629fa6b69a559_18",
+    "https://www.fetv.co.kr/news/articleView.html?idxno=312282"
+   ],
    "core": [
     {
      "h": "분기 사상 최대 실적",
@@ -95,7 +99,13 @@
      "say": "유타 완공 전 수요는 청주 가동률 상향·협력사 증설로 대응"
     }
    ],
-   "shift": ""
+   "shift": "",
+   "srcl": [
+    "허프포스트코리아 10/22 기사(유안타증권 컨콜 정리 인용)",
+    "한국금융신문 10/22 기사",
+    "FETV 10/23 기사"
+   ],
+   "srcnote": "증권사 리포트·기사로 정리(컨콜 원문 아님)"
   }
  ]
 }

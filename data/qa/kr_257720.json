@@ -7,7 +7,11 @@
    "q": "3Q26",
    "date": "2026-11-11",
    "title": "3Q26 실적 발표 · 회사 설명",
-   "src": [],
+   "src": [
+    "https://www.mydaily.co.kr/page/view/2026111205434769213",
+    "https://www.theguru.co.kr/news/article.html?no=110910",
+    "https://www.thebell.co.kr/free/content/ArticleView.asp?key=202612071116237600102889"
+   ],
    "core": [
     {
      "h": "매출 +41.7%, 분기 최대",
@@ -100,7 +104,14 @@
      "say": "스코시마트 지분 전액 손상, 대금 회수 미지수"
     }
    ],
-   "shift": ""
+   "shift": "",
+   "srcl": [
+    "마이데일리 11/12 기사",
+    "더구루 12/12 기사",
+    "더벨 12/7 기사",
+    "맥쿼리 리포트(11/13)"
+   ],
+   "srcnote": "회사 실적 자료·기사·증권사 리포트로 정리(컨콜 원문 아님)"
   }
  ]
 }

@@ -7,7 +7,11 @@
    "q": "3Q26",
    "date": "2026-11-04",
    "title": "3Q26 실적 컨퍼런스콜",
-   "src": [],
+   "src": [
+    "https://contents.premium.naver.com/ystreet/irnote/contents/261105092342357xn",
+    "https://www.edaily.co.kr/News/Read?newsId=02092646645645064&mediaCodeNo=257",
+    "https://www.newspim.com/news/view/20261104000953"
+   ],
    "core": [
     {
      "h": "CGM 분기 최대 104억원",
@@ -190,7 +194,13 @@
      "say": "2030년까지 밸류업 계획 변함없음"
     }
    ],
-   "shift": ""
+   "shift": "",
+   "srcl": [
+    "노다지 IR노트 컨콜노트(11/05, 11월 초순 컨콜)",
+    "이데일리 11/12 기사",
+    "뉴스핌 11/4 기사"
+   ],
+   "srcnote": "증권사 리포트·기사로 정리(컨콜 원문 아님)"
   }
  ]
 }

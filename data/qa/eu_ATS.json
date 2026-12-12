@@ -7,7 +7,11 @@
    "q": "3Q26",
    "date": "2026-11-05",
    "title": "FY26/27 2분기(7~9월) 실적 발표·기자회견",
-   "src": [],
+   "src": [
+    "https://www.trend.at/news/ats-profitiert-vom-ki-boom-und-meldet-rekordumsatz",
+    "https://iconnect007.com/article/152292/at-s-reports-record-q2-results-reaffirms-fy202627-guidance/152289/",
+    "https://quartr.com/events/at-s-austria-technologie-systemtechnik-aktiengesellschaft-ats-q2-26-27_FLuMQ7aH"
+   ],
    "core": [
     {
      "h": "분기 매출 사상 최대",
@@ -131,7 +135,13 @@
      "say": "일부 소재 공급 빠듯 — 전망의 위험 요인"
     }
    ],
-   "shift": ""
+   "shift": "",
+   "srcl": [
+    "trend.at(APA) 11/5 기사",
+    "AT&S 보도자료(iConnect007 전재)",
+    "Quartr 요약"
+   ],
+   "srcnote": "기사·리포트로 정리(컨콜 원문 아님)"
   }
  ]
 }

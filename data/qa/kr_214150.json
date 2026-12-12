@@ -7,7 +7,11 @@
    "q": "3Q26",
    "date": "2026-11-12",
    "title": "3Q26 실적 컨퍼런스콜",
-   "src": [],
+   "src": [
+    "http://digitalchosun.dizzo.com/site/data/html_dir/2026/11/12/2026111280219.html",
+    "https://www.bloter.net/news/articleView.html?idxno=678689",
+    "https://www.bosa.co.kr/news/articleView.html?idxno=3017950"
+   ],
    "core": [
     {
      "h": "영업이익 270억원, YoY -28.2%",
@@ -94,7 +98,13 @@
      "say": "투자 우선, 방안은 열어둠"
     }
    ],
-   "shift": ""
+   "shift": "",
+   "srcl": [
+    "디지털조선 11/12 기사",
+    "블로터 11/16 기사",
+    "의학신문 12/3 기사"
+   ],
+   "srcnote": "증권사 리포트·기사로 정리(컨콜 원문 아님)"
   }
  ]
 }

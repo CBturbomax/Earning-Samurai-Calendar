@@ -7,7 +7,11 @@
    "q": "3Q26",
    "date": "2026-11-10",
    "title": "3Q26 실적 발표·IR",
-   "src": [],
+   "src": [
+    "https://www.bloter.net/news/articleView.html?idxno=678618",
+    "https://www.fetv.co.kr/news/articleView.html?idxno=313507",
+    "https://www.businessplus.kr/news/articleView.html?idxno=119617"
+   ],
    "core": [
     {
      "h": "영업이익 155억원, YoY +74.5%",
@@ -88,7 +92,13 @@
      "say": "듀얼 브랜드로 성장"
     }
    ],
-   "shift": ""
+   "shift": "",
+   "srcl": [
+    "블로터 11/14 기사(3Q IR 자료)",
+    "FETV 11/12 기사",
+    "비즈니스플러스 11/10 기사"
+   ],
+   "srcnote": "증권사 리포트·기사로 정리(컨콜 원문 아님)"
   }
  ]
 }

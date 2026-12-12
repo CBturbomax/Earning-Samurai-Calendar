@@ -7,7 +7,10 @@
    "q": "3Q26",
    "date": "2026-10-22",
    "title": "3Q26 실적 컨퍼런스콜",
-   "src": [],
+   "src": [
+    "https://wallstreetcn.com/livenews/3189487",
+    "https://quartr.com/events/be-semiconductor-industries-n-v-besi-q3-2026_3eFihym3"
+   ],
    "core": [
     {
      "h": "매출 두 배 넘게",
@@ -94,7 +97,12 @@
      "say": "ASML과는 협력 관계라고 강조"
     }
    ],
-   "shift": ""
+   "shift": "",
+   "srcl": [
+    "화얼제젠원(华尔街见闻) 애널리스트 콜 요약",
+    "Quartr 3Q26 요약"
+   ],
+   "srcnote": "기사·리포트로 정리(컨콜 원문 아님)"
   }
  ]
 }

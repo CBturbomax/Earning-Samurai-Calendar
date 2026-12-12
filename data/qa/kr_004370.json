@@ -7,7 +7,11 @@
    "q": "3Q26",
    "date": "2026-11-13",
    "title": "3Q26 실적 컨퍼런스콜",
-   "src": [],
+   "src": [
+    "https://www.socialvalue.kr/news/view/1065588055423879",
+    "https://www.newsquest.co.kr/news/articleView.html?idxno=305150",
+    "https://www.bloter.net/news/articleView.html?idxno=680483"
+   ],
    "core": [
     {
      "h": "기대치 하회",
@@ -83,7 +87,14 @@
      "say": "팜유·포장재·물류·에너지 비용 부담 지속"
     }
    ],
-   "shift": ""
+   "shift": "",
+   "srcl": [
+    "소셜밸류 11/13 기사",
+    "뉴스퀘스트 11/16 기사(LS증권 리포트)",
+    "블로터 12/4 기사",
+    "맥쿼리 리포트(11/16)"
+   ],
+   "srcnote": "증권사 리포트·기사로 정리(컨콜 원문 아님)"
   }
  ]
 }

@@ -7,7 +7,10 @@
    "q": "3Q26",
    "date": "2026-10-22",
    "title": "9M26 매출 발표 컨퍼런스콜",
-   "src": [],
+   "src": [
+    "https://mfn.se/all/a/nexans/nexans-9m-2026-exceptionally-high-momentum-in-pwr-grid-and-pwr-connect-pwr-transmission-continued-growth-normalization-2026-guidance-confirmed-670f0862",
+    "https://quartr.com/events/nexans-nex-q3-2026_oC2VjB7Q"
+   ],
    "core": [
     {
      "h": "3Q 유기 성장 9%",
@@ -89,7 +92,12 @@
      "say": "2027~2028년 유기 성장 연 3~5% 유지"
     }
    ],
-   "shift": ""
+   "shift": "",
+   "srcl": [
+    "넥상스 9M26 보도자료",
+    "Quartr 요약"
+   ],
+   "srcnote": "기사·리포트로 정리(컨콜 원문 아님)"
   }
  ]
 }

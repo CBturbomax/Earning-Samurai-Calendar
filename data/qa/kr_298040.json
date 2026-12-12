@@ -7,7 +7,11 @@
    "q": "3Q26",
    "date": "2026-10-30",
    "title": "3Q26 실적 발표·IR",
-   "src": [],
+   "src": [
+    "http://sateconomy.co.kr/news/view/1065616131338714",
+    "https://www.etoday.co.kr/news/view/2642753",
+    "https://www.newsquest.co.kr/news/articleView.html?idxno=304015"
+   ],
    "core": [
     {
      "h": "이익은 기대 하회",
@@ -89,7 +93,13 @@
      "say": "이연된 GIS 등 매출이 4분기에 반영될 예정"
     }
    ],
-   "shift": ""
+   "shift": "",
+   "srcl": [
+    "토요경제 10/30 기사",
+    "이투데이 11/2 기사(신한투자증권 리포트 인용)",
+    "뉴스퀘스트 11/2 기사(하나증권 리포트 인용)"
+   ],
+   "srcnote": "증권사 리포트·기사로 정리(컨콜 원문 아님)"
   }
  ]
 }

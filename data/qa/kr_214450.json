@@ -7,7 +7,11 @@
    "q": "3Q26",
    "date": "2026-11-06",
    "title": "3Q26 실적 컨퍼런스콜·IR",
-   "src": [],
+   "src": [
+    "https://www.edaily.co.kr/News/Read?newsId=03978646645645392&mediaCodeNo=257",
+    "https://news.dealsitetv.com/articles/178541",
+    "https://www.widedaily.com/news/articleView.html?idxno=303029"
+   ],
    "core": [
     {
      "h": "매출 +26.7%, 이익은 제자리",
@@ -100,7 +104,13 @@
      "say": "스킨부스터 성수기 반등 기대"
     }
    ],
-   "shift": ""
+   "shift": "",
+   "srcl": [
+    "이데일리 11/13 기사",
+    "딜사이트경제TV 11/17 기사",
+    "와이드경제 11/6 기사"
+   ],
+   "srcnote": "증권사 리포트·기사로 정리(컨콜 원문 아님)"
   }
  ]
 }

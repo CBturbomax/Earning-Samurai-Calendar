@@ -7,7 +7,11 @@
    "q": "3Q26",
    "date": "2026-11-16",
    "title": "3Q26 실적 발표(회사 측 설명)",
-   "src": [],
+   "src": [
+    "https://www.mt.co.kr/thebio/2026/11/16/2026111614252532134",
+    "https://www.dailypharm.com/user/news/344616?REFERER=NP",
+    "https://www.edaily.co.kr/News/Read?newsId=01810566645646376&mediaCodeNo=257"
+   ],
    "core": [
     {
      "h": "연결 이익 감소는 자회사 탓",
@@ -94,7 +98,13 @@
      "say": "DDS 기반 신약 순차 상업화 계획"
     }
    ],
-   "shift": ""
+   "shift": "",
+   "srcl": [
+    "머니투데이 11/16 기사",
+    "데일리팜 11/16 기사",
+    "이데일리 11/16 기사"
+   ],
+   "srcnote": "증권사 리포트·기사로 정리(컨콜 원문 아님)"
   }
  ]
 }

@@ -7,7 +7,10 @@
    "q": "3Q26",
    "date": "2026-10-21",
    "title": "3Q26 매출 발표",
-   "src": [],
+   "src": [
+    "https://www.interparfums-finance.fr/en/publications/press-release/press-releases-2026/q3-2026-salese265-5m-4-8/",
+    "https://www.finanzwire.com/press-release/inter-parfums-epa-itp-q3-2026-sales-2655m-48-AVcgFDw7TJX"
+   ],
    "core": [
     {
      "h": "3분기 매출 2.655억 유로",
@@ -72,7 +75,12 @@
      "say": "중동·동유럽 불확실성."
     }
    ],
-   "shift": ""
+   "shift": "",
+   "srcl": [
+    "인터파퓸 3Q26 매출 보도자료",
+    "Finanzwire 보도자료 전재"
+   ],
+   "srcnote": "기사·리포트로 정리(컨콜 원문 아님)"
   }
  ]
 }

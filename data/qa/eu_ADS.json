@@ -7,7 +7,12 @@
    "q": "3Q26",
    "date": "2026-10-29",
    "title": "3Q26 실적 컨퍼런스콜",
-   "src": [],
+   "src": [
+    "https://www.investing.com/news/transcripts/earnings-call-transcript-adidas-tops-q3-2026-estimates-and-lifts-profit-outlook-93CH-4989477",
+    "https://company.adidas.com/en/media/press-releases/adidas-achieves-record-results-in-the-third-quarter-of-2026-and-increases-full-year-profit-outlook",
+    "https://finance.yahoo.com/markets/stocks/articles/adidas-ag-adddf-q3-2026-150520918.html",
+    "https://wwd.com/footwear-news/shoe-industry-news/adidas-q3-earnings-2026-highest-revenue-ever-guidance-raised-1239390847/"
+   ],
    "core": [
     {
      "h": "3분기 매출 72.52억 유로, 사상 최대",
@@ -133,7 +138,14 @@
      "say": "높은 한 자릿수 성장·EBIT 약 10%."
     }
    ],
-   "shift": ""
+   "shift": "",
+   "srcl": [
+    "Investing.com 컨콜 대본 기사",
+    "아디다스 3Q26 보도자료",
+    "Yahoo Finance 컨콜 요약(GuruFocus)",
+    "WWD 기사"
+   ],
+   "srcnote": "기사·리포트로 정리(컨콜 원문 아님)"
   }
  ]
 }

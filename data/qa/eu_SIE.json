@@ -7,7 +7,11 @@
    "q": "3Q26",
    "date": "2026-11-12",
    "title": "FY26 4분기(7~9월) 실적 발표·컨퍼런스콜",
-   "src": [],
+   "src": [
+    "https://assets.new.siemens.com/siemens/assets/api/uuid:ea668696-0ed5-4a60-8c64-2e4554ef0cdc/HQCOPR202611097496EN.pdf",
+    "https://india.entrepreneur.com/?p=101560",
+    "https://quartr.com/events/siemens-ag-sie-q4-2026_3329SFFY"
+   ],
    "core": [
     {
      "h": "4Q 수주 사상 최대",
@@ -94,7 +98,13 @@
      "say": "배당 5.35→5.50유로, 헬시니어스 지분 분배"
     }
    ],
-   "shift": ""
+   "shift": "",
+   "srcl": [
+    "지멘스 FY26 보도자료(11/12)",
+    "Entrepreneur India 11/14 기사",
+    "Quartr 요약"
+   ],
+   "srcnote": "기사·리포트로 정리(컨콜 원문 아님)"
   }
  ]
 }

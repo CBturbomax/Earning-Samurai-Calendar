@@ -7,7 +7,12 @@
    "q": "3Q26",
    "date": "2026-10-27",
    "title": "3Q26 실적(9개월) 컨퍼런스콜",
-   "src": [],
+   "src": [
+    "https://ca.investing.com/news/stock-market-news/earnings-call-transcript-beiersdorf-q3-2026-sales-slip-as-premium-brands-shine-93CH-4904906",
+    "https://finance.yahoo.com/markets/stocks/articles/beiersdorf-ag-bdrff-q3-2026-150228003.html",
+    "https://finance.yahoo.com/quote/BDRFF/earnings/BDRFF-Q3-2026-earnings_call-658673.html",
+    "https://worthbury.com/magazine/briefing/beiersdorf-nivea-q3-2026-sales-decline/"
+   ],
    "core": [
     {
      "h": "9개월 매출 73.14억 유로",
@@ -132,7 +137,14 @@
      "say": "연간 전망 유지."
     }
    ],
-   "shift": ""
+   "shift": "",
+   "srcl": [
+    "Investing.com 컨콜 대본 기사",
+    "Yahoo Finance 컨콜 요약(GuruFocus)",
+    "Yahoo Finance 컨콜 대본",
+    "Worthbury 기사"
+   ],
+   "srcnote": "기사·리포트로 정리(컨콜 원문 아님)"
   }
  ]
 }

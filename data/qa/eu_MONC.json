@@ -7,7 +7,12 @@
    "q": "3Q26",
    "date": "2026-10-21",
    "title": "3Q26 매출 발표 컨퍼런스콜",
-   "src": [],
+   "src": [
+    "https://www.investing.com/news/transcripts/earnings-call-transcript-moncler-q3-2026-sales-soften-as-stock-stays-near-lows-93CH-4963771",
+    "https://www.gurufocus.com/news/9134975/q3-2026-moncler-spa-interim-management-statement-call-transcript",
+    "https://wwd.com/business-news/financial/moncler-group-records-nine-months-revenue-growth-1239379359/",
+    "https://fashionunited.uk/news/business/moncler-group-revenues-grow-6-percent-in-first-9-months-of-2026/2026102190995"
+   ],
    "core": [
     {
      "h": "3분기 매출 약 6.06억 유로, 보합",
@@ -117,7 +122,14 @@
      "say": "약 29% 목표, 매출에 달림."
     }
    ],
-   "shift": ""
+   "shift": "",
+   "srcl": [
+    "Investing.com 컨콜 대본 기사",
+    "GuruFocus 컨콜 대본",
+    "WWD 기사",
+    "FashionUnited 기사"
+   ],
+   "srcnote": "기사·리포트로 정리(컨콜 원문 아님)"
   }
  ]
 }
