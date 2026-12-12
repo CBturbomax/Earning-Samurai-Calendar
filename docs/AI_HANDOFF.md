@@ -587,3 +587,7 @@
   **Trend Samurai** `71adf49c-82e2-49e4-ab9c-c34d7ef94a1d`(옛 이름 perfect-dedication, 저장소 CBturbomax/Trend-Samurai).
 - 토큰은 계정 전체 권한 — 회원님이 railway.com/account/tokens 에서 지우면 바로 막힌다.
 - 2026-12-11 분기 실적 차트에 다음 분기 가이던스 E칸(노란 띠·점선, 중간값) — `nqguide.py` · `attach_nq` · `docs/notes/screen.md` 끝.
+
+- **"○○ 넣어줘" = 상세창 전부 채우기 (회원님 12/12).** 분기 실적·발표일만이 아니다 — 사업부/브랜드·지역 브레이크다운,
+  연간 표(직전년도 실적 · 당해·차기·차차기 컨센서스 → PER·PBR·PSR, 한국은 `data/kr_raw/fcst.json`), 시총,
+  다음 분기 컨센 막대(`data/nq_cons.json`)까지 한 번에. 공시에 없는 숫자(예: 네오팜 브랜드 매출)는 증권사 리포트 실적 칸에서 찾는다.
