@@ -85,7 +85,8 @@ OUT = HERE / "data" / "segments_edgar.json"
 
 EDGAR_VER = 1
 # 2 — 지역 축(geo)과 수주잔고(RPO)를 같이 뜯는다.
-PARSE_VER = 3      # 3: ReportableSubsegments 표시도 부문 값(CAT)
+PARSE_VER = 4      # 4: 덮어쓰기 대신 합치기(덮여 사라진 최근 분기를 다시 읽는다)
+# 3: ReportableSubsegments 표시도 부문 값(CAT)
 
 IDX = "https://www.sec.gov/Archives/edgar/full-index/{y}/QTR{q}/form.idx"
 FOLDER = "https://www.sec.gov/Archives/edgar/data/{cik}/{acc}"
@@ -439,6 +440,37 @@ def load_old():
     return d
 
 
+def _merge_pts(a, b):
+    """같은 이름 줄끼리 날짜로 합친다. 겹치는 날은 새로 읽은 쪽(b)."""
+    by = {r[0]: r for r in (a or [])}
+    for r in b or []:
+        by[r[0]] = r
+    return [by[d] for d in sorted(by)]
+
+
+def merge_rec(prev, rec):
+    """**덮어쓰지 않고 합친다.** 한 실행은 회사마다 서류 두 장만 본다. 그래서
+    다음 실행이 더 옛 서류를 읽으면 그 결과로 덮어써 최근 분기가 사라졌다
+    (12/12 실측: 1,383종목이 2026-06 에서 멈춤 — 11월 10-Q 를 읽고도 덮임).
+    이름이 같으면 날짜로 합치고, 다르면 마지막 날짜가 더 늦은 쪽을 남긴다."""
+    if not prev or prev.get("v") != rec.get("v"):
+        return rec
+    def last(r):
+        return max((p[0] for p in r.get("pts") or []), default="")
+    if prev.get("names") == rec.get("names") and prev.get("axis") == rec.get("axis"):
+        out = dict(rec)
+        out["pts"] = _merge_pts(prev.get("pts"), rec.get("pts"))
+    else:
+        out = dict(rec if last(rec) >= last(prev) else prev)
+    pg, rg = prev.get("geo"), rec.get("geo")
+    if pg and rg and pg.get("names") == rg.get("names"):
+        out["geo"] = dict(rg, pts=_merge_pts(pg.get("pts"), rg.get("pts")))
+    elif pg or rg:
+        cand = [g for g in (pg, rg) if g]
+        out["geo"] = max(cand, key=last)
+    return out
+
+
 def save(old, facts_by_cik, pairs_by_cik, by_cik, done):
     """쌓은 것을 종목 기록으로. 축·상계·누계 규칙은 벌크와 한 벌이다.
 
@@ -459,7 +491,7 @@ def save(old, facts_by_cik, pairs_by_cik, by_cik, done):
             rec["geo"] = ss.dedupe_names(rec["geo"])
         rec["v"] = EDGAR_VER
         for t in by_cik.get(cik, []):
-            old["stocks"][t] = rec
+            old["stocks"][t] = merge_rec(old["stocks"].get(t), rec)
             made += 1
     ss.MIN_PTS, ss.MIN_MEMBER_PTS = keep
     # 수주잔고는 쌓는다 — 서류 두 장씩만 보므로 지난 실행이 본 날을 버리면 안 된다.
