@@ -18,6 +18,7 @@
 | `collect.yml` | **5분**(크론 하한) | `data/earnings.json` · `data/earnings_jp_sched.json` · `data/earnings_us.json` · `data/earnings_hk.json` · `data/caps.json` · `data/fx_q.json`(하루 한 번) |
 | `numbers.yml` | **5분**(크론 하한) | `data/financials.json` · `data/financials_intl.json` · `data/gp_q.json`(비교 탭 GP) · `data/segments.json` · `data/segments_hk.json` · `data/desc.json` |
 | `fcst.yml` | 25분 루프 | `data/forecast.json` (연간 표 컨센서스) |
+| `cons.yml` | 하루 두 번(06:23·18:23 KST) 20분 | `data/nq_cons_auto.json` (다음 분기 매출 컨센서스 — 야후) |
 | `segments.yml` | 30분 | `data/segments_sec.json` · `data/segments_edgar.json` · `data/segments_fpi.json` · `data/financials_fpi.json` · `data/rpo_us.json` |
 | `monthly.yml` | 10분 | `data/monthly_nums_jp.json` (월매출 수치 — 첨부 PDF) · `data/monthly_web_jp.json` (월매출 — 流通ニュース) · `data/monthly_ir_jp.json` (월매출 — 회사 IR) |
 | `segments_edinet.yml` | 하루 1번 | `data/segments_jp_hist.json` (EDINETDB_KEY 있을 때만 · 12/11 전엔 돌리는 워크플로가 없어 10월에 멈춰 있었다) |
