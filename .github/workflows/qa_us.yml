@@ -9,9 +9,9 @@ on:
   workflow_dispatch:
     inputs:
       back:
-        description: '회사마다 최신 몇 분기까지 정리할까 (백필은 4)'
+        description: '회사마다 최신 몇 분기까지 정리할까 (12/12 회원님 "다 메워" — 기본 4, 이미 정리한 분기는 장부가 건너뛴다)'
         required: false
-        default: '1'
+        default: '4'
       months:
         description: '모틀리풀 사이트맵 몇 달치를 볼까 (백필은 13)'
         required: false
@@ -59,7 +59,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 10
         env:
-          QA_MONTHS: ${{ github.event.inputs.months || '2' }}
+          QA_MONTHS: ${{ github.event.inputs.months || '13' }}   # 12/12 — 작은 회사도 지난 4분기까지(사이트맵 한 달 = 요청 하나라 싸다)
         run: |
           set -o pipefail
           python scrape_qa_us.py | tee scan.log
@@ -75,7 +75,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 32
         env:
-          QA_BACK: ${{ github.event.inputs.back || '1' }}
+          QA_BACK: ${{ github.event.inputs.back || '4' }}
           QA_AI_SECS: '1560'
         run: |
           set -o pipefail
@@ -91,4 +91,4 @@ jobs:
         if: always() && steps.ai.outputs.more == '1'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run qa_us.yml --repo "${{ github.repository }}" --ref main -f skip_scan=1 -f back="${{ github.event.inputs.back || '1' }}" || true
+        run: gh workflow run qa_us.yml --repo "${{ github.repository }}" --ref main -f skip_scan=1 -f back="${{ github.event.inputs.back || '4' }}" || true
