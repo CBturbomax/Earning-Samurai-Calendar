@@ -1,5 +1,5 @@
 # 미국 회사 실적 컨퍼런스콜 — 모틀리풀 원문을 찾고(scrape_qa_us.py) GPT 가 한글로 정리(ai_qa_us.py)한다.
-# **이 워크플로가 data/qa_us.json · data/qa_ai_us.json · data/qa/us_*.json 의 주인이다.** (data/qa/jp_*.json 은 qa_jp.yml)
+# **이 워크플로가 data/qa_us.json · data/qa_us_ir.json · data/qa_ai_us.json · data/qa/us_*.json 의 주인이다.** (data/qa/jp_*.json 은 qa_jp.yml)
 # 회원님(12/12): 미국 정리는 GPT(코덱스, gpt-6.3-astra)로. Claude 토큰은 넘기지 않는다 — 코덱스가 막히면 그냥 멈춘다.
 name: 미국 질의응답(컨콜)
 
@@ -66,6 +66,18 @@ jobs:
           set -o pipefail
           python scrape_qa_us.py | tee scan.log
           { echo '### 미국 컨콜 원문 목록'; echo '```'; tail -10 scan.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: poppler
+        run: command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils) || true
+      - name: 🏢 회사 IR 에서 빠진 분기 대본(소비재)
+        if: github.event.inputs.skip_scan != '1'
+        continue-on-error: true
+        timeout-minutes: 14
+        env:
+          QA_IR_SECS: '660'
+        run: |
+          set -o pipefail
+          python scrape_qa_us_ir.py | tee ir.log
+          { echo '### 미국 IR 대본'; echo '```'; grep -E '^  \+|IR 대본' ir.log | tail -40; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Codex CLI
         if: env.CODEX_AUTH_JSON != ''
         run: |
@@ -86,9 +98,9 @@ jobs:
       - name: 저장소에 반영
         if: always()
         run: |
-          rm -f scan.log ai.log
+          rm -f scan.log ai.log ir.log
           bash .github/scripts/save_owned.sh "미국 질의응답 $(date -u +%F' '%H:%M) [skip ci]" \
-            data/qa_us.json data/qa_ai_us.json data/qa/us_*.json
+            data/qa_us.json data/qa_us_ir.json data/qa_ai_us.json data/qa/us_*.json
       - name: 다음 실행(남은 회사가 있으면 이어달리기)
         if: always() && steps.ai.outputs.more == '1'
         env:

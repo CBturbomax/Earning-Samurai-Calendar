@@ -25,7 +25,7 @@
 | `geo_jp.yml` | 30분 + 이어달리기 | `data/geo_jp.json` (일본 지역별 매출·수주 — 최근 TDnet + 옛 JPX 보관소 거슬러 받기, 세 갈래) |
 | `ai_seg.yml` | 30분 | `data/segments_aipr.json` (AI 사업부 판독 — 최근 분기 보도자료) |
 | `qa_jp.yml` | 하루 두 번(10:23·18:23 KST) + 이어달리기 · 12조각 동시 → `save` 가 합쳐 한 번 푸시 | `data/qa_jp.json` · `data/qa_ai_jp.json` · `data/qa/jp_*.json` (일본 결산설명회 질의응답 — 상세창 컨콜 탭) |
-| `qa_us.yml` | 하루 두 번(09:41·21:41 KST) + 이어달리기 | `data/qa_us.json` · `data/qa_ai_us.json` · `data/qa/us_*.json` (미국 컨콜 — 모틀리풀 원문, GPT 정리) |
+| `qa_us.yml` | 하루 두 번(09:41·21:41 KST) + 이어달리기 | `data/qa_us.json` · `data/qa_us_ir.json`(회사 IR 대본) · `data/qa_ai_us.json` · `data/qa/us_*.json` (미국 컨콜 — 모틀리풀 원문, GPT 정리) |
 | `codex_refresh.yml` | 하루 한 번(06:17 KST) | Actions 캐시 `codex-auth-*` (코덱스 로그인 — 잠가 둔 auth.json, 공개 저장소라 커밋하지 않는다. 매일 일부러 갱신해 새 토큰 저장, 다른 코덱스 워크플로는 `.github/scripts/codex_auth.sh` 로 읽기만) |
 | `ai_fpi.yml` | **손으로만**(자동 꺼 둠) | `data/fpi_pr.json` (외국 기업 6-K 보도자료 — 분기 총매출·사업부) |
 | `ai_fill.yml` | 이어달리기 + 30분 | `data/ai_fill_s{0..3}.json` (AI 빈칸 메우기 1Q18~ — **네 갈래 동시**, 갈래마다 제 파일. 옛 `ai_fill.json` 은 읽기만) |

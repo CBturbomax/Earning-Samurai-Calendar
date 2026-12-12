@@ -101,7 +101,7 @@ def split_call(t):
     """대본 → (경영진 발표, 질의응답). 못 가르면 ('', '')."""
     i = t.find("Full Conference Call Transcript")
     if i < 0:
-        m = re.search(r"\n\s*Operator\s*:", t)
+        m = re.search(r"\n\s*Operator\s*:", t) or re.search(r"\n\s*Operator\b", t)   # IR 대본은 콜론 없이 줄머리에
         i = m.start() if m else -1
     if i < 0:
         return "", ""
@@ -233,8 +233,13 @@ def main():
         with lock:
             if cnt["stop"] or (not only and (time.time() - t0 > SECS or cnt["calls"] >= MAX_CALLS)):
                 return
-        raw = get(d["url"])
-        prep, qa = split_call(page_text(raw)) if raw else ("", "")
+        if d.get("src") == "ir" and d.get("kind") == "pdf":     # 회사 IR 의 공식 대본 PDF(scrape_qa_us_ir.py)
+            import scrape_qa_jp as J
+            raw = J.doc_text(d, pages=80)
+            prep, qa = split_call("\n" + raw) if raw else ("", "")
+        else:
+            raw = get(d["url"])
+            prep, qa = split_call(page_text(raw)) if raw else ("", "")
         if len(qa) < 1500:
             with lock:
                 led["fail"][key] = (led["fail"].get(key) or 0) + 1
