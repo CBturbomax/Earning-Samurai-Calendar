@@ -36,7 +36,7 @@ HERE = Path(__file__).resolve().parent
 SRC = HERE / "data" / "qa_jp.json"
 DIR = HERE / "data" / "qa"
 LEDGER = HERE / "data" / "qa_ai_jp.json"
-VER = 2                       # 올리면 정리를 통째로 다시 한다
+VER = 3                       # 올리면 정리를 통째로 다시 한다
 SECS = int(os.environ.get("QA_AI_SECS", "1500"))
 MAX_CALLS = int(os.environ.get("QA_AI_MAX", "60"))
 WORKERS = int(os.environ.get("QA_AI_WORKERS", "3"))
@@ -155,8 +155,8 @@ def clean(j, src_norm):
 
 def prior_text(events, q):
     lines = []
-    for ev in events:
-        if ev["q"] >= q:
+    for ev in sorted(events, key=lambda e: qkey(e["q"]), reverse=True):
+        if qkey(ev["q"]) >= qkey(q):       # 글자 비교("4Q25" >= "1Q26")는 연도를 못 본다 — 미래 분기가 '지난 분기'로 들어갔었다(12/12)
             continue
         for t in ev.get("tone") or []:
             lines.append(f"- {ev['q']} · {t['theme']} · {t['lv']} · {t['say']}")

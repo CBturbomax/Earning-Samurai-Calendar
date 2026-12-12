@@ -37,7 +37,7 @@ HERE = Path(__file__).resolve().parent
 SRC = HERE / "data" / "qa_us.json"
 DIR = HERE / "data" / "qa"
 LEDGER = HERE / "data" / "qa_ai_us.json"
-VER = 1
+VER = 2                       # 올리면 정리를 통째로 다시 한다(옛 칸도 비운다 — 분기 이름이 바뀌었을 수 있다)
 SECS = int(os.environ.get("QA_AI_SECS", "1500"))
 MAX_CALLS = int(os.environ.get("QA_AI_MAX", "60"))
 WORKERS = int(os.environ.get("QA_AI_WORKERS", "3"))
@@ -128,6 +128,18 @@ def call_date(raw):
     return None
 
 
+def load(path, code):
+    """회사 파일. 판이 다르면(VER) 옛 칸을 버린다 — 12/12 분기 이름 고침(발표일 − 90일 → 회계 분기 표기)으로
+    같은 원문이 다른 분기에 붙어 있을 수 있다. 버린 칸은 이번 판 정리에서 다시 찬다."""
+    try:
+        cur = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        cur = {}
+    if cur.get("v") != VER:
+        cur = {"code": code, "events": []}
+    return cur
+
+
 def main():
     only = [a for a in sys.argv[1:] if re.fullmatch(r"[A-Z][A-Z0-9.\-]{0,6}", a)]
     if not shutil.which("codex") and ai_seg.ENGINE == "codex":
@@ -185,10 +197,7 @@ def main():
             return
         path = DIR / f"us_{code}.json"
         with lock:
-            try:
-                cur = json.loads(path.read_text(encoding="utf-8"))
-            except (OSError, ValueError):
-                cur = {"code": code, "events": []}
+            cur = load(path, code)
             cnt["calls"] += 1
         prompt = PROMPT.format(name=names.get(code, code), code=code, fq=d.get("fq", ""), q=d["q"],
                                prior=prior_text(cur["events"], d["q"]), prep=prep[:PREP_CHARS], qa=qa[:QA_CHARS])
@@ -216,14 +225,11 @@ def main():
             if not got:
                 print(f"  {code} {d['q']}: 탈락 — {why}")
                 return
-            try:
-                cur = json.loads(path.read_text(encoding="utf-8"))
-            except (OSError, ValueError):
-                cur = {"code": code, "events": []}
+            cur = load(path, code)
             ev = {"q": d["q"], "date": (cd.isoformat() if cd and cd <= date.fromisoformat(d["date"]) else d["date"]),
                   "src": [d["url"]], "title": f"{d.get('fq', '')} Earnings Call",
                   **{k: v for k, v in got.items() if k not in ("dropped", "period")}}
-            cur["events"] = sorted([e for e in cur["events"] if e["q"] != ev["q"]] + [ev], key=lambda e: qkey(e["q"]), reverse=True)
+            cur["events"] = sorted([e for e in cur["events"] if e["q"] != ev["q"] and e.get("src") != ev["src"]] + [ev], key=lambda e: qkey(e["q"]), reverse=True)
             cur["name"] = names.get(code, cur.get("name", ""))
             cur["v"] = VER
             blob = json.dumps(cur, ensure_ascii=False, separators=(",", ":"))
