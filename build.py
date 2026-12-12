@@ -9822,12 +9822,12 @@ const ccAns = x => {
 };
 const ccCore = core => {
   if (!(core || []).length) return '';
-  return '<div class="cchd">핵심</div><div class="cccore">' + core.map(c => typeof c === 'string'
+  return '<div class="cchd">요약</div><div class="cccore">' + core.map(c => typeof c === 'string'
     ? '<div class="it n"><b></b><span>' + esc(c) + '</span></div>'
     : '<div class="it ' + (c.c || 'n') + '"><b>' + esc(c.h || '') + '</b><span>' + esc(c.s || '') + '</span></div>').join('') + '</div>';
 };
 const CCTAG = { 주목: 'g', 필독: 'y', 경고: 'r' };
-const ccQuo = e => (e.quotes || []).length ? '<div class="cchd">꼭 볼 말</div><div class="ccquo">' + e.quotes.map(x =>
+const ccQuo = e => (e.quotes || []).length ? '<div class="cchd">핵심</div><div class="ccquo">' + e.quotes.map(x =>
   '<div class="qc ' + (CCTAG[x.tag] || 'g') + '"' + (x.n ? ' data-ev="' + e.q + '" data-n="' + x.n + '"' : '') + '>' +
   '<div class="hd"><span class="tg">' + esc(x.tag || '주목') + '</span>' + (x.why ? '<b>' + esc(x.why) + '</b>' : '') + '</div>' +
   '<div class="qt">“' + ccTx(x.q) + '”</div>' + (x.who ? '<div class="by">' + esc(x.who) + '</div>' : '') + '</div>').join('') + '</div>' : '';
