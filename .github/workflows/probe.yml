@@ -1,6 +1,6 @@
 # 소스를 떠보는 자리. 결과만 probe-out 가지에 남기고 아무것도 커밋하지 않는다. **dispatch 전용이다.**
-# 12/12: 코덱스 로그인(기기 코드). 코드는 공개 로그에 찍지 않고 공개키(.github/probe_pub.pem)로 잠가 probe-login 가지에만 둔다.
-#        로그인 정보(auth.json)는 EDINETDB_KEY 에서 뽑은 열쇠로 잠가 codex_auth.enc 로 남긴다.
+# 12/12: 컨콜 문답 새 모양(줄바꿈·노란 형광·답한 사람) 떠보기 — 일본 셋(qa_jp 와 같은 설정) + 미국 셋(GPT 아스트라).
+# 코덱스 기기 코드 로그인이 다시 필요하면 git 이력의 3067b2c 판을 쓴다.
 name: 소스 접근 확인
 
 on:
@@ -12,44 +12,35 @@ jobs:
     timeout-minutes: 60
     permissions:
       contents: write
+    env:
+      CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
+      EDINETDB_KEY: ${{ secrets.EDINETDB_KEY }}
+      TOK1: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      TOK2: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN_2 }}
+      AI_ENGINE: codex
     steps:
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/.codex-store
+          key: codex-auth-none
+          restore-keys: codex-auth-
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: 🔑 코덱스 로그인(기기 코드) + 미국 컨콜 GPT 정리 세 곳
+      - name: 🔎 컨콜 문답 새 모양 — 일본 셋 + 미국 셋
         continue-on-error: true
-        env:
-          EK: ${{ secrets.EDINETDB_KEY }}
-          AI_ENGINE: codex
-          CODEX_MODEL: gpt-6.3-astra
-          CODEX_EFFORT: medium
         run: |
           set +e
-          mkdir -p /tmp/out /tmp/lg ~/.codex
-          [ -n "$EK" ] && echo "key ok" > /tmp/out/login.txt || { echo "no key" > /tmp/out/login.txt; exit 0; }
-          npm install -g @openai/codex >/dev/null 2>&1; codex --version >> /tmp/out/login.txt 2>&1
-          (timeout 900 codex login --device-auth > /tmp/lg/raw.log 2>&1; echo "exit=$?" > /tmp/lg/done) &
-          for i in $(seq 1 60); do grep -qE '[A-Z0-9]{4}-[A-Z0-9]{4,5}' /tmp/lg/raw.log 2>/dev/null && break; [ -f /tmp/lg/done ] && break; sleep 2; done
-          C=$(grep -oE '[A-Z0-9]{4}-[A-Z0-9]{4,5}' /tmp/lg/raw.log | head -1); [ -n "$C" ] && echo "::add-mask::$C"
-          sed 's/\x1b\[[0-9;]*[a-zA-Z]//g' /tmp/lg/raw.log | head -c 4000 > /tmp/lg/clean.log
-          mkdir -p /tmp/pl && openssl rand -hex 32 > /tmp/lg/k
-          openssl enc -aes-256-cbc -pbkdf2 -salt -pass file:/tmp/lg/k -in /tmp/lg/clean.log -out /tmp/pl/log.enc
-          openssl pkeyutl -encrypt -pubin -inkey .github/probe_pub.pem -pkeyopt rsa_padding_mode:oaep -in /tmp/lg/k -out /tmp/pl/k.enc
-          (cd /tmp/pl && git init -q && git add . && git -c user.name=bot -c user.email=b@b commit -qm code && \
-            git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/probe-login)
-          echo "code pushed" >> /tmp/out/login.txt
-          QA_MONTHS=4 python scrape_qa_us.py > /tmp/out/scan.log 2>&1; cp data/qa_us.json /tmp/out/ || true
-          while [ ! -f /tmp/lg/done ]; do sleep 3; done
-          cat /tmp/lg/done >> /tmp/out/login.txt
-          [ -s ~/.codex/auth.json ] || { echo "no auth.json" >> /tmp/out/login.txt; exit 0; }
-          K=$(printf 'codex-auth:%s' "$EK" | sha256sum | cut -c1-64)
-          save() { openssl enc -aes-256-cbc -pbkdf2 -salt -pass env:K -in ~/.codex/auth.json -out /tmp/out/codex_auth.enc; }
-          export K; save; echo "auth saved" >> /tmp/out/login.txt
-          (cd /tmp && timeout 300 codex exec --skip-git-repo-check --model gpt-6.3-astra "Reply with exactly: OK" > /tmp/out/ok.txt 2>&1); echo "ok_exit=$?" >> /tmp/out/login.txt
-          W=$PWD; (cd /tmp && timeout 1500 python "$W/ai_qa_us.py" NVDA AAPL MSFT) > /tmp/out/ai.log 2>&1
-          save
-          mkdir -p /tmp/out/qa && cp data/qa/us_*.json /tmp/out/qa/ 2>/dev/null || true
+          mkdir -p /tmp/out/qa ~/.codex
+          bash "$GITHUB_WORKSPACE/.github/scripts/codex_auth.sh" > ~/.codex/auth.json && chmod 600 ~/.codex/auth.json
+          npm install -g @openai/codex >/dev/null 2>&1; codex --version > /tmp/out/ai.log 2>&1
+          W=$PWD
+          (cd /tmp && CODEX_EFFORT=low QA_BACK=1 timeout 1500 python "$W/ai_qa_jp.py" 7832 6981 7203) >> /tmp/out/ai.log 2>&1
+          QA_MONTHS=4 python scrape_qa_us.py > /tmp/out/scan.log 2>&1
+          (cd /tmp && CODEX_MODEL=gpt-6.3-astra CODEX_EFFORT=medium timeout 1500 python "$W/ai_qa_us.py" NVDA AAPL MSFT) >> /tmp/out/ai.log 2>&1
+          cp data/qa/jp_7832.json data/qa/jp_6981.json data/qa/jp_7203.json data/qa/us_*.json /tmp/out/qa/ 2>/dev/null
+          rm -f ~/.codex/auth.json
       - name: 결과를 probe-out 가지에
         if: always()
         run: |
