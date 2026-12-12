@@ -38,7 +38,8 @@ MONTHS = int(os.environ.get("QA_MONTHS", "2"))
 KEEP_Q = 5                                   # 회사마다 최신 몇 분기까지 적어 두나
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 TR = re.compile(r"https://www\.fool\.com/earnings/call-transcripts/(20\d{2})/(\d{2})/(\d{2})/"
-                r"([a-z0-9-]+?)-q([1-4])-(20\d{2})-earnings-call-transcript/?(?=[<\s\"])")
+                r"([a-z0-9-]+?)-q([1-4])-(20\d{2})-(earnings(?:-call)?-transcript)/?(?=[<\s\"])")
+# 12/12: 2026년 들어 주소 끝이 '-earnings-transcript' 인 원문이 많다(코스트코 3Q26 등) — 예전 정규식이 이걸 못 봐서 분기가 비었다
 
 
 def get(url, tries=3):
@@ -197,13 +198,13 @@ def main():
             print(f"  ! 사이트맵 {y}/{m:02d} 이 비었다 — 이번엔 그대로 둔다")
             continue
         total += len(found)
-        for yy, mm, dd, slug, fq, fy in found:
+        for yy, mm, dd, slug, fq, fy, tail in found:
             parts = slug.split("-")
             tick = want.get("-".join(parts[-2:])) if len(parts) >= 3 else None   # brk-b 같은 두 조각 티커 먼저
             tick = tick or want.get(parts[-1])
             if not tick:
                 continue
-            url = f"https://www.fool.com/earnings/call-transcripts/{yy}/{mm}/{dd}/{slug}-q{fq}-{fy}-earnings-call-transcript/"
+            url = f"https://www.fool.com/earnings/call-transcripts/{yy}/{mm}/{dd}/{slug}-q{fq}-{fy}-{tail}/"
             hit.add(tick)
             if url in seen_urls:
                 continue
