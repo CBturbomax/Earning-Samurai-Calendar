@@ -1,0 +1,102 @@
+{
+ "v": 1,
+ "code": "PUIG",
+ "name": "푸이그",
+ "events": [
+  {
+   "q": "3Q26",
+   "date": "2026-10-21",
+   "title": "3Q26 매출 발표 컨퍼런스콜",
+   "src": [
+    "https://www.investing.com/news/transcripts/earnings-call-transcript-puig-posts-record-q3-2026-sales-as-growth-broadens-93CH-4963749",
+    "https://uploads.puig.com/uploads/Puig_Q3_2026_Sales_Update_Press_release_ENG_ab97dd8f61.pdf",
+    "https://wwd.com/beauty-industry-news/beauty-features/puig-q3-sales-rise-7-2-percent-fragrance-makeup-all-regions-1239378422/",
+    "https://theindustry.beauty/puig-posts-record-third-quarter-as-make-up-sales-climb-16/"
+   ],
+   "srcl": [
+    "Investing.com 컨콜 대본 기사",
+    "푸이그 3Q26 매출 보도자료",
+    "WWD 기사",
+    "TheIndustry.beauty 기사"
+   ],
+   "srcnote": "기사·리포트로 정리(컨콜 원문 아님)",
+   "core": [
+    {
+     "h": "3분기 매출 13.91억 유로, 3분기 기준 최대",
+     "s": "동일기준 +5.6%, 보고 기준 +7.2%.",
+     "c": "g"
+    },
+    {
+     "h": "9개월 37.45억 유로",
+     "s": "동일기준 +4.8%.",
+     "c": "g"
+    },
+    {
+     "h": "향수·패션 3분기 +3.9%",
+     "s": "니치 향수가 두 자릿수 성장, 캐롤리나 헤레라 강세.",
+     "c": "n"
+    },
+    {
+     "h": "메이크업 16% 성장",
+     "s": "3분기 메이크업 매출이 크게 늘었다.",
+     "c": "g"
+    },
+    {
+     "h": "2026 전망 재확인",
+     "s": "프리미엄 뷰티 시장을 웃돌고 조정 EBITDA 마진은 안정적으로.",
+     "c": "n"
+    }
+   ],
+   "quotes": [
+    {
+     "tag": "주목",
+     "why": "성장의 폭",
+     "who": "호세 마누엘 알베사 CEO",
+     "q": "==사업부와 지역 전반에 걸쳐 모멘텀이 넓었다==."
+    },
+    {
+     "tag": "경고",
+     "why": "향수 기저 부담",
+     "who": "호세 마누엘 알베사 CEO",
+     "q": "향수는 ==2년에 걸친 꽤 높은 비교 기저==를 맞게 된다."
+    },
+    {
+     "tag": "주목",
+     "why": "셀아웃 전망",
+     "who": "호세 마누엘 알베사 CEO",
+     "q": "==셀아웃 성장은 9개월과 비슷할 것==으로 계속 예상한다."
+    },
+    {
+     "tag": "주목",
+     "why": "내년 신제품",
+     "who": "호세 마누엘 알베사 CEO",
+     "q": "두 번째 단계는 내년, ==새 남성 향수 출시==다."
+    }
+   ],
+   "qa": [],
+   "tone": [
+    {
+     "theme": "전체 성장",
+     "lv": "g",
+     "say": "사업부·지역 전반에 고르게."
+    },
+    {
+     "theme": "향수",
+     "lv": "n",
+     "say": "니치는 강하지만 기저 부담."
+    },
+    {
+     "theme": "메이크업",
+     "lv": "g",
+     "say": "3분기 큰 폭 성장."
+    },
+    {
+     "theme": "전망",
+     "lv": "n",
+     "say": "연간 전망 유지."
+    }
+   ],
+   "shift": ""
+  }
+ ]
+}

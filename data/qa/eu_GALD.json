@@ -1,0 +1,112 @@
+{
+ "v": 1,
+ "code": "GALD",
+ "name": "갈더마",
+ "events": [
+  {
+   "q": "3Q26",
+   "date": "2026-10-22",
+   "title": "3Q26 매출 발표 컨퍼런스콜",
+   "src": [
+    "https://www.investing.com/news/transcripts/earnings-call-transcript-galderma-lifts-2026-sales-outlook-after-q3-beat-93CH-4966760",
+    "https://finance.yahoo.com/quote/GALDZ.XC/earnings/GALDZ.XC-Q3-2026-earnings_call-655442.html",
+    "https://finance.yahoo.com/healthcare/articles/galderma-raises-2026-sales-growth-064329766.html",
+    "https://equibles.com/stocks/galdy/calls/2026-q3"
+   ],
+   "srcl": [
+    "Investing.com 컨콜 대본 기사",
+    "Yahoo Finance 컨콜 대본",
+    "Yahoo Finance 기사",
+    "Equibles 컨콜 요약"
+   ],
+   "srcnote": "기사·리포트로 정리(컨콜 원문 아님)",
+   "core": [
+    {
+     "h": "3분기 매출 고정환율 +26.0%",
+     "s": "Jefferies 는 평균 예상보다 5% 높고 모든 제품군이 예상을 넘었다고 평가.",
+     "c": "g"
+    },
+    {
+     "h": "연간 매출 가이던스 상향",
+     "s": "고정환율 매출 성장 22.5~23.5%로(종전 19~21%).",
+     "c": "g"
+    },
+    {
+     "h": "마진 목표는 그대로",
+     "s": "코어 EBITDA 마진 약 26%(고정환율) 유지.",
+     "c": "n"
+    },
+    {
+     "h": "넴루비오 3분기 3억 달러 남짓",
+     "s": "9개월 약 7.35억 달러. 아토피피부염 기여가 결절성 양진보다 컸다.",
+     "c": "g"
+    },
+    {
+     "h": "4분기 기저 부담·ZO 미반영",
+     "s": "4분기 전년 비교가 어렵다고 짚었고, ZO 스킨헬스 인수(4분기~내년 초 마무리 예상)는 가이던스에서 뺐다.",
+     "c": "n"
+    }
+   ],
+   "quotes": [
+    {
+     "tag": "경고",
+     "why": "미국 관세가 주력 신약에 닿는다",
+     "who": "플레밍 외른스코우 CEO",
+     "q": "섹션 232 관세가 ==9월부터 넴루비오에 해당==하게 됐다."
+    },
+    {
+     "tag": "주목",
+     "why": "필러·바이오스티뮬레이터 사업 평가",
+     "who": "회사 측",
+     "q": "스컬트라의 성과에 ==매우 만족==한다."
+    },
+    {
+     "tag": "주목",
+     "why": "보툴리눔 신제품 확산",
+     "who": "회사 측",
+     "q": "릴파이데스가 새 나라들에서 승인을 받았고 ==품절은 없다==."
+    },
+    {
+     "tag": "주목",
+     "why": "4분기 눈높이 조절",
+     "who": "회사 측",
+     "q": "4분기에는 ==전년 비교 기저가 더 어렵다==."
+    }
+   ],
+   "qa": [],
+   "tone": [
+    {
+     "theme": "넴루비오",
+     "lv": "g",
+     "say": "예상을 넘는 판매."
+    },
+    {
+     "theme": "연간 가이던스",
+     "lv": "g",
+     "say": "두 분기 연속 상향."
+    },
+    {
+     "theme": "마진",
+     "lv": "n",
+     "say": "매출 상향에도 마진 목표는 유지."
+    },
+    {
+     "theme": "필러·스컬트라",
+     "lv": "g",
+     "say": "성과에 매우 만족."
+    },
+    {
+     "theme": "관세",
+     "lv": "w",
+     "say": "섹션 232 가 넴루비오에 적용."
+    },
+    {
+     "theme": "4분기",
+     "lv": "n",
+     "say": "기저 부담을 미리 언급."
+    }
+   ],
+   "shift": ""
+  }
+ ]
+}

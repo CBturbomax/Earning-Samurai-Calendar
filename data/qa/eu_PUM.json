@@ -1,0 +1,112 @@
+{
+ "v": 1,
+ "code": "PUM",
+ "name": "퓨마",
+ "events": [
+  {
+   "q": "3Q26",
+   "date": "2026-10-30",
+   "title": "3Q26 실적 컨퍼런스콜",
+   "src": [
+    "https://www.investing.com/news/transcripts/earnings-call-transcript-puma-beats-revenue-in-q3-2026-as-shares-rise-56-93CH-4989576",
+    "https://about.puma.com/sites/default/files/media/media-download/files/puma-q3-2026-release-eng-final.pdf",
+    "https://www.gurufocus.com/news/9160586/puma-se-pmmaf-q3-2026-earnings-call-highlights-margin-gains-and-cash-flow-strength-offset-by-sales-decline-and-regional-weakness",
+    "https://www.worldfootwear.com/news/puma-continues-business-reset-amid-weak-sales-and-profitability/11871.html"
+   ],
+   "srcl": [
+    "Investing.com 컨콜 대본 기사",
+    "퓨마 3Q26 보도자료",
+    "GuruFocus 컨콜 요약",
+    "World Footwear 기사"
+   ],
+   "srcnote": "기사·리포트로 정리(컨콜 원문 아님)",
+   "core": [
+    {
+     "h": "3분기 매출 17.762억 유로",
+     "s": "통화조정 -6.3%.",
+     "c": "w"
+    },
+    {
+     "h": "매출총이익률 49.5%",
+     "s": "약 420bp 개선.",
+     "c": "g"
+    },
+    {
+     "h": "EBIT 1,140만 유로 적자",
+     "s": "잉여현금흐름은 9,200만 유로.",
+     "c": "w"
+    },
+    {
+     "h": "연간 전망 좁힘",
+     "s": "EBIT 적자 8,000만~1.3억 유로(종전 5,000만~1.5억), 매출 낮은~중간 한 자릿수 감소 유지, 설비투자 1.5억 유로 미만.",
+     "c": "n"
+    },
+    {
+     "h": "지역별",
+     "s": "EMEA -11.5%, 아시아태평양 +10.0%(통화조정).",
+     "c": "n"
+    },
+    {
+     "h": "2027년 성장 복귀",
+     "s": "다만 소비자·유통사가 신중해 회복은 점진적.",
+     "c": "g"
+    }
+   ],
+   "quotes": [
+    {
+     "tag": "주목",
+     "why": "분기 평가",
+     "who": "아르투어 횔트 CEO",
+     "q": "3분기는 ==예상에 부합==했다."
+    },
+    {
+     "tag": "경고",
+     "why": "4분기도 비슷",
+     "who": "아르투어 횔트 CEO",
+     "q": "3분기에 본 패턴이 4분기에 ==크게 바뀌지 않을 것==이다."
+    },
+    {
+     "tag": "주목",
+     "why": "2027 가이던스 없음",
+     "who": "아르투어 횔트 CEO",
+     "q": "현 단계에서 2027년 정량 가이던스는 주지 않으며, ==개별 컨센서스 추정치를 확인해 주지 않는다==."
+    },
+    {
+     "tag": "필독",
+     "why": "회복 약속",
+     "who": "아르투어 횔트 CEO",
+     "q": "==2027년 성장 복귀== 기대를 재확인한다. 신중한 소비자·유통 환경을 감안하면 회복은 점진적일 것이다."
+    }
+   ],
+   "qa": [],
+   "tone": [
+    {
+     "theme": "매출",
+     "lv": "w",
+     "say": "-6.3%, 리셋 진행 중."
+    },
+    {
+     "theme": "마진",
+     "lv": "g",
+     "say": "매출총이익률 큰 폭 개선."
+    },
+    {
+     "theme": "4분기",
+     "lv": "n",
+     "say": "패턴 큰 변화 없음, 3분기보다는 개선 기대(보도자료)."
+    },
+    {
+     "theme": "아시아태평양",
+     "lv": "g",
+     "say": "+10.0%."
+    },
+    {
+     "theme": "2027",
+     "lv": "g",
+     "say": "성장 복귀, 점진적."
+    }
+   ],
+   "shift": ""
+  }
+ ]
+}

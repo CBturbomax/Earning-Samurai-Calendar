@@ -1,0 +1,127 @@
+{
+ "v": 1,
+ "code": "KER",
+ "name": "케링",
+ "events": [
+  {
+   "q": "3Q26",
+   "date": "2026-10-22",
+   "title": "3Q26 매출 발표 컨퍼런스콜",
+   "src": [
+    "https://www.investing.com/news/transcripts/earnings-call-transcript-kering-q3-2026-shares-sink-as-gucci-recovery-lags-93CH-4967112",
+    "https://finance.yahoo.com/quote/PPRUF/earnings/PPRUF-Q3-2026-earnings_call-717228.html",
+    "https://finance.yahoo.com/quote/PPRUY/earnings/PPRUY-Q3-2026-earnings_call-717228.html",
+    "https://fashionunited.com/news/business/kering-q3-revenue-remains-stable-as-jewelry-and-eyewear-offset-gucci-contraction/2026102375358",
+    "https://www.briefs.co/news/gucci-s-q3-miss-deepens-as-china-lags-kering-adrs-slide/"
+   ],
+   "srcl": [
+    "Investing.com 컨콜 대본 기사",
+    "Yahoo Finance 컨콜 대본(PPRUF)",
+    "Yahoo Finance 컨콜 대본(PPRUY)",
+    "FashionUnited 기사",
+    "Briefs 기사"
+   ],
+   "srcnote": "기사·리포트로 정리(컨콜 원문 아님)",
+   "core": [
+    {
+     "h": "3분기 매출 33.45억 유로",
+     "s": "비교 기준 -1%. 9개월 105.65억 유로, -2%.",
+     "c": "n"
+    },
+    {
+     "h": "구찌 -6%",
+     "s": "구찌 12.91억 유로, 비교 기준 -6%(보고 -4%). 중국이 소매 실적을 가장 짓눌렀다.",
+     "c": "w"
+    },
+    {
+     "h": "주얼리·안경이 메웠다",
+     "s": "보고 기준 주얼리 +12%, 안경 +6%.",
+     "c": "g"
+    },
+    {
+     "h": "구찌 가격은 그대로",
+     "s": "재포지셔닝하지 않고, 3,000유로 안팎 가방의 성공을 근거로.",
+     "c": "n"
+    },
+    {
+     "h": "매장 정리 계속",
+     "s": "기간 중 순 105개 폐점, 2026년 순 125개 이상 폐점 예상.",
+     "c": "n"
+    }
+   ],
+   "quotes": [
+    {
+     "tag": "필독",
+     "why": "그룹의 최우선 과제",
+     "who": "루카 데 메오 CEO",
+     "q": "구찌의 회복이 ==우리의 결정적 최우선 과제==다."
+    },
+    {
+     "tag": "주목",
+     "why": "분기 실적의 해석",
+     "who": "루카 데 메오 CEO",
+     "q": "약해진 거시 환경 속에서 ==우리가 예상한 단계적 흐름==을 반영한다."
+    },
+    {
+     "tag": "주목",
+     "why": "회복의 시간표",
+     "who": "루카 데 메오 CEO",
+     "q": "변화는 ==여러 시즌에 걸친 작업==이다."
+    },
+    {
+     "tag": "경고",
+     "why": "구찌 실적에 대한 자평",
+     "who": "아르멜 풀루 CFO",
+     "q": "실적은 ==우리가 원하는 수준이 아니다==."
+    },
+    {
+     "tag": "주목",
+     "why": "뎀나의 제품 쇄신",
+     "who": "아르멜 풀루 CFO",
+     "q": "제품 구성의 ==쇄신은 뎀나가 팀과 함께 진행 중인 작업==이다.",
+     "n": 0
+    }
+   ],
+   "qa": [
+    {
+     "t": "구찌 신제품",
+     "q": "구찌 부진이 뎀나의 신제품 흐름과 관련 있나?",
+     "a": [
+      {
+       "who": "아르멜 풀루 CFO",
+       "s": "제품 구성의 쇄신은 뎀나가 팀과 함께 진행 중인 작업이다."
+      }
+     ]
+    }
+   ],
+   "tone": [
+    {
+     "theme": "구찌",
+     "lv": "w",
+     "say": "-6%, 원하는 수준 아님."
+    },
+    {
+     "theme": "주얼리·안경",
+     "lv": "g",
+     "say": "성장으로 그룹을 받쳤다."
+    },
+    {
+     "theme": "중국",
+     "lv": "w",
+     "say": "구찌 소매에 가장 큰 부담."
+    },
+    {
+     "theme": "가격",
+     "lv": "n",
+     "say": "재포지셔닝 없음."
+    },
+    {
+     "theme": "회복 시간표",
+     "lv": "n",
+     "say": "여러 시즌 걸린다."
+    }
+   ],
+   "shift": ""
+  }
+ ]
+}

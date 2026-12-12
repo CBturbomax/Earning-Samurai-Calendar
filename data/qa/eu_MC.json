@@ -1,0 +1,124 @@
+{
+ "v": 1,
+ "code": "MC",
+ "name": "LVMH",
+ "events": [
+  {
+   "q": "3Q26",
+   "date": "2026-10-12",
+   "title": "3Q26 매출 발표 컨퍼런스콜",
+   "src": [
+    "https://www.investing.com/news/transcripts/earnings-call-transcript-lvmh-q3-2026-sales-resilience-offsets-china-slowdown-93CH-4944990",
+    "https://finance.yahoo.com/quote/MC.PA/earnings/MC.PA-Q3-2026-earnings_call-716218.html",
+    "https://www.lvmh.com/en/publications/continued-growth-in-the-third-quarter-of-2026",
+    "https://fashionunited.com/news/business/lvmh-q3-organic-revenue-growth-slows-amid-china-downturn/2026101375147"
+   ],
+   "srcl": [
+    "Investing.com 컨콜 대본 기사",
+    "Yahoo Finance 컨콜 대본",
+    "LVMH 3Q26 매출 발표문",
+    "FashionUnited 기사"
+   ],
+   "srcnote": "기사·리포트로 정리(컨콜 원문 아님)",
+   "core": [
+    {
+     "h": "3분기 매출 약 185억 유로",
+     "s": "유기 성장 +1%. 9개월 571억 유로, 유기 +2%.",
+     "c": "n"
+    },
+    {
+     "h": "패션·가죽 -5%",
+     "s": "유기 기준 하락, 예상(약 -2%)보다 깊었다.",
+     "c": "w"
+    },
+    {
+     "h": "중국이 발목",
+     "s": "중국 환경이 덜 활기찼고 미국·유럽·일본은 좋은 성장. 아시아(일본 제외) -5%.",
+     "c": "w"
+    },
+    {
+     "h": "시계·보석 +6%",
+     "s": "3분기 유기 성장.",
+     "c": "g"
+    },
+    {
+     "h": "가격 인하는 없다",
+     "s": "약한 분기에 인내와 신제품으로 대응, 가격 인하는 계획에 없다는 설명.",
+     "c": "n"
+    }
+   ],
+   "quotes": [
+    {
+     "tag": "필독",
+     "why": "분기 안의 추세 변화",
+     "who": "세실 카바니스 CFO",
+     "q": "분기 동안 ==출구 성장률이 개선==됐다.",
+     "n": 1
+    },
+    {
+     "tag": "경고",
+     "why": "둔화의 성격",
+     "who": "세실 카바니스 CFO",
+     "q": "둔화는 약해진 중국 수요에서 왔고, 그래서 ==광범위하다==."
+    },
+    {
+     "tag": "주목",
+     "why": "루이비통의 일회성 요인",
+     "who": "세실 카바니스 CFO",
+     "q": "3분기 물류 차질의 영향은 루이비통에 있었고, 루이비통 유기 성장에 ==1%p 조금 넘게== 영향을 줬다.",
+     "n": 0
+    }
+   ],
+   "qa": [
+    {
+     "t": "루이비통 가격",
+     "q": "10월에 추가 가격 인상이 있나, 아니면 작년의 큰 인상을 지나면 성장이 둔화되나?",
+     "a": [
+      {
+       "who": "세실 카바니스 CFO",
+       "s": "3분기 물류 차질의 영향은 루이비통에 있었고, 루이비통 유기 성장에 1%p 조금 넘게 영향을 줬다."
+      }
+     ]
+    },
+    {
+     "t": "추세",
+     "q": "추세가 나아지고 있나?",
+     "a": [
+      {
+       "who": "세실 카바니스 CFO",
+       "s": "분기 동안 출구 성장률이 개선됐다."
+      }
+     ]
+    }
+   ],
+   "tone": [
+    {
+     "theme": "패션·가죽",
+     "lv": "w",
+     "say": "-5%, 예상보다 부진."
+    },
+    {
+     "theme": "중국",
+     "lv": "w",
+     "say": "수요 약세가 광범위."
+    },
+    {
+     "theme": "미국·유럽·일본",
+     "lv": "g",
+     "say": "좋은 성장."
+    },
+    {
+     "theme": "시계·보석",
+     "lv": "g",
+     "say": "+6%."
+    },
+    {
+     "theme": "가격 정책",
+     "lv": "n",
+     "say": "인하 없이 신제품·인내로 대응."
+    }
+   ],
+   "shift": ""
+  }
+ ]
+}
