@@ -10719,7 +10719,7 @@ function segLines(names, pts, vis, opt) {
     return sep + t;
   }).join('');
   return '<div class="finbox"><svg viewBox="0 0 ' + (W + EX) + ' ' + H + '" class="finsvg' + (EX ? ' endlab" style="--k:' + ((W + EX) / W).toFixed(4) : '') +
-    '" data-n="' + n + '">' + axis + body + xlab + '</svg></div>';
+    '" data-n="' + n + '">' + axis + body + xlab + axHit(pts.map(r => r[0]), L, step, BASE, B) + '</svg></div>';
 }
 function segRender(id) {
   const { sg, names, pts, cur, tag, off } = SEGR[id];
@@ -10863,6 +10863,46 @@ function finRangeUI(lo, hi, a, b) {
     '<div class="cmpruler"><div class="yr">' + yr + '</div><div class="qs">' + qs + '</div>' +
     '<div class="box" style="left:' + ((a - lo) / N * 100) + '%;width:' + ((b - a + 1) / N * 100) + '%"><i class="e l"></i><i class="e r"></i></div></div></div>';
 }
+/* 차트 밑 분기 글씨 줄을 끌어서 기간 고르기(회원님 12/12: "밑에 1Q18 글씨를 건드려서 기간 조정 — 그 글씨는 그대로").
+   글씨 위에 안 보이는 칸(axhit)만 얹는다 — 모양은 하나도 안 바뀐다. 끌면 옅은 띠로 고른 칸을 보여 주고, 놓으면 위 기간 막대와
+   같은 기간(FINRG)이 된다. 두 번 누르면 전체 기간. 상세창(#mdFin) 안의 차트에서만 — 실적 비교 화면은 제 막대를 쓴다. */
+function axHit(labs, L, step, y0, h) {
+  return '<rect class="axhit" x="' + L + '" y="' + y0 + '" width="' + (step * labs.length).toFixed(1) + '" height="' + h +
+    '" data-labs="' + labs.map(esc).join(',') + '" style="fill:transparent;cursor:ew-resize;touch-action:pan-y"/>';
+}
+(function axHitInit() {
+  let d = null;
+  const idx = (ev, r) => { const b = r.getBoundingClientRect(), n = d ? d.labs.length : 1;
+    return Math.max(0, Math.min(n - 1, Math.floor((ev.clientX - b.left) / b.width * n))); };
+  const ok = l => l && !/E$/.test(l) && cmpQi(l) != null;
+  document.addEventListener('pointerdown', e => {
+    const r = e.target.closest && e.target.closest('#mdFin rect.axhit'); if (!r) return;
+    const labs = r.dataset.labs.split(',');
+    d = { r, labs, i0: 0, i1: 0, x: +r.getAttribute('x'), w: +r.getAttribute('width') };
+    d.i0 = d.i1 = idx(e, r);
+    const svg = r.ownerSVGElement, hl = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    hl.setAttribute('y', 0); hl.setAttribute('height', +r.getAttribute('y') + +r.getAttribute('height'));
+    hl.setAttribute('style', 'fill:rgba(255,255,255,.08);pointer-events:none');
+    svg.insertBefore(hl, r); d.hl = hl;
+    try { r.setPointerCapture(e.pointerId); } catch (_) {}
+    paint();
+  });
+  const paint = () => { const st = d.w / d.labs.length, a = Math.min(d.i0, d.i1), b = Math.max(d.i0, d.i1);
+    d.hl.setAttribute('x', (d.x + st * a).toFixed(1)); d.hl.setAttribute('width', (st * (b - a + 1)).toFixed(1)); };
+  document.addEventListener('pointermove', e => { if (!d) return; d.i1 = idx(e, d.r); paint(); });
+  document.addEventListener('pointerup', () => {
+    if (!d) return;
+    const { labs, i0, i1, hl } = d; d = null; hl.remove();
+    let a = Math.min(i0, i1), b = Math.max(i0, i1);
+    while (a <= b && !ok(labs[a])) a++;
+    while (b >= a && !ok(labs[b])) b--;
+    if (b - a < 1) return;                      // 한 칸만 누른 것은 고르기가 아니다
+    finRgSet({ a: labs[a], b: labs[b] });
+  });
+  document.addEventListener('dblclick', e => {
+    if (e.target.closest && e.target.closest('#mdFin rect.axhit')) finRgSet({ full: 1 });
+  });
+})();
 function finRgSet(o) {
   FINRG = o;
   try { localStorage.setItem('es.finrg', JSON.stringify(o)); } catch (e) {}
@@ -11117,7 +11157,7 @@ function finChart(f, rg) {
         '<circle class="dot yoy" cx="' + cx(o[0]).toFixed(1) + '" cy="' + gy(o[1]).toFixed(1) + '" r="3.8"/>' +
         '<text class="vn yoy" x="' + cx(o[0]).toFixed(1) + '" y="' + yTy(o).toFixed(1) +
         '" text-anchor="middle" style="font-size:16px;font-weight:800' + (o[1] < 0 ? ';fill:#5fb3ff' : '') + '">' + pcN(o[1]) + '</text>').join('') +
-      eSvg + xlab(H2) + '</svg></div>';
+      eSvg + xlab(H2) + axHit(pts.map(p => p[0]), L, step, H2 - B, B) + '</svg></div>';
   }
 
   const per = f.freq === 'H' ? '반기' : '분기';
@@ -11132,7 +11172,7 @@ function finChart(f, rg) {
     '<span class="dim">(단위: ' + esc(U.ko) + ')</span>' +
     (notes.length ? '<span class="warn">' + notes.join(' · ') + '</span>' : '') + '</div>' +
     '<div class="finbox"><svg viewBox="0 0 ' + W + ' ' + H1 + '" class="finsvg">' +
-    band(BASE1, T1) + rAxis + bars + opmSvg + opmAxis + xlab(H1) + '</svg></div>' +
+    band(BASE1, T1) + rAxis + bars + opmSvg + opmAxis + xlab(H1) + axHit(pts.map(p => p[0]), L, step, H1 - B, B) + '</svg></div>' +
     '<div class="finlegend"><span class="lg rev">매출 (왼쪽)</span>' +
     '<span class="lg opm">영업이익률 (오른쪽)</span></div>' +
     yoySvg +
