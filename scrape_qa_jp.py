@@ -507,11 +507,17 @@ def main():
         mon = json.load(open(MON_IR, encoding="utf-8")).get("homes") or {}
     except (OSError, ValueError):
         mon = {}
+    try:                                                    # 손으로(에이전트가) 찾아 둔 IR 페이지·자료 주소(12/12) — 크롤러가 못 찾은 큰 회사
+        seed = json.load(open(HERE / "data" / "qa_jp_seed.json", encoding="utf-8")).get("seed") or {}
+    except (OSError, ValueError):
+        seed = {}
     t0 = time.time()
     now = datetime.now(timezone.utc)
 
     def due(code):
         if only:
+            return True
+        if code in seed and not rec["docs"].get(code):
             return True
         m = rec["miss"].get(code)
         if m and (today - date.fromisoformat(m[:10])).days < MISS_DAYS:
@@ -534,13 +540,27 @@ def main():
     def one(code):
         if time.time() - t0 > SECS:
             return code, None
-        home = rec["homes"].get(code) or mon.get(code) or ""
+        home = rec["homes"].get(code) or mon.get(code) or ((seed.get(code) or {}).get("pages") or [""])[0]
         if not home:
             return code, ("홈페이지 모름", [], [], 0, "")
         lg = print if only else (lambda *_: None)
         fm = fym.get(code, 3)
-        start = list(rec["sites"].get(code) or []) or starts(home)
+        sd = seed.get(code) or {}
+        start = list(sd.get("pages") or []) + (list(rec["sites"].get(code) or []) or starts(home))
         docs, hosts, n = crawl(code, home, start, fm, log=lg)
+        have = {d["url"] for d in docs}
+        for x in sd.get("qa") or []:
+            u = x.get("url") or ""
+            if not u or u in have:
+                continue
+            dd = x.get("date") or ""
+            try:
+                if dd and (today - date.fromisoformat(dd)).days > KEEP_DAYS:
+                    continue
+            except ValueError:
+                dd = ""
+            docs.append({"url": u, "label": (x.get("label") or "")[:120], "date": dd, "q": period_q(x.get("label") or "", fm),
+                         "kind": "pdf" if urllib.parse.urlparse(u).path.lower().endswith(".pdf") else "html"})
         if not docs and rec["sites"].get(code):            # 적어 둔 페이지에서 안 나오면 홈부터 다시
             docs, hosts, n2 = crawl(code, home, starts(home), fm, log=lg)
             n += n2
@@ -553,7 +573,7 @@ def main():
         # 전체로 넓힌 뒤(12/12 회원님 "시총 작은 회사까지 다") 홈페이지 찾기만으로 한 번이 끝나지 않게 — 시간의 35% 를 넘기면 멈추고,
         # 홈페이지를 아직 모르는 회사는 이번엔 건너뛴다('홈페이지 모름'으로 적으면 열흘 동안 안 본다). 다음 실행이 이어서 찾는다.
         if time.time() - t0 > SECS * 0.35:
-            todo = [c for c in todo if rec["homes"].get(c) or mon.get(c)]
+            todo = [c for c in todo if rec["homes"].get(c) or mon.get(c) or c in seed]
             print(f"  홈페이지 찾기 시간 끝 — 이번엔 홈페이지 아는 {len(todo)}곳만")
             break
         if not (rec["homes"].get(code) or mon.get(code)):

@@ -28,6 +28,10 @@ def main():
         led = json.loads((HERE / "data/qa_ai_jp.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         led = {}
+    try:
+        seed = json.loads((HERE / "data/qa_jp_seed.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        seed = {}
     more, files, got = False, 0, 0
     for d in sorted(root.glob("shard-*")):
         i = int(d.name.split("-")[1])
@@ -61,6 +65,14 @@ def main():
                         dst[kk] = x
             elif k in ("ts", "limited"):
                 led[k] = max(str(led.get(k) or ""), str(v or ""))
+        try:                                                # 에이전트가 찾은 IR 주소(ai_qa_seed_jp.py)
+            ss = json.loads((d / "data/qa_jp_seed.json").read_text(encoding="utf-8"))
+            for k in ("seed", "tried"):
+                for c, x in (ss.get(k) or {}).items():
+                    if mine(c, i, n):
+                        seed.setdefault(k, {})[c] = x
+        except (OSError, ValueError):
+            pass
         for f in (d / "data/qa").glob("jp_*.json"):
             if mine(f.stem[3:], i, n):
                 shutil.copyfile(f, HERE / "data/qa" / f.name)
@@ -68,6 +80,8 @@ def main():
         if (d / "more").exists() and (d / "more").read_text().strip() == "1":
             more = True
     (HERE / "data/qa_jp.json").write_text(json.dumps(rec, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
+    if seed:
+        (HERE / "data/qa_jp_seed.json").write_text(json.dumps(seed, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
     (HERE / "data/qa_ai_jp.json").write_text(json.dumps(led, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"조각 {got}개 합침 · 회사 파일 {files}개 · 질의응답 자료 있는 회사 {len(rec.get('docs') or {})} · 이어달리기 {int(more)}")
     try:
