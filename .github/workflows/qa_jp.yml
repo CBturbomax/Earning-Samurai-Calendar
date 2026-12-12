@@ -1,5 +1,5 @@
 # 일본 회사 결산설명회 질의응답 — 회사 IR 에서 찾고(scrape_qa_jp.py) AI 가 한글로 정리(ai_qa_jp.py)한다.
-# **이 워크플로가 data/qa_jp.json · data/qa_ai_jp.json · data/qa/*.json 의 주인이다.**
+# **이 워크플로가 data/qa_jp.json · data/qa_ai_jp.json · data/qa/jp_*.json 의 주인이다.**
 # 화면은 상세창 '컨콜' 탭(build.py 가 회사마다 최신 분기만 싣고, 내용은 data/qa/jp_코드.json 을 그때 받아 온다).
 name: 일본 질의응답(컨콜)
 
@@ -81,7 +81,7 @@ jobs:
         run: |
           rm -f scan.log ai.log
           bash .github/scripts/save_owned.sh "일본 질의응답 $(date -u +%F' '%H:%M) [skip ci]" \
-            data/qa_jp.json data/qa_ai_jp.json data/qa/*.json
+            data/qa_jp.json data/qa_ai_jp.json data/qa/jp_*.json
       - name: 다음 실행(남은 회사가 있으면 이어달리기)
         if: always() && steps.ai.outputs.more == '1'
         env:
