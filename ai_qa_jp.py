@@ -115,11 +115,11 @@ def clean(j, src_norm):
     """AI 답을 거른다 — 모양이 틀리거나 원문에 없는 숫자가 든 줄은 버린다."""
     if not isinstance(j, dict) or j.get("none"):
         return None, "질의응답 아님"
-    s = lambda x, n: re.sub(r"\s+", " ", str(x or "")).strip()[:n]
+    s = lambda x, n: re.sub(r"\s+", " ", str(x or "").replace("\ufffd", "")).strip()[:n]   # 깨진 글자(�) 빼기
 
     def lines(x, n):
         """줄바꿈(문장마다)은 살리고, ==하이라이트== 는 짝이 맞을 때만 둔다(12/12 — 닌텐도 예시 모양)."""
-        ls = (re.sub(r"[ \t\u3000]+", " ", y).strip() for y in str(x or "").replace("\\n", "\n").split("\n"))
+        ls = (re.sub(r"[ \t\u3000]+", " ", y).strip() for y in str(x or "").replace("\ufffd", "").replace("\\n", "\n").split("\n"))
         t = "\n".join(l for l in ls if l)[:n]
         return t if t.count("==") % 2 == 0 else t.replace("==", "")
     core = [s(x, 120) for x in (j.get("core") or []) if s(x, 120) and nums_ok(str(x), src_norm)][:5]
