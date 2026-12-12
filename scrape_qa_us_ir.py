@@ -203,8 +203,9 @@ def main():
                 home = str(scrape_caps.asset_profile(c.replace(".", "-")).get("website") or "").strip()
             except Exception:                               # noqa: BLE001
                 home = ""
-            if not home:
-                return c, [], 0
+            if not home:                                   # 야후가 잠깐 막힌 것일 수 있다 — 다음 실행에 다시(봤다고 적지 않는다)
+                print(f"  {c}: 홈페이지 주소를 못 얻음")
+                return c, None, 0
             rec["homes"][c] = home
         links, n = crawl(home)
         got = []
