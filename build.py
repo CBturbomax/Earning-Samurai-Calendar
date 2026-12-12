@@ -8012,7 +8012,7 @@ td.dim { color:var(--mute); font-size:18px; }
 .ccqa .tag { display:inline-block; text-align:center; font-size:16px; font-weight:800; border-radius:5px; padding:3px 0; height:fit-content; }
 .ccqa .tag.q { background:#1e3346; color:#9cc6ee; } .ccqa .tag.a { background:#3a3214; color:#FFCB05; }
 .ccqa .tx { font-size:19px; line-height:1.65; }
-.ccqa .tx mark, .ccquo mark { background:#FFCB05; color:#0f1419; font-weight:800; padding:1px 4px; border-radius:3px; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+.ccqa .tx mark, .ccquo mark { background:rgba(255,203,5,.2); color:#FFCB05; font-weight:800; padding:1px 4px; border-radius:0; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
 .ccqa .seg + .seg { margin-top:10px; }
 .ccqa .spk { display:inline-block; font-size:16px; font-weight:800; color:#0f1419; background:#9cc6ee; border-radius:5px; padding:1px 9px; margin-bottom:4px; }
 .cchd { font-size:18px; font-weight:800; color:#FFCB05; margin:2px 0 8px; }
