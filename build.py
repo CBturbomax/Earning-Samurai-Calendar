@@ -3468,7 +3468,7 @@ def load_qa(keys):
     — index.html 에 싣지 않는다(회사마다 수십 KB, 분기마다 쌓인다)."""
     out = {}
     for p in sorted((HERE / "data" / "qa").glob("*.json")):
-        m = re.fullmatch(r"(jp|us|hk)_([0-9A-Z.\-]+)", p.stem)
+        m = re.fullmatch(r"(jp|us|hk|kr|eu)_([0-9A-Z.\-]+)", p.stem)
         if not m:
             continue
         k = f"{m.group(1)}:{m.group(2)}"
@@ -9995,8 +9995,11 @@ function ccHtml(k, j) {
       (e.qa || []).map((x, n) => '<div class="ccqa" data-t="' + esc(x.t) + '"><div class="qhd"><span class="qn">Q' + (n + 1) + '</span><span class="tp">' + esc(x.t) + '</span></div>' +
         '<div class="turn"><span class="tag q">질문</span><div class="tx">' + ccTx(x.q) + '</div></div>' +
         '<div class="turn"><span class="tag a">답변</span><div class="tx">' + ccAns(x) + '</div></div></div>').join('') +
-      '<div class="ccsrc"><b>출처</b> · ' + (e.src || []).filter(u => /^https?:\/\//.test(u)).map((u, n) =>
-        '<a href="' + esc(u) + '" target="_blank" rel="noopener">질의응답 원문' + ((e.src || []).length > 1 ? ' ' + (n + 1) : '') + ' ↗</a>').join('') +
+      // 출처 이름(srcl)과 출처 종류(srcnote) — 한국은 컨콜 원문이 없으면 증권사 리포트·기사로 채운다(12/12 회원님). 원문이 아님을 숨기지 않는다.
+      '<div class="ccsrc"><b>출처</b> · ' + (e.srcnote ? '<span style="color:#f0a030">' + esc(e.srcnote) + '</span> · ' : '') +
+      (e.src || []).filter(u => /^https?:\/\//.test(u)).map((u, n) =>
+        '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc((e.srcl || [])[n] || ('질의응답 원문' + ((e.src || []).length > 1 ? ' ' + (n + 1) : ''))) + ' ↗</a>').join(' ') +
+      ((e.srcl || []).length > (e.src || []).filter(u => /^https?:\/\//.test(u)).length ? ' ' + e.srcl.slice((e.src || []).filter(u => /^https?:\/\//.test(u)).length).map(esc).join(' · ') : '') +
       ' · AI 가 한글로 정리했습니다</div></div>';
   });
   return h;
