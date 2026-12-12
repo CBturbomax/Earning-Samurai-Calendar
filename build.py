@@ -11352,12 +11352,12 @@ function renderTabs() {
     .concat(MKTS.map(m => ({ id: m.id, ko: m.ko, n: m.count,
                              has: m.has, on: !all && picked.has(m.id) })));
   document.getElementById('mtabs').innerHTML = tabs.map(t =>
-    '<div class="mtab m-' + (t.id || 'all') + (t.on ? ' on' : '') +
+    '<div title="' + esc(t.ko) + '" class="mtab m-' + (t.id || 'all') + (t.on ? ' on' : '') +
     (t.has ? '' : ' empty') + '" data-mkt="' + t.id + '">' +
     (t.id ? '<input type="checkbox" class="mchk" data-mchk="' + t.id + '"' +
             (picked.has(t.id) ? ' checked' : '') + (t.has ? '' : ' disabled') +
             ' title="여러 시장을 같이 보려면 체크하세요">' : '') +
-    (t.id ? FL(t.id) : '<span class="gl">🌐</span>') + esc(t.ko) +
+    (t.id ? FL(t.id) : '<span class="gl">🌐</span>') + (t.id ? '' : esc(t.ko)) +   // 국기 옆 나라 이름은 뺀다 — 한 줄에 들어가게(회원님 12/12)
     '<span class="n">' + (t.has ? t.n.toLocaleString() + '개' : '미수집') + '</span></div>'
   ).join('');
 
