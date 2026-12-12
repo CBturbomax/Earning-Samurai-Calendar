@@ -52,6 +52,7 @@ jobs:
     env:
       TOK1: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
+      EDINETDB_KEY: ${{ secrets.EDINETDB_KEY }}
       TOK2: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN_2 }}
       AI_MODEL: "${{ github.event.inputs.model || 'haiku' }}"   # 표 읽기 — 검산(합계·연간 합)이 틀린 답을 거른다
       CODEX_EFFORT: low
@@ -62,6 +63,11 @@ jobs:
       FPI_SECS: '2400'
       SEC_UA: 'Earning Samurai Calendar (cbpark@wisdomasset.co.kr)'
     steps:
+      - uses: actions/cache/restore@v4      # 코덱스 로그인(잠근 auth.json) — 주인은 codex_refresh.yml(12/12)
+        with:
+          path: ~/.codex-store
+          key: codex-auth-none
+          restore-keys: codex-auth-
       - uses: actions/checkout@v4
       - name: 최신 main 으로 맞춘다
         run: |
@@ -83,7 +89,7 @@ jobs:
       - name: 엔진 고르기
         run: |
           if [ "${{ github.event.inputs.engine }}" = "codex" ] && [ -n "$CODEX_AUTH_JSON" ]; then
-            mkdir -p ~/.codex && printf '%s' "$CODEX_AUTH_JSON" > ~/.codex/auth.json && chmod 600 ~/.codex/auth.json
+            mkdir -p ~/.codex && bash "$GITHUB_WORKSPACE/.github/scripts/codex_auth.sh" > ~/.codex/auth.json && chmod 600 ~/.codex/auth.json
             echo "AI_ENGINE=codex" >> "$GITHUB_ENV"; echo "AI_READY=1" >> "$GITHUB_ENV"
           elif [ -n "$TOK1" ]; then
             echo "CLAUDE_CODE_OAUTH_TOKEN=$TOK1" >> "$GITHUB_ENV"; echo "AI_ENGINE=claude" >> "$GITHUB_ENV"; echo "AI_READY=1" >> "$GITHUB_ENV"
