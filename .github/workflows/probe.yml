@@ -7,43 +7,24 @@ on:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 20
     permissions:
       contents: write
-    env:
-      SEC_UA: 'Earning Samurai Calendar (cbpark@wisdomasset.co.kr)'
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: poppler
-        run: command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils) || true
-      - name: 🔎 세 곳 자료 찾기
+      - name: 🔎 모틀리풀 컨콜 원문(12/12, CB 허락)
         continue-on-error: true
-        env:
-          QA_SAVE: '1'
         run: |
-          timeout 600 python scrape_qa_jp.py 6981 8001 7203 7974 > /tmp/probe.txt 2>&1 || true
-          cp data/qa_jp.json /tmp/qa_jp.json || true
-      - name: 🤖 세 곳 지난 3분기까지 AI 정리
-        continue-on-error: true
-        env:
-          CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
-          TOK1: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          TOK2: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN_2 }}
-          AI_ENGINE: codex
-          CODEX_EFFORT: low
-          QA_BACK: '3'
-        run: |
-          mkdir -p ~/.codex && printf '%s' "$CODEX_AUTH_JSON" > ~/.codex/auth.json && chmod 600 ~/.codex/auth.json
-          npm install -g @openai/codex @anthropic-ai/claude-code >/dev/null 2>&1
-          W=$PWD; (cd /tmp && timeout 1500 python "$W/ai_qa_jp.py" 6981 8001 7203) > /tmp/ai.txt 2>&1 || true
-          mkdir -p /tmp/qa && cp data/qa/*.json data/qa_ai_jp.json /tmp/qa/ || true
+          mkdir -p /tmp/out; cd /tmp/out
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+          g(){ curl -sS -L -m 30 -A "$UA" -o "$1" -w "$1 %{http_code} %{size_download} %{url_effective}\n" "$2" >> probe.txt 2>&1 || echo "$1 FAIL" >> probe.txt; }
+          g list.html https://www.fool.com/earnings-call-transcripts/
+          g list2.html "https://www.fool.com/earnings-call-transcripts/?page=2"
+          g nvda.html https://www.fool.com/quote/nasdaq/nvda/
+          u=$(grep -oE 'href="/earnings/call-transcripts/[^"]+"' list.html | head -1 | cut -d'"' -f2)
+          [ -n "$u" ] && g tr.html "https://www.fool.com$u"
+          g robots.txt https://www.fool.com/robots.txt
       - name: 결과를 probe-out 가지에
         if: always()
         run: |
-          cd /tmp && rm -rf po && mkdir po && cd po && git init -q
-          for f in /tmp/probe.txt /tmp/miss.txt /tmp/ai.txt /tmp/qa_jp.json /tmp/qa; do cp -r "$f" . || true; done
-          git add . && git -c user.name=bot -c user.email=b@b commit -qm probe
+          cd /tmp/out && git init -q && git add . && git -c user.name=bot -c user.email=b@b commit -qm probe
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/probe-out
