@@ -7,7 +7,11 @@
    "q": "3Q26",
    "date": "2026-10-28",
    "title": "3Q26 실적 발표·컨퍼런스콜",
-   "src": [],
+   "src": [
+    "https://www.generation-nt.com/communiques-presse/asm-reports-third-quarter-2026-results-2083527",
+    "https://quartr.com/events/asm-international-nv-asm-q3-2026_oj7Aete7",
+    "https://www.allinvestview.com/earnings/ASM.AS/q3-2026/"
+   ],
    "core": [
     {
      "h": "3Q 사상 최대",
@@ -99,7 +103,13 @@
      "say": "총이익률 52.0%로 전분기·전년과 같은 수준"
     }
    ],
-   "shift": ""
+   "shift": "",
+   "srcl": [
+    "ASM 3Q26 보도자료(10/27)",
+    "Quartr 3Q26 요약",
+    "AllInvestView 컨콜 요약"
+   ],
+   "srcnote": "기사·리포트로 정리(컨콜 원문 아님)"
   }
  ]
 }

@@ -7,7 +7,12 @@
    "q": "3Q26",
    "date": "2026-11-11",
    "title": "FY26 4분기(7~9월) 실적 애널리스트 콜",
-   "src": [],
+   "src": [
+    "https://www.utilitydive.com/news/elevated-demand-for-gas-turbines-could-persist-through-2035-siemens-energy/874839/",
+    "https://www.energyconnects.com/news/gas-lng/2026/november/siemens-energy-sees-2030-profit-surge-on-power-demand-boom/",
+    "https://quartr.com/events/siemens-energy-ag-enr-q4-2026_ojAJ9aTX",
+    "https://www.siemens-energy.com/global/en/home/press-releases/earnings-release-q4-fy-2026--siemens-energy-reports-a-record-yea.html"
+   ],
    "core": [
     {
      "h": "사상 최대의 한 해",
@@ -105,7 +110,14 @@
      "say": "2030년까지 생산능력에 약 40억 유로 투자"
     }
    ],
-   "shift": ""
+   "shift": "",
+   "srcl": [
+    "Utility Dive 11/11 콜 기사",
+    "Bloomberg(EnergyConnects) 기사",
+    "Quartr 요약",
+    "지멘스에너지 보도자료"
+   ],
+   "srcnote": "기사·리포트로 정리(컨콜 원문 아님)"
   }
  ]
 }

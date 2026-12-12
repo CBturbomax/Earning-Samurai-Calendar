@@ -7,7 +7,12 @@
    "q": "3Q26",
    "date": "2026-09-24",
    "title": "3Q26(6~8월) 실적 컨퍼런스콜",
-   "src": [],
+   "src": [
+    "https://www.investing.com/news/transcripts/earnings-call-transcript-hm-group-q3-2026-profit-gains-offset-by-stock-drop-93CH-4914568",
+    "https://hmgroup.com/news/h-m-hennes-mauritz-ab-nine-month-report-2026/",
+    "https://stockanalysis.com/quote/sto/HM.B/transcripts/536762-q3-2026/",
+    "https://seekingalpha.com/article/4949336-h-and-m-hennes-and-mauritz-ab-publ-hnnmy-q3-2026-earnings-call-transcript"
+   ],
    "core": [
     {
      "h": "매출총이익률 54.0%",
@@ -117,7 +122,14 @@
      "say": "중기 목표 유지."
     }
    ],
-   "shift": ""
+   "shift": "",
+   "srcl": [
+    "Investing.com 컨콜 대본 기사",
+    "H&M 9개월 보고서",
+    "StockAnalysis 컨콜 대본",
+    "Seeking Alpha 컨콜 대본"
+   ],
+   "srcnote": "기사·리포트로 정리(컨콜 원문 아님)"
   }
  ]
 }

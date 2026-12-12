@@ -7,7 +7,12 @@
    "q": "3Q26",
    "date": "2026-11-09",
    "title": "3Q26 실적 발표·컨퍼런스콜",
-   "src": [],
+   "src": [
+    "https://www.asiatime.co.kr/article/20261110500299",
+    "https://news.mtn.co.kr/article/2026111110272041639",
+    "https://www.edaily.co.kr/News/Read?newsId=03109446645644736&mediaCodeNo=257",
+    "https://sports.donga.com/ent/article/all/20261111/135006325/1"
+   ],
    "core": [
     {
      "h": "남녀 신인 두 팀, 상반기 데뷔 추진",
@@ -78,7 +83,14 @@
      "say": "투어 지역이 아시아로 옮겨 수익성 개선 기대(증권가)"
     }
    ],
-   "shift": ""
+   "shift": "",
+   "srcl": [
+    "아시아타임즈 11/10 기사(신영증권 리뷰·컨콜 인용)",
+    "MTN 11/11 기사",
+    "이데일리 11/11 기사(상상인증권)",
+    "스포츠동아 11/11 기사(KB증권 인용)"
+   ],
+   "srcnote": "증권사 리포트·기사로 정리(컨콜 원문 아님)"
   }
  ]
 }

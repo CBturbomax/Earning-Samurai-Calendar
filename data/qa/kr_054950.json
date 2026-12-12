@@ -7,7 +7,10 @@
    "q": "3Q26",
    "date": "2026-10-30",
    "title": "3Q26 실적 컨퍼런스콜",
-   "src": [],
+   "src": [
+    "https://contents.premium.naver.com/ystreet/irnote/contents/261123111752601cv",
+    "https://www.inthenews.co.kr/news/article.html?no=93801"
+   ],
    "core": [
     {
      "h": "수익성 개선",
@@ -99,7 +102,12 @@
      "say": "자사주 3.2% 소각, 최소 배당금 500원·환원율 20% 이상"
     }
    ],
-   "shift": ""
+   "shift": "",
+   "srcl": [
+    "노다지 IR노트 컨콜노트(11/24, 11월 중순 컨콜)",
+    "인더뉴스 10/30 실적 기사"
+   ],
+   "srcnote": "증권사 리포트·기사로 정리(컨콜 원문 아님)"
   }
  ]
 }

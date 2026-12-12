@@ -41,7 +41,7 @@ VER = 6                       # 올리면 정리를 통째로 다시 한다(옛 
 SECS = int(os.environ.get("QA_AI_SECS", "1500"))
 MAX_CALLS = int(os.environ.get("QA_AI_MAX", "60"))
 WORKERS = int(os.environ.get("QA_AI_WORKERS", "6"))
-BACK = int(os.environ.get("QA_BACK", "1"))
+BACK = int(os.environ.get("QA_BACK", "5"))
 PREP_CHARS = 30000                # 경영진 발표도 통째로 — 질문에 안 나온 발표 내용(새 사업·AI 등)도 핵심에 넣는다(12/12 회원님)
 QA_CHARS = 30000                  # 질의응답은 넉넉히
 

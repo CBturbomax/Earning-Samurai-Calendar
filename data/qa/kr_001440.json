@@ -7,7 +7,11 @@
    "q": "3Q26",
    "date": "2026-10-29",
    "title": "3Q26 기업설명회(IR)",
-   "src": [],
+   "src": [
+    "https://www.ekn.kr/web/view.php?key=20261029020592897",
+    "http://www.newslock.co.kr/news/articleView.html?idxno=138919",
+    "http://www.biztribune.co.kr/news/articleView.html?idxno=361597"
+   ],
    "core": [
     {
      "h": "3분기 기준 최대 매출",
@@ -78,7 +82,13 @@
      "say": "서해안 에너지고속도로 수주 기회 적극 확보"
     }
    ],
-   "shift": ""
+   "shift": "",
+   "srcl": [
+    "에너지경제 10/29 기사",
+    "뉴스락 10/29 기사",
+    "비즈트리뷴 10/30 기사(메리츠·NH 리포트 인용)"
+   ],
+   "srcnote": "증권사 리포트·기사로 정리(컨콜 원문 아님)"
   }
  ]
 }

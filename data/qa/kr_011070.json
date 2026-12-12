@@ -7,7 +7,12 @@
    "q": "3Q26",
    "date": "2026-10-27",
    "title": "3Q26 실적 발표",
-   "src": [],
+   "src": [
+    "https://www.huffingtonpost.kr/article/262232",
+    "https://www.ebn.co.kr/news/articleView.html?idxno=1729484",
+    "https://www.newsis.com/view/NISX20261103_0003852673",
+    "http://www.the-biz.co.kr/news/articleView.html?idxno=731979"
+   ],
    "core": [
     {
      "h": "3분기 첫 매출 6조, 이익은 반토막",
@@ -83,7 +88,14 @@
      "say": "고부가 중심 포트폴리오 고도화로 수익성 제고 목표"
     }
    ],
-   "shift": ""
+   "shift": "",
+   "srcl": [
+    "허프포스트코리아 11/23 기사",
+    "EBN 10/28 기사",
+    "뉴시스 11/3 기사",
+    "더비즈 11/24 기사"
+   ],
+   "srcnote": "증권사 리포트·기사로 정리(컨콜 원문 아님)"
   }
  ]
 }

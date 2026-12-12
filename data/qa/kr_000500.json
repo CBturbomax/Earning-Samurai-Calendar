@@ -7,7 +7,10 @@
    "q": "3Q26",
    "date": "2026-10-19",
    "title": "3Q26 실적 발표",
-   "src": [],
+   "src": [
+    "https://www.m-i.kr/news/articleView.html?idxno=2007727",
+    "http://www.srtimes.kr/news/articleView.html?idxno=215352"
+   ],
    "core": [
     {
      "h": "분기 사상 최대",
@@ -62,7 +65,12 @@
      "say": "버스덕트·태양광 케이블로 매출 두 배"
     }
    ],
-   "shift": ""
+   "shift": "",
+   "srcl": [
+    "매일일보 10/19 기사",
+    "SR타임스 10/20 기사"
+   ],
+   "srcnote": "증권사 리포트·기사로 정리(컨콜 원문 아님)"
   }
  ]
 }

@@ -7,7 +7,11 @@
    "q": "3Q26",
    "date": "2026-11-13",
    "title": "3Q26 실적 · 증권가 해석",
-   "src": [],
+   "src": [
+    "https://www.pinpointnews.co.kr/news/articleView.html?idxno=506730",
+    "http://www.newsdream.kr/news/articleView.html?idxno=122370",
+    "https://www.jasm.co.kr/news/view/325484/?sc=Naver"
+   ],
    "core": [
     {
      "h": "컨센서스 상회",
@@ -94,7 +98,13 @@
      "say": "배당 증액 중이라는 증권가 평가"
     }
    ],
-   "shift": ""
+   "shift": "",
+   "srcl": [
+    "핀포인트뉴스 11/22 기사(키움증권 리포트)",
+    "뉴스드림 11/18 기사(키움증권 리포트)",
+    "중앙신문 11/17 기사(상상인증권 리포트)"
+   ],
+   "srcnote": "증권사 리포트로 정리(회사 발언 아님)"
   }
  ]
 }

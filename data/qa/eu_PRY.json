@@ -7,7 +7,12 @@
    "q": "3Q26",
    "date": "2026-10-29",
    "title": "3Q26 실적 컨퍼런스콜",
-   "src": [],
+   "src": [
+    "https://www.milanofinanza.it/news/prysmian-in-anticipo-di-due-anni-2722484",
+    "https://en.ilsole24ore.com/art/prysmian-posts-strong-quarterly-results-guidance-raised-brokers-optimistic-AJ0HaoxB",
+    "https://www.prysmian.com/en/media/press-releases/prysmian-to-exceed-2028-financial-targets-two-years-early-raises-2026-guidance-again-after-its-best-quarter-to-date",
+    "https://quartr.com/events/prysmian-s-p-a-pry-q3-2026_oqsOWAKE"
+   ],
    "core": [
     {
      "h": "사상 최고의 분기",
@@ -100,7 +105,14 @@
      "say": "아트코어·Xtera 인수, 미국 이중 상장 검토"
     }
    ],
-   "shift": ""
+   "shift": "",
+   "srcl": [
+    "Milano Finanza 기사",
+    "Il Sole 24 Ore(Radiocor) 기사",
+    "프리즈미안 3Q26 보도자료",
+    "Quartr 요약"
+   ],
+   "srcnote": "기사·리포트로 정리(컨콜 원문 아님)"
   }
  ]
 }

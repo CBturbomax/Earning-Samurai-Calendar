@@ -7,7 +7,10 @@
    "q": "3Q26",
    "date": "2026-11-11",
    "title": "3Q26 실적 발표",
-   "src": [],
+   "src": [
+    "https://www.polinews.co.kr/news/articleView.html?idxno=748372",
+    "https://dealsite.co.kr/articles/172580"
+   ],
    "core": [
     {
      "h": "이익 큰 폭 증가",
@@ -73,7 +76,12 @@
      "say": "빼빼로데이 성수기와 창고형 할인점 공략"
     }
    ],
-   "shift": ""
+   "shift": "",
+   "srcl": [
+    "폴리뉴스 11/13 기사",
+    "딜사이트 11/11 기사"
+   ],
+   "srcnote": "증권사 리포트·기사로 정리(컨콜 원문 아님)"
   }
  ]
 }

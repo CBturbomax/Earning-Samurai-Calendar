@@ -7,7 +7,10 @@
    "q": "3Q26",
    "date": "2026-11-13",
    "title": "3Q26 실적 발표",
-   "src": [],
+   "src": [
+    "http://www.ftoday.co.kr/news/articleView.html?idxno=369682",
+    "https://www.news2day.co.kr/article/20261113500303"
+   ],
    "core": [
     {
      "h": "매출 감소·이익 증가",
@@ -73,7 +76,12 @@
      "say": "지속적인 비용 효율화를 실적 개선의 핵심으로 제시"
     }
    ],
-   "shift": ""
+   "shift": "",
+   "srcl": [
+    "파이낸셜투데이 11/13 기사",
+    "뉴스투데이 11/13 기사"
+   ],
+   "srcnote": "증권사 리포트·기사로 정리(컨콜 원문 아님)"
   }
  ]
 }

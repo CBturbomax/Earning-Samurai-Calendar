@@ -7,7 +7,11 @@
    "q": "3Q26",
    "date": "2026-11-09",
    "title": "3Q26 실적 · 회사 설명·증권가 시각",
-   "src": [],
+   "src": [
+    "https://www.etoday.co.kr/news/view/2650136",
+    "https://www.thebell.co.kr/free/content/ArticleView.asp?key=202611301536546360102552",
+    "https://www.newsis.com/view/NISX20261202_0003892311"
+   ],
    "core": [
     {
      "h": "분기 영업이익 첫 100억 원",
@@ -100,7 +104,13 @@
      "say": "아토팜은 당분간 아마존 중심 북미 공략"
     }
    ],
-   "shift": ""
+   "shift": "",
+   "srcl": [
+    "이투데이 11/19 기사(신영증권 리포트)",
+    "더벨 12/2 기사",
+    "뉴시스 12/2 기사"
+   ],
+   "srcnote": "회사 실적 자료·기사·증권사 리포트로 정리(컨콜 원문 아님)"
   }
  ]
 }

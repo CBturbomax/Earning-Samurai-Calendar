@@ -7,7 +7,12 @@
    "q": "3Q26",
    "date": "2026-11-09",
    "title": "3Q26 실적 발표(회사 측 설명)",
-   "src": [],
+   "src": [
+    "https://www.mdtoday.co.kr/news/articleView.html?idxno=624229",
+    "https://www.sedaily.com/article/20111981",
+    "https://biz.chosun.com/science-chosun/bio/2026/11/09/5SS2KIXDPJCHPCHTWHQ6NLLPO4/",
+    "https://www.mkhealth.co.kr/news/articleView.html?idxno=80863"
+   ],
    "core": [
     {
      "h": "리투오가 이익 견인",
@@ -78,7 +83,14 @@
      "say": "2030년 매출 1조원 제시"
     }
    ],
-   "shift": ""
+   "shift": "",
+   "srcl": [
+    "메디컬투데이 11/10 기사",
+    "서울경제 11/9 기사",
+    "조선비즈 11/9 기사",
+    "매경헬스 11/11 기사"
+   ],
+   "srcnote": "증권사 리포트·기사로 정리(컨콜 원문 아님)"
   }
  ]
 }

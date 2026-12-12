@@ -7,7 +7,13 @@
    "q": "3Q26",
    "date": "2026-10-22",
    "title": "3Q26 매출 발표 컨퍼런스콜",
-   "src": [],
+   "src": [
+    "https://www.investing.com/news/transcripts/earnings-call-transcript-loreal-posts-strong-q3-2026-growth-stock-flat-93CH-4967098",
+    "https://finance.yahoo.com/quote/LRLCF/earnings/LRLCF-Q3-2026-earnings_call-655554.html",
+    "https://ww.fashionnetwork.com/news/L-oreal-q3-sales-beat-forecasts-as-china-demand-picks-up,1878430.html",
+    "https://wwd.com/beauty-industry-news/beauty-features/loreal-q3-2026-earnings-beat-1239380825/",
+    "https://stockanalysis.com/news/pr/108630-sales-at-30-september-2026/"
+   ],
    "core": [
     {
      "h": "3분기 매출 115.6억 유로",
@@ -127,7 +133,15 @@
      "say": "시장 +5%, 3분기보다 다소 완만."
     }
    ],
-   "shift": ""
+   "shift": "",
+   "srcl": [
+    "Investing.com 컨콜 대본 기사",
+    "Yahoo Finance 컨콜 대본",
+    "FashionNetwork 기사",
+    "WWD 기사",
+    "로레알 9월 말 매출 보도자료"
+   ],
+   "srcnote": "기사·리포트로 정리(컨콜 원문 아님)"
   }
  ]
 }

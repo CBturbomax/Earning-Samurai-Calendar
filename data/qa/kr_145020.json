@@ -7,7 +7,13 @@
    "q": "3Q26",
    "date": "2026-11-04",
    "title": "3Q26 실적 컨퍼런스콜",
-   "src": [],
+   "src": [
+    "https://www.kpanews.co.kr/news/articleView.html?idxno=548117",
+    "https://www.bloter.net/news/articleView.html?idxno=677768",
+    "https://view.asiae.co.kr/article/2026110516345596768",
+    "https://www.topdaily.kr/articles/112699",
+    "http://www.newstomato.com/ReadNews.aspx?no=1319419&inflow=N"
+   ],
    "core": [
     {
      "h": "미국 재고 재매입으로 이익 급감",
@@ -100,7 +106,15 @@
      "say": "2028년 매출 9,000억원 유지"
     }
    ],
-   "shift": ""
+   "shift": "",
+   "srcl": [
+    "약사공론 11/5 기사",
+    "블로터 11/4 기사(3Q IR 자료)",
+    "아시아경제 11/6 기사",
+    "톱데일리 11/4 기사",
+    "뉴스토마토 11/5 기사"
+   ],
+   "srcnote": "증권사 리포트·기사로 정리(컨콜 원문 아님)"
   }
  ]
 }

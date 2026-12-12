@@ -7,7 +7,10 @@
    "q": "3Q26",
    "date": "2026-11-09",
    "title": "3Q26 실적 발표",
-   "src": [],
+   "src": [
+    "http://www.hansbiz.co.kr/news/articleView.html?idxno=881267",
+    "https://www.lawissue.co.kr/view.php?ud=202611091658481166204ead0791_12"
+   ],
    "core": [
     {
      "h": "연결 감익",
@@ -84,7 +87,12 @@
      "say": "철저한 비용 효율화와 수익성 중심 내실 경영 강조"
     }
    ],
-   "shift": ""
+   "shift": "",
+   "srcl": [
+    "한스경제 11/9 기사",
+    "로이슈 11/9 기사"
+   ],
+   "srcnote": "증권사 리포트·기사로 정리(컨콜 원문 아님)"
   }
  ]
 }

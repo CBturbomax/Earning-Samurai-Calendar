@@ -7,7 +7,10 @@
    "q": "3Q26",
    "date": "2026-11-06",
    "title": "3Q26 실적 컨퍼런스콜·IR",
-   "src": [],
+   "src": [
+    "https://contents.premium.naver.com/ystreet/irnote/contents/261118154930403ps",
+    "https://biz.chosun.com/distribution/food/2026/11/09/6MFLFKUKBZB6PD7BYBICYH7GPU/"
+   ],
    "core": [
     {
      "h": "분기 최대 실적",
@@ -210,7 +213,12 @@
      "say": "거래선 정비 중 — 소규모 벤더를 재무 안정적인 곳으로 교체"
     }
    ],
-   "shift": ""
+   "shift": "",
+   "srcl": [
+    "노다지 IR노트 컨콜노트(11월 중순 콜)",
+    "조선비즈 11/9 기사"
+   ],
+   "srcnote": "증권사 리포트·기사로 정리(컨콜 원문 아님)"
   }
  ]
 }

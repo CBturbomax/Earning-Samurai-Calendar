@@ -7,7 +7,12 @@
    "q": "3Q26",
    "date": "2026-11-13",
    "title": "3Q26 실적 · 증권가 해석",
-   "src": [],
+   "src": [
+    "https://www.ekn.kr/web/view.php?key=20261118025131285",
+    "http://www.newsfc.co.kr/news/articleView.html?idxno=82559",
+    "https://www.hankyung.com/article/2026111855091",
+    "https://www.pinpointnews.co.kr/news/articleView.html?idxno=509777"
+   ],
    "core": [
     {
      "h": "연결은 기대 하회",
@@ -94,7 +99,14 @@
      "say": "4분기부터 판가 인상, 일부 AI 제품 매출 예상"
     }
    ],
-   "shift": ""
+   "shift": "",
+   "srcl": [
+    "에너지경제 11/18 기사(메리츠증권 리포트)",
+    "금융소비자뉴스 11/19 기사(메리츠증권 리포트)",
+    "한국경제 11/18 기사",
+    "핀포인트뉴스 11/30 기사(iM증권 리포트)"
+   ],
+   "srcnote": "증권사 리포트로 정리(회사 발언 아님)"
   }
  ]
 }

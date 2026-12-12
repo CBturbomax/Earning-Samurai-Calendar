@@ -39,7 +39,9 @@ jobs:
       EDINETDB_KEY: ${{ secrets.EDINETDB_KEY }}
       AI_ENGINE: codex
       CODEX_MODEL: gpt-6.3-astra
-      CODEX_EFFORT: medium
+      CODEX_EFFORT: low              # 12/12 회원님 "빠르게 다 채워" — 동시 12·한 번에 240건
+      QA_AI_WORKERS: '12'
+      QA_AI_MAX: '240'
     steps:
       - uses: actions/cache/restore@v4      # 코덱스 로그인(잠근 auth.json) — 주인은 codex_refresh.yml(12/12)
         with:

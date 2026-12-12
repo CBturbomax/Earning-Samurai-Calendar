@@ -7,7 +7,12 @@
    "q": "3Q26",
    "date": "2026-10-16",
    "title": "3Q26 매출 발표 컨퍼런스콜",
-   "src": [],
+   "src": [
+    "https://www.utilitydive.com/news/schneider-electric-data-center-earnings/833358/",
+    "https://www.webdisclosure.com/press-release/third-quarter-revenues-2026-odiihfxJLgs",
+    "https://quartr.com/events/schneider-electric-s-e-su-q3-2026_3gmCZHMY",
+    "https://www.arcweb.com/node/164524"
+   ],
    "core": [
     {
      "h": "분기 사상 최대 매출",
@@ -121,7 +126,14 @@
      "say": "약 230억 달러 인수 계약 — 산업 AI 소프트웨어 강화"
     }
    ],
-   "shift": ""
+   "shift": "",
+   "srcl": [
+    "Utility Dive 콜 기사",
+    "슈나이더 3Q26 보도자료",
+    "Quartr 요약",
+    "ARC Advisory 기사"
+   ],
+   "srcnote": "기사·리포트로 정리(컨콜 원문 아님)"
   }
  ]
 }

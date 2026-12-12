@@ -7,7 +7,10 @@
    "q": "3Q26",
    "date": "2026-11-13",
    "title": "3Q26 실적 발표·경영진 코멘트",
-   "src": [],
+   "src": [
+    "https://www.medicaltimes.com/Main/News/NewsView.html?ID=1171827&ref=naverpc",
+    "https://www.bloter.net/news/articleView.html?idxno=680703"
+   ],
    "core": [
     {
      "h": "적자 지속",
@@ -89,7 +92,12 @@
      "say": "대형 헬스케어 시스템 대상 여러 제품 묶음 제안으로 재편"
     }
    ],
-   "shift": ""
+   "shift": "",
+   "srcl": [
+    "메디칼타임즈 11/13 기사",
+    "블로터 12/08 기사"
+   ],
+   "srcnote": "증권사 리포트·기사로 정리(컨콜 원문 아님)"
   }
  ]
 }
