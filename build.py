@@ -10082,7 +10082,7 @@ function finBlock(m, code) {
   let html = biz;
   html += surpChart(key, f);                               // EPS 상자 대신 서프라이즈 막대(회원님 11/03)
   // 최신 분기를 SEC 10-Q 가 아니라 발표 당일 8-K 보도자료에서 읽었다면 그렇다고 적는다.
-  if (f.prLast) {
+  if (false && f.prLast) {   // 회원님 12/12 "미니멀하게" — 8-K 안내 줄은 뺀다
     const p = f.prLast;
     html += '<p class="finnote prnote">⚡ 최신 분기(' + esc(p.end.slice(0, 7)) + ' 종료)는 ' +
       '<b>발표 당일 8-K 보도자료</b>에서 읽은 값입니다 · 전년 같은 분기가 SEC 공식 수치와 맞는지 대조함' +
@@ -10106,7 +10106,7 @@ function finBlock(m, code) {
       if (FINRG.w) { b = hi; a = Math.max(lo, hi - FINRG.w); }
       if (b - a < 1) a = Math.max(lo, b - 1);
       rg = [a, b];
-      html += finRangeUI(lo, hi, a, b);
+      // 위 기간 막대는 그리지 않는다(회원님 12/12 "미니멀하게") — 차트 밑 분기 글씨 줄을 긁어서 고른다(axHit)
       FINRG_UI = [lo, hi, a, b];
     }
   }
@@ -10144,7 +10144,7 @@ function finBlock(m, code) {
   if (gg) html += segChart(gg, f.cur || 'USD');
   if (og) html += segChart(og, f.cur || 'USD');
   // 사업부·지역 그림 밑에도 같은 기간 막대 — 맨 위까지 올라가지 않고 고치게(회원님 12/10)
-  if (FINRG_UI && (sg || gg || og)) html += finRangeUI(...FINRG_UI);
+  // 사업부·지역 밑 기간 막대도 뺐다(12/12) — 각 차트의 분기 글씨 줄로 고른다
   html += rtSegBlock(key);
   if (m === 'jp' || m === 'us') { html += '<div class="ghslot" data-key="' + key + '"></div>'; setTimeout(ghFill, 0); }
   // 맨 아래 실적 브리핑 — 차트를 못 읽고 지나가도 요점은 남게.
