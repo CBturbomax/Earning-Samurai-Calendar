@@ -3746,6 +3746,51 @@
    "kind": "분기보고서",
    "rcept_no": "20261113000262",
    "upcoming": false
+  },
+  {
+   "code": "092730",
+   "q": "3Q25",
+   "date": "2025-11-07",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20251107900485",
+   "upcoming": false
+  },
+  {
+   "code": "092730",
+   "q": "4Q25",
+   "date": "2026-01-27",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20260127900433",
+   "upcoming": false
+  },
+  {
+   "code": "092730",
+   "q": "1Q26",
+   "date": "2026-05-08",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20260508900861",
+   "upcoming": false
+  },
+  {
+   "code": "092730",
+   "q": "2Q26",
+   "date": "2026-08-07",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20260807900581",
+   "upcoming": false
+  },
+  {
+   "code": "092730",
+   "q": "3Q26",
+   "date": "2026-11-09",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20261109900455",
+   "upcoming": false
   }
  ]
 }
