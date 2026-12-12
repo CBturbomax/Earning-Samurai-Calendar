@@ -1,0 +1,35 @@
+{
+  "v": 1, "code": "PRY", "name": "프리즈미안",
+  "events": [{
+    "q": "3Q26",
+    "date": "2026-10-29",
+    "title": "3Q26 실적 컨퍼런스콜",
+    "src": ["https://www.milanofinanza.it/news/prysmian-in-anticipo-di-due-anni-2722484", "https://en.ilsole24ore.com/art/prysmian-posts-strong-quarterly-results-guidance-raised-brokers-optimistic-AJ0HaoxB", "https://www.prysmian.com/en/media/press-releases/prysmian-to-exceed-2028-financial-targets-two-years-early-raises-2026-guidance-again-after-its-best-quarter-to-date", "https://quartr.com/events/prysmian-s-p-a-pry-q3-2026_oqsOWAKE"],
+    "srcl": ["Milano Finanza 기사", "Il Sole 24 Ore(Radiocor) 기사", "프리즈미안 3Q26 보도자료", "Quartr 요약"],
+    "srcnote": "기사·리포트로 정리(컨콜 원문 아님)",
+    "core": [
+      {"h": "사상 최고의 분기", "s": "3Q 조정 EBITDA 8억 5,100만 유로(+32.1%, 컨센서스 7억 9,300만), 유기 성장 13.1%, 표준 금속가 기준 마진 16.8%", "c": "g"},
+      {"h": "가이던스 또 상향", "s": "2026년 조정 EBITDA 30억 7,500만~31억 2,500만 유로(종전 28억~29억), FCF 17억 5,000만~18억 5,000만 유로", "c": "g"},
+      {"h": "2028년 목표 2년 앞당겨", "s": "2028 CMD의 EBITDA·FCF 목표를 2년 일찍 넘어섬 — 새 중기 목표는 2027년 상반기 CMD에서", "c": "g"},
+      {"h": "데이터센터 둔화 없음", "s": "CEO가 데이터센터 둔화·지연·취소 신호 없다며 7월에 오히려 가속했다고 밝힘", "c": "g"},
+      {"h": "4Q가 3Q보다 클 것", "s": "4Q 조정 EBITDA가 처음으로 3Q를 넘을 것(I&C 수요·송전 계절성·아트코어 2개월 편입)", "c": "g"},
+      {"h": "파워그리드 마진 하락", "s": "파워그리드는 수요는 견조하지만 마진이 내려감", "c": "n"}
+    ],
+    "quotes": [
+      {"tag": "필독", "why": "AI 데이터센터 둔화 우려 반박", "who": "Massimo Battaini CEO", "q": "==둔화 신호, 심각한 지연, 더 나쁘게는 취소도 보이지 않는다==. 오히려 ==7월에 한층 더 가속==했다."},
+      {"tag": "주목", "why": "AI 수요 속도에 대한 판단", "who": "Massimo Battaini CEO", "q": "==인공지능은 예상보다 빠르게 가속==하고 있다."},
+      {"tag": "주목", "why": "M&A 방향", "who": "Massimo Battaini CEO", "q": "M&A 전략은 우리가 없거나 만족하지 못하는 매력적 시장에서 리더십을 넓히는 것이다. 공통점은 프리즈미안을 ==케이블 제조사에서 완전한 솔루션 공급자로== 바꾸는 것이고, 그래야 마진이 오른다."},
+      {"tag": "주목", "why": "미국 이중 상장 가능성", "who": "Massimo Battaini CEO", "q": "미국 이중 상장은 ==여전히 큰 기회==다. 아트코어 인수로 미국에서 기준 사업자가 될 가능성이 커졌다. 촉박한 시한 없이 이사회와 검토 중이다."},
+      {"tag": "주목", "why": "성장의 질", "who": "Massimo Battaini CEO(보도자료)", "q": "==프리즈미안 역사상 최고의 분기==였고, 결과의 질이 높아 연간 가이던스를 다시 올릴 자신이 생겼다. ==2028년 목표를 2년 앞당겨== 넘어선다."}
+    ],
+    "qa": [],
+    "tone": [
+      {"theme": "데이터센터·I&C", "lv": "g", "say": "둔화 없음, I&C 유기 +14.2%·마진 17.6%"},
+      {"theme": "송전", "lv": "g", "say": "유기 +23.1%, 잔고 165억 유로 + 낙찰 20억"},
+      {"theme": "디지털 솔루션", "lv": "g", "say": "유기 +17.3%, 마진 25%로 5%p 넘게 상승"},
+      {"theme": "파워그리드", "lv": "n", "say": "수요 견조, 마진 하락"},
+      {"theme": "M&A·미국", "lv": "g", "say": "아트코어·Xtera 인수, 미국 이중 상장 검토"}
+    ],
+    "shift": ""
+  }]
+}
