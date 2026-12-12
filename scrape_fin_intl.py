@@ -300,6 +300,13 @@ def url_for(market, code):
         if not digits:
             return ""
         return SA_INTL.format(ex="hkg", code=f"{int(digits):04d}")
+    if market == "eu":                    # 유럽은 거래소가 회사마다 다르다 — companies_eu 의 sa(거래소/코드)
+        from companies_eu import COMPANIES as _EU
+        sa = (_EU.get(code) or {}).get("sa") or ""
+        if "/" not in sa:
+            return ""
+        ex, c = sa.split("/", 1)
+        return SA_INTL.format(ex=ex, code=c)
     return SA_INTL.format(ex=EXCH.get(market, ""), code=code)
 
 

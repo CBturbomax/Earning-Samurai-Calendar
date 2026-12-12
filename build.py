@@ -1533,8 +1533,12 @@ def attach_nq():
         li = per_index(pts[-1][0])
         if li is None:
             continue
+        # 크기 검사: 직전 분기의 0.6~1.7배, **또는 전년 같은 분기의 0.6~1.7배**(회원님 12/12 — 닌텐도처럼 연말 분기가 1.85배로 뛰는
+        # 계절성 회사가 직전 분기 잣대에 걸려 빠졌다. 정의가 다른 값(아멕스 1.85배·인포시스 95배)은 전년 잣대에도 걸린다).
+        yago = next((p[1] for p in pts if p[0] == per_name(li - 3, "Q") and p[1]), None)
+        okz = lambda v: 0.6 <= v / pts[-1][1] <= 1.7 or (yago and yago > 0 and 0.6 <= v / yago <= 1.7)
         c = next((x for x in cs if x.get("rev") and x.get("end") and q_label(x["end"]) == per_name(li + 1, "Q")
-                  and (x.get("cur") or "") == (f.get("cur") or "USD") and 0.6 <= x["rev"] / pts[-1][1] <= 1.7), None)
+                  and (x.get("cur") or "") == (f.get("cur") or "USD") and okz(x["rev"])), None)
         if not c:
             continue
         f["nq"] = [per_name(li + 1, "Q"), int(round(c["rev"])), "cons"]
@@ -10597,7 +10601,10 @@ function segChart(sg, cur) {
   // 합쳐 이은 줄이 있으면 YoY 는 그린 값끼리만 견준다(names 를 복사해 넘기면 segRender 가 원자료를 안 섞는다 — 섞으면 합친 첫 해 YoY 가 +96% 로 튄다)
   let html = segDraw(sg, joinTag ? names.slice() : names, onAxis(nowPts, names.length), cur,
     '');   // 회원님 12/9: '지금 기준 · … 앞 분기부터' 같은 안내 배지는 안 단다
-  if (cut && oldPts.length >= 2) {
+  // 옛 기준 그림은 지금 기준이 짧을 때(8분기 미만)만 그린다 — 회원님 12/12: "새 브렉다운이 이미 잘 나오고 있다면 옛 기준은 거추장스럽다,
+  // 옛 것이 지대한 영향을 미칠 때만 두자". 전수조사(12/12): 옛 그림 2,759개 중 2,253개는 지금 기준만 12분기 넘게 나왔다.
+  const nowN = nowPts.filter(r => r.slice(1).some(v => v != null)).length;
+  if (cut && oldPts.length >= 2 && nowN < 8) {
     // 옛 기준 그림: 안에서 이름만 바뀐 줄(끝난 다음 분기에 다른 이름이 같은 크기로 시작)은 한 줄로, 쪼개진 부문(④)은 새 부문들의 합으로 지금까지 잇는다.
     let op = oldPts.map(r => r.slice());
     const first = j => op.findIndex(r => r[j + 1] != null), last = j => { let k = -1; op.forEach((r, i) => { if (r[j + 1] != null) k = i; }); return k; };
