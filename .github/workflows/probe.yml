@@ -1,6 +1,5 @@
 # 소스를 떠보는 자리. 결과만 probe-out 가지에 남기고 아무것도 커밋하지 않는다. **dispatch 전용이다.**
-# 12/12: 컨콜 문답 새 모양(줄바꿈·노란 형광·답한 사람) 떠보기 — 일본 셋(qa_jp 와 같은 설정) + 미국 셋(GPT 아스트라).
-# 코덱스 기기 코드 로그인이 다시 필요하면 git 이력의 3067b2c 판을 쓴다.
+# 12/12: 컨콜 결산설명 슬라이드 링크 이름 떠보기
 name: 소스 접근 확인
 
 on:
@@ -9,40 +8,37 @@ on:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 15
     permissions:
       contents: write
-    env:
-      CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
-      EDINETDB_KEY: ${{ secrets.EDINETDB_KEY }}
-      TOK1: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-      TOK2: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN_2 }}
-      AI_ENGINE: codex
     steps:
-      - uses: actions/cache/restore@v4
-        with:
-          path: ~/.codex-store
-          key: codex-auth-none
-          restore-keys: codex-auth-
-      - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: 🔎 컨콜 문답 새 모양 — 일본 셋 + 미국 셋
+      - name: 슬라이드 링크
         continue-on-error: true
         run: |
-          set +e
-          mkdir -p /tmp/out/qa ~/.codex
-          bash "$GITHUB_WORKSPACE/.github/scripts/codex_auth.sh" > ~/.codex/auth.json && chmod 600 ~/.codex/auth.json
-          npm install -g @openai/codex >/dev/null 2>&1; codex --version > /tmp/out/ai.log 2>&1
-          W=$PWD
-          (cd /tmp && CODEX_EFFORT=low QA_BACK=1 timeout 1500 python "$W/ai_qa_jp.py" 7832 6981 7203) >> /tmp/out/ai.log 2>&1
-          QA_MONTHS=4 python scrape_qa_us.py > /tmp/out/scan.log 2>&1
-          (cd /tmp && CODEX_MODEL=gpt-6.3-astra CODEX_EFFORT=medium timeout 1500 python "$W/ai_qa_us.py" NVDA AAPL MSFT) >> /tmp/out/ai.log 2>&1
-          cp data/qa/jp_7832.json data/qa/jp_6981.json data/qa/jp_7203.json data/qa/us_*.json /tmp/out/qa/ 2>/dev/null
-          rm -f ~/.codex/auth.json
+          cat > /tmp/p.py <<'PY'
+          import re, html, urllib.request
+          U = ["https://www.bandainamco.co.jp/ir/financialstatements/", "https://www.hitachi.co.jp/IR/library/presentation/",
+               "https://www.shinetsu.co.jp/jp/ir/ir-library/presentation/", "https://www.shinetsu.co.jp/jp/ir/",
+               "https://www.lycorp.co.jp/ja/ir/library/presentation/", "https://www.tel.co.jp/ir/library/report/",
+               "https://www.kao.com/jp/corporate/investor-relations/library/presentations/"]
+          for u in U:
+              print("==", u)
+              try:
+                  s = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 Chrome/131.0"}), timeout=25).read().decode("utf-8", "replace")
+              except Exception as e:
+                  print("  !", e); continue
+              for m in re.finditer(r'<a[^>]+href="([^"]+\.pdf)"[^>]*>(.*?)</a>', s, re.S | re.I):
+                  t = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", m.group(2))).split())
+                  pre = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", s[max(0, m.start()-200):m.start()])).split())[-60:]
+                  print("  ", t[:50], "|", pre, "|", m.group(1)[-60:])
+          PY
+          python /tmp/p.py > /tmp/probe.txt 2>&1; head -c 30000 /tmp/probe.txt
       - name: 결과를 probe-out 가지에
         if: always()
         run: |
-          cd /tmp/out && git init -q && git add . && git -c user.name=bot -c user.email=b@b commit -qm probe
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/probe-out
+          cd /tmp && rm -rf po && mkdir po && cd po && git init -q
+          cp /tmp/probe.txt . ; git add . && git -c user.name=bot -c user.email=b@b commit -qm probe
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/probe-out
