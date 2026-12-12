@@ -54,22 +54,117 @@
 }
 ]
 },
+"2206": {
+"pages": [
+"https://www.glico.com/jp/company/ir/library/presentation/"
+],
+"pres": [
+{
+"date": "2026-08-06",
+"label": "2026年12月期 上期決算説明会資料",
+"url": "https://www.glico.com/assets/files/2026%E5%B9%B412%E6%9C%88%E6%9C%9F_%E4%B8%8A%E6%9C%9F%E6%B1%BA%E7%AE%97%E8%AA%AC%E6%98%8E%E4%BC%9A%E8%B3%87%E6%96%99.pdf"
+}
+],
+"qa": []
+},
+"2212": {
+"pages": [
+"https://www.yamazakipan.co.jp/ir/ir-library/kessan_siryou/"
+],
+"pres": [
+{
+"date": "2026-08-05",
+"label": "2026年12月期 第2四半期（中間期）決算説明会資料",
+"url": "https://www.yamazakipan.co.jp/ir/ir-library/kessan_siryou/pdf/20260805/all.pdf"
+},
+{
+"date": "2026-02-17",
+"label": "2025年12月期 決算説明会資料",
+"url": "https://www.yamazakipan.co.jp/ir/ir-library/kessan_siryou/pdf/20260217/all.pdf"
+}
+],
+"qa": []
+},
+"2264": {
+"pages": [
+"https://www.morinagamilk.co.jp/ir/library/presentation.html",
+"https://www.morinagamilk.co.jp/ir/library/presentation_movie.html"
+],
+"pres": [
+{
+"date": "2026-11-09",
+"label": "2027年3月期 第2四半期 決算説明スライド【説明文あり】",
+"url": "https://ssl4.eir-parts.net/doc/2264/ir_material_for_fiscal_ym/217559/00.pdf"
+},
+{
+"date": "2026-08-07",
+"label": "2027年3月期 第1四半期 決算説明スライド【説明文あり】",
+"url": "https://ssl4.eir-parts.net/doc/2264/ir_material_for_fiscal_ym/210113/00.pdf"
+},
+{
+"date": "2026-05-15",
+"label": "2026年3月期 決算説明スライド【説明文あり】",
+"url": "https://ssl4.eir-parts.net/doc/2264/ir_material_for_fiscal_ym/203990/00.pdf"
+},
+{
+"date": "2026-02-12",
+"label": "2026年3月期 第3四半期 決算説明スライド【説明文あり】",
+"url": "https://ssl4.eir-parts.net/doc/2264/ir_material_for_fiscal_ym/198331/00.pdf"
+}
+],
+"qa": []
+},
 "2269": {
 "pages": [
-"https://www.meiji.com/investor/library/",
 "https://www.meiji.com/investor/library/presentation/"
 ],
+"pres": [],
 "qa": []
 },
 "2281": {
 "pages": [
 "https://w3.primaham.co.jp/ir/library/kessansetumei.html"
 ],
+"pres": [],
 "qa": []
 },
 "2371": {
 "pages": [
 "https://corporate.kakaku.com/ir/library"
+],
+"qa": []
+},
+"2413": {
+"pages": [
+"https://corporate.m3.com/ir/library/presentation/",
+"https://corporate.m3.com/ir/library/"
+],
+"pres": [
+{
+"date": "2026-11-04",
+"label": "2027年3月期 第２四半期決算発表資料",
+"url": "https://corporate.m3.com/assets.ctfassets.net/1pwj74siywcy/2ayRXnSSfw3gse7IGbT6te/c47d9ed7457db04c0a30d0e169210351/20261104_FY26Q2_presentation_J.pdf"
+},
+{
+"date": "2026-08-06",
+"label": "2027年3月期 第１四半期決算発表資料",
+"url": "https://corporate.m3.com/assets.ctfassets.net/1pwj74siywcy/5QE1BL4hbahSXLuoXH8riz/a3ad90dbfebe33f0adb4da773f9c058d/20260806_Presentation_J.pdf"
+},
+{
+"date": "2026-05-01",
+"label": "2026年3月期決算発表資料",
+"url": "https://corporate.m3.com/assets.ctfassets.net/1pwj74siywcy/3Mr1oIykBnqCy2icptIS8d/4ca84096dade711d30dc8e0fb7e6f6c6/20260501_FY25Q4_presentation_J.pdf"
+},
+{
+"date": "2026-02-04",
+"label": "2026年3月期 第3四半期決算発表資料",
+"url": "https://corporate.m3.com/assets.ctfassets.net/1pwj74siywcy/2ZoFisDGpsyNWqqVqAnQkw/59aaf73419789bf3b1c4fad8d8c132d3/20260204_FY25Q3_presentatioin_J.pdf"
+},
+{
+"date": "2025-11-12",
+"label": "2026年3月期 第2四半期決算発表資料",
+"url": "https://corporate.m3.com/assets.ctfassets.net/1pwj74siywcy/75zX7c76WRxt9SlRvdyjkJ/a11d1fe72f6127c39de64ba50d6d7132/20251112_FY25Q2_presentation_J.pdf"
+}
 ],
 "qa": []
 },
@@ -202,11 +297,45 @@
 }
 ]
 },
+"2579": {
+"pages": [
+"https://www.ccbj-holdings.com/ir/library/presentation.php"
+],
+"pres": [
+{
+"date": "2026-10-30",
+"label": "2026年 第3四半期 決算説明会",
+"url": "https://www.ccbj-holdings.com/pdf/irinfo/280_1.pdf"
+},
+{
+"date": "2026-07-30",
+"label": "2026年 第2四半期 決算説明会",
+"url": "https://www.ccbj-holdings.com/pdf/irinfo/274_1.pdf"
+},
+{
+"date": "2026-04-30",
+"label": "2026年 第1四半期 決算説明会",
+"url": "https://www.ccbj-holdings.com/pdf/irinfo/267_1.pdf"
+},
+{
+"date": "2026-02-16",
+"label": "2025年 通期 決算説明会",
+"url": "https://www.ccbj-holdings.com/pdf/irinfo/261_1.pdf"
+},
+{
+"date": "2025-10-31",
+"label": "2025年 第3四半期 決算説明会",
+"url": "https://www.ccbj-holdings.com/pdf/irinfo/259_1.pdf"
+}
+],
+"qa": []
+},
 "2587": {
 "pages": [
 "https://www.suntory.co.jp/softdrink/ir/library_earnings/",
 "https://www.suntory.co.jp/softdrink/ir/"
 ],
+"pres": [],
 "qa": []
 },
 "2602": {
@@ -231,6 +360,82 @@
 "url": "https://contents.xj-storage.jp/xcontents/26020/9fd38e54/3377/4f93/a91e/356476b4a278/20260521095903457s.pdf"
 }
 ]
+},
+"2659": {
+"pages": [
+"https://www.san-a.co.jp/ir/data"
+],
+"pres": [],
+"qa": []
+},
+"2702": {
+"pages": [
+"https://www.mcd-holdings.co.jp/ir/library_result/"
+],
+"pres": [
+{
+"date": "2026-11-10",
+"label": "2026年12月期 第３四半期決算会見資料",
+"url": "https://ircms.irstreet.com/contents/data_file.php?brand=74&data=503569&filename=pdf_file.pdf&template=2129"
+},
+{
+"date": "2026-08-13",
+"label": "2026年12月期 第2四半期決算説明会 トランスクリプト（2026年8月7日開催）",
+"url": "https://ircms.irstreet.com/contents/data_file.php?brand=74&filename=pdf_file.pdf&folder_contents=50610&src_data=498620&template=2130"
+},
+{
+"date": "2026-05-12",
+"label": "2026年12月期 第１四半期決算会見資料",
+"url": "https://ircms.irstreet.com/contents/data_file.php?brand=74&filename=pdf_file.pdf&folder_contents=50608&src_data=486253&template=2127"
+},
+{
+"date": "2026-02-10",
+"label": "2025年12月期通期決算説明会 スクリプト（2026年2月6日開催）",
+"url": "https://ircms.irstreet.com/contents/data_file.php?brand=74&filename=pdf_file.pdf&folder_contents=50610&src_data=478363&template=2130"
+},
+{
+"date": "2025-11-07",
+"label": "2025年12月期 第３四半期決算会見資料",
+"url": "https://ircms.irstreet.com/contents/data_file.php?brand=74&filename=pdf_file.pdf&folder_contents=50610&src_data=470203&template=2130"
+}
+],
+"qa": []
+},
+"2726": {
+"pages": [
+"https://www.palgroup.holdings/irinfo/",
+"https://www.palgroup.holdings/irinfo/page/2/",
+"https://www.palgroup.holdings/irinfo/page/3/",
+"https://www.palgroup.holdings/irinfo/page/5/"
+],
+"pres": [
+{
+"date": "2026-10-06",
+"label": "2027年2月期 第2四半期 決算説明会資料",
+"url": "https://www.palgroup.holdings/wp/wp-content/uploads/2026/10/5b6c0842f4d058e04740f702a20904d5.pdf"
+},
+{
+"date": "2026-07-07",
+"label": "2027年2月期 第1四半期決算サマリー",
+"url": "https://www.palgroup.holdings/wp/wp-content/uploads/2026/07/da9846b2340662a30db9dc235ecbd7e7.pdf"
+},
+{
+"date": "2026-04-07",
+"label": "2026年2月期 決算説明会資料",
+"url": "https://www.palgroup.holdings/wp/wp-content/uploads/2026/04/1b76b95e314c9473b1d2ec6c7daa1b3b-1.pdf"
+},
+{
+"date": "2026-01-13",
+"label": "令和8年2月期 第3四半期決算サマリー",
+"url": "https://www.palgroup.holdings/wp/wp-content/uploads/2026/01/14702797a799a68457657abc4b8c3e1f.pdf"
+},
+{
+"date": "2025-10-07",
+"label": "2026年2月期 第2四半期 決算説明会資料",
+"url": "https://www.palgroup.holdings/wp/wp-content/uploads/2025/10/c901bbea80ba2a3ef080c4442aed1da2.pdf"
+}
+],
+"qa": []
 },
 "2782": {
 "pages": [
@@ -310,19 +515,220 @@
 }
 ]
 },
+"3046": {
+"pages": [
+"https://jinsholdings.com/jp/ja/investors/presentationmaterials",
+"https://jinsholdings.com/jp/ja/investors/library"
+],
+"pres": [
+{
+"date": "2026-10-09",
+"label": "2026年8月期 通期決算説明会資料（スクリプト付）",
+"url": "https://pdf.irpocket.com/C3046/xoA3/IjHJ/yeKh/nSz1.pdf"
+},
+{
+"date": "2025-10-15",
+"label": "2025年8月期 通期決算説明会資料（スクリプト付）",
+"url": "https://pdf.irpocket.com/C3046/w4ok/zlIz/lj9U.pdf"
+}
+],
+"qa": []
+},
+"3048": {
+"pages": [
+"https://www.biccamera.co.jp/ir/library/materials/",
+"https://www.biccamera.co.jp/ir/library/results/",
+"https://www.biccamera.co.jp/ir/calendar/"
+],
+"pres": [],
+"qa": []
+},
 "3050": {
 "pages": [
 "https://www.dcm-hldgs.co.jp/grp/ir/ir-library/",
 "https://www.dcm-hldgs.co.jp/grp/ir/ir-library/financial-briefing.html"
 ],
+"pres": [
+{
+"date": "2026-09-29",
+"label": "2027年2月期 第2四半期 決算補足説明資料",
+"url": "https://www2.jpx.co.jp/disc/30500/140120260929541652.pdf"
+},
+{
+"date": "2026-06-26",
+"label": "2027年2月期 第1四半期 決算補足説明資料",
+"url": "https://kabuyoho-sls-disclose.ifis.co.jp/8f4/140120260626581136.pdf"
+},
+{
+"date": "2026-04-14",
+"label": "2026年2月期 決算補足説明資料",
+"url": "https://www2.jpx.co.jp/disc/30500/140120260414503637.pdf"
+},
+{
+"date": "2025-12-26",
+"label": "2026年2月期 第3四半期 決算補足説明資料",
+"url": "https://f.irbank.net/pdf/20251226/140120251226527332.pdf"
+}
+],
+"qa": []
+},
+"3087": {
+"pages": [
+"https://www.dnh.co.jp/ir/library/",
+"https://www.dnh.co.jp/ir/library/guide/",
+"https://www.dnh.co.jp/rireki/"
+],
+"pres": [
+{
+"date": "2026-07-13",
+"label": "2027年2月期　第1四半期決算補足説明資料",
+"url": "https://ssl4.eir-parts.net/doc/3087/ir_material_for_fiscal_ym1/208552/00.pdf"
+},
+{
+"date": "2026-04-14",
+"label": "2026年2月期 決算補足説明資料",
+"url": "https://ssl4.eir-parts.net/doc/3087/ir_material_for_fiscal_ym1/201706/00.pdf"
+},
+{
+"date": "2026-01-14",
+"label": "2026年2月期　第3四半期決算補足説明資料",
+"url": "https://www.dnh.co.jp/assets/pdf/supple_q3_260114.pdf"
+},
+{
+"date": "2025-10-14",
+"label": "2026年2月期　第2四半期（中間期）決算補足説明資料",
+"url": "https://www.dnh.co.jp/assets/pdf/supple_q2_251014.pdf"
+}
+],
 "qa": []
 },
 "3088": {
 "pages": [
+"https://www.matsukiyococokara.com/ir/library/",
 "https://www.matsukiyococokara.com/ir/library/briefing/",
-"https://www.matsukiyococokara.com/ir/library/"
+"https://www.matsukiyococokara.com/ir/calendar/"
+],
+"pres": [
+{
+"date": "2026-11-20",
+"label": "2027年３月期 第２四半期(中間期) 決算説明資料",
+"url": "https://ssl4.eir-parts.net/doc/3088/ir_material_for_fiscal_ym/219551/00.pdf"
+},
+{
+"date": "2026-08-10",
+"label": "2027年3月期第1四半期決算説明資料",
+"url": "https://ssl4.eir-parts.net/doc/3088/ir_material_for_fiscal_ym/210342/00.pdf"
+},
+{
+"date": "2026-05-20",
+"label": "2026年3月期 決算説明会",
+"url": "https://ssl4.eir-parts.net/doc/3088/ir_material_for_fiscal_ym/204270/00.pdf"
+},
+{
+"date": "2025-11-21",
+"label": "2026年３月期 第２四半期(中間期) 決算説明資料",
+"url": "https://ssl4.eir-parts.net/doc/3088/ir_material_for_fiscal_ym/192265/00.pdf"
+}
 ],
 "qa": []
+},
+"3097": {
+"pages": [
+"https://www.monogatari.co.jp/ir/library/lib03/",
+"https://www.monogatari.co.jp/ir/library/lib07/"
+],
+"pres": [
+{
+"date": "2026-11-13",
+"label": "2027年６月期　第１四半期決算説明資料",
+"url": "https://www.monogatari.co.jp/wp-content/uploads/2026/11/20261113_jp.pdf.pdf"
+},
+{
+"date": "2026-08-19",
+"label": "2026年６月期　決算説明資料",
+"url": "https://www.monogatari.co.jp/wp-content/uploads/2026/08/20260819_jp-1.pdf"
+},
+{
+"date": "2026-02-13",
+"label": "2026年6月期　第2四半期決算説明資料",
+"url": "https://www.monogatari.co.jp/wp-content/uploads/2026/02/20260213_jp.pdf"
+}
+],
+"qa": []
+},
+"3148": {
+"pages": [
+"https://www.createsdhd.co.jp/ir/irlibrary/presentation/",
+"https://www.createsdhd.co.jp/ir/irlibrary/"
+],
+"pres": [
+{
+"date": "2026-07-16",
+"label": "2026年5月期 決算説明会資料",
+"url": "https://www.createsdhd.co.jp/fileManager/public/images/ir/irlibrary/presentation/260504.pdf"
+},
+{
+"date": "2026-01-15",
+"label": "2026年5月期 第2四半期決算説明資料",
+"url": "https://www.createsdhd.co.jp/fileManager/public/images/ir/irlibrary/presentation/260502.pdf"
+}
+],
+"qa": []
+},
+"3186": {
+"pages": [
+"https://ir.nextage.jp/library03.php",
+"https://ir.nextage.jp/library.php"
+],
+"pres": [
+{
+"date": "2026-04-06",
+"label": "2026年11月期第1四半期 決算説明資料",
+"url": "https://contents.xj-storage.jp/xcontents/31860/47b51b6e/01f6/4ac9/984a/7944a657e616/20260406115234665s.pdf"
+},
+{
+"date": "2026-01-05",
+"label": "2025年11月期 決算説明資料",
+"url": "https://contents.xj-storage.jp/xcontents/31860/27a9c551/6587/4f31/82fc/7fb099064e52/20260105121139584s.pdf"
+},
+{
+"date": "2025-10-06",
+"label": "2025年11月期第3四半期 決算説明資料",
+"url": "https://contents.xj-storage.jp/xcontents/31860/cc2fe316/e349/40cf/8f81/36ceb8caa25b/20251006143245187s.pdf"
+}
+],
+"qa": []
+},
+"3191": {
+"pages": [
+"https://www.joyfulhonda.co.jp/ja/ir.html",
+"https://www.joyfulhonda.co.jp/ja/ir/library/result.html",
+"https://www.joyfulhonda.co.jp/ja/ir/news.html"
+],
+"pres": [
+{
+"date": "2026-11-02",
+"label": "2027年6月期　第1四半期決算補足資料",
+"url": "https://www.joyfulhonda.co.jp/ja/ir/library/result/main/00/teaserItems1/01119/linkList/0/link/1Qhosoku_20261102.pdf"
+},
+{
+"date": "2026-05-01",
+"label": "2026年6月期　第3四半期決算補足資料",
+"url": "https://www.joyfulhonda.co.jp/ja/ir/library/result/main/00/teaserItems1/01117/linkList/0/link/3Qhosoku_20260501.pdf"
+},
+{
+"date": "2025-10-31",
+"label": "2026年6月期　第1四半期決算補足資料",
+"url": "https://www.joyfulhonda.co.jp/ja/ir/news/auto_20251024578585/pdfFile.pdf"
+}
+],
+"qa": [
+{
+"date": "2026-02-09",
+"label": "ジョイフル本田、株式会社本田の連結で増益　新業態・デジタル戦略で成長基盤を強化",
+"url": "https://finance.logmi.jp/articles/383591"
+}
+]
 },
 "3197": {
 "pages": [
@@ -399,6 +805,82 @@
 "url": "https://contents.xj-storage.jp/xcontents/AS70521/6805875b/a256/4dc8/bc91/68e228bcfaa0/20251015183505831s.pdf"
 }
 ]
+},
+"3397": {
+"pages": [
+"https://jp.toridoll.com/ir/account/"
+],
+"pres": [
+{
+"date": "2026-11-13",
+"label": "2027年3月期 第2四半期（中間期）決算説明資料",
+"url": "https://pdf.irpocket.com/C3397/xoA3/Bj3y/IQwa/euqj.pdf"
+},
+{
+"date": "2026-02-13",
+"label": "2026年3月期 第3四半期 決算説明資料",
+"url": "https://pdf.irpocket.com/C3397/YpwX/KmyB/zwxE.pdf"
+},
+{
+"date": "2025-11-14",
+"label": "2026年3月期第2四半期（中間期）決算説明資料",
+"url": "https://pdf.irpocket.com/C3397/VowW/TDNU/iJQH.pdf"
+}
+],
+"qa": []
+},
+"3543": {
+"pages": [
+"https://komeda-holdings.co.jp/material/",
+"https://komeda-holdings.co.jp/ir_lib/"
+],
+"pres": [
+{
+"date": "",
+"label": "2026年2月期 決算説明資料",
+"url": "https://ssl4.eir-parts.net/doc/3543/ir_material_for_fiscal_ym/201574/00.pdf"
+},
+{
+"date": "",
+"label": "2026年2月期 第3四半期連結決算説明資料",
+"url": "https://ssl4.eir-parts.net/doc/3543/ir_material_for_fiscal_ym/195474/00.pdf"
+}
+],
+"qa": []
+},
+"3563": {
+"pages": [
+"https://food-and-life.co.jp/investor/library/financial-results-briefing-material",
+"https://food-and-life.co.jp/investor/"
+],
+"pres": [
+{
+"date": "2026-11-06",
+"label": "2026年9月期 通期 決算説明資料",
+"url": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261106/20261106567003.pdf"
+},
+{
+"date": "2026-08-07",
+"label": "2026年9月期 第3四半期 決算説明資料",
+"url": "https://fs2.magicalir.net/tdnet/2026/3563/20260806513347.pdf"
+},
+{
+"date": "2026-05-08",
+"label": "2026年9月期 第2四半期 決算説明資料",
+"url": "https://food-and-life.co.jp/wp-content/uploads/2026/05/c6bfc0ac0f3568ab565984a550473d64-2.pdf"
+},
+{
+"date": "2026-02-06",
+"label": "2026年9月期 第1四半期 決算説明資料",
+"url": "https://food-and-life.co.jp/wp-content/uploads/2026/02/2026%E5%B9%B49%E6%9C%88%E6%9C%9F-%E7%AC%AC1%E5%9B%9B%E5%8D%8A%E6%9C%9F-%E6%B1%BA%E7%AE%97%E8%AA%AC%E6%98%8E%E8%B3%87%E6%96%99_.pdf"
+},
+{
+"date": "2025-11-07",
+"label": "2025年9月期 通期 決算説明資料",
+"url": "https://www.food-and-life.co.jp/wp-content/uploads/2025/11/FY25_JP_Presentation.pdf"
+}
+],
+"qa": []
 },
 "3659": {
 "pages": [
@@ -545,6 +1027,39 @@
 }
 ]
 },
+"4751": {
+"pages": [
+"https://www.cyberagent.co.jp/ir/library/results/"
+],
+"pres": [
+{
+"date": "2026-11-12",
+"label": "2026年９月期 決算説明会資料",
+"url": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261112/20261112577027.pdf"
+},
+{
+"date": "2026-08-07",
+"label": "2026年９月期 第３四半期決算説明会資料",
+"url": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20260807/20260807515273.pdf"
+},
+{
+"date": "2026-05-13",
+"label": "2026年９月期 第２四半期決算説明会資料",
+"url": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20260513/20260513529980.pdf"
+},
+{
+"date": "2026-02-06",
+"label": "2026年９月期 第１四半期決算説明会資料",
+"url": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20260206/20260206550360.pdf"
+},
+{
+"date": "2025-11-14",
+"label": "2025年９月期 決算説明会資料",
+"url": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20251114/20251114503656.pdf"
+}
+],
+"qa": []
+},
 "4922": {
 "pages": [
 "https://koseholdings.co.jp/ja/ir/library/earnings/",
@@ -648,15 +1163,17 @@
 },
 "6752": {
 "pages": [
-"https://holdings.panasonic/jp/corporate/investors/release.html"
+"https://holdings.panasonic/jp/corporate/investors/release.html",
+"https://holdings.panasonic/jp/corporate/investors/news.html"
 ],
+"pres": [],
 "qa": []
 },
 "6758": {
 "pages": [
-"https://www.sony.com/ja/SonyInfo/IR/library/er/archive.html",
-"https://www.sony.com/ja/SonyInfo/IR/library/download/"
+"https://www.sony.com/ja/SonyInfo/IR/library/er/archive.html"
 ],
+"pres": [],
 "qa": []
 },
 "6952": {
@@ -825,10 +1342,221 @@
 }
 ]
 },
+"7550": {
+"pages": [
+"https://www.zensho.co.jp/jp/ir/finance/presentation.html"
+],
+"pres": [
+{
+"date": "2026-11-12",
+"label": "第45期 第2四半期 決算説明資料",
+"url": "https://www.zensho.co.jp/jp/ir/resource/pdf/JP2026.11HP.pdf"
+},
+{
+"date": "2026-08-07",
+"label": "第45期 第1四半期 決算説明資料",
+"url": "https://www.zensho.co.jp/jp/ir/resource/pdf/JP2026.8HP.pdf"
+},
+{
+"date": "2026-05-12",
+"label": "第44期 決算説明資料",
+"url": "https://www.zensho.co.jp/jp/ir/resource/pdf/JP2026.5HP.pdf"
+},
+{
+"date": "2026-02-12",
+"label": "第44期 第3四半期 決算説明資料",
+"url": "https://www.zensho.co.jp/jp/ir/resource/pdf/JP2026.2HP.pdf"
+},
+{
+"date": "2025-11-11",
+"label": "第44期 第2四半期 決算説明資料",
+"url": "https://www.zensho.co.jp/jp/ir/resource/pdf/JP2025.11HP.pdf"
+}
+],
+"qa": []
+},
 "7611": {
 "pages": [
-"https://www.hiday.co.jp/ir/index5-2.html",
-"https://www.hiday.co.jp/ir/library.html"
+"https://www.hiday.co.jp/ir/index5-2.html"
+],
+"pres": [
+{
+"date": "2026-10-02",
+"label": "2027年2月期第2四半期　ハイデイ日高決算補足説明資料",
+"url": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261002/20261002545221.pdf"
+},
+{
+"date": "2026-07-03",
+"label": "2027年2月期第1四半期　決算補足説明資料",
+"url": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20260703/20260703587490.pdf"
+},
+{
+"date": "2026-04-10",
+"label": "2026年2月期 ハイデイ日高決算補足説明資料",
+"url": "https://www2.jpx.co.jp/disc/76110/140120260410501665.pdf"
+},
+{
+"date": "2026-01-06",
+"label": "2026年2月期第3四半期決算補足説明資料",
+"url": "https://www2.jpx.co.jp/disc/76110/140120260106529448.pdf"
+},
+{
+"date": "2025-10-20",
+"label": "2026年2月期 中間期決算説明会資料",
+"url": "https://ssl4.eir-parts.net/doc/7611/ir_material_for_fiscal_ym2/188710/00.pdf"
+}
+],
+"qa": []
+},
+"7616": {
+"pages": [
+"https://www.colowide.co.jp/ir/library/presentation/"
+],
+"pres": [
+{
+"date": "2026-11-13",
+"label": "2027年3月期上半期の業績に関する説明資料",
+"url": "https://www2.jpx.co.jp/disc/76160/140120261113579897.pdf"
+},
+{
+"date": "2026-05-18",
+"label": "（訂正）「2026年3月期の業績に関する説明資料」の一部訂正について",
+"url": "https://www2.jpx.co.jp/disc/76160/140120260518539766.pdf"
+},
+{
+"date": "2025-11-13",
+"label": "2026年3月期上半期の業績に関する説明資料",
+"url": "https://www2.jpx.co.jp/disc/76160/140120251113501447.pdf"
+}
+],
+"qa": []
+},
+"7780": {
+"pages": [
+"https://www.menicon.co.jp/company/ir/financial_results.html"
+],
+"pres": [
+{
+"date": "2026-11-17",
+"label": "2027年3月期　第2四半期決算説明会資料（要旨）",
+"url": "https://contents.xj-storage.jp/xcontents/AS08353/28b8a13e/f5be/4270/909c/09dd9f0c1c0a/20261112154925796s.pdf"
+},
+{
+"date": "2026-08-10",
+"label": "2027年3月期　第1四半期決算説明会資料（要旨）",
+"url": "https://contents.xj-storage.jp/xcontents/AS08353/0b126358/45bb/4930/bf57/52012b081dc5/20260810151412444s.pdf"
+},
+{
+"date": "2026-05-15",
+"label": "2026年3月期　決算説明会資料（要旨）",
+"url": "https://contents.xj-storage.jp/xcontents/AS08353/9fb1d7e6/223a/445b/94d8/ce3f44bd9494/20260515135743128s.pdf"
+},
+{
+"date": "2026-02-18",
+"label": "2026年3月期　第3四半期決算説明会（要旨）",
+"url": "https://contents.xj-storage.jp/xcontents/AS08353/0bf68e34/2918/4d8a/baa3/47f8b7a87a86/20260217130453761s.pdf"
+},
+{
+"date": "2025-11-18",
+"label": "2026年3月期　第2四半期決算説明会資料（スクリプト付）",
+"url": "https://contents.xj-storage.jp/xcontents/AS08353/8967a19c/419f/4048/84db/8d2772c81929/20251118001928309s.pdf"
+}
+],
+"qa": []
+},
+"7806": {
+"pages": [
+"https://www.mtg.gr.jp/ir/library/",
+"https://www.mtg.gr.jp/ir/library/material.html"
+],
+"pres": [],
+"qa": [
+{
+"date": "2026-11-11",
+"label": "2026年9月期 通期決算質疑応答",
+"url": "https://ssl4.eir-parts.net/doc/7806/ir_material_for_fiscal_ym/219369/00.pdf"
+},
+{
+"date": "2026-08-06",
+"label": "2026年9月期 第3四半期決算質疑応答",
+"url": "https://ssl4.eir-parts.net/doc/7806/ir_material_for_fiscal_ym/210013/00.pdf"
+},
+{
+"date": "2026-05-12",
+"label": "2026年9月期 第2四半期決算質疑応答",
+"url": "https://ssl4.eir-parts.net/doc/7806/ir_material_for_fiscal_ym/203418/00.pdf"
+}
+]
+},
+"7846": {
+"pages": [
+"https://corp.pilot.co.jp/ir/library/",
+"https://corp.pilot.co.jp/ir/library/tanshin.html"
+],
+"pres": [],
+"qa": [
+{
+"date": "2026-08-19",
+"label": "2026年12月期上半期 決算説明会（8月19日）質疑応答要旨",
+"url": "https://ssl4.eir-parts.net/doc/7846/ir_material_for_fiscal_ym8/209831/00.pdf"
+},
+{
+"date": "2026-02-19",
+"label": "2025年12月期 決算説明会（2月19日）質疑応答要旨",
+"url": "https://ssl4.eir-parts.net/doc/7846/ir_material_for_fiscal_ym8/198018/00.pdf"
+}
+]
+},
+"7867": {
+"pages": [
+"https://www.takaratomy.co.jp/ir/financial/review.html",
+"https://www.takaratomy.co.jp/ir/financial/"
+],
+"pres": [
+{
+"date": "2026-05-12",
+"label": "2026年3月期 決算説明会",
+"url": "https://ssl4.eir-parts.net/doc/7867/ir_material_for_fiscal_ym1/202986/00.pdf"
+},
+{
+"date": "2025-11-11",
+"label": "2026年3月期 第２四半期（中間期）決算説明会",
+"url": "https://ssl4.eir-parts.net/doc/7867/ir_material_for_fiscal_ym1/190840/00.pdf"
+}
+],
+"qa": []
+},
+"7906": {
+"pages": [
+"https://www.yonex.co.jp/ir/library/material/",
+"https://www.yonex.co.jp/ir/library/"
+],
+"pres": [
+{
+"date": "2026-11-10",
+"label": "2027年3月期 第2四半期（中間期）決算説明資料",
+"url": "https://www2.jpx.co.jp/disc/79060/140120261109570019.pdf"
+},
+{
+"date": "2026-08-10",
+"label": "2027年3月期 第1四半期 決算説明資料",
+"url": "https://kabuyoho-sls-disclose.ifis.co.jp/8bf/140120260810516603.pdf"
+},
+{
+"date": "2026-05-19",
+"label": "2026年3月期 通期 決算説明会資料",
+"url": "https://ssl4.eir-parts.net/doc/7906/ir_material_for_fiscal_ym1/204180/00.pdf"
+},
+{
+"date": "2026-02-10",
+"label": "2026年3月期 第3四半期 決算説明資料",
+"url": "https://ssl4.eir-parts.net/doc/7906/ir_material_for_fiscal_ym1/198029/00.pdf"
+},
+{
+"date": "2025-11-18",
+"label": "2026年3月期 第2四半期（中間期）決算説明資料",
+"url": "https://ssl4.eir-parts.net/doc/7906/ir_material_for_fiscal_ym1/191760/00.pdf"
+}
 ],
 "qa": []
 },
@@ -910,9 +1638,65 @@
 }
 ]
 },
+"7984": {
+"pages": [
+"https://www.kokuyo.com/ir/library/financial/",
+"https://www.kokuyo.com/ir/library/"
+],
+"pres": [
+{
+"date": "2026-11-05",
+"label": "2026年3月期 第3四半期 決算説明会資料（スクリプト付き）",
+"url": "https://ssl4.eir-parts.net/doc/7984/ir_material_for_fiscal_ym14/217159/00.pdf"
+},
+{
+"date": "2026-08-06",
+"label": "2026年12月期 第2四半期 決算説明会資料(スクリプト付き)",
+"url": "https://ssl4.eir-parts.net/doc/7984/ir_material_for_fiscal_ym14/209993/00.pdf"
+},
+{
+"date": "2026-05-08",
+"label": "2026年12月期 第1四半期 決算説明会資料(スクリプト付き)",
+"url": "https://ssl4.eir-parts.net/doc/7984/ir_material_for_fiscal_ym14/202722/00.pdf"
+},
+{
+"date": "2026-02-16",
+"label": "2025年12月期 通期決算説明会資料(スクリプト付き)",
+"url": "https://ssl4.eir-parts.net/doc/7984/ir_material_for_fiscal_ym14/198717/00.pdf"
+},
+{
+"date": "2025-10-31",
+"label": "2025年12月期 第3四半期 決算説明会資料(スクリプト付き)",
+"url": "https://ssl4.eir-parts.net/doc/7984/ir_material_for_fiscal_ym14/189567/00.pdf"
+}
+],
+"qa": []
+},
 "8153": {
 "pages": [
 "https://www.mos.co.jp/company/ir/event/presentation_investor/"
+],
+"pres": [
+{
+"date": "2026-11-13",
+"label": "2026年度（2027年3月期）第2四半期（中間期）決算説明会",
+"url": "https://ssl4.eir-parts.net/doc/8153/ir_material_for_fiscal_ym11/218574/00.pdf"
+},
+{
+"date": "2026-08-07",
+"label": "2026年度（2027年3月期）第1四半期決算説明資料",
+"url": "https://ssl4.eir-parts.net/doc/8153/tdnet/2867706/00.pdf"
+},
+{
+"date": "2026-05-15",
+"label": "2025年度（2026年3月期）決算説明会",
+"url": "https://ssl4.eir-parts.net/doc/8153/ir_material_for_fiscal_ym11/204008/00.pdf"
+},
+{
+"date": "2025-11-07",
+"label": "2025年度（2026年3月期）第2四半期決算説明会",
+"url": "https://ssl4.eir-parts.net/doc/8153/ir_material_for_fiscal_ym11/190405/00.pdf"
+}
 ],
 "qa": []
 },
@@ -945,6 +1729,30 @@
 ],
 "qa": []
 },
+"8282": {
+"pages": [
+"https://www.ksdenki.co.jp/ir/library/",
+"https://www.ksdenki.co.jp/ir/library/material/"
+],
+"pres": [
+{
+"date": "2026-08-06",
+"label": "2027年３月期 第１四半期 決算説明資料",
+"url": "https://ssl4.eir-parts.net/doc/8282/ir_material_for_fiscal_ym/209824/00.pdf"
+},
+{
+"date": "",
+"label": "2026年３月期 第３四半期 決算説明資料",
+"url": "https://ssl4.eir-parts.net/doc/8282/ir_material_for_fiscal_ym/197740/00.pdf"
+},
+{
+"date": "",
+"label": "2026年３月期 第２四半期(中間期) 決算説明資料",
+"url": "https://ssl4.eir-parts.net/doc/8282/ir_material_for_fiscal_ym/189972/00.pdf"
+}
+],
+"qa": []
+},
 "9267": {
 "pages": [
 "https://genky.co.jp/sp/ir/press.php?page=2",
@@ -967,6 +1775,23 @@
 "pages": [
 "https://www.ntvhd.co.jp/ir/presentation/"
 ],
+"pres": [
+{
+"date": "2026-05-14",
+"label": "2025年度 決算説明資料",
+"url": "https://www.ntvhd.co.jp/data_cms/pdf/news/20260514-pm.pdf"
+},
+{
+"date": "2026-02-05",
+"label": "2025年度第3四半期 決算説明資料",
+"url": "https://www.ntvhd.co.jp/pdf_cms/news/20260205-pm.pdf"
+},
+{
+"date": "2025-11-06",
+"label": "2025年度中間期（第2四半期）決算説明資料",
+"url": "https://www.ntvhd.co.jp/data_cms/pdf/ir/presentation/20251106.pdf"
+}
+],
 "qa": []
 },
 "9432": {
@@ -980,6 +1805,39 @@
 "url": "https://ntt-ir.webcdn.stream.ne.jp/20261104/text/jp/Gx82rKWa/index.html"
 }
 ]
+},
+"9601": {
+"pages": [
+"https://www.shochiku.co.jp/company/ir/statement/"
+],
+"pres": [
+{
+"date": "2026-10-14",
+"label": "2027年２月期第２四半期（中間期）決算説明資料",
+"url": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261014/20261013550077.pdf"
+},
+{
+"date": "2026-07-14",
+"label": "2027年２月期第１四半期決算説明資料",
+"url": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20260714/20260713592605.pdf"
+},
+{
+"date": "2026-04-16",
+"label": "（訂正）2026年２月期第４四半期決算説明資料の一部訂正ついて",
+"url": "https://www.shochiku.co.jp/wp-content/uploads/2026/04/%EF%BC%88%E8%A8%82%E6%AD%A3%EF%BC%892026%E5%B9%B4%EF%BC%92%E6%9C%88%E6%9C%9F%E7%AC%AC%EF%BC%94%E5%9B%9B%E5%8D%8A%E6%9C%9F%E6%B1%BA%E7%AE%97%E8%AA%AC%E6%98%8E%E8%B3%87%E6%96%99%E3%81%AE%E4%B8%80%E9%83%A8%E8%A8%82%E6%AD%A3%E3%81%A4%E3%81%84%E3%81%A6.pdf"
+},
+{
+"date": "2026-01-14",
+"label": "160期（2026年2月期）第3四半期決算説明資料",
+"url": "https://www.shochiku.co.jp/wp-content/uploads/2026/01/%E6%B1%BA%E7%AE%97%E8%AA%AC%E6%98%8E%E8%B3%87%E6%96%99.pdf"
+},
+{
+"date": "2025-10-15",
+"label": "2026年2月期 第2四半期 《中間期》 決算説明資料",
+"url": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20251015/20251015573787.pdf"
+}
+],
+"qa": []
 },
 "9602": {
 "pages": [
@@ -1003,6 +1861,27 @@
 "url": "https://www.toho.co.jp/files/6b966ae3ffd63723b63d94de9869d46ef916052bb98950e69204fe8b9731674c.pdf"
 }
 ]
+},
+"9605": {
+"pages": [],
+"pres": [
+{
+"date": "2026-11-13",
+"label": "2027年3月期第2四半期(中間期)連結決算説明資料",
+"url": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261113/20261112576390.pdf"
+},
+{
+"date": "2026-08-10",
+"label": "2027年３月期第１四半期決算説明資料",
+"url": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20260810/20260810516459.pdf"
+},
+{
+"date": "2026-05-15",
+"label": "2026年3月期連結決算 説明資料",
+"url": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20260515/20260514535440.pdf"
+}
+],
+"qa": []
 },
 "9684": {
 "pages": [
@@ -1069,6 +1948,71 @@
 }
 ]
 },
+"9766": {
+"pages": [
+"https://www.konami.com/ir/ja/ir-data/meeting.html",
+"https://www.konami.com/ir/ja/news/index.html"
+],
+"pres": [
+{
+"date": "2026-05-08",
+"label": "2026年3月期 決算発表資料",
+"url": "https://img.konami.com/ir/ja/ir-data/meeting/2026/ja0508_b8as9g.pdf"
+},
+{
+"date": "2026-01-29",
+"label": "2026年3月期第3四半期 決算発表資料",
+"url": "https://img.konami.com/ir/ja/ir-data/meeting/2026/ja0129_9hcy7m.pdf"
+},
+{
+"date": "2025-10-30",
+"label": "2026年3月期第2四半期 決算発表資料",
+"url": "https://img.konami.com/ir/ja/ir-data/meeting/2025/ja1030_cuwg5h.pdf"
+}
+],
+"qa": []
+},
+"9831": {
+"pages": [
+"https://www.yamada-holdings.jp/ir/presentation.html"
+],
+"pres": [],
+"qa": []
+},
+"9861": {
+"pages": [
+"https://www.yoshinoya-holdings.com/ir/library/",
+"https://www.yoshinoya-holdings.com/ir/library/seminar/"
+],
+"pres": [
+{
+"date": "2026-10-09",
+"label": "2027年2月期中間期決算説明資料",
+"url": "https://contents.xj-storage.jp/xcontents/AS08813/bcd5a652/2e2a/42ba/bb4a/24d6c8899f95/20261008164841527s.pdf"
+},
+{
+"date": "2026-07-08",
+"label": "2027年2月期第1四半期決算補足資料",
+"url": "https://contents.xj-storage.jp/xcontents/AS08813/d5d64894/3529/44a5/ac4c/d8beb280d466/140120260708589385.pdf"
+},
+{
+"date": "2026-04-10",
+"label": "2026年2月期決算説明資料",
+"url": "https://contents.xj-storage.jp/xcontents/AS08813/2f26eb61/4d08/4d68/8fc5/3575ad794f78/20260410150623359s.pdf"
+},
+{
+"date": "2026-01-07",
+"label": "2026年2月期第3四半期決算補足資料",
+"url": "https://contents.xj-storage.jp/xcontents/AS08813/3e15c590/df87/49cf/9db2/31596c93fa74/140120260107530061.pdf"
+},
+{
+"date": "2025-10-10",
+"label": "2026年2月期中間期決算説明資料",
+"url": "https://contents.xj-storage.jp/xcontents/AS08813/a7890e36/0384/4f4b/92cb/f15fde5fa2ed/20251010112546719s.pdf"
+}
+],
+"qa": []
+},
 "9936": {
 "pages": [
 "https://ir.ohsho.co.jp/ir/library/presentation.html"
@@ -1104,101 +2048,101 @@
 "tried": {
 "141A": "2026-12-12",
 "2121": "2026-12-12",
-"2206": "2026-12-12",
-"2212": "2026-12-12",
-"2264": "2026-12-12",
-"2269": "2026-12-12",
-"2281": "2026-12-12",
-"2371": "2026-12-12",
-"2413": "2026-12-12",
+"2206": "2026-12-12|2",
+"2212": "2026-12-12|2",
+"2264": "2026-12-12|2",
+"2269": "2026-12-12|2",
+"2281": "2026-12-12|2",
+"2371": "2026-12-12|2",
+"2413": "2026-12-12|2",
 "2432": "2026-12-12",
 "2501": "2026-12-12",
 "2502": "2026-12-12",
 "2503": "2026-12-12",
-"2579": "2026-12-12",
-"2587": "2026-12-12",
+"2579": "2026-12-12|2",
+"2587": "2026-12-12|2",
 "2602": "2026-12-12",
-"2659": "2026-12-12",
-"2702": "2026-12-12",
-"2726": "2026-12-12",
-"2730": "2026-12-12",
+"2659": "2026-12-12|2",
+"2702": "2026-12-12|2",
+"2726": "2026-12-12|2",
+"2730": "2026-12-12|2",
 "2782": "2026-12-12",
 "2802": "2026-12-12",
 "2811": "2026-12-12",
 "2914": "2026-12-12",
-"3046": "2026-12-12",
-"3048": "2026-12-12",
-"3050": "2026-12-12",
-"3087": "2026-12-12",
-"3088": "2026-12-12",
-"3097": "2026-12-12",
-"3148": "2026-12-12",
-"3186": "2026-12-12",
-"3191": "2026-12-12",
+"3046": "2026-12-12|2",
+"3048": "2026-12-12|2",
+"3050": "2026-12-12|2",
+"3087": "2026-12-12|2",
+"3088": "2026-12-12|2",
+"3097": "2026-12-12|2",
+"3148": "2026-12-12|2",
+"3186": "2026-12-12|2",
+"3191": "2026-12-12|2",
 "3197": "2026-12-12",
 "3222": "2026-12-12",
-"3349": "2026-12-12",
+"3349": "2026-12-12|2",
 "3391": "2026-12-12",
-"3397": "2026-12-12",
-"3543": "2026-12-12",
-"3563": "2026-12-12",
+"3397": "2026-12-12|2",
+"3543": "2026-12-12|2",
+"3563": "2026-12-12|2",
 "3659": "2026-12-12",
-"3765": "2026-12-12",
+"3765": "2026-12-12|2",
 "417A": "2026-12-12",
 "4385": "2026-12-12",
 "456A": "2026-12-12",
-"4661": "2026-12-12",
-"4666": "2026-12-12",
+"4661": "2026-12-12|2",
+"4666": "2026-12-12|2",
 "4676": "2026-12-12",
 "4680": "2026-12-12",
-"4686": "2026-12-12",
-"4751": "2026-12-12",
+"4686": "2026-12-12|2",
+"4751": "2026-12-12|2",
 "4922": "2026-12-12",
 "4927": "2026-12-12",
 "581A": "2026-12-12",
 "6750": "2026-12-12",
-"6752": "2026-12-12",
-"6758": "2026-12-12",
+"6752": "2026-12-12|2",
+"6758": "2026-12-12|2",
 "6952": "2026-12-12",
 "7201": "2026-12-12",
 "7261": "2026-12-12",
 "7272": "2026-12-12",
-"7453": "2026-12-12",
+"7453": "2026-12-12|2",
 "7532": "2026-12-12",
-"7550": "2026-12-12",
-"7581": "2026-12-12",
-"7611": "2026-12-12",
-"7616": "2026-12-12",
-"7630": "2026-12-12",
-"7649": "2026-12-12",
-"7780": "2026-12-12",
-"7806": "2026-12-12",
-"7846": "2026-12-12",
-"7867": "2026-12-12",
-"7906": "2026-12-12",
+"7550": "2026-12-12|2",
+"7581": "2026-12-12|2",
+"7611": "2026-12-12|2",
+"7616": "2026-12-12|2",
+"7630": "2026-12-12|2",
+"7649": "2026-12-12|2",
+"7780": "2026-12-12|2",
+"7806": "2026-12-12|2",
+"7846": "2026-12-12|2",
+"7867": "2026-12-12|2",
+"7906": "2026-12-12|2",
 "7936": "2026-12-12",
 "7974": "2026-12-12",
 "7976": "2026-12-12",
-"7984": "2026-12-12",
-"8153": "2026-12-12",
+"7984": "2026-12-12|2",
+"8153": "2026-12-12|2",
 "8214": "2026-12-12",
 "8227": "2026-12-12",
-"8237": "2026-12-12",
-"8282": "2026-12-12",
+"8237": "2026-12-12|2",
+"8282": "2026-12-12|2",
 "9267": "2026-12-12",
-"9404": "2026-12-12",
+"9404": "2026-12-12|2",
 "9432": "2026-12-12",
-"9436": "2026-12-12",
-"9601": "2026-12-12",
+"9436": "2026-12-12|2",
+"9601": "2026-12-12|2",
 "9602": "2026-12-12",
-"9605": "2026-12-12",
+"9605": "2026-12-12|2",
 "9684": "2026-12-12",
 "9697": "2026-12-12",
-"9766": "2026-12-12",
-"9831": "2026-12-12",
-"9861": "2026-12-12",
+"9766": "2026-12-12|2",
+"9831": "2026-12-12|2",
+"9861": "2026-12-12|2",
 "9936": "2026-12-12",
 "9974": "2026-12-12",
-"9989": "2026-12-12"
+"9989": "2026-12-12|2"
 }
 }
