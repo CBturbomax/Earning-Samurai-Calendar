@@ -6890,6 +6890,21 @@ def build():
         for G_ in (seg, geo_out):
             if G_.get(k_):
                 G_[k_]["pts"] = [r_ for r_ in G_[k_]["pts"] if r_[0] not in dr_]
+    # 멈춘 그림은 뺀다(회원님 12/12 "옛 브렉다운은 거추장스럽다"). 회사 최신 분기보다 **두 해(8분기) 넘게** 앞에서 끝난
+    # 사업부·지역 그림은 옛 수집 찌꺼기다 — 필립모리스 지역 1Q21·도쿄일렉트론 사업부 4Q22 가 손값(2026 까지)과 나란히 떠 있었다.
+    stale_ = [0, 0]
+    for i_, G_ in enumerate((seg, geo_out)):
+        for k_ in list(G_):
+            f_ = FIN_PK.get(k_) or {}
+            fp_ = f_.get("points") or []
+            gp_ = [r_ for r_ in (G_[k_].get("pts") or []) if any(x_ is not None for x_ in r_[1:])]
+            if not fp_ or not gp_:
+                continue
+            a_, b_ = _lab_key(gp_[-1][0]), _lab_key(fp_[-1][0])
+            if (b_[0] - a_[0]) * 4 + (b_[1] - a_[1]) > 8:      # _lab_key 는 반기도 분기 단위(1H=2·2H=4)
+                del G_[k_]
+                stale_[i_] += 1
+    print(f"  두 해 넘게 멈춘 그림 뺌: 사업부 {stale_[0]:,} · 지역 {stale_[1]:,}")
     print(f"  사업부 칸이 지역 숫자와 똑같아 뺌: 사업부 그림 통째로 {seg_geo_dup[0]:,}곳 · 지역 칸만 {seg_geo_dup[1]:,}곳")
     if SEG:
         note = f"  사업부별 매출 {len(seg):,}종목"
