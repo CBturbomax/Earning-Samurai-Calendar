@@ -11060,7 +11060,8 @@ function segRender(id) {
   const has = j => pts.some(r => r[j + 1] != null);
   const vis = j => has(j) && !off.has(j);
   const allV = pts.flatMap(r => r.slice(1).filter(v => v != null));
-  const U = sg.usd ? { div: 1e6, ko: 'mil USD' } : unitFor(Math.max(...allV.filter((v, k) => true), 1), cur);
+  const usdBig = sg.usd && Math.max(...pts.map(r => r.slice(1).reduce((x, v) => x + (v > 0 ? v : 0), 0)), 0) >= 1e10;   // 분기 합 100억 달러↑ 는 bil(실적 그림과 같은 기준)
+  const U = sg.usd ? (usdBig ? { div: 1e9, ko: 'bil USD' } : { div: 1e6, ko: 'mil USD' }) : unitFor(Math.max(...allV.filter((v, k) => true), 1), cur);
   const top = segLines(names, pts, vis, { vals: (i, j) => pts[i][j + 1] == null ? null : pts[i][j + 1] / U.div, fmt: fmtN, endLab: true,
     stack: SEGSTK && sg.ax !== '수주' });   // 수주·수주잔고는 더하면 뜻이 없다 — 선 그대로
   // 전년 같은 기간과 견준 성장률 — 분기 회사는 4칸, 반기 회사는 2칸 전. 앞 기간이 없거나 0 이하면 비운다.
@@ -11375,7 +11376,7 @@ function finChart(f, rg) {
   const rmaxRaw = Math.max(...pts.map(p => p[1]), 1);
   // 막대 숫자는 두~네 자리로 — 5자리(25,908 mil JPY)면 칸이 좁아 겹친다. 10 이상이 되는 가장 큰 단위(25.9 bil JPY).
   const hitU = SCALES.find(([d]) => rmaxRaw / d >= 10) || SCALES[SCALES.length - 1];
-  const U = f.usd ? { div: 1e6, ko: 'mil USD' } : f.cur === 'KRW' ? (rmaxRaw >= 1e12 ? { div: 1e12, ko: '조 원' } : { div: 1e8, ko: '억 원' })  // 한국은 억 원(회원님 12/9) — 분기 1조 넘는 회사는 조 원(7자리 숫자가 겹쳐서)
+  const U = f.usd ? (rmaxRaw >= 1e10 ? { div: 1e9, ko: 'bil USD' } : { div: 1e6, ko: 'mil USD' }) : f.cur === 'KRW' ? (rmaxRaw >= 1e12 ? { div: 1e12, ko: '조 원' } : { div: 1e8, ko: '억 원' })  // 한국은 억 원(회원님 12/9) — 분기 1조 넘는 회사는 조 원(7자리 숫자가 겹쳐서)
     : { div: hitU[0], ko: (hitU[1] ? hitU[1] + ' ' : '') + (f.cur || 'USD') };
   const sc = v => v / U.div;
 
