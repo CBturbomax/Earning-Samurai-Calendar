@@ -9,8 +9,8 @@
 
   1. 대상: 시총 큰 순 미국 회사 `QA_N`(200)곳 — 은행·리츠(`markets.excluded`)·막은 종목은 뺀다.
      같은 회사 두 종목(GOOG·GOOGL)은 하나로 찾고 둘 다에 싣는다.
-  2. 분기: 원문 날짜(=콜 날짜, 주소에 있다)로 달력 분기를 정한다(`cal_q` — 발표일 − 90일).
-     8~10월 분기를 쓰는 엔비디아(11/18 콜)는 3Q26, 애플(10/30 콜)도 3Q26.
+  2. 분기: 그 콜이 다루는 회사 분기의 끝 달 − 45일 = 달력 분기(`relabel` — 12/12 고침, 까닭은 그 함수 설명).
+     8~10월 분기를 쓰는 엔비디아(11/18 콜)는 3Q26, 애플(10/30 콜)도 3Q26, 어도비 26/3/12 콜(2월 분기)은 1Q26.
   3. 지난달 것도 늦게 올라오니 최근 `QA_MONTHS`(2)달은 매번 다시 본다. 백필은 `QA_MONTHS=13`.
 
 쓰는 파일: `data/qa_us.json` — {"docs": {티커: [{q, date, url, fq}]}, "alias": {티커: [같은 회사 다른 티커]}}
@@ -106,6 +106,57 @@ def quarter(d, ends):
     return cal_q(d)
 
 
+def _mend(mi):
+    """달 번호(연×12 + 월 − 1) → 그달 마지막 날."""
+    return date((mi + 1) // 12, (mi + 1) % 12 + 1, 1) - timedelta(days=1)
+
+
+def _fqn(fq):
+    m = re.match(r"Q([1-4]) (20\d{2})$", fq or "")
+    return int(m.group(2)) * 4 + int(m.group(1)) if m else None
+
+
+def relabel(docs, ends):
+    """원문마다 달력 분기를 다시 붙인다(끝 − 45일 → 이름). 닻은 나스닥 캘린더(5월~)에 짝이 있는 원문의 분기 끝 달.
+      1. 회계 분기 표기(주소의 q4-2026)가 닻에서 몇 칸 떨어졌나로 끝 달을 센다(한 칸 = 석 달).
+         센 끝 달이 콜 날짜보다 10일 늦거나 90일 넘게 이르면 표기가 어긋난 것 — 뉴몬트 26/4/21 콜(1분기)이 q4-2025,
+         ASE 26/1/27 콜(4분기)이 q3-2025 로 붙어 있었다(12/12).
+      2. 그럴 땐 그 회사 분기 끝 달 주기(2·5·8·11월 같은)에서 콜보다 7일 이상 앞선 가장 가까운 달.
+      3. 캘린더에 그 회사가 없으면 발표일 − 90일(`quarter`).
+    12/12 실측: 3 만 쓰던 때 어도비 26년 3월 콜(2월 분기 = 1Q26)이 4Q25, 25년 12월 콜(11월 분기 = 4Q25)이 3Q25 로 —
+    발표가 빠른 회사(어도비·오라클·코스트코·마이크론 등)의 옛 분기가 한 칸씩 밀렸다.
+    2 만 쓰면 코스트코(2월 15일께 끝, 3/5 콜)처럼 끝이 달 중간인 회사가 한 칸 밀린다 — 그래서 1 이 먼저다."""
+    anchors = []
+    for d in docs:
+        dd = date.fromisoformat(d["date"])
+        best = None
+        for x, y, m in ends or []:
+            if -3 <= (dd - x).days <= 12 and (best is None or abs((dd - x).days) < abs((dd - best[0]).days)):
+                best = (x, y, m)
+        n = _fqn(d.get("fq"))
+        if best and n is not None:
+            anchors.append((dd, n, best[1] * 12 + best[2] - 1))
+    cyc = None
+    for _x, y, m in ends or []:
+        cyc = (y * 12 + m - 1) % 3
+    for d in docs:
+        dd = date.fromisoformat(d["date"])
+        n = _fqn(d.get("fq"))
+        q = None
+        if anchors and n is not None:
+            a = min(anchors, key=lambda a: abs((a[0] - dd).days))
+            end = _mend(a[2] + 3 * (n - a[1]))
+            if -10 <= (dd - end).days <= 90:
+                q = _qname(end)
+        if not q and cyc is not None:
+            for k in range(5):
+                mi = dd.year * 12 + dd.month - 1 - k
+                if mi % 3 == cyc and (dd - _mend(mi)).days >= 7:
+                    q = _qname(_mend(mi))
+                    break
+        d["q"] = q or quarter(dd, ends)
+
+
 def slug_keys(code):
     c = code.lower()
     return {c, c.replace(".", "-"), c.replace(".", ""), c.replace("-", "")}
@@ -161,6 +212,8 @@ def main():
             seen_urls.add(url)
             added += 1
         print(f"  사이트맵 {y}/{m:02d}: 원문 {len(found):,}건")
+    for c, v in docs.items():                       # 분기 이름은 매번 다시 붙인다(옛 줄도 — 12/12 고침)
+        relabel(v, ends.get(c))
     for c, v in docs.items():                       # 한 분기에 둘이면(정정본 등) 늦은 것 하나 — 최신 KEEP_Q 분기만
         by = {}
         for d in sorted(v, key=lambda d: d["date"]):
