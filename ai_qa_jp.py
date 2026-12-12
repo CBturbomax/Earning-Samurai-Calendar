@@ -36,7 +36,7 @@ HERE = Path(__file__).resolve().parent
 SRC = HERE / "data" / "qa_jp.json"
 DIR = HERE / "data" / "qa"
 LEDGER = HERE / "data" / "qa_ai_jp.json"
-VER = 1                       # 올리면 정리를 통째로 다시 한다
+VER = 2                       # 올리면 정리를 통째로 다시 한다
 SECS = int(os.environ.get("QA_AI_SECS", "1500"))
 MAX_CALLS = int(os.environ.get("QA_AI_MAX", "60"))
 WORKERS = int(os.environ.get("QA_AI_WORKERS", "3"))
@@ -50,7 +50,7 @@ PROMPT = """아래는 일본 상장사 「{name}」({code})의 {q} 실적 결산
 
 {{
  "core": ["이번 설명회 핵심 3~5줄. 회사가 무엇을 어떤 태도로 말했는지. 한 줄 50자 안팎"],
- "qa": [{{"t": "주제 2~8자", "q": "질문 요지 한 문장", "a": "회사 답 요지 1~2문장"}}],
+  "qa": [{{"t": "주제 2~8자", "q": "질문 요지 1~2문장(두 문장이면 \\n 으로 줄을 나눈다)", "who": "답한 사람 이름·직함(원문에 있을 때만, 여럿이면 ' · ' 로 잇는다)", "a": "회사 답 3~8문장. 한 문장마다 \\n 으로 줄을 바꾼다. 가장 중요한 구절 1~2개를 ==구절== 로 감싼다"}}],
  "tone": [{{"theme": "주제 이름", "lv": "g|n|w", "say": "회사가 한 말을 20자 안팎으로"}}],
  "period": "원문에 적힌 결산 기간 표기를 원문 그대로(예: 2027年3月期 第2四半期 · FY2026 Q3). 없으면 빈 글자",
  "shift": "지난 분기들과 비교해 말투가 가장 크게 바뀐 점 한 문장(지난 분기 정보가 없으면 빈 글자)"
@@ -59,6 +59,10 @@ PROMPT = """아래는 일본 상장사 「{name}」({code})의 {q} 실적 결산
 규칙
 - 원문에 있는 내용만. 추측·일반론·덧붙임 금지.
 - 숫자는 원문에 적힌 그대로만 쓴다(단위 바꾸기·환산·반올림 금지). 원문에 없는 숫자는 절대 쓰지 않는다.
+- qa 의 q·a 는 원문 말투 그대로 옮긴다: q 는 묻는 말("~인가?"), a 는 회사가 직접 말하는 "~다" 체. "~라고 답했다"·"~라고 했다" 같은 전하는 말투는 쓰지 않는다.
+- a 는 요지만 한두 문장으로 줄이지 말고, 회사가 든 까닭·숫자·조건을 살려 3~8문장으로 쓴다. 한 문장(뜻 단위)마다 \\n 으로 줄을 바꾼다.
+- a 에서 투자 판단에 가장 중요한 구절 1~2개(숫자·전망·태도가 바뀐 대목)를 ==구절== 로 감싼다. 문장 전체가 아니라 핵심 구절만.
+- 여러 사람이 답하면 who 에 모두 적고, a 에서 두 번째 사람부터는 그 사람 문장 앞에 (성) 을 붙인다.
 - qa 는 중요한 것부터 최대 10개. 인사·절차 문답은 뺀다.
 - core 에는 실적·연간 예상 숫자를 다시 적지 않는다(실적 탭에 이미 있다). 회사가 무엇을 강조·걱정·바꿨는지, 질문이 어디에 몰렸는지를 쓴다.
 - tone 은 투자 판단에 중요한 주제 3~6개. lv: g=자신 있음(낙관·확신), n=중립, w=자신 없음(신중·우려·불확실).
@@ -111,19 +115,28 @@ def clean(j, src_norm):
     """AI 답을 거른다 — 모양이 틀리거나 원문에 없는 숫자가 든 줄은 버린다."""
     if not isinstance(j, dict) or j.get("none"):
         return None, "질의응답 아님"
-    s = lambda x, n: re.sub(r"\s+", " ", str(x or "")).strip()[:n]
+    s = lambda x, n: re.sub(r"\s+", " ", str(x or "").replace("\ufffd", "")).strip()[:n]   # 깨진 글자(�) 빼기
+
+    def lines(x, n):
+        """줄바꿈(문장마다)은 살리고, ==하이라이트== 는 짝이 맞을 때만 둔다(12/12 — 닌텐도 예시 모양)."""
+        ls = (re.sub(r"[ \t\u3000]+", " ", y).strip() for y in str(x or "").replace("\ufffd", "").replace("\\n", "\n").split("\n"))
+        t = "\n".join(l for l in ls if l)[:n]
+        return t if t.count("==") % 2 == 0 else t.replace("==", "")
     core = [s(x, 120) for x in (j.get("core") or []) if s(x, 120) and nums_ok(str(x), src_norm)][:5]
     qa, dropped = [], 0
     for x in (j.get("qa") or [])[:12]:
         if not isinstance(x, dict):
             continue
-        q, a, t = s(x.get("q"), 200), s(x.get("a"), 400), s(x.get("t"), 16)
+        q, a, t = lines(x.get("q"), 300), lines(x.get("a"), 1200), s(x.get("t"), 16)
         if not (q and a):
             continue
         if not (nums_ok(q, src_norm) and nums_ok(a, src_norm)):
             dropped += 1
             continue
-        qa.append({"t": t or "기타", "q": q, "a": a})
+        r = {"t": t or "기타", "q": q.replace("==", ""), "a": a}
+        if s(x.get("who"), 60):
+            r["who"] = s(x.get("who"), 60)
+        qa.append(r)
     tone = []
     for x in (j.get("tone") or [])[:6]:
         if not isinstance(x, dict) or x.get("lv") not in LV:
