@@ -370,7 +370,9 @@ def main():
     if os.environ.get("QA_PRES", "1") != "0" and not only:
         import markets
         from scrape_qa_jp import PRIORITY
-        qa_codes = {it[1] for it in todo} | set((src.get("docs") or {}).keys())
+        # 질의응답 자료가 있어도 글을 못 꺼냈거나(JT 영상 페이지) IR 슬라이드만 있는 회사(아지노모토·혼다)는 설명자료로 —
+        # 12/12 B2C 42곳이 '자료는 있는데 정리 안 됨'으로 빠졌다. 이번에 질의응답을 정리할 회사만 뺀다.
+        qa_codes = {it[1] for it in todo} if B2C_ONLY else ({it[1] for it in todo} | set((src.get("docs") or {}).keys()))
         sects = {}
         try:
             for r in json.loads((HERE / "data" / "earnings.json").read_text(encoding="utf-8"))["rows"]:
@@ -389,7 +391,7 @@ def main():
                 continue
             last = chk.get(c) or ""
             try:
-                if last and (date.today() - date.fromisoformat(last)).days < 5:   # 새 자료 없으면 5일에 한 번만 다시 본다
+                if last and not B2C_ONLY and (date.today() - date.fromisoformat(last)).days < 5:   # B2C 만 돌 땐 매번(183곳뿐)   # 새 자료 없으면 5일에 한 번만 다시 본다
                     continue
             except ValueError:
                 pass
@@ -489,17 +491,21 @@ def main():
         with lock:
             if cnt["stop"] or time.time() - t0 > SECS or cnt["calls"] >= MAX_CALLS:
                 return
-        for got_p in latest_pres(code):
+        by = {x[0]: (x[0], f"https://www2.jpx.co.jp/disc/{code}0/{x[1]}", x[2], x[3]) for x in latest_pres(code)}
+        for d in sorted((src.get("docs") or {}).get(code) or [], key=lambda d: 0 if re.search(r"script|原稿|説明", d.get("label", "") + d["url"], re.I) else 1):
+            if d.get("pres") and d.get("q") and d["q"] not in by:
+                by[d["q"]] = (d["q"], d["url"], d.get("label", ""), d.get("date") or "")
+        for got_p in sorted(sorted(by.values(), key=lambda x: qkey(x[0]), reverse=True)[:BACK], key=lambda x: qkey(x[0])):
             one_pres_q(code, *got_p)
         with lock:                                          # 시간·횟수에 걸려 덜 했으면 다음 실행이 이어서
             if not (cnt["stop"] or time.time() - t0 > SECS or cnt["calls"] >= MAX_CALLS):
                 led["pchk"][code] = date.today().isoformat()
 
-    def one_pres_q(code, q, fn, title, pd_):
+    def one_pres_q(code, q, url, title, pd_):
         with lock:
             if cnt["stop"] or time.time() - t0 > SECS or cnt["calls"] >= MAX_CALLS:
                 return
-        key = f"{code}|P|{fn}"
+        key = f"{code}|P|{url.rsplit('/', 1)[-1][:60]}"
         path = DIR / f"jp_{code}.json"
         try:
             cur = json.loads(path.read_text(encoding="utf-8"))
@@ -507,9 +513,8 @@ def main():
             cur = {"code": code, "events": []}
         if key in led["asked"] or (led["fail"].get(key) or 0) >= 2 or any(e["q"] == q for e in cur["events"]):
             return
-        url = f"https://www2.jpx.co.jp/disc/{code}0/{fn}"
         try:
-            t = doc_text({"url": url, "kind": "pdf"}, pages=50)
+            t = doc_text({"url": url, "kind": "pdf" if url.lower().split("?")[0].endswith(".pdf") else "html"}, pages=50)
         except Exception:                                   # noqa: BLE001
             t = ""
         t = re.sub(r"\n\s*\n+", "\n", re.sub(r"[ \t\u3000]+", " ", t or "")).strip()[:PRES_CHARS]
