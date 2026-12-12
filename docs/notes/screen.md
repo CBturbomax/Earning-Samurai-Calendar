@@ -178,3 +178,10 @@
 - 읽는 규칙 v2(12/11): 「first quarter FY2027 targets」처럼 분기 바로 뒤 연도는 연간 단서로 안 친다(ADBE), 금액 바로 뒤 「for the second quarter …」/「for fiscal year …」가 가장 가까운 기간 단서(SMCI 분기 20.5B 잡고 연간 77B 버림), 「For fiscal year 2027,」는 연간.
   규칙을 고치면 `nqguide.VERSION` 을 올린다 — scrape_pr_us 가 `nqv` 가 다른 보도자료를 시총 큰 순으로 다시 읽는다(30분마다 48초 안).
 - 1분 브리프용 독립 스크립트: `/mnt/project-files/컨콜브리프_참고/es_chart.py` — 사이트 index.html 의 finChart·D.fin 을 그대로 꺼내 node 로 돌린다(사이트 그림과 늘 같다).
+
+## 상세창 보기 단추 — mil USD · 누적 막대(12/12 회원님)
+- 실적 그림 **위, 그림 칸 밖에 따로 한 줄**(`.fintools`, 오른쪽 정렬) — 캡처할 때 그림 안에 안 들어오게(회원님 요청).
+- **mil USD**: 실적(분기·반기·E칸)·사업부·지역·수주를 그 분기 평균 환율(`D.fx`, 실적 비교 칸의 `cmpFx` 와 같은 것)로 나눠 달러로. 단위는 늘 mil USD. YoY 도 달러 값끼리라 바뀐다.
+  환율 없는 분기는 빈칸. 사이트 원칙(통화 환산 안 함)은 **기본값**으로 지키고 단추를 눌렀을 때만 — 두 번째 예외. 브리핑 글은 원래 통화 그대로.
+- **누적 막대**: 사업부·지역 **매출 그림만**(`segLines` 의 opt.stack). YoY·수주는 선 그대로. 조각 안 숫자는 들어갈 때만, 맨 위에 분기 합계, 선 끝 이름표는 마지막 막대 조각 높이.
+- 상태는 localStorage `es.finusd`·`es.segstk` — 모든 회사에 같이. 코드는 `usdFin`·`usdSeg`·`finTools`(FINRG 옆).

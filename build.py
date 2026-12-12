@@ -7784,6 +7784,9 @@ input[type=search]:focus { outline:2px solid var(--a1); border-color:var(--a1); 
         font-size:17px; cursor:pointer; }
 .cmpb:hover { border-color:var(--a1); }
 .cmpb.on { border-color:var(--a1); background:#1b2530; color:var(--a1); font-weight:700; }
+/* 상세창 보기 단추(회원님 12/12) — 실적 그림 **위, 그림 칸 밖** 오른쪽. 캡처할 때 그림 안에 안 들어오게 따로 한 줄 */
+.fintools { display:flex; justify-content:flex-end; gap:6px; margin:10px 0 4px; }
+.fintools .cmpb { padding:5px 11px; font-size:14px; }
 .cmpcards { display:flex; flex-direction:column; gap:10px; margin:10px 0; }
 .cmpcard { border:1px solid var(--line); border-radius:10px; background:var(--panel); padding:10px 14px; }
 .cmphd { display:flex; align-items:center; gap:8px; font-size:19px; margin-bottom:6px; }
@@ -10346,14 +10349,18 @@ document.addEventListener('click', e => {
 })();
 function finBlock(m, code) {
   const key = m + ':' + code;
-  const f = D.fin[key], sg = D.seg[key];
+  const f0 = D.fin[key];
+  const MKT_CUR0 = { jp: 'JPY', hk: 'HKD', kr: 'KRW', eu: 'EUR' };
+  const cur0 = (f0 && f0.cur) || MKT_CUR0[m] || 'USD';
+  const f = usdFin(f0), sg = usdSeg(D.seg[key], cur0);
   const biz = bizLine(m, code) + fcstTable(m, code) + pxSlot(key);
+  const tools = finTools(cur0, !!(D.seg[key] || (D.geo && D.geo[key])));
   // 실적 수치가 없어도 부문은 있을 수 있다. 그때 통화를 'USD' 로 박아 두면
   // 일본 회사의 엔화 막대에 '단위: bil USD' 라고 적히는 거짓말이 된다.
   const MKT_CUR = { jp: 'JPY', hk: 'HKD', kr: 'KRW' };
   SEG_AXIS = null; SEG_RG = null;
   if (!f) return biz + (sg
-    ? '<div class="finwrap">' + segChart(sg, MKT_CUR[m] || 'USD') + '</div>'
+    ? tools + '<div class="finwrap">' + segChart(sg, sg.usd ? 'USD' : MKT_CUR[m] || 'USD') + '</div>'
     : '<p class="finnote">이 종목은 아직 실적 수치를 받지 않았습니다. ' +
       '시가총액 큰 종목부터 채우는 중입니다.</p>');
   let html = biz;
@@ -10390,6 +10397,7 @@ function finBlock(m, code) {
   SEG_AXIS = pts.length >= 2 ? pts.map(p => p[0]).filter(labFrom18).slice(-36)
     .filter(l => !rg || (cmpQi(l) != null && cmpQi(l) >= rg[0] && cmpQi(l) <= rg[1])) : null;
   SEG_RG = rg;
+  html += tools;
   if (pts.length >= 2) html += finChart(f, rg);
   // 반기에만 이익을 내는 유럽 회사 — 위는 분기 매출, 아래에 반기 매출·영업이익률을 따로(회원님 12/9 '분기 매출 + 반기 이익')
   if (f.half && (f.half.points || []).length >= 2)
@@ -10417,7 +10425,7 @@ function finBlock(m, code) {
   else if (!sg && sn && sn.d) html += '<p class="finnote">사업부별 매출 <b>공시 없음</b> — 원문(' + sn.d.map(esc).join(' · ') +
     ')에 사업부·지역 표가 없었습니다.</p>';
   // 지역별 매출 · 수주 — 사업부 그림과 같은 꼴(숫자 + YoY, 범례로 끄고 켬). 회원님 11/02.
-  const gg = D.geo && D.geo[key], og = D.ord && D.ord[key];
+  const gg = usdSeg(D.geo && D.geo[key], cur0), og = usdSeg(D.ord && D.ord[key], cur0);
   if (gg) html += segChart(gg, f.cur || 'USD');
   if (og) html += segChart(og, f.cur || 'USD');
   // 사업부·지역 그림 밑에도 같은 기간 막대 — 맨 위까지 올라가지 않고 고치게(회원님 12/10)
@@ -10425,7 +10433,7 @@ function finBlock(m, code) {
   html += rtSegBlock(key);
   if (m === 'jp' || m === 'us') { html += '<div class="ghslot" data-key="' + key + '"></div>'; setTimeout(ghFill, 0); }
   // 맨 아래 실적 브리핑 — 차트를 못 읽고 지나가도 요점은 남게.
-  html += briefBlock(key, f, sg);
+  html += briefBlock(key, f0, D.seg[key]);   // 브리핑 글은 원래 통화 그대로
   return html || '<p class="finnote">받아둔 수치가 없습니다.</p>';
 }
 
@@ -10896,6 +10904,15 @@ function segLines(names, pts, vis, opt) {
     // 로그 축(실적 비교 · 회원님 12/10): 매출 차이가 큰 회사끼리 견줘도 작은 회사 선이 바닥에 깔리지 않게
     const pos = all.filter(v => v > 0);
     hi = niceMax(Math.max(...pos, 1)); lo = Math.pow(10, Math.floor(Math.log10(Math.min(...pos))));
+  } else if (opt.stack) {
+    // 누적 막대(회원님 12/12): 축은 분기마다 쌓은 합 — 양수는 위로, 음수(조정·상계)는 0 아래로 쌓는다
+    let mx = 1, mn = 0;
+    pts.forEach((r, i) => {
+      let ps = 0, ng = 0;
+      names.forEach((nm, j) => { if (!vis(j)) return; const v = opt.vals(i, j); if (v > 0) ps += v; else if (v < 0) ng += v; });
+      mx = Math.max(mx, ps); mn = Math.min(mn, ng);
+    });
+    hi = niceMax(mx * 1.06); lo = mn < 0 ? -niceMax(-mn) : 0;   // 맨 위 합계 숫자 자리
   } else {
     const mx = Math.max(...all, 1), mn = Math.min(...all, 0);
     hi = niceMax(mx); lo = mn < 0 ? -niceMax(-mn) : 0;
@@ -10909,7 +10926,39 @@ function segLines(names, pts, vis, opt) {
   const placed = [];                                       // 적은 숫자의 자리 — 옆 칸·다른 선의 숫자와 겹치면 다른 자리를 찾는다
   const hit = (x, yy, w) => placed.some(q => Math.abs(q[0] - x) < (q[2] + w) / 2 + 1 && Math.abs(q[1] - yy) < FS + 1);
   const multi = names.filter((_, j) => vis(j)).length > 1;
-  names.forEach((nm, j) => {
+  if (opt.stack) {
+    // 막대 폭은 칸의 64%(최대 40). 부문 숫자는 그 조각에 들어갈 때만 안에 적고, 맨 위에 분기 합계. 이름표는 마지막 막대의 그 조각 가운데 높이.
+    const bw = Math.min(step * 0.64, 40), pa = new Array(n).fill(0), na = new Array(n).fill(0), IF = Math.min(FS - 3, 13);
+    names.forEach((nm, j) => {
+      if (!vis(j)) return;
+      const c = (opt.colors && opt.colors[j]) || SEG_COLORS[j % SEG_COLORS.length];
+      let g = '<g class="sl" data-j="' + j + '">', li = -1, lm = 0, lv = 0;
+      pts.forEach((r, i) => {
+        const v = opt.vals(i, j);
+        if (v == null || v === 0) return;
+        let a;
+        if (v > 0) { a = pa[i]; pa[i] += v; } else { a = na[i]; na[i] += v; }
+        const ya = y(Math.max(a, a + v)), yb = y(Math.min(a, a + v)), h = Math.max(0.6, yb - ya), x = cx(i);
+        g += '<rect x="' + (x - bw / 2).toFixed(1) + '" y="' + ya.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) +
+          '" fill="' + c + '" style="stroke:#0b0f14;stroke-width:.7"><title>' + esc(nm) + ' ' + r[0] + ' ' + opt.fmt(v) + '</title></rect>';
+        const txt = opt.fmt(v);
+        if (h >= IF + 4 && txt.length * IF * 0.6 <= bw + 2)
+          g += '<text x="' + x.toFixed(1) + '" y="' + ((ya + yb) / 2 + IF * 0.36).toFixed(1) + '" text-anchor="middle" style="font-size:' + IF +
+            'px;font-weight:700;fill:#0b0f14;pointer-events:none">' + txt + '</text>';
+        li = i; lm = (ya + yb) / 2; lv = v;
+      });
+      body += g + '</g>';
+      if (opt.endLab && li >= 0) ends.push({ y: lm, c, j, nm, v: lv });
+    });
+    // 맨 위 합계 — 칸보다 넓으면 한 칸 걸러 한 줄 위(실적 막대 숫자와 같은 규칙)
+    pts.forEach((r, i) => {
+      if (!(pa[i] > 0)) return;
+      const txt = opt.fmt(pa[i]), wide = txt.length * FS * 0.6 > step, up = wide && i % 2 ? FS + 2 : 0;
+      body += '<text class="vn" x="' + cx(i).toFixed(1) + '" y="' + (y(pa[i]) - 6 - up).toFixed(1) + '" text-anchor="middle" style="font-size:' + FS +
+        'px;font-weight:800;paint-order:stroke;stroke:#0b0f14;stroke-width:4px;fill:#e6edf3">' + txt + '</text>';
+    });
+  }
+  if (!opt.stack) names.forEach((nm, j) => {
     if (!vis(j)) return;
     const c = (opt.colors && opt.colors[j]) || SEG_COLORS[j % SEG_COLORS.length];
     const ps = pts.map((r, i) => { const v = opt.vals(i, j); return v == null || (opt.log && v <= 0) ? null : [i, v]; }).filter(Boolean);
@@ -11011,8 +11060,9 @@ function segRender(id) {
   const has = j => pts.some(r => r[j + 1] != null);
   const vis = j => has(j) && !off.has(j);
   const allV = pts.flatMap(r => r.slice(1).filter(v => v != null));
-  const U = unitFor(Math.max(...allV.filter((v, k) => true), 1), cur);
-  const top = segLines(names, pts, vis, { vals: (i, j) => pts[i][j + 1] == null ? null : pts[i][j + 1] / U.div, fmt: fmtN, endLab: true });
+  const U = sg.usd ? { div: 1e6, ko: 'mil USD' } : unitFor(Math.max(...allV.filter((v, k) => true), 1), cur);
+  const top = segLines(names, pts, vis, { vals: (i, j) => pts[i][j + 1] == null ? null : pts[i][j + 1] / U.div, fmt: fmtN, endLab: true,
+    stack: SEGSTK && sg.ax !== '수주' });   // 수주·수주잔고는 더하면 뜻이 없다 — 선 그대로
   // 전년 같은 기간과 견준 성장률 — 분기 회사는 4칸, 반기 회사는 2칸 전. 앞 기간이 없거나 0 이하면 비운다.
   // 전년 같은 분기·반기를 **이름으로** 찾는다(3Q26 -> 3Q25). 칸 수로 세면 빈 분기가 있는 회사에서 엉뚱한 칸과 견준다.
   // 그림은 1Q18 부터지만 2017년 값(sg.pts 전체)으로 1Q18 의 YoY 도 낸다.
@@ -11133,6 +11183,44 @@ function yoyRange(vals, recent) {
 /* 상세창 기간 막대 — 고른 기간은 모든 회사에 같이 쓴다(이 브라우저에 남는다). w: '최근 n분기' 단추 */
 var FINRG_UI = null, MD_FIN = null, FINRG = { full: 1 };
 try { FINRG = JSON.parse(localStorage.getItem('es.finrg') || 'null') || FINRG; } catch (e) {}
+/* 보기 단추 둘(회원님 12/12) — ① mil USD: 실적·사업부·지역·수주를 **그 분기 평균 환율**(D.fx — 실적 비교 칸과 같은 것)로 달러로 바꿔
+   YoY 도 달러 기준이 된다. 사이트 원칙(통화 환산 안 함)은 기본값으로 지키고, 단추를 눌렀을 때만. 환율이 없는 분기는 빈칸(지어 넣지 않는다).
+   ② 누적 막대: 사업부·지역 매출 그림(위 그림만)을 선 대신 쌓은 막대로. 둘 다 이 브라우저에 남는다. */
+var FINUSD = false, SEGSTK = false;
+try { FINUSD = localStorage.getItem('es.finusd') === '1'; SEGSTK = localStorage.getItem('es.segstk') === '1'; } catch (e) {}
+function usdRate(cur, lab) {
+  if (!cur || cur === 'USD') return 1;
+  const i = cmpQi(String(lab).replace(/E$/, ''));
+  if (i == null) return null;
+  if (/H/.test(lab)) { const a = cmpFx(cur, i), b = cmpFx(cur, i - 1); return a && b ? (a + b) / 2 : null; }
+  return cmpFx(cur, i);
+}
+const usdPts = (pts, cur) => (pts || []).map(p => {
+  const r = usdRate(cur, p[0]);
+  return [p[0]].concat(p.slice(1).map(v => v == null ? null : r ? v / r : null));
+});
+const usdOk = cur => !cur || cur === 'USD' || !!(D.fx || {})[cur];
+function usdFin(f) {
+  if (!FINUSD || !f || !usdOk(f.cur)) return f;
+  const cur = f.cur || 'USD', o = Object.assign({}, f, { cur: 'USD', usd: 1, points: usdPts(f.points, cur) });
+  if (f.nq) { const r = usdRate(cur, f.nq[0]); o.nq = r ? f.nq.map((v, k) => (k === 1 || k === 3) && v != null ? v / r : v) : null; }
+  if (f.half) o.half = Object.assign({}, f.half, { cur: 'USD', usd: 1, points: usdPts(f.half.points, f.half.cur || cur) });
+  return o;
+}
+const usdSeg = (sg, cur) => !sg || !FINUSD || !usdOk(cur) ? sg : Object.assign({}, sg, { usd: 1, pts: usdPts(sg.pts, cur) });
+function finTools(cur, hasSeg) {
+  return '<div class="fintools">' +
+    (usdOk(cur) ? '<button type="button" class="cmpb' + (FINUSD ? ' on' : '') + '" data-ft="usd" title="그 분기 평균 환율로 달러 환산 — YoY 도 달러 기준">mil USD' + (FINUSD ? ' ✓' : '') + '</button>' : '') +
+    (hasSeg ? '<button type="button" class="cmpb' + (SEGSTK ? ' on' : '') + '" data-ft="stk" title="사업부·지역 매출을 쌓은 막대로">누적 막대' + (SEGSTK ? ' ✓' : '') + '</button>' : '') +
+    '</div>';
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest && e.target.closest('.fintools [data-ft]');
+  if (!t) return;
+  if (t.dataset.ft === 'usd') FINUSD = !FINUSD; else SEGSTK = !SEGSTK;
+  try { localStorage.setItem('es.finusd', FINUSD ? '1' : '0'); localStorage.setItem('es.segstk', SEGSTK ? '1' : '0'); } catch (e2) {}
+  finRgSet(FINRG);
+});
 function finRangeUI(lo, hi, a, b) {
   const N = hi - lo + 1;
   let yr = '', qs = '';
@@ -11287,7 +11375,7 @@ function finChart(f, rg) {
   const rmaxRaw = Math.max(...pts.map(p => p[1]), 1);
   // 막대 숫자는 두~네 자리로 — 5자리(25,908 mil JPY)면 칸이 좁아 겹친다. 10 이상이 되는 가장 큰 단위(25.9 bil JPY).
   const hitU = SCALES.find(([d]) => rmaxRaw / d >= 10) || SCALES[SCALES.length - 1];
-  const U = f.cur === 'KRW' ? (rmaxRaw >= 1e12 ? { div: 1e12, ko: '조 원' } : { div: 1e8, ko: '억 원' })  // 한국은 억 원(회원님 12/9) — 분기 1조 넘는 회사는 조 원(7자리 숫자가 겹쳐서)
+  const U = f.usd ? { div: 1e6, ko: 'mil USD' } : f.cur === 'KRW' ? (rmaxRaw >= 1e12 ? { div: 1e12, ko: '조 원' } : { div: 1e8, ko: '억 원' })  // 한국은 억 원(회원님 12/9) — 분기 1조 넘는 회사는 조 원(7자리 숫자가 겹쳐서)
     : { div: hitU[0], ko: (hitU[1] ? hitU[1] + ' ' : '') + (f.cur || 'USD') };
   const sc = v => v / U.div;
 
