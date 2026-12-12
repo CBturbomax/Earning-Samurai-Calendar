@@ -4160,6 +4160,35 @@
 "url": "https://www.nakamuraya.co.jp/company/pdf/briefing_2026_2q.pdf"
 }
 ],
+"2206": [
+{
+"date": "",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年12月期 上期決算説明会資料 PDF（約4411KB）",
+"pres": 1,
+"q": "2Q26",
+"url": "https://www.glico.com/assets/files/2026%E5%B9%B412%E6%9C%88%E6%9C%9F_%E4%B8%8A%E6%9C%9F%E6%B1%BA%E7%AE%97%E8%AA%AC%E6%98%8E%E4%BC%9A%E8%B3%87%E6%96%99.pdf"
+},
+{
+"date": "",
+"earn": 1,
+"kind": "pdf",
+"label": "2025年12月期 通期決算説明会資料 PDF（約7615KB）",
+"pres": 1,
+"q": "4Q25",
+"url": "https://www.glico.com/assets/files/2025%E5%B9%B412%E6%9C%88%E6%9C%9F_%E9%80%9A%E6%9C%9F%E6%B1%BA%E7%AE%97%E8%AA%AC%E6%98%8E%E8%B3%87%E6%96%99.pdf"
+},
+{
+"date": "",
+"earn": 1,
+"kind": "pdf",
+"label": "2025年12月期 上期決算説明会資料 PDF（約6304KB）",
+"pres": 1,
+"q": "2Q25",
+"url": "https://www.glico.com/assets/files/2025%E5%B9%B412%E6%9C%88%E6%9C%9F%E4%B8%8A%E6%9C%9F%E6%B1%BA%E7%AE%97%E8%AA%AC%E6%98%8E%E4%BC%9A%E8%B3%87%E6%96%99.pdf"
+}
+],
 "2207": [
 {
 "date": "2026-05-27",
@@ -4200,6 +4229,26 @@
 "pres": 1,
 "q": "3Q26",
 "url": "https://ssl4.eir-parts.net/doc/220A/tdnet/2918196/00.pdf"
+}
+],
+"2212": [
+{
+"date": "2026-08-05",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年12月期 第2四半期（中間期）決算説明会資料",
+"pres": 1,
+"q": "2Q26",
+"url": "https://www.yamazakipan.co.jp/ir/ir-library/kessan_siryou/pdf/20260805/all.pdf"
+},
+{
+"date": "2026-02-17",
+"earn": 1,
+"kind": "pdf",
+"label": "2025年12月期 決算説明会資料",
+"pres": 1,
+"q": "4Q25",
+"url": "https://www.yamazakipan.co.jp/ir/ir-library/kessan_siryou/pdf/20260217/all.pdf"
 }
 ],
 "2216": [
@@ -4502,6 +4551,44 @@
 "pres": 1,
 "q": "3Q25",
 "url": "https://www.calbee.co.jp/ir/pdf/2025/kessansetsumei_20251105.pdf?202512"
+}
+],
+"2264": [
+{
+"date": "2026-11-09",
+"earn": 1,
+"kind": "pdf",
+"label": "2027年3月期 第2四半期 決算説明スライド【説明文あり】",
+"pres": true,
+"q": "3Q26",
+"url": "https://ssl4.eir-parts.net/doc/2264/ir_material_for_fiscal_ym/217559/00.pdf"
+},
+{
+"date": "2026-08-07",
+"earn": 1,
+"kind": "pdf",
+"label": "2027年3月期 第1四半期 決算説明スライド【説明文あり】",
+"pres": true,
+"q": "2Q26",
+"url": "https://ssl4.eir-parts.net/doc/2264/ir_material_for_fiscal_ym/210113/00.pdf"
+},
+{
+"date": "2026-05-15",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年3月期 決算説明スライド【説明文あり】",
+"pres": true,
+"q": "1Q26",
+"url": "https://ssl4.eir-parts.net/doc/2264/ir_material_for_fiscal_ym/203990/00.pdf"
+},
+{
+"date": "2026-02-12",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年3月期 第3四半期 決算説明スライド【説明文あり】",
+"pres": true,
+"q": "4Q25",
+"url": "https://ssl4.eir-parts.net/doc/2264/ir_material_for_fiscal_ym/198331/00.pdf"
 }
 ],
 "2267": [
@@ -5440,6 +5527,53 @@
 "pres": 1,
 "q": "3Q25",
 "url": "https://www.tetsujin.ne.jp/topics/news/pdf2025/20251111.pdf"
+}
+],
+"2413": [
+{
+"date": "2026-11-04",
+"earn": 1,
+"kind": "pdf",
+"label": "2026/11/04 説明資料 2027年3月期 第２四半期決算発表資料",
+"pres": 1,
+"q": "3Q26",
+"url": "https://corporate.m3.com/assets.ctfassets.net/1pwj74siywcy/2ayRXnSSfw3gse7IGbT6te/c47d9ed7457db04c0a30d0e169210351/20261104_FY26Q2_presentation_J.pdf"
+},
+{
+"date": "2026-08-06",
+"earn": 1,
+"kind": "pdf",
+"label": "2026/08/06 説明資料 2027年3月期 第１四半期決算発表資料",
+"pres": 1,
+"q": "2Q26",
+"url": "https://corporate.m3.com/assets.ctfassets.net/1pwj74siywcy/5QE1BL4hbahSXLuoXH8riz/a3ad90dbfebe33f0adb4da773f9c058d/20260806_Presentation_J.pdf"
+},
+{
+"date": "2026-05-01",
+"earn": 1,
+"kind": "pdf",
+"label": "2026/05/01 説明資料 2026年3月期決算発表資料",
+"pres": 1,
+"q": "1Q26",
+"url": "https://corporate.m3.com/assets.ctfassets.net/1pwj74siywcy/3Mr1oIykBnqCy2icptIS8d/4ca84096dade711d30dc8e0fb7e6f6c6/20260501_FY25Q4_presentation_J.pdf"
+},
+{
+"date": "2026-02-04",
+"earn": 1,
+"kind": "pdf",
+"label": "2026/02/04 説明資料 2026年3月期 第3四半期決算発表資料",
+"pres": 1,
+"q": "4Q25",
+"url": "https://corporate.m3.com/assets.ctfassets.net/1pwj74siywcy/2ZoFisDGpsyNWqqVqAnQkw/59aaf73419789bf3b1c4fad8d8c132d3/20260204_FY25Q3_presentatioin_J.pdf"
+},
+{
+"date": "2025-11-12",
+"earn": 1,
+"kind": "pdf",
+"label": "2025/11/12 説明資料 2026年3月期 第2四半期決算発表資料",
+"pres": 1,
+"q": "3Q25",
+"url": "https://corporate.m3.com/assets.ctfassets.net/1pwj74siywcy/75zX7c76WRxt9SlRvdyjkJ/a11d1fe72f6127c39de64ba50d6d7132/20251112_FY25Q2_presentation_J.pdf"
 }
 ],
 "2418": [
@@ -6600,6 +6734,53 @@
 "url": "https://www.tobishimahd.co.jp/news/news_file/file/analyst_1128_QA.pdf"
 }
 ],
+"2579": [
+{
+"date": "2026-10-30",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年 第3四半期 決算説明会",
+"pres": true,
+"q": "3Q26",
+"url": "https://www.ccbj-holdings.com/pdf/irinfo/280_1.pdf"
+},
+{
+"date": "2026-07-30",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年 第2四半期 決算説明会",
+"pres": true,
+"q": "2Q26",
+"url": "https://www.ccbj-holdings.com/pdf/irinfo/274_1.pdf"
+},
+{
+"date": "2026-04-30",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年 第1四半期 決算説明会",
+"pres": true,
+"q": "1Q26",
+"url": "https://www.ccbj-holdings.com/pdf/irinfo/267_1.pdf"
+},
+{
+"date": "2026-02-16",
+"earn": 1,
+"kind": "pdf",
+"label": "2025年 通期 決算説明会",
+"pres": true,
+"q": "4Q25",
+"url": "https://www.ccbj-holdings.com/pdf/irinfo/261_1.pdf"
+},
+{
+"date": "2025-10-31",
+"earn": 1,
+"kind": "pdf",
+"label": "2025年 第3四半期 決算説明会",
+"pres": true,
+"q": "3Q25",
+"url": "https://www.ccbj-holdings.com/pdf/irinfo/259_1.pdf"
+}
+],
 "2593": [
 {
 "date": "2026-12-02",
@@ -7279,6 +7460,53 @@
 "url": "https://finance.logmi.jp/articles/383789"
 }
 ],
+"2702": [
+{
+"date": "2026-11-10",
+"earn": 1,
+"kind": "html",
+"label": "2026年12月期 第３四半期決算会見資料",
+"pres": true,
+"q": "3Q26",
+"url": "https://ircms.irstreet.com/contents/data_file.php?brand=74&data=503569&filename=pdf_file.pdf&template=2129"
+},
+{
+"date": "2026-08-13",
+"earn": 1,
+"kind": "html",
+"label": "2026年12月期 第2四半期決算説明会 トランスクリプト（2026年8月7日開催）",
+"pres": true,
+"q": "2Q26",
+"url": "https://ircms.irstreet.com/contents/data_file.php?brand=74&filename=pdf_file.pdf&folder_contents=50610&src_data=498620&template=2130"
+},
+{
+"date": "2026-05-12",
+"earn": 1,
+"kind": "html",
+"label": "2026年12月期 第１四半期決算会見資料",
+"pres": true,
+"q": "1Q26",
+"url": "https://ircms.irstreet.com/contents/data_file.php?brand=74&filename=pdf_file.pdf&folder_contents=50608&src_data=486253&template=2127"
+},
+{
+"date": "2026-02-10",
+"earn": 1,
+"kind": "html",
+"label": "2025年12月期通期決算説明会 スクリプト（2026年2月6日開催）",
+"pres": true,
+"q": "4Q25",
+"url": "https://ircms.irstreet.com/contents/data_file.php?brand=74&filename=pdf_file.pdf&folder_contents=50610&src_data=478363&template=2130"
+},
+{
+"date": "2025-11-07",
+"earn": 1,
+"kind": "html",
+"label": "2025年12月期 第３四半期決算会見資料",
+"pres": true,
+"q": "3Q25",
+"url": "https://ircms.irstreet.com/contents/data_file.php?brand=74&filename=pdf_file.pdf&folder_contents=50610&src_data=470203&template=2130"
+}
+],
 "2708": [
 {
 "date": "2026-12-08",
@@ -7387,6 +7615,44 @@
 "pres": 1,
 "q": "1Q25",
 "url": "https://www.ai-kei.co.jp/files/02072b24d3563ea6e8e52b060377d358.pdf"
+}
+],
+"2726": [
+{
+"date": "2026-10-06",
+"earn": 1,
+"kind": "pdf",
+"label": "2027年2月期 第2四半期 決算説明会資料",
+"pres": true,
+"q": "3Q26",
+"url": "https://www.palgroup.holdings/wp/wp-content/uploads/2026/10/5b6c0842f4d058e04740f702a20904d5.pdf"
+},
+{
+"date": "2026-07-07",
+"earn": 1,
+"kind": "pdf",
+"label": "2027年2月期 第1四半期決算サマリー",
+"pres": true,
+"q": "2Q26",
+"url": "https://www.palgroup.holdings/wp/wp-content/uploads/2026/07/da9846b2340662a30db9dc235ecbd7e7.pdf"
+},
+{
+"date": "2026-04-07",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年2月期 決算説明会資料",
+"pres": true,
+"q": "1Q26",
+"url": "https://www.palgroup.holdings/wp/wp-content/uploads/2026/04/1b76b95e314c9473b1d2ec6c7daa1b3b-1.pdf"
+},
+{
+"date": "2026-01-13",
+"earn": 1,
+"kind": "pdf",
+"label": "令和8年2月期 第3四半期決算サマリー",
+"pres": true,
+"q": "4Q25",
+"url": "https://www.palgroup.holdings/wp/wp-content/uploads/2026/01/14702797a799a68457657abc4b8c3e1f.pdf"
 }
 ],
 "2735": [
@@ -8979,6 +9245,64 @@
 "url": "https://kawasaki-corp.co.jp/wp-content/uploads/2026/10/自己株式を活用した第１回・第２回新株予約権の発行に関する補足説明資料.pdf"
 }
 ],
+"3046": [
+{
+"date": "2026-10-09",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年8月期 通期決算説明会資料（スクリプト付）",
+"pres": true,
+"q": "3Q26",
+"url": "https://pdf.irpocket.com/C3046/xoA3/IjHJ/yeKh/nSz1.pdf"
+},
+{
+"date": "2025-10-15",
+"earn": 1,
+"kind": "pdf",
+"label": "2025年8月期 通期決算説明会資料（スクリプト付）",
+"pres": true,
+"q": "3Q25",
+"url": "https://pdf.irpocket.com/C3046/w4ok/zlIz/lj9U.pdf"
+}
+],
+"3050": [
+{
+"date": "2026-09-29",
+"earn": 1,
+"kind": "pdf",
+"label": "2027年2月期 第2四半期 決算補足説明資料",
+"pres": true,
+"q": "3Q26",
+"url": "https://www2.jpx.co.jp/disc/30500/140120260929541652.pdf"
+},
+{
+"date": "2026-06-26",
+"earn": 1,
+"kind": "pdf",
+"label": "2027年2月期 第1四半期 決算補足説明資料",
+"pres": true,
+"q": "2Q26",
+"url": "https://kabuyoho-sls-disclose.ifis.co.jp/8f4/140120260626581136.pdf"
+},
+{
+"date": "2026-04-14",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年2月期 決算補足説明資料",
+"pres": true,
+"q": "1Q26",
+"url": "https://www2.jpx.co.jp/disc/30500/140120260414503637.pdf"
+},
+{
+"date": "2025-12-26",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年2月期 第3四半期 決算補足説明資料",
+"pres": true,
+"q": "4Q25",
+"url": "https://f.irbank.net/pdf/20251226/140120251226527332.pdf"
+}
+],
 "3059": [
 {
 "date": "2026-11-12",
@@ -9157,6 +9481,82 @@
 "url": "https://www.j-front-retailing.com/ir/investors/pdf/260213_kojin.pdf"
 }
 ],
+"3087": [
+{
+"date": "2026-07-13",
+"earn": 1,
+"kind": "pdf",
+"label": "2027年2月期　第1四半期決算補足説明資料",
+"pres": true,
+"q": "2Q26",
+"url": "https://ssl4.eir-parts.net/doc/3087/ir_material_for_fiscal_ym1/208552/00.pdf"
+},
+{
+"date": "2026-04-14",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年2月期 決算補足説明資料",
+"pres": true,
+"q": "1Q26",
+"url": "https://ssl4.eir-parts.net/doc/3087/ir_material_for_fiscal_ym1/201706/00.pdf"
+},
+{
+"date": "2026-01-14",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年2月期　第3四半期決算補足説明資料",
+"pres": true,
+"q": "4Q25",
+"url": "https://www.dnh.co.jp/assets/pdf/supple_q3_260114.pdf"
+},
+{
+"date": "2025-10-14",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年2月期　第2四半期（中間期）決算補足説明資料",
+"pres": true,
+"q": "3Q25",
+"url": "https://www.dnh.co.jp/assets/pdf/supple_q2_251014.pdf"
+}
+],
+"3088": [
+{
+"date": "2026-11-20",
+"earn": 1,
+"kind": "pdf",
+"label": "2027年３月期 第２四半期(中間期) 決算説明資料",
+"pres": true,
+"q": "3Q26",
+"url": "https://ssl4.eir-parts.net/doc/3088/ir_material_for_fiscal_ym/219551/00.pdf"
+},
+{
+"date": "2026-08-10",
+"earn": 1,
+"kind": "pdf",
+"label": "2027年3月期第1四半期決算説明資料",
+"pres": true,
+"q": "2Q26",
+"url": "https://ssl4.eir-parts.net/doc/3088/ir_material_for_fiscal_ym/210342/00.pdf"
+},
+{
+"date": "2026-05-20",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年3月期 決算説明会",
+"pres": true,
+"q": "1Q26",
+"url": "https://ssl4.eir-parts.net/doc/3088/ir_material_for_fiscal_ym/204270/00.pdf"
+},
+{
+"date": "2025-11-21",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年３月期 第２四半期(中間期) 決算説明資料",
+"pres": true,
+"q": "3Q25",
+"url": "https://ssl4.eir-parts.net/doc/3088/ir_material_for_fiscal_ym/192265/00.pdf"
+}
+],
 "3092": [
 {
 "date": "2026-10-29",
@@ -9269,6 +9669,35 @@
 "pres": 1,
 "q": "1Q26",
 "url": "https://www.ocean-system.com/invest/presen/media/files/_u/topic/file1/2gr44k6qja.pdf"
+}
+],
+"3097": [
+{
+"date": "2026-11-13",
+"earn": 1,
+"kind": "pdf",
+"label": "2027年６月期　第１四半期決算説明資料",
+"pres": true,
+"q": "3Q26",
+"url": "https://www.monogatari.co.jp/wp-content/uploads/2026/11/20261113_jp.pdf.pdf"
+},
+{
+"date": "2026-08-19",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年６月期　決算説明資料",
+"pres": true,
+"q": "2Q26",
+"url": "https://www.monogatari.co.jp/wp-content/uploads/2026/08/20260819_jp-1.pdf"
+},
+{
+"date": "2026-02-13",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年6月期　第2四半期決算説明資料",
+"pres": true,
+"q": "4Q25",
+"url": "https://www.monogatari.co.jp/wp-content/uploads/2026/02/20260213_jp.pdf"
 }
 ],
 "3099": [
@@ -9726,6 +10155,26 @@
 "url": "https://www.lactojapan.com/ja/ir/news/COPY-COPY-COPY-COPY-COPY-COPY-COPY-COPY-COPY-COPY-news-5877090632632894548/main/0/link/FinancialResultsBriefing%20.pdf"
 }
 ],
+"3148": [
+{
+"date": "2026-07-16",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年5月期 決算説明会資料",
+"pres": true,
+"q": "2Q26",
+"url": "https://www.createsdhd.co.jp/fileManager/public/images/ir/irlibrary/presentation/260504.pdf"
+},
+{
+"date": "2026-01-15",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年5月期 第2四半期決算説明資料",
+"pres": true,
+"q": "4Q25",
+"url": "https://www.createsdhd.co.jp/fileManager/public/images/ir/irlibrary/presentation/260502.pdf"
+}
+],
 "3151": [
 {
 "date": "2026-11-12",
@@ -10040,6 +10489,122 @@
 "pres": 1,
 "q": "1Q26",
 "url": "https://www.dreamv.co.jp/ja/pdf/irnews/2026/20260514_02.pdf"
+}
+],
+"3186": [
+{
+"date": "2026-04-06",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年11月期第1四半期 決算説明資料",
+"pres": true,
+"q": "1Q26",
+"url": "https://contents.xj-storage.jp/xcontents/31860/47b51b6e/01f6/4ac9/984a/7944a657e616/20260406115234665s.pdf"
+},
+{
+"date": "2026-01-05",
+"earn": 1,
+"kind": "pdf",
+"label": "2025年11月期 決算説明資料",
+"pres": true,
+"q": "4Q25",
+"url": "https://contents.xj-storage.jp/xcontents/31860/27a9c551/6587/4f31/82fc/7fb099064e52/20260105121139584s.pdf"
+}
+],
+"3191": [
+{
+"date": "",
+"earn": 1,
+"kind": "pdf",
+"label": "決算説明会資料",
+"pres": 1,
+"q": "3Q26",
+"url": "https://data.swcms.net/file/joyfulhonda/dam/jcr:5e6ab431-ac10-40e3-bb55-1442ce032d96/140120260730504229.pdf"
+},
+{
+"date": "",
+"earn": 1,
+"kind": "html",
+"label": "決算説明会書き起こし（ログミーファイナンスに移動します）",
+"q": "3Q26",
+"url": "https://finance.logmi.jp/articles/385471"
+},
+{
+"date": "2026-08-10",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年08月10日 2026年6月期 決算説明会動画および書き起こし掲載のお知らせ （90KB）",
+"q": "2Q26",
+"url": "https://www.joyfulhonda.co.jp/ja/ir/news/auto_20260810516257/pdfFile.pdf"
+},
+{
+"date": "2026-08-03",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年08月03日 2026年6月期 決算説明会資料 （4,054KB）",
+"pres": 1,
+"q": "2Q26",
+"url": "https://www.joyfulhonda.co.jp/ja/ir/news/auto_20260730504229/pdfFile.pdf"
+},
+{
+"date": "2026-05-01",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年6月期　第3四半期決算補足資料",
+"pres": true,
+"q": "1Q26",
+"url": "https://www.joyfulhonda.co.jp/ja/ir/library/result/main/00/teaserItems1/01117/linkList/0/link/3Qhosoku_20260501.pdf"
+},
+{
+"date": "",
+"earn": 1,
+"kind": "html",
+"label": "決算説明会書き起こし（ログミーファイナンスに移動します）",
+"q": "1Q26",
+"url": "https://finance.logmi.jp/articles/383591"
+},
+{
+"date": "2026-02-09",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年02月09日 2026年6月期第2四半期 決算説明会動画および書き起こし掲載のお知らせ （90KB）",
+"q": "4Q25",
+"url": "https://www.joyfulhonda.co.jp/ja/ir/news/auto_20260206550519/pdfFile.pdf"
+},
+{
+"date": "",
+"earn": 1,
+"kind": "pdf",
+"label": "第2四半期 決算説明会資料",
+"pres": 1,
+"q": "4Q25",
+"url": "https://data.swcms.net/file/joyfulhonda/dam/jcr:163603a4-56ac-495a-9ab3-88cb01dab059/140120260130543973.pdf"
+},
+{
+"date": "2025-10-31",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年6月期　第1四半期決算補足資料",
+"pres": true,
+"q": "3Q25",
+"url": "https://www.joyfulhonda.co.jp/ja/ir/news/auto_20251024578585/pdfFile.pdf"
+},
+{
+"date": "",
+"earn": 1,
+"kind": "html",
+"label": "決算説明会書き起こし（ログミーファイナンスに移動します）",
+"q": "3Q25",
+"url": "https://finance.logmi.jp/articles/382425"
+},
+{
+"date": "",
+"earn": 1,
+"kind": "pdf",
+"label": "決算説明会資料",
+"pres": 1,
+"q": "2Q25",
+"url": "https://data.swcms.net/file/joyfulhonda/dam/jcr:71a60afe-61ff-416f-ae31-99f6202bb00c/140120250731525925.pdf"
 }
 ],
 "3197": [
@@ -10807,6 +11372,35 @@
 "url": "https://static.saint-marc-hd.com/upload/irnews/343/サンマルクHD_2026年3月期上期決算説明会資料.pdf"
 }
 ],
+"3397": [
+{
+"date": "2026-11-13",
+"earn": 1,
+"kind": "pdf",
+"label": "2027年3月期 第2四半期（中間期）決算説明資料",
+"pres": true,
+"q": "3Q26",
+"url": "https://pdf.irpocket.com/C3397/xoA3/Bj3y/IQwa/euqj.pdf"
+},
+{
+"date": "2026-02-13",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年3月期 第3四半期 決算説明資料",
+"pres": true,
+"q": "4Q25",
+"url": "https://pdf.irpocket.com/C3397/YpwX/KmyB/zwxE.pdf"
+},
+{
+"date": "2025-11-14",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年3月期第2四半期（中間期）決算説明資料",
+"pres": true,
+"q": "3Q25",
+"url": "https://pdf.irpocket.com/C3397/VowW/TDNU/iJQH.pdf"
+}
+],
 "3402": [
 {
 "date": "",
@@ -11336,6 +11930,26 @@
 "url": "https://contents.xj-storage.jp/xcontents/AS99877/708866b3/94e8/4b1d/8d2a/b4ddf495cdbf/20261030185503900s.pdf"
 }
 ],
+"3543": [
+{
+"date": "",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年2月期 決算説明資料",
+"pres": true,
+"q": "1Q26",
+"url": "https://ssl4.eir-parts.net/doc/3543/ir_material_for_fiscal_ym/201574/00.pdf"
+},
+{
+"date": "",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年2月期 第3四半期連結決算説明資料",
+"pres": true,
+"q": "4Q25",
+"url": "https://ssl4.eir-parts.net/doc/3543/ir_material_for_fiscal_ym/195474/00.pdf"
+}
+],
 "3549": [
 {
 "date": "2026-10-01",
@@ -11475,6 +12089,53 @@
 "pres": 1,
 "q": "3Q25",
 "url": "https://jade-group.jp/wp-content/uploads/2025/10/2026年2月期_第2四半期決算説明会資料.pdf"
+}
+],
+"3563": [
+{
+"date": "2026-11-06",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年9月期 通期 決算説明資料",
+"pres": true,
+"q": "3Q26",
+"url": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261106/20261106567003.pdf"
+},
+{
+"date": "2026-08-07",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年9月期 第3四半期 決算説明資料",
+"pres": true,
+"q": "2Q26",
+"url": "https://fs2.magicalir.net/tdnet/2026/3563/20260806513347.pdf"
+},
+{
+"date": "2026-05-08",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年9月期 第2四半期 決算説明資料",
+"pres": true,
+"q": "1Q26",
+"url": "https://food-and-life.co.jp/wp-content/uploads/2026/05/c6bfc0ac0f3568ab565984a550473d64-2.pdf"
+},
+{
+"date": "2026-02-06",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年9月期 第1四半期 決算説明資料",
+"pres": true,
+"q": "4Q25",
+"url": "https://food-and-life.co.jp/wp-content/uploads/2026/02/2026%E5%B9%B49%E6%9C%88%E6%9C%9F-%E7%AC%AC1%E5%9B%9B%E5%8D%8A%E6%9C%9F-%E6%B1%BA%E7%AE%97%E8%AA%AC%E6%98%8E%E8%B3%87%E6%96%99_.pdf"
+},
+{
+"date": "2025-11-07",
+"earn": 1,
+"kind": "pdf",
+"label": "2025年9月期 通期 決算説明資料",
+"pres": true,
+"q": "3Q25",
+"url": "https://www.food-and-life.co.jp/wp-content/uploads/2025/11/FY25_JP_Presentation.pdf"
 }
 ],
 "3580": [
@@ -21149,6 +21810,53 @@
 "pres": 1,
 "q": "1Q25",
 "url": "https://pdf.irpocket.com/C4743/CRpO/XWY5/yYws.pdf"
+}
+],
+"4751": [
+{
+"date": "2026-11-12",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年９月期 決算説明会資料",
+"pres": true,
+"q": "3Q26",
+"url": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261112/20261112577027.pdf"
+},
+{
+"date": "2026-08-07",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年９月期 第３四半期決算説明会資料",
+"pres": true,
+"q": "2Q26",
+"url": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20260807/20260807515273.pdf"
+},
+{
+"date": "2026-05-13",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年９月期 第２四半期決算説明会資料",
+"pres": true,
+"q": "1Q26",
+"url": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20260513/20260513529980.pdf"
+},
+{
+"date": "2026-02-06",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年９月期 第１四半期決算説明会資料",
+"pres": true,
+"q": "4Q25",
+"url": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20260206/20260206550360.pdf"
+},
+{
+"date": "2025-11-14",
+"earn": 1,
+"kind": "pdf",
+"label": "2025年９月期 決算説明会資料",
+"pres": true,
+"q": "3Q25",
+"url": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20251114/20251114503656.pdf"
 }
 ],
 "4755": [
@@ -41125,6 +41833,53 @@
 "url": "https://www.marubun.co.jp/wp-content/uploads/2025/05/2024q4_ir_qa.pdf"
 }
 ],
+"7550": [
+{
+"date": "2026-11-12",
+"earn": 1,
+"kind": "pdf",
+"label": "決算説明資料",
+"pres": 1,
+"q": "3Q26",
+"url": "https://www.zensho.co.jp/jp/ir/resource/pdf/JP2026.11HP.pdf"
+},
+{
+"date": "2026-08-07",
+"earn": 1,
+"kind": "pdf",
+"label": "決算説明資料",
+"pres": 1,
+"q": "2Q26",
+"url": "https://www.zensho.co.jp/jp/ir/resource/pdf/JP2026.8HP.pdf"
+},
+{
+"date": "2026-05-12",
+"earn": 1,
+"kind": "pdf",
+"label": "決算説明資料",
+"pres": 1,
+"q": "1Q26",
+"url": "https://www.zensho.co.jp/jp/ir/resource/pdf/JP2026.5HP.pdf"
+},
+{
+"date": "2026-02-12",
+"earn": 1,
+"kind": "pdf",
+"label": "決算説明資料",
+"pres": 1,
+"q": "4Q25",
+"url": "https://www.zensho.co.jp/jp/ir/resource/pdf/JP2026.2HP.pdf"
+},
+{
+"date": "2025-11-11",
+"earn": 1,
+"kind": "pdf",
+"label": "決算説明資料",
+"pres": 1,
+"q": "3Q25",
+"url": "https://www.zensho.co.jp/jp/ir/resource/pdf/JP2025.11HP.pdf"
+}
+],
 "7562": [
 {
 "date": "2026-11-27",
@@ -41447,6 +42202,53 @@
 "url": "https://finance.logmi.jp/companies/442"
 }
 ],
+"7611": [
+{
+"date": "2026-10-02",
+"earn": 1,
+"kind": "pdf",
+"label": "2027年2月期第2四半期　ハイデイ日高決算補足説明資料",
+"pres": true,
+"q": "3Q26",
+"url": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261002/20261002545221.pdf"
+},
+{
+"date": "2026-07-03",
+"earn": 1,
+"kind": "pdf",
+"label": "2027年2月期第1四半期　決算補足説明資料",
+"pres": true,
+"q": "2Q26",
+"url": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20260703/20260703587490.pdf"
+},
+{
+"date": "2026-04-10",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年2月期 ハイデイ日高決算補足説明資料",
+"pres": true,
+"q": "1Q26",
+"url": "https://www2.jpx.co.jp/disc/76110/140120260410501665.pdf"
+},
+{
+"date": "2026-01-06",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年2月期第3四半期決算補足説明資料",
+"pres": true,
+"q": "4Q25",
+"url": "https://www2.jpx.co.jp/disc/76110/140120260106529448.pdf"
+},
+{
+"date": "2025-10-20",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年2月期 中間期決算説明会資料",
+"pres": true,
+"q": "3Q25",
+"url": "https://ssl4.eir-parts.net/doc/7611/ir_material_for_fiscal_ym2/188710/00.pdf"
+}
+],
 "7613": [
 {
 "date": "2026-11-06",
@@ -41492,6 +42294,35 @@
 "pres": 1,
 "q": "3Q25",
 "url": "https://www.siix.co.jp/wordpress/wp-content/uploads/2025/11/library_251107.pdf"
+}
+],
+"7616": [
+{
+"date": "2026-11-13",
+"earn": 0,
+"kind": "pdf",
+"label": "2027年3月期上半期の業績に関する説明資料",
+"pres": true,
+"q": "3Q26",
+"url": "https://www2.jpx.co.jp/disc/76160/140120261113579897.pdf"
+},
+{
+"date": "2026-05-18",
+"earn": 0,
+"kind": "pdf",
+"label": "（訂正）「2026年3月期の業績に関する説明資料」の一部訂正について",
+"pres": true,
+"q": "1Q26",
+"url": "https://www2.jpx.co.jp/disc/76160/140120260518539766.pdf"
+},
+{
+"date": "2025-11-13",
+"earn": 0,
+"kind": "pdf",
+"label": "2026年3月期上半期の業績に関する説明資料",
+"pres": true,
+"q": "3Q25",
+"url": "https://www2.jpx.co.jp/disc/76160/140120251113501447.pdf"
 }
 ],
 "7628": [
@@ -42747,6 +43578,53 @@
 "url": "https://www.cyberdyne.jp/media/25088/20251113_kessanhosokusetsumei_jpn1.pdf"
 }
 ],
+"7780": [
+{
+"date": "2026-11-17",
+"earn": 1,
+"kind": "pdf",
+"label": "2027年3月期 第2四半期決算説明会資料（要旨）",
+"pres": 1,
+"q": "3Q26",
+"url": "https://contents.xj-storage.jp/xcontents/AS08353/28b8a13e/f5be/4270/909c/09dd9f0c1c0a/20261112154925796s.pdf"
+},
+{
+"date": "2026-08-10",
+"earn": 1,
+"kind": "pdf",
+"label": "2027年3月期 第1四半期決算説明会資料（要旨）",
+"pres": 1,
+"q": "2Q26",
+"url": "https://contents.xj-storage.jp/xcontents/AS08353/0b126358/45bb/4930/bf57/52012b081dc5/20260810151412444s.pdf"
+},
+{
+"date": "2026-05-15",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年3月期 決算説明会資料（要旨）",
+"pres": 1,
+"q": "1Q26",
+"url": "https://contents.xj-storage.jp/xcontents/AS08353/9fb1d7e6/223a/445b/94d8/ce3f44bd9494/20260515135743128s.pdf"
+},
+{
+"date": "2026-02-18",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年3月期 第3四半期決算説明会（要旨）",
+"pres": 1,
+"q": "4Q25",
+"url": "https://contents.xj-storage.jp/xcontents/AS08353/0bf68e34/2918/4d8a/baa3/47f8b7a87a86/20260217130453761s.pdf"
+},
+{
+"date": "2025-11-18",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年3月期 第2四半期決算説明会資料（スクリプト付）",
+"pres": 1,
+"q": "3Q25",
+"url": "https://contents.xj-storage.jp/xcontents/AS08353/8967a19c/419f/4048/84db/8d2772c81929/20251118001928309s.pdf"
+}
+],
 "7803": [
 {
 "date": "2026-09-28",
@@ -42756,6 +43634,32 @@
 "pres": 1,
 "q": "2Q26",
 "url": "https://ssl4.eir-parts.net/doc/7803/tdnet/2887954/00.pdf"
+}
+],
+"7806": [
+{
+"date": "2026-11-11",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年9月期 通期決算質疑応答",
+"q": "3Q26",
+"url": "https://ssl4.eir-parts.net/doc/7806/ir_material_for_fiscal_ym/219369/00.pdf"
+},
+{
+"date": "2026-08-06",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年9月期 第3四半期決算質疑応答",
+"q": "2Q26",
+"url": "https://ssl4.eir-parts.net/doc/7806/ir_material_for_fiscal_ym/210013/00.pdf"
+},
+{
+"date": "2026-05-12",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年9月期 第2四半期決算質疑応答",
+"q": "1Q26",
+"url": "https://ssl4.eir-parts.net/doc/7806/ir_material_for_fiscal_ym/203418/00.pdf"
 }
 ],
 "7814": [
@@ -43144,6 +44048,24 @@
 "url": "https://corp.marv.jp/library/img/kessansetsumei2q2026.pdf"
 }
 ],
+"7846": [
+{
+"date": "2026-08-19",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年12月期上半期 決算説明会（8月19日）質疑応答要旨",
+"q": "2Q26",
+"url": "https://ssl4.eir-parts.net/doc/7846/ir_material_for_fiscal_ym8/209831/00.pdf"
+},
+{
+"date": "2026-02-19",
+"earn": 1,
+"kind": "pdf",
+"label": "2025年12月期 決算説明会（2月19日）質疑応答要旨",
+"q": "4Q25",
+"url": "https://ssl4.eir-parts.net/doc/7846/ir_material_for_fiscal_ym8/198018/00.pdf"
+}
+],
 "7849": [
 {
 "date": "2026-08-25",
@@ -43204,6 +44126,26 @@
 "label": "第54期 決算説明会【書き起こし】",
 "q": "2Q25",
 "url": "https://www.shouken.co.jp/explanation/54_explanation/?period=end"
+}
+],
+"7867": [
+{
+"date": "2026-05-12",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年3月期 決算説明会",
+"pres": true,
+"q": "1Q26",
+"url": "https://ssl4.eir-parts.net/doc/7867/ir_material_for_fiscal_ym1/202986/00.pdf"
+},
+{
+"date": "2025-11-11",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年3月期 第２四半期（中間期）決算説明会",
+"pres": true,
+"q": "3Q25",
+"url": "https://ssl4.eir-parts.net/doc/7867/ir_material_for_fiscal_ym1/190840/00.pdf"
 }
 ],
 "7875": [
@@ -43372,6 +44314,53 @@
 "pres": 1,
 "q": "3Q25",
 "url": "https://www.woodone.co.jp/company/wp-content/uploads/sites/8/2025/12/2026-q2_kessan_tanshin_hosoku.pdf"
+}
+],
+"7906": [
+{
+"date": "2026-11-10",
+"earn": 1,
+"kind": "pdf",
+"label": "2027年3月期 第2四半期（中間期）決算説明資料",
+"pres": true,
+"q": "3Q26",
+"url": "https://www2.jpx.co.jp/disc/79060/140120261109570019.pdf"
+},
+{
+"date": "2026-08-10",
+"earn": 1,
+"kind": "pdf",
+"label": "2027年3月期 第1四半期 決算説明資料",
+"pres": true,
+"q": "2Q26",
+"url": "https://kabuyoho-sls-disclose.ifis.co.jp/8bf/140120260810516603.pdf"
+},
+{
+"date": "2026-05-19",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年3月期 通期 決算説明会資料",
+"pres": true,
+"q": "1Q26",
+"url": "https://ssl4.eir-parts.net/doc/7906/ir_material_for_fiscal_ym1/204180/00.pdf"
+},
+{
+"date": "2026-02-10",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年3月期 第3四半期 決算説明資料",
+"pres": true,
+"q": "4Q25",
+"url": "https://ssl4.eir-parts.net/doc/7906/ir_material_for_fiscal_ym1/198029/00.pdf"
+},
+{
+"date": "2025-11-18",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年3月期 第2四半期（中間期）決算説明資料",
+"pres": true,
+"q": "3Q25",
+"url": "https://ssl4.eir-parts.net/doc/7906/ir_material_for_fiscal_ym1/191760/00.pdf"
 }
 ],
 "7908": [
@@ -44782,6 +45771,44 @@
 "pres": 1,
 "q": "3Q25",
 "url": "https://www.takara-standard.co.jp/files/ir/tanshin/2026-3_152/FY2026Q2_setumeisiryou.pdf"
+}
+],
+"7984": [
+{
+"date": "2026-08-06",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年12月期 第2四半期 決算説明会資料(スクリプト付き)",
+"pres": true,
+"q": "2Q26",
+"url": "https://ssl4.eir-parts.net/doc/7984/ir_material_for_fiscal_ym14/209993/00.pdf"
+},
+{
+"date": "2026-05-08",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年12月期 第1四半期 決算説明会資料(スクリプト付き)",
+"pres": true,
+"q": "1Q26",
+"url": "https://ssl4.eir-parts.net/doc/7984/ir_material_for_fiscal_ym14/202722/00.pdf"
+},
+{
+"date": "2026-11-05",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年3月期 第3四半期 決算説明会資料（スクリプト付き）",
+"pres": true,
+"q": "4Q25",
+"url": "https://ssl4.eir-parts.net/doc/7984/ir_material_for_fiscal_ym14/217159/00.pdf"
+},
+{
+"date": "2025-10-31",
+"earn": 1,
+"kind": "pdf",
+"label": "2025年12月期 第3四半期 決算説明会資料(スクリプト付き)",
+"pres": true,
+"q": "3Q25",
+"url": "https://ssl4.eir-parts.net/doc/7984/ir_material_for_fiscal_ym14/189567/00.pdf"
 }
 ],
 "7989": [
@@ -46825,6 +47852,35 @@
 "url": "https://www.toyo.co.jp/files/user/ir/pdf/%E3%80%90251211%E6%9D%B1%E9%99%BD%E3%83%86%E3%82%AF%E3%83%8B%E3%82%AB%E3%80%91%E5%80%8B%E4%BA%BA%E6%8A%95%E8%B3%87%E5%AE%B6%E5%90%91%E3%81%91%E8%AA%AC%E6%98%8E%E4%BC%9A%E8%B3%87%E6%96%99.pdf"
 }
 ],
+"8153": [
+{
+"date": "2026-11-13",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年度（2027年3月期）第2四半期（中間期）決算説明会",
+"pres": true,
+"q": "3Q26",
+"url": "https://ssl4.eir-parts.net/doc/8153/ir_material_for_fiscal_ym11/218574/00.pdf"
+},
+{
+"date": "2026-08-07",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年度（2027年3月期）第1四半期決算説明資料",
+"pres": true,
+"q": "2Q26",
+"url": "https://ssl4.eir-parts.net/doc/8153/tdnet/2867706/00.pdf"
+},
+{
+"date": "2026-05-15",
+"earn": 1,
+"kind": "pdf",
+"label": "2025年度（2026年3月期）決算説明会",
+"pres": true,
+"q": "1Q26",
+"url": "https://ssl4.eir-parts.net/doc/8153/ir_material_for_fiscal_ym11/204008/00.pdf"
+}
+],
 "8154": [
 {
 "date": "2026-11-10",
@@ -47856,6 +48912,35 @@
 "pres": 1,
 "q": "3Q25",
 "url": "https://www.heiwado.jp/assets/img/pages/ir/result/summary/2026/q2_shiryo.pdf"
+}
+],
+"8282": [
+{
+"date": "2026-08-06",
+"earn": 1,
+"kind": "pdf",
+"label": "2027年３月期 第１四半期 決算説明資料",
+"pres": true,
+"q": "2Q26",
+"url": "https://ssl4.eir-parts.net/doc/8282/ir_material_for_fiscal_ym/209824/00.pdf"
+},
+{
+"date": "",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年３月期 第３四半期 決算説明資料",
+"pres": true,
+"q": "4Q25",
+"url": "https://ssl4.eir-parts.net/doc/8282/ir_material_for_fiscal_ym/197740/00.pdf"
+},
+{
+"date": "",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年３月期 第２四半期(中間期) 決算説明資料",
+"pres": true,
+"q": "3Q25",
+"url": "https://ssl4.eir-parts.net/doc/8282/ir_material_for_fiscal_ym/189972/00.pdf"
 }
 ],
 "8439": [
@@ -50191,6 +51276,35 @@
 "url": "https://www.tbsholdings.co.jp/ir/library/pdf/FY2025/2025_Q2_script.pdf"
 }
 ],
+"9404": [
+{
+"date": "2026-05-14",
+"earn": 1,
+"kind": "pdf",
+"label": "2025年度 決算説明資料",
+"pres": true,
+"q": "1Q26",
+"url": "https://www.ntvhd.co.jp/data_cms/pdf/news/20260514-pm.pdf"
+},
+{
+"date": "2026-02-05",
+"earn": 1,
+"kind": "pdf",
+"label": "2025年度第3四半期 決算説明資料",
+"pres": true,
+"q": "4Q25",
+"url": "https://www.ntvhd.co.jp/pdf_cms/news/20260205-pm.pdf"
+},
+{
+"date": "2025-11-06",
+"earn": 1,
+"kind": "pdf",
+"label": "2025年度中間期（第2四半期）決算説明資料",
+"pres": true,
+"q": "3Q25",
+"url": "https://www.ntvhd.co.jp/data_cms/pdf/ir/presentation/20251106.pdf"
+}
+],
 "9409": [
 {
 "date": "2026-11-19",
@@ -51082,6 +52196,44 @@
 "url": "https://contents.xj-storage.jp/xcontents/AS02768/6b0d2064/54be/427c/a3ac/207f8f47ff04/20260605152717463s.pdf"
 }
 ],
+"9601": [
+{
+"date": "2026-10-14",
+"earn": 1,
+"kind": "pdf",
+"label": "2027年２月期第２四半期（中間期）決算説明資料",
+"pres": true,
+"q": "3Q26",
+"url": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261014/20261013550077.pdf"
+},
+{
+"date": "2026-07-14",
+"earn": 1,
+"kind": "pdf",
+"label": "2027年２月期第１四半期決算説明資料",
+"pres": true,
+"q": "2Q26",
+"url": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20260714/20260713592605.pdf"
+},
+{
+"date": "2026-04-16",
+"earn": 1,
+"kind": "pdf",
+"label": "（訂正）2026年２月期第４四半期決算説明資料の一部訂正ついて",
+"pres": true,
+"q": "1Q26",
+"url": "https://www.shochiku.co.jp/wp-content/uploads/2026/04/%EF%BC%88%E8%A8%82%E6%AD%A3%EF%BC%892026%E5%B9%B4%EF%BC%92%E6%9C%88%E6%9C%9F%E7%AC%AC%EF%BC%94%E5%9B%9B%E5%8D%8A%E6%9C%9F%E6%B1%BA%E7%AE%97%E8%AA%AC%E6%98%8E%E8%B3%87%E6%96%99%E3%81%AE%E4%B8%80%E9%83%A8%E8%A8%82%E6%AD%A3%E3%81%A4%E3%81%84%E3%81%A6.pdf"
+},
+{
+"date": "2025-10-15",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年2月期 第2四半期 《中間期》 決算説明資料",
+"pres": true,
+"q": "3Q25",
+"url": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20251015/20251015573787.pdf"
+}
+],
 "9602": [
 {
 "date": "",
@@ -51229,6 +52381,35 @@
 "label": "2025年10月期 決算説明会 Q&A要旨 817.9 KB",
 "q": "3Q25",
 "url": "https://www.his.co.jp/assets/20251212_summary.pdf"
+}
+],
+"9605": [
+{
+"date": "2026-11-13",
+"earn": 1,
+"kind": "pdf",
+"label": "2027年3月期第2四半期(中間期)連結決算説明資料",
+"pres": true,
+"q": "3Q26",
+"url": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261113/20261112576390.pdf"
+},
+{
+"date": "2026-08-10",
+"earn": 1,
+"kind": "pdf",
+"label": "2027年３月期第１四半期決算説明資料",
+"pres": true,
+"q": "2Q26",
+"url": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20260810/20260810516459.pdf"
+},
+{
+"date": "2026-05-15",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年3月期連結決算 説明資料",
+"pres": true,
+"q": "1Q26",
+"url": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20260515/20260514535440.pdf"
 }
 ],
 "9616": [
@@ -52320,6 +53501,35 @@
 "url": "https://hd.funaisoken.co.jp/cdn/shop/files/2025_12_3_c6a4dd3d-ff1f-40bb-a800-8c85519164c3.pdf?v=13597135932094569241"
 }
 ],
+"9766": [
+{
+"date": "2026-05-08",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年3月期 決算発表資料",
+"pres": true,
+"q": "1Q26",
+"url": "https://img.konami.com/ir/ja/ir-data/meeting/2026/ja0508_b8as9g.pdf"
+},
+{
+"date": "2026-01-29",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年3月期第3四半期 決算発表資料",
+"pres": true,
+"q": "4Q25",
+"url": "https://img.konami.com/ir/ja/ir-data/meeting/2026/ja0129_9hcy7m.pdf"
+},
+{
+"date": "2025-10-30",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年3月期第2四半期 決算発表資料",
+"pres": true,
+"q": "3Q25",
+"url": "https://img.konami.com/ir/ja/ir-data/meeting/2025/ja1030_cuwg5h.pdf"
+}
+],
 "9768": [
 {
 "date": "2026-02-27",
@@ -52946,6 +54156,53 @@
 "pres": 1,
 "q": "1Q26",
 "url": "https://www.aigan.co.jp/wp/wp-content/themes/aigan/corporate/ir/files/202603_financial-results-presentation.pdf"
+}
+],
+"9861": [
+{
+"date": "2026-10-09",
+"earn": 1,
+"kind": "pdf",
+"label": "2027年2月期中間期決算説明資料",
+"pres": true,
+"q": "3Q26",
+"url": "https://contents.xj-storage.jp/xcontents/AS08813/bcd5a652/2e2a/42ba/bb4a/24d6c8899f95/20261008164841527s.pdf"
+},
+{
+"date": "2026-07-08",
+"earn": 1,
+"kind": "pdf",
+"label": "2027年2月期第1四半期決算補足資料",
+"pres": true,
+"q": "2Q26",
+"url": "https://contents.xj-storage.jp/xcontents/AS08813/d5d64894/3529/44a5/ac4c/d8beb280d466/140120260708589385.pdf"
+},
+{
+"date": "2026-04-10",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年2月期決算説明資料",
+"pres": true,
+"q": "1Q26",
+"url": "https://contents.xj-storage.jp/xcontents/AS08813/2f26eb61/4d08/4d68/8fc5/3575ad794f78/20260410150623359s.pdf"
+},
+{
+"date": "2026-01-07",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年2月期第3四半期決算補足資料",
+"pres": true,
+"q": "4Q25",
+"url": "https://contents.xj-storage.jp/xcontents/AS08813/3e15c590/df87/49cf/9db2/31596c93fa74/140120260107530061.pdf"
+},
+{
+"date": "2025-10-10",
+"earn": 1,
+"kind": "pdf",
+"label": "2026年2月期中間期決算説明資料",
+"pres": true,
+"q": "3Q25",
+"url": "https://contents.xj-storage.jp/xcontents/AS08813/a7890e36/0384/4f4b/92cb/f15fde5fa2ed/20251010112546719s.pdf"
 }
 ],
 "9889": [
@@ -57030,16 +58287,13 @@
 "218A": "2026-12-12 못 찾음(16쪽)",
 "2193": "2026-12-12 못 찾음(28쪽)",
 "219A": "2026-12-12 못 찾음(16쪽)",
-"2206": "2026-12-12 못 찾음(10쪽)",
 "2209": "2026-12-12 못 찾음(28쪽)",
 "2211": "2026-12-12 못 찾음(14쪽)",
-"2212": "2026-12-11 못 찾음(20쪽)",
 "2215": "2026-12-12 못 찾음(9쪽)",
 "2220": "2026-12-12 못 찾음(28쪽)",
 "2224": "2026-12-12 못 찾음(0쪽)",
 "2226": "2026-12-12 못 찾음(14쪽)",
 "222A": "2026-12-12 못 찾음(2쪽)",
-"2264": "2026-12-12 못 찾음(28쪽)",
 "2266": "2026-12-12 못 찾음(0쪽)",
 "2268": "2026-12-12 못 찾음(17쪽)",
 "2269": "2026-12-12 못 찾음(0쪽)",
@@ -57073,7 +58327,6 @@
 "2391": "2026-12-12 못 찾음(28쪽)",
 "2395": "2026-12-12 못 찾음(28쪽)",
 "2410": "2026-12-12 못 찾음(0쪽)",
-"2413": "2026-12-11 못 찾음(28쪽)",
 "2415": "2026-12-12 못 찾음(16쪽)",
 "241A": "2026-12-12 못 찾음(15쪽)",
 "2424": "2026-12-12 못 찾음(1쪽)",
@@ -57104,7 +58357,6 @@
 "253A": "2026-12-12 못 찾음(13쪽)",
 "254A": "2026-12-12 못 찾음(28쪽)",
 "2573": "2026-12-12 못 찾음(27쪽)",
-"2579": "2026-12-12 못 찾음(28쪽)",
 "2585": "2026-12-12 못 찾음(15쪽)",
 "2586": "2026-12-12 못 찾음(28쪽)",
 "2587": "2026-12-12 못 찾음(0쪽)",
@@ -57135,11 +58387,9 @@
 "2693": "2026-12-12 못 찾음(14쪽)",
 "2694": "2026-12-12 못 찾음(28쪽)",
 "269A": "2026-12-12 못 찾음(2쪽)",
-"2702": "2026-12-11 못 찾음(19쪽)",
 "2705": "2026-12-12 못 찾음(13쪽)",
 "271A": "2026-12-12 못 찾음(2쪽)",
 "2721": "2026-12-12 못 찾음(19쪽)",
-"2726": "2026-12-12 못 찾음(3쪽)",
 "2730": "2026-12-12 못 찾음(0쪽)",
 "2733": "2026-12-12 못 찾음(28쪽)",
 "2737": "2026-12-12 못 찾음(18쪽)",
@@ -57210,10 +58460,8 @@
 "303A": "2026-12-12 못 찾음(21쪽)",
 "3040": "2026-12-12 못 찾음(24쪽)",
 "3042": "2026-12-12 못 찾음(28쪽)",
-"3046": "2026-12-12 못 찾음(0쪽)",
 "3048": "2026-12-12 못 찾음(0쪽)",
 "304A": "2026-12-12 못 찾음(28쪽)",
-"3050": "2026-12-12 못 찾음(28쪽)",
 "3053": "2026-12-12 못 찾음(28쪽)",
 "3054": "2026-12-12 못 찾음(15쪽)",
 "3058": "2026-12-12 못 찾음(0쪽)",
@@ -57228,11 +58476,8 @@
 "307A": "2026-12-12 못 찾음(10쪽)",
 "3080": "2026-12-12 못 찾음(28쪽)",
 "3083": "2026-12-12 못 찾음(6쪽)",
-"3087": "2026-12-12 못 찾음(14쪽)",
-"3088": "2026-12-12 못 찾음(0쪽)",
 "3091": "2026-12-12 못 찾음(17쪽)",
 "3093": "2026-12-12 못 찾음(21쪽)",
-"3097": "2026-12-12 못 찾음(25쪽)",
 "309A": "2026-12-12 못 찾음(3쪽)",
 "3104": "2026-12-12 못 찾음(19쪽)",
 "3109": "2026-12-12 못 찾음(22쪽)",
@@ -57246,7 +58491,6 @@
 "3138": "2026-12-12 못 찾음(28쪽)",
 "3140": "2026-12-12 못 찾음(18쪽)",
 "3143": "2026-12-12 못 찾음(0쪽)",
-"3148": "2026-12-12 못 찾음(2쪽)",
 "3153": "2026-12-12 못 찾음(19쪽)",
 "3157": "2026-12-12 못 찾음(19쪽)",
 "3161": "2026-12-12 못 찾음(16쪽)",
@@ -57261,11 +58505,9 @@
 "3181": "2026-12-12 못 찾음(2쪽)",
 "3183": "2026-12-12 못 찾음(0쪽)",
 "3184": "2026-12-12 못 찾음(2쪽)",
-"3186": "2026-12-12 못 찾음(28쪽)",
 "3187": "2026-12-12 못 찾음(21쪽)",
 "3189": "2026-12-12 못 찾음(14쪽)",
 "3190": "2026-12-12 못 찾음(0쪽)",
-"3191": "2026-12-12 못 찾음(1쪽)",
 "3192": "2026-12-12 못 찾음(22쪽)",
 "3193": "2026-12-12 못 찾음(17쪽)",
 "3195": "2026-12-12 못 찾음(21쪽)",
@@ -57308,7 +58550,6 @@
 "338A": "2026-12-12 못 찾음(25쪽)",
 "3392": "2026-12-12 못 찾음(4쪽)",
 "3393": "2026-12-12 못 찾음(28쪽)",
-"3397": "2026-12-12 못 찾음(28쪽)",
 "3399": "2026-12-12 못 찾음(2쪽)",
 "339A": "2026-12-12 못 찾음(13쪽)",
 "3401": "2026-12-12 못 찾음(24쪽)",
@@ -57344,7 +58585,6 @@
 "3537": "2026-12-12 못 찾음(19쪽)",
 "3538": "2026-12-12 못 찾음(22쪽)",
 "3539": "2026-12-12 못 찾음(24쪽)",
-"3543": "2026-12-12 못 찾음(9쪽)",
 "3547": "2026-12-12 못 찾음(19쪽)",
 "3548": "2026-12-12 못 찾음(28쪽)",
 "3550": "2026-12-12 못 찾음(14쪽)",
@@ -57355,7 +58595,6 @@
 "3560": "2026-12-12 못 찾음(28쪽)",
 "3561": "2026-12-12 못 찾음(2쪽)",
 "3562": "2026-12-12 못 찾음(26쪽)",
-"3563": "2026-12-11 못 찾음(16쪽)",
 "3565": "2026-12-12 못 찾음(28쪽)",
 "3566": "2026-12-12 못 찾음(17쪽)",
 "3569": "2026-12-12 못 찾음(11쪽)",
@@ -57790,7 +59029,6 @@
 "4733": "2026-12-11 못 찾음(28쪽)",
 "4735": "2026-12-12 못 찾음(1쪽)",
 "4746": "2026-12-12 못 찾음(28쪽)",
-"4751": "2026-12-12 못 찾음(28쪽)",
 "4752": "2026-12-12 못 찾음(2쪽)",
 "4754": "2026-12-12 못 찾음(28쪽)",
 "4760": "2026-12-12 못 찾음(13쪽)",
@@ -58527,7 +59765,6 @@
 "7531": "2026-12-12 못 찾음(4쪽)",
 "7538": "2026-12-12 못 찾음(9쪽)",
 "7539": "2026-12-12 못 찾음(19쪽)",
-"7550": "2026-12-11 못 찾음(0쪽)",
 "7551": "2026-12-12 못 찾음(19쪽)",
 "7552": "2026-12-12 못 찾음(20쪽)",
 "7554": "2026-12-12 못 찾음(1쪽)",
@@ -58547,10 +59784,8 @@
 "7604": "2026-12-12 못 찾음(15쪽)",
 "7607": "2026-12-12 못 찾음(12쪽)",
 "7608": "2026-12-12 못 찾음(8쪽)",
-"7611": "2026-12-12 못 찾음(1쪽)",
 "7614": "2026-12-12 못 찾음(10쪽)",
 "7615": "2026-12-12 못 찾음(7쪽)",
-"7616": "2026-12-12 못 찾음(26쪽)",
 "7619": "2026-12-12 못 찾음(12쪽)",
 "7621": "2026-12-12 못 찾음(18쪽)",
 "7625": "2026-12-12 못 찾음(8쪽)",
@@ -58592,7 +59827,6 @@
 "7774": "2026-12-12 못 찾음(20쪽)",
 "7775": "2026-12-12 못 찾음(21쪽)",
 "7776": "2026-12-12 못 찾음(11쪽)",
-"7780": "2026-12-12 못 찾음(2쪽)",
 "7781": "2026-12-12 못 찾음(28쪽)",
 "7782": "2026-12-12 못 찾음(23쪽)",
 "7791": "2026-12-12 못 찾음(0쪽)",
@@ -58602,7 +59836,6 @@
 "7795": "2026-12-12 못 찾음(14쪽)",
 "7800": "2026-12-12 못 찾음(17쪽)",
 "7805": "2026-12-12 못 찾음(14쪽)",
-"7806": "2026-12-12 못 찾음(28쪽)",
 "7807": "2026-12-12 못 찾음(14쪽)",
 "7808": "2026-12-12 못 찾음(18쪽)",
 "7809": "2026-12-12 못 찾음(0쪽)",
@@ -58620,7 +59853,6 @@
 "7836": "2026-12-12 못 찾음(28쪽)",
 "7837": "2026-12-12 못 찾음(28쪽)",
 "7841": "2026-12-12 못 찾음(18쪽)",
-"7846": "2026-12-12 못 찾음(28쪽)",
 "7847": "2026-12-12 못 찾음(19쪽)",
 "7851": "2026-12-12 홈페이지 모름",
 "7857": "2026-12-12 못 찾음(6쪽)",
@@ -58628,7 +59860,6 @@
 "7860": "2026-12-12 못 찾음(2쪽)",
 "7863": "2026-12-12 못 찾음(0쪽)",
 "7864": "2026-12-12 못 찾음(25쪽)",
-"7867": "2026-12-12 못 찾음(28쪽)",
 "7868": "2026-12-12 못 찾음(28쪽)",
 "7871": "2026-12-12 못 찾음(28쪽)",
 "7872": "2026-12-12 못 찾음(6쪽)",
@@ -58641,7 +59872,6 @@
 "7897": "2026-12-12 못 찾음(0쪽)",
 "7901": "2026-12-12 못 찾음(8쪽)",
 "7902": "2026-12-12 못 찾음(0쪽)",
-"7906": "2026-12-12 못 찾음(14쪽)",
 "7911": "2026-12-11 못 찾음(22쪽)",
 "7916": "2026-12-12 못 찾음(28쪽)",
 "7919": "2026-12-12 못 찾음(3쪽)",
@@ -58659,7 +59889,6 @@
 "7972": "2026-12-12 못 찾음(28쪽)",
 "7979": "2026-12-12 못 찾음(28쪽)",
 "7983": "2026-12-12 못 찾음(12쪽)",
-"7984": "2026-12-12 못 찾음(28쪽)",
 "7985": "2026-12-12 홈페이지 모름",
 "7986": "2026-12-12 못 찾음(2쪽)",
 "7987": "2026-12-12 못 찾음(0쪽)",
@@ -58716,7 +59945,6 @@
 "8147": "2026-12-12 못 찾음(1쪽)",
 "8150": "2026-12-12 못 찾음(11쪽)",
 "8152": "2026-12-12 못 찾음(10쪽)",
-"8153": "2026-12-12 못 찾음(20쪽)",
 "8157": "2026-12-12 못 찾음(26쪽)",
 "8159": "2026-12-12 못 찾음(28쪽)",
 "8160": "2026-12-12 못 찾음(28쪽)",
@@ -58735,7 +59963,6 @@
 "8260": "2026-12-12 못 찾음(28쪽)",
 "8275": "2026-12-12 못 찾음(28쪽)",
 "8281": "2026-12-12 못 찾음(14쪽)",
-"8282": "2026-12-12 못 찾음(0쪽)",
 "8285": "2026-12-12 못 찾음(0쪽)",
 "8291": "2026-12-12 못 찾음(17쪽)",
 "8473": "2026-12-11 못 찾음(0쪽)",
@@ -58824,7 +60051,6 @@
 "9348": "2026-12-12 못 찾음(28쪽)",
 "9360": "2026-12-12 못 찾음(16쪽)",
 "9385": "2026-12-12 못 찾음(17쪽)",
-"9404": "2026-12-12 못 찾음(14쪽)",
 "9405": "2026-12-12 못 찾음(11쪽)",
 "9408": "2026-12-12 못 찾음(25쪽)",
 "9413": "2026-12-12 못 찾음(28쪽)",
@@ -58854,8 +60080,6 @@
 "9563": "2026-12-12 못 찾음(9쪽)",
 "9564": "2026-12-12 못 찾음(26쪽)",
 "9565": "2026-12-12 못 찾음(28쪽)",
-"9601": "2026-12-12 못 찾음(16쪽)",
-"9605": "2026-12-12 못 찾음(0쪽)",
 "9610": "2026-12-12 못 찾음(28쪽)",
 "9612": "2026-12-12 못 찾음(12쪽)",
 "9619": "2026-12-12 못 찾음(23쪽)",
@@ -58888,7 +60112,6 @@
 "9743": "2026-12-12 못 찾음(28쪽)",
 "9759": "2026-12-12 못 찾음(17쪽)",
 "9760": "2026-12-12 못 찾음(10쪽)",
-"9766": "2026-12-11 못 찾음(28쪽)",
 "9767": "2026-12-12 못 찾음(5쪽)",
 "9788": "2026-12-12 못 찾음(0쪽)",
 "9795": "2026-12-12 못 찾음(1쪽)",
@@ -58905,7 +60128,6 @@
 "9853": "2026-12-12 못 찾음(14쪽)",
 "9856": "2026-12-12 못 찾음(10쪽)",
 "9857": "2026-12-12 못 찾음(18쪽)",
-"9861": "2026-12-12 못 찾음(28쪽)",
 "9867": "2026-12-12 못 찾음(28쪽)",
 "9869": "2026-12-12 못 찾음(9쪽)",
 "9876": "2026-12-12 못 찾음(28쪽)",
@@ -59180,6 +60402,7 @@
 "2209": "2026-12-12",
 "220A": "2026-12-12",
 "2211": "2026-12-12",
+"2212": "2026-12-12",
 "2215": "2026-12-12",
 "2216": "2026-12-12",
 "2217": "2026-12-12",
@@ -59242,6 +60465,7 @@
 "2395": "2026-12-12",
 "2404": "2026-12-12",
 "2410": "2026-12-12",
+"2413": "2026-12-12",
 "2415": "2026-12-12",
 "2418": "2026-12-12",
 "241A": "2026-12-12",
@@ -59343,6 +60567,7 @@
 "2698": "2026-12-12",
 "269A": "2026-12-12",
 "2700": "2026-12-12",
+"2702": "2026-12-12",
 "2705": "2026-12-12",
 "2708": "2026-12-12",
 "271A": "2026-12-12",
@@ -59671,6 +60896,7 @@
 "3560": "2026-12-12",
 "3561": "2026-12-12",
 "3562": "2026-12-12",
+"3563": "2026-12-12",
 "3565": "2026-12-12",
 "3566": "2026-12-12",
 "3569": "2026-12-12",
@@ -61459,6 +62685,7 @@
 "7537": "2026-12-12",
 "7538": "2026-12-12",
 "7539": "2026-12-12",
+"7550": "2026-12-12",
 "7551": "2026-12-12",
 "7552": "2026-12-12",
 "7554": "2026-12-12",
@@ -62039,6 +63266,7 @@
 "9757": "2026-12-12",
 "9759": "2026-12-12",
 "9760": "2026-12-12",
+"9766": "2026-12-12",
 "9767": "2026-12-12",
 "9768": "2026-12-12",
 "9769": "2026-12-12",
@@ -62126,6 +63354,58 @@
 "9997": "2026-12-12"
 },
 "profile_miss": {},
+"seed_done": {
+"2206": "8deff25313",
+"2212": "f86f5b0260",
+"2264": "12126e0e4d",
+"2269": "1a7db6bccf",
+"2281": "e21fa2df56",
+"2371": "22e8aea62a",
+"2413": "d7adc60f80",
+"2579": "b4a771e2b1",
+"2587": "c4af358b0c",
+"2659": "798811c338",
+"2702": "26f541a0be",
+"2726": "c1143e2174",
+"2802": "d18efef3bc",
+"3046": "3f47403a31",
+"3048": "8919a73c92",
+"3050": "943fee1ed8",
+"3087": "908d34ec23",
+"3088": "2a1700b68f",
+"3097": "11678b6e43",
+"3148": "3e3ff860ed",
+"3186": "17ee84e724",
+"3191": "aec895801c",
+"3397": "e90c83c71b",
+"3543": "424866ccb1",
+"3563": "fea547da33",
+"4385": "d717491952",
+"4661": "e1091ac6a7",
+"4666": "a16f16aa43",
+"4751": "f4a9ac1dbc",
+"6752": "f02717d10e",
+"6758": "05ec07785b",
+"7453": "15ffec79eb",
+"7550": "830a4914c6",
+"7611": "efa7a4ea02",
+"7616": "aca9e4080f",
+"7780": "4c092f9ffc",
+"7806": "adefd59a2c",
+"7846": "51cf2c2f1f",
+"7867": "0b4af9a363",
+"7906": "62e86ee8fe",
+"7984": "7863a40c54",
+"8153": "36febe1de5",
+"8282": "7046d05491",
+"9404": "97365fd4b5",
+"9601": "624257730e",
+"9605": "af1980a0c9",
+"9684": "f349491a21",
+"9766": "4bed0922d3",
+"9831": "24929f93f8",
+"9861": "3d9423fdab"
+},
 "seen": {
 "1301": "2026-12-12T14:11:20+00:00",
 "130A": "2026-12-12T14:11:08+00:00",
@@ -62365,13 +63645,13 @@
 "219A": "2026-12-12T14:12:17+00:00",
 "2201": "2026-12-12T12:51:16+00:00",
 "2204": "2026-12-12T14:11:23+00:00",
-"2206": "2026-12-12T12:51:16+00:00",
+"2206": "2026-12-12T17:50:48+00:00",
 "2207": "2026-12-12T14:11:08+00:00",
 "2208": "2026-12-12T13:39:07+00:00",
 "2209": "2026-12-12T14:11:09+00:00",
 "220A": "2026-12-12T14:11:15+00:00",
 "2211": "2026-12-12T14:11:08+00:00",
-"2212": "2026-12-11T17:24:29+00:00",
+"2212": "2026-12-12T17:50:48+00:00",
 "2215": "2026-12-12T14:11:05+00:00",
 "2216": "2026-12-12T14:13:33+00:00",
 "2217": "2026-12-12T14:11:05+00:00",
@@ -62382,13 +63662,13 @@
 "2226": "2026-12-12T14:11:20+00:00",
 "2229": "2026-12-12T10:25:18+00:00",
 "222A": "2026-12-12T14:11:05+00:00",
-"2264": "2026-12-12T10:25:18+00:00",
+"2264": "2026-12-12T17:52:18+00:00",
 "2266": "2026-12-12T14:11:08+00:00",
 "2267": "2026-12-12T10:25:18+00:00",
 "2268": "2026-12-12T14:11:09+00:00",
-"2269": "2026-12-12T17:02:58+00:00",
+"2269": "2026-12-12T17:52:22+00:00",
 "2270": "2026-12-12T12:51:16+00:00",
-"2281": "2026-12-12T17:03:04+00:00",
+"2281": "2026-12-12T17:51:40+00:00",
 "2282": "2026-12-12T10:25:18+00:00",
 "2286": "2026-12-12T14:13:11+00:00",
 "2288": "2026-12-12T14:12:17+00:00",
@@ -62423,7 +63703,7 @@
 "2351": "2026-12-12T14:11:05+00:00",
 "2359": "2026-12-12T14:12:17+00:00",
 "2370": "2026-12-12T14:11:05+00:00",
-"2371": "2026-12-12T17:02:58+00:00",
+"2371": "2026-12-12T17:52:22+00:00",
 "2373": "2026-12-12T14:11:05+00:00",
 "2376": "2026-12-12T14:11:21+00:00",
 "2378": "2026-12-12T14:12:17+00:00",
@@ -62435,7 +63715,7 @@
 "2395": "2026-12-12T14:13:11+00:00",
 "2404": "2026-12-12T14:11:20+00:00",
 "2410": "2026-12-12T14:11:08+00:00",
-"2413": "2026-12-11T17:24:29+00:00",
+"2413": "2026-12-12T17:50:48+00:00",
 "2415": "2026-12-12T14:11:05+00:00",
 "2418": "2026-12-12T14:13:11+00:00",
 "241A": "2026-12-12T14:11:23+00:00",
@@ -62492,10 +63772,10 @@
 "255A": "2026-12-12T14:11:15+00:00",
 "256A": "2026-12-12T14:11:21+00:00",
 "2573": "2026-12-12T14:13:33+00:00",
-"2579": "2026-12-12T10:25:18+00:00",
+"2579": "2026-12-12T17:52:22+00:00",
 "2585": "2026-12-12T14:11:15+00:00",
 "2586": "2026-12-12T14:11:05+00:00",
-"2587": "2026-12-12T17:02:42+00:00",
+"2587": "2026-12-12T17:51:45+00:00",
 "2588": "2026-12-12T13:39:07+00:00",
 "2593": "2026-12-12T14:51:46+00:00",
 "2594": "2026-12-12T14:13:11+00:00",
@@ -62512,7 +63792,7 @@
 "2653": "2026-12-12T13:39:07+00:00",
 "2654": "2026-12-12T14:11:09+00:00",
 "2656": "2026-12-12T14:11:05+00:00",
-"2659": "2026-12-12T14:51:36+00:00",
+"2659": "2026-12-12T17:50:48+00:00",
 "265A": "2026-12-12T14:11:20+00:00",
 "2664": "2026-12-12T13:39:07+00:00",
 "2666": "2026-12-12T14:11:08+00:00",
@@ -62537,13 +63817,13 @@
 "2698": "2026-12-12T14:11:08+00:00",
 "269A": "2026-12-12T14:11:20+00:00",
 "2700": "2026-12-12T14:11:08+00:00",
-"2702": "2026-12-11T17:24:29+00:00",
+"2702": "2026-12-12T17:47:06+00:00",
 "2705": "2026-12-12T13:39:07+00:00",
 "2708": "2026-12-12T14:13:11+00:00",
 "271A": "2026-12-12T14:11:05+00:00",
 "2721": "2026-12-12T14:11:08+00:00",
 "2722": "2026-12-12T14:11:21+00:00",
-"2726": "2026-12-12T14:53:08+00:00",
+"2726": "2026-12-12T17:47:34+00:00",
 "2730": "2026-12-12T12:51:16+00:00",
 "2733": "2026-12-12T13:39:07+00:00",
 "2735": "2026-12-12T14:11:08+00:00",
@@ -62573,7 +63853,7 @@
 "2798": "2026-12-12T14:11:09+00:00",
 "279A": "2026-12-12T14:11:09+00:00",
 "2801": "2026-12-12T10:25:18+00:00",
-"2802": "2026-12-12T15:02:12+00:00",
+"2802": "2026-12-12T17:51:45+00:00",
 "2804": "2026-12-12T14:11:20+00:00",
 "2805": "2026-12-12T12:51:16+00:00",
 "2806": "2026-12-12T14:11:20+00:00",
@@ -62660,10 +63940,10 @@
 "3041": "2026-12-12T14:11:23+00:00",
 "3042": "2026-12-12T14:11:08+00:00",
 "3045": "2026-12-12T14:11:05+00:00",
-"3046": "2026-12-12T12:51:16+00:00",
-"3048": "2026-12-12T12:51:16+00:00",
+"3046": "2026-12-12T17:51:45+00:00",
+"3048": "2026-12-12T17:50:48+00:00",
 "304A": "2026-12-12T14:11:23+00:00",
-"3050": "2026-12-12T17:03:04+00:00",
+"3050": "2026-12-12T17:51:40+00:00",
 "3053": "2026-12-12T14:11:09+00:00",
 "3054": "2026-12-12T14:11:08+00:00",
 "3058": "2026-12-12T14:11:09+00:00",
@@ -62683,13 +63963,13 @@
 "3082": "2026-12-12T14:11:08+00:00",
 "3083": "2026-12-12T14:11:21+00:00",
 "3086": "2026-12-12T10:25:18+00:00",
-"3087": "2026-12-12T12:51:16+00:00",
-"3088": "2026-12-12T17:03:09+00:00",
+"3087": "2026-12-12T17:52:23+00:00",
+"3088": "2026-12-12T17:50:48+00:00",
 "3091": "2026-12-12T13:39:07+00:00",
 "3092": "2026-12-12T10:25:18+00:00",
 "3093": "2026-12-12T14:13:33+00:00",
 "3096": "2026-12-12T14:11:08+00:00",
-"3097": "2026-12-12T12:51:16+00:00",
+"3097": "2026-12-12T17:52:49+00:00",
 "3099": "2026-12-12T10:25:18+00:00",
 "309A": "2026-12-12T14:11:05+00:00",
 "3101": "2026-12-12T13:39:07+00:00",
@@ -62714,7 +63994,7 @@
 "3139": "2026-12-12T14:11:20+00:00",
 "3140": "2026-12-12T14:11:05+00:00",
 "3143": "2026-12-12T14:11:05+00:00",
-"3148": "2026-12-12T14:51:46+00:00",
+"3148": "2026-12-12T17:51:40+00:00",
 "3151": "2026-12-12T14:11:08+00:00",
 "3153": "2026-12-12T14:11:08+00:00",
 "3154": "2026-12-12T14:11:05+00:00",
@@ -62738,11 +64018,11 @@
 "3183": "2026-12-12T14:12:17+00:00",
 "3184": "2026-12-12T14:11:21+00:00",
 "3185": "2026-12-12T14:11:20+00:00",
-"3186": "2026-12-12T14:51:46+00:00",
+"3186": "2026-12-12T17:52:49+00:00",
 "3187": "2026-12-12T14:11:20+00:00",
 "3189": "2026-12-12T14:13:33+00:00",
 "3190": "2026-12-12T14:13:11+00:00",
-"3191": "2026-12-12T13:39:07+00:00",
+"3191": "2026-12-12T17:53:05+00:00",
 "3192": "2026-12-12T14:11:21+00:00",
 "3193": "2026-12-12T14:11:08+00:00",
 "3195": "2026-12-12T14:11:15+00:00",
@@ -62803,7 +64083,7 @@
 "3392": "2026-12-12T14:11:08+00:00",
 "3393": "2026-12-12T14:13:11+00:00",
 "3395": "2026-12-12T14:11:05+00:00",
-"3397": "2026-12-12T10:25:18+00:00",
+"3397": "2026-12-12T17:47:34+00:00",
 "3399": "2026-12-12T13:39:07+00:00",
 "339A": "2026-12-12T14:13:11+00:00",
 "3401": "2026-12-12T12:51:16+00:00",
@@ -62852,7 +64132,7 @@
 "3538": "2026-12-12T14:13:11+00:00",
 "3539": "2026-12-12T13:39:07+00:00",
 "3542": "2026-12-12T14:11:09+00:00",
-"3543": "2026-12-12T13:39:07+00:00",
+"3543": "2026-12-12T17:51:45+00:00",
 "3547": "2026-12-12T14:11:08+00:00",
 "3548": "2026-12-12T14:12:17+00:00",
 "3549": "2026-12-12T14:52:19+00:00",
@@ -62867,7 +64147,7 @@
 "3560": "2026-12-12T14:11:05+00:00",
 "3561": "2026-12-12T14:11:05+00:00",
 "3562": "2026-12-12T14:12:17+00:00",
-"3563": "2026-12-11T17:24:29+00:00",
+"3563": "2026-12-12T17:52:23+00:00",
 "3565": "2026-12-12T14:11:21+00:00",
 "3566": "2026-12-12T14:11:20+00:00",
 "3569": "2026-12-12T12:51:16+00:00",
@@ -63303,7 +64583,7 @@
 "4380": "2026-12-12T14:11:20+00:00",
 "4381": "2026-12-12T14:13:11+00:00",
 "4382": "2026-12-12T14:11:08+00:00",
-"4385": "2026-12-12T17:02:44+00:00",
+"4385": "2026-12-12T17:47:34+00:00",
 "4386": "2026-12-12T14:11:15+00:00",
 "4387": "2026-12-12T14:11:09+00:00",
 "4388": "2026-12-12T14:11:23+00:00",
@@ -63472,11 +64752,11 @@
 "4651": "2026-12-12T14:11:20+00:00",
 "4657": "2026-12-12T14:11:15+00:00",
 "4658": "2026-12-12T14:11:08+00:00",
-"4661": "2026-12-12T17:02:43+00:00",
+"4661": "2026-12-12T17:52:22+00:00",
 "4662": "2026-12-12T14:11:05+00:00",
 "4664": "2026-12-12T14:11:08+00:00",
 "4665": "2026-12-12T12:51:16+00:00",
-"4666": "2026-12-12T17:02:48+00:00",
+"4666": "2026-12-12T17:52:18+00:00",
 "4667": "2026-12-12T14:11:21+00:00",
 "4668": "2026-12-12T14:11:09+00:00",
 "4671": "2026-12-12T14:11:21+00:00",
@@ -63514,7 +64794,7 @@
 "4736": "2026-12-12T14:11:23+00:00",
 "4743": "2026-12-12T14:11:21+00:00",
 "4746": "2026-12-12T13:39:07+00:00",
-"4751": "2026-12-12T10:25:18+00:00",
+"4751": "2026-12-12T17:52:23+00:00",
 "4752": "2026-12-12T14:11:15+00:00",
 "4754": "2026-12-12T14:11:20+00:00",
 "4755": "2026-12-12T10:25:18+00:00",
@@ -64346,10 +65626,10 @@
 "6745": "2026-12-12T12:51:16+00:00",
 "6748": "2026-12-12T14:11:05+00:00",
 "6750": "2026-12-12T15:03:57+00:00",
-"6752": "2026-12-12T17:03:12+00:00",
+"6752": "2026-12-12T17:52:49+00:00",
 "6753": "2026-12-12T12:51:16+00:00",
 "6754": "2026-12-12T12:51:16+00:00",
-"6758": "2026-12-12T17:02:42+00:00",
+"6758": "2026-12-12T17:53:05+00:00",
 "6762": "2026-12-11T17:24:29+00:00",
 "6763": "2026-12-12T14:13:33+00:00",
 "6768": "2026-12-12T14:11:05+00:00",
@@ -64673,7 +65953,7 @@
 "7443": "2026-12-12T14:11:05+00:00",
 "7444": "2026-12-12T14:11:21+00:00",
 "7446": "2026-12-12T14:11:23+00:00",
-"7453": "2026-12-12T17:02:48+00:00",
+"7453": "2026-12-12T17:52:18+00:00",
 "7456": "2026-12-12T13:39:07+00:00",
 "7458": "2026-12-12T12:51:16+00:00",
 "7459": "2026-12-12T10:25:18+00:00",
@@ -64718,7 +65998,7 @@
 "7537": "2026-12-12T14:11:08+00:00",
 "7538": "2026-12-12T14:12:17+00:00",
 "7539": "2026-12-12T14:11:09+00:00",
-"7550": "2026-12-11T17:24:29+00:00",
+"7550": "2026-12-12T17:51:40+00:00",
 "7551": "2026-12-12T14:13:33+00:00",
 "7552": "2026-12-12T12:51:16+00:00",
 "7554": "2026-12-12T14:11:20+00:00",
@@ -64748,11 +66028,11 @@
 "7608": "2026-12-12T14:13:33+00:00",
 "7609": "2026-12-12T13:39:07+00:00",
 "7610": "2026-12-12T14:11:08+00:00",
-"7611": "2026-12-12T17:02:45+00:00",
+"7611": "2026-12-12T17:52:47+00:00",
 "7613": "2026-12-12T13:39:07+00:00",
 "7614": "2026-12-12T14:11:15+00:00",
 "7615": "2026-12-12T14:11:09+00:00",
-"7616": "2026-12-12T12:51:16+00:00",
+"7616": "2026-12-12T17:51:45+00:00",
 "7619": "2026-12-12T14:11:08+00:00",
 "7621": "2026-12-12T14:11:05+00:00",
 "7625": "2026-12-12T14:11:08+00:00",
@@ -64819,7 +66099,7 @@
 "7775": "2026-12-12T14:11:23+00:00",
 "7776": "2026-12-12T14:11:08+00:00",
 "7779": "2026-12-12T14:12:17+00:00",
-"7780": "2026-12-12T12:51:16+00:00",
+"7780": "2026-12-12T17:52:49+00:00",
 "7781": "2026-12-12T14:11:08+00:00",
 "7782": "2026-12-12T14:11:23+00:00",
 "7791": "2026-12-12T14:11:15+00:00",
@@ -64830,7 +66110,7 @@
 "7800": "2026-12-12T14:11:09+00:00",
 "7803": "2026-12-12T14:11:05+00:00",
 "7805": "2026-12-12T14:11:08+00:00",
-"7806": "2026-12-12T12:51:16+00:00",
+"7806": "2026-12-12T17:52:47+00:00",
 "7807": "2026-12-12T14:11:08+00:00",
 "7808": "2026-12-12T14:11:15+00:00",
 "7809": "2026-12-12T14:13:33+00:00",
@@ -64857,7 +66137,7 @@
 "7840": "2026-12-12T14:13:33+00:00",
 "7841": "2026-12-12T14:11:15+00:00",
 "7844": "2026-12-12T14:13:11+00:00",
-"7846": "2026-12-12T10:25:18+00:00",
+"7846": "2026-12-12T17:50:48+00:00",
 "7847": "2026-12-12T14:11:08+00:00",
 "7849": "2026-12-12T14:11:09+00:00",
 "7850": "2026-12-12T14:13:11+00:00",
@@ -64867,7 +66147,7 @@
 "7860": "2026-12-12T14:11:05+00:00",
 "7863": "2026-12-12T14:11:05+00:00",
 "7864": "2026-12-12T12:51:16+00:00",
-"7867": "2026-12-12T10:25:18+00:00",
+"7867": "2026-12-12T17:50:48+00:00",
 "7868": "2026-12-12T14:13:33+00:00",
 "7871": "2026-12-12T14:11:21+00:00",
 "7872": "2026-12-12T14:11:08+00:00",
@@ -64887,7 +66167,7 @@
 "7898": "2026-12-12T14:11:08+00:00",
 "7901": "2026-12-12T14:13:11+00:00",
 "7902": "2026-12-12T14:11:20+00:00",
-"7906": "2026-12-12T12:51:16+00:00",
+"7906": "2026-12-12T17:52:22+00:00",
 "7908": "2026-12-12T14:11:21+00:00",
 "7911": "2026-12-11T17:24:29+00:00",
 "7912": "2026-12-12T10:25:18+00:00",
@@ -64929,7 +66209,7 @@
 "7980": "2026-12-12T14:11:20+00:00",
 "7981": "2026-12-12T12:51:16+00:00",
 "7983": "2026-12-12T14:11:21+00:00",
-"7984": "2026-12-12T12:51:16+00:00",
+"7984": "2026-12-12T17:52:22+00:00",
 "7985": "2026-12-12T14:11:09+00:00",
 "7986": "2026-12-12T14:11:15+00:00",
 "7987": "2026-12-12T14:13:33+00:00",
@@ -65028,7 +66308,7 @@
 "8150": "2026-12-12T14:11:05+00:00",
 "8151": "2026-12-12T14:11:15+00:00",
 "8152": "2026-12-12T14:13:33+00:00",
-"8153": "2026-12-12T17:02:58+00:00",
+"8153": "2026-12-12T17:52:22+00:00",
 "8154": "2026-12-12T12:51:16+00:00",
 "8157": "2026-12-12T13:39:07+00:00",
 "8158": "2026-12-12T14:12:17+00:00",
@@ -65067,7 +66347,7 @@
 "8275": "2026-12-12T14:11:09+00:00",
 "8276": "2026-12-12T14:52:16+00:00",
 "8281": "2026-12-12T14:11:05+00:00",
-"8282": "2026-12-12T12:51:16+00:00",
+"8282": "2026-12-12T17:52:23+00:00",
 "8285": "2026-12-12T14:11:08+00:00",
 "8291": "2026-12-12T14:11:08+00:00",
 "8439": "2026-12-12T10:25:18+00:00",
@@ -65209,7 +66489,7 @@
 "9376": "2026-12-12T14:13:33+00:00",
 "9385": "2026-12-12T14:13:11+00:00",
 "9401": "2026-12-12T10:25:18+00:00",
-"9404": "2026-12-12T17:02:42+00:00",
+"9404": "2026-12-12T17:51:45+00:00",
 "9405": "2026-12-12T14:11:09+00:00",
 "9408": "2026-12-12T14:11:21+00:00",
 "9409": "2026-12-12T12:51:16+00:00",
@@ -65257,10 +66537,10 @@
 "9563": "2026-12-12T14:11:05+00:00",
 "9564": "2026-12-12T14:11:20+00:00",
 "9565": "2026-12-12T14:11:21+00:00",
-"9601": "2026-12-12T12:51:16+00:00",
+"9601": "2026-12-12T17:47:06+00:00",
 "9602": "2026-12-12T15:11:37+00:00",
 "9603": "2026-12-12T13:39:07+00:00",
-"9605": "2026-12-12T10:25:18+00:00",
+"9605": "2026-12-12T17:51:40+00:00",
 "9610": "2026-12-12T14:11:05+00:00",
 "9612": "2026-12-12T14:11:09+00:00",
 "9616": "2026-12-12T10:25:18+00:00",
@@ -65283,7 +66563,7 @@
 "9672": "2026-12-12T13:39:07+00:00",
 "9679": "2026-12-12T14:12:17+00:00",
 "9682": "2026-12-12T12:51:16+00:00",
-"9684": "2026-12-12T15:05:34+00:00",
+"9684": "2026-12-12T17:47:34+00:00",
 "9685": "2026-12-12T14:12:17+00:00",
 "9686": "2026-12-12T14:11:05+00:00",
 "9687": "2026-12-12T14:11:15+00:00",
@@ -65316,7 +66596,7 @@
 "9757": "2026-12-12T13:39:07+00:00",
 "9759": "2026-12-12T12:51:16+00:00",
 "9760": "2026-12-12T14:13:33+00:00",
-"9766": "2026-12-11T17:24:29+00:00",
+"9766": "2026-12-12T17:52:49+00:00",
 "9767": "2026-12-12T14:11:08+00:00",
 "9768": "2026-12-12T14:12:17+00:00",
 "9769": "2026-12-12T14:11:05+00:00",
@@ -65335,7 +66615,7 @@
 "9827": "2026-12-12T14:11:05+00:00",
 "9828": "2026-12-12T14:11:08+00:00",
 "9830": "2026-12-12T12:51:16+00:00",
-"9831": "2026-12-12T10:25:18+00:00",
+"9831": "2026-12-12T17:51:40+00:00",
 "9832": "2026-12-12T13:39:07+00:00",
 "9835": "2026-12-12T14:11:08+00:00",
 "9837": "2026-12-12T14:11:20+00:00",
@@ -65348,7 +66628,7 @@
 "9854": "2026-12-12T14:11:20+00:00",
 "9856": "2026-12-12T14:11:08+00:00",
 "9857": "2026-12-12T14:11:23+00:00",
-"9861": "2026-12-12T10:25:18+00:00",
+"9861": "2026-12-12T17:52:18+00:00",
 "9867": "2026-12-12T14:11:15+00:00",
 "9869": "2026-12-12T12:51:16+00:00",
 "9876": "2026-12-12T14:13:11+00:00",
@@ -65860,6 +67140,12 @@
 ],
 "3182": [
 "https://www.oisix.co.jp/investors/ir_ibrary/"
+],
+"3191": [
+"https://www.joyfulhonda.co.jp/ja/ir.html",
+"https://www.joyfulhonda.co.jp/ja/ir/investors.html",
+"https://www.joyfulhonda.co.jp/ja/ir/library/result.html",
+"https://www.joyfulhonda.co.jp/ja/ir/news.html"
 ],
 "319A": [
 "https://ngt-g.com/financial-result-presentation/",
@@ -67490,6 +68776,10 @@
 ],
 "7610": [
 "https://www.tay2.co.jp/ir/irlibrary/"
+],
+"7616": [
+"https://www.colowide.co.jp/en_us/ir",
+"https://www.colowide.co.jp/ir"
 ],
 "7637": [
 "https://www.hakudo.co.jp/ir/library/presentation.html"
