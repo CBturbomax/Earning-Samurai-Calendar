@@ -6953,6 +6953,21 @@ def build():
         for G_ in (seg, geo_out):
             if G_.get(k_):
                 G_[k_]["pts"] = [r_ for r_ in G_[k_]["pts"] if r_[0] not in dr_]
+    # 지역 그림의 빈 칸을 공시 원문 숫자로(data/seg_hand_cells.json 의 "geo_cells" — 회원님 12/12 "빵꾸 있는지도 겸사겸사").
+    # 사업부 "cells" 와 같은 꼴: {분기: {지역 이름: 원 단위}}. 없는 분기는 줄을 새로 넣는다.
+    for k_, v_ in (_read_stocks("seg_hand_cells.json").get("stocks") or {}).items():
+        g_ = geo_out.get(k_)
+        if not g_ or not v_.get("geo_cells"):
+            continue
+        for lab_, cells_ in v_["geo_cells"].items():
+            row_ = next((r_ for r_ in g_["pts"] if r_[0] == lab_), None)
+            if row_ is None:
+                row_ = [lab_] + [None] * len(g_["names"])
+                g_["pts"].append(row_)
+                g_["pts"].sort(key=lambda r_: _lab_key(r_[0]))
+            for nm_, val_ in cells_.items():
+                if nm_ in g_["names"]:
+                    row_[g_["names"].index(nm_) + 1] = val_
     # 멈춘 그림은 뺀다(회원님 12/12 "옛 브렉다운은 거추장스럽다"). 회사 최신 분기보다 **두 해(8분기) 넘게** 앞에서 끝난
     # 사업부·지역 그림은 옛 수집 찌꺼기다 — 필립모리스 지역 1Q21·도쿄일렉트론 사업부 4Q22 가 손값(2026 까지)과 나란히 떠 있었다.
     stale_ = [0, 0]
