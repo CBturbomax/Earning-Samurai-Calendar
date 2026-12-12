@@ -24,11 +24,11 @@ import re
 import sys
 import time
 import urllib.request
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import markets
-from scrape_qa_jp import cal_q, qkey
+from scrape_qa_jp import _qname, cal_q, qkey
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "data" / "qa_us.json"
@@ -68,6 +68,11 @@ def targets():
     for r in sorted(rows, key=lambda r: r["date"]):         # 가장 최근 줄의 시총·이름
         if isinstance(r.get("cap"), (int, float)) and r["cap"] > 0:
             cap[r["code"]], name[r["code"]] = r["cap"], r.get("name", "")
+    ends = {}
+    for r in rows:                                          # 나스닥 캘린더의 '2026년 8월 분기' = 그 발표가 다루는 분기 끝 달
+        m = re.match(r"(20\d{2})년\s*(\d{1,2})월", r.get("fy") or "")
+        if m:
+            ends.setdefault(r["code"], []).append((date.fromisoformat(r["date"]), int(m.group(1)), int(m.group(2))))
     out, alias, seen = [], {}, {}
     for code in sorted(cap, key=lambda c: -cap[c]):
         k = "us:" + code
@@ -83,7 +88,22 @@ def targets():
         out.append(code)
         if len(out) >= QA_N:
             break
-    return out, alias, name
+    return out, alias, name, ends
+
+
+def quarter(d, ends):
+    """원문 날짜 → 달력 분기. 나스닥 캘린더에 그 무렵(원문 12일 전 ~ 3일 뒤) 발표 줄이 있으면 그 줄의 분기 끝 달로
+    (끝 − 45일 — financials.md). 발표일 − 90일(`cal_q`)은 발표가 빠른 회사에서 틀린다:
+    오라클 8월 분기(9/9 발표)가 2Q 로, 코스트코 11월 분기(12/11)가 3Q 로 나왔다(12/12 실측) — 둘 다 끝 달 기준이면 3Q·4Q."""
+    best = None
+    for x, y, m in ends or []:
+        if -3 <= (d - x).days <= 12 and (best is None or abs((d - x).days) < abs((d - best[0]).days)):
+            best = (x, y, m)
+    if best:
+        y, m = best[1], best[2]
+        end = date(y + m // 12, m % 12 + 1, 1) - timedelta(days=1)
+        return _qname(end)
+    return cal_q(d)
 
 
 def slug_keys(code):
@@ -102,7 +122,7 @@ def months(today, n):
 
 def main():
     today = date.today()
-    codes, alias, names = targets()
+    codes, alias, names, ends = targets()
     want = {}
     for c in codes:
         for s in slug_keys(c):
@@ -137,7 +157,7 @@ def main():
             if url in seen_urls:
                 continue
             d = date(int(yy), int(mm), int(dd))
-            docs.setdefault(tick, []).append({"q": cal_q(d), "date": d.isoformat(), "url": url, "fq": f"Q{fq} {fy}"})
+            docs.setdefault(tick, []).append({"q": quarter(d, ends.get(tick)), "date": d.isoformat(), "url": url, "fq": f"Q{fq} {fy}"})
             seen_urls.add(url)
             added += 1
         print(f"  사이트맵 {y}/{m:02d}: 원문 {len(found):,}건")

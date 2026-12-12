@@ -15,15 +15,20 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: 🔎 모틀리풀 컨콜 원문(12/12, CB 허락)
+      - name: 🔎 미국 컨콜 — 원문 목록 + GPT 정리 세 곳(12/12)
         continue-on-error: true
+        env:
+          CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
+          AI_ENGINE: codex
+          CODEX_MODEL: gpt-6.3-astra
+          CODEX_EFFORT: medium
         run: |
-          mkdir -p /tmp/out; cd /tmp/out
-          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
-          g(){ curl -sS -L -m 30 -A "$UA" -o "$1" -w "$1 %{http_code} %{size_download} %{url_effective}\n" "$2" >> probe.txt 2>&1 || echo "$1 FAIL" >> probe.txt; }
-          g aapl.html https://www.fool.com/earnings/call-transcripts/2026/11/02/apple-aapl-q4-2026-earnings-call-transcript/
-          g nvda.html https://www.fool.com/earnings/call-transcripts/2026/11/18/nvidia-nvda-q3-2027-earnings-call-transcript/
-          cd $GITHUB_WORKSPACE && QA_MONTHS=4 python scrape_qa_us.py > /tmp/out/scan.log 2>&1; cp data/qa_us.json /tmp/out/ || true
+          mkdir -p /tmp/out
+          QA_MONTHS=4 python scrape_qa_us.py > /tmp/out/scan.log 2>&1; cp data/qa_us.json /tmp/out/ || true
+          mkdir -p ~/.codex && printf '%s' "$CODEX_AUTH_JSON" > ~/.codex/auth.json && chmod 600 ~/.codex/auth.json
+          npm install -g @openai/codex >/dev/null 2>&1; codex --version > /tmp/out/ai.log 2>&1
+          W=$PWD; (cd /tmp && timeout 1500 python "$W/ai_qa_us.py" NVDA AAPL MSFT) >> /tmp/out/ai.log 2>&1
+          mkdir -p /tmp/out/qa && cp data/qa/us_*.json /tmp/out/qa/ 2>/dev/null || true
       - name: 결과를 probe-out 가지에
         if: always()
         run: |
