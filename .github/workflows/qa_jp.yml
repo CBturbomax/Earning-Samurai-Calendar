@@ -9,9 +9,9 @@ on:
   workflow_dispatch:
     inputs:
       back:
-        description: '회사마다 최신 몇 분기까지 정리할까 (백필은 4)'
+        description: '회사마다 최신 몇 분기까지 정리할까 (12/12 회원님 "다 메워" — 기본 4, 이미 정리한 분기는 장부가 건너뛴다)'
         required: false
-        default: '1'
+        default: '4'
       only:
         description: '이 회사들만 다시 정리 (예: 4732 7203) — 비우면 새 것만'
         required: false
@@ -80,7 +80,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 30
         env:
-          QA_BACK: ${{ github.event.inputs.back || '1' }}
+          QA_BACK: ${{ github.event.inputs.back || '4' }}
           QA_AI_SECS: '1560'
           ONLY: ${{ github.event.inputs.only }}
         run: |
@@ -97,4 +97,4 @@ jobs:
         if: always() && steps.ai.outputs.more == '1'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run qa_jp.yml --repo "${{ github.repository }}" --ref main -f skip_scan=1 -f back="${{ github.event.inputs.back || '1' }}" || true
+        run: gh workflow run qa_jp.yml --repo "${{ github.repository }}" --ref main -f skip_scan=1 -f back="${{ github.event.inputs.back || '4' }}" || true
