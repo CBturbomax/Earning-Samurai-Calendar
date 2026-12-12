@@ -36,7 +36,7 @@ HERE = Path(__file__).resolve().parent
 SRC = HERE / "data" / "qa_jp.json"
 DIR = HERE / "data" / "qa"
 LEDGER = HERE / "data" / "qa_ai_jp.json"
-VER = 7                       # 올리면 정리를 통째로 다시 한다
+VER = 8                       # 올리면 정리를 통째로 다시 한다
 SECS = int(os.environ.get("QA_AI_SECS", "1500"))
 MAX_CALLS = int(os.environ.get("QA_AI_MAX", "60"))
 WORKERS = int(os.environ.get("QA_AI_WORKERS", "6"))
@@ -209,34 +209,46 @@ def prior_text(events, q):
 
 
 PRES_CHARS = 16000
-PRES_RE = re.compile(r"決算説明|説明会資料|説明資料|プレゼンテーション|Presentation", re.I)
+PRES_RE = re.compile(r"決算説明|説明会資料|説明資料|プレゼンテーション|Presentation|補足資料|補足説明|決算補足", re.I)
 _TD = {}
 
 
-def pres_text(code, day):
-    """질의응답 날짜 앞뒤의 TDnet 결산설명 자료(슬라이드) 글 — 질의응답에 안 나온 발표 내용도 핵심에 넣으려고(12/12 회원님
-    "코스트코는 뷰티·AI 얘기도 했는데 Q&A 에 없다고 빠졌다"). 못 찾으면 ''."""
+def pres_text(code, q, day=""):
+    """그 분기 TDnet 결산설명 자료(슬라이드·보충자료) 글 — 질의응답에 안 나온 발표 내용도 핵심에 넣으려고(12/12 회원님
+    "코스트코는 뷰티·AI 얘기도 했는데 Q&A 에 없다고 빠졌다"). 제목의 결산기(2027年3月期 第2四半期)로 분기를 맞춘다 —
+    질의응답 자료는 날짜가 비어 있는 일이 많다(ZOZO·協和キリン). TDnet 에 안 올리는 회사(信越 등)는 ''."""
     import scrape_qa_jp as S
     try:
         if code not in _TD:
             raw = S.mi.get_bytes(f"https://webapi.yanoshin.jp/webapi/tdnet/list/{code}.json?limit=300", timeout=30)
             _TD[code] = (json.loads(raw.decode("utf-8", "replace")) if raw else {}).get("items") or []
-        d0 = date.fromisoformat(day[:10])
     except Exception:                                       # noqa: BLE001
-        _TD.setdefault(code, [])
-        return ""
+        _TD[code] = []
+    try:
+        d0 = date.fromisoformat(day[:10]) if day else None
+    except ValueError:
+        d0 = None
     best = None
     for it in _TD[code]:
         it = it.get("Tdnet", it)
         du, ti, pd_ = it.get("document_url") or "", it.get("title") or "", (it.get("pubdate") or "")[:10]
-        if not du.lower().endswith(".pdf") or not PRES_RE.search(ti) or re.search(r"質疑|Q\s*&\s*A|動画|書き起こし", ti):
+        if not du.lower().endswith(".pdf") or not PRES_RE.search(ti) or re.search(r"質疑|Q\s*&\s*A|動画|書き起こし|訂正", ti):
             continue
-        try:
-            gap = (d0 - date.fromisoformat(pd_)).days
-        except ValueError:
+        rank = 0 if re.search(r"説明|プレゼン|Presentation", ti, re.I) else 1      # 슬라이드가 숫자표(補足)보다 먼저
+        if period_q(ti, FYM.get(code, 3)) == q:
+            k = (0, rank)
+        elif d0:
+            try:
+                gap = (d0 - date.fromisoformat(pd_)).days
+            except ValueError:
+                continue
+            if not -3 <= gap <= 45:
+                continue
+            k = (1, rank, abs(gap))
+        else:
             continue
-        if -3 <= gap <= 45 and (best is None or abs(gap) < best[0]):
-            best = (abs(gap), du.rsplit("/", 1)[-1])
+        if best is None or k < best[0]:
+            best = (k, du.rsplit("/", 1)[-1])
     if not best:
         return ""
     try:
@@ -331,7 +343,7 @@ def main():
             except (OSError, ValueError):
                 cur = {"code": code, "events": []}
             cnt["calls"] += 1
-        pres = pres_text(code, max(d.get("date") or "" for d in ds))
+        pres = pres_text(code, q, max(d.get("date") or "" for d in ds))
         prompt = PROMPT.format(name=names.get(code, code), code=code, q=q, prior=prior_text(cur["events"], q), pres=pres or "(없음)", text=text)
         try:
             ans = ai_seg.claude(prompt)
