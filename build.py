@@ -6971,7 +6971,9 @@ def build():
         # 못 받아서가 아니라 아직 공시가 없어서다. 둘을 같은 말로 적으면
         # "홍콩은 왜 내일부터 수집을 안 하나"로 읽힌다(실제로 그렇게 읽혔다).
         "pastOnly": [m for m in MARKET_ORDER if MARKETS[m].get("past_only")],
-        "markets": mkt_meta,
+        # 칩 숫자 = 기업 수(회원님 12/12 — 발표 건수는 알 필요 없다)
+        "markets": [dict(mm, count=len({r[1] for r in packed if r[9] == mm["id"]})) for mm in mkt_meta],
+        "nCos": len({(r[9], r[1]) for r in packed}),
         "weeks": weeks,
         "defaultWeek": default_week,
         "today": today,
@@ -7064,7 +7066,9 @@ def build():
     now_utc = datetime.now(timezone.utc)
     stamp = (now_utc + timedelta(hours=9)).strftime("%Y-%m-%d %H:%M KST")
     build_ver = now_utc.strftime("%Y%m%d%H%M%S")
-    parts = " · ".join(f'{flag_html(m)} {MARKETS[m]["ko"]} <b>{len(data[m]["rows"]):,}</b>'
+    # 시장별 숫자도 화면에 실린 발표 수(packed)로 — 예전엔 제외 규칙 전 원자료 수라 합계와 안 맞았다(회원님 12/12)
+    n_mkt = Counter(r[9] for r in packed)
+    parts = " · ".join(f'{flag_html(m)} {MARKETS[m]["ko"]} <b>{n_mkt.get(m, 0):,}</b>'
                        for m in have)
     head = (f'{parts} · 합계 <b>{len(packed):,}건</b> · '
             f'수집 <b>{all_ok[0]} ~ {all_ok[-1]}</b> · 갱신 {stamp}'
@@ -8169,7 +8173,6 @@ body.ph .md .ms { font-size:15px; }
 <body>
 <div class="wrap">
 
-<div class="topline">__HEAD__</div>
 <div class="hero">
 <aside class="feed" aria-label="방금 실적을 발표한 회사">
   <div class="fdhead"><span class="fddot" aria-hidden="true"></span>방금 발표
@@ -11345,7 +11348,7 @@ function refresh() {
 }
 function renderTabs() {
   const all = picked.size === LIVE.length;
-  const tabs = [{ id: '', ko: '전체', n: ROWS.length, has: true, on: all }]
+  const tabs = [{ id: '', ko: '전체', n: D.nCos, has: true, on: all }]
     .concat(MKTS.map(m => ({ id: m.id, ko: m.ko, n: m.count,
                              has: m.has, on: !all && picked.has(m.id) })));
   document.getElementById('mtabs').innerHTML = tabs.map(t =>
@@ -11355,7 +11358,7 @@ function renderTabs() {
             (picked.has(t.id) ? ' checked' : '') + (t.has ? '' : ' disabled') +
             ' title="여러 시장을 같이 보려면 체크하세요">' : '') +
     (t.id ? FL(t.id) : '<span class="gl">🌐</span>') + esc(t.ko) +
-    '<span class="n">' + (t.has ? t.n.toLocaleString() + '건' : '미수집') + '</span></div>'
+    '<span class="n">' + (t.has ? t.n.toLocaleString() + '개' : '미수집') + '</span></div>'
   ).join('');
 
   // 캘린더 옆에도 같은 것을 둔다. 같은 data-mchk 를 쓰므로 어느 쪽을 눌러도 같다.
