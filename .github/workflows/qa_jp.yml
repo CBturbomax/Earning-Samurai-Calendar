@@ -69,6 +69,21 @@ jobs:
           python-version: '3.12'
       - name: poppler
         run: command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils) || true
+      - name: Codex CLI
+        if: env.CODEX_AUTH_JSON != ''
+        run: |
+          mkdir -p ~/.codex && bash "$GITHUB_WORKSPACE/.github/scripts/codex_auth.sh" > ~/.codex/auth.json && chmod 600 ~/.codex/auth.json
+          npm install -g @openai/codex >/dev/null 2>&1 && codex --version
+          # Codex 가 막히면 Claude 로 넘어간다 — 그때 일꾼 셋이 동시에 설치하다 'Text file busy' 로 넘어졌다(12/11). 미리 깔아 둔다.
+          [ -n "$TOK1$TOK2" ] && npm install -g @anthropic-ai/claude-code >/dev/null 2>&1 || true
+      - name: 🕵️ 못 찾은 회사는 에이전트가 IR 주소 찾기
+        if: env.CODEX_AUTH_JSON != '' && github.event.inputs.skip_scan != '1'
+        continue-on-error: true
+        timeout-minutes: 18
+        run: |
+          set -o pipefail
+          W=$PWD; (cd /tmp && PYTHONPATH="$W" python "$W/ai_qa_seed_jp.py") | tee seed.log
+          { echo '### IR 주소 찾기(에이전트)'; echo '```'; tail -20 seed.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: 🔎 IR 에서 질의응답 자료 찾기
         if: github.event.inputs.skip_scan != '1'
         continue-on-error: true
@@ -79,13 +94,6 @@ jobs:
           set -o pipefail
           python scrape_qa_jp.py | tee scan.log
           { echo '### 질의응답 자료 찾기'; echo '```'; tail -25 scan.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-      - name: Codex CLI
-        if: env.CODEX_AUTH_JSON != ''
-        run: |
-          mkdir -p ~/.codex && bash "$GITHUB_WORKSPACE/.github/scripts/codex_auth.sh" > ~/.codex/auth.json && chmod 600 ~/.codex/auth.json
-          npm install -g @openai/codex >/dev/null 2>&1 && codex --version
-          # Codex 가 막히면 Claude 로 넘어간다 — 그때 일꾼 셋이 동시에 설치하다 'Text file busy' 로 넘어졌다(12/11). 미리 깔아 둔다.
-          [ -n "$TOK1$TOK2" ] && npm install -g @anthropic-ai/claude-code >/dev/null 2>&1 || true
       - name: 🤖 한글로 정리
         id: ai
         if: env.CODEX_AUTH_JSON != ''
@@ -109,6 +117,7 @@ jobs:
           path: |
             data/qa_jp.json
             data/qa_ai_jp.json
+            data/qa_jp_seed.json
             data/qa/jp_*.json
             more
           retention-days: 1
@@ -142,7 +151,7 @@ jobs:
       - name: 저장소에 반영
         run: |
           bash .github/scripts/save_owned.sh "일본 질의응답 $(date -u +%F' '%H:%M) [skip ci]" \
-            data/qa_jp.json data/qa_ai_jp.json data/qa/jp_*.json
+            data/qa_jp.json data/qa_ai_jp.json data/qa_jp_seed.json data/qa/jp_*.json
       - name: 다음 실행(남은 회사가 있으면 이어달리기)
         if: steps.merge.outputs.more == '1'
         env:
