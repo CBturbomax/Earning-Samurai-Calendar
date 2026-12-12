@@ -431,11 +431,15 @@ def fetch_one(k, old, names):
     u = page(market, code, "forecast")
     txt = get(u) if u else None
     time.sleep(PAUSE)
+    if not txt and market == "us" and "." in code:     # 종류주(BRK.B·HEI.A) — 주소가 점 그대로인 경우가 있다
+        u = u.replace(code.lower().replace(".", "-"), code.lower())
+        txt = get(u)
+        time.sleep(PAUSE)
     f = parse_forecast(txt) if txt else None
     if not (f and f["years"]):
         return dict(o, ts=rec["ts"]) if o.get("years") else dict(rec, none=1)
     rec.update(f)
-    s = get(page(market, code, "statistics"))
+    s = get(u.replace("/forecast/", "/statistics/"))
     time.sleep(PAUSE)
     if s:
         rec.update(parse_stats(s))
