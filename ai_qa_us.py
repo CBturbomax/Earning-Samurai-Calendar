@@ -166,7 +166,7 @@ CPNG SHOP DKNG PYPL XYZ HOOD Z ZG CVNA YELP TRIP EXPE BKNG LYFT GRAB NU SPOT NFL
 WB FUTU SOFI AFRM CART TOST BMBL IAC GDDY WIX SONY CLX""".split())
 B2B = ("Business Services", "Professional Services", "Containers/Packaging", "Industrial Machinery", "Paints/Coatings",
        "Specialty Chemicals", "Miscellaneous manufactur", "Air Freight", "Farming", "Advertising", "Electrical Products",
-       "Trucking", "Office Equipment", "Building Products", "Metal Fabrications", "Industrial Specialties", "Engineering")
+       "Trucking", "Marine", "Transportation", "Oil", "Rental", "Office Equipment", "Building Products", "Metal Fabrications", "Industrial Specialties", "Engineering")
 MIN_CAP = 3.5                     # 십억 달러 — 5조 원쯤
 
 
