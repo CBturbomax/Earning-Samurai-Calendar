@@ -145,6 +145,20 @@ def load(path, code):
     return cur
 
 
+
+def _cap(code, _c={}):
+    """시총(달러 bn) — 정리 차례용. 모르면 0."""
+    if not _c:
+        try:
+            rows = json.loads((Path(__file__).resolve().parent / "data" / "earnings_us.json").read_text(encoding="utf-8"))["rows"]
+            for r in sorted(rows, key=lambda r: r["date"]):        # 미국 시총은 일정 줄에 있다(scrape_qa_us.targets 와 같게)
+                if isinstance(r.get("cap"), (int, float)) and r["cap"] > 0:
+                    _c["us:" + r["code"]] = r["cap"]
+        except (OSError, ValueError):
+            _c["_"] = 0
+    v = _c.get("us:" + code)
+    return v if isinstance(v, (int, float)) else 0
+
 def main():
     only = [a for a in sys.argv[1:] if re.fullmatch(r"[A-Z][A-Z0-9.\-]{0,6}", a)]
     if not shutil.which("codex") and ai_seg.ENGINE == "codex":
@@ -173,7 +187,7 @@ def main():
     jobs = {}
     for it in todo:
         jobs.setdefault(it[1], []).append(it)
-    jobs = sorted((sorted(v, key=lambda x: x[0], reverse=True) for v in jobs.values()), key=lambda v: (v[-1][0], v[-1][1]))
+    jobs = sorted((sorted(v, key=lambda x: x[0], reverse=True) for v in jobs.values()), key=lambda v: (v[-1][0], -_cap(v[-1][1]), v[-1][1]))   # 같은 분기면 시총 큰 회사부터(12/12 — 전체로 넓혀서)
     print(f"미국 컨콜 정리 대상 {len(todo)}건 · {len(jobs)}곳 · 엔진 {ai_seg.ENGINE} {os.environ.get('CODEX_MODEL', '')}")
     if todo:
         try:

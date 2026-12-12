@@ -38,7 +38,7 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE / "data" / "qa_jp.json"
 MON_IR = HERE / "data" / "monthly_ir_jp.json"
 VER = 1
-QA_N = int(os.environ.get("QA_N", "200"))
+QA_N = int(os.environ.get("QA_N", "100000"))   # 12/12 회원님 "시총 작은 회사까지 다" — 전체(시총 큰 순으로 차례가 온다)
 SECS = int(os.environ.get("QA_SECS", "1500"))
 MAX_PAGES = int(os.environ.get("QA_PAGES", "28"))      # 한 회사에서 보는 페이지 수 상한
 MISS_DAYS = int(os.environ.get("QA_MISS_DAYS", "10"))
@@ -455,7 +455,13 @@ def main():
 
     todo = [c for c in codes if due(c)]
     # 홈페이지는 먼저 하나씩 — 야후를 여럿이 동시에 두드리면 HTTPError 로 튕긴다(12/11 떠보기: 18곳 중 3곳)
-    for code in todo:
+    for code in list(todo):
+        # 전체로 넓힌 뒤(12/12 회원님 "시총 작은 회사까지 다") 홈페이지 찾기만으로 한 번이 끝나지 않게 — 시간의 35% 를 넘기면 멈추고,
+        # 홈페이지를 아직 모르는 회사는 이번엔 건너뛴다('홈페이지 모름'으로 적으면 열흘 동안 안 본다). 다음 실행이 이어서 찾는다.
+        if time.time() - t0 > SECS * 0.35:
+            todo = [c for c in todo if rec["homes"].get(c) or mon.get(c)]
+            print(f"  홈페이지 찾기 시간 끝 — 이번엔 홈페이지 아는 {len(todo)}곳만")
+            break
         if not (rec["homes"].get(code) or mon.get(code)):
             for _ in range(2):
                 if mi.profile_home(code, rec, today):

@@ -33,7 +33,7 @@ from scrape_qa_jp import _qname, cal_q, qkey
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "data" / "qa_us.json"
 VER = 1
-QA_N = int(os.environ.get("QA_N", "200"))
+QA_N = int(os.environ.get("QA_N", "100000"))   # 12/12 회원님 "시총 작은 회사까지 다" — 전체(정리는 시총 큰 순)
 MONTHS = int(os.environ.get("QA_MONTHS", "2"))
 KEEP_Q = 5                                   # 회사마다 최신 몇 분기까지 적어 두나
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"

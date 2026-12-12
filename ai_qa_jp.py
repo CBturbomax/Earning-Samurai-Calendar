@@ -259,6 +259,18 @@ def pres_text(code, q, day=""):
     return re.sub(r"\n\s*\n+", "\n", t).strip()[:PRES_CHARS]
 
 
+
+def _cap(code, _c={}):
+    """시총(달러 bn) — 정리 차례용. 모르면 0."""
+    if not _c:
+        try:
+            d = json.loads((Path(__file__).resolve().parent / "data" / "caps.json").read_text(encoding="utf-8"))
+            _c.update(d.get("caps", d))
+        except (OSError, ValueError):
+            _c["_"] = 0
+    v = _c.get("jp:" + code)
+    return v if isinstance(v, (int, float)) else 0
+
 def main():
     only = [a for a in sys.argv[1:] if re.fullmatch(r"[0-9A-Z]{4}", a)]
     if ai_seg.ENGINE == "codex":
@@ -305,7 +317,7 @@ def main():
     jobs = {}
     for it in todo:
         jobs.setdefault(it[1], []).append(it)
-    jobs = sorted((sorted(v, reverse=True) for v in jobs.values()), key=lambda v: (v[-1][0], v[-1][1]))
+    jobs = sorted((sorted(v, reverse=True) for v in jobs.values()), key=lambda v: (v[-1][0], -_cap(v[-1][1]), v[-1][1]))   # 같은 분기면 시총 큰 회사부터(12/12 — 전체로 넓혀서)
     print(f"질의응답 정리 대상 {len(todo)}건 · {len(jobs)}곳")
     if todo:
         # 엔진을 일꾼 셋이 동시에 바꾸면 한 번 실패에 엔진 셋이 다 '써 봤다'로 찍혀 멈춘다(12/11 떠보기). 먼저 혼자 한 번 묻는다.
