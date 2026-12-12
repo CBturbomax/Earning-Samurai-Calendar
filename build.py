@@ -6404,6 +6404,23 @@ def ann_kr(ann, packed):
     return ann
 
 
+def ann_siblings(ann, packed):
+    """종류주(HEI.A·PBR.A·LEN.B)는 소스에 표가 없다 — 같은 회사의 다른 주식(HEI·PBR·LEN) 표를 같이 쓴다(회원님 12/12 "컨센 빈칸 다 채워").
+    회사 숫자(매출·이익·시총)는 같은 회사라 그대로다. 형제가 둘 다 없으면(버크셔 A·B) 비워 둔다."""
+    keys = {r[9] + ":" + r[1] for r in packed if r[9] == "us"}
+    n = 0
+    for k in keys:
+        if k in ann or "." not in k:
+            continue
+        base = k.split(".")[0]
+        sib = next((x for x in [base] + sorted(x for x in ann if x.split(".")[0] == base) if x in ann), None)
+        if sib:
+            ann[k] = dict(ann[sib], sib=sib.split(":")[1])
+            n += 1
+    print(f"  연간 표: 종류주에 형제 주식 표를 붙임 {n:,}곳")
+    return ann
+
+
 def ann_fallback(ann, packed, fcst):
     """연간 표 소스(stockanalysis)에 없는 일본 종목 — 우리가 가진 것으로 표를 세운다.
 
@@ -7075,7 +7092,7 @@ def build():
         # 화면에서 안 쓰므로 빼고, 자료 파일에는 그대로 남겨 둔다.
         # 상세창 연간 표. 위의 "fcst"(회사 통기 예상)와 이름이 겹쳐 그걸 덮어쓰고
         # 있었다 — 따로 "ann" 으로 싣는다.
-        "ann": ann_kr(ann_fallback(pack_fcst(packed + nodate), packed + nodate, fcst), packed + nodate),
+        "ann": ann_siblings(ann_kr(ann_fallback(pack_fcst(packed + nodate), packed + nodate, fcst), packed + nodate), packed + nodate),
         # 실적 8-K 가 잡힌 미국 종목 — 나스닥 EPS 를 기다리지 않고 ✓ 를 단다.
         "live": {s: [v["date"], v.get("url", "")] for s, v in LIVE.items() if v.get("acc")},
         # 실시간 서버(Railway) 주소 — realtime/URL. 있으면 화면이 거기서 새 실적을 직접 받는다.
