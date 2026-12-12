@@ -30,6 +30,7 @@ OUT = HERE / "data" / "qa_jp_seed.json"
 SECS = int(os.environ.get("QA_SEED_SECS", "900"))
 WORKERS = int(os.environ.get("QA_SEED_WORKERS", "8"))
 RETRY_DAYS = 7
+PV = "2"                     # 묻는 글을 바꾸면 올린다 — 옛 글로 못 찾은 회사를 다시 묻는다
 
 PROMPT = """너는 웹 조사 도우미다. 일본 상장사 「{name}」(증권코드 {code}, 홈페이지 {home})의 **결산설명회 질의응답 자료**를 찾아라.
 
@@ -43,9 +44,13 @@ PROMPT = """너는 웹 조사 도우미다. 일본 상장사 「{name}」(증권
 - 웹 검색(예: "{name} 決算説明会 質疑応答", "site:도메인 質疑応答")으로 찾는다.
 - 검색 결과에서 확인한 주소만 적는다. 짐작한 주소 금지(받아 보고 없으면 버려진다).
 
+질의응답이 정말 없으면 그 대신
+- 같은 기간의 결산설명회 자료(決算説明資料・決算説明会資料・プレゼンテーション資料, 발표 원고·スクリプト 가 있으면 그것) PDF 주소를 분기마다 하나씩 "pres" 에 적는다.
+- 결산설명회 전문을 옮긴 書き起こし(예: finance.logmi.jp 기사)가 있으면 그것은 "qa" 에 적는다.
+
 답은 JSON 하나만(다른 글 없이):
-{{"pages": ["IR 페이지 주소"], "qa": [{{"url": "자료 주소", "label": "자료 제목 원문", "date": "YYYY-MM-DD 또는 빈 글자"}}]}}
-못 찾았으면 {{"pages": [], "qa": []}}.
+{{"pages": ["IR 페이지 주소"], "qa": [{{"url": "자료 주소", "label": "자료 제목 원문", "date": "YYYY-MM-DD 또는 빈 글자"}}], "pres": [{{"url": "...", "label": "...", "date": "..."}}]}}
+못 찾았으면 {{"pages": [], "qa": [], "pres": []}}.
 """
 
 
@@ -74,7 +79,7 @@ def agent(prompt):
     return ans, out[-300:]
 
 
-def verified(u):
+def verified(u, pdf_only=False):
     """주소를 직접 받아 본다 — PDF 이거나 질의응답 표지가 있는 HTML 이어야 한다."""
     if not re.match(r"https?://", u or ""):
         return False
@@ -86,6 +91,8 @@ def verified(u):
         return False
     if raw[:5] == b"%PDF-":
         return True
+    if pdf_only:
+        return False
     t = raw[:400000].decode("utf-8", "ignore")
     return bool(re.search(r"質疑|Ｑ\s*＆\s*Ａ|Q\s*&(?:amp;)?\s*A|質問|一問一答", t))
 
@@ -105,10 +112,10 @@ def main():
     else:
         todo = []
         for c in codes:
-            if not S.in_shard(c) or (S.B2C_ONLY and c not in S.B2C) or rec["docs"].get(c) or c in db["seed"]:
+            if not S.in_shard(c) or (S.B2C_ONLY and c not in S.B2C) or rec["docs"].get(c) or (db["seed"].get(c) or {}).get("qa"):
                 continue
-            t = db["tried"].get(c)
-            if t and (date.today() - date.fromisoformat(t)).days < RETRY_DAYS:
+            t = db["tried"].get(c) or ""
+            if t.endswith("|" + PV) and (date.today() - date.fromisoformat(t[:10])).days < RETRY_DAYS:
                 continue
             todo.append(c)
     print(f"IR 주소 찾기(에이전트): {len(todo)}곳")
@@ -126,14 +133,15 @@ def main():
             j = {}
         qa = [x for x in (j.get("qa") or [])[:12] if isinstance(x, dict) and verified(x.get("url"))]
         pages = [p for p in (j.get("pages") or [])[:4] if isinstance(p, str) and re.match(r"https?://", p)]
+        pres = [x for x in (j.get("pres") or [])[:6] if isinstance(x, dict) and verified(x.get("url"), pdf_only=True)]
         with lock:
             cnt["n"] += 1
-            db["tried"][c] = date.today().isoformat()
-            if qa or pages:
-                db["seed"][c] = {"pages": pages, "qa": [{"url": x["url"], "label": str(x.get("label") or "")[:120],
-                                                        "date": str(x.get("date") or "")[:10]} for x in qa]}
+            db["tried"][c] = date.today().isoformat() + "|" + PV
+            row = lambda x: {"url": x["url"], "label": str(x.get("label") or "")[:120], "date": str(x.get("date") or "")[:10]}
+            if qa or pages or pres:
+                db["seed"][c] = {"pages": pages, "qa": [row(x) for x in qa], "pres": [row(x) for x in pres]}
                 cnt["ok"] += 1
-        print(f"  {c} {names.get(c, '')[:12]}: 자료 {len(qa)} · 페이지 {len(pages)}" + ("" if (qa or pages or ans) else f" ({tail[-120:]!r})"))
+        print(f"  {c} {names.get(c, '')[:12]}: 자료 {len(qa)} · 설명자료 {len(pres)} · 페이지 {len(pages)}" + ("" if (qa or pages or pres or ans) else f" ({tail[-120:]!r})"))
         if only:
             print(ans[:1500])
 

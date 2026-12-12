@@ -44,6 +44,11 @@ QA_N = int(os.environ.get("QA_N", "100000"))   # 12/12 회원님 "시총 작은 
 SHARD = os.environ.get("QA_SHARD", "")             # "3/12" — 열둘이 나눠 돈다(12/12 회원님 "에이전트 스웜으로 개빠르게")
 
 
+def _sh(x):
+    import hashlib
+    return hashlib.sha1(json.dumps(x, sort_keys=True).encode()).hexdigest()[:10]
+
+
 def in_shard(code):
     """이 일꾼 몫인가. 회사 코드로 나눠서 여러 일꾼이 같은 회사를 겹쳐 보지 않는다."""
     if not SHARD:
@@ -517,7 +522,7 @@ def main():
     def due(code):
         if only:
             return True
-        if code in seed and not rec["docs"].get(code):
+        if code in seed and not any(not d.get("pres") for d in rec["docs"].get(code) or []) and rec.get("seed_done", {}).get(code) != _sh(seed[code]):
             return True
         m = rec["miss"].get(code)
         if m and (today - date.fromisoformat(m[:10])).days < MISS_DAYS:
@@ -549,7 +554,7 @@ def main():
         start = list(sd.get("pages") or []) + (list(rec["sites"].get(code) or []) or starts(home))
         docs, hosts, n = crawl(code, home, start, fm, log=lg)
         have = {d["url"] for d in docs}
-        for x in sd.get("qa") or []:
+        for x in (sd.get("qa") or []) + [dict(y, pres=True) for y in sd.get("pres") or []]:
             u = x.get("url") or ""
             if not u or u in have:
                 continue
@@ -560,7 +565,8 @@ def main():
             except ValueError:
                 dd = ""
             docs.append({"url": u, "label": (x.get("label") or "")[:120], "date": dd, "q": period_q(x.get("label") or "", fm),
-                         "kind": "pdf" if urllib.parse.urlparse(u).path.lower().endswith(".pdf") else "html"})
+                         "kind": "pdf" if urllib.parse.urlparse(u).path.lower().endswith(".pdf") else "html",
+                         **({"pres": True} if x.get("pres") else {})})
         if not docs and rec["sites"].get(code):            # 적어 둔 페이지에서 안 나오면 홈부터 다시
             docs, hosts, n2 = crawl(code, home, starts(home), fm, log=lg)
             n += n2
@@ -594,6 +600,8 @@ def main():
                 rec["homes"][code] = home
             rec["seen"][code] = now.isoformat(timespec="seconds")
             rec.setdefault("pres_seen", {})[code] = today.isoformat()
+            if code in seed:
+                rec.setdefault("seed_done", {})[code] = _sh(seed[code])      # 같은 seed 로는 다시 안 돈다
             if why or not docs:
                 rec["miss"][code] = today.isoformat() + " " + (why or f"못 찾음({n}쪽)")
                 print(f"  {code} {names.get(code, '')[:14]}: {why or '질의응답 못 찾음'} ({n}쪽)")
