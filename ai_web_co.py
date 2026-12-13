@@ -15,6 +15,8 @@ import json
 import os
 import re
 import subprocess
+
+import ai_seg
 import sys
 import tempfile
 import threading
@@ -81,8 +83,7 @@ def ask(prompt):
            "--strict-mcp-config", "--disable-slash-commands"]
     if os.environ.get("AI_MODEL"):
         cmd += ["--model", os.environ["AI_MODEL"]]
-    r = subprocess.run(cmd, input=prompt, cwd=tempfile.gettempdir(), capture_output=True, text=True,
-                       timeout=int(os.environ.get("WEBCO_TIMEOUT", "1200")))
+    r = ai_seg.run_guarded(cmd, input=prompt, cwd=tempfile.gettempdir(), timeout=int(os.environ.get("WEBCO_TIMEOUT", "1200")))
     try:
         j = json.loads(r.stdout)
     except ValueError:

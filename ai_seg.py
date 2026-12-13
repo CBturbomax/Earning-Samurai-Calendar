@@ -93,6 +93,15 @@ def codex(prompt):
 
 
 _TRIED = set()
+# 1번 계정이 한도 근접이면 모든 수집이 2번으로 시작한다(12/13 회원님 "그 사이 2번으로, 풀리면 다시 1번").
+# 저장소 맨 위 claude_acct.txt 가 '2' 면 2번 토큰으로 바꾸고 1번은 다시 쓰지 않는다. 풀렸는지는 claude_acct.yml 이 1번에 한 번 물어 보고 '1' 로 되돌린다.
+try:
+    _ACCT = (Path(__file__).resolve().parent / "claude_acct.txt").read_text().strip()
+except OSError:
+    _ACCT = "1"
+if (os.environ.get("CLAUDE_ACCT") or _ACCT) == "2" and os.environ.get("TOK2"):
+    os.environ["CLAUDE_CODE_OAUTH_TOKEN"] = os.environ["TOK2"]
+    _TRIED.add("claude1")
 
 
 def _cur_engine():
@@ -183,7 +192,12 @@ def _guard(line, who0):
 
 def _guard_switch(who, st, info):
     if True:
-        msg = f"⚠️ {who} 한도 근접({st or 'overage'} · {info.get('rateLimitType') or ''}) — 자동 충전 전에 다음 계정으로"
+        ra = info.get("resetsAt")
+        try:
+            ra = time.strftime(" · 풀림 %m/%d %H:%MZ", time.gmtime(int(ra))) if ra else ""
+        except (TypeError, ValueError):
+            ra = ""
+        msg = f"⚠️ {who} 한도 근접({st or 'overage'} · {info.get('rateLimitType') or ''}{ra}) — 자동 충전 전에 다음 계정으로"
         print("  " + msg, flush=True)
         try:
             Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a").write(msg + "\n")
@@ -225,6 +239,32 @@ def claude_cli(args, timeout):
     USED["out"] += u.get("output_tokens") or 0
     USED["n"] += 1
     return j.get("result") or ""
+
+
+def run_guarded(cmd, input=None, cwd=None, timeout=600):
+    """`claude -p ... --output-format json` 을 그대로 받아 한도 감시(_guard)를 붙여 돌린다(12/13 회원님 "다른 스크립트에도").
+    돌려주는 모양은 subprocess.run 과 같다 — stdout 은 json 출력과 같은 마지막 result 한 줄이라 json.loads(r.stdout) 가 그대로 된다."""
+    cmd = list(cmd)
+    if "--output-format" in cmd:
+        i = cmd.index("--output-format")
+        cmd[i + 1] = "stream-json"
+    else:
+        cmd += ["--output-format", "stream-json"]
+    if "--verbose" not in cmd:
+        cmd.append("--verbose")
+    who0 = _cur_engine()
+    r = subprocess.run(cmd, input=input, cwd=cwd or tempfile.gettempdir(), capture_output=True, text=True, timeout=timeout)
+    res = ""
+    for line in (r.stdout or "").splitlines():
+        _guard(line, who0)
+        if '"result"' in line:
+            try:
+                o = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(o, dict) and o.get("type") == "result":
+                res = line
+    return subprocess.CompletedProcess(r.args, r.returncode, res or (r.stdout or "")[-2000:], r.stderr)   # 답이 없으면 원문 꼬리(한도 문구 찾기용)
 
 
 def tables_text(raw, names, limit=24000):
