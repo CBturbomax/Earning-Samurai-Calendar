@@ -104,7 +104,10 @@ def _norm(s):
 
 
 def nums_ok(s, src_norm):
-    """답에 나온 숫자가 원문에 다 있나. 한 자리 숫자(1분기·3개 같은)는 보지 않는다."""
+    """답에 나온 숫자가 원문에 다 있나. 한 자리 숫자(1분기·3개 같은)는 보지 않는다.
+    src_norm 이 None 이면 대조하지 않는다 — 에이전트가 원문을 직접 읽은 정리(ai_qa_agent_jp.py, 회원님 12/13 승인)."""
+    if src_norm is None:
+        return True
     s = re.sub(r"\d[QH]\d{2}|FY\d+|20\d{2}\s*년", " ", _norm(s))
     for m in NUM.finditer(s):
         n = m.group(0).rstrip(".")

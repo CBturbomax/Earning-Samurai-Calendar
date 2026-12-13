@@ -33,7 +33,7 @@ jobs:
   qa:
     runs-on: ubuntu-latest
     if: github.ref_name == 'main'
-    timeout-minutes: 75
+    timeout-minutes: 110
     # 12/12 회원님 "에이전트 스웜으로 개빠르게, 한도 소진해도 돼" — 회사를 열둘로 나눠 동시에 찾고 정리한다.
     # 조각은 저장하지 않고 결과만 올린다 → 아래 save 가 합쳐 한 번에 민다(파일 주인은 여전히 이 워크플로 하나).
     strategy:
@@ -108,6 +108,17 @@ jobs:
           set -o pipefail
           W=$PWD; (cd /tmp && python "$W/ai_qa_jp.py" $ONLY) | tee ai.log     # 저장소 밖에서 — CLAUDE.md 가 프롬프트에 붙지 않게
           { echo '### 질의응답 AI 정리'; echo '```'; tail -30 ai.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: 🧑‍💼 그래도 빈 회사는 에이전트가 직접 읽고 정리
+        if: env.CODEX_AUTH_JSON != '' && github.event.inputs.only == ''
+        continue-on-error: true
+        timeout-minutes: 25
+        env:
+          QA_BACK: ${{ github.event.inputs.back || '4' }}
+          QA_AGENT_SECS: '1320'
+        run: |
+          set -o pipefail
+          W=$PWD; (cd /tmp && python "$W/ai_qa_agent_jp.py") | tee agent.log    # 회사 사이트가 우리를 막아도 에이전트는 읽는다(12/13)
+          { echo '### 에이전트 직접 정리'; echo '```'; tail -30 agent.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: 조각 결과 올리기
         if: always()
         run: echo "${{ steps.ai.outputs.more }}" > more

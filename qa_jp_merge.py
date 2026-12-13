@@ -67,7 +67,7 @@ def main():
                 led[k] = max(str(led.get(k) or ""), str(v or ""))
         try:                                                # 에이전트가 찾은 IR 주소(ai_qa_seed_jp.py)
             ss = json.loads((d / "data/qa_jp_seed.json").read_text(encoding="utf-8"))
-            for k in ("seed", "tried"):
+            for k in ("seed", "tried", "agent"):
                 for c, x in (ss.get(k) or {}).items():
                     if mine(c, i, n):
                         seed.setdefault(k, {})[c] = x
