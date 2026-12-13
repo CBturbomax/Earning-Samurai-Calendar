@@ -62,18 +62,17 @@ def agent(prompt):
 
 
 def agent_claude(prompt):
-    """claude -p — 웹 검색·웹 읽기만 허락(셸·파일 쓰기 없음). 회사 IR 페이지를 직접 열어 확인하며 찾는다."""
-    cmd = ["claude", "-p", prompt, "--output-format", "text", "--max-turns", "30",
-           "--tools", "WebSearch,WebFetch", "--allowedTools", "WebSearch,WebFetch",
-           "--system-prompt", "You are a research assistant. Use web search and web fetch to find official Japanese IR documents. Reply with JSON only.",
-           "--strict-mcp-config", "--disable-slash-commands"]
-    if os.environ.get("AI_MODEL"):
-        cmd += ["--model", os.environ["AI_MODEL"]]
+    """claude — 웹 검색·웹 읽기만 허락(셸·파일 쓰기 없음). 한도 알림을 보고 계정을 미리 넘긴다(ai_seg.claude_cli)."""
     try:
-        r = subprocess.run(cmd, stdin=subprocess.DEVNULL, cwd=tempfile.gettempdir(), capture_output=True, text=True, timeout=600)
-    except subprocess.TimeoutExpired:
-        return "", "시간 초과"
-    return r.stdout or "", ((r.stdout or "") + (r.stderr or ""))[-300:]
+        return ai_seg.claude_cli(["-p", prompt, "--max-turns", "30", "--tools", "WebSearch,WebFetch",
+                                  "--allowedTools", "WebSearch,WebFetch", "--system-prompt",
+                                  "You are a research assistant. Use web search and web fetch to find official Japanese IR documents. Reply with JSON only."], 600), ""
+    except ai_seg.Limited as e:
+        if ai_seg._switch(str(e)):
+            return agent(prompt)
+        return "", str(e)[-200:]
+    except Exception as e:                                   # noqa: BLE001
+        return "", repr(e)[-200:]
 
 
 def agent_codex(prompt):
