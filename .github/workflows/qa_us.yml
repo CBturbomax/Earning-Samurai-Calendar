@@ -35,12 +35,12 @@ jobs:
     if: github.ref_name == 'main'
     timeout-minutes: 60
     env:
-      CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
       EDINETDB_KEY: ${{ secrets.EDINETDB_KEY }}
-      AI_ENGINE: codex
-      CODEX_MODEL: gpt-6.3-astra
-      CODEX_EFFORT: low              # 12/12 회원님 "빠르게 다 채워" — 동시 12·한 번에 240건
-      QA_AI_WORKERS: '12'
+      AI_ENGINE: claude              # 12/13 회원님 "이제 클로드를 써봐, 6.3 아스트라 쓰지 말고" — 코덱스로 넘어가지 않게 코덱스 열쇠를 안 준다
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      TOK1: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      TOK2: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN_2 }}
+      QA_AI_WORKERS: '6'
       QA_AI_MAX: '240'
     steps:
       - uses: actions/cache/restore@v4      # 코덱스 로그인(잠근 auth.json) — 주인은 codex_refresh.yml(12/12)
@@ -78,14 +78,12 @@ jobs:
           set -o pipefail
           python scrape_qa_us_ir.py | tee ir.log
           { echo '### 미국 IR 대본'; echo '```'; grep -E '^  \+|IR 대본' ir.log | tail -40; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-      - name: Codex CLI
-        if: env.CODEX_AUTH_JSON != ''
-        run: |
-          mkdir -p ~/.codex && bash "$GITHUB_WORKSPACE/.github/scripts/codex_auth.sh" > ~/.codex/auth.json && chmod 600 ~/.codex/auth.json
-          npm install -g @openai/codex >/dev/null 2>&1 && codex --version
-      - name: 🤖 GPT 로 한글 정리
+      - name: Claude CLI
+        if: env.TOK1 != ''
+        run: npm install -g @anthropic-ai/claude-code >/dev/null 2>&1 && claude --version
+      - name: 🤖 클로드로 한글 정리
         id: ai
-        if: env.CODEX_AUTH_JSON != ''
+        if: env.TOK1 != ''
         continue-on-error: true
         timeout-minutes: 32
         env:
