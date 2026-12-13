@@ -3784,6 +3784,16 @@ def load_surprise(keys):
             for t, v in st.items() if v.get("s") and "us:" + t in keys}
 
 
+def load_holders(on_screen):
+    """주요 주주 표(회원님 12/13 — docs/intent/shareholders.md). 일본 有報 大株主·미국 DEF 14A 에서
+    손으로 뜬 data/holders.json 을 화면에 실린 종목 것만 싣는다. 없는 회사는 표를 안 띄운다."""
+    try:
+        co = json.load(open(HERE / "data" / "holders.json", encoding="utf-8")).get("co", {})
+    except (OSError, ValueError):
+        return {}
+    return {k: v for k, v in co.items() if k in on_screen and v.get("rows")}
+
+
 def _desc_ai():
     """AI 가 원문에서 옮긴 사업 설명 한 줄(ai_desc.py → data/desc_ko_ai.json, 회원님 11/03)."""
     out = {}
@@ -7226,6 +7236,7 @@ def build():
         # 받아온 것(desc.json). 화면에 실린 종목 것만 싣는다.
         "descKo": {k: drop_name_lead(v, names_of.get(k, ())) for k, v in dict(_desc_ai(), **DESC_KO).items() if k in on_screen},   # 사람이 쓴 것(DESC_KO)이 AI 번역을 이긴다
         "sur": load_surprise(on_screen),
+        "holders": load_holders(on_screen),
         "px": load_px(on_screen),
         "qa": load_qa(on_screen),
         "board": load_board(packed),
@@ -8158,6 +8169,29 @@ td.dim { color:var(--mute); font-size:18px; }
   color:#ffd98a; background:rgba(255,176,32,.10); border:1.5px solid rgba(255,176,32,.55); border-radius:10px; }
 .fccap b { color:#fff; font-size:22px; font-weight:800; letter-spacing:-.2px; }
 .fcbox .fcwrap { display:block; }
+/* 주요 주주 표 — 연간 표 오른쪽(회원님 12/13). 좁으면 아래로 내려간다. */
+.fcrow { display:flex; flex-wrap:wrap; align-items:flex-end; gap:0 18px; }
+.hdbox { margin:0 0 16px; }
+.hdwrap { border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+.hdtab { border-collapse:collapse; font-size:16px; font-variant-numeric:tabular-nums; }
+.hdtab th,.hdtab td { padding:7px 11px; white-space:nowrap; background:#141c24; }
+.hdtab thead th { background:#22384c; color:#a9bccb; font-weight:600; font-size:13px; text-align:right; }
+.hdtab thead th:first-child { text-align:left; }
+.hdtab tbody tr + tr > * { border-top:1px solid #1f2a33; }
+.hdtab tbody th { text-align:left; color:var(--fg); font-weight:600; background:#18222b; }
+.hdtab tbody th small { margin-left:8px; font-size:12px; color:#ffd98a; font-weight:600; }
+.hdb { text-align:right; }
+.hdb > span { display:inline-flex; align-items:center; gap:8px; }
+.hdbar { display:inline-block; width:64px; height:10px; background:#1f2a33; border-radius:5px; overflow:hidden; }
+.hdbar i { display:block; height:100%; background:#5B9BD5; border-radius:5px; }
+.hdb b { min-width:52px; text-align:right; font-weight:700; color:#fff; }
+.hdd { text-align:right; font-weight:700; font-size:15px; }
+.hdd.up { color:#ff6b6b; } .hdd.dn { color:#5ea8ff; } .hdd.na { color:#4a5866; font-weight:400; }
+.hdd.nw { color:#ffd98a; font-size:13px; }
+.hdtab tr.hdf > * { background:rgba(255,203,5,.08); }
+.hdtab tr.hdf th { color:#FFCB05; border-left:3px solid #FFCB05; }
+.hdtab tr.hdf .hdbar i { background:#FFCB05; }
+.hdnote { margin-top:6px; font-size:12px; color:#8fa7ba; text-align:right; }
 .rtseg { margin:14px 0 4px; border:1px solid var(--line); border-radius:10px; overflow:hidden; display:inline-block; }
 .rtseg table { border-collapse:collapse; font-size:16px; font-variant-numeric:tabular-nums; }
 .rtseg th, .rtseg td { padding:7px 16px; text-align:right; white-space:nowrap; }
@@ -10185,6 +10219,28 @@ function fcstTable(m, code) {
     '</tbody></table></div></div>';
 }
 
+/* **주요 주주 표(회원님 12/13 — docs/intent/shareholders.md).** 연간 표 오른쪽 빈자리에 「실제 주인이 누구인가」.
+   창업주 본인·일가·그들의 자산관리회사·재단은 「창업자 일가」 한 줄로 묶었다(확신 없는 것은 안 묶음, 근거는 안 단다).
+   막대 = 지분율(가장 큰 주주 기준 길이), 오른쪽 = 직전 보고서 대비 %p(오름 빨강·내림 파랑), 처음 오른 주주는 「신규」.
+   자료가 없는 회사는 표를 띄우지 않는다 — 지어 넣지 않는다. */
+function holdersBox(key) {
+  const H = D.holders && D.holders[key];
+  if (!H || !H.rows || !H.rows.length) return '';
+  const mx = Math.max(...H.rows.map(r => r.p || 0)) || 1;
+  const ym = d => d ? d.slice(2, 4) + '.' + d.slice(5, 7) : '';
+  const dl = r => r.new ? '<td class="hdd nw">신규</td>'
+    : r.d == null ? '<td class="hdd na">—</td>'
+    : Math.abs(r.d) < 0.005 ? '<td class="hdd na">0.00</td>'
+    : '<td class="hdd ' + (r.d > 0 ? 'up' : 'dn') + '">' + (r.d > 0 ? '▲' : '▼') + Math.abs(r.d).toFixed(2) + '</td>';
+  const rows = H.rows.map(r => '<tr' + (r.f ? ' class="hdf"' : '') + '><th>' + esc(r.n) +
+    (r.v != null ? '<small>의결권 ' + Math.round(r.v) + '%</small>' : '') + '</th>' +
+    '<td class="hdb"><span><span class="hdbar"><i style="width:' + (100 * (r.p || 0) / mx).toFixed(1) + '%"></i></span>' +
+    '<b>' + (r.p || 0).toFixed(1) + '%</b></span></td>' + dl(r) + '</tr>').join('');
+  return '<div class="hdbox"><div class="hdwrap"><table class="hdtab"><thead><tr><th>주요 주주</th><th>지분율</th><th>' +
+    (H.prev ? '전년 대비' : '변화') + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    '<div class="hdnote">' + ym(H.asof) + ' 기준' + (H.prev ? ' · 전년 ' + ym(H.prev) + ' 대비 %p' : '') + '</div></div>';
+}
+
 // ── 주가 차트(회원님 11/01) — 연간 표와 실적 차트 사이. 상세창을 열 때 그 회사 것만 서버(/api/px)에서 받는다.
 // 기간 버튼(YTD~10년) · 실적 발표일 점선과 「실적 발표 후 주가 반응」 · 끌면 그 구간 수익률.
 // 반응 셈: 장후 = 발표일 종가→다음 거래일 종가, 장전 = 전날→발표일, 장중 = 전날→다음 거래일(이틀).
@@ -10377,7 +10433,8 @@ function finBlock(m, code) {
   const MKT_CUR0 = { jp: 'JPY', hk: 'HKD', kr: 'KRW', eu: 'EUR' };
   const cur0 = (f0 && f0.cur) || MKT_CUR0[m] || 'USD';
   const f = usdFin(f0), sg = usdSeg(D.seg[key], cur0);
-  const biz = bizLine(m, code) + fcstTable(m, code) + pxSlot(key);
+  const hb = holdersBox(key), ft = fcstTable(m, code);
+  const biz = bizLine(m, code) + (hb ? '<div class="fcrow">' + ft + hb + '</div>' : ft) + pxSlot(key);
   const tools = finTools(cur0, !!(D.seg[key] || (D.geo && D.geo[key])));
   // 실적 수치가 없어도 부문은 있을 수 있다. 그때 통화를 'USD' 로 박아 두면
   // 일본 회사의 엔화 막대에 '단위: bil USD' 라고 적히는 거짓말이 된다.
