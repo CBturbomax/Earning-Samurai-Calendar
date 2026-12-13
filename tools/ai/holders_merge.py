@@ -2,7 +2,7 @@
 
 쓰는 법: python tools/ai/holders_merge.py 조각1.json 조각2.json …
 조각 꼴: {"co": {key: {"asof", "prev"?, "rows": [{"n","p","d"?,"f"?,"new"?,"v"?}]}}, "skip": {...}}
-검사(지어 넣은 값·깨진 값을 거른다): 지분율 0~100, 합계 100 이하, 줄 6개 이하, 창업자 줄은 하나만,
+검사(지어 넣은 값·깨진 값을 거른다): 지분율 0~100, 합계 100 이하, 줄 6개 이하(공동창업자가 다른 가문이면 창업자 줄이 여럿일 수 있다),
 d 는 −100~100, asof 는 YYYY-MM-DD. 걸린 회사는 싣지 않고 이유를 찍는다. 의도 docs/intent/shareholders.md
 """
 import json
@@ -20,12 +20,10 @@ def check(v):
         return "줄 없음"
     if len(rows) > 6:
         return "줄 6개 넘음"
-    if not DATE.match(v.get("asof") or ""):
+    if v.get("asof") and not DATE.match(v["asof"]):
         return "asof 날짜 꼴 아님"
     if v.get("prev") and not DATE.match(v["prev"]):
         return "prev 날짜 꼴 아님"
-    if sum(1 for r in rows if r.get("f")) > 1:
-        return "창업자 줄 둘 이상"
     tot = 0
     for r in rows:
         p = r.get("p")
@@ -55,6 +53,11 @@ def main(paths):
                 bad += 1
                 continue
             v["rows"] = sorted(v["rows"], key=lambda r: -r["p"])
+            # 뱅가드는 2026년부터 13G 신고 주체가 Vanguard Group → Vanguard Capital Management 로 바뀌어
+            # 줄어 보인다(실제 매도가 아닐 수 있다 — STX −5.95 등). 그 줄의 변화는 비운다.
+            for r in v["rows"]:
+                if k.startswith("us:") and "뱅가드" in r["n"]:
+                    r.pop("d", None)
             co[k] = {x: v[x] for x in ("asof", "prev", "rows") if v.get(x)}
             add += 1
     cur["co"] = dict(sorted(co.items()))
