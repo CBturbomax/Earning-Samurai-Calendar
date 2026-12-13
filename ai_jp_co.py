@@ -266,7 +266,7 @@ def ir_pages(code, name, ends):
         cmd += ["--model", os.environ["AI_MODEL"]]
     import ai_seg
     try:
-        r = subprocess.run(cmd, input=q, cwd=tempfile.gettempdir(), capture_output=True, text=True, timeout=600)
+        r = ai_seg.run_guarded(cmd, input=q, cwd=tempfile.gettempdir(), timeout=600)
         j = json.loads(r.stdout)
         u = j.get("usage") or {}
         with LOCK:
