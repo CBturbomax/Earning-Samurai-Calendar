@@ -10238,7 +10238,7 @@ function holdersBox(key) {
     '<b>' + (r.p || 0).toFixed(1) + '%</b></span></td>' + dl(r) + '</tr>').join('');
   return '<div class="hdbox"><div class="hdwrap"><table class="hdtab"><thead><tr><th>주요 주주</th><th>지분율</th><th>' +
     (H.prev ? '전년 대비' : '변화') + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
-    '<div class="hdnote">' + ym(H.asof) + ' 기준' + (H.prev ? ' · 전년 ' + ym(H.prev) + ' 대비 %p' : '') + '</div></div>';
+    '<div class="hdnote">' + [H.asof ? ym(H.asof) + ' 기준' : '', H.prev ? '전년 ' + ym(H.prev) + ' 대비 %p' : (H.asof ? '' : '전년 대비 %p')].filter(Boolean).join(' · ') + '</div></div>';
 }
 
 // ── 주가 차트(회원님 11/01) — 연간 표와 실적 차트 사이. 상세창을 열 때 그 회사 것만 서버(/api/px)에서 받는다.
