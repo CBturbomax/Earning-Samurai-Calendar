@@ -149,23 +149,73 @@ def _codex_or_claude(prompt):
     if ENGINE == "codex":
         return codex(prompt)
     # 아끼기: 도구·MCP·스킬을 다 끄고 시스템 프롬프트를 한 줄로 — 매 호출 붙던 기본 안내문(수만 토큰)을 안 보낸다
-    cmd = ["claude", "-p", prompt, "--output-format", "json", "--max-turns", "1", "--tools", "",
-           "--system-prompt", "You read financial filings and reply with JSON only.",
-           "--strict-mcp-config", "--disable-slash-commands"]
+    return claude_cli(["-p", prompt, "--max-turns", "1", "--tools", "",
+                       "--system-prompt", "You read financial filings and reply with JSON only."], PER_CALL)
+
+
+import threading
+_GL = threading.Lock()
+
+
+def _guard(line, who0):
+    """**한도에 닿기 전에 계정을 넘긴다**(12/13 회원님: "1번은 자동 충전이라 한도 터치만 해도 넘어가게").
+    stream-json 의 rate_limit_event 가 'allowed' 가 아니거나(allowed_warning·rejected) 추가 사용(overage)으로 넘어가면
+    지금 계정을 '써 봤다'로 찍고 다음 엔진(1번 → 2번 → Codex)으로 바꾼다. 이번 답은 그대로 쓴다."""
+    if '"rate_limit' not in line:
+        return
+    try:
+        o = json.loads(line)
+    except ValueError:
+        return
+    info = o.get("rate_limit_info") or {}
+    st = str(info.get("status") or "")
+    # 창(5시간·7일)마다 쓴 비율 — CLAUDE_SWITCH_AT(기본 0.9) 넘으면 '한도 터치'로 본다(12/13 실측 모양:
+    # {"status":"allowed","isUsingOverage":false,"unifiedWindows":{"seven_day":{"utilization":0.21,...}}})
+    ut = max([float((w or {}).get("utilization") or 0) for w in (info.get("unifiedWindows") or {}).values()] + [0])
+    if ut >= float(os.environ.get("CLAUDE_SWITCH_AT", "0.9")):
+        st = st if st and st != "allowed" else f"사용 {ut:.0%}"
+    if info.get("isUsingOverage") or (st and st != "allowed"):
+        with _GL:
+            if who0 in _TRIED or _cur_engine() != who0:     # 다른 일꾼이 이미 넘겼다 — 새 계정을 잘못 찍지 않게
+                return
+            _guard_switch(who0, st, info)
+
+
+def _guard_switch(who, st, info):
+    if True:
+        msg = f"⚠️ {who} 한도 근접({st or 'overage'} · {info.get('rateLimitType') or ''}) — 자동 충전 전에 다음 계정으로"
+        print("  " + msg, flush=True)
+        try:
+            Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a").write(msg + "\n")
+        except (KeyError, OSError):
+            pass
+        _switch(msg)
+
+
+def claude_cli(args, timeout):
+    """`claude` 한 번(stream-json) -> 마지막 답 글자. 한도 알림(rate_limit_event)을 보고 계정을 미리 넘긴다(_guard)."""
+    cmd = ["claude"] + args + ["--output-format", "stream-json", "--verbose", "--strict-mcp-config", "--disable-slash-commands"]
     if os.environ.get("AI_MODEL"):                       # 표 읽기는 가벼운 모델로도 된다 — 구독 한도를 아낀다
         cmd += ["--model", os.environ["AI_MODEL"]]
     # cwd 를 저장소 밖으로 — 저장소 안에서 부르면 CLAUDE.md(14만 자 ≈ 7만 토큰)가 매 호출 따라붙었다(11/02 실측)
+    who0 = _cur_engine()
     r = subprocess.run(cmd, stdin=subprocess.DEVNULL, cwd=tempfile.gettempdir(),
-                       capture_output=True, text=True, timeout=PER_CALL)
+                       capture_output=True, text=True, timeout=timeout)
     out = (r.stdout or "") + (r.stderr or "")
-    if r.returncode != 0 or LIMIT_HINT.search(out[-2000:]) and '"result"' not in out:
+    j = None
+    for line in (r.stdout or "").splitlines():
+        _guard(line, who0)
+        if '"result"' in line:
+            try:
+                o = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(o, dict) and o.get("type") == "result":
+                j = o
+    if j is None:
         if LIMIT_HINT.search(out):
             raise Limited(out[-300:])
         raise RuntimeError(f"claude 실패 {r.returncode}: {out[-300:]}")
-    try:
-        j = json.loads(r.stdout)
-    except ValueError:
-        raise RuntimeError("claude 답이 JSON 이 아니다: " + r.stdout[-300:])
     if j.get("is_error"):
         if LIMIT_HINT.search(str(j.get("result"))):
             raise Limited(str(j.get("result"))[:300])
