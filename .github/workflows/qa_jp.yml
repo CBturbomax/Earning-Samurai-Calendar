@@ -1,0 +1,171 @@
+# 일본 회사 결산설명회 질의응답 — 회사 IR 에서 찾고(scrape_qa_jp.py) AI 가 한글로 정리(ai_qa_jp.py)한다.
+# **이 워크플로가 data/qa_jp.json · data/qa_ai_jp.json · data/qa/jp_*.json 의 주인이다.**
+# 화면은 상세창 '컨콜' 탭(build.py 가 회사마다 최신 분기만 싣고, 내용은 data/qa/jp_코드.json 을 그때 받아 온다).
+name: 일본 질의응답(컨콜)
+
+on:
+  schedule:
+    - cron: '23 1,9 * * *'     # 10:23·18:23 KST — 설명회 다음 날쯤 올라오는 자료를 하루 두 번 줍는다
+  workflow_dispatch:
+    inputs:
+      back:
+        description: '회사마다 최신 몇 분기까지 정리할까 (12/12 회원님 "다 메워" — 기본 4, 이미 정리한 분기는 장부가 건너뛴다)'
+        required: false
+        default: '4'
+      only:
+        description: '이 회사들만 다시 정리 (예: 4732 7203) — 비우면 새 것만'
+        required: false
+        default: ''
+      skip_scan:
+        description: '1 이면 IR 다시 안 뒤지고 AI 정리만'
+        required: false
+        default: '0'
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: qajp-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    if: github.ref_name == 'main'
+    timeout-minutes: 110
+    # 12/12 회원님 "에이전트 스웜으로 개빠르게, 한도 소진해도 돼" — 회사를 열둘로 나눠 동시에 찾고 정리한다.
+    # 조각은 저장하지 않고 결과만 올린다 → 아래 save 가 합쳐 한 번에 민다(파일 주인은 여전히 이 워크플로 하나).
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    env:
+      CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
+      EDINETDB_KEY: ${{ secrets.EDINETDB_KEY }}
+      TOK1: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      TOK2: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN_2 }}
+      AI_ENGINE: claude              # 12/13 회원님 "이제 클로드를 써 — 아스트라 6.3 쓰지 말고". 한도가 차면 2번 토큰 → Codex 로 넘어간다(ai_seg._switch)
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      QA_SHARD: ${{ matrix.shard }}/12
+      QA_B2C: '1'                    # 12/12 회원님 "일단 소비재·B2C·인터넷 플랫폼, 시총 1조 원 이상만" — 목록은 scrape_qa_jp.B2C
+      QA_WORKERS: '10'
+      CODEX_MODEL: gpt-6.3-astra     # 12/12 회원님 "GPT 요금 써서 아스트라 6.3 으로 빠르게 다 채워"
+      CODEX_EFFORT: low
+      QA_AI_WORKERS: '4'             # 클로드는 한 계정 — 12조각 × 4 = 48 동시
+      QA_AI_MAX: '300'
+    steps:
+      - uses: actions/cache/restore@v4      # 코덱스 로그인(잠근 auth.json) — 주인은 codex_refresh.yml(12/12)
+        with:
+          path: ~/.codex-store
+          key: codex-auth-none
+          restore-keys: codex-auth-
+      - uses: actions/checkout@v4
+      - name: 최신 main 으로 맞춘다
+        run: |
+          git fetch --depth=1 origin main
+          git reset --hard FETCH_HEAD
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: poppler
+        run: command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils) || true
+      - name: Codex CLI
+        if: env.CODEX_AUTH_JSON != ''
+        run: |
+          mkdir -p ~/.codex && bash "$GITHUB_WORKSPACE/.github/scripts/codex_auth.sh" > ~/.codex/auth.json && chmod 600 ~/.codex/auth.json
+          npm install -g @openai/codex >/dev/null 2>&1 && codex --version
+          # Codex 가 막히면 Claude 로 넘어간다 — 그때 일꾼 셋이 동시에 설치하다 'Text file busy' 로 넘어졌다(12/11). 미리 깔아 둔다.
+          [ -n "$TOK1$TOK2" ] && npm install -g @anthropic-ai/claude-code >/dev/null 2>&1 && claude --version || true
+      - name: 🕵️ 못 찾은 회사는 에이전트가 IR 주소 찾기
+        if: env.CODEX_AUTH_JSON != '' && github.event.inputs.skip_scan != '1'
+        continue-on-error: true
+        timeout-minutes: 18
+        run: |
+          set -o pipefail
+          W=$PWD; (cd /tmp && PYTHONPATH="$W" python "$W/ai_qa_seed_jp.py") | tee seed.log
+          { echo '### IR 주소 찾기(에이전트)'; echo '```'; tail -20 seed.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: 🔎 IR 에서 질의응답 자료 찾기
+        if: github.event.inputs.skip_scan != '1'
+        continue-on-error: true
+        timeout-minutes: 30
+        env:
+          QA_SECS: '1560'
+        run: |
+          set -o pipefail
+          python scrape_qa_jp.py | tee scan.log
+          { echo '### 질의응답 자료 찾기'; echo '```'; tail -25 scan.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: 🤖 한글로 정리
+        id: ai
+        if: env.CODEX_AUTH_JSON != ''
+        continue-on-error: true
+        timeout-minutes: 30
+        env:
+          QA_BACK: ${{ github.event.inputs.back || '4' }}
+          QA_AI_SECS: '1560'
+          ONLY: ${{ github.event.inputs.only }}
+        run: |
+          set -o pipefail
+          W=$PWD; (cd /tmp && python "$W/ai_qa_jp.py" $ONLY) | tee ai.log     # 저장소 밖에서 — CLAUDE.md 가 프롬프트에 붙지 않게
+          { echo '### 질의응답 AI 정리'; echo '```'; tail -30 ai.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: 🧑‍💼 그래도 빈 회사는 에이전트가 직접 읽고 정리
+        if: env.CODEX_AUTH_JSON != '' && github.event.inputs.only == ''
+        continue-on-error: true
+        timeout-minutes: 25
+        env:
+          QA_BACK: ${{ github.event.inputs.back || '4' }}
+          QA_AGENT_SECS: '1320'
+        run: |
+          set -o pipefail
+          W=$PWD; (cd /tmp && python "$W/ai_qa_agent_jp.py") | tee agent.log    # 회사 사이트가 우리를 막아도 에이전트는 읽는다(12/13)
+          { echo '### 에이전트 직접 정리'; echo '```'; tail -30 agent.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: 조각 결과 올리기
+        if: always()
+        run: echo "${{ steps.ai.outputs.more }}" > more
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shard-${{ matrix.shard }}
+          path: |
+            data/qa_jp.json
+            data/qa_ai_jp.json
+            data/qa_jp_seed.json
+            data/qa/jp_*.json
+            more
+          retention-days: 1
+          if-no-files-found: ignore
+
+  save:
+    needs: qa
+    if: always() && github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: 최신 main 으로 맞춘다
+        run: |
+          git fetch --depth=1 origin main
+          git reset --hard FETCH_HEAD
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shard-*
+          path: shards
+      - name: 조각 합치기
+        id: merge
+        env:
+          QA_SHARDS: '12'
+        run: |
+          python qa_jp_merge.py shards | tee -a "$GITHUB_STEP_SUMMARY"
+          rm -rf shards
+      - name: 저장소에 반영
+        run: |
+          bash .github/scripts/save_owned.sh "일본 질의응답 $(date -u +%F' '%H:%M) [skip ci]" \
+            data/qa_jp.json data/qa_ai_jp.json data/qa_jp_seed.json data/qa/jp_*.json
+      - name: 다음 실행(남은 회사가 있으면 이어달리기)
+        if: steps.merge.outputs.more == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run qa_jp.yml --repo "${{ github.repository }}" --ref main -f back="${{ github.event.inputs.back || '4' }}" || true

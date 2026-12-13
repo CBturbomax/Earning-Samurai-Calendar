@@ -1,0 +1,247 @@
+{
+ "code": "ITX",
+ "cur": "EUR",
+ "unit": "million",
+ "seg": {
+  "names": [
+   "Zara",
+   "Pull&Bear",
+   "Massimo Dutti",
+   "Bershka",
+   "Stradivarius",
+   "Oysho",
+   "Uterqüe"
+  ],
+  "periods": [
+   {
+    "end": "2018-07-31",
+    "months": 6,
+    "v": {
+     "Zara": 8292,
+     "Pull&Bear": 851,
+     "Massimo Dutti": 811,
+     "Bershka": 1045,
+     "Stradivarius": 690,
+     "Oysho": 290,
+     "Uterqüe": 46
+    },
+    "src": "Inditex 1H2019 interim report (1H2018 col)"
+   },
+   {
+    "end": "2019-01-31",
+    "months": 6,
+    "v": {
+     "Zara": 9729,
+     "Pull&Bear": 1011,
+     "Massimo Dutti": 991,
+     "Bershka": 1195,
+     "Stradivarius": 844,
+     "Oysho": 295,
+     "Uterqüe": 55
+    },
+    "src": "FY2019 results (FY2018 col) minus Inditex 1H2019 interim report (1H2018 col) (2H = FY - 1H)"
+   },
+   {
+    "end": "2019-07-31",
+    "months": 6,
+    "v": {
+     "Zara": 8895,
+     "Pull&Bear": 873,
+     "Massimo Dutti": 844,
+     "Bershka": 1080,
+     "Stradivarius": 776,
+     "Oysho": 301,
+     "Uterqüe": 52
+    },
+    "src": "Inditex 1H2019 interim report"
+   },
+   {
+    "end": "2020-01-31",
+    "months": 6,
+    "v": {
+     "Zara": 10669,
+     "Pull&Bear": 1097,
+     "Massimo Dutti": 1056,
+     "Bershka": 1304,
+     "Stradivarius": 974,
+     "Oysho": 303,
+     "Uterqüe": 63
+    },
+    "src": "FY2019 results minus Inditex 1H2019 interim report (2H = FY - 1H)"
+   },
+   {
+    "end": "2020-07-31",
+    "months": 6,
+    "v": {
+     "Zara": 5532,
+     "Pull&Bear": 578,
+     "Massimo Dutti": 490,
+     "Bershka": 692,
+     "Stradivarius": 502,
+     "Oysho": 208,
+     "Uterqüe": 31
+    },
+    "src": "Inditex 1H2021 results (1H2020 col)"
+   },
+   {
+    "end": "2021-01-31",
+    "months": 6,
+    "v": {
+     "Zara": 8597,
+     "Pull&Bear": 847,
+     "Massimo Dutti": 707,
+     "Bershka": 1080,
+     "Stradivarius": 781,
+     "Oysho": 314,
+     "Uterqüe": 44
+    },
+    "src": "FY2020 results minus Inditex 1H2021 results (1H2020 col) (2H = FY - 1H)"
+   },
+   {
+    "end": "2021-07-31",
+    "months": 6,
+    "v": {
+     "Zara": 8488,
+     "Pull&Bear": 786,
+     "Massimo Dutti": 607,
+     "Bershka": 919,
+     "Stradivarius": 782,
+     "Oysho": 305,
+     "Uterqüe": 48
+    },
+    "src": "Inditex 1H2021 results"
+   },
+   {
+    "end": "2022-01-31",
+    "months": 6,
+    "v": {
+     "Zara": 11098,
+     "Pull&Bear": 1090,
+     "Massimo Dutti": 998,
+     "Bershka": 1258,
+     "Stradivarius": 1042,
+     "Oysho": 295
+    },
+    "src": "FY2021 results (Massimo Dutti incl. Uterqüe) minus Inditex 1H2021 results (2H = FY - 1H)"
+   },
+   {
+    "end": "2022-07-31",
+    "months": 6,
+    "v": {
+     "Zara": 10927,
+     "Pull&Bear": 936,
+     "Massimo Dutti": 721,
+     "Bershka": 1055,
+     "Stradivarius": 913,
+     "Oysho": 293
+    },
+    "src": "Inditex 1H2023 results (1H2022 col)"
+   },
+   {
+    "end": "2023-01-31",
+    "months": 6,
+    "v": {
+     "Zara": 12834,
+     "Pull&Bear": 1216,
+     "Massimo Dutti": 872,
+     "Bershka": 1329,
+     "Stradivarius": 1143,
+     "Oysho": 330
+    },
+    "src": "Annual Report 2022, management report sales by format minus Inditex 1H2023 results (1H2022 col) (2H = FY - 1H)"
+   },
+   {
+    "end": "2023-07-31",
+    "months": 6,
+    "v": {
+     "Zara": 12362,
+     "Pull&Bear": 1042,
+     "Massimo Dutti": 842,
+     "Bershka": 1184,
+     "Stradivarius": 1075,
+     "Oysho": 346
+    },
+    "src": "Inditex 1H2023 results"
+   },
+   {
+    "end": "2024-01-31",
+    "months": 6,
+    "v": {
+     "Zara": 13688,
+     "Pull&Bear": 1317,
+     "Massimo Dutti": 997,
+     "Bershka": 1437,
+     "Stradivarius": 1259,
+     "Oysho": 398
+    },
+    "src": "FY2023 results minus Inditex 1H2023 results (2H = FY - 1H)"
+   },
+   {
+    "end": "2024-07-31",
+    "months": 6,
+    "v": {
+     "Zara": 13033,
+     "Pull&Bear": 1124,
+     "Massimo Dutti": 904,
+     "Bershka": 1382,
+     "Stradivarius": 1255,
+     "Oysho": 368
+    },
+    "src": "Inditex 1H2024 results"
+   },
+   {
+    "end": "2025-01-31",
+    "months": 6,
+    "v": {
+     "Zara": 14745,
+     "Pull&Bear": 1345,
+     "Massimo Dutti": 1056,
+     "Bershka": 1548,
+     "Stradivarius": 1409,
+     "Oysho": 463
+    },
+    "src": "FY2024 results minus Inditex 1H2024 results (2H = FY - 1H)"
+   },
+   {
+    "end": "2025-07-31",
+    "months": 6,
+    "v": {
+     "Zara": 13150,
+     "Pull&Bear": 1158,
+     "Massimo Dutti": 895,
+     "Bershka": 1438,
+     "Stradivarius": 1327,
+     "Oysho": 389
+    },
+    "src": "Inditex 1H2025 results"
+   },
+   {
+    "end": "2026-01-31",
+    "months": 6,
+    "v": {
+     "Zara": 14901,
+     "Pull&Bear": 1388,
+     "Massimo Dutti": 1124,
+     "Bershka": 1848,
+     "Stradivarius": 1675,
+     "Oysho": 571
+    },
+    "src": "FY2025 results minus Inditex 1H2025 results (2H = FY - 1H)"
+   },
+   {
+    "end": "2026-07-31",
+    "months": 6,
+    "v": {
+     "Zara": 13783,
+     "Pull&Bear": 1261,
+     "Massimo Dutti": 988,
+     "Bershka": 1678,
+     "Stradivarius": 1573,
+     "Oysho": 472
+    },
+    "src": "Inditex 1H2026 results"
+   }
+  ]
+ },
+ "note": "Inditex discloses net sales by concept only for 1H (Feb-Jul) and full year (Feb-Jan), so seg is semi-annual (months 6): 1H ends Jul 31, 2H = FY - 1H ends Jan 31. Zara = Zara and Zara Home (as company reports; later also Lefties). Uterqüe reported separately through 1H2021; it was folded into Massimo Dutti from FY2021, so 2H2021 Massimo Dutti includes Uterqüe (FY2021 MD 1,653 incl. Uterqüe less 1H2021 MD 607 + Uterqüe 48); from FY2022 Massimo Dutti excludes Uterqüe (company note). Concept sums equal group net sales (rounding <=1). No geo axis: geography is disclosed only as % shares of store+online sales (Spain / Europe ex-Spain / Americas / Asia & RoW); amounts would require multiplying percentages, which is estimation."
+}

@@ -1,0 +1,365 @@
+{
+ "key": "us:OMF",
+ "cur": "USD",
+ "unit": "million",
+ "seg": {
+  "names": [
+   "이자 수익",
+   "기타 매출"
+  ],
+  "periods": [
+   {
+    "end": "2017-03-31",
+    "months": 3,
+    "v": {
+     "이자 수익": 759.0,
+     "기타 매출": 141.0
+    },
+    "src": "10-K 분기 주석 (XBRL InterestAndDividendIncomeOperating / NoninterestIncome = Total other revenues)"
+   },
+   {
+    "end": "2017-06-30",
+    "months": 3,
+    "v": {
+     "이자 수익": 772.0,
+     "기타 매출": 121.0
+    },
+    "src": "10-K 분기 주석 (XBRL InterestAndDividendIncomeOperating / NoninterestIncome = Total other revenues)"
+   },
+   {
+    "end": "2017-09-30",
+    "months": 3,
+    "v": {
+     "이자 수익": 808.0,
+     "기타 매출": 152.0
+    },
+    "src": "10-K 분기 주석 (XBRL InterestAndDividendIncomeOperating / NoninterestIncome = Total other revenues)"
+   },
+   {
+    "end": "2017-12-31",
+    "months": 3,
+    "v": {
+     "이자 수익": 857.0,
+     "기타 매출": 146.0
+    },
+    "src": "10-K 분기 주석 (XBRL InterestAndDividendIncomeOperating / NoninterestIncome = Total other revenues)"
+   },
+   {
+    "end": "2018-03-31",
+    "months": 3,
+    "v": {
+     "이자 수익": 862.0,
+     "기타 매출": 137.0
+    },
+    "src": "10-K 분기 주석 (XBRL InterestAndDividendIncomeOperating / NoninterestIncome = Total other revenues)"
+   },
+   {
+    "end": "2018-06-30",
+    "months": 3,
+    "v": {
+     "이자 수익": 905.0,
+     "기타 매출": 140.0
+    },
+    "src": "10-K 분기 주석 (XBRL InterestAndDividendIncomeOperating / NoninterestIncome = Total other revenues)"
+   },
+   {
+    "end": "2018-09-30",
+    "months": 3,
+    "v": {
+     "이자 수익": 933.0,
+     "기타 매출": 144.0
+    },
+    "src": "10-K 분기 주석 (XBRL InterestAndDividendIncomeOperating / NoninterestIncome = Total other revenues)"
+   },
+   {
+    "end": "2018-12-31",
+    "months": 3,
+    "v": {
+     "이자 수익": 958.0,
+     "기타 매출": 153.0
+    },
+    "src": "10-K 분기 주석 (XBRL InterestAndDividendIncomeOperating / NoninterestIncome = Total other revenues)"
+   },
+   {
+    "end": "2019-03-31",
+    "months": 3,
+    "v": {
+     "이자 수익": 956.0,
+     "기타 매출": 148.0
+    },
+    "src": "10-K 분기 주석 (XBRL InterestAndDividendIncomeOperating / NoninterestIncome = Total other revenues)"
+   },
+   {
+    "end": "2019-06-30",
+    "months": 3,
+    "v": {
+     "이자 수익": 1000.0,
+     "기타 매출": 156.0
+    },
+    "src": "10-K 분기 주석 (XBRL InterestAndDividendIncomeOperating / NoninterestIncome = Total other revenues)"
+   },
+   {
+    "end": "2019-09-30",
+    "months": 3,
+    "v": {
+     "이자 수익": 1065.0,
+     "기타 매출": 156.0
+    },
+    "src": "10-K 분기 주석 (XBRL InterestAndDividendIncomeOperating / NoninterestIncome = Total other revenues)"
+   },
+   {
+    "end": "2019-12-31",
+    "months": 3,
+    "v": {
+     "이자 수익": 1107.0,
+     "기타 매출": 162.0
+    },
+    "src": "10-K 분기 주석 (XBRL InterestAndDividendIncomeOperating / NoninterestIncome = Total other revenues)"
+   },
+   {
+    "end": "2020-03-31",
+    "months": 3,
+    "v": {
+     "이자 수익": 1106.0,
+     "기타 매출": 141.0
+    },
+    "src": "10-Q (XBRL InterestAndDividendIncomeOperating / NoninterestIncome = Total other revenues)"
+   },
+   {
+    "end": "2020-06-30",
+    "months": 3,
+    "v": {
+     "이자 수익": 1077.0,
+     "기타 매출": 148.0
+    },
+    "src": "10-Q (XBRL InterestAndDividendIncomeOperating / NoninterestIncome = Total other revenues)"
+   },
+   {
+    "end": "2020-09-30",
+    "months": 3,
+    "v": {
+     "이자 수익": 1089.0,
+     "기타 매출": 101.0
+    },
+    "src": "10-Q (XBRL InterestAndDividendIncomeOperating / NoninterestIncome = Total other revenues)"
+   },
+   {
+    "end": "2020-12-31",
+    "months": 3,
+    "v": {
+     "이자 수익": 1096.0,
+     "기타 매출": 137.0
+    },
+    "src": "10-Q (XBRL InterestAndDividendIncomeOperating / NoninterestIncome = Total other revenues)"
+   },
+   {
+    "end": "2021-03-31",
+    "months": 3,
+    "v": {
+     "이자 수익": 1060.0,
+     "기타 매출": 91.0
+    },
+    "src": "10-Q (XBRL InterestAndDividendIncomeOperating / NoninterestIncome = Total other revenues)"
+   },
+   {
+    "end": "2021-06-30",
+    "months": 3,
+    "v": {
+     "이자 수익": 1071.0,
+     "기타 매출": 150.0
+    },
+    "src": "10-Q (XBRL InterestAndDividendIncomeOperating / NoninterestIncome = Total other revenues)"
+   },
+   {
+    "end": "2021-09-30",
+    "months": 3,
+    "v": {
+     "이자 수익": 1113.0,
+     "기타 매출": 155.0
+    },
+    "src": "10-Q (XBRL InterestAndDividendIncomeOperating / NoninterestIncome = Total other revenues)"
+   },
+   {
+    "end": "2021-12-31",
+    "months": 3,
+    "v": {
+     "이자 수익": 1120.0,
+     "기타 매출": 135.0
+    },
+    "src": "10-K 연간 − 1~3분기 (XBRL InterestAndDividendIncomeOperating / NoninterestIncome = Total other revenues)"
+   },
+   {
+    "end": "2022-03-31",
+    "months": 3,
+    "v": {
+     "이자 수익": 1089.0,
+     "기타 매출": 162.0
+    },
+    "src": "10-Q (XBRL InterestAndDividendIncomeOperating / NoninterestIncome = Total other revenues)"
+   },
+   {
+    "end": "2022-06-30",
+    "months": 3,
+    "v": {
+     "이자 수익": 1106.0,
+     "기타 매출": 128.0
+    },
+    "src": "10-Q (XBRL InterestAndDividendIncomeOperating / NoninterestIncome = Total other revenues)"
+   },
+   {
+    "end": "2022-09-30",
+    "months": 3,
+    "v": {
+     "이자 수익": 1118.0,
+     "기타 매출": 170.0
+    },
+    "src": "10-Q (XBRL InterestAndDividendIncomeOperating / NoninterestIncome = Total other revenues)"
+   },
+   {
+    "end": "2022-12-31",
+    "months": 3,
+    "v": {
+     "이자 수익": 1122.0,
+     "기타 매출": 169.0
+    },
+    "src": "10-K 연간 − 1~3분기 (XBRL InterestAndDividendIncomeOperating / NoninterestIncome = Total other revenues)"
+   },
+   {
+    "end": "2023-03-31",
+    "months": 3,
+    "v": {
+     "이자 수익": 1094.0,
+     "기타 매출": 177.0
+    },
+    "src": "10-Q (XBRL InterestAndDividendIncomeOperating / NoninterestIncome = Total other revenues)"
+   },
+   {
+    "end": "2023-06-30",
+    "months": 3,
+    "v": {
+     "이자 수익": 1117.0,
+     "기타 매출": 185.0
+    },
+    "src": "10-Q (XBRL InterestAndDividendIncomeOperating / NoninterestIncome = Total other revenues)"
+   },
+   {
+    "end": "2023-09-30",
+    "months": 3,
+    "v": {
+     "이자 수익": 1167.0,
+     "기타 매출": 185.0
+    },
+    "src": "10-Q (XBRL InterestAndDividendIncomeOperating / NoninterestIncome = Total other revenues)"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 3,
+    "v": {
+     "이자 수익": 1186.0,
+     "기타 매출": 188.0
+    },
+    "src": "10-K 연간 − 1~3분기 (XBRL InterestAndDividendIncomeOperating / NoninterestIncome = Total other revenues)"
+   },
+   {
+    "end": "2024-03-31",
+    "months": 3,
+    "v": {
+     "이자 수익": 1173.0,
+     "기타 매출": 180.0
+    },
+    "src": "10-Q (XBRL InterestAndDividendIncomeOperating / NoninterestIncome = Total other revenues)"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 3,
+    "v": {
+     "이자 수익": 1219.0,
+     "기타 매출": 174.0
+    },
+    "src": "10-Q (XBRL InterestAndDividendIncomeOperating / NoninterestIncome = Total other revenues)"
+   },
+   {
+    "end": "2024-09-30",
+    "months": 3,
+    "v": {
+     "이자 수익": 1282.0,
+     "기타 매출": 182.0
+    },
+    "src": "10-Q (XBRL InterestAndDividendIncomeOperating / NoninterestIncome = Total other revenues)"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 3,
+    "v": {
+     "이자 수익": 1319.0,
+     "기타 매출": 159.0
+    },
+    "src": "10-K 연간 − 1~3분기 (XBRL InterestAndDividendIncomeOperating / NoninterestIncome = Total other revenues)"
+   },
+   {
+    "end": "2025-03-31",
+    "months": 3,
+    "v": {
+     "이자 수익": 1308.0,
+     "기타 매출": 188.0
+    },
+    "src": "10-Q (XBRL InterestAndDividendIncomeOperating / NoninterestIncome = Total other revenues)"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 3,
+    "v": {
+     "이자 수익": 1339.0,
+     "기타 매출": 176.0
+    },
+    "src": "10-Q (XBRL InterestAndDividendIncomeOperating / NoninterestIncome = Total other revenues)"
+   },
+   {
+    "end": "2025-09-30",
+    "months": 3,
+    "v": {
+     "이자 수익": 1392.0,
+     "기타 매출": 163.0
+    },
+    "src": "10-Q (XBRL InterestAndDividendIncomeOperating / NoninterestIncome = Total other revenues)"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 3,
+    "v": {
+     "이자 수익": 1416.0,
+     "기타 매출": 193.0
+    },
+    "src": "10-K 연간 − 1~3분기 (XBRL InterestAndDividendIncomeOperating / NoninterestIncome = Total other revenues)"
+   },
+   {
+    "end": "2026-03-31",
+    "months": 3,
+    "v": {
+     "이자 수익": 1387.0,
+     "기타 매출": 197.0
+    },
+    "src": "10-Q (XBRL InterestAndDividendIncomeOperating / NoninterestIncome = Total other revenues)"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 3,
+    "v": {
+     "이자 수익": 1417.0,
+     "기타 매출": 207.0
+    },
+    "src": "10-Q (XBRL InterestAndDividendIncomeOperating / NoninterestIncome = Total other revenues)"
+   },
+   {
+    "end": "2026-09-30",
+    "months": 3,
+    "v": {
+     "이자 수익": 1491.0,
+     "기타 매출": 212.0
+    },
+    "src": "10-Q (XBRL InterestAndDividendIncomeOperating / NoninterestIncome = Total other revenues)"
+   }
+  ]
+ },
+ "note": "OneMain 손익계산서의 이자 수익과 기타 매출(보험·투자·기타). 사이트 수집 매출·사업부 값이 단위·개념이 틀려(분기 ~110) 통째로 공시값으로 갈아 끼움."
+}

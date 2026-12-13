@@ -1,0 +1,284 @@
+{
+ "code": "PUIG",
+ "cur": "EUR",
+ "unit": "million",
+ "seg": {
+  "names": [
+   "Fragrance and Fashion",
+   "Makeup",
+   "Skincare"
+  ],
+  "periods": [
+   {
+    "end": "2023-09-30",
+    "months": 3,
+    "v": {
+     "Fragrance and Fashion": 841.5,
+     "Makeup": 187.0,
+     "Skincare": 105.8
+    },
+    "src": "Q3 2024 sales update (prior year, old basis: segments before eliminations of EUR3m)"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 3,
+    "v": {
+     "Fragrance and Fashion": 829.7,
+     "Makeup": 245.6,
+     "Skincare": 120.5
+    },
+    "src": "Q4 2024 sales update (prior year, old basis: segments before eliminations of ~EUR4m)"
+   },
+   {
+    "end": "2024-03-31",
+    "months": 3,
+    "v": {
+     "Fragrance and Fashion": 812.2,
+     "Makeup": 172.6,
+     "Skincare": 133.7
+    },
+    "src": "Q1 2025 sales update (prior year)"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 3,
+    "v": {
+     "Fragrance and Fashion": 769.7,
+     "Makeup": 161.9,
+     "Skincare": 121.2
+    },
+    "src": "Q2 2025 sales update (prior year)"
+   },
+   {
+    "end": "2024-09-30",
+    "months": 3,
+    "v": {
+     "Fragrance and Fashion": 932.1,
+     "Makeup": 200.6,
+     "Skincare": 124.3
+    },
+    "src": "segments derived: FY24 - Q4 24 - H1 24 (restated basis); regions from Q3 2024 sales update"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 3,
+    "v": {
+     "Fragrance and Fashion": 999.4,
+     "Makeup": 228.0,
+     "Skincare": 134.2
+    },
+    "src": "FY 2025 results (prior year)"
+   },
+   {
+    "end": "2025-03-31",
+    "months": 3,
+    "v": {
+     "Fragrance and Fashion": 896.4,
+     "Makeup": 165.3,
+     "Skincare": 144.2
+    },
+    "src": "Q1 2025 sales update"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 3,
+    "v": {
+     "Fragrance and Fashion": 788.3,
+     "Makeup": 173.8,
+     "Skincare": 131.4
+    },
+    "src": "Q2 2025 sales update (Skincare = total - FF - Makeup)"
+   },
+   {
+    "end": "2025-09-30",
+    "months": 3,
+    "v": {
+     "Fragrance and Fashion": 932.4,
+     "Makeup": 230.0,
+     "Skincare": 134.5
+    },
+    "src": "Q3 2026 sales update (prior year)"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 3,
+    "v": {
+     "Fragrance and Fashion": 1029.0,
+     "Makeup": 275.6,
+     "Skincare": 141.2
+    },
+    "src": "FY 2025 results"
+   },
+   {
+    "end": "2026-03-31",
+    "months": 3,
+    "v": {
+     "Fragrance and Fashion": 897.2,
+     "Makeup": 170.8,
+     "Skincare": 147.3
+    },
+    "src": "Q1 2026 sales update"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 3,
+    "v": {
+     "Fragrance and Fashion": 819.0,
+     "Makeup": 188.0,
+     "Skincare": 131.5
+    },
+    "src": "derived: 9M 2026 - Q1 - Q3"
+   },
+   {
+    "end": "2026-09-30",
+    "months": 3,
+    "v": {
+     "Fragrance and Fashion": 985.8,
+     "Makeup": 269.7,
+     "Skincare": 135.3
+    },
+    "src": "Q3 2026 sales update"
+   }
+  ]
+ },
+ "geo": {
+  "names": [
+   "EMEA",
+   "Americas",
+   "Asia-Pacific"
+  ],
+  "periods": [
+   {
+    "end": "2023-09-30",
+    "months": 3,
+    "v": {
+     "EMEA": 593.7,
+     "Americas": 434.2,
+     "Asia-Pacific": 103.2
+    },
+    "src": "Q3 2024 sales update (prior year, old basis: segments before eliminations of EUR3m)"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 3,
+    "v": {
+     "EMEA": 699.0,
+     "Americas": 359.1,
+     "Asia-Pacific": 133.6
+    },
+    "src": "Q4 2024 sales update (prior year, old basis: segments before eliminations of ~EUR4m)"
+   },
+   {
+    "end": "2024-03-31",
+    "months": 3,
+    "v": {
+     "EMEA": 617.0,
+     "Americas": 404.4,
+     "Asia-Pacific": 97.0
+    },
+    "src": "Q1 2025 sales update (prior year)"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 3,
+    "v": {
+     "EMEA": 536.6,
+     "Americas": 409.5,
+     "Asia-Pacific": 106.7
+    },
+    "src": "Q2 2025 sales update (prior year)"
+   },
+   {
+    "end": "2024-09-30",
+    "months": 3,
+    "v": {
+     "EMEA": 676.1,
+     "Americas": 476.7,
+     "Asia-Pacific": 104.2
+    },
+    "src": "segments derived: FY24 - Q4 24 - H1 24 (restated basis); regions from Q3 2024 sales update"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 3,
+    "v": {
+     "EMEA": 790.4,
+     "Americas": 424.0,
+     "Asia-Pacific": 147.2
+    },
+    "src": "FY 2025 results (prior year)"
+   },
+   {
+    "end": "2025-03-31",
+    "months": 3,
+    "v": {
+     "EMEA": 643.8,
+     "Americas": 451.0,
+     "Asia-Pacific": 111.1
+    },
+    "src": "Q1 2025 sales update"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 3,
+    "v": {
+     "EMEA": 555.0,
+     "Americas": 416.0,
+     "Asia-Pacific": 122.5
+    },
+    "src": "Q2 2025 sales update (Skincare = total - FF - Makeup)"
+   },
+   {
+    "end": "2025-09-30",
+    "months": 3,
+    "v": {
+     "EMEA": 699.3,
+     "Americas": 463.7,
+     "Asia-Pacific": 133.9
+    },
+    "src": "Q3 2026 sales update (prior year)"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 3,
+    "v": {
+     "EMEA": 853.9,
+     "Americas": 428.9,
+     "Asia-Pacific": 162.9
+    },
+    "src": "FY 2025 results"
+   },
+   {
+    "end": "2026-03-31",
+    "months": 3,
+    "v": {
+     "EMEA": 655.9,
+     "Americas": 428.3,
+     "Asia-Pacific": 131.0
+    },
+    "src": "Q1 2026 sales update"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 3,
+    "v": {
+     "EMEA": 565.3,
+     "Americas": 430.9,
+     "Asia-Pacific": 142.5
+    },
+    "src": "derived: 9M 2026 - Q1 - Q3"
+   },
+   {
+    "end": "2026-09-30",
+    "months": 3,
+    "v": {
+     "EMEA": 727.5,
+     "Americas": 506.7,
+     "Asia-Pacific": 156.5
+    },
+    "src": "Q3 2026 sales update"
+   }
+  ]
+ },
+ "note": "Puig sales updates / results press releases (uploads.puig.com). Listed May 2024. Quarterly from Q3 2023 (Q1/Q2 2023 only available as H1, not filled). 2023 segment values are on the old basis, before inter-segment eliminations (EUR3-4m/quarter, not included) so segment sum exceeds total by ~0.3%; from 2024 Puig restated segments net of eliminations (sum = total). 2024Q3 segments and 2026Q2 derived by subtracting cumulatives; 2025Q2 Skincare = Q2 total - other segments. Regions sum to total within ±0.5."
+}

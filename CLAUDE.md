@@ -36,6 +36,7 @@ scrape_seg_sec.py ─> segments_sec.json    │
 scrape_seg_edgar.py ─> segments_edgar.json│
 scrape_seg_hk.py  ─> segments_hk.json     │
 scrape_seg_jp_edinetdb.py ─> segments_jp_hist.json │
+scrape_qa_us.py   ─> qa_us.json (+ ai_qa_us.py → qa/us_*.json) │
 scrape_pr_us.py   ─> briefs_us.json       │  '회사가 뭐라 했나' (+ briefs.py)
 scrape_desc.py    ─> desc.json            ┘
 (닛케이/나스닥/HKEXnews/야후/SEC/TDnet/stockanalysis)
@@ -72,6 +73,7 @@ scrape_desc.py    ─> desc.json            ┘
 | 실적 수치·분기 이름(`scrape_fin*.py` · `build.py` 의 unstack) | `docs/notes/financials.md` |
 | 사업부·지역·수주·AI 판독(`scrape_seg_*.py` · `geojp.py` · `ai_seg.py` · `ai_fill.py`) | `docs/notes/segments.md` |
 | 실적 브리핑(`briefs.py` · `scrape_pr_us.py` · `briefBlock`) | `docs/notes/briefs.md` |
+| 컨콜 탭·설명회 질의응답(`scrape_qa_jp.py` · `ai_qa_jp.py` · `scrape_qa_us.py` · `ai_qa_us.py` · `ccHtml`) | `docs/notes/qa.md` |
 | GitHub Actions 워크플로(`.github/workflows/` — 주기·충돌·이어달리기·푸시·담당 파일 표) | `docs/notes/workflows.md` |
 | 실시간 서버·텔레그램(`realtime/` — 지연 원인·보낼 회사 고르기·가이던스) | `docs/notes/realtime.md` |
 
@@ -81,7 +83,7 @@ scrape_desc.py    ─> desc.json            ┘
 - **조용한 0건을 만들지 않는다.** 수집기의 검증을 끄거나 약하게 만들지 않는다. 막힌 것 같으면 먼저 우리 쪽 눈을 의심한다.
 - 규칙을 넓히기 전후로 **실제 데이터에 돌려** 새로 걸리는 것을 눈으로 본다.
 - `index.html` 은 직접 고치지 않는다 — `build.py` 가 덮어쓴다. 표준 라이브러리만 쓴다.
-- 종목 열쇠는 `시장:코드` 다. 통화를 환산하지 않는다. 연간 막대는 그리지 않는다(분기만).
+- 종목 열쇠는 `시장:코드` 다. 통화를 환산하지 않는다(예외: 실적 비교 탭 · 상세창 「mil USD」 단추). 연간 막대는 그리지 않는다(분기만).
 - **은행·리츠는 세 시장 공통으로 싣지 않는다**(`markets.excluded`). 텔레그램은 더 거른다 — 금융·화학·철강·캐는 회사·
   미국 건설·신약 바이오·코인 관련·시총 1,000억 원 미만(`realtime/app.py` 의 `tg_pick`, 목록은 `docs/notes/realtime.md`).
 - **수집 워크플로는 main 에서만 돈다.** 한 파일의 주인은 워크플로 하나다(담당 표는 `docs/notes/workflows.md`).

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-시장 레지스트리 — 일본 / 미국 / 홍콩.
+시장 레지스트리 — 일본 / 미국 / 홍콩 / 한국.
 
 시장마다 수집 소스도 다르고 원본 언어도 다르고 휴장일도 다르다.
 그 차이를 여기 한 군데 모아두고, build.py 는 이 표만 보고 합친다.
@@ -65,10 +65,42 @@ MARKETS = {
         "note": "공시 기준입니다. 이미 발표된 실적이며 앞으로의 예정일이 아닙니다.",
         "past_only": True,
     },
+    # 한국(회원님 12/9, docs/intent/korea.md) — 해외 피어와 나란히 보려고 넣은 소비재·메모리·기판·전력기기 회사만(시총 1조 원↑).
+    # 수집기가 없다: kr_pack.py 가 세션에서 MCP 로 받은 것(data/kr_raw)을 earnings_kr.json · financials_kr.json 으로 묶는다.
+    # 지난 발표일은 DART 잠정실적·정기보고서 접수일, 앞날은 어닝콜 일정이 잡힌 회사만 있다 — 그래서 홍콩처럼 past_only.
+    "kr": {
+        "ko": "한국",
+        "flag": "🇰🇷",
+        "accent": "#3FC1A5",
+        "data": "earnings_kr.json",
+        "tz": "Asia/Seoul",
+        "scraper": "kr_pack.py",
+        "timing": False,
+        # 시총은 earnings_kr.json 의 cap_krw(받아 둔 값) → scrape_caps.py 가 야후(.KS/.KQ)로 갈아 쓴다.
+        "cap": False,
+        "note": "DART 공시 기준(잠정실적·정기보고서 접수일). 앞날은 어닝콜 일정이 잡힌 회사만 '예정'으로 보입니다. "
+                "실적 숫자는 한 번 받아 둔 것이며 자동 갱신은 아직 없습니다.",
+        "past_only": True,
+        "auto": False,          # 자동 수집이 없다 — 화면이 '회사가 발표하면 그날 채워진다'고 말하지 않게
+    },
+    # 유럽(회원님 12/9, docs/intent/europe.md) — 피어로 볼 화장품·미용 / 명품·의류 / 반도체 / 전력기기 회사만(companies_eu.py).
+    # scrape_eu.py(워크플로 eu.yml)가 stockanalysis 에서 실적·다음 발표일·시총을 받는다. 지난 발표일은 받을 곳이 없어 앞날만 있다.
+    "eu": {
+        "ko": "유럽",
+        "flag": "🇪🇺",
+        "accent": "#5B8DEF",
+        "data": "earnings_eu.json",
+        "tz": "Europe/Paris",
+        "scraper": "scrape_eu.py",
+        "timing": False,
+        "cap": False,
+        "note": "다음 발표 예정일만 있습니다(지난 발표일은 받을 곳이 없음). 반기에만 이익을 내는 회사는 반기로 보입니다.",
+        "past_only": False,
+    },
 }
 
 # 화면에 나오는 순서. 시가총액이 아니라 '한국 투자자가 자주 보는 순서'다.
-MARKET_ORDER = ["us", "jp", "hk"]
+MARKET_ORDER = ["us", "jp", "hk", "kr", "eu"]
 
 # ── 한국 시간 환산 ─────────────────────────────────────────────────
 # 캘린더 칸을 '그 시장의 현지 날짜'로 나누면 한국에서 볼 때 어긋난다.
@@ -167,7 +199,25 @@ HOLIDAYS_HK = {
     "2026-12-25": "聖誕節",
 }
 
-HOLIDAYS = {"jp": HOLIDAYS_JP, "us": HOLIDAYS_US, "hk": HOLIDAYS_HK}
+# 한국(KRX) 2026년 휴장일. 설·추석·부처님오신날은 음력 — 해가 바뀌면 KRX 휴장일표로 검산할 것.
+# 확실치 않은 날은 넣지 않는다(위 홍콩과 같은 원칙). 한국 화면은 지난 공시가 대부분이라 영향이 작다.
+HOLIDAYS_KR = {
+    "2026-01-01": "신정",
+    "2026-02-16": "설날 연휴", "2026-02-17": "설날", "2026-02-18": "설날 연휴",   # 음력 — 검산 대상
+    "2026-03-02": "삼일절(대체)",
+    "2026-05-01": "근로자의 날",
+    "2026-05-05": "어린이날",
+    "2026-05-25": "부처님오신날(대체)",                                          # 음력 — 검산 대상
+    "2026-06-03": "지방선거",
+    "2026-08-17": "광복절(대체)",
+    "2026-09-24": "추석 연휴", "2026-09-25": "추석",                             # 음력 — 검산 대상
+    "2026-10-05": "개천절(대체)",
+    "2026-10-09": "한글날",
+    "2026-12-25": "성탄절",
+    "2026-12-31": "연말 휴장",
+}
+
+HOLIDAYS = {"jp": HOLIDAYS_JP, "us": HOLIDAYS_US, "hk": HOLIDAYS_HK, "kr": HOLIDAYS_KR, "eu": {}}
 
 # 휴장일 한글 표기. 닫힌 집합이라 전량 대역한다.
 HOLIDAY_KO = {
@@ -254,6 +304,8 @@ MARKET_KO = {
     "NASDAQ": "나스닥", "NYSE": "뉴욕", "AMEX": "아멕스", "NYSE American": "아멕스",
     # 홍콩
     "Main Board": "메인보드", "GEM": "GEM",
+    # 한국
+    "KOSPI": "코스피", "KOSDAQ": "코스닥",
 }
 
 # 발표 시각. 미국만 원본에 있다.
@@ -658,6 +710,27 @@ def hk_too_small(key, cap_usd_bn, krw_per_usd):
     return cap_usd_bn * 1e9 * krw_per_usd < HK_MIN_KRW
 
 
+# 시장별 시총 하한 — 이 밑은 사이트(캘린더·검색·상세창)에서 뺀다. 회원님 12/11: "일본, 홍콩, 미국 다 시총 500억 언더는 걍 싹 다 지워버려".
+# 홍콩은 12/3 부터 1,000억이라 그대로 둔다(더 높다). 시총을 모르는 회사(0)는 빼지 않는다 — 못 받은 큰 회사일 수 있다.
+MIN_KRW_BY_MKT = {"us": 5e10, "jp": 5e10, "hk": HK_MIN_KRW}
+# 작아도 남기는 회사 — 회원님 12/11 차트 보고 고름: 컨범(공장 자동화 진공 부품) · NKK스위치즈(산업용 스위치) · 세컨드사이트애널리티카(AI 도입 지원) · 토리도리(인플루언서 마케팅).
+SMALL_KEEP = {"jp:6265", "jp:6943", "jp:5028", "jp:9337",
+              "jp:2928"}   # RIZAP 그룹 — 삿포로 단독 상장이라 야후 시총이 없다(연매출 1,500억 엔대). 시총 모름 거름의 예외
+
+
+def too_small(key, cap_usd_bn, krw_per_usd):
+    """시장별 하한(MIN_KRW_BY_MKT)보다 시총이 작은가. 홍콩 예외(HK_SMALL_KEEP)는 그대로."""
+    m = key.split(":")[0]
+    if key in SMALL_KEEP:
+        return False
+    if m == "hk":
+        return hk_too_small(key, cap_usd_bn, krw_per_usd)
+    lo = MIN_KRW_BY_MKT.get(m)
+    if not lo or not cap_usd_bn or not krw_per_usd:
+        return False
+    return cap_usd_bn * 1e9 * krw_per_usd < lo
+
+
 # 홍콩 '짜치는 회사' 거름의 예외 — 회원님 12/3: IMAX차이나·퉁런탕은 남기고, 퍼펙트메디컬도 · "산업이 미용이면 다 빼(남겨) — 산업 순풍이 좋다".
 # 미용 여부는 build.py 의 hk_weak 가 한국어 사업 설명(미용·뷰티·화장품·성형·에스테틱)으로 본다.
 HK_WEAK_KEEP = {"hk:01970", "hk:01666", "hk:01830"}
@@ -688,6 +761,8 @@ def excluded(mkt, name="", sector="", industry="", key=""):
         return sector == "Real Estate" and bool(_US_NAME_REIT.search(name or ""))
     if mkt == "hk":
         return bool(_HK_NAME_OUT.search(name or ""))
+    if mkt == "kr":                     # 한국은 손으로 고른 목록(소비재·메모리·기판·전력기기)이라 은행·리츠가 없다 — 업종 이름으로만 한 번 더
+        return bool(_re.search(r"은행|리츠|부동산|금융지주", (sector or "") + " " + (name or "")))
     return False
 
 

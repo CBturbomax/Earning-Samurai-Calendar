@@ -1,0 +1,645 @@
+{
+ "code": "MONC",
+ "cur": "EUR",
+ "unit": "million",
+ "seg": {
+  "names": [
+   "Moncler",
+   "Stone Island"
+  ],
+  "periods": [
+   {
+    "end": "2018-03-31",
+    "months": 3,
+    "v": {
+     "Moncler": 332.0
+    },
+    "src": "Q1 2019 press release (EMEA = EMEA excl. Italy + Italy)"
+   },
+   {
+    "end": "2018-06-30",
+    "months": 3,
+    "v": {
+     "Moncler": 161.5
+    },
+    "src": "= H1 - Q1 (H1 2019 press release (EMEA = EMEA excl. Italy + Italy); Q1 2019 press release (EMEA = EMEA excl. Italy + Italy))"
+   },
+   {
+    "end": "2018-09-30",
+    "months": 3,
+    "v": {
+     "Moncler": 379.1
+    },
+    "src": "= 9M - H1 (9M 2019 press release (EMEA = EMEA excl. Italy + Italy); H1 2019 press release (EMEA = EMEA excl. Italy + Italy))"
+   },
+   {
+    "end": "2018-12-31",
+    "months": 3,
+    "v": {
+     "Moncler": 547.4
+    },
+    "src": "= FY - 9M (FY 2018 press release (EMEA = EMEA excl. Italy + Italy); 9M 2019 press release (EMEA = EMEA excl. Italy + Italy))"
+   },
+   {
+    "end": "2019-03-31",
+    "months": 3,
+    "v": {
+     "Moncler": 378.5
+    },
+    "src": "Q1 2019 press release (EMEA = EMEA excl. Italy + Italy)"
+   },
+   {
+    "end": "2019-06-30",
+    "months": 3,
+    "v": {
+     "Moncler": 191.7
+    },
+    "src": "= H1 - Q1 (H1 2019 press release (EMEA = EMEA excl. Italy + Italy); Q1 2019 press release (EMEA = EMEA excl. Italy + Italy))"
+   },
+   {
+    "end": "2019-09-30",
+    "months": 3,
+    "v": {
+     "Moncler": 425.0
+    },
+    "src": "= 9M - H1 (9M 2019 press release (Asia = 'Asia and Rest of the World') (EMEA = EMEA excl. Italy + Italy); H1 2019 press release (EMEA = EMEA excl. Italy + Italy))"
+   },
+   {
+    "end": "2019-12-31",
+    "months": 3,
+    "v": {
+     "Moncler": 632.4
+    },
+    "src": "= FY - 9M (FY 2020 press release (EMEA = EMEA excl. Italy + Italy); 9M 2019 press release (Asia = 'Asia and Rest of the World') (EMEA = EMEA excl. Italy + Italy))"
+   },
+   {
+    "end": "2020-03-31",
+    "months": 3,
+    "v": {
+     "Moncler": 310.1
+    },
+    "src": "Q1 2021 press release (EMEA = EMEA excl. Italy + Italy)"
+   },
+   {
+    "end": "2020-06-30",
+    "months": 3,
+    "v": {
+     "Moncler": 93.2
+    },
+    "src": "= H1 - Q1 (H1 2021 press release; Q1 2021 press release (EMEA = EMEA excl. Italy + Italy))"
+   },
+   {
+    "end": "2020-09-30",
+    "months": 3,
+    "v": {
+     "Moncler": 361.8
+    },
+    "src": "= 9M - H1 (9M 2021 press release; H1 2021 press release)"
+   },
+   {
+    "end": "2020-12-31",
+    "months": 3,
+    "v": {
+     "Moncler": 675.3
+    },
+    "src": "= FY - 9M (FY 2021 press release; 9M 2021 press release)"
+   },
+   {
+    "end": "2021-03-31",
+    "months": 3,
+    "v": {
+     "Moncler": 365.5
+    },
+    "src": "Q1 2022 press release"
+   },
+   {
+    "end": "2021-06-30",
+    "months": 3,
+    "v": {
+     "Moncler": 200.1,
+     "Stone Island": 56.2
+    },
+    "src": "= H1 - Q1 (H1 2021 press release; Q1 2022 press release) ; Stone Island from H1/9M/FY 2021 releases"
+   },
+   {
+    "end": "2021-09-30",
+    "months": 3,
+    "v": {
+     "Moncler": 455.3,
+     "Stone Island": 100.1
+    },
+    "src": "= 9M - H1 (9M 2021 press release; H1 2021 press release) ; Stone Island from H1/9M/FY 2021 releases"
+   },
+   {
+    "end": "2021-12-31",
+    "months": 3,
+    "v": {
+     "Moncler": 803.3,
+     "Stone Island": 65.6
+    },
+    "src": "= FY - 9M (FY 2021 press release; 9M 2021 press release) ; Stone Island from H1/9M/FY 2021 releases"
+   },
+   {
+    "end": "2022-03-31",
+    "months": 3,
+    "v": {
+     "Moncler": 473.4,
+     "Stone Island": 116.5
+    },
+    "src": "Q1 2022 press release"
+   },
+   {
+    "end": "2022-06-30",
+    "months": 3,
+    "v": {
+     "Moncler": 250.9,
+     "Stone Island": 77.6
+    },
+    "src": "= H1 - Q1 (H1 2023 press release; Q1 2022 press release)"
+   },
+   {
+    "end": "2022-09-30",
+    "months": 3,
+    "v": {
+     "Moncler": 528.2,
+     "Stone Island": 110.0
+    },
+    "src": "= 9M - H1 (9M 2023 press release; H1 2023 press release)"
+   },
+   {
+    "end": "2022-12-31",
+    "months": 3,
+    "v": {
+     "Moncler": 949.3,
+     "Stone Island": 97.0
+    },
+    "src": "= FY - 9M (FY2023 press release; 9M 2023 press release)"
+   },
+   {
+    "end": "2023-03-31",
+    "months": 3,
+    "v": {
+     "Moncler": 604.8,
+     "Stone Island": 121.6
+    },
+    "src": "Q1 2024 press release"
+   },
+   {
+    "end": "2023-06-30",
+    "months": 3,
+    "v": {
+     "Moncler": 330.2,
+     "Stone Island": 80.0
+    },
+    "src": "= H1 - Q1 (H1 2023 press release; Q1 2024 press release)"
+   },
+   {
+    "end": "2023-09-30",
+    "months": 3,
+    "v": {
+     "Moncler": 561.2,
+     "Stone Island": 108.5
+    },
+    "src": "= 9M - H1 (9M 2023 press release; H1 2023 press release)"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 3,
+    "v": {
+     "Moncler": 1076.9,
+     "Stone Island": 101.0
+    },
+    "src": "= FY - 9M (FY2023 press release; 9M 2023 press release)"
+   },
+   {
+    "end": "2024-03-31",
+    "months": 3,
+    "v": {
+     "Moncler": 705.0,
+     "Stone Island": 113.0
+    },
+    "src": "Q1 2025 press release"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 3,
+    "v": {
+     "Moncler": 336.3,
+     "Stone Island": 75.9
+    },
+    "src": "= H1 - Q1 (H1 2025 press release; Q1 2025 press release)"
+   },
+   {
+    "end": "2024-09-30",
+    "months": 3,
+    "v": {
+     "Moncler": 532.0,
+     "Stone Island": 103.6
+    },
+    "src": "= 9M - H1 (9M 2025 press release; H1 2025 press release)"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 3,
+    "v": {
+     "Moncler": 1134.1,
+     "Stone Island": 109.2
+    },
+    "src": "= FY - 9M (FY2025 press release; 9M 2025 press release)"
+   },
+   {
+    "end": "2025-03-31",
+    "months": 3,
+    "v": {
+     "Moncler": 721.8,
+     "Stone Island": 107.3
+    },
+    "src": "Q1 2026 press release"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 3,
+    "v": {
+     "Moncler": 317.2,
+     "Stone Island": 79.4
+    },
+    "src": "= H1 - Q1 (H1 2026 press release; Q1 2026 press release)"
+   },
+   {
+    "end": "2025-09-30",
+    "months": 3,
+    "v": {
+     "Moncler": 514.2,
+     "Stone Island": 101.4
+    },
+    "src": "= 9M - H1 (9M 2026 press release; H1 2026 press release)"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 3,
+    "v": {
+     "Moncler": 1167.7,
+     "Stone Island": 123.1
+    },
+    "src": "= FY - 9M (FY2025 press release; 9M 2026 press release)"
+   },
+   {
+    "end": "2026-03-31",
+    "months": 3,
+    "v": {
+     "Moncler": 766.5,
+     "Stone Island": 114.1
+    },
+    "src": "Q1 2026 press release"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 3,
+    "v": {
+     "Moncler": 323.1,
+     "Stone Island": 86.3
+    },
+    "src": "= H1 - Q1 (H1 2026 press release; Q1 2026 press release)"
+   },
+   {
+    "end": "2026-09-30",
+    "months": 3,
+    "v": {
+     "Moncler": 499.6,
+     "Stone Island": 105.9
+    },
+    "src": "= 9M - H1 (9M 2026 press release; H1 2026 press release)"
+   }
+  ]
+ },
+ "geo": {
+  "names": [
+   "Asia",
+   "EMEA",
+   "Americas"
+  ],
+  "periods": [
+   {
+    "end": "2018-03-31",
+    "months": 3,
+    "v": {
+     "Asia": 146.4,
+     "EMEA": 139.8,
+     "Americas": 45.8
+    },
+    "src": "Q1 2019 press release (EMEA = EMEA excl. Italy + Italy)"
+   },
+   {
+    "end": "2018-06-30",
+    "months": 3,
+    "v": {
+     "Asia": 64.0,
+     "EMEA": 70.5,
+     "Americas": 27.0
+    },
+    "src": "= H1 - Q1 (H1 2019 press release (EMEA = EMEA excl. Italy + Italy); Q1 2019 press release (EMEA = EMEA excl. Italy + Italy))"
+   },
+   {
+    "end": "2018-09-30",
+    "months": 3,
+    "v": {
+     "Asia": 128.7,
+     "EMEA": 185.0,
+     "Americas": 65.5
+    },
+    "src": "= 9M - H1 (9M 2019 press release (EMEA = EMEA excl. Italy + Italy); H1 2019 press release (EMEA = EMEA excl. Italy + Italy))"
+   },
+   {
+    "end": "2018-12-31",
+    "months": 3,
+    "v": {
+     "Asia": 277.0,
+     "EMEA": 180.2,
+     "Americas": 90.2
+    },
+    "src": "= FY - 9M (FY 2018 press release (EMEA = EMEA excl. Italy + Italy); 9M 2019 press release (EMEA = EMEA excl. Italy + Italy))"
+   },
+   {
+    "end": "2019-03-31",
+    "months": 3,
+    "v": {
+     "Asia": 171.1,
+     "EMEA": 153.9,
+     "Americas": 53.5
+    },
+    "src": "Q1 2019 press release (EMEA = EMEA excl. Italy + Italy)"
+   },
+   {
+    "end": "2019-06-30",
+    "months": 3,
+    "v": {
+     "Asia": 78.2,
+     "EMEA": 83.5,
+     "Americas": 30.0
+    },
+    "src": "= H1 - Q1 (H1 2019 press release (EMEA = EMEA excl. Italy + Italy); Q1 2019 press release (EMEA = EMEA excl. Italy + Italy))"
+   },
+   {
+    "end": "2019-09-30",
+    "months": 3,
+    "v": {
+     "Asia": 153.7,
+     "EMEA": 195.6,
+     "Americas": 75.7
+    },
+    "src": "= 9M - H1 (9M 2019 press release (Asia = 'Asia and Rest of the World') (EMEA = EMEA excl. Italy + Italy); H1 2019 press release (EMEA = EMEA excl. Italy + Italy))"
+   },
+   {
+    "end": "2019-12-31",
+    "months": 3,
+    "v": {
+     "Asia": 312.2,
+     "EMEA": 215.6,
+     "Americas": 104.7
+    },
+    "src": "= FY - 9M (FY 2020 press release (EMEA = EMEA excl. Italy + Italy); 9M 2019 press release (Asia = 'Asia and Rest of the World') (EMEA = EMEA excl. Italy + Italy))"
+   },
+   {
+    "end": "2020-03-31",
+    "months": 3,
+    "v": {
+     "Asia": 132.7,
+     "EMEA": 135.7,
+     "Americas": 41.7
+    },
+    "src": "Q1 2021 press release (EMEA = EMEA excl. Italy + Italy)"
+   },
+   {
+    "end": "2020-06-30",
+    "months": 3,
+    "v": {
+     "Asia": 49.0,
+     "EMEA": 36.1,
+     "Americas": 8.1
+    },
+    "src": "= H1 - Q1 (H1 2021 press release; Q1 2021 press release (EMEA = EMEA excl. Italy + Italy))"
+   },
+   {
+    "end": "2020-09-30",
+    "months": 3,
+    "v": {
+     "Asia": 144.4,
+     "EMEA": 153.6,
+     "Americas": 63.8
+    },
+    "src": "= 9M - H1 (9M 2021 press release; H1 2021 press release)"
+   },
+   {
+    "end": "2020-12-31",
+    "months": 3,
+    "v": {
+     "Asia": 391.8,
+     "EMEA": 176.4,
+     "Americas": 107.1
+    },
+    "src": "= FY - 9M (FY 2021 press release; 9M 2021 press release)"
+   },
+   {
+    "end": "2021-03-31",
+    "months": 3,
+    "v": {
+     "Asia": 198.1,
+     "EMEA": 113.9,
+     "Americas": 53.4
+    },
+    "src": "Q1 2022 press release"
+   },
+   {
+    "end": "2022-03-31",
+    "months": 3,
+    "v": {
+     "Asia": 251.0,
+     "EMEA": 252.2,
+     "Americas": 86.7
+    },
+    "src": "Moncler + Stone Island brand regions; Q1 2022 press release"
+   },
+   {
+    "end": "2022-06-30",
+    "months": 3,
+    "v": {
+     "Asia": 115.4,
+     "EMEA": 150.6,
+     "Americas": 62.5
+    },
+    "src": "Moncler + Stone Island brand regions; = H1 - Q1 (H1 2023 press release; Q1 2022 press release)"
+   },
+   {
+    "end": "2022-09-30",
+    "months": 3,
+    "v": {
+     "Asia": 233.9,
+     "EMEA": 301.6,
+     "Americas": 102.7
+    },
+    "src": "Moncler + Stone Island brand regions; = 9M - H1 (9M 2023 press release; H1 2023 press release)"
+   },
+   {
+    "end": "2022-12-31",
+    "months": 3,
+    "v": {
+     "Asia": 509.1,
+     "EMEA": 378.7,
+     "Americas": 158.4
+    },
+    "src": "Moncler + Stone Island brand regions; = FY - 9M (FY2023 press release; 9M 2023 press release)"
+   },
+   {
+    "end": "2023-03-31",
+    "months": 3,
+    "v": {
+     "Asia": 327.4,
+     "EMEA": 303.8,
+     "Americas": 95.3
+    },
+    "src": "Moncler + Stone Island brand regions; Q1 2024 press release"
+   },
+   {
+    "end": "2023-06-30",
+    "months": 3,
+    "v": {
+     "Asia": 168.2,
+     "EMEA": 182.5,
+     "Americas": 59.4
+    },
+    "src": "Moncler + Stone Island brand regions; = H1 - Q1 (H1 2023 press release; Q1 2024 press release)"
+   },
+   {
+    "end": "2023-09-30",
+    "months": 3,
+    "v": {
+     "Asia": 267.6,
+     "EMEA": 311.9,
+     "Americas": 90.3
+    },
+    "src": "Moncler + Stone Island brand regions; = 9M - H1 (9M 2023 press release; H1 2023 press release)"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 3,
+    "v": {
+     "Asia": 617.7,
+     "EMEA": 399.8,
+     "Americas": 160.4
+    },
+    "src": "Moncler + Stone Island brand regions; = FY - 9M (FY2023 press release; 9M 2023 press release)"
+   },
+   {
+    "end": "2024-03-31",
+    "months": 3,
+    "v": {
+     "Asia": 390.0,
+     "EMEA": 323.6,
+     "Americas": 104.4
+    },
+    "src": "Moncler + Stone Island brand regions; Q1 2025 press release"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 3,
+    "v": {
+     "Asia": 169.7,
+     "EMEA": 185.8,
+     "Americas": 56.7
+    },
+    "src": "Moncler + Stone Island brand regions; = H1 - Q1 (H1 2025 press release; Q1 2025 press release)"
+   },
+   {
+    "end": "2024-09-30",
+    "months": 3,
+    "v": {
+     "Asia": 259.2,
+     "EMEA": 297.9,
+     "Americas": 78.5
+    },
+    "src": "Moncler + Stone Island brand regions; = 9M - H1 (9M 2025 press release; H1 2025 press release)"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 3,
+    "v": {
+     "Asia": 665.3,
+     "EMEA": 411.0,
+     "Americas": 167.0
+    },
+    "src": "Moncler + Stone Island brand regions; = FY - 9M (FY2025 press release; 9M 2025 press release)"
+   },
+   {
+    "end": "2025-03-31",
+    "months": 3,
+    "v": {
+     "Asia": 412.0,
+     "EMEA": 313.7,
+     "Americas": 103.3
+    },
+    "src": "Moncler + Stone Island brand regions; Q1 2026 press release"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 3,
+    "v": {
+     "Asia": 166.1,
+     "EMEA": 175.0,
+     "Americas": 55.6
+    },
+    "src": "Moncler + Stone Island brand regions; = H1 - Q1 (H1 2026 press release; Q1 2026 press release)"
+   },
+   {
+    "end": "2025-09-30",
+    "months": 3,
+    "v": {
+     "Asia": 248.8,
+     "EMEA": 288.5,
+     "Americas": 78.3
+    },
+    "src": "Moncler + Stone Island brand regions; = 9M - H1 (9M 2026 press release; H1 2026 press release)"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 3,
+    "v": {
+     "Asia": 705.5,
+     "EMEA": 405.3,
+     "Americas": 180.1
+    },
+    "src": "Moncler + Stone Island brand regions; = FY - 9M (FY2025 press release; 9M 2026 press release)"
+   },
+   {
+    "end": "2026-03-31",
+    "months": 3,
+    "v": {
+     "Asia": 468.5,
+     "EMEA": 309.6,
+     "Americas": 102.6
+    },
+    "src": "Moncler + Stone Island brand regions; Q1 2026 press release"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 3,
+    "v": {
+     "Asia": 184.8,
+     "EMEA": 166.0,
+     "Americas": 58.5
+    },
+    "src": "Moncler + Stone Island brand regions; = H1 - Q1 (H1 2026 press release; Q1 2026 press release)"
+   },
+   {
+    "end": "2026-09-30",
+    "months": 3,
+    "v": {
+     "Asia": 255.8,
+     "EMEA": 269.5,
+     "Americas": 80.2
+    },
+    "src": "Moncler + Stone Island brand regions; = 9M - H1 (9M 2026 press release; H1 2026 press release)"
+   }
+  ]
+ },
+ "note": "seg: brands, 2018Q1-2026Q3 every quarter. Stone Island consolidated from 1 Apr 2021, so before 2021Q2 Moncler brand = group and Stone Island is empty. Moncler publishes Q1, H1, 9M, FY: Q2 = H1 - Q1, Q3 = 9M - H1, Q4 = FY - 9M (calculated). geo: group regions = Moncler brand region + Stone Island brand region (both company-published), 2018Q1-2021Q1 and 2022Q1-2026Q3. 2021Q2-Q4 empty: Stone Island regional amounts for the 2021 consolidated period were not disclosed (only %). Before 2021 Moncler reported Italy and EMEA (excl. Italy) separately and 'Asia and Rest of the World'; EMEA here = EMEA excl. Italy + Italy, matching the 2021 restated 2020 comparatives; Asia and Rest of the World renamed Asia (FY2020 release shows FY2019 under Asia with same value basis). Sums equal totals."
+}

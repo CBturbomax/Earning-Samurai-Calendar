@@ -64,6 +64,7 @@ jobs:
       TOK1: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       TOK2: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN_2 }}
       CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
+      EDINETDB_KEY: ${{ secrets.EDINETDB_KEY }}
       AIFILL_RETRY: '1'
       AIFILL_TOKENS: ${{ matrix.tok }}
       AI_MODEL: haiku          # 가장 가벼운 모델 — 합계 검산이 틀린 답을 거른다
@@ -76,6 +77,11 @@ jobs:
       AIFILL_WORKERS: "${{ matrix.w || '1' }}"   # Codex 갈래는 두 줄
       SEC_UA: 'Earning Samurai Calendar (cbpark@wisdomasset.co.kr)'
     steps:
+      - uses: actions/cache/restore@v4      # 코덱스 로그인(잠근 auth.json) — 주인은 codex_refresh.yml(12/12)
+        with:
+          path: ~/.codex-store
+          key: codex-auth-none
+          restore-keys: codex-auth-
       - uses: actions/checkout@v4
       - name: 최신 main 으로 맞춘다
         run: |
@@ -100,7 +106,7 @@ jobs:
           case $pick in
             claude1) echo "CLAUDE_CODE_OAUTH_TOKEN=$TOK1" >> "$GITHUB_ENV"; echo "AI_ENGINE=claude" >> "$GITHUB_ENV"; echo "CLAUDE_TOK=${{ github.event.inputs.ctok || matrix.ctok }}" >> "$GITHUB_ENV";;
             claude2) echo "CLAUDE_CODE_OAUTH_TOKEN=$TOK2" >> "$GITHUB_ENV"; echo "AI_ENGINE=claude" >> "$GITHUB_ENV"; echo "CLAUDE_TOK=${{ github.event.inputs.ctok || matrix.ctok }}" >> "$GITHUB_ENV";;
-            codex)   mkdir -p ~/.codex && printf '%s' "$CODEX_AUTH_JSON" > ~/.codex/auth.json && chmod 600 ~/.codex/auth.json
+            codex)   mkdir -p ~/.codex && bash "$GITHUB_WORKSPACE/.github/scripts/codex_auth.sh" > ~/.codex/auth.json && chmod 600 ~/.codex/auth.json
                      echo "AI_ENGINE=codex" >> "$GITHUB_ENV";;
           esac
           [ -n "$pick" ] && echo "AI_READY=1" >> "$GITHUB_ENV" || true

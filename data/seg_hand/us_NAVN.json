@@ -1,0 +1,104 @@
+{
+ "key": "us:NAVN",
+ "cur": "USD",
+ "unit": "million",
+ "seg": {
+  "names": [
+   "사용량 기반 매출",
+   "구독 매출"
+  ],
+  "periods": [
+   {
+    "end": "2023-04-30",
+    "months": 3,
+    "v": {
+     "사용량 기반 매출": 87.8,
+     "구독 매출": 6.4
+    },
+    "src": "424B4(2025.10) Quarterly Disaggregated Revenue · 구독 = 매출 − 사용량"
+   },
+   {
+    "end": "2023-07-31",
+    "months": 3,
+    "v": {
+     "사용량 기반 매출": 91.9,
+     "구독 매출": 7.5
+    },
+    "src": "424B4(2025.10) Quarterly Disaggregated Revenue · 구독 = 매출 − 사용량"
+   },
+   {
+    "end": "2023-10-31",
+    "months": 3,
+    "v": {
+     "사용량 기반 매출": 102.2,
+     "구독 매출": 8.1
+    },
+    "src": "424B4(2025.10) Quarterly Disaggregated Revenue · 구독 = 매출 − 사용량"
+   },
+   {
+    "end": "2024-01-31",
+    "months": 3,
+    "v": {
+     "사용량 기반 매출": 89.9,
+     "구독 매출": 8.5
+    },
+    "src": "424B4(2025.10) Quarterly Disaggregated Revenue · 구독 = 매출 − 사용량"
+   },
+   {
+    "end": "2024-04-30",
+    "months": 3,
+    "v": {
+     "사용량 기반 매출": 111.0,
+     "구독 매출": 9.9
+    },
+    "src": "424B4(2025.10) Quarterly Disaggregated Revenue · 구독 = 매출 − 사용량"
+   },
+   {
+    "end": "2024-07-31",
+    "months": 3,
+    "v": {
+     "사용량 기반 매출": 121.5,
+     "구독 매출": 11.3
+    },
+    "src": "424B4(2025.10) Quarterly Disaggregated Revenue · 구독 = 매출 − 사용량"
+   },
+   {
+    "end": "2024-10-31",
+    "months": 3,
+    "v": {
+     "사용량 기반 매출": 139.2,
+     "구독 매출": 11.9
+    },
+    "src": "424B4(2025.10) Quarterly Disaggregated Revenue · 구독 = 매출 − 사용량"
+   },
+   {
+    "end": "2025-01-31",
+    "months": 3,
+    "v": {
+     "사용량 기반 매출": 118.7,
+     "구독 매출": 13.3
+    },
+    "src": "424B4(2025.10) Quarterly Disaggregated Revenue · 구독 = 매출 − 사용량"
+   },
+   {
+    "end": "2025-04-30",
+    "months": 3,
+    "v": {
+     "사용량 기반 매출": 143.1,
+     "구독 매출": 14.3
+    },
+    "src": "424B4(2025.10) Quarterly Disaggregated Revenue · 구독 = 매출 − 사용량"
+   },
+   {
+    "end": "2025-07-31",
+    "months": 3,
+    "v": {
+     "사용량 기반 매출": 156.5,
+     "구독 매출": 15.4
+    },
+    "src": "424B4(2025.10) Quarterly Disaggregated Revenue · 구독 = 매출 − 사용량"
+   }
+  ]
+ },
+ "note": "상장 전 분기는 공모 투자설명서(424B4)의 분기 매출 분해표. 2025.10 이후는 수집기 값이 이어 붙음."
+}

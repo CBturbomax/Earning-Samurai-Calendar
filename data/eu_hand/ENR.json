@@ -1,0 +1,81 @@
+{
+ "code": "ENR",
+ "cur": "EUR",
+ "unit": "million",
+ "basis": "연결손익계산서(Consolidated Statements of Income). 영업이익 = 'Operating income (loss)' 줄(IFRS 표의 회사 표기, 지분법이익 포함, 금융손익·세전 아님). 순이익 = Net income attributable to Shareholders of Siemens Energy AG(상장 전 분기는 회사 각주대로 'Siemens Group' 귀속분). 매출 = Revenue. | 영업이익은 비움: stockanalysis 의 최근 구간과 정의가 달라 이어 붙이면 이익률 추세가 틀어진다",
+ "periods": [
+  {
+   "end": "2019-09-30",
+   "months": 3,
+   "rev": 8293,
+   "op": null,
+   "ni": 50,
+   "src": "Earnings Release Q4 FY2020 (2020-11-10), prior-year column; op 계산값(아래 note)"
+  },
+  {
+   "end": "2019-12-31",
+   "months": 3,
+   "rev": 6373,
+   "op": null,
+   "ni": -142,
+   "src": "Earnings Release Q1 FY2021, prior-year column"
+  },
+  {
+   "end": "2020-03-31",
+   "months": 3,
+   "rev": 6780,
+   "op": null,
+   "ni": -103,
+   "src": "Earnings Release Q2 FY2021, prior-year column"
+  },
+  {
+   "end": "2020-06-30",
+   "months": 3,
+   "rev": 6675,
+   "op": null,
+   "ni": -990,
+   "src": "Earnings Release Q3 FY2021 (assets.omterra.com mirror of siemens-energy.com), prior-year column"
+  },
+  {
+   "end": "2020-09-30",
+   "months": 3,
+   "rev": 7629,
+   "op": null,
+   "ni": -372,
+   "src": "Earnings Release Q4 FY2021, prior-year column"
+  },
+  {
+   "end": "2020-12-31",
+   "months": 3,
+   "rev": 6541,
+   "op": null,
+   "ni": 64,
+   "src": "Earnings Release Q1 FY2022, prior-year column"
+  },
+  {
+   "end": "2021-03-31",
+   "months": 3,
+   "rev": 6484,
+   "op": null,
+   "ni": 24,
+   "src": "Earnings Release Q2 FY2022, prior-year column"
+  },
+  {
+   "end": "2021-06-30",
+   "months": 3,
+   "rev": 7262,
+   "op": null,
+   "ni": -230,
+   "src": "Ergebnisveröffentlichung Q3 GJ2022 (DE), Vorjahr; ni = Q3 FY2021 release 'Shareholders of Siemens Energy AG' (-230), DE 표의 Gewinn nach Steuern -307 − NCI -77 과 같음"
+  },
+  {
+   "end": "2021-09-30",
+   "months": 3,
+   "rev": 8196,
+   "op": null,
+   "ni": -310,
+   "src": "Earnings Release Q4 FY2022, prior-year column"
+  }
+ ],
+ "note": "각 분기는 1년 뒤 보도자료의 전년 비교 열(가장 나중 값). 상장(2020-09) 전 분기도 회사가 보도자료 비교값(combined financial statements 기준)으로 공개해 넣었다. 2019-09-30 의 op 90 은 Q4 FY2020 보도자료에 'Operating income' 줄이 아직 없어 같은 표의 Gross profit 1,098 − R&D 318 − SG&A 702 + 기타영업수익 20 − 기타영업비용 29 + 지분법이익 21 로 계산(FY21 부터 회사가 이 합을 Operating income 으로 표기 — 같은 식으로 Q4 FY2020 을 계산하면 −437 로 FY21 보도자료의 보고값과 일치). 검산: FY20 매출 합 27,457 = 연간, op 합 −1,990 vs −1,991, 순이익 −1,607 vs −1,606(반올림); FY21 매출 28,483 vs 28,482, op −356 vs −357, 순이익 −452 vs −453. 비운 기간: 2018 전체와 2019-03·2019-06 분기 — 분할 전이라 분기 비교값이 공개된 것을 찾지 못함(분할 설명서에는 반기·연간만). 주의: 기존 사이트(stockanalysis) opi 는 세전이익(예: 4Q21 −171 = Income before income taxes)이라 이 op 와 성격이 다르다 — 회사 'Operating income' 은 4Q21 −152."
+}

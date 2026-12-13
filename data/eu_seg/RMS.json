@@ -1,0 +1,976 @@
+{
+ "code": "RMS",
+ "cur": "EUR",
+ "unit": "million",
+ "seg": {
+  "names": [
+   "Leather Goods and Saddlery",
+   "Ready-to-wear and Accessories",
+   "Silk and Textiles",
+   "Other Hermès sectors",
+   "Perfume and Beauty",
+   "Watches",
+   "Other products"
+  ],
+  "periods": [
+   {
+    "end": "2018-03-31",
+    "months": 3,
+    "v": {
+     "Leather Goods and Saddlery": 691.3,
+     "Ready-to-wear and Accessories": 306.6,
+     "Silk and Textiles": 132.4,
+     "Other Hermès sectors": 95.6,
+     "Perfume and Beauty": 81.9,
+     "Watches": 34.2,
+     "Other products": 51.8
+    },
+    "src": "Q3 2019 revenue release (reminder of Q1/Q2)"
+   },
+   {
+    "end": "2018-06-30",
+    "months": 3,
+    "v": {
+     "Leather Goods and Saddlery": 733.7,
+     "Ready-to-wear and Accessories": 330.7,
+     "Silk and Textiles": 117.0,
+     "Other Hermès sectors": 106.1,
+     "Perfume and Beauty": 71.3,
+     "Watches": 42.7,
+     "Other products": 58.0
+    },
+    "src": "Q3 2019 revenue release (reminder of Q1/Q2)"
+   },
+   {
+    "end": "2018-09-30",
+    "months": 3,
+    "v": {
+     "Leather Goods and Saddlery": 730.0,
+     "Ready-to-wear and Accessories": 337.6,
+     "Silk and Textiles": 114.0,
+     "Other Hermès sectors": 102.3,
+     "Perfume and Beauty": 85.2,
+     "Watches": 41.3,
+     "Other products": 52.0
+    },
+    "src": "Q3 2019 revenue release"
+   },
+   {
+    "end": "2018-12-31",
+    "months": 3,
+    "v": {
+     "Leather Goods and Saddlery": 820.7,
+     "Ready-to-wear and Accessories": 335.5,
+     "Silk and Textiles": 173.5,
+     "Other Hermès sectors": 120.7,
+     "Perfume and Beauty": 73.3,
+     "Watches": 50.3,
+     "Other products": 76.2
+    },
+    "src": "FY2019 results release"
+   },
+   {
+    "end": "2019-03-31",
+    "months": 3,
+    "v": {
+     "Leather Goods and Saddlery": 808.2,
+     "Ready-to-wear and Accessories": 360.2,
+     "Silk and Textiles": 140.4,
+     "Other Hermès sectors": 116.7,
+     "Perfume and Beauty": 84.6,
+     "Watches": 43.4,
+     "Other products": 56.2
+    },
+    "src": "Q3 2019 revenue release (reminder of Q1/Q2)"
+   },
+   {
+    "end": "2019-06-30",
+    "months": 3,
+    "v": {
+     "Leather Goods and Saddlery": 844.2,
+     "Ready-to-wear and Accessories": 394.4,
+     "Silk and Textiles": 126.2,
+     "Other Hermès sectors": 130.9,
+     "Perfume and Beauty": 74.1,
+     "Watches": 47.1,
+     "Other products": 57.7
+    },
+    "src": "Q3 2019 revenue release (reminder of Q1/Q2)"
+   },
+   {
+    "end": "2019-09-30",
+    "months": 3,
+    "v": {
+     "Leather Goods and Saddlery": 839.9,
+     "Ready-to-wear and Accessories": 420.3,
+     "Silk and Textiles": 137.0,
+     "Other Hermès sectors": 133.1,
+     "Perfume and Beauty": 87.3,
+     "Watches": 48.5,
+     "Other products": 61.9
+    },
+    "src": "Q3 2019 revenue release"
+   },
+   {
+    "end": "2019-12-31",
+    "months": 3,
+    "v": {
+     "Leather Goods and Saddlery": 922.0,
+     "Ready-to-wear and Accessories": 399.4,
+     "Silk and Textiles": 189.0,
+     "Other Hermès sectors": 144.3,
+     "Perfume and Beauty": 79.9,
+     "Watches": 54.4,
+     "Other products": 82.4
+    },
+    "src": "FY2019 results release"
+   },
+   {
+    "end": "2020-03-31",
+    "months": 3,
+    "v": {
+     "Leather Goods and Saddlery": 771.1,
+     "Ready-to-wear and Accessories": 325.8,
+     "Silk and Textiles": 115.0,
+     "Other Hermès sectors": 122.9,
+     "Perfume and Beauty": 82.1,
+     "Watches": 41.0,
+     "Other products": 47.7
+    },
+    "src": "Q1 2021 revenue release"
+   },
+   {
+    "end": "2020-06-30",
+    "months": 3,
+    "v": {
+     "Leather Goods and Saddlery": 509.0,
+     "Ready-to-wear and Accessories": 211.2,
+     "Silk and Textiles": 50.2,
+     "Other Hermès sectors": 116.4,
+     "Perfume and Beauty": 30.8,
+     "Watches": 33.2,
+     "Other products": 31.6
+    },
+    "src": "= 9M - Q1 - Q3 (Q3 2021 revenue release)"
+   },
+   {
+    "end": "2020-09-30",
+    "months": 3,
+    "v": {
+     "Leather Goods and Saddlery": 879.8,
+     "Ready-to-wear and Accessories": 437.4,
+     "Silk and Textiles": 105.8,
+     "Other Hermès sectors": 184.9,
+     "Perfume and Beauty": 78.3,
+     "Watches": 53.4,
+     "Other products": 60.7
+    },
+    "src": "Q3 2021 revenue release"
+   },
+   {
+    "end": "2020-12-31",
+    "months": 3,
+    "v": {
+     "Leather Goods and Saddlery": 1049.0,
+     "Ready-to-wear and Accessories": 435.0,
+     "Silk and Textiles": 181.0,
+     "Other Hermès sectors": 219.0,
+     "Perfume and Beauty": 72.0,
+     "Watches": 68.0,
+     "Other products": 78.0
+    },
+    "src": "FY2021 results release"
+   },
+   {
+    "end": "2021-03-31",
+    "months": 3,
+    "v": {
+     "Leather Goods and Saddlery": 987.9,
+     "Ready-to-wear and Accessories": 473.4,
+     "Silk and Textiles": 148.4,
+     "Other Hermès sectors": 228.3,
+     "Perfume and Beauty": 98.9,
+     "Watches": 78.1,
+     "Other products": 68.7
+    },
+    "src": "Q1 2021 revenue release"
+   },
+   {
+    "end": "2021-06-30",
+    "months": 3,
+    "v": {
+     "Leather Goods and Saddlery": 1011.3,
+     "Ready-to-wear and Accessories": 551.7,
+     "Silk and Textiles": 125.5,
+     "Other Hermès sectors": 234.0,
+     "Perfume and Beauty": 85.2,
+     "Watches": 80.7,
+     "Other products": 62.9
+    },
+    "src": "= 9M - Q1 - Q3 (Q3 2021 revenue release)"
+   },
+   {
+    "end": "2021-09-30",
+    "months": 3,
+    "v": {
+     "Leather Goods and Saddlery": 1077.2,
+     "Ready-to-wear and Accessories": 609.7,
+     "Silk and Textiles": 158.9,
+     "Other Hermès sectors": 273.2,
+     "Perfume and Beauty": 104.0,
+     "Watches": 82.7,
+     "Other products": 61.4
+    },
+    "src": "Q3 2021 revenue release"
+   },
+   {
+    "end": "2021-12-31",
+    "months": 3,
+    "v": {
+     "Leather Goods and Saddlery": 1015.0,
+     "Ready-to-wear and Accessories": 585.0,
+     "Silk and Textiles": 237.0,
+     "Other Hermès sectors": 265.0,
+     "Perfume and Beauty": 97.0,
+     "Watches": 95.0,
+     "Other products": 86.0
+    },
+    "src": "FY2021 results release"
+   },
+   {
+    "end": "2022-03-31",
+    "months": 3,
+    "v": {
+     "Leather Goods and Saddlery": 1197.0,
+     "Ready-to-wear and Accessories": 710.0,
+     "Silk and Textiles": 198.0,
+     "Other Hermès sectors": 330.0,
+     "Perfume and Beauty": 119.0,
+     "Watches": 134.0,
+     "Other products": 77.0
+    },
+    "src": "Q1 2023 revenue release"
+   },
+   {
+    "end": "2022-06-30",
+    "months": 3,
+    "v": {
+     "Leather Goods and Saddlery": 1161.0,
+     "Ready-to-wear and Accessories": 748.0,
+     "Silk and Textiles": 173.0,
+     "Other Hermès sectors": 318.0,
+     "Perfume and Beauty": 112.0,
+     "Watches": 128.0,
+     "Other products": 70.0
+    },
+    "src": "= 9M - Q1 - Q3 (Q3 2023 revenue release)"
+   },
+   {
+    "end": "2022-09-30",
+    "months": 3,
+    "v": {
+     "Leather Goods and Saddlery": 1305.0,
+     "Ready-to-wear and Accessories": 919.0,
+     "Silk and Textiles": 208.0,
+     "Other Hermès sectors": 375.0,
+     "Perfume and Beauty": 113.0,
+     "Watches": 139.0,
+     "Other products": 77.0
+    },
+    "src": "Q3 2023 revenue release"
+   },
+   {
+    "end": "2022-12-31",
+    "months": 3,
+    "v": {
+     "Leather Goods and Saddlery": 1300.0,
+     "Ready-to-wear and Accessories": 775.0,
+     "Silk and Textiles": 263.0,
+     "Other Hermès sectors": 348.0,
+     "Perfume and Beauty": 105.0,
+     "Watches": 118.0,
+     "Other products": 82.0
+    },
+    "src": "FY2023 results release"
+   },
+   {
+    "end": "2023-03-31",
+    "months": 3,
+    "v": {
+     "Leather Goods and Saddlery": 1409.0,
+     "Ready-to-wear and Accessories": 950.0,
+     "Silk and Textiles": 234.0,
+     "Other Hermès sectors": 421.0,
+     "Perfume and Beauty": 126.0,
+     "Watches": 166.0,
+     "Other products": 74.0
+    },
+    "src": "Q1 2023 revenue release"
+   },
+   {
+    "end": "2023-06-30",
+    "months": 3,
+    "v": {
+     "Leather Goods and Saddlery": 1371.0,
+     "Ready-to-wear and Accessories": 972.0,
+     "Silk and Textiles": 210.0,
+     "Other Hermès sectors": 415.0,
+     "Perfume and Beauty": 124.0,
+     "Watches": 152.0,
+     "Other products": 76.0
+    },
+    "src": "= 9M - Q1 - Q3 (Q3 2023 revenue release)"
+   },
+   {
+    "end": "2023-09-30",
+    "months": 3,
+    "v": {
+     "Leather Goods and Saddlery": 1396.0,
+     "Ready-to-wear and Accessories": 1012.0,
+     "Silk and Textiles": 204.0,
+     "Other Hermès sectors": 403.0,
+     "Perfume and Beauty": 117.0,
+     "Watches": 155.0,
+     "Other products": 76.0
+    },
+    "src": "Q3 2023 revenue release"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 3,
+    "v": {
+     "Leather Goods and Saddlery": 1371.0,
+     "Ready-to-wear and Accessories": 945.0,
+     "Silk and Textiles": 285.0,
+     "Other Hermès sectors": 413.0,
+     "Perfume and Beauty": 126.0,
+     "Watches": 138.0,
+     "Other products": 87.0
+    },
+    "src": "FY2023 results release"
+   },
+   {
+    "end": "2024-03-31",
+    "months": 3,
+    "v": {
+     "Leather Goods and Saddlery": 1628.0,
+     "Ready-to-wear and Accessories": 1061.0,
+     "Silk and Textiles": 242.0,
+     "Other Hermès sectors": 505.0,
+     "Perfume and Beauty": 130.0,
+     "Watches": 166.0,
+     "Other products": 74.0
+    },
+    "src": "Q1 2025 revenue release"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 3,
+    "v": {
+     "Leather Goods and Saddlery": 1588.0,
+     "Ready-to-wear and Accessories": 1101.0,
+     "Silk and Textiles": 194.0,
+     "Other Hermès sectors": 461.0,
+     "Perfume and Beauty": 129.0,
+     "Watches": 142.0,
+     "Other products": 83.0
+    },
+    "src": "= 9M - Q1 - Q3 (Q3 2025 revenue release)"
+   },
+   {
+    "end": "2024-09-30",
+    "months": 3,
+    "v": {
+     "Leather Goods and Saddlery": 1573.0,
+     "Ready-to-wear and Accessories": 1134.0,
+     "Silk and Textiles": 210.0,
+     "Other Hermès sectors": 455.0,
+     "Perfume and Beauty": 129.0,
+     "Watches": 126.0,
+     "Other products": 76.0
+    },
+    "src": "Q3 2025 revenue release"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 3,
+    "v": {
+     "Leather Goods and Saddlery": 1669.0,
+     "Ready-to-wear and Accessories": 1108.0,
+     "Silk and Textiles": 304.0,
+     "Other Hermès sectors": 488.0,
+     "Perfume and Beauty": 147.0,
+     "Watches": 143.0,
+     "Other products": 104.0
+    },
+    "src": "FY2025 results release"
+   },
+   {
+    "end": "2025-03-31",
+    "months": 3,
+    "v": {
+     "Leather Goods and Saddlery": 1813.0,
+     "Ready-to-wear and Accessories": 1149.0,
+     "Silk and Textiles": 256.0,
+     "Other Hermès sectors": 544.0,
+     "Perfume and Beauty": 129.0,
+     "Watches": 151.0,
+     "Other products": 87.0
+    },
+    "src": "Q1 2026 revenue release"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 3,
+    "v": {
+     "Leather Goods and Saddlery": 1765.0,
+     "Ready-to-wear and Accessories": 1106.0,
+     "Silk and Textiles": 191.0,
+     "Other Hermès sectors": 512.0,
+     "Perfume and Beauty": 120.0,
+     "Watches": 130.0,
+     "Other products": 82.0
+    },
+    "src": "= 9M - Q1 - Q3 (Q3 2026 revenue release)"
+   },
+   {
+    "end": "2025-09-30",
+    "months": 3,
+    "v": {
+     "Leather Goods and Saddlery": 1700.0,
+     "Ready-to-wear and Accessories": 1157.0,
+     "Silk and Textiles": 209.0,
+     "Other Hermès sectors": 484.0,
+     "Perfume and Beauty": 118.0,
+     "Watches": 131.0,
+     "Other products": 82.0
+    },
+    "src": "Q3 2026 revenue release"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 3,
+    "v": {
+     "Leather Goods and Saddlery": 1792.0,
+     "Ready-to-wear and Accessories": 1113.0,
+     "Silk and Textiles": 308.0,
+     "Other Hermès sectors": 516.0,
+     "Perfume and Beauty": 122.0,
+     "Watches": 138.0,
+     "Other products": 98.0
+    },
+    "src": "FY2025 results release"
+   },
+   {
+    "end": "2026-03-31",
+    "months": 3,
+    "v": {
+     "Leather Goods and Saddlery": 1849.0,
+     "Ready-to-wear and Accessories": 1076.0,
+     "Silk and Textiles": 257.0,
+     "Other Hermès sectors": 540.0,
+     "Perfume and Beauty": 127.0,
+     "Watches": 135.0,
+     "Other products": 86.0
+    },
+    "src": "Q1 2026 revenue release"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 3,
+    "v": {
+     "Leather Goods and Saddlery": 1912.0,
+     "Ready-to-wear and Accessories": 1123.0,
+     "Silk and Textiles": 212.0,
+     "Other Hermès sectors": 525.0,
+     "Perfume and Beauty": 106.0,
+     "Watches": 133.0,
+     "Other products": 82.0
+    },
+    "src": "= 9M - Q1 - Q3 (Q3 2026 revenue release)"
+   },
+   {
+    "end": "2026-09-30",
+    "months": 3,
+    "v": {
+     "Leather Goods and Saddlery": 1912.0,
+     "Ready-to-wear and Accessories": 1141.0,
+     "Silk and Textiles": 214.0,
+     "Other Hermès sectors": 486.0,
+     "Perfume and Beauty": 128.0,
+     "Watches": 125.0,
+     "Other products": 92.0
+    },
+    "src": "Q3 2026 revenue release"
+   }
+  ]
+ },
+ "geo": {
+  "names": [
+   "France",
+   "Europe (excl. France)",
+   "Japan",
+   "Asia-Pacific (excl. Japan)",
+   "Americas",
+   "Other (Middle East)"
+  ],
+  "periods": [
+   {
+    "end": "2018-03-31",
+    "months": 3,
+    "v": {
+     "France": 182.2,
+     "Europe (excl. France)": 239.3,
+     "Japan": 174.9,
+     "Asia-Pacific (excl. Japan)": 539.8,
+     "Americas": 230.2,
+     "Other (Middle East)": 27.4
+    },
+    "src": "Q3 2019 revenue release (reminder of Q1/Q2)"
+   },
+   {
+    "end": "2018-06-30",
+    "months": 3,
+    "v": {
+     "France": 208.1,
+     "Europe (excl. France)": 261.5,
+     "Japan": 169.8,
+     "Asia-Pacific (excl. Japan)": 533.1,
+     "Americas": 259.7,
+     "Other (Middle East)": 27.4
+    },
+    "src": "Q3 2019 revenue release (reminder of Q1/Q2)"
+   },
+   {
+    "end": "2018-09-30",
+    "months": 3,
+    "v": {
+     "France": 197.0,
+     "Europe (excl. France)": 283.7,
+     "Japan": 181.3,
+     "Asia-Pacific (excl. Japan)": 519.0,
+     "Americas": 258.0,
+     "Other (Middle East)": 23.4
+    },
+    "src": "Q3 2019 revenue release"
+   },
+   {
+    "end": "2018-12-31",
+    "months": 3,
+    "v": {
+     "France": 214.9,
+     "Europe (excl. France)": 322.0,
+     "Japan": 222.2,
+     "Asia-Pacific (excl. Japan)": 550.5,
+     "Americas": 310.7,
+     "Other (Middle East)": 29.9
+    },
+    "src": "FY2019 results release"
+   },
+   {
+    "end": "2019-03-31",
+    "months": 3,
+    "v": {
+     "France": 184.8,
+     "Europe (excl. France)": 261.6,
+     "Japan": 204.2,
+     "Asia-Pacific (excl. Japan)": 655.9,
+     "Americas": 269.7,
+     "Other (Middle East)": 33.5
+    },
+    "src": "Q3 2019 revenue release (reminder of Q1/Q2)"
+   },
+   {
+    "end": "2019-06-30",
+    "months": 3,
+    "v": {
+     "France": 221.0,
+     "Europe (excl. France)": 283.0,
+     "Japan": 196.5,
+     "Asia-Pacific (excl. Japan)": 643.4,
+     "Americas": 299.6,
+     "Other (Middle East)": 31.1
+    },
+    "src": "Q3 2019 revenue release (reminder of Q1/Q2)"
+   },
+   {
+    "end": "2019-09-30",
+    "months": 3,
+    "v": {
+     "France": 217.5,
+     "Europe (excl. France)": 313.9,
+     "Japan": 226.0,
+     "Asia-Pacific (excl. Japan)": 647.5,
+     "Americas": 297.5,
+     "Other (Middle East)": 25.5
+    },
+    "src": "Q3 2019 revenue release"
+   },
+   {
+    "end": "2019-12-31",
+    "months": 3,
+    "v": {
+     "France": 244.0,
+     "Europe (excl. France)": 343.4,
+     "Japan": 237.3,
+     "Asia-Pacific (excl. Japan)": 642.7,
+     "Americas": 374.0,
+     "Other (Middle East)": 29.9
+    },
+    "src": "FY2019 results release"
+   },
+   {
+    "end": "2020-03-31",
+    "months": 3,
+    "v": {
+     "France": 168.9,
+     "Europe (excl. France)": 234.7,
+     "Japan": 213.6,
+     "Asia-Pacific (excl. Japan)": 600.9,
+     "Americas": 258.5,
+     "Other (Middle East)": 29.0
+    },
+    "src": "Q1 2021 revenue release"
+   },
+   {
+    "end": "2020-06-30",
+    "months": 3,
+    "v": {
+     "France": 83.3,
+     "Europe (excl. France)": 114.2,
+     "Japan": 108.6,
+     "Asia-Pacific (excl. Japan)": 582.9,
+     "Americas": 78.2,
+     "Other (Middle East)": 15.2
+    },
+    "src": "= 9M - Q1 - Q3 (Q3 2021 revenue release)"
+   },
+   {
+    "end": "2020-09-30",
+    "months": 3,
+    "v": {
+     "France": 167.8,
+     "Europe (excl. France)": 280.4,
+     "Japan": 244.3,
+     "Asia-Pacific (excl. Japan)": 810.8,
+     "Americas": 269.8,
+     "Other (Middle East)": 27.2
+    },
+    "src": "Q3 2021 revenue release"
+   },
+   {
+    "end": "2020-12-31",
+    "months": 3,
+    "v": {
+     "France": 200.0,
+     "Europe (excl. France)": 324.0,
+     "Japan": 267.0,
+     "Asia-Pacific (excl. Japan)": 921.0,
+     "Americas": 353.0,
+     "Other (Middle East)": 37.0
+    },
+    "src": "FY2021 results release"
+   },
+   {
+    "end": "2021-03-31",
+    "months": 3,
+    "v": {
+     "France": 153.1,
+     "Europe (excl. France)": 227.9,
+     "Japan": 241.1,
+     "Asia-Pacific (excl. Japan)": 1130.1,
+     "Americas": 290.9,
+     "Other (Middle East)": 40.6
+    },
+    "src": "Q1 2021 revenue release"
+   },
+   {
+    "end": "2021-06-30",
+    "months": 3,
+    "v": {
+     "France": 188.1,
+     "Europe (excl. France)": 294.0,
+     "Japan": 227.9,
+     "Asia-Pacific (excl. Japan)": 1022.9,
+     "Americas": 376.9,
+     "Other (Middle East)": 41.7
+    },
+    "src": "= 9M - Q1 - Q3 (Q3 2021 revenue release)"
+   },
+   {
+    "end": "2021-09-30",
+    "months": 3,
+    "v": {
+     "France": 246.1,
+     "Europe (excl. France)": 382.5,
+     "Japan": 240.9,
+     "Asia-Pacific (excl. Japan)": 1072.9,
+     "Americas": 392.9,
+     "Other (Middle East)": 31.7
+    },
+    "src": "Q3 2021 revenue release"
+   },
+   {
+    "end": "2021-12-31",
+    "months": 3,
+    "v": {
+     "France": 251.0,
+     "Europe (excl. France)": 398.0,
+     "Japan": 267.0,
+     "Asia-Pacific (excl. Japan)": 1025.0,
+     "Americas": 397.0,
+     "Other (Middle East)": 42.0
+    },
+    "src": "FY2021 results release"
+   },
+   {
+    "end": "2022-03-31",
+    "months": 3,
+    "v": {
+     "France": 214.0,
+     "Europe (excl. France)": 327.0,
+     "Japan": 277.0,
+     "Asia-Pacific (excl. Japan)": 1447.0,
+     "Americas": 449.0,
+     "Other (Middle East)": 51.0
+    },
+    "src": "Q1 2023 revenue release"
+   },
+   {
+    "end": "2022-06-30",
+    "months": 3,
+    "v": {
+     "France": 266.0,
+     "Europe (excl. France)": 369.0,
+     "Japan": 269.0,
+     "Asia-Pacific (excl. Japan)": 1218.0,
+     "Americas": 533.0,
+     "Other (Middle East)": 55.0
+    },
+    "src": "= 9M - Q1 - Q3 (Q3 2023 revenue release)"
+   },
+   {
+    "end": "2022-09-30",
+    "months": 3,
+    "v": {
+     "France": 273.0,
+     "Europe (excl. France)": 427.0,
+     "Japan": 276.0,
+     "Asia-Pacific (excl. Japan)": 1577.0,
+     "Americas": 536.0,
+     "Other (Middle East)": 47.0
+    },
+    "src": "Q3 2023 revenue release"
+   },
+   {
+    "end": "2022-12-31",
+    "months": 3,
+    "v": {
+     "France": 311.0,
+     "Europe (excl. France)": 413.0,
+     "Japan": 279.0,
+     "Asia-Pacific (excl. Japan)": 1314.0,
+     "Americas": 620.0,
+     "Other (Middle East)": 54.0
+    },
+    "src": "FY2023 results release (old geo basis)"
+   },
+   {
+    "end": "2023-03-31",
+    "months": 3,
+    "v": {
+     "France": 273.0,
+     "Europe (excl. France)": 391.0,
+     "Japan": 322.0,
+     "Asia-Pacific (excl. Japan)": 1763.0,
+     "Americas": 556.0,
+     "Other (Middle East)": 75.0
+    },
+    "src": "Q1 2023 revenue release"
+   },
+   {
+    "end": "2023-06-30",
+    "months": 3,
+    "v": {
+     "France": 320.0,
+     "Europe (excl. France)": 444.0,
+     "Japan": 313.0,
+     "Asia-Pacific (excl. Japan)": 1534.0,
+     "Americas": 629.0,
+     "Other (Middle East)": 76.0
+    },
+    "src": "= 9M - Q1 - Q3 (Q3 2023 revenue release)"
+   },
+   {
+    "end": "2023-09-30",
+    "months": 3,
+    "v": {
+     "France": 323.0,
+     "Europe (excl. France)": 492.0,
+     "Japan": 304.0,
+     "Asia-Pacific (excl. Japan)": 1575.0,
+     "Americas": 600.0,
+     "Other (Middle East)": 72.0
+    },
+    "src": "Q3 2023 revenue release"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 3,
+    "v": {
+     "France": 359.0,
+     "Europe (excl. France)": 491.0,
+     "Japan": 321.0,
+     "Asia-Pacific (excl. Japan)": 1401.0,
+     "Americas": 717.0,
+     "Other (Middle East)": 76.0
+    },
+    "src": "FY2023 results release (old geo basis)"
+   },
+   {
+    "end": "2024-03-31",
+    "months": 3,
+    "v": {
+     "France": 312.0,
+     "Europe (excl. France)": 444.0,
+     "Japan": 357.0,
+     "Asia-Pacific (excl. Japan)": 1920.0,
+     "Americas": 614.0,
+     "Other (Middle East)": 158.0
+    },
+    "src": "Q1 2025 revenue release"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 3,
+    "v": {
+     "France": 368.0,
+     "Europe (excl. France)": 526.0,
+     "Japan": 336.0,
+     "Asia-Pacific (excl. Japan)": 1601.0,
+     "Americas": 715.0,
+     "Other (Middle East)": 153.0
+    },
+    "src": "= 9M - Q1 - Q3 (Q3 2025 revenue release)"
+   },
+   {
+    "end": "2024-09-30",
+    "months": 3,
+    "v": {
+     "France": 365.0,
+     "Europe (excl. France)": 584.0,
+     "Japan": 360.0,
+     "Asia-Pacific (excl. Japan)": 1584.0,
+     "Americas": 666.0,
+     "Other (Middle East)": 145.0
+    },
+    "src": "Q3 2025 revenue release"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 3,
+    "v": {
+     "France": 401.0,
+     "Europe (excl. France)": 593.0,
+     "Japan": 384.0,
+     "Asia-Pacific (excl. Japan)": 1543.0,
+     "Americas": 870.0,
+     "Other (Middle East)": 171.0
+    },
+    "src": "FY2025 results release"
+   },
+   {
+    "end": "2025-03-31",
+    "months": 3,
+    "v": {
+     "France": 357.0,
+     "Europe (excl. France)": 501.0,
+     "Japan": 421.0,
+     "Asia-Pacific (excl. Japan)": 1971.0,
+     "Americas": 695.0,
+     "Other (Middle East)": 185.0
+    },
+    "src": "Q1 2026 revenue release"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 3,
+    "v": {
+     "France": 383.0,
+     "Europe (excl. France)": 587.0,
+     "Japan": 394.0,
+     "Asia-Pacific (excl. Japan)": 1603.0,
+     "Americas": 760.0,
+     "Other (Middle East)": 176.0
+    },
+    "src": "= 9M - Q1 - Q3 (Q3 2026 revenue release)"
+   },
+   {
+    "end": "2025-09-30",
+    "months": 3,
+    "v": {
+     "France": 403.0,
+     "Europe (excl. France)": 633.0,
+     "Japan": 389.0,
+     "Asia-Pacific (excl. Japan)": 1589.0,
+     "Americas": 714.0,
+     "Other (Middle East)": 154.0
+    },
+    "src": "Q3 2026 revenue release"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 3,
+    "v": {
+     "France": 432.0,
+     "Europe (excl. France)": 641.0,
+     "Japan": 387.0,
+     "Asia-Pacific (excl. Japan)": 1539.0,
+     "Americas": 906.0,
+     "Other (Middle East)": 182.0
+    },
+    "src": "FY2025 results release"
+   },
+   {
+    "end": "2026-03-31",
+    "months": 3,
+    "v": {
+     "France": 347.0,
+     "Europe (excl. France)": 538.0,
+     "Japan": 404.0,
+     "Asia-Pacific (excl. Japan)": 1881.0,
+     "Americas": 739.0,
+     "Other (Middle East)": 160.0
+    },
+    "src": "Q1 2026 revenue release"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 3,
+    "v": {
+     "France": 407.0,
+     "Europe (excl. France)": 627.0,
+     "Japan": 394.0,
+     "Asia-Pacific (excl. Japan)": 1651.0,
+     "Americas": 846.0,
+     "Other (Middle East)": 170.0
+    },
+    "src": "= 9M - Q1 - Q3 (Q3 2026 revenue release)"
+   },
+   {
+    "end": "2026-09-30",
+    "months": 3,
+    "v": {
+     "France": 417.0,
+     "Europe (excl. France)": 687.0,
+     "Japan": 402.0,
+     "Asia-Pacific (excl. Japan)": 1650.0,
+     "Americas": 791.0,
+     "Other (Middle East)": 149.0
+    },
+    "src": "Q3 2026 revenue release"
+   }
+  ]
+ },
+ "note": "seg and geo: 2018Q1-2026Q3 every quarter. 2018-2019 quarters published directly; from 2020 Hermès publishes Q1, Q3, 9M and Q4/FY tables, so Q2 = 9M - Q1 - Q3 (calculated) for 2020-2026. Perfumes renamed Perfume and Beauty (same métier, 2020); 'Ready-to-wear and Fashion accessories' (2019) = Ready-to-wear and Accessories. Geo 'Other' labelled 'Other (Middle East)' from 2024 (one name used throughout; 2024 jump = UAE retail consolidation). Sums equal totals."
+}

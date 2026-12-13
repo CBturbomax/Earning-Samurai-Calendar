@@ -1,0 +1,819 @@
+{
+ "code": "ABBN",
+ "cur": "USD",
+ "unit": "million",
+ "seg": {
+  "names": [
+   "Electrification",
+   "Motion",
+   "Process Automation",
+   "Robotics & Discrete Automation",
+   "Automation",
+   "Corporate and Other"
+  ],
+  "periods": [
+   {
+    "end": "2018-03-31",
+    "months": 3,
+    "v": {
+     "Electrification": 2385,
+     "Motion": 1422,
+     "Process Automation": 1594,
+     "Robotics & Discrete Automation": 893,
+     "Automation": null,
+     "Corporate and Other": 88
+    },
+    "src": "H1 2018 − Q2 2018 (Q2 2019 6-K) (계산)"
+   },
+   {
+    "end": "2018-06-30",
+    "months": 3,
+    "v": {
+     "Electrification": 2540,
+     "Motion": 1507,
+     "Process Automation": 1587,
+     "Robotics & Discrete Automation": 907,
+     "Automation": null,
+     "Corporate and Other": 119
+    },
+    "src": "Q2 2019 6-K"
+   },
+   {
+    "end": "2018-09-30",
+    "months": 3,
+    "v": {
+     "Electrification": 3084,
+     "Motion": 1486,
+     "Process Automation": 1516,
+     "Robotics & Discrete Automation": 877,
+     "Automation": null,
+     "Corporate and Other": 81
+    },
+    "src": "Q3 2019 6-K"
+   },
+   {
+    "end": "2018-12-31",
+    "months": 3,
+    "v": {
+     "Electrification": 3202,
+     "Motion": 1535,
+     "Process Automation": 1694,
+     "Robotics & Discrete Automation": 875,
+     "Automation": null,
+     "Corporate and Other": 27
+    },
+    "src": "Q4 2019 6-K"
+   },
+   {
+    "end": "2019-03-31",
+    "months": 3,
+    "v": {
+     "Electrification": 2954,
+     "Motion": 1474,
+     "Process Automation": 1490,
+     "Robotics & Discrete Automation": 838,
+     "Automation": null,
+     "Corporate and Other": 38
+    },
+    "src": "H1 2019 − Q2 2019 (Q2 2020 6-K) (계산)"
+   },
+   {
+    "end": "2019-06-30",
+    "months": 3,
+    "v": {
+     "Electrification": 3150,
+     "Motion": 1518,
+     "Process Automation": 1550,
+     "Robotics & Discrete Automation": 827,
+     "Automation": null,
+     "Corporate and Other": 70
+    },
+    "src": "Q2 2020 6-K"
+   },
+   {
+    "end": "2019-09-30",
+    "months": 3,
+    "v": {
+     "Electrification": 3053,
+     "Motion": 1511,
+     "Process Automation": 1455,
+     "Robotics & Discrete Automation": 814,
+     "Automation": null,
+     "Corporate and Other": 11
+    },
+    "src": "FY 2019 − H1 − Q4 (Q4/Q2 2020 6-K) (계산)"
+   },
+   {
+    "end": "2019-12-31",
+    "months": 3,
+    "v": {
+     "Electrification": 3115,
+     "Motion": 1518,
+     "Process Automation": 1656,
+     "Robotics & Discrete Automation": 765,
+     "Automation": null,
+     "Corporate and Other": null
+    },
+    "src": "Q4 2020 6-K"
+   },
+   {
+    "end": "2020-03-31",
+    "months": 3,
+    "v": {
+     "Electrification": 2673,
+     "Motion": 1388,
+     "Process Automation": 1426,
+     "Robotics & Discrete Automation": 654,
+     "Automation": null,
+     "Corporate and Other": 28
+    },
+    "src": "H1 2020 − Q2 2020 (Q2 2020 6-K) (계산)"
+   },
+   {
+    "end": "2020-06-30",
+    "months": 3,
+    "v": {
+     "Electrification": 2653,
+     "Motion": 1461,
+     "Process Automation": 1348,
+     "Robotics & Discrete Automation": 613,
+     "Automation": null,
+     "Corporate and Other": 18
+    },
+    "src": "Q2 2020 6-K"
+   },
+   {
+    "end": "2020-09-30",
+    "months": 3,
+    "v": {
+     "Electrification": 2944,
+     "Motion": 1478,
+     "Process Automation": 1378,
+     "Robotics & Discrete Automation": 786,
+     "Automation": null,
+     "Corporate and Other": null
+    },
+    "src": "FY 2020 − H1 − Q4 (Q4/Q2 2020 6-K) (계산)"
+   },
+   {
+    "end": "2020-12-31",
+    "months": 3,
+    "v": {
+     "Electrification": 3294,
+     "Motion": 1587,
+     "Process Automation": 1529,
+     "Robotics & Discrete Automation": 785,
+     "Automation": null,
+     "Corporate and Other": null
+    },
+    "src": "Q4 2020 6-K"
+   },
+   {
+    "end": "2021-03-31",
+    "months": 3,
+    "v": {
+     "Electrification": 3087,
+     "Motion": 1560,
+     "Process Automation": 1395,
+     "Robotics & Discrete Automation": 850,
+     "Automation": null,
+     "Corporate and Other": 9
+    },
+    "src": "H1 2021 − Q2 2021 (Q2 2021 6-K) (계산)"
+   },
+   {
+    "end": "2021-06-30",
+    "months": 3,
+    "v": {
+     "Electrification": 3350,
+     "Motion": 1730,
+     "Process Automation": 1530,
+     "Robotics & Discrete Automation": 830,
+     "Automation": null,
+     "Corporate and Other": 9
+    },
+    "src": "Q2 2021 6-K"
+   },
+   {
+    "end": "2021-09-30",
+    "months": 3,
+    "v": {
+     "Electrification": 3137,
+     "Motion": 1579,
+     "Process Automation": 1495,
+     "Robotics & Discrete Automation": 809,
+     "Automation": null,
+     "Corporate and Other": 8
+    },
+    "src": "FY 2021 − H1 − Q4 (Q4/Q2 2021 6-K) (계산)"
+   },
+   {
+    "end": "2021-12-31",
+    "months": 3,
+    "v": {
+     "Electrification": 3383,
+     "Motion": 1603,
+     "Process Automation": 1794,
+     "Robotics & Discrete Automation": 798,
+     "Automation": null,
+     "Corporate and Other": null
+    },
+    "src": "Q4 2021 6-K"
+   },
+   {
+    "end": "2022-03-31",
+    "months": 3,
+    "v": {
+     "Electrification": 3177,
+     "Motion": 1457,
+     "Process Automation": 1499,
+     "Robotics & Discrete Automation": 729,
+     "Automation": null,
+     "Corporate and Other": 103
+    },
+    "src": "H1 2022 − Q2 2022 (Q2 2023 6-K, restated) (계산)"
+   },
+   {
+    "end": "2022-06-30",
+    "months": 3,
+    "v": {
+     "Electrification": 3355,
+     "Motion": 1520,
+     "Process Automation": 1518,
+     "Robotics & Discrete Automation": 730,
+     "Automation": null,
+     "Corporate and Other": 128
+    },
+    "src": "Q2 2023 6-K (restated 2022)"
+   },
+   {
+    "end": "2022-09-30",
+    "months": 3,
+    "v": {
+     "Electrification": 3412,
+     "Motion": 1591,
+     "Process Automation": 1451,
+     "Robotics & Discrete Automation": 826,
+     "Automation": null,
+     "Corporate and Other": 126
+    },
+    "src": "FY 2022 − H1 − Q4 (Q4/Q2 2023 6-K, restated) (계산)"
+   },
+   {
+    "end": "2022-12-31",
+    "months": 3,
+    "v": {
+     "Electrification": 3448,
+     "Motion": 1712,
+     "Process Automation": 1545,
+     "Robotics & Discrete Automation": 888,
+     "Automation": null,
+     "Corporate and Other": 231
+    },
+    "src": "Q4 2023 6-K (restated 2022)"
+   },
+   {
+    "end": "2023-03-31",
+    "months": 3,
+    "v": {
+     "Electrification": 3526,
+     "Motion": 1819,
+     "Process Automation": 1429,
+     "Robotics & Discrete Automation": 934,
+     "Automation": null,
+     "Corporate and Other": 151
+    },
+    "src": "H1 2023 − Q2 2023 (Q2 2023 6-K) (계산)"
+   },
+   {
+    "end": "2023-06-30",
+    "months": 3,
+    "v": {
+     "Electrification": 3682,
+     "Motion": 1854,
+     "Process Automation": 1547,
+     "Robotics & Discrete Automation": 917,
+     "Automation": null,
+     "Corporate and Other": 163
+    },
+    "src": "Q2 2023 6-K"
+   },
+   {
+    "end": "2023-09-30",
+    "months": 3,
+    "v": {
+     "Electrification": 3508,
+     "Motion": 1808,
+     "Process Automation": 1546,
+     "Robotics & Discrete Automation": 922,
+     "Automation": null,
+     "Corporate and Other": 184
+    },
+    "src": "FY 2023 − H1 − Q4 (Q4/Q2 2023 6-K) (계산)"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 3,
+    "v": {
+     "Electrification": 3656,
+     "Motion": 1812,
+     "Process Automation": 1722,
+     "Robotics & Discrete Automation": 851,
+     "Automation": null,
+     "Corporate and Other": 204
+    },
+    "src": "Q4 2023 6-K"
+   },
+   {
+    "end": "2024-03-31",
+    "months": 3,
+    "v": {
+     "Electrification": 3619,
+     "Motion": 1676,
+     "Process Automation": 1595,
+     "Robotics & Discrete Automation": 861,
+     "Automation": null,
+     "Corporate and Other": 119
+    },
+    "src": "H1 2024 − Q2 2024 (Q2 2025 FI) (계산)"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 3,
+    "v": {
+     "Electrification": 3742,
+     "Motion": 1821,
+     "Process Automation": 1706,
+     "Robotics & Discrete Automation": 831,
+     "Automation": null,
+     "Corporate and Other": 139
+    },
+    "src": "Q2 2025 financial information"
+   },
+   {
+    "end": "2024-09-30",
+    "months": 3,
+    "v": {
+     "Electrification": 3846,
+     "Motion": 1821,
+     "Process Automation": 1639,
+     "Robotics & Discrete Automation": 745,
+     "Automation": null,
+     "Corporate and Other": 100
+    },
+    "src": "Q3 2025 financial information"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 3,
+    "v": {
+     "Electrification": 3983,
+     "Motion": 1894,
+     "Process Automation": 1782,
+     "Robotics & Discrete Automation": 766,
+     "Automation": null,
+     "Corporate and Other": 165
+    },
+    "src": "Q4 2024 financial information"
+   },
+   {
+    "end": "2025-03-31",
+    "months": 3,
+    "v": {
+     "Electrification": 3781,
+     "Motion": 1711,
+     "Process Automation": null,
+     "Robotics & Discrete Automation": null,
+     "Automation": 1809,
+     "Corporate and Other": 81
+    },
+    "src": "Q1 2026 financial information (restated 2025)"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 3,
+    "v": {
+     "Electrification": 4264,
+     "Motion": 1931,
+     "Process Automation": null,
+     "Robotics & Discrete Automation": null,
+     "Automation": 1999,
+     "Corporate and Other": 101
+    },
+    "src": "Q2 2026 financial information (restated 2025)"
+   },
+   {
+    "end": "2025-09-30",
+    "months": 3,
+    "v": {
+     "Electrification": 4432,
+     "Motion": 1945,
+     "Process Automation": null,
+     "Robotics & Discrete Automation": null,
+     "Automation": 1999,
+     "Corporate and Other": 115
+    },
+    "src": "FY 2025 − H1 − Q4 (Q4 2025 FI / Q2 2026 FI) (계산)"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 3,
+    "v": {
+     "Electrification": 4610,
+     "Motion": 2093,
+     "Process Automation": null,
+     "Robotics & Discrete Automation": null,
+     "Automation": 2224,
+     "Corporate and Other": 125
+    },
+    "src": "Q4 2025 financial information"
+   },
+   {
+    "end": "2026-03-31",
+    "months": 3,
+    "v": {
+     "Electrification": 4549,
+     "Motion": 1974,
+     "Process Automation": null,
+     "Robotics & Discrete Automation": null,
+     "Automation": 2135,
+     "Corporate and Other": 76
+    },
+    "src": "Q1 2026 financial information"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 3,
+    "v": {
+     "Electrification": 5111,
+     "Motion": 2065,
+     "Process Automation": null,
+     "Robotics & Discrete Automation": null,
+     "Automation": 2186,
+     "Corporate and Other": 113
+    },
+    "src": "Q2 2026 financial information"
+   }
+  ]
+ },
+ "geo": {
+  "names": [
+   "Europe",
+   "The Americas",
+   "Asia, Middle East and Africa"
+  ],
+  "periods": [
+   {
+    "end": "2018-03-31",
+    "months": 3,
+    "v": {
+     "Europe": 2476,
+     "The Americas": 1719,
+     "Asia, Middle East and Africa": 2187
+    },
+    "src": "H1 2018 − Q2 2018 (Q2 2019 6-K) (계산)"
+   },
+   {
+    "end": "2018-06-30",
+    "months": 3,
+    "v": {
+     "Europe": 2453,
+     "The Americas": 1831,
+     "Asia, Middle East and Africa": 2376
+    },
+    "src": "Q2 2019 6-K"
+   },
+   {
+    "end": "2018-09-30",
+    "months": 3,
+    "v": {
+     "Europe": 2434,
+     "The Americas": 2209,
+     "Asia, Middle East and Africa": 2401
+    },
+    "src": "Q3 2019 6-K"
+   },
+   {
+    "end": "2018-12-31",
+    "months": 3,
+    "v": {
+     "Europe": 2650,
+     "The Americas": 2244,
+     "Asia, Middle East and Africa": 2439
+    },
+    "src": "Q4 2019 6-K"
+   },
+   {
+    "end": "2019-03-31",
+    "months": 3,
+    "v": {
+     "Europe": 2447,
+     "The Americas": 2198,
+     "Asia, Middle East and Africa": 2149
+    },
+    "src": "H1 2019 − Q2 2019 (Q2 2020 6-K) (계산)"
+   },
+   {
+    "end": "2019-06-30",
+    "months": 3,
+    "v": {
+     "Europe": 2536,
+     "The Americas": 2321,
+     "Asia, Middle East and Africa": 2258
+    },
+    "src": "Q2 2020 6-K"
+   },
+   {
+    "end": "2019-09-30",
+    "months": 3,
+    "v": {
+     "Europe": 2448,
+     "The Americas": 2240,
+     "Asia, Middle East and Africa": 2156
+    },
+    "src": "FY 2019 − H1 − Q4 (Q4/Q2 2020 6-K) (계산)"
+   },
+   {
+    "end": "2019-12-31",
+    "months": 3,
+    "v": {
+     "Europe": 2573,
+     "The Americas": 2160,
+     "Asia, Middle East and Africa": 2279
+    },
+    "src": "Q4 2020 6-K"
+   },
+   {
+    "end": "2020-03-31",
+    "months": 3,
+    "v": {
+     "Europe": 2371,
+     "The Americas": 2092,
+     "Asia, Middle East and Africa": 1706
+    },
+    "src": "H1 2020 − Q2 2020 (Q2 2020 6-K) (계산)"
+   },
+   {
+    "end": "2020-06-30",
+    "months": 3,
+    "v": {
+     "Europe": 2217,
+     "The Americas": 1872,
+     "Asia, Middle East and Africa": 2004
+    },
+    "src": "Q2 2020 6-K"
+   },
+   {
+    "end": "2020-09-30",
+    "months": 3,
+    "v": {
+     "Europe": 2410,
+     "The Americas": 1927,
+     "Asia, Middle East and Africa": 2245
+    },
+    "src": "FY 2020 − H1 − Q4 (Q4/Q2 2020 6-K) (계산)"
+   },
+   {
+    "end": "2020-12-31",
+    "months": 3,
+    "v": {
+     "Europe": 2710,
+     "The Americas": 2045,
+     "Asia, Middle East and Africa": 2427
+    },
+    "src": "Q4 2020 6-K"
+   },
+   {
+    "end": "2021-03-31",
+    "months": 3,
+    "v": {
+     "Europe": 2551,
+     "The Americas": 2043,
+     "Asia, Middle East and Africa": 2307
+    },
+    "src": "H1 2021 − Q2 2021 (Q2 2021 6-K) (계산)"
+   },
+   {
+    "end": "2021-06-30",
+    "months": 3,
+    "v": {
+     "Europe": 2697,
+     "The Americas": 2284,
+     "Asia, Middle East and Africa": 2468
+    },
+    "src": "Q2 2021 6-K"
+   },
+   {
+    "end": "2021-09-30",
+    "months": 3,
+    "v": {
+     "Europe": 2525,
+     "The Americas": 2161,
+     "Asia, Middle East and Africa": 2342
+    },
+    "src": "FY 2021 − H1 − Q4 (Q4/Q2 2021 6-K) (계산)"
+   },
+   {
+    "end": "2021-12-31",
+    "months": 3,
+    "v": {
+     "Europe": 2756,
+     "The Americas": 2198,
+     "Asia, Middle East and Africa": 2613
+    },
+    "src": "Q4 2021 6-K"
+   },
+   {
+    "end": "2022-03-31",
+    "months": 3,
+    "v": {
+     "Europe": 2518,
+     "The Americas": 2169,
+     "Asia, Middle East and Africa": 2278
+    },
+    "src": "H1 2022 − Q2 2022 (Q2 2023 6-K, restated) (계산)"
+   },
+   {
+    "end": "2022-06-30",
+    "months": 3,
+    "v": {
+     "Europe": 2508,
+     "The Americas": 2397,
+     "Asia, Middle East and Africa": 2346
+    },
+    "src": "Q2 2023 6-K (restated 2022)"
+   },
+   {
+    "end": "2022-09-30",
+    "months": 3,
+    "v": {
+     "Europe": 2494,
+     "The Americas": 2452,
+     "Asia, Middle East and Africa": 2460
+    },
+    "src": "FY 2022 − H1 − Q4 (Q4/Q2 2023 6-K, restated) (계산)"
+   },
+   {
+    "end": "2022-12-31",
+    "months": 3,
+    "v": {
+     "Europe": 2765,
+     "The Americas": 2555,
+     "Asia, Middle East and Africa": 2504
+    },
+    "src": "Q4 2023 6-K (restated 2022)"
+   },
+   {
+    "end": "2023-03-31",
+    "months": 3,
+    "v": {
+     "Europe": 2872,
+     "The Americas": 2653,
+     "Asia, Middle East and Africa": 2334
+    },
+    "src": "H1 2023 − Q2 2023 (Q2 2023 6-K) (계산)"
+   },
+   {
+    "end": "2023-06-30",
+    "months": 3,
+    "v": {
+     "Europe": 2935,
+     "The Americas": 2815,
+     "Asia, Middle East and Africa": 2413
+    },
+    "src": "Q2 2023 6-K"
+   },
+   {
+    "end": "2023-09-30",
+    "months": 3,
+    "v": {
+     "Europe": 2810,
+     "The Americas": 2775,
+     "Asia, Middle East and Africa": 2383
+    },
+    "src": "FY 2023 − H1 − Q4 (Q4/Q2 2023 6-K) (계산)"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 3,
+    "v": {
+     "Europe": 2951,
+     "The Americas": 2847,
+     "Asia, Middle East and Africa": 2447
+    },
+    "src": "Q4 2023 6-K"
+   },
+   {
+    "end": "2024-03-31",
+    "months": 3,
+    "v": {
+     "Europe": 2748,
+     "The Americas": 2789,
+     "Asia, Middle East and Africa": 2333
+    },
+    "src": "H1 2024 − Q2 2024 (Q2 2025 FI) (계산)"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 3,
+    "v": {
+     "Europe": 2831,
+     "The Americas": 2960,
+     "Asia, Middle East and Africa": 2448
+    },
+    "src": "Q2 2025 financial information"
+   },
+   {
+    "end": "2024-09-30",
+    "months": 3,
+    "v": {
+     "Europe": 2659,
+     "The Americas": 3006,
+     "Asia, Middle East and Africa": 2486
+    },
+    "src": "Q3 2025 financial information"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 3,
+    "v": {
+     "Europe": 2881,
+     "The Americas": 3050,
+     "Asia, Middle East and Africa": 2659
+    },
+    "src": "Q4 2024 financial information"
+   },
+   {
+    "end": "2025-03-31",
+    "months": 3,
+    "v": {
+     "Europe": 2548,
+     "The Americas": 2810,
+     "Asia, Middle East and Africa": 2024
+    },
+    "src": "Q1 2026 financial information (restated 2025)"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 3,
+    "v": {
+     "Europe": 2793,
+     "The Americas": 3146,
+     "Asia, Middle East and Africa": 2356
+    },
+    "src": "Q2 2026 financial information (restated 2025)"
+   },
+   {
+    "end": "2025-09-30",
+    "months": 3,
+    "v": {
+     "Europe": 2891,
+     "The Americas": 3221,
+     "Asia, Middle East and Africa": 2379
+    },
+    "src": "FY 2025 − H1 − Q4 (Q4 2025 FI / Q2 2026 FI) (계산)"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 3,
+    "v": {
+     "Europe": 3175,
+     "The Americas": 3247,
+     "Asia, Middle East and Africa": 2630
+    },
+    "src": "Q4 2025 financial information"
+   },
+   {
+    "end": "2026-03-31",
+    "months": 3,
+    "v": {
+     "Europe": 2992,
+     "The Americas": 3391,
+     "Asia, Middle East and Africa": 2351
+    },
+    "src": "Q1 2026 financial information"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 3,
+    "v": {
+     "Europe": 2994,
+     "The Americas": 3788,
+     "Asia, Middle East and Africa": 2693
+    },
+    "src": "Q2 2026 financial information"
+   },
+   {
+    "end": "2026-09-30",
+    "months": 3,
+    "v": {
+     "Europe": 2982,
+     "The Americas": 3931,
+     "Asia, Middle East and Africa": 2788
+    },
+    "src": "Q3 2026 report (Swedish full report, revenues by region); BA third-party revenues not found"
+   }
+  ]
+ },
+ "note": "출처: ABB 분기 Financial Information(2018~1Q24 는 SEC 6-K, 2Q24 이후 library.e.abb.com) 의 부문 주석 'Third-party revenues'(부문 간 거래 제거 후)와 'Geographical markets'. 분기 표가 없는 분기는 누계 빼기(src '(계산)'): 1Q = H1−Q2, 3Q = FY−H1−Q4. 각 분기는 가장 나중 보고서의 비교열을 씀. 개편: (1) 2018 은 Power Grids 중단영업·4부문 재작성값(2Q19 6-K 이후). 2018~2Q20 그룹 총매출에는 중단영업 Power Grids 에 판 부문 간 매출(분기 50~70)이 포함돼 부문·지역 합이 총매출보다 0.7~1% 작음. (2) 2019·2020 'Industrial Automation' 은 2021 에 'Process Automation' 으로 이름만 바뀜(값 동일) → 전 기간 Process Automation. (3) 2022 부터 E-mobility 를 Electrification 에서 Corporate and Other 로 옮긴 재작성값(2023 6-K), 2018~2021 은 재작성 없음(Electrification 에 E-mobility 포함, C&O 작음). (4) 2025-Q4 에 Robotics 를 중단영업으로 돌리고 Machine Automation 을 Process Automation 과 합쳐 'Automation' 신설 — 2025 분기는 2026 보고서의 재작성값(새 구분), 2024 는 분기 재작성값이 없어(4Q24·FY24 만 있음: 신구분 FY24 30,583, 4Q24 7,996) 옛 구분(Robotics & Discrete Automation 포함, 4Q24 8,590) 그대로 둠 → 2024→2025 사이 총매출 기준이 끊김(Robotics 약 $2.3bn/년 빠짐). 'Corporate and Other' 가 음수인 분기(4Q19 −42, 3Q20 −4(계산), 4Q20 −13, 4Q21 −11)는 null 로 비움(합 오차 <1%; 2Q18 만 Power Grids 내부매출 71 때문에 −1.05%). 3Q26 은 Financial Information(부문 third-party) 을 찾지 못해 사업부 칸을 비우고 지역만(스웨덴어 분기보고서의 Intäkter per region: 2,982/3,931/2,788, 합 9,701) 넣음. 검산: 매 분기 부문합·지역합 = 그룹 매출(±1%); FY18·FY24 = H1+Q3+Q4 정확히 일치; 신구분 3Q25 계산값 8,491 = 3Q26 보도자료 비교값 8,491."
+}

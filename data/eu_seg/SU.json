@@ -1,0 +1,832 @@
+{
+ "code": "SU",
+ "cur": "EUR",
+ "unit": "million",
+ "seg": {
+  "names": [
+   "Energy Management",
+   "Industrial Automation"
+  ],
+  "periods": [
+   {
+    "end": "2018-03-31",
+    "months": 3,
+    "v": {
+     "Energy Management": 4325,
+     "Industrial Automation": 1475
+    },
+    "src": "Q1 2018 revenues FCECO046635"
+   },
+   {
+    "end": "2018-06-30",
+    "months": 3,
+    "v": {
+     "Energy Management": 4928,
+     "Industrial Automation": 1589
+    },
+    "src": "H1 2018 (FCECO051905) − Q1 2018 (계산)"
+   },
+   {
+    "end": "2018-09-30",
+    "months": 3,
+    "v": {
+     "Energy Management": 4846,
+     "Industrial Automation": 1531
+    },
+    "src": "FY 2018 − H1 2018 − Q4 2018 (계산)"
+   },
+   {
+    "end": "2018-12-31",
+    "months": 3,
+    "v": {
+     "Energy Management": 5421,
+     "Industrial Automation": 1605
+    },
+    "src": "FY 2018 results press release 2019-02-14 (Q4 table)"
+   },
+   {
+    "end": "2019-03-31",
+    "months": 3,
+    "v": {
+     "Energy Management": 4738,
+     "Industrial Automation": 1569
+    },
+    "src": "Q1 2019 revenues FCECO050660"
+   },
+   {
+    "end": "2019-06-30",
+    "months": 3,
+    "v": {
+     "Energy Management": 5334,
+     "Industrial Automation": 1561
+    },
+    "src": "H1 2019 results FCECO051907 (Q2 table)"
+   },
+   {
+    "end": "2019-09-30",
+    "months": 3,
+    "v": {
+     "Energy Management": 5106,
+     "Industrial Automation": 1540
+    },
+    "src": "Q3 2019 revenues FCECO052835"
+   },
+   {
+    "end": "2019-12-31",
+    "months": 3,
+    "v": {
+     "Energy Management": 5669,
+     "Industrial Automation": 1641
+    },
+    "src": "FY 2019 (FCECO053921) − 9M 2019 (계산)"
+   },
+   {
+    "end": "2020-03-31",
+    "months": 3,
+    "v": {
+     "Energy Management": 4383,
+     "Industrial Automation": 1447
+    },
+    "src": "Q1 2020 revenues FCECO054839"
+   },
+   {
+    "end": "2020-06-30",
+    "months": 3,
+    "v": {
+     "Energy Management": 4372,
+     "Industrial Automation": 1373
+    },
+    "src": "H1 2020 results FCECO055955 (Q2 table)"
+   },
+   {
+    "end": "2020-09-30",
+    "months": 3,
+    "v": {
+     "Energy Management": 5005,
+     "Industrial Automation": 1453
+    },
+    "src": "FY 2020 − H1 2020 − Q4 2020 (계산)"
+   },
+   {
+    "end": "2020-12-31",
+    "months": 3,
+    "v": {
+     "Energy Management": 5584,
+     "Industrial Automation": 1542
+    },
+    "src": "FY 2020 results FCECO057790 (Q4 table)"
+   },
+   {
+    "end": "2021-03-31",
+    "months": 3,
+    "v": {
+     "Energy Management": 4949,
+     "Industrial Automation": 1577
+    },
+    "src": "Q1 2021 revenues FCECO058703"
+   },
+   {
+    "end": "2021-06-30",
+    "months": 3,
+    "v": {
+     "Energy Management": 5538,
+     "Industrial Automation": 1710
+    },
+    "src": "9M 2021 − Q1 − Q3 2021 (계산)"
+   },
+   {
+    "end": "2021-09-30",
+    "months": 3,
+    "v": {
+     "Energy Management": 5569,
+     "Industrial Automation": 1652
+    },
+    "src": "Q3 2021 revenues FCECO060677"
+   },
+   {
+    "end": "2021-12-31",
+    "months": 3,
+    "v": {
+     "Energy Management": 6123,
+     "Industrial Automation": 1787
+    },
+    "src": "FY 2021 results FCECO062185 (Q4 table)"
+   },
+   {
+    "end": "2022-03-31",
+    "months": 3,
+    "v": {
+     "Energy Management": 5673,
+     "Industrial Automation": 1893
+    },
+    "src": "Q1 2022 revenues FCECO067005"
+   },
+   {
+    "end": "2022-06-30",
+    "months": 3,
+    "v": {
+     "Energy Management": 6634,
+     "Industrial Automation": 1877
+    },
+    "src": "9M 2022 − Q1 − Q3 2022 (계산)"
+   },
+   {
+    "end": "2022-09-30",
+    "months": 3,
+    "v": {
+     "Energy Management": 6808,
+     "Industrial Automation": 1971
+    },
+    "src": "Q3 2022 revenues FCECO069061"
+   },
+   {
+    "end": "2022-12-31",
+    "months": 3,
+    "v": {
+     "Energy Management": 7327,
+     "Industrial Automation": 1993
+    },
+    "src": "FY 2022 results FCECO070106 (Q4 table)"
+   },
+   {
+    "end": "2023-03-31",
+    "months": 3,
+    "v": {
+     "Energy Management": 6485,
+     "Industrial Automation": 2008
+    },
+    "src": "Q1 2023 revenues FCECO070923"
+   },
+   {
+    "end": "2023-06-30",
+    "months": 3,
+    "v": {
+     "Energy Management": 7184,
+     "Industrial Automation": 1956
+    },
+    "src": "9M 2023 − Q1 − Q3 2023 (계산)"
+   },
+   {
+    "end": "2023-09-30",
+    "months": 3,
+    "v": {
+     "Energy Management": 6935,
+     "Industrial Automation": 1854
+    },
+    "src": "Q3 2023 revenues FCECO072812"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 3,
+    "v": {
+     "Energy Management": 7637,
+     "Industrial Automation": 1843
+    },
+    "src": "FY 2023 results FCECO073782 (Q4 table)"
+   },
+   {
+    "end": "2024-03-31",
+    "months": 3,
+    "v": {
+     "Energy Management": 6859,
+     "Industrial Automation": 1747
+    },
+    "src": "Q1 2024 revenues FCECO074550"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 3,
+    "v": {
+     "Energy Management": 7793,
+     "Industrial Automation": 1774
+    },
+    "src": "9M 2024 − Q1 − Q3 2024 (계산)"
+   },
+   {
+    "end": "2024-09-30",
+    "months": 3,
+    "v": {
+     "Energy Management": 7652,
+     "Industrial Automation": 1659
+    },
+    "src": "Q3 2024 revenues FCECO076472"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 3,
+    "v": {
+     "Energy Management": 8827,
+     "Industrial Automation": 1842
+    },
+    "src": "FY 2024 results (webdisclosure 20240220_PR_FY2024, Q4 table)"
+   },
+   {
+    "end": "2025-03-31",
+    "months": 3,
+    "v": {
+     "Energy Management": 7570,
+     "Industrial Automation": 1755
+    },
+    "src": "Q1 2025 revenues FCECO078329"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 3,
+    "v": {
+     "Energy Management": 8322,
+     "Industrial Automation": 1689
+    },
+    "src": "H1 2025 results FCECO079331 (Q2 table)"
+   },
+   {
+    "end": "2025-09-30",
+    "months": 3,
+    "v": {
+     "Energy Management": 8039,
+     "Industrial Automation": 1682
+    },
+    "src": "Q3 2025 revenues FCECO080071"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 3,
+    "v": {
+     "Energy Management": 9199,
+     "Industrial Automation": 1896
+    },
+    "src": "FY 2025 results FCECO081067 (Q4 table)"
+   },
+   {
+    "end": "2026-03-31",
+    "months": 3,
+    "v": {
+     "Energy Management": 8047,
+     "Industrial Automation": 1720
+    },
+    "src": "Q1 2026 revenues FCECO081812"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 3,
+    "v": {
+     "Energy Management": 9594,
+     "Industrial Automation": 1865
+    },
+    "src": "H1 2026 results (se.com release-hy-results-2026, Q2 table)"
+   },
+   {
+    "end": "2026-09-30",
+    "months": 3,
+    "v": {
+     "Energy Management": 9615,
+     "Industrial Automation": 1845
+    },
+    "src": "Q3 2026 revenues (webdisclosure 20261016_PR_Q32026)"
+   }
+  ]
+ },
+ "geo": {
+  "names": [
+   "North America",
+   "Western Europe",
+   "Asia Pacific",
+   "Rest of the World",
+   "Europe",
+   "China & East Asia",
+   "South Asia & International"
+  ],
+  "periods": [
+   {
+    "end": "2018-03-31",
+    "months": 3,
+    "v": {
+     "North America": 1576,
+     "Western Europe": 1633,
+     "Asia Pacific": 1630,
+     "Rest of the World": 961,
+     "Europe": null,
+     "China & East Asia": null,
+     "South Asia & International": null
+    },
+    "src": "Q1 2018 revenues FCECO046635"
+   },
+   {
+    "end": "2018-06-30",
+    "months": 3,
+    "v": {
+     "North America": 1799,
+     "Western Europe": 1752,
+     "Asia Pacific": 1936,
+     "Rest of the World": 1030,
+     "Europe": null,
+     "China & East Asia": null,
+     "South Asia & International": null
+    },
+    "src": "H1 2018 (FCECO051905) − Q1 2018 (계산)"
+   },
+   {
+    "end": "2018-09-30",
+    "months": 3,
+    "v": {
+     "North America": 1824,
+     "Western Europe": 1669,
+     "Asia Pacific": 1865,
+     "Rest of the World": 1019,
+     "Europe": null,
+     "China & East Asia": null,
+     "South Asia & International": null
+    },
+    "src": "FY 2018 − H1 2018 − Q4 2018 (계산)"
+   },
+   {
+    "end": "2018-12-31",
+    "months": 3,
+    "v": {
+     "North America": 1984,
+     "Western Europe": 1937,
+     "Asia Pacific": 1907,
+     "Rest of the World": 1198,
+     "Europe": null,
+     "China & East Asia": null,
+     "South Asia & International": null
+    },
+    "src": "FY 2018 results press release 2019-02-14 (Q4 table)"
+   },
+   {
+    "end": "2019-03-31",
+    "months": 3,
+    "v": {
+     "North America": 1839,
+     "Western Europe": 1710,
+     "Asia Pacific": 1790,
+     "Rest of the World": 968,
+     "Europe": null,
+     "China & East Asia": null,
+     "South Asia & International": null
+    },
+    "src": "Q1 2019 revenues FCECO050660"
+   },
+   {
+    "end": "2019-06-30",
+    "months": 3,
+    "v": {
+     "North America": 2028,
+     "Western Europe": 1784,
+     "Asia Pacific": 2042,
+     "Rest of the World": 1041,
+     "Europe": null,
+     "China & East Asia": null,
+     "South Asia & International": null
+    },
+    "src": "H1 2019 results FCECO051907 (Q2 table)"
+   },
+   {
+    "end": "2019-09-30",
+    "months": 3,
+    "v": {
+     "North America": 1954,
+     "Western Europe": 1683,
+     "Asia Pacific": 1940,
+     "Rest of the World": 1069,
+     "Europe": null,
+     "China & East Asia": null,
+     "South Asia & International": null
+    },
+    "src": "Q3 2019 revenues FCECO052835"
+   },
+   {
+    "end": "2019-12-31",
+    "months": 3,
+    "v": {
+     "North America": 2053,
+     "Western Europe": 1955,
+     "Asia Pacific": 2036,
+     "Rest of the World": 1266,
+     "Europe": null,
+     "China & East Asia": null,
+     "South Asia & International": null
+    },
+    "src": "FY 2019 (FCECO053921) − 9M 2019 (계산)"
+   },
+   {
+    "end": "2020-03-31",
+    "months": 3,
+    "v": {
+     "North America": 1859,
+     "Western Europe": 1623,
+     "Asia Pacific": 1447,
+     "Rest of the World": 901,
+     "Europe": null,
+     "China & East Asia": null,
+     "South Asia & International": null
+    },
+    "src": "Q1 2020 revenues FCECO054839"
+   },
+   {
+    "end": "2020-06-30",
+    "months": 3,
+    "v": {
+     "North America": 1623,
+     "Western Europe": 1415,
+     "Asia Pacific": 1903,
+     "Rest of the World": 804,
+     "Europe": null,
+     "China & East Asia": null,
+     "South Asia & International": null
+    },
+    "src": "H1 2020 results FCECO055955 (Q2 table)"
+   },
+   {
+    "end": "2020-09-30",
+    "months": 3,
+    "v": {
+     "North America": 1858,
+     "Western Europe": 1642,
+     "Asia Pacific": 2009,
+     "Rest of the World": 949,
+     "Europe": null,
+     "China & East Asia": null,
+     "South Asia & International": null
+    },
+    "src": "FY 2020 − H1 2020 − Q4 2020 (계산)"
+   },
+   {
+    "end": "2020-12-31",
+    "months": 3,
+    "v": {
+     "North America": 1901,
+     "Western Europe": 1956,
+     "Asia Pacific": 2150,
+     "Rest of the World": 1119,
+     "Europe": null,
+     "China & East Asia": null,
+     "South Asia & International": null
+    },
+    "src": "FY 2020 results FCECO057790 (Q4 table)"
+   },
+   {
+    "end": "2021-03-31",
+    "months": 3,
+    "v": {
+     "North America": 1747,
+     "Western Europe": 1837,
+     "Asia Pacific": 2028,
+     "Rest of the World": 914,
+     "Europe": null,
+     "China & East Asia": null,
+     "South Asia & International": null
+    },
+    "src": "Q1 2021 revenues FCECO058703"
+   },
+   {
+    "end": "2021-06-30",
+    "months": 3,
+    "v": {
+     "North America": 2131,
+     "Western Europe": 1833,
+     "Asia Pacific": 2268,
+     "Rest of the World": 1016,
+     "Europe": null,
+     "China & East Asia": null,
+     "South Asia & International": null
+    },
+    "src": "9M 2021 − Q1 − Q3 2021 (계산)"
+   },
+   {
+    "end": "2021-09-30",
+    "months": 3,
+    "v": {
+     "North America": 2138,
+     "Western Europe": 1722,
+     "Asia Pacific": 2284,
+     "Rest of the World": 1077,
+     "Europe": null,
+     "China & East Asia": null,
+     "South Asia & International": null
+    },
+    "src": "Q3 2021 revenues FCECO060677"
+   },
+   {
+    "end": "2021-12-31",
+    "months": 3,
+    "v": {
+     "North America": 2251,
+     "Western Europe": 1990,
+     "Asia Pacific": 2415,
+     "Rest of the World": 1254,
+     "Europe": null,
+     "China & East Asia": null,
+     "South Asia & International": null
+    },
+    "src": "FY 2021 results FCECO062185 (Q4 table)"
+   },
+   {
+    "end": "2022-03-31",
+    "months": 3,
+    "v": {
+     "North America": 2267,
+     "Western Europe": 1933,
+     "Asia Pacific": 2320,
+     "Rest of the World": 1046,
+     "Europe": null,
+     "China & East Asia": null,
+     "South Asia & International": null
+    },
+    "src": "Q1 2022 revenues FCECO067005"
+   },
+   {
+    "end": "2022-06-30",
+    "months": 3,
+    "v": {
+     "North America": 2666,
+     "Western Europe": 2113,
+     "Asia Pacific": 2591,
+     "Rest of the World": 1141,
+     "Europe": null,
+     "China & East Asia": null,
+     "South Asia & International": null
+    },
+    "src": "9M 2022 − Q1 − Q3 2022 (계산)"
+   },
+   {
+    "end": "2022-09-30",
+    "months": 3,
+    "v": {
+     "North America": 2903,
+     "Western Europe": 1975,
+     "Asia Pacific": 2768,
+     "Rest of the World": 1133,
+     "Europe": null,
+     "China & East Asia": null,
+     "South Asia & International": null
+    },
+    "src": "Q3 2022 revenues FCECO069061"
+   },
+   {
+    "end": "2022-12-31",
+    "months": 3,
+    "v": {
+     "North America": 3150,
+     "Western Europe": 2283,
+     "Asia Pacific": 2662,
+     "Rest of the World": 1225,
+     "Europe": null,
+     "China & East Asia": null,
+     "South Asia & International": null
+    },
+    "src": "FY 2022 results FCECO070106 (Q4 table)"
+   },
+   {
+    "end": "2023-03-31",
+    "months": 3,
+    "v": {
+     "North America": 2853,
+     "Western Europe": 2199,
+     "Asia Pacific": 2388,
+     "Rest of the World": 1053,
+     "Europe": null,
+     "China & East Asia": null,
+     "South Asia & International": null
+    },
+    "src": "Q1 2023 revenues FCECO070923"
+   },
+   {
+    "end": "2023-06-30",
+    "months": 3,
+    "v": {
+     "North America": 3089,
+     "Western Europe": 2270,
+     "Asia Pacific": 2648,
+     "Rest of the World": 1133,
+     "Europe": null,
+     "China & East Asia": null,
+     "South Asia & International": null
+    },
+    "src": "9M 2023 − Q1 − Q3 2023 (계산)"
+   },
+   {
+    "end": "2023-09-30",
+    "months": 3,
+    "v": {
+     "North America": 3093,
+     "Western Europe": 2048,
+     "Asia Pacific": 2548,
+     "Rest of the World": 1100,
+     "Europe": null,
+     "China & East Asia": null,
+     "South Asia & International": null
+    },
+    "src": "Q3 2023 revenues FCECO072812"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 3,
+    "v": {
+     "North America": 3176,
+     "Western Europe": 2395,
+     "Asia Pacific": 2663,
+     "Rest of the World": 1246,
+     "Europe": null,
+     "China & East Asia": null,
+     "South Asia & International": null
+    },
+    "src": "FY 2023 results FCECO073782 (Q4 table)"
+   },
+   {
+    "end": "2024-03-31",
+    "months": 3,
+    "v": {
+     "North America": 2989,
+     "Western Europe": 2168,
+     "Asia Pacific": 2338,
+     "Rest of the World": 1111,
+     "Europe": null,
+     "China & East Asia": null,
+     "South Asia & International": null
+    },
+    "src": "Q1 2024 revenues FCECO074550"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 3,
+    "v": {
+     "North America": 3513,
+     "Western Europe": 2210,
+     "Asia Pacific": 2659,
+     "Rest of the World": 1185,
+     "Europe": null,
+     "China & East Asia": null,
+     "South Asia & International": null
+    },
+    "src": "9M 2024 − Q1 − Q3 2024 (계산)"
+   },
+   {
+    "end": "2024-09-30",
+    "months": 3,
+    "v": {
+     "North America": 3497,
+     "Western Europe": 2057,
+     "Asia Pacific": 2565,
+     "Rest of the World": 1192,
+     "Europe": null,
+     "China & East Asia": null,
+     "South Asia & International": null
+    },
+    "src": "Q3 2024 revenues FCECO076472"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 3,
+    "v": {
+     "North America": 3851,
+     "Western Europe": 2558,
+     "Asia Pacific": 2785,
+     "Rest of the World": 1475,
+     "Europe": null,
+     "China & East Asia": null,
+     "South Asia & International": null
+    },
+    "src": "FY 2024 results (webdisclosure 20240220_PR_FY2024, Q4 table)"
+   },
+   {
+    "end": "2025-03-31",
+    "months": 3,
+    "v": {
+     "North America": 3513,
+     "Western Europe": 2129,
+     "Asia Pacific": 2578,
+     "Rest of the World": 1105,
+     "Europe": null,
+     "China & East Asia": null,
+     "South Asia & International": null
+    },
+    "src": "Q1 2025 revenues FCECO078329"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 3,
+    "v": {
+     "North America": 3828,
+     "Western Europe": 2297,
+     "Asia Pacific": 2709,
+     "Rest of the World": 1177,
+     "Europe": null,
+     "China & East Asia": null,
+     "South Asia & International": null
+    },
+    "src": "H1 2025 results FCECO079331 (Q2 table)"
+   },
+   {
+    "end": "2025-09-30",
+    "months": 3,
+    "v": {
+     "North America": 3829,
+     "Western Europe": 2185,
+     "Asia Pacific": 2539,
+     "Rest of the World": 1168,
+     "Europe": null,
+     "China & East Asia": null,
+     "South Asia & International": null
+    },
+    "src": "Q3 2025 revenues FCECO080071"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 3,
+    "v": {
+     "North America": 4268,
+     "Western Europe": 2705,
+     "Asia Pacific": 2671,
+     "Rest of the World": 1451,
+     "Europe": null,
+     "China & East Asia": null,
+     "South Asia & International": null
+    },
+    "src": "FY 2025 results FCECO081067 (Q4 table)"
+   },
+   {
+    "end": "2026-03-31",
+    "months": 3,
+    "v": {
+     "North America": 3736,
+     "Europe": 2557,
+     "China & East Asia": 1738,
+     "South Asia & International": 1736,
+     "Western Europe": null,
+     "Asia Pacific": null,
+     "Rest of the World": null
+    },
+    "src": "Q1 2026 revenues FCECO081812"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 3,
+    "v": {
+     "North America": 4576,
+     "Europe": 2748,
+     "China & East Asia": 2058,
+     "South Asia & International": 2077,
+     "Western Europe": null,
+     "Asia Pacific": null,
+     "Rest of the World": null
+    },
+    "src": "H1 2026 results (se.com release-hy-results-2026, Q2 table)"
+   },
+   {
+    "end": "2026-09-30",
+    "months": 3,
+    "v": {
+     "North America": 4637,
+     "Europe": 2646,
+     "China & East Asia": 2153,
+     "South Asia & International": 2024,
+     "Western Europe": null,
+     "Asia Pacific": null,
+     "Rest of the World": null
+    },
+    "src": "Q3 2026 revenues (webdisclosure 20261016_PR_Q32026)"
+   }
+  ]
+ },
+ "note": "출처: 분기 매출 보도자료의 'breakdown of revenue by business and geography' 표(AMF echanges.dila.gouv.fr·webdisclosure). Q2·Q4 는 반기·연간 보도자료의 분기 표, 없는 분기는 누계 빼기로 계산(src 에 '(계산)'): 2Q18=H1−Q1, 3Q18=FY−H1−Q4, 4Q19=FY−9M, 3Q20=FY−H1−Q4, 2Q21~2Q24=9M−Q1−Q3. 계산값 교차확인: 2Q19·1Q20 은 보도자료 실측과 일치, 3Q20 합 6,458·3Q18 6,377·4Q19 7,310 이 보고 총매출과 일치. 4Q21~4Q24 표값 = FY−9M 과 일치. 검산: 매 분기 EM+IA = 지역합 = 그룹 총매출(±1). 2018 보도자료는 EM 을 Medium Voltage·Low Voltage·Secure Power 로 나눴으나 EM 합계로 넣음(2019 비교기준과 같음). 지역: 2025 까지 옛 4지역(Western Europe·North America(멕시코 포함)·Asia Pacific·Rest of the World), 2026-01 부터 회사가 4지역 재정의(North America·Europe·China & East Asia·South Asia & International) — 2023~2025 재작성값은 회사 웹사이트에만 있고 찾지 못해 옛 구분 그대로 두고 새 이름은 1Q26 부터(나머지 칸 null). 2026 'North America' 는 옛 North America 와 정의가 다를 수 있다(1Q26 보고 성장률 +6.3% 로 보면 거의 같음). 2018 2·3분기 지역값은 H1 2019 반기보고서의 'sales by country market'(H1 2018 비교) 과 연간 보고 값으로 계산."
+}

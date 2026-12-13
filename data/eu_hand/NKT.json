@@ -1,0 +1,137 @@
+{
+ "code": "NKT",
+ "cur": "EUR",
+ "unit": "million",
+ "basis": "매출 = Revenue (시장 금속가격 기준, 손익계산서 Revenue — std. metal prices 아님; 사이트 SA 2022~ 값도 이 기준). 영업이익 = EBIT (Earnings before interest and tax, 회사 손익계산서). 순이익 = Net result attributable to equity holders of NKT A/S (hybrid capital holders 몫 제외, 중단영업 포함 총액). | 영업이익은 비움: stockanalysis 의 최근 구간과 정의가 달라 이어 붙이면 이익률 추세가 틀어진다",
+ "periods": [
+  {
+   "end": "2018-03-31",
+   "months": 3,
+   "rev": 363.5,
+   "op": null,
+   "ni": -5.0,
+   "src": "NKT quarterly figures Excel (Q4 2022 edition, Financial Highlights sheet); hybrid share 0 in 9M 2018 (Q3 2019 interim report)"
+  },
+  {
+   "end": "2018-06-30",
+   "months": 3,
+   "rev": 424.7,
+   "op": null,
+   "ni": 1.7,
+   "src": "NKT quarterly figures Excel (Q4 2022 edition, Financial Highlights sheet)"
+  },
+  {
+   "end": "2018-09-30",
+   "months": 3,
+   "rev": 381.8,
+   "op": null,
+   "ni": -2.8,
+   "src": "Interim report Q3 2019 (Q3 2018 comparative)"
+  },
+  {
+   "end": "2018-12-31",
+   "months": 3,
+   "rev": 331.6,
+   "op": null,
+   "ni": -42.6,
+   "src": "Interim report Q3 2019: FY 2018 (1501.6/-37.5/eq. holders -48.7) minus Q1-Q3 2018 (1170.0/-4.3/-6.1)"
+  },
+  {
+   "end": "2019-03-31",
+   "months": 3,
+   "rev": 294.3,
+   "op": null,
+   "ni": -21.0,
+   "src": "Interim report Q2 2020: H1 2019 (649.7/-35.9/-38.1) minus Q2 2019"
+  },
+  {
+   "end": "2019-06-30",
+   "months": 3,
+   "rev": 355.4,
+   "op": null,
+   "ni": -17.1,
+   "src": "Interim report Q2 2020 (Q2 2019 comparative)"
+  },
+  {
+   "end": "2019-09-30",
+   "months": 3,
+   "rev": 325.3,
+   "op": null,
+   "ni": -21.2,
+   "src": "Interim report Q3 2020 (Q3 2019 comparative)"
+  },
+  {
+   "end": "2019-12-31",
+   "months": 3,
+   "rev": 367.4,
+   "op": null,
+   "ni": -24.8,
+   "src": "Annual report 2020 FY 2019 (1342.4/-83.0/-84.1) minus Q1-Q3 2019 (975.0/-52.9/-59.3)"
+  },
+  {
+   "end": "2020-03-31",
+   "months": 3,
+   "rev": 331.1,
+   "op": null,
+   "ni": -22.6,
+   "src": "Interim report Q2 2020: H1 2020 (703.5/-31.3/-38.0) minus Q2 2020"
+  },
+  {
+   "end": "2020-06-30",
+   "months": 3,
+   "rev": 372.4,
+   "op": null,
+   "ni": -15.4,
+   "src": "Interim report Q2 2020"
+  },
+  {
+   "end": "2020-09-30",
+   "months": 3,
+   "rev": 393.1,
+   "op": null,
+   "ni": -11.9,
+   "src": "Interim report Q3 2020"
+  },
+  {
+   "end": "2020-12-31",
+   "months": 3,
+   "rev": 373.6,
+   "op": null,
+   "ni": -32.7,
+   "src": "Annual report 2020 FY 2020 (1470.2/-47.9/-82.6) minus Q1-Q3 2020 (1096.6/-33.2/-49.9)"
+  },
+  {
+   "end": "2021-03-31",
+   "months": 3,
+   "rev": 414.0,
+   "op": null,
+   "ni": -0.3,
+   "src": "Interim report Q2 2022 (restated, Photonics discontinued): H1 2021 (912.0/31.8/8.8) minus Q2 2021"
+  },
+  {
+   "end": "2021-06-30",
+   "months": 3,
+   "rev": 498.0,
+   "op": null,
+   "ni": 9.1,
+   "src": "Interim report Q2 2022 (Q2 2021 restated comparative)"
+  },
+  {
+   "end": "2021-09-30",
+   "months": 3,
+   "rev": 479.7,
+   "op": null,
+   "ni": -1.8,
+   "src": "Interim report Q3 2022 (Q3 2021 restated comparative)"
+  },
+  {
+   "end": "2021-12-31",
+   "months": 3,
+   "rev": 436.2,
+   "op": null,
+   "ni": -11.0,
+   "src": "Interim report Q3 2022: Year 2021 restated (1827.9/23.9/-4.0) minus Q1-Q3 2021 restated (1391.7/38.4/7.0)"
+  }
+ ],
+ "note": "2021 분기는 NKT Photonics 중단영업 재작성값(2022 Q2·Q3 보고서 비교열) — 매출·EBIT 은 계속영업, 순이익은 중단영업 포함 지배주주 몫. 2018~2020 은 재작성본이 없어 원 발표(Photonics 포함 그룹) 값이다 — 2021 과 기준이 다르다(Photonics 연매출 약 70~80, EBIT 은 소폭 영향). 2018 은 IFRS16 이전. Hybrid 자본은 2018 Q4 발행(2018 Q4 몫 2.4, 2019~2021 분기 약 2.0)이라 순이익에서 뺐다. 검산: 2018 합 1501.6/-37.5/-48.7, 2019 1342.4/-83.0/-84.1, 2020 1470.2/-47.9/-82.6, 2021(재작성) 1827.9/23.9/-4.0 — 연간과 정확히 일치. 이미 있는 구간(1Q22~3Q26)에 빠진 분기 없음. 참고: SA 'opi'(1Q22 9.8)는 회사 EBIT(19.2)와 다르다."
+}

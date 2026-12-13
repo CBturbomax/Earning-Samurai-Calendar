@@ -1,0 +1,345 @@
+{
+ "code": "BEI",
+ "cur": "EUR",
+ "unit": "million",
+ "basis": "영업이익 = Operating result (EBIT) 보고 기준(특별항목 포함; 특별항목 제외 EBIT 아님). 순이익 = Profit after tax attributable to equity holders of Beiersdorf AG",
+ "periods": [
+  {
+   "end": "2018-03-31",
+   "months": 3,
+   "rev": 1807,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2019 Quarterly Statement (전년 열)"
+  },
+  {
+   "end": "2018-06-30",
+   "months": 3,
+   "rev": 1806,
+   "op": null,
+   "ni": null,
+   "src": "계산: H1 − 1Q (Half-Year Report 2018)"
+  },
+  {
+   "end": "2018-09-30",
+   "months": 3,
+   "rev": 1789,
+   "op": null,
+   "ni": null,
+   "src": "계산: 9M − H1 (Quarterly Statement 9M 2018)"
+  },
+  {
+   "end": "2018-12-31",
+   "months": 3,
+   "rev": 1831,
+   "op": null,
+   "ni": null,
+   "src": "계산: 연간 − 9M (Annual Report 2018)"
+  },
+  {
+   "end": "2018-06-30",
+   "months": 6,
+   "rev": 3613,
+   "op": 585,
+   "ni": 399,
+   "src": "Half-Year Report 2018"
+  },
+  {
+   "end": "2018-12-31",
+   "months": 6,
+   "rev": 3620,
+   "op": 512,
+   "ni": 329,
+   "src": "계산: 연간 − H1 (Annual Report 2018)"
+  },
+  {
+   "end": "2019-03-31",
+   "months": 3,
+   "rev": 1947,
+   "op": null,
+   "ni": null,
+   "src": "Quarterly Statement Q1 2019"
+  },
+  {
+   "end": "2019-06-30",
+   "months": 3,
+   "rev": 1890,
+   "op": null,
+   "ni": null,
+   "src": "계산: H1 − 1Q (Half-Year Report 2019)"
+  },
+  {
+   "end": "2019-09-30",
+   "months": 3,
+   "rev": 1888,
+   "op": null,
+   "ni": null,
+   "src": "계산: 9M − H1 (Quarterly Statement 9M 2019)"
+  },
+  {
+   "end": "2019-12-31",
+   "months": 3,
+   "rev": 1928,
+   "op": null,
+   "ni": null,
+   "src": "계산: 연간 − 9M (Annual Report 2020 (2019 열))"
+  },
+  {
+   "end": "2019-06-30",
+   "months": 6,
+   "rev": 3837,
+   "op": 582,
+   "ni": 410,
+   "src": "Half-Year Report 2019"
+  },
+  {
+   "end": "2019-12-31",
+   "months": 6,
+   "rev": 3816,
+   "op": 450,
+   "ni": 308,
+   "src": "계산: 연간 − H1 (Annual Report 2020 (2019 열))"
+  },
+  {
+   "end": "2020-03-31",
+   "months": 3,
+   "rev": 1910,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2021 statement (2020 열)"
+  },
+  {
+   "end": "2020-06-30",
+   "months": 3,
+   "rev": 1539,
+   "op": null,
+   "ni": null,
+   "src": "계산: H1 − 1Q (Half-Year Report 2021 (2020 열))"
+  },
+  {
+   "end": "2020-09-30",
+   "months": 3,
+   "rev": 1792,
+   "op": null,
+   "ni": null,
+   "src": "계산: 9M − H1 (Quarterly Statement 9M 2020)"
+  },
+  {
+   "end": "2020-12-31",
+   "months": 3,
+   "rev": 1784,
+   "op": null,
+   "ni": null,
+   "src": "계산: 연간 − 9M (Annual Report 2020)"
+  },
+  {
+   "end": "2020-06-30",
+   "months": 6,
+   "rev": 3449,
+   "op": 441,
+   "ni": 285,
+   "src": "Half-Year Report 2021 (2020 열)"
+  },
+  {
+   "end": "2020-12-31",
+   "months": 6,
+   "rev": 3576,
+   "op": 387,
+   "ni": 275,
+   "src": "계산: 연간 − H1 (Annual Report 2020)"
+  },
+  {
+   "end": "2021-03-31",
+   "months": 3,
+   "rev": 1945,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2021 statement"
+  },
+  {
+   "end": "2021-06-30",
+   "months": 3,
+   "rev": 1929,
+   "op": null,
+   "ni": null,
+   "src": "계산: H1 − 1Q (Half-Year Report 2021)"
+  },
+  {
+   "end": "2021-09-30",
+   "months": 3,
+   "rev": 1885,
+   "op": null,
+   "ni": null,
+   "src": "계산: 9M − H1 (9M 2021 statement)"
+  },
+  {
+   "end": "2021-12-31",
+   "months": 3,
+   "rev": 1868,
+   "op": null,
+   "ni": null,
+   "src": "계산: 연간 − 9M (Annual Report 2022 (2021 열))"
+  },
+  {
+   "end": "2021-06-30",
+   "months": 6,
+   "rev": 3874,
+   "op": 565,
+   "ni": 395,
+   "src": "Half-Year Report 2021"
+  },
+  {
+   "end": "2022-03-31",
+   "months": 3,
+   "rev": 2215,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2023 statement (2022 열)"
+  },
+  {
+   "end": "2022-06-30",
+   "months": 3,
+   "rev": 2261,
+   "op": null,
+   "ni": null,
+   "src": "계산: H1 − 1Q (Half-Year Report 2023 (2022 열))"
+  },
+  {
+   "end": "2022-09-30",
+   "months": 3,
+   "rev": 2254,
+   "op": null,
+   "ni": null,
+   "src": "계산: 9M − H1 (9M 2022 statement)"
+  },
+  {
+   "end": "2022-12-31",
+   "months": 3,
+   "rev": 2069,
+   "op": null,
+   "ni": null,
+   "src": "계산: 연간 − 9M (Annual Report 2022)"
+  },
+  {
+   "end": "2023-03-31",
+   "months": 3,
+   "rev": 2481,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2023 statement"
+  },
+  {
+   "end": "2023-06-30",
+   "months": 3,
+   "rev": 2455,
+   "op": null,
+   "ni": null,
+   "src": "계산: H1 − 1Q (Half-Year Report 2023)"
+  },
+  {
+   "end": "2023-09-30",
+   "months": 3,
+   "rev": 2320,
+   "op": null,
+   "ni": null,
+   "src": "계산: 9M − H1 (9M 2023/9M 2024 statement)"
+  },
+  {
+   "end": "2023-12-31",
+   "months": 3,
+   "rev": 2191,
+   "op": null,
+   "ni": null,
+   "src": "계산: 연간 − 9M (Annual Report 2024 (2023 열))"
+  },
+  {
+   "end": "2024-03-31",
+   "months": 3,
+   "rev": 2604,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2025 statement (2024 열)"
+  },
+  {
+   "end": "2024-06-30",
+   "months": 3,
+   "rev": 2571,
+   "op": null,
+   "ni": null,
+   "src": "계산: H1 − 1Q (Half-Year Report 2025 (2024 열))"
+  },
+  {
+   "end": "2024-09-30",
+   "months": 3,
+   "rev": 2375,
+   "op": null,
+   "ni": null,
+   "src": "계산: 9M − H1 (9M 2024 statement)"
+  },
+  {
+   "end": "2024-12-31",
+   "months": 3,
+   "rev": 2300,
+   "op": null,
+   "ni": null,
+   "src": "계산: 연간 − 9M (Annual Report 2025 (2024 열))"
+  },
+  {
+   "end": "2025-03-31",
+   "months": 3,
+   "rev": 2691,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2025 statement"
+  },
+  {
+   "end": "2025-06-30",
+   "months": 3,
+   "rev": 2497,
+   "op": null,
+   "ni": null,
+   "src": "계산: H1 − 1Q (Half-Year Report 2025)"
+  },
+  {
+   "end": "2025-09-30",
+   "months": 3,
+   "rev": 2352,
+   "op": null,
+   "ni": null,
+   "src": "계산: 9M − H1 (9M 2025 statement (3Q25 2,352))"
+  },
+  {
+   "end": "2025-12-31",
+   "months": 3,
+   "rev": 2312,
+   "op": null,
+   "ni": null,
+   "src": "계산: 연간 − 9M (Annual Report 2025)"
+  },
+  {
+   "end": "2026-03-31",
+   "months": 3,
+   "rev": 2484,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2026 statement"
+  },
+  {
+   "end": "2026-06-30",
+   "months": 3,
+   "rev": 2468,
+   "op": null,
+   "ni": null,
+   "src": "계산: H1 − 1Q (9M 7,314 − 3Q 2,362 (9M 2026 statement))"
+  },
+  {
+   "end": "2026-09-30",
+   "months": 3,
+   "rev": 2362,
+   "op": null,
+   "ni": null,
+   "src": "계산: 9M − H1 (9M 2026 statement (3Q26 2,362))"
+  }
+ ],
+ "note": "출처: Beiersdorf 분기 성명(Quarterly Statement, irpages2.eqs.com)·반기보고서·연차보고서. 회사가 € 백만 정수로만 발표. 2Q = H1−1Q, 3Q = 9M−H1(성명의 3Q 값과 2025 2,352 / 2026 2,362 일치), 4Q = 연간−9M; 네 분기 합 = 연간. H2 손익 = 연간 − H1. 비교열 재작성 없음(2018~2020 H1·FY 값이 이후 보고서 비교열과 같음). 2024 9M 보고에서 Türkiye 지역 재분류는 지역만, 그룹 합 불변(7,256)."
+}

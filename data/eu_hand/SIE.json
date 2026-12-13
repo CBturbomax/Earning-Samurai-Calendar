@@ -1,0 +1,73 @@
+{
+ "code": "SIE",
+ "cur": "EUR",
+ "unit": "million",
+ "basis": "매출 = Revenue (계속영업, 연결손익계산서). 영업이익(op) = 회사 조정 지표: FY2020 분기는 'Adjusted EBITA Industrial Businesses'(FY21 보도자료 비교값), FY2021 분기는 'Profit Industrial Business'(FY22 보도자료의 재작성 비교값 — FY22 에 정의 조정). Siemens 는 IFRS 'operating income' 줄을 내지 않는다. 참고값 op_is = 연결손익계산서의 Gross profit − R&D − SG&A + Other operating income − Other operating expenses (기존 사이트 stockanalysis 의 Operating Income 과 같은 계산식: 4Q21 6,205−1,251−2,933+29−85=1,965 = 기존 값). 순이익 = Net income attributable to Shareholders of Siemens AG (중단영업 포함). | op 는 op_is(매출총이익−R&D−판관비±기타영업손익, stockanalysis 와 같은 정의)로 바꿈",
+ "periods": [
+  {
+   "end": "2019-12-31",
+   "months": 3,
+   "rev": 13675,
+   "op": 1172,
+   "ni": 1081,
+   "src": "Earnings Release Q1 FY2021 (HQCOPR202102026121EN), prior-year column; op = Adjusted EBITA Industrial Businesses"
+  },
+  {
+   "end": "2020-03-31",
+   "months": 3,
+   "rev": 13784,
+   "op": 1222,
+   "ni": 652,
+   "src": "Earnings Release Q2 FY2021 (HQCOPR202105056200EN), prior-year column; op = Adjusted EBITA Industrial Businesses"
+  },
+  {
+   "end": "2020-06-30",
+   "months": 3,
+   "rev": 12979,
+   "op": 1125,
+   "ni": 539,
+   "src": "Earnings Release Q3 FY2021 (bvb.ro SIE-Q3 2021EN.pdf), prior-year column; op = Adjusted EBITA Industrial Businesses"
+  },
+  {
+   "end": "2020-09-30",
+   "months": 3,
+   "rev": 14816,
+   "op": 1352,
+   "ni": 1758,
+   "src": "Earnings Release Q4 FY2021 (HQCOPR202111106334EN), prior-year column; op = Adjusted EBITA Industrial Businesses"
+  },
+  {
+   "end": "2020-12-31",
+   "months": 3,
+   "rev": 14071,
+   "op": 1736,
+   "ni": 1377,
+   "src": "Earnings Release Q1 FY2022 (bvb.ro SIE-2022_q1_earnings-_release_en.pdf), prior-year column; op = Profit Industrial Business (FY22 definition, restated)"
+  },
+  {
+   "end": "2021-03-31",
+   "months": 3,
+   "rev": 14665,
+   "op": 1474,
+   "ni": 2265,
+   "src": "Earnings Release Q2 FY2022 (HQCOPR202205106456EN), prior-year column; op = Profit Industrial Business (restated)"
+  },
+  {
+   "end": "2021-06-30",
+   "months": 3,
+   "rev": 16085,
+   "op": 1661,
+   "ni": 1352,
+   "src": "Earnings Release Q3 FY2022 (2022-q3-earnings-release-en.pdf), prior-year column; op = Profit Industrial Business (restated)"
+  },
+  {
+   "end": "2021-09-30",
+   "months": 3,
+   "rev": 17444,
+   "op": 1623,
+   "ni": 1167,
+   "src": "Ergebnisveröffentlichung Q4 GJ2022 (HQCOPR202211166605DE), prior-year column; op = Ergebnis Industrielles Geschäft (restated)"
+  }
+ ],
+ "note": "각 분기는 1년 뒤 보도자료의 전년 비교 열(재작성 값)을 썼다 — FY20 은 Siemens Energy·Flender 를 중단영업으로 뺀 계속영업 기준, FY21 은 FY22 정의 기준. 검산: FY20 매출 합 55,254 = 연간(FY21 보도자료 비교값), 지배주주 순이익 합 4,030 = 연간; FY21 매출 합 62,265 = 연간, 순이익 합 6,161 = 연간. 기존 사이트 opi 는 손익계산서 계산값이라 op(조정 지표)와 성격이 다르다 — 이어 붙이려면 op_is 를 쓰는 편이 계열이 맞는다. 비운 기간: FY2018(2017-12~2018-09)·FY2019(2018-12~2019-09) — 당시 보도자료는 Siemens Energy(Gas&Power·SGRE)를 포함한 옛 기준(분기 매출 약 €20bn)이고, SE 를 뺀 재작성 분기값은 FY2019 3·4분기만 FY20 보도자료에 있다(FY19 1·2분기, FY18 은 분기 재작성 없음). 기준이 끊겨 차트가 오해를 부르므로 넣지 않았다. 원하면 옛 기준 값은 assets.ctfassets.net 의 2018/2019 earnings release(siemens.com financial-results-archive)에서 받을 수 있다."
+}

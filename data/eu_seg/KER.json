@@ -1,0 +1,439 @@
+{
+ "code": "KER",
+ "cur": "EUR",
+ "unit": "million",
+ "seg": {
+  "names": [
+   "Gucci",
+   "Yves Saint Laurent",
+   "Bottega Veneta",
+   "Other Houses",
+   "Corporate and other",
+   "Kering Eyewear and Corporate",
+   "Kering Fashion & Leather Goods",
+   "Kering Jewelry",
+   "Kering Eyewear",
+   "Corporate & Other"
+  ],
+  "periods": [
+   {
+    "end": "2018-03-31",
+    "months": 3,
+    "v": {
+     "Gucci": 1866.6,
+     "Yves Saint Laurent": 408.2,
+     "Bottega Veneta": 261.2,
+     "Other Houses": 461.7,
+     "Corporate and other": 108.5
+    },
+    "src": "FY2019 results release (quarterly annex)"
+   },
+   {
+    "end": "2018-06-30",
+    "months": 3,
+    "v": {
+     "Gucci": 1986.2,
+     "Yves Saint Laurent": 400.0,
+     "Bottega Veneta": 291.0,
+     "Other Houses": 533.8,
+     "Corporate and other": 114.7
+    },
+    "src": "FY2019 results release (quarterly annex)"
+   },
+   {
+    "end": "2018-09-30",
+    "months": 3,
+    "v": {
+     "Gucci": 2096.0,
+     "Yves Saint Laurent": 446.9,
+     "Bottega Veneta": 258.9,
+     "Other Houses": 516.4,
+     "Corporate and other": 83.8
+    },
+    "src": "FY2019 results release (quarterly annex)"
+   },
+   {
+    "end": "2018-12-31",
+    "months": 3,
+    "v": {
+     "Gucci": 2336.1,
+     "Yves Saint Laurent": 488.4,
+     "Bottega Veneta": 298.0,
+     "Other Houses": 597.3,
+     "Corporate and other": 111.5
+    },
+    "src": "FY2019 results release (quarterly annex)"
+   },
+   {
+    "end": "2019-03-31",
+    "months": 3,
+    "v": {
+     "Gucci": 2325.6,
+     "Yves Saint Laurent": 497.5,
+     "Bottega Veneta": 248.1,
+     "Other Houses": 576.9,
+     "Corporate and other": 137.2
+    },
+    "src": "FY2019 results release (quarterly annex)"
+   },
+   {
+    "end": "2019-06-30",
+    "months": 3,
+    "v": {
+     "Gucci": 2291.5,
+     "Yves Saint Laurent": 475.5,
+     "Bottega Veneta": 300.9,
+     "Other Houses": 648.4,
+     "Corporate and other": 136.8
+    },
+    "src": "FY2019 results release (quarterly annex)"
+   },
+   {
+    "end": "2019-09-30",
+    "months": 3,
+    "v": {
+     "Gucci": 2374.7,
+     "Yves Saint Laurent": 506.5,
+     "Bottega Veneta": 284.3,
+     "Other Houses": 612.3,
+     "Corporate and other": 106.8
+    },
+    "src": "FY2019 results release (quarterly annex)"
+   },
+   {
+    "end": "2019-12-31",
+    "months": 3,
+    "v": {
+     "Gucci": 2636.6,
+     "Yves Saint Laurent": 569.6,
+     "Bottega Veneta": 334.3,
+     "Other Houses": 699.9,
+     "Corporate and other": 120.1
+    },
+    "src": "FY2019 results release (quarterly annex)"
+   },
+   {
+    "end": "2020-03-31",
+    "months": 3,
+    "v": {
+     "Gucci": 1804.1,
+     "Yves Saint Laurent": 434.6,
+     "Bottega Veneta": 273.7,
+     "Other Houses": 553.3,
+     "Corporate and other": 137.5
+    },
+    "src": "FY2021 results release (quarterly annex)"
+   },
+   {
+    "end": "2020-06-30",
+    "months": 3,
+    "v": {
+     "Gucci": 1268.1,
+     "Yves Saint Laurent": 246.5,
+     "Bottega Veneta": 229.4,
+     "Other Houses": 365.8,
+     "Corporate and other": 65.3
+    },
+    "src": "FY2021 results release (quarterly annex)"
+   },
+   {
+    "end": "2020-09-30",
+    "months": 3,
+    "v": {
+     "Gucci": 2087.8,
+     "Yves Saint Laurent": 510.7,
+     "Bottega Veneta": 332.5,
+     "Other Houses": 669.1,
+     "Corporate and other": 117.6
+    },
+    "src": "FY2021 results release (quarterly annex)"
+   },
+   {
+    "end": "2020-12-31",
+    "months": 3,
+    "v": {
+     "Gucci": 2280.6,
+     "Yves Saint Laurent": 552.6,
+     "Bottega Veneta": 374.7,
+     "Other Houses": 693.1,
+     "Corporate and other": 103.2
+    },
+    "src": "FY2021 results release (quarterly annex)"
+   },
+   {
+    "end": "2021-03-31",
+    "months": 3,
+    "v": {
+     "Gucci": 2167.7,
+     "Yves Saint Laurent": 516.7,
+     "Bottega Veneta": 328.2,
+     "Other Houses": 714.3,
+     "Corporate and other": 163.1
+    },
+    "src": "FY2021 results release (quarterly annex)"
+   },
+   {
+    "end": "2021-06-30",
+    "months": 3,
+    "v": {
+     "Gucci": 2311.6,
+     "Yves Saint Laurent": 528.8,
+     "Bottega Veneta": 379.4,
+     "Other Houses": 761.3,
+     "Corporate and other": 176.1
+    },
+    "src": "FY2021 results release (quarterly annex)"
+   },
+   {
+    "end": "2021-09-30",
+    "months": 3,
+    "v": {
+     "Gucci": 2181.8,
+     "Yves Saint Laurent": 652.9,
+     "Bottega Veneta": 363.4,
+     "Other Houses": 843.7,
+     "Corporate and other": 146.0
+    },
+    "src": "FY2021 results release (quarterly annex)"
+   },
+   {
+    "end": "2021-12-31",
+    "months": 3,
+    "v": {
+     "Gucci": 3069.8,
+     "Yves Saint Laurent": 822.6,
+     "Bottega Veneta": 431.8,
+     "Other Houses": 945.4,
+     "Corporate and other": 140.6
+    },
+    "src": "FY2021 results release (quarterly annex)"
+   },
+   {
+    "end": "2022-03-31",
+    "months": 3,
+    "v": {
+     "Gucci": 2591.0,
+     "Yves Saint Laurent": 739.0,
+     "Bottega Veneta": 396.0,
+     "Other Houses": 973.0,
+     "Kering Eyewear and Corporate": 308.0
+    },
+    "src": "FY2023 results release (quarterly annex)"
+   },
+   {
+    "end": "2022-06-30",
+    "months": 3,
+    "v": {
+     "Gucci": 2582.0,
+     "Yves Saint Laurent": 742.0,
+     "Bottega Veneta": 438.0,
+     "Other Houses": 982.0,
+     "Kering Eyewear and Corporate": 283.0
+    },
+    "src": "FY2023 results release (quarterly annex)"
+   },
+   {
+    "end": "2022-09-30",
+    "months": 3,
+    "v": {
+     "Gucci": 2581.0,
+     "Yves Saint Laurent": 916.0,
+     "Bottega Veneta": 437.0,
+     "Other Houses": 995.0,
+     "Kering Eyewear and Corporate": 253.0
+    },
+    "src": "FY2023 results release (quarterly annex)"
+   },
+   {
+    "end": "2022-12-31",
+    "months": 3,
+    "v": {
+     "Gucci": 2733.0,
+     "Yves Saint Laurent": 903.0,
+     "Bottega Veneta": 469.0,
+     "Other Houses": 924.0,
+     "Kering Eyewear and Corporate": 295.0
+    },
+    "src": "FY2023 results release (quarterly annex)"
+   },
+   {
+    "end": "2023-03-31",
+    "months": 3,
+    "v": {
+     "Gucci": 2616.0,
+     "Yves Saint Laurent": 806.0,
+     "Bottega Veneta": 395.0,
+     "Other Houses": 890.0,
+     "Kering Eyewear and Corporate": 433.0
+    },
+    "src": "FY2023 results release (quarterly annex)"
+   },
+   {
+    "end": "2023-06-30",
+    "months": 3,
+    "v": {
+     "Gucci": 2512.0,
+     "Yves Saint Laurent": 770.0,
+     "Bottega Veneta": 438.0,
+     "Other Houses": 966.0,
+     "Kering Eyewear and Corporate": 436.0
+    },
+    "src": "FY2023 results release (quarterly annex)"
+   },
+   {
+    "end": "2023-09-30",
+    "months": 3,
+    "v": {
+     "Gucci": 2217.0,
+     "Yves Saint Laurent": 768.0,
+     "Bottega Veneta": 381.0,
+     "Other Houses": 805.0,
+     "Kering Eyewear and Corporate": 333.0
+    },
+    "src": "FY2023 results release (quarterly annex)"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 3,
+    "v": {
+     "Gucci": 2528.0,
+     "Yves Saint Laurent": 835.0,
+     "Bottega Veneta": 431.0,
+     "Other Houses": 853.0,
+     "Kering Eyewear and Corporate": 366.0
+    },
+    "src": "FY2023 results release (quarterly annex)"
+   },
+   {
+    "end": "2024-03-31",
+    "months": 3,
+    "v": {
+     "Gucci": 2079.0,
+     "Yves Saint Laurent": 740.0,
+     "Bottega Veneta": 388.0,
+     "Other Houses": 824.0,
+     "Kering Eyewear and Corporate": 470.0
+    },
+    "src": "FY2025 results release (quarterly annex; 2024 restated ex Kering Beaute)"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 3,
+    "v": {
+     "Gucci": 2006.0,
+     "Yves Saint Laurent": 701.0,
+     "Bottega Veneta": 448.0,
+     "Other Houses": 893.0,
+     "Kering Eyewear and Corporate": 459.0
+    },
+    "src": "FY2025 results release (quarterly annex; 2024 restated ex Kering Beaute)"
+   },
+   {
+    "end": "2024-09-30",
+    "months": 3,
+    "v": {
+     "Gucci": 1641.0,
+     "Yves Saint Laurent": 670.0,
+     "Bottega Veneta": 397.0,
+     "Other Houses": 686.0,
+     "Kering Eyewear and Corporate": 351.0
+    },
+    "src": "FY2025 results release (quarterly annex; 2024 restated ex Kering Beaute)"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 3,
+    "v": {
+     "Gucci": 1924.0,
+     "Yves Saint Laurent": 770.0,
+     "Bottega Veneta": 480.0,
+     "Other Houses": 818.0,
+     "Kering Eyewear and Corporate": 338.0
+    },
+    "src": "FY2025 results release (quarterly annex; 2024 restated ex Kering Beaute)"
+   },
+   {
+    "end": "2025-03-31",
+    "months": 3,
+    "v": {
+     "Gucci": 1571.0,
+     "Yves Saint Laurent": 679.0,
+     "Bottega Veneta": 405.0,
+     "Other Houses": 733.0,
+     "Kering Eyewear and Corporate": 486.0
+    },
+    "src": "FY2025 results release (quarterly annex; Kering Beaute excluded IFRS5)"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 3,
+    "v": {
+     "Gucci": 1456.0,
+     "Yves Saint Laurent": 609.0,
+     "Bottega Veneta": 441.0,
+     "Other Houses": 726.0,
+     "Kering Eyewear and Corporate": 456.0
+    },
+    "src": "FY2025 results release (quarterly annex; Kering Beaute excluded IFRS5)"
+   },
+   {
+    "end": "2025-09-30",
+    "months": 3,
+    "v": {
+     "Gucci": 1343.0,
+     "Yves Saint Laurent": 620.0,
+     "Bottega Veneta": 393.0,
+     "Other Houses": 652.0,
+     "Kering Eyewear and Corporate": 360.0
+    },
+    "src": "FY2025 results release (quarterly annex; Kering Beaute excluded IFRS5)"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 3,
+    "v": {
+     "Gucci": 1622.0,
+     "Yves Saint Laurent": 735.0,
+     "Bottega Veneta": 467.0,
+     "Other Houses": 789.0,
+     "Kering Eyewear and Corporate": 329.0
+    },
+    "src": "FY2025 results release (quarterly annex; Kering Beaute excluded IFRS5)"
+   },
+   {
+    "end": "2026-03-31",
+    "months": 3,
+    "v": {
+     "Kering Fashion & Leather Goods": 2852.0,
+     "Kering Jewelry": 269.0,
+     "Kering Eyewear": 489.0,
+     "Corporate & Other": 30.0
+    },
+    "src": "H1 2026 results release (quarterly annex) (of which Gucci 1347)"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 3,
+    "v": {
+     "Kering Fashion & Leather Goods": 2948.0,
+     "Kering Jewelry": 252.0,
+     "Kering Eyewear": 476.0,
+     "Corporate & Other": 35.0
+    },
+    "src": "H1 2026 results release (quarterly annex) (of which Gucci 1410)"
+   },
+   {
+    "end": "2026-09-30",
+    "months": 3,
+    "v": {
+     "Kering Fashion & Leather Goods": 2743.0,
+     "Kering Jewelry": 239.0,
+     "Kering Eyewear": 373.0,
+     "Corporate & Other": 27.0
+    },
+    "src": "Q3 2026 revenue release (of which Gucci 1291)"
+   }
+  ]
+ },
+ "note": "seg: 2018Q1-2026Q3 every quarter. Three structures: 2018-2021 Gucci/YSL/BV/Other Houses/Corporate and other (net of eliminations; FY2019 & FY2021 releases); 2022-2025 adds Kering Eyewear and Corporate, with a negative Eliminations line left out (segment sum ~1-2% above total); 2022-2023 from FY2023 release incl. Kering Beauté in KEC, 2024-2025 from FY2025 release restated excluding Kering Beauté (IFRS 5, held for sale). 2026 new structure (Kering Fashion & Leather Goods, Kering Jewelry, Kering Eyewear, Corporate & Other); restated 2025 only for Q1-Q3 so not used; Gucci is only an of-which line in 2026 (in src). geo: not filled - Kering releases give regional split only as % growth, amounts only in half-year/annual statements, not retrieved."
+}

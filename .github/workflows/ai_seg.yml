@@ -28,12 +28,18 @@ jobs:
     timeout-minutes: 36
     env:
       CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
+      EDINETDB_KEY: ${{ secrets.EDINETDB_KEY }}
       TOK1: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       TOK2: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN_2 }}
       AI_ENGINE: codex
       CODEX_EFFORT: low
       SEC_UA: 'Earning Samurai Calendar (cbpark@wisdomasset.co.kr)'
     steps:
+      - uses: actions/cache/restore@v4      # 코덱스 로그인(잠근 auth.json) — 주인은 codex_refresh.yml(12/12)
+        with:
+          path: ~/.codex-store
+          key: codex-auth-none
+          restore-keys: codex-auth-
       - uses: actions/checkout@v4
       - name: 최신 main 으로 맞춘다
         run: |
@@ -45,7 +51,7 @@ jobs:
       - name: Codex CLI
         if: env.CODEX_AUTH_JSON != ''
         run: |
-          mkdir -p ~/.codex && printf '%s' "$CODEX_AUTH_JSON" > ~/.codex/auth.json && chmod 600 ~/.codex/auth.json
+          mkdir -p ~/.codex && bash "$GITHUB_WORKSPACE/.github/scripts/codex_auth.sh" > ~/.codex/auth.json && chmod 600 ~/.codex/auth.json
           npm install -g @openai/codex >/dev/null 2>&1 && codex --version
       - name: 🤖 AI 사업부 판독
         id: ai

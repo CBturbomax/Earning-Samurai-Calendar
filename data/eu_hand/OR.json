@@ -1,0 +1,345 @@
+{
+ "code": "OR",
+ "cur": "EUR",
+ "unit": "million",
+ "basis": "영업이익 = Operating profit (회사 정의, 비경상 항목 앞). 순이익 = Net profit after non-controlling interests (보고 기준, 비경상 포함)",
+ "periods": [
+  {
+   "end": "2018-03-31",
+   "months": 3,
+   "rev": 6778.6,
+   "op": null,
+   "ni": null,
+   "src": "First quarter 2018 sales"
+  },
+  {
+   "end": "2018-06-30",
+   "months": 3,
+   "rev": 6612.1,
+   "op": null,
+   "ni": null,
+   "src": "계산: H1 − 1Q (2019 Half-Year results (30/6/18 열))"
+  },
+  {
+   "end": "2018-09-30",
+   "months": 3,
+   "rev": 6473.3,
+   "op": null,
+   "ni": null,
+   "src": "계산: 9M − H1 (Sales at 30 September 2018)"
+  },
+  {
+   "end": "2018-12-31",
+   "months": 3,
+   "rev": 7073.4,
+   "op": null,
+   "ni": null,
+   "src": "계산: 연간 − 9M (2019 Half-Year results (31/12/18 열))"
+  },
+  {
+   "end": "2018-06-30",
+   "months": 6,
+   "rev": 13390.7,
+   "op": 2575.9,
+   "ni": 2275.2,
+   "src": "2019 Half-Year results (30/6/18 열)"
+  },
+  {
+   "end": "2018-12-31",
+   "months": 6,
+   "rev": 13546.7,
+   "op": 2346.1,
+   "ni": 1620.2,
+   "src": "계산: 연간 − H1 (2019 Half-Year results 31/12/18 열)"
+  },
+  {
+   "end": "2019-03-31",
+   "months": 3,
+   "rev": 7550.5,
+   "op": null,
+   "ni": null,
+   "src": "계산: H1 14,811.5 − 2Q 7,261.0 (2019 Half-Year results)"
+  },
+  {
+   "end": "2019-06-30",
+   "months": 3,
+   "rev": 7261.0,
+   "op": null,
+   "ni": null,
+   "src": "계산: H1 − 1Q (2019 Half-Year results)"
+  },
+  {
+   "end": "2019-09-30",
+   "months": 3,
+   "rev": 7182.8,
+   "op": null,
+   "ni": null,
+   "src": "계산: 9M − H1 (Sales at 30 September 2019)"
+  },
+  {
+   "end": "2019-12-31",
+   "months": 3,
+   "rev": 7879.3,
+   "op": null,
+   "ni": null,
+   "src": "계산: 연간 − 9M (2020 Half-Year results (31/12/19 열))"
+  },
+  {
+   "end": "2019-06-30",
+   "months": 6,
+   "rev": 14811.5,
+   "op": 2888.4,
+   "ni": 2326.7,
+   "src": "2019 Half-Year results"
+  },
+  {
+   "end": "2019-12-31",
+   "months": 6,
+   "rev": 15062.1,
+   "op": 2659.1,
+   "ni": 1423.3,
+   "src": "계산: 연간 − H1 (2020 Half-Year results 31/12/19 열)"
+  },
+  {
+   "end": "2020-03-31",
+   "months": 3,
+   "rev": 7225.2,
+   "op": null,
+   "ni": null,
+   "src": "계산: H1 13,076.5 − 2Q 5,851.3 (2020 Half-Year results)"
+  },
+  {
+   "end": "2020-06-30",
+   "months": 3,
+   "rev": 5851.3,
+   "op": null,
+   "ni": null,
+   "src": "계산: H1 − 1Q (2020 Half-Year results)"
+  },
+  {
+   "end": "2020-09-30",
+   "months": 3,
+   "rev": 7036.8,
+   "op": null,
+   "ni": null,
+   "src": "계산: 9M − H1 (Sales at 30 September 2020)"
+  },
+  {
+   "end": "2020-12-31",
+   "months": 3,
+   "rev": 7878.8,
+   "op": null,
+   "ni": null,
+   "src": "계산: 연간 − 9M (2021 Half-Year results (31/12/20 열))"
+  },
+  {
+   "end": "2020-06-30",
+   "months": 6,
+   "rev": 13076.5,
+   "op": 2357.2,
+   "ni": 1822.5,
+   "src": "2020 Half-Year results"
+  },
+  {
+   "end": "2020-12-31",
+   "months": 6,
+   "rev": 14915.6,
+   "op": 2851.8,
+   "ni": 1740.9,
+   "src": "계산: 연간 − H1 (2021 Half-Year results 31/12/20 열)"
+  },
+  {
+   "end": "2021-03-31",
+   "months": 3,
+   "rev": 7614.5,
+   "op": null,
+   "ni": null,
+   "src": "First Quarter 2022 sales (1Q21 비교열)"
+  },
+  {
+   "end": "2021-06-30",
+   "months": 3,
+   "rev": 7582.1,
+   "op": null,
+   "ni": null,
+   "src": "계산: H1 − 1Q (2021 Half-Year results)"
+  },
+  {
+   "end": "2021-09-30",
+   "months": 3,
+   "rev": 7996.5,
+   "op": null,
+   "ni": null,
+   "src": "계산: 9M − H1 (Sales at 30 September 2021)"
+  },
+  {
+   "end": "2021-12-31",
+   "months": 3,
+   "rev": 9094.5,
+   "op": null,
+   "ni": null,
+   "src": "계산: 연간 − 9M (2022 Annual Results)"
+  },
+  {
+   "end": "2021-06-30",
+   "months": 6,
+   "rev": 15196.6,
+   "op": 2988.1,
+   "ni": 2362.6,
+   "src": "2021 Half-Year results"
+  },
+  {
+   "end": "2022-03-31",
+   "months": 3,
+   "rev": 9060.5,
+   "op": null,
+   "ni": null,
+   "src": "First Quarter 2022 sales"
+  },
+  {
+   "end": "2022-06-30",
+   "months": 3,
+   "rev": 9305.8,
+   "op": null,
+   "ni": null,
+   "src": "계산: H1 − 1Q (9M 27,941.5 − 3Q 9,575.2)"
+  },
+  {
+   "end": "2022-09-30",
+   "months": 3,
+   "rev": 9575.2,
+   "op": null,
+   "ni": null,
+   "src": "계산: 9M − H1 (Sales at 30 September 2022)"
+  },
+  {
+   "end": "2022-12-31",
+   "months": 3,
+   "rev": 10319.1,
+   "op": null,
+   "ni": null,
+   "src": "계산: 연간 − 9M (2022 Annual Results)"
+  },
+  {
+   "end": "2023-03-31",
+   "months": 3,
+   "rev": 10380.4,
+   "op": null,
+   "ni": null,
+   "src": "First quarter 2023 sales"
+  },
+  {
+   "end": "2023-06-30",
+   "months": 3,
+   "rev": 10193.7,
+   "op": null,
+   "ni": null,
+   "src": "계산: H1 − 1Q (9M 30,577.2 − 3Q 10,003.1)"
+  },
+  {
+   "end": "2023-09-30",
+   "months": 3,
+   "rev": 10003.1,
+   "op": null,
+   "ni": null,
+   "src": "계산: 9M − H1 (Sales at 30 September 2023)"
+  },
+  {
+   "end": "2023-12-31",
+   "months": 3,
+   "rev": 10605.3,
+   "op": null,
+   "ni": null,
+   "src": "계산: 연간 − 9M (2024 Annual Results (2023 열))"
+  },
+  {
+   "end": "2024-03-31",
+   "months": 3,
+   "rev": 11245.0,
+   "op": null,
+   "ni": null,
+   "src": "First quarter 2024 sales"
+  },
+  {
+   "end": "2024-06-30",
+   "months": 3,
+   "rev": 10875.8,
+   "op": null,
+   "ni": null,
+   "src": "계산: H1 − 1Q (9M 32,405.7 − 3Q 10,284.9)"
+  },
+  {
+   "end": "2024-09-30",
+   "months": 3,
+   "rev": 10284.9,
+   "op": null,
+   "ni": null,
+   "src": "계산: 9M − H1 (Sales at 30 September 2024)"
+  },
+  {
+   "end": "2024-12-31",
+   "months": 3,
+   "rev": 11081.1,
+   "op": null,
+   "ni": null,
+   "src": "계산: 연간 − 9M (2024 Annual Results)"
+  },
+  {
+   "end": "2025-03-31",
+   "months": 3,
+   "rev": 11734.7,
+   "op": null,
+   "ni": null,
+   "src": "First quarter 2026 sales (1Q25 비교열)"
+  },
+  {
+   "end": "2025-06-30",
+   "months": 3,
+   "rev": 10738.6,
+   "op": null,
+   "ni": null,
+   "src": "계산: H1 − 1Q (9M 32,807.0 − 3Q 10,333.7)"
+  },
+  {
+   "end": "2025-09-30",
+   "months": 3,
+   "rev": 10333.7,
+   "op": null,
+   "ni": null,
+   "src": "계산: 9M − H1 (Sales at 30 September 2025)"
+  },
+  {
+   "end": "2025-12-31",
+   "months": 3,
+   "rev": 11245.0,
+   "op": null,
+   "ni": null,
+   "src": "계산: 연간 − 9M (2025 Annual Results)"
+  },
+  {
+   "end": "2026-03-31",
+   "months": 3,
+   "rev": 12152.3,
+   "op": null,
+   "ni": null,
+   "src": "First quarter 2026 sales"
+  },
+  {
+   "end": "2026-06-30",
+   "months": 3,
+   "rev": 11623.9,
+   "op": null,
+   "ni": null,
+   "src": "계산: H1 − 1Q (9M 35,337.6 − 3Q 11,561.4)"
+  },
+  {
+   "end": "2026-09-30",
+   "months": 3,
+   "rev": 11561.4,
+   "op": null,
+   "ni": null,
+   "src": "계산: 9M − H1 (Sales at 30 September 2026)"
+  }
+ ],
+ "note": "출처는 loreal-finance.com 보도자료. 분기 3Q 는 9M−H1 로 계산했고 보도자료의 3분기 값과 모두 일치(2018 6,473.3 / 2019 7,182.8 / 2020 7,036.8 / 2021 7,996.6 / 2022 9,575.2 / 2023 10,003.1 / 2024 10,284.9 / 2025 10,333.7 / 2026 11,561.4). 4Q = 연간 − 9M. 네 분기 합 = 연간(정의상 일치). H2 손익 = 연간 − H1. 2022 3Q 매출에 Vichy 공장 보험금 94.7 포함(회사 주석). H1 2022~1H26 매출은 9M−3Q 로 stockanalysis 반기 값과 일치. 2021 H2 영업이익은 회사 연간 6,160.3 − H1 2,988.1 = 3,172.2 로 기존 stockanalysis 2H21(3,162)과 10 차이 — 확인 필요."
+}

@@ -1,0 +1,348 @@
+{
+ "code": "PRY",
+ "cur": "EUR",
+ "unit": "million",
+ "seg": {
+  "names": [
+   "Projects",
+   "Energy",
+   "Telecom",
+   "Transmission",
+   "Power Grid",
+   "Electrification",
+   "Digital Solutions"
+  ],
+  "periods": [
+   {
+    "end": "2019-03-31",
+    "months": 3,
+    "v": {
+     "Projects": 368,
+     "Energy": 1967,
+     "Telecom": 436
+    },
+    "src": "Q1 2019 press release"
+   },
+   {
+    "end": "2019-06-30",
+    "months": 3,
+    "v": {
+     "Projects": 460,
+     "Energy": 2168,
+     "Telecom": 450
+    },
+    "src": "H1 2019 press release (H1 − Q1)"
+   },
+   {
+    "end": "2019-09-30",
+    "months": 3,
+    "v": {
+     "Projects": 419,
+     "Energy": 1963,
+     "Telecom": 404
+    },
+    "src": "9M 2019 press release (9M − H1)"
+   },
+   {
+    "end": "2019-12-31",
+    "months": 3,
+    "v": {
+     "Projects": 597,
+     "Energy": 1929,
+     "Telecom": 358
+    },
+    "src": "FY 2019 press release (FY − 9M)"
+   },
+   {
+    "end": "2020-03-31",
+    "months": 3,
+    "v": {
+     "Projects": 347,
+     "Energy": 1888,
+     "Telecom": 352
+    },
+    "src": "1Q 2021 results xlsx (1Q 2020 col)"
+   },
+   {
+    "end": "2020-06-30",
+    "months": 3,
+    "v": {
+     "Projects": 361,
+     "Energy": 1692,
+     "Telecom": 345
+    },
+    "src": "1H 2021 results xlsx (1H 2020 − 1Q 2020)"
+   },
+   {
+    "end": "2020-09-30",
+    "months": 3,
+    "v": {
+     "Projects": 348,
+     "Energy": 1805,
+     "Telecom": 350
+    },
+    "src": "9M 2021 results xlsx (9M 2020 − 1H 2020)"
+   },
+   {
+    "end": "2020-12-31",
+    "months": 3,
+    "v": {
+     "Projects": 382,
+     "Energy": 1822,
+     "Telecom": 324
+    },
+    "src": "FY 2021 results xlsx (FY 2020 − 9M 2020)"
+   },
+   {
+    "end": "2021-03-31",
+    "months": 3,
+    "v": {
+     "Projects": 314,
+     "Energy": 2114,
+     "Telecom": 382
+    },
+    "src": "1Q 2021 results xlsx"
+   },
+   {
+    "end": "2021-06-30",
+    "months": 3,
+    "v": {
+     "Projects": 367,
+     "Energy": 2437,
+     "Telecom": 420
+    },
+    "src": "1H 2021 results xlsx (1H − 1Q)"
+   },
+   {
+    "end": "2021-09-30",
+    "months": 3,
+    "v": {
+     "Projects": 390,
+     "Energy": 2468,
+     "Telecom": 402
+    },
+    "src": "9M 2021 results xlsx (9M − 1H)"
+   },
+   {
+    "end": "2021-12-31",
+    "months": 3,
+    "v": {
+     "Projects": 523,
+     "Energy": 2538,
+     "Telecom": 381
+    },
+    "src": "FY 2021 results xlsx (FY − 9M)"
+   },
+   {
+    "end": "2022-03-31",
+    "months": 3,
+    "v": {
+     "Transmission": 291,
+     "Power Grid": 828,
+     "Electrification": 2126,
+     "Digital Solutions": 432
+    },
+    "src": "prysmian.com Results Centre: 2022 quarterly sales restated to new segments"
+   },
+   {
+    "end": "2022-06-30",
+    "months": 3,
+    "v": {
+     "Transmission": 382,
+     "Power Grid": 975,
+     "Electrification": 2435,
+     "Digital Solutions": 479
+    },
+    "src": "prysmian.com Results Centre: 2022 quarterly sales restated to new segments"
+   },
+   {
+    "end": "2022-09-30",
+    "months": 3,
+    "v": {
+     "Transmission": 410,
+     "Power Grid": 927,
+     "Electrification": 2310,
+     "Digital Solutions": 494
+    },
+    "src": "prysmian.com Results Centre: 2022 quarterly sales restated to new segments"
+   },
+   {
+    "end": "2022-12-31",
+    "months": 3,
+    "v": {
+     "Transmission": 590,
+     "Power Grid": 875,
+     "Electrification": 2045,
+     "Digital Solutions": 468
+    },
+    "src": "prysmian.com Results Centre: 2022 quarterly sales restated to new segments"
+   },
+   {
+    "end": "2023-03-31",
+    "months": 3,
+    "v": {
+     "Transmission": 481,
+     "Power Grid": 853,
+     "Electrification": 2198,
+     "Digital Solutions": 460
+    },
+    "src": "prysmian.com Results Centre: 2023 quarterly sales (new segments)"
+   },
+   {
+    "end": "2023-06-30",
+    "months": 3,
+    "v": {
+     "Transmission": 520,
+     "Power Grid": 919,
+     "Electrification": 2174,
+     "Digital Solutions": 397
+    },
+    "src": "prysmian.com Results Centre: 2023 quarterly sales (new segments)"
+   },
+   {
+    "end": "2023-09-30",
+    "months": 3,
+    "v": {
+     "Transmission": 523,
+     "Power Grid": 852,
+     "Electrification": 2114,
+     "Digital Solutions": 334
+    },
+    "src": "prysmian.com Results Centre: 2023 quarterly sales (new segments)"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 3,
+    "v": {
+     "Transmission": 598,
+     "Power Grid": 770,
+     "Electrification": 1863,
+     "Digital Solutions": 298
+    },
+    "src": "prysmian.com Results Centre: 2023 quarterly sales (new segments)"
+   },
+   {
+    "end": "2024-03-31",
+    "months": 3,
+    "v": {
+     "Transmission": 474,
+     "Power Grid": 852,
+     "Electrification": 2049,
+     "Digital Solutions": 312
+    },
+    "src": "1Q 2025 results xlsx (Q1 2024 col)"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 3,
+    "v": {
+     "Transmission": 610,
+     "Power Grid": 950,
+     "Electrification": 2228,
+     "Digital Solutions": 344
+    },
+    "src": "9M 2025 xlsx (9M 2024 col) − Q3 2024 − 1Q 2025 xlsx (Q1 2024 col): H1 2024 = 1,084/1,802/4,277/656 less Q1"
+   },
+   {
+    "end": "2024-09-30",
+    "months": 3,
+    "v": {
+     "Transmission": 603,
+     "Power Grid": 878,
+     "Electrification": 2733,
+     "Digital Solutions": 329
+    },
+    "src": "9M 2025 results xlsx (Q3 2024 col)"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 3,
+    "v": {
+     "Transmission": 794,
+     "Power Grid": 864,
+     "Electrification": 2685,
+     "Digital Solutions": 321
+    },
+    "src": "FY 2025 results xlsx (Q4 2024 col)"
+   },
+   {
+    "end": "2025-03-31",
+    "months": 3,
+    "v": {
+     "Transmission": 743,
+     "Power Grid": 874,
+     "Electrification": 2815,
+     "Digital Solutions": 339
+    },
+    "src": "1Q 2026 xlsx (Q1 2025 col)"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 3,
+    "v": {
+     "Transmission": 743,
+     "Power Grid": 991,
+     "Electrification": 2762,
+     "Digital Solutions": 387
+    },
+    "src": "Q2 2026 xlsx (Q2 2025 col)"
+   },
+   {
+    "end": "2025-09-30",
+    "months": 3,
+    "v": {
+     "Transmission": 877,
+     "Power Grid": 985,
+     "Electrification": 2702,
+     "Digital Solutions": 466
+    },
+    "src": "Q3 2026 xlsx (Q3 2025 col)"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 3,
+    "v": {
+     "Transmission": 899,
+     "Power Grid": 961,
+     "Electrification": 2680,
+     "Digital Solutions": 426
+    },
+    "src": "FY 2025 results xlsx (Q4 2025)"
+   },
+   {
+    "end": "2026-03-31",
+    "months": 3,
+    "v": {
+     "Transmission": 754,
+     "Power Grid": 1012,
+     "Electrification": 3001,
+     "Digital Solutions": 451
+    },
+    "src": "Q1 2026 results xlsx (quarter sheet)"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 3,
+    "v": {
+     "Transmission": 882,
+     "Power Grid": 1206,
+     "Electrification": 3393,
+     "Digital Solutions": 540
+    },
+    "src": "Q2 2026 results xlsx (quarter sheet)"
+   },
+   {
+    "end": "2026-09-30",
+    "months": 3,
+    "v": {
+     "Transmission": 1088,
+     "Power Grid": 1179,
+     "Electrification": 3584,
+     "Digital Solutions": 566
+    },
+    "src": "Q3 2026 results xlsx (quarter sheet)"
+   }
+  ]
+ },
+ "note": "매출 = Sales/Revenues(현재 금속가). 부문 합 = 그룹 매출 전 분기 일치(2019 ±0~1 반올림). 옛 구분 2019~2021(Projects/Energy/Telecom), 2022 개편 새 구분(Transmission/Power Grid/Electrification/Digital Solutions)은 회사가 2022 부터 분기 재작성 → 2022~3Q26. Electrification = Industrial & Construction + Specialties + Other. 2019~2021 분기는 누계(1Q·1H·9M·FY)에서 뺀 계산값, 2024 2Q 도 1H−1Q. 2018 비움: 2018 보고 실적은 General Cable(6월 인수)을 별도 부문으로 둔 데다, 이후 비교치는 combined(GC 1년치 가정) 뿐이라 보고 기준 분기 부문값이 없음. 지역(geo) 비움: 2019~2021 보도자료에 누계 지역 매출(EMEA/North America/LatAm/Asia Pacific)이 있으나 2022 이후 분기 지역 공시가 없어(연차만) 이번엔 넣지 않음."
+}

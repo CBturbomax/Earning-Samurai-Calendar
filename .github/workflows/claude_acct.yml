@@ -1,0 +1,63 @@
+name: 클로드 1번 계정 풀렸나
+
+# 12/13 회원님: "1번이 한도 근접이면 그 사이 2번으로, 5시간 풀리면 다시 1번으로. 풀린지 확인도 해."
+# claude_acct.txt 가 '2' 일 때만 1번 계정에 아주 짧게 한 번 묻고(rate_limit_event 의 사용률을 본다),
+# 5시간 창이 50% 아래(다른 창은 85% 아래)로 내려왔으면 '1' 로 되돌린다. 이 파일의 주인은 이 워크플로다(사람·세션이 '2' 로 바꿀 때만 예외).
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: claude-acct
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: 지금 몇 번 계정?
+        id: cur
+        run: echo "acct=$(cat claude_acct.txt 2>/dev/null || echo 1)" >> "$GITHUB_OUTPUT"
+      - name: 1번 계정에 한 번 물어보기
+        if: steps.cur.outputs.acct == '2'
+        id: probe
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          npm install -g @anthropic-ai/claude-code >/dev/null 2>&1
+          cd /tmp && echo "Reply OK only" | claude -p --output-format stream-json --verbose --max-turns 1 --tools "" \
+            --strict-mcp-config --disable-slash-commands > probe.jsonl || true
+          python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, os, time
+          ok, seen = True, False
+          for line in open("/tmp/probe.jsonl", encoding="utf-8"):
+              if '"rate_limit' not in line:
+                  continue
+              try:
+                  i = json.loads(line).get("rate_limit_info") or {}
+              except ValueError:
+                  continue
+              seen = True
+              ws = {k: float((w or {}).get("utilization") or 0) for k, w in (i.get("unifiedWindows") or {}).items()}
+              ra = time.strftime("%m/%d %H:%MZ", time.gmtime(int(i["resetsAt"]))) if i.get("resetsAt") else "?"
+              print(f"1번 계정: {i.get('status')} · {i.get('rateLimitType')} · 풀림 {ra} · 사용률 " +
+                    ", ".join(f"{k} {v:.0%}" for k, v in ws.items()) + f" · overage {i.get('isUsingOverage')}")
+              if i.get("status") != "allowed" or i.get("isUsingOverage") or ws.get("five_hour", 0) >= 0.5 or any(v >= 0.85 for v in ws.values()):
+                  ok = False
+          ok = ok and seen
+          print("→ 1번으로 되돌림" if ok else "→ 아직 2번 유지")
+          open(os.environ["GITHUB_OUTPUT"], "a").write(f"back={'1' if ok else '0'}\n")
+          PY
+      - name: 1번으로 되돌리기
+        if: steps.probe.outputs.back == '1'
+        run: |
+          echo 1 > claude_acct.txt
+          bash .github/scripts/save_owned.sh "클로드 1번 계정 풀림 — 다시 1번으로 [skip ci]" claude_acct.txt

@@ -1,0 +1,700 @@
+{
+ "code": "SIE",
+ "cur": "EUR",
+ "unit": "million",
+ "seg": {
+  "names": [
+   "Digital Industries",
+   "Smart Infrastructure",
+   "Mobility",
+   "Siemens Healthineers",
+   "Portfolio Companies",
+   "Siemens Financial Services",
+   "Reconciliation"
+  ],
+  "periods": [
+   {
+    "end": "2019-12-31",
+    "months": 3,
+    "v": {
+     "Digital Industries": 3762,
+     "Smart Infrastructure": 3529,
+     "Mobility": 2180,
+     "Siemens Healthineers": 3587,
+     "Portfolio Companies": 840,
+     "Siemens Financial Services": 187,
+     "Reconciliation": null
+    },
+    "src": "Siemens Earnings Release Q2 FY21 ER (H1 FY20 minus Q2 FY20)"
+   },
+   {
+    "end": "2020-03-31",
+    "months": 3,
+    "v": {
+     "Digital Industries": 3684,
+     "Smart Infrastructure": 3517,
+     "Mobility": 2263,
+     "Siemens Healthineers": 3685,
+     "Portfolio Companies": 857,
+     "Siemens Financial Services": 191,
+     "Reconciliation": null
+    },
+    "src": "Siemens Earnings Release Q2 FY21 ER (prior yr)"
+   },
+   {
+    "end": "2020-06-30",
+    "months": 3,
+    "v": {
+     "Digital Industries": 3670,
+     "Smart Infrastructure": 3372,
+     "Mobility": 2162,
+     "Siemens Healthineers": 3312,
+     "Portfolio Companies": 617,
+     "Siemens Financial Services": 164,
+     "Reconciliation": null
+    },
+    "src": "Siemens Earnings Release Q3 FY21 ER (prior yr)"
+   },
+   {
+    "end": "2020-09-30",
+    "months": 3,
+    "v": {
+     "Digital Industries": 3881,
+     "Smart Infrastructure": 3905,
+     "Mobility": 2446,
+     "Siemens Healthineers": 3876,
+     "Portfolio Companies": 894,
+     "Siemens Financial Services": 173,
+     "Reconciliation": null
+    },
+    "src": "Siemens Earnings Release Q4 FY21 ER (prior yr)"
+   },
+   {
+    "end": "2020-12-31",
+    "months": 3,
+    "v": {
+     "Digital Industries": 3765,
+     "Smart Infrastructure": 3477,
+     "Mobility": 2193,
+     "Siemens Healthineers": 3868,
+     "Portfolio Companies": 649,
+     "Siemens Financial Services": 165,
+     "Reconciliation": null
+    },
+    "src": "Siemens Earnings Release Q1 FY22 ER (prior yr)"
+   },
+   {
+    "end": "2021-03-31",
+    "months": 3,
+    "v": {
+     "Digital Industries": 4031,
+     "Smart Infrastructure": 3562,
+     "Mobility": 2271,
+     "Siemens Healthineers": 3965,
+     "Portfolio Companies": 723,
+     "Siemens Financial Services": 176,
+     "Reconciliation": null
+    },
+    "src": "Siemens Earnings Release Q2 FY22 ER (prior yr)"
+   },
+   {
+    "end": "2021-06-30",
+    "months": 3,
+    "v": {
+     "Digital Industries": 4176,
+     "Smart Infrastructure": 3770,
+     "Mobility": 2258,
+     "Siemens Healthineers": 5000,
+     "Portfolio Companies": 747,
+     "Siemens Financial Services": 177,
+     "Reconciliation": null
+    },
+    "src": "Siemens Earnings Release Q3 FY22 ER (prior yr)"
+   },
+   {
+    "end": "2021-09-30",
+    "months": 3,
+    "v": {
+     "Digital Industries": 4542,
+     "Smart Infrastructure": 4207,
+     "Mobility": 2510,
+     "Siemens Healthineers": 5164,
+     "Portfolio Companies": 939,
+     "Siemens Financial Services": 179,
+     "Reconciliation": null
+    },
+    "src": "Siemens Earnings Release Q4 FY22 ER (prior yr)"
+   },
+   {
+    "end": "2021-12-31",
+    "months": 3,
+    "v": {
+     "Digital Industries": 4347,
+     "Smart Infrastructure": 3809,
+     "Mobility": 2410,
+     "Siemens Healthineers": 5068,
+     "Portfolio Companies": 708,
+     "Siemens Financial Services": 169,
+     "Reconciliation": null
+    },
+    "src": "Siemens Earnings Release Q1 FY22 ER"
+   },
+   {
+    "end": "2022-03-31",
+    "months": 3,
+    "v": {
+     "Digital Industries": 4565,
+     "Smart Infrastructure": 4009,
+     "Mobility": 2136,
+     "Siemens Healthineers": 5460,
+     "Portfolio Companies": 778,
+     "Siemens Financial Services": 158,
+     "Reconciliation": null
+    },
+    "src": "Siemens Earnings Release Q2 FY22 ER"
+   },
+   {
+    "end": "2022-06-30",
+    "months": 3,
+    "v": {
+     "Digital Industries": 4930,
+     "Smart Infrastructure": 4369,
+     "Mobility": 2456,
+     "Siemens Healthineers": 5186,
+     "Portfolio Companies": 801,
+     "Siemens Financial Services": 170,
+     "Reconciliation": null
+    },
+    "src": "Siemens Earnings Release Q3 FY22 ER"
+   },
+   {
+    "end": "2022-09-30",
+    "months": 3,
+    "v": {
+     "Digital Industries": 5676,
+     "Smart Infrastructure": 5165,
+     "Mobility": 2691,
+     "Siemens Healthineers": 6001,
+     "Portfolio Companies": 946,
+     "Siemens Financial Services": 164,
+     "Reconciliation": null
+    },
+    "src": "Siemens Earnings Release Q4 FY22 ER"
+   },
+   {
+    "end": "2022-12-31",
+    "months": 3,
+    "v": {
+     "Digital Industries": 4795,
+     "Smart Infrastructure": 4585,
+     "Mobility": 2446,
+     "Siemens Healthineers": 5079,
+     "Portfolio Companies": 1046,
+     "Siemens Financial Services": 150,
+     "Reconciliation": null
+    },
+    "src": "Siemens Earnings Release Q1 FY24 ER (prior yr, incl. Portfolio Companies)"
+   },
+   {
+    "end": "2023-03-31",
+    "months": 3,
+    "v": {
+     "Digital Industries": 5203,
+     "Smart Infrastructure": 4908,
+     "Mobility": 2666,
+     "Siemens Healthineers": 5345,
+     "Portfolio Companies": 1186,
+     "Siemens Financial Services": 154,
+     "Reconciliation": null
+    },
+    "src": "Siemens Earnings Release Q2 FY24 ER (prior yr, incl. Portfolio Companies)"
+   },
+   {
+    "end": "2023-06-30",
+    "months": 3,
+    "v": {
+     "Digital Industries": 4976,
+     "Smart Infrastructure": 4924,
+     "Mobility": 2560,
+     "Siemens Healthineers": 5201,
+     "Portfolio Companies": null,
+     "Siemens Financial Services": 136,
+     "Reconciliation": 348
+    },
+    "src": "Siemens Earnings Release Q3 FY24 ER (prior yr)"
+   },
+   {
+    "end": "2023-09-30",
+    "months": 3,
+    "v": {
+     "Digital Industries": 5661,
+     "Smart Infrastructure": 5528,
+     "Mobility": 2878,
+     "Siemens Healthineers": 6056,
+     "Portfolio Companies": null,
+     "Siemens Financial Services": 28,
+     "Reconciliation": 466
+    },
+    "src": "Siemens Earnings Release Q4 FY24 ER (prior yr)"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 3,
+    "v": {
+     "Digital Industries": 4562,
+     "Smart Infrastructure": 4827,
+     "Mobility": 2700,
+     "Siemens Healthineers": 5175,
+     "Portfolio Companies": null,
+     "Siemens Financial Services": 112,
+     "Reconciliation": 369
+    },
+    "src": "Siemens Earnings Release Q1 FY25 ER (prior yr, restated ex Innomotics)"
+   },
+   {
+    "end": "2024-03-31",
+    "months": 3,
+    "v": {
+     "Digital Industries": 4505,
+     "Smart Infrastructure": 5149,
+     "Mobility": 2822,
+     "Siemens Healthineers": 5435,
+     "Portfolio Companies": null,
+     "Siemens Financial Services": 109,
+     "Reconciliation": 454
+    },
+    "src": "Siemens Earnings Release Q2 FY25 ER (prior yr, restated)"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 3,
+    "v": {
+     "Digital Industries": 4893,
+     "Smart Infrastructure": 5416,
+     "Mobility": 2608,
+     "Siemens Healthineers": 5423,
+     "Portfolio Companies": null,
+     "Siemens Financial Services": 88,
+     "Reconciliation": 472
+    },
+    "src": "Siemens Earnings Release Q3 FY24 ER"
+   },
+   {
+    "end": "2024-09-30",
+    "months": 3,
+    "v": {
+     "Digital Industries": 4576,
+     "Smart Infrastructure": 5976,
+     "Mobility": 3291,
+     "Siemens Healthineers": 6328,
+     "Portfolio Companies": null,
+     "Siemens Financial Services": 105,
+     "Reconciliation": 535
+    },
+    "src": "Siemens Earnings Release Q4 FY24 ER"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 3,
+    "v": {
+     "Digital Industries": 4052,
+     "Smart Infrastructure": 5286,
+     "Mobility": 2972,
+     "Siemens Healthineers": 5482,
+     "Portfolio Companies": null,
+     "Siemens Financial Services": 95,
+     "Reconciliation": 466
+    },
+    "src": "Siemens Earnings Release Q1 FY26 ER (prior yr)"
+   },
+   {
+    "end": "2025-03-31",
+    "months": 3,
+    "v": {
+     "Digital Industries": 4284,
+     "Smart Infrastructure": 5744,
+     "Mobility": 3183,
+     "Siemens Healthineers": 5909,
+     "Portfolio Companies": null,
+     "Siemens Financial Services": 93,
+     "Reconciliation": 544
+    },
+    "src": "Siemens Earnings Release Q2 FY26 ER (prior yr)"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 3,
+    "v": {
+     "Digital Industries": 4421,
+     "Smart Infrastructure": 5711,
+     "Mobility": 3073,
+     "Siemens Healthineers": 5662,
+     "Portfolio Companies": null,
+     "Siemens Financial Services": 92,
+     "Reconciliation": 418
+    },
+    "src": "Siemens Earnings Release Q3 FY26 ER (prior yr)"
+   },
+   {
+    "end": "2025-09-30",
+    "months": 3,
+    "v": {
+     "Digital Industries": 5030,
+     "Smart Infrastructure": 6248,
+     "Mobility": 3216,
+     "Siemens Healthineers": 6322,
+     "Portfolio Companies": null,
+     "Siemens Financial Services": 91,
+     "Reconciliation": 520
+    },
+    "src": "Siemens Earnings Release Q4 FY26 ER (prior yr)"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 3,
+    "v": {
+     "Digital Industries": 4526,
+     "Smart Infrastructure": 5534,
+     "Mobility": 3174,
+     "Siemens Healthineers": 5402,
+     "Portfolio Companies": null,
+     "Siemens Financial Services": 69,
+     "Reconciliation": 434
+    },
+    "src": "Siemens Earnings Release Q1 FY26 ER"
+   },
+   {
+    "end": "2026-03-31",
+    "months": 3,
+    "v": {
+     "Digital Industries": 4626,
+     "Smart Infrastructure": 5928,
+     "Mobility": 3036,
+     "Siemens Healthineers": 5681,
+     "Portfolio Companies": null,
+     "Siemens Financial Services": 60,
+     "Reconciliation": 425
+    },
+    "src": "Siemens Earnings Release Q2 FY26 ER"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 3,
+    "v": {
+     "Digital Industries": 4932,
+     "Smart Infrastructure": 6387,
+     "Mobility": 3244,
+     "Siemens Healthineers": 5764,
+     "Portfolio Companies": null,
+     "Siemens Financial Services": 65,
+     "Reconciliation": 402
+    },
+    "src": "Siemens Earnings Release Q3 FY26 ER"
+   },
+   {
+    "end": "2026-09-30",
+    "months": 3,
+    "v": {
+     "Digital Industries": 5594,
+     "Smart Infrastructure": 7239,
+     "Mobility": 3509,
+     "Siemens Healthineers": 6784,
+     "Portfolio Companies": null,
+     "Siemens Financial Services": 72,
+     "Reconciliation": 485
+    },
+    "src": "Siemens Earnings Release Q4 FY26 ER"
+   }
+  ]
+ },
+ "geo": {
+  "names": [
+   "Europe, C.I.S., Africa, Middle East",
+   "Americas",
+   "Asia, Australia"
+  ],
+  "periods": [
+   {
+    "end": "2019-12-31",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Africa, Middle East": 6832,
+     "Americas": 3735,
+     "Asia, Australia": 3109
+    },
+    "src": "Siemens Earnings Release Q2 FY21 ER (H1 FY20 minus Q2 FY20)"
+   },
+   {
+    "end": "2020-03-31",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Africa, Middle East": 6843,
+     "Americas": 3902,
+     "Asia, Australia": 3039
+    },
+    "src": "Siemens Earnings Release Q2 FY21 ER (prior yr)"
+   },
+   {
+    "end": "2020-06-30",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Africa, Middle East": 6296,
+     "Americas": 3547,
+     "Asia, Australia": 3135
+    },
+    "src": "Siemens Earnings Release Q3 FY21 ER (prior yr)"
+   },
+   {
+    "end": "2020-09-30",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Africa, Middle East": 7281,
+     "Americas": 4035,
+     "Asia, Australia": 3500
+    },
+    "src": "Siemens Earnings Release Q4 FY21 ER (prior yr)"
+   },
+   {
+    "end": "2020-12-31",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Africa, Middle East": 7153,
+     "Americas": 3560,
+     "Asia, Australia": 3358
+    },
+    "src": "Siemens Earnings Release Q1 FY22 ER (prior yr)"
+   },
+   {
+    "end": "2021-03-31",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Africa, Middle East": 7400,
+     "Americas": 3716,
+     "Asia, Australia": 3550
+    },
+    "src": "Siemens Earnings Release Q2 FY22 ER (prior yr)"
+   },
+   {
+    "end": "2021-06-30",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Africa, Middle East": 8101,
+     "Americas": 4252,
+     "Asia, Australia": 3731
+    },
+    "src": "Siemens Earnings Release Q3 FY22 ER (prior yr)"
+   },
+   {
+    "end": "2021-09-30",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Africa, Middle East": 8484,
+     "Americas": 4784,
+     "Asia, Australia": 4176
+    },
+    "src": "Siemens Earnings Release Q4 FY22 ER (prior yr)"
+   },
+   {
+    "end": "2021-12-31",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Africa, Middle East": 8300,
+     "Americas": 4268,
+     "Asia, Australia": 3924
+    },
+    "src": "Siemens Earnings Release Q1 FY22 ER"
+   },
+   {
+    "end": "2022-03-31",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Africa, Middle East": 7963,
+     "Americas": 4979,
+     "Asia, Australia": 4104
+    },
+    "src": "Siemens Earnings Release Q2 FY22 ER"
+   },
+   {
+    "end": "2022-06-30",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Africa, Middle East": 8138,
+     "Americas": 5413,
+     "Asia, Australia": 4316
+    },
+    "src": "Siemens Earnings Release Q3 FY22 ER"
+   },
+   {
+    "end": "2022-09-30",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Africa, Middle East": 9080,
+     "Americas": 6020,
+     "Asia, Australia": 5472
+    },
+    "src": "Siemens Earnings Release Q4 FY22 ER"
+   },
+   {
+    "end": "2022-12-31",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Africa, Middle East": 8481,
+     "Americas": 5186,
+     "Asia, Australia": 4403
+    },
+    "src": "Siemens Earnings Release Q1 FY24 ER (prior yr, incl. Portfolio Companies)"
+   },
+   {
+    "end": "2023-03-31",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Africa, Middle East": 9303,
+     "Americas": 5506,
+     "Asia, Australia": 4607
+    },
+    "src": "Siemens Earnings Release Q2 FY24 ER (prior yr, incl. Portfolio Companies)"
+   },
+   {
+    "end": "2023-06-30",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Africa, Middle East": 8537,
+     "Americas": 5460,
+     "Asia, Australia": 4200
+    },
+    "src": "Siemens Earnings Release Q3 FY24 ER (prior yr)"
+   },
+   {
+    "end": "2023-09-30",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Africa, Middle East": 9688,
+     "Americas": 6077,
+     "Asia, Australia": 4851
+    },
+    "src": "Siemens Earnings Release Q4 FY24 ER (prior yr)"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Africa, Middle East": 8665,
+     "Americas": 5144,
+     "Asia, Australia": 3936
+    },
+    "src": "Siemens Earnings Release Q1 FY25 ER (prior yr, restated ex Innomotics)"
+   },
+   {
+    "end": "2024-03-31",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Africa, Middle East": 8771,
+     "Americas": 5732,
+     "Asia, Australia": 3971
+    },
+    "src": "Siemens Earnings Release Q2 FY25 ER (prior yr, restated)"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Africa, Middle East": 8247,
+     "Americas": 6063,
+     "Asia, Australia": 4589
+    },
+    "src": "Siemens Earnings Release Q3 FY24 ER"
+   },
+   {
+    "end": "2024-09-30",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Africa, Middle East": 9570,
+     "Americas": 6816,
+     "Asia, Australia": 4426
+    },
+    "src": "Siemens Earnings Release Q4 FY24 ER"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Africa, Middle East": 8584,
+     "Americas": 5992,
+     "Asia, Australia": 3778
+    },
+    "src": "Siemens Earnings Release Q1 FY26 ER (prior yr)"
+   },
+   {
+    "end": "2025-03-31",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Africa, Middle East": 9200,
+     "Americas": 6476,
+     "Asia, Australia": 4081
+    },
+    "src": "Siemens Earnings Release Q2 FY26 ER (prior yr)"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Africa, Middle East": 9085,
+     "Americas": 6347,
+     "Asia, Australia": 3945
+    },
+    "src": "Siemens Earnings Release Q3 FY26 ER (prior yr)"
+   },
+   {
+    "end": "2025-09-30",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Africa, Middle East": 10064,
+     "Americas": 6943,
+     "Asia, Australia": 4420
+    },
+    "src": "Siemens Earnings Release Q4 FY26 ER (prior yr)"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Africa, Middle East": 9241,
+     "Americas": 6260,
+     "Asia, Australia": 3638
+    },
+    "src": "Siemens Earnings Release Q1 FY26 ER"
+   },
+   {
+    "end": "2026-03-31",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Africa, Middle East": 9331,
+     "Americas": 6438,
+     "Asia, Australia": 3986
+    },
+    "src": "Siemens Earnings Release Q2 FY26 ER"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Africa, Middle East": 9589,
+     "Americas": 6959,
+     "Asia, Australia": 4246
+    },
+    "src": "Siemens Earnings Release Q3 FY26 ER"
+   },
+   {
+    "end": "2026-09-30",
+    "months": 3,
+    "v": {
+     "Europe, C.I.S., Africa, Middle East": 10693,
+     "Americas": 8060,
+     "Asia, Australia": 4931
+    },
+    "src": "Siemens Earnings Release Q4 FY26 ER"
+   }
+  ]
+ },
+ "note": "Siemens AG fiscal year ends Sep 30. Segment revenue as reported in the quarterly Earnings Release 'Overview of Segment figures' (segment revenue incl. intersegment; Siemens does not publish quarterly external revenue by segment in releases). 'Reconciliation' = Siemens continuing-operations revenue minus reported segments (Reconciliation to Consolidated Financial Statements line: Portfolio Companies remnants, real estate, eliminations); set to null when negative (FY2020 through Q2 FY2023): segment sum then exceeds group revenue by 2.4-3.0% in FY2020 quarters and by 0.1-0.6% in FY2021-Q2 FY2023. Each quarter taken from the next-year release's prior-year column (restated) where available: FY2025 from FY2026 releases, FY2024 Q1/Q2 from FY2025 releases (restated ex Innomotics), FY2023 Q3/Q4 from FY2024 Q3/Q4 releases (Portfolio Companies dissolved into Reconciliation; Innomotics discontinued). FY2023 Q1/Q2 come from FY2024 Q1/Q2 releases and still include Portfolio Companies incl. Innomotics (basis break). FY2021-2022 and FY2020 Q2-Q4 from FY2022/FY2021 releases with Portfolio Companies segment; FY2020 Q1 (2019-12-31) = H1 FY2020 minus Q2 FY2020 from the Q2 FY2021 release. Siemens Healthineers includes Varian from Q3 FY2021; DI includes Altair from FY2025. Regions = Orders & Revenue by region, revenue by customer location; sums match group revenue (FY2023 Q3 regions sum 18,197 vs total 18,145 as printed, +0.3%). Not covered: 1Q2018-3Q2019 (pre-Siemens Energy spin-off structure with Gas and Power, Energy Management, etc.; restated continuing-ops quarters not located). Siemens Healthineers to be deconsolidated (spin-off) from FY2027."
+}

@@ -1,0 +1,185 @@
+{
+ "code": "ASM",
+ "cur": "EUR",
+ "unit": "million",
+ "geo": {
+  "names": [
+   "United States",
+   "Europe",
+   "Asia"
+  ],
+  "periods": [
+   {
+    "end": "2018-06-30",
+    "months": 6,
+    "v": {
+     "United States": 71.4,
+     "Europe": 74.2,
+     "Asia": 222.1
+    },
+    "src": "ASMI Interim Report 2018, Note 'Segment disclosure' Geographical information (revenue by customer location)"
+   },
+   {
+    "end": "2018-12-31",
+    "months": 6,
+    "v": {
+     "United States": 104.4,
+     "Europe": 91.4,
+     "Asia": 254.6
+    },
+    "src": "H2 = FY (ASMI Annual Report 2018) − H1 (ASMI Interim Report 2018), Geographical information"
+   },
+   {
+    "end": "2019-06-30",
+    "months": 6,
+    "v": {
+     "United States": 166.5,
+     "Europe": 69.1,
+     "Asia": 376.5
+    },
+    "src": "ASMI Interim Report 2020 (prior-year column), Note 'Segment disclosure' Geographical information (revenue by customer location)"
+   },
+   {
+    "end": "2019-12-31",
+    "months": 6,
+    "v": {
+     "United States": 173.0,
+     "Europe": 57.1,
+     "Asia": 441.7
+    },
+    "src": "H2 = FY (ASMI Annual Report 2020 (prior-year column)) − H1 (ASMI Interim Report 2020 (prior-year column)), Geographical information"
+   },
+   {
+    "end": "2020-06-30",
+    "months": 6,
+    "v": {
+     "United States": 210.4,
+     "Europe": 59.3,
+     "Asia": 397.2
+    },
+    "src": "ASMI Interim Report 2020, Note 'Segment disclosure' Geographical information (revenue by customer location)"
+   },
+   {
+    "end": "2020-12-31",
+    "months": 6,
+    "v": {
+     "United States": 122.6,
+     "Europe": 82.0,
+     "Asia": 456.6
+    },
+    "src": "H2 = FY (ASMI Annual Report 2020) − H1 (ASMI Interim Report 2020), Geographical information"
+   },
+   {
+    "end": "2021-06-30",
+    "months": 6,
+    "v": {
+     "United States": 194.8,
+     "Europe": 71.4,
+     "Asia": 539.5
+    },
+    "src": "ASMI Interim Report 2022 (prior-year column), Note 'Segment disclosure' Geographical information (revenue by customer location)"
+   },
+   {
+    "end": "2021-12-31",
+    "months": 6,
+    "v": {
+     "United States": 259.3,
+     "Europe": 101.1,
+     "Asia": 563.8
+    },
+    "src": "H2 = FY (ASM Annual Report 2022 (prior-year column)) − H1 (ASMI Interim Report 2022 (prior-year column)), Geographical information"
+   },
+   {
+    "end": "2022-06-30",
+    "months": 6,
+    "v": {
+     "United States": 267.7,
+     "Europe": 142.2,
+     "Asia": 666.4
+    },
+    "src": "ASMI Interim Report 2022, Note 'Segment disclosure' Geographical information (revenue by customer location)"
+   },
+   {
+    "end": "2022-12-31",
+    "months": 6,
+    "v": {
+     "United States": 294.1,
+     "Europe": 122.1,
+     "Asia": 918.3
+    },
+    "src": "H2 = FY (ASM Annual Report 2022) − H1 (ASMI Interim Report 2022), Geographical information"
+   },
+   {
+    "end": "2023-06-30",
+    "months": 6,
+    "v": {
+     "United States": 265.5,
+     "Europe": 187.2,
+     "Asia": 926.5
+    },
+    "src": "ASM Interim Report 2024 (prior-year column), Note 'Segment disclosure' Geographical information (revenue by customer location)"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 6,
+    "v": {
+     "United States": 289.6,
+     "Europe": 115.6,
+     "Asia": 850.0
+    },
+    "src": "H2 = FY (ASM Annual Report 2023) − H1 (ASM Interim Report 2024 (prior-year column)), Geographical information"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 6,
+    "v": {
+     "United States": 200.4,
+     "Europe": 76.4,
+     "Asia": 1068.3
+    },
+    "src": "ASM Interim Report 2024, Note 'Segment disclosure' Geographical information (revenue by customer location)"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 6,
+    "v": {
+     "United States": 428.1,
+     "Europe": 92.8,
+     "Asia": 1066.7
+    },
+    "src": "H2 = FY (ASM Annual Report 2025 (prior-year column)) − H1 (ASM Interim Report 2024), Geographical information"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 6,
+    "v": {
+     "United States": 289.8,
+     "Europe": 61.3,
+     "Asia": 1323.7
+    },
+    "src": "ASM Interim Report 2026 (prior-year column), Note 'Segment disclosure' Geographical information (revenue by customer location)"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 6,
+    "v": {
+     "United States": 197.1,
+     "Europe": 80.9,
+     "Asia": 1220.4
+    },
+    "src": "H2 = FY (ASM Annual Report 2025) − H1 (ASM Interim Report 2026 (prior-year column)), Geographical information"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 6,
+    "v": {
+     "United States": 295.2,
+     "Europe": 103.0,
+     "Asia": 1467.5
+    },
+    "src": "ASM Interim Report 2026, Note 'Segment disclosure' Geographical information (revenue by customer location)"
+   }
+  ]
+ },
+ "note": "ASM International 은 보고부문이 하나(웨이퍼 공정 장비)라 seg 생략 — 회사가 장비/부품·서비스 매출(Revenue streams)을 반기·연간으로만 내고 분기 금액은 안 냄. geo: 회사가 지역매출(고객 설비 위치: United States/Europe/Asia)을 반기보고서(H1)와 연차보고서(FY)에만 내고 분기 보고서에는 없어 반기 행(months 6)으로 채움. H2 = FY − H1. 기간 H1 2018~H1 2026, H2 2018~H2 2025(17행); H2 2026 은 연차보고서 전이라 없음. 검산: 각 반기 지역합 = 반기 매출(±0.1); 2018~2021 은 H1 = Q1+Q2, H2 = Q3+Q4(hand/ASM.json 분기 매출)와 일치. 2019 H1 매출에는 특허소송 합의금 €103m 이 포함(회사 표 그대로). 2023 이전 표는 € thousand → million 으로 반올림."
+}

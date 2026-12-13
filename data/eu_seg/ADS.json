@@ -1,0 +1,772 @@
+{
+ "code": "ADS",
+ "cur": "EUR",
+ "unit": "million",
+ "seg": {
+  "names": [
+   "Footwear",
+   "Apparel",
+   "Accessories"
+  ],
+  "periods": [
+   {
+    "end": "2019-03-31",
+    "months": 3,
+    "v": {
+     "Footwear": 3456,
+     "Apparel": 2170,
+     "Accessories": 258
+    },
+    "src": "adidas 9M 2020 Fact Sheet (2019 cols, incl. Reebok, 2019 segment structure)"
+   },
+   {
+    "end": "2019-06-30",
+    "months": 3,
+    "v": {
+     "Footwear": 3283,
+     "Apparel": 1927,
+     "Accessories": 299
+    },
+    "src": "adidas 9M 2020 Fact Sheet (2019 cols, incl. Reebok, 2019 segment structure)"
+   },
+   {
+    "end": "2019-09-30",
+    "months": 3,
+    "v": {
+     "Footwear": 3489,
+     "Apparel": 2625,
+     "Accessories": 295
+    },
+    "src": "adidas 9M 2020 Fact Sheet (2019 cols, incl. Reebok, 2019 segment structure)"
+   },
+   {
+    "end": "2019-12-31",
+    "months": 3,
+    "v": {
+     "Footwear": 3293,
+     "Apparel": 2240,
+     "Accessories": 304
+    },
+    "src": "adidas 9M 2020 Fact Sheet (2019 cols, incl. Reebok, 2019 segment structure)"
+   },
+   {
+    "end": "2021-03-31",
+    "months": 3,
+    "v": {
+     "Footwear": 2936,
+     "Apparel": 2081,
+     "Accessories": 251
+    },
+    "src": "adidas Q1 2022 Fact Sheet (2021 quarterly cols, continuing ops excl. Reebok)"
+   },
+   {
+    "end": "2021-06-30",
+    "months": 3,
+    "v": {
+     "Footwear": 2830,
+     "Apparel": 1957,
+     "Accessories": 291
+    },
+    "src": "adidas Q1 2022 Fact Sheet (2021 quarterly cols, continuing ops excl. Reebok)"
+   },
+   {
+    "end": "2021-09-30",
+    "months": 3,
+    "v": {
+     "Footwear": 3018,
+     "Apparel": 2391,
+     "Accessories": 342
+    },
+    "src": "adidas Q1 2022 Fact Sheet (2021 quarterly cols, continuing ops excl. Reebok)"
+   },
+   {
+    "end": "2021-12-31",
+    "months": 3,
+    "v": {
+     "Footwear": 2552,
+     "Apparel": 2282,
+     "Accessories": 303
+    },
+    "src": "adidas Q1 2022 Fact Sheet (2021 quarterly cols, continuing ops excl. Reebok)"
+   },
+   {
+    "end": "2022-03-31",
+    "months": 3,
+    "v": {
+     "Footwear": 3002,
+     "Apparel": 1987,
+     "Accessories": 312
+    },
+    "src": "adidas FY2023 Fact Sheet (2022 col, LatAm/NA shift adjusted)"
+   },
+   {
+    "end": "2022-06-30",
+    "months": 3,
+    "v": {
+     "Footwear": 3237,
+     "Apparel": 1970,
+     "Accessories": 388
+    },
+    "src": "adidas FY2023 Fact Sheet (2022 col, LatAm/NA shift adjusted)"
+   },
+   {
+    "end": "2022-09-30",
+    "months": 3,
+    "v": {
+     "Footwear": 3529,
+     "Apparel": 2455,
+     "Accessories": 424
+    },
+    "src": "adidas FY2023 Fact Sheet (2022 col, LatAm/NA shift adjusted)"
+   },
+   {
+    "end": "2022-12-31",
+    "months": 3,
+    "v": {
+     "Footwear": 2518,
+     "Apparel": 2319,
+     "Accessories": 368
+    },
+    "src": "adidas FY2023 Fact Sheet (2022 col, LatAm/NA shift adjusted)"
+   },
+   {
+    "end": "2023-03-31",
+    "months": 3,
+    "v": {
+     "Footwear": 3023,
+     "Apparel": 1911,
+     "Accessories": 340
+    },
+    "src": "adidas FY2024 Fact Sheet (2023 restated to new segment structure)"
+   },
+   {
+    "end": "2023-06-30",
+    "months": 3,
+    "v": {
+     "Footwear": 3102,
+     "Apparel": 1836,
+     "Accessories": 405
+    },
+    "src": "adidas FY2024 Fact Sheet (2023 restated to new segment structure)"
+   },
+   {
+    "end": "2023-09-30",
+    "months": 3,
+    "v": {
+     "Footwear": 3421,
+     "Apparel": 2188,
+     "Accessories": 390
+    },
+    "src": "adidas FY2024 Fact Sheet (2023 restated to new segment structure)"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 3,
+    "v": {
+     "Footwear": 2538,
+     "Apparel": 1922,
+     "Accessories": 352
+    },
+    "src": "adidas FY2024 Fact Sheet (2023 restated to new segment structure)"
+   },
+   {
+    "end": "2024-03-31",
+    "months": 3,
+    "v": {
+     "Footwear": 3239,
+     "Apparel": 1885,
+     "Accessories": 328
+    },
+    "src": "adidas FY2024 Fact Sheet (2023 restated to new segment structure)"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 3,
+    "v": {
+     "Footwear": 3573,
+     "Apparel": 1892,
+     "Accessories": 370
+    },
+    "src": "adidas FY2024 Fact Sheet (2023 restated to new segment structure)"
+   },
+   {
+    "end": "2024-09-30",
+    "months": 3,
+    "v": {
+     "Footwear": 3773,
+     "Apparel": 2245,
+     "Accessories": 421
+    },
+    "src": "adidas FY2024 Fact Sheet (2023 restated to new segment structure)"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 3,
+    "v": {
+     "Footwear": 3390,
+     "Apparel": 2194,
+     "Accessories": 380
+    },
+    "src": "adidas FY2024 Fact Sheet (2023 restated to new segment structure)"
+   },
+   {
+    "end": "2025-03-31",
+    "months": 3,
+    "v": {
+     "Footwear": 3760,
+     "Apparel": 1968,
+     "Accessories": 424
+    },
+    "src": "adidas 9M 2026 Fact Sheet (2025 col adjusted: Other Businesses into HQ, product reclass)"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 3,
+    "v": {
+     "Footwear": 3476,
+     "Apparel": 2029,
+     "Accessories": 447
+    },
+    "src": "adidas 9M 2026 Fact Sheet (2025 col adjusted: Other Businesses into HQ, product reclass)"
+   },
+   {
+    "end": "2025-09-30",
+    "months": 3,
+    "v": {
+     "Footwear": 3751,
+     "Apparel": 2383,
+     "Accessories": 496
+    },
+    "src": "adidas 9M 2026 Fact Sheet (2025 col adjusted: Other Businesses into HQ, product reclass)"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 3,
+    "v": {
+     "Footwear": 3244,
+     "Apparel": 2384,
+     "Accessories": 448
+    },
+    "src": "adidas 9M 2026 Fact Sheet (2025 col adjusted: Other Businesses into HQ, product reclass)"
+   },
+   {
+    "end": "2026-03-31",
+    "months": 3,
+    "v": {
+     "Footwear": 3699,
+     "Apparel": 2442,
+     "Accessories": 451
+    },
+    "src": "adidas 9M 2026 Fact Sheet (2025 col adjusted: Other Businesses into HQ, product reclass)"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 3,
+    "v": {
+     "Footwear": 3492,
+     "Apparel": 2721,
+     "Accessories": 530
+    },
+    "src": "adidas 9M 2026 Fact Sheet (2025 col adjusted: Other Businesses into HQ, product reclass)"
+   },
+   {
+    "end": "2026-09-30",
+    "months": 3,
+    "v": {
+     "Footwear": 3827,
+     "Apparel": 2898,
+     "Accessories": 527
+    },
+    "src": "adidas 9M 2026 Fact Sheet (2025 col adjusted: Other Businesses into HQ, product reclass)"
+   }
+  ]
+ },
+ "geo": {
+  "names": [
+   "Europe",
+   "EMEA",
+   "North America",
+   "Greater China",
+   "Asia-Pacific",
+   "Japan/South Korea",
+   "Emerging Markets",
+   "Latin America",
+   "Russia/CIS",
+   "Other Businesses"
+  ],
+  "periods": [
+   {
+    "end": "2018-03-31",
+    "months": 3,
+    "v": {
+     "Europe": 1603,
+     "North America": 1040,
+     "Asia-Pacific": 1856,
+     "Russia/CIS": 120,
+     "Latin America": 431,
+     "Emerging Markets": 309,
+     "Other Businesses": 190
+    },
+    "src": "adidas Q2/Q3/FY2019 results releases (2018 prior-year cols in 2019 segment structure, incl. Reebok); Q1 2018 = H1 - Q2"
+   },
+   {
+    "end": "2018-06-30",
+    "months": 3,
+    "v": {
+     "Europe": 1420,
+     "North America": 1082,
+     "Asia-Pacific": 1726,
+     "Russia/CIS": 177,
+     "Latin America": 416,
+     "Emerging Markets": 251,
+     "Other Businesses": 188
+    },
+    "src": "adidas Q2/Q3/FY2019 results releases (2018 prior-year cols in 2019 segment structure, incl. Reebok); Q1 2018 = H1 - Q2"
+   },
+   {
+    "end": "2018-09-30",
+    "months": 3,
+    "v": {
+     "Europe": 1645,
+     "North America": 1269,
+     "Asia-Pacific": 1894,
+     "Russia/CIS": 166,
+     "Latin America": 340,
+     "Emerging Markets": 329,
+     "Other Businesses": 230
+    },
+    "src": "adidas Q2/Q3/FY2019 results releases (2018 prior-year cols in 2019 segment structure, incl. Reebok); Q1 2018 = H1 - Q2"
+   },
+   {
+    "end": "2018-12-31",
+    "months": 3,
+    "v": {
+     "Europe": 1216,
+     "North America": 1297,
+     "Asia-Pacific": 1665,
+     "Russia/CIS": 132,
+     "Latin America": 447,
+     "Emerging Markets": 256,
+     "Other Businesses": 221
+    },
+    "src": "adidas Q2/Q3/FY2019 results releases (2018 prior-year cols in 2019 segment structure, incl. Reebok); Q1 2018 = H1 - Q2"
+   },
+   {
+    "end": "2019-03-31",
+    "months": 3,
+    "v": {
+     "Europe": 1551,
+     "North America": 1157,
+     "Asia-Pacific": 2139,
+     "Latin America": 376,
+     "Emerging Markets": 330,
+     "Russia/CIS": 136,
+     "Other Businesses": 195
+    },
+    "src": "adidas 9M 2020 Fact Sheet (2019 cols, incl. Reebok, 2019 segment structure)"
+   },
+   {
+    "end": "2019-06-30",
+    "months": 3,
+    "v": {
+     "Europe": 1421,
+     "North America": 1213,
+     "Asia-Pacific": 1872,
+     "Latin America": 403,
+     "Emerging Markets": 281,
+     "Russia/CIS": 171,
+     "Other Businesses": 147
+    },
+    "src": "adidas 9M 2020 Fact Sheet (2019 cols, incl. Reebok, 2019 segment structure)"
+   },
+   {
+    "end": "2019-09-30",
+    "months": 3,
+    "v": {
+     "Europe": 1698,
+     "North America": 1468,
+     "Asia-Pacific": 2090,
+     "Latin America": 405,
+     "Emerging Markets": 388,
+     "Russia/CIS": 199,
+     "Other Businesses": 162
+    },
+    "src": "adidas 9M 2020 Fact Sheet (2019 cols, incl. Reebok, 2019 segment structure)"
+   },
+   {
+    "end": "2019-12-31",
+    "months": 3,
+    "v": {
+     "Europe": 1401,
+     "North America": 1475,
+     "Asia-Pacific": 1930,
+     "Latin America": 476,
+     "Emerging Markets": 303,
+     "Russia/CIS": 153,
+     "Other Businesses": 101
+    },
+    "src": "adidas 9M 2020 Fact Sheet (2019 cols, incl. Reebok, 2019 segment structure)"
+   },
+   {
+    "end": "2020-03-31",
+    "months": 3,
+    "v": {
+     "EMEA": 1705,
+     "North America": 1166,
+     "Greater China": 558,
+     "Asia-Pacific": 602,
+     "Latin America": 303,
+     "Other Businesses": 47
+    },
+    "src": "adidas Q2/Q3/FY2021 results releases (2020 restated: continuing ops excl. Reebok, new 2021 segments); Q1 2020 = H1 - Q2"
+   },
+   {
+    "end": "2020-06-30",
+    "months": 3,
+    "v": {
+     "EMEA": 965,
+     "North America": 726,
+     "Greater China": 1199,
+     "Asia-Pacific": 337,
+     "Latin America": 103,
+     "Other Businesses": 21
+    },
+    "src": "adidas Q2/Q3/FY2021 results releases (2020 restated: continuing ops excl. Reebok, new 2021 segments); Q1 2020 = H1 - Q2"
+   },
+   {
+    "end": "2020-09-30",
+    "months": 3,
+    "v": {
+     "EMEA": 2079,
+     "North America": 1309,
+     "Greater China": 1297,
+     "Asia-Pacific": 557,
+     "Latin America": 264,
+     "Other Businesses": 55
+    },
+    "src": "adidas Q2/Q3/FY2021 results releases (2020 restated: continuing ops excl. Reebok, new 2021 segments); Q1 2020 = H1 - Q2"
+   },
+   {
+    "end": "2020-12-31",
+    "months": 3,
+    "v": {
+     "EMEA": 1559,
+     "North America": 1317,
+     "Greater China": 1287,
+     "Asia-Pacific": 587,
+     "Latin America": 365,
+     "Other Businesses": 27
+    },
+    "src": "adidas Q2/Q3/FY2021 results releases (2020 restated: continuing ops excl. Reebok, new 2021 segments); Q1 2020 = H1 - Q2"
+   },
+   {
+    "end": "2021-03-31",
+    "months": 3,
+    "v": {
+     "EMEA": 1770,
+     "North America": 1157,
+     "Greater China": 1402,
+     "Asia-Pacific": 603,
+     "Latin America": 297,
+     "Other Businesses": 39
+    },
+    "src": "adidas Q1 2022 Fact Sheet (2021 quarterly cols, continuing ops excl. Reebok)"
+   },
+   {
+    "end": "2021-06-30",
+    "months": 3,
+    "v": {
+     "EMEA": 1910,
+     "North America": 1249,
+     "Greater China": 1003,
+     "Asia-Pacific": 533,
+     "Latin America": 348,
+     "Other Businesses": 34
+    },
+    "src": "adidas Q1 2022 Fact Sheet (2021 quarterly cols, continuing ops excl. Reebok)"
+   },
+   {
+    "end": "2021-09-30",
+    "months": 3,
+    "v": {
+     "EMEA": 2248,
+     "North America": 1396,
+     "Greater China": 1155,
+     "Asia-Pacific": 504,
+     "Latin America": 405,
+     "Other Businesses": 45
+    },
+    "src": "adidas Q1 2022 Fact Sheet (2021 quarterly cols, continuing ops excl. Reebok)"
+   },
+   {
+    "end": "2021-12-31",
+    "months": 3,
+    "v": {
+     "EMEA": 1832,
+     "North America": 1303,
+     "Greater China": 1037,
+     "Asia-Pacific": 541,
+     "Latin America": 397,
+     "Other Businesses": 28
+    },
+    "src": "adidas Q1 2022 Fact Sheet (2021 quarterly cols, continuing ops excl. Reebok)"
+   },
+   {
+    "end": "2022-03-31",
+    "months": 3,
+    "v": {
+     "EMEA": 1935,
+     "North America": 1403,
+     "Greater China": 1004,
+     "Asia-Pacific": 506,
+     "Latin America": 417,
+     "Other Businesses": 36
+    },
+    "src": "adidas FY2023 Fact Sheet (2022 col, LatAm/NA shift adjusted)"
+   },
+   {
+    "end": "2022-06-30",
+    "months": 3,
+    "v": {
+     "EMEA": 2079,
+     "North America": 1707,
+     "Greater China": 719,
+     "Asia-Pacific": 550,
+     "Latin America": 512,
+     "Other Businesses": 29
+    },
+    "src": "adidas FY2023 Fact Sheet (2022 col, LatAm/NA shift adjusted)"
+   },
+   {
+    "end": "2022-09-30",
+    "months": 3,
+    "v": {
+     "EMEA": 2463,
+     "North America": 1752,
+     "Greater China": 937,
+     "Asia-Pacific": 579,
+     "Latin America": 632,
+     "Other Businesses": 46
+    },
+    "src": "adidas FY2023 Fact Sheet (2022 col, LatAm/NA shift adjusted)"
+   },
+   {
+    "end": "2022-12-31",
+    "months": 3,
+    "v": {
+     "EMEA": 2073,
+     "North America": 1542,
+     "Greater China": 520,
+     "Asia-Pacific": 606,
+     "Latin America": 542,
+     "Other Businesses": 39
+    },
+    "src": "adidas FY2023 Fact Sheet (2022 col, LatAm/NA shift adjusted)"
+   },
+   {
+    "end": "2023-03-31",
+    "months": 3,
+    "v": {
+     "Europe": 1509,
+     "North America": 1177,
+     "Greater China": 884,
+     "Emerging Markets": 672,
+     "Latin America": 595,
+     "Japan/South Korea": 347,
+     "Other Businesses": 80
+    },
+    "src": "adidas FY2024 Fact Sheet (2023 restated to new segment structure)"
+   },
+   {
+    "end": "2023-06-30",
+    "months": 3,
+    "v": {
+     "Europe": 1592,
+     "North America": 1399,
+     "Greater China": 766,
+     "Emerging Markets": 600,
+     "Latin America": 596,
+     "Japan/South Korea": 326,
+     "Other Businesses": 48
+    },
+    "src": "adidas FY2024 Fact Sheet (2023 restated to new segment structure)"
+   },
+   {
+    "end": "2023-09-30",
+    "months": 3,
+    "v": {
+     "Europe": 1812,
+     "North America": 1484,
+     "Greater China": 870,
+     "Emerging Markets": 834,
+     "Latin America": 621,
+     "Japan/South Korea": 318,
+     "Other Businesses": 38
+    },
+    "src": "adidas FY2024 Fact Sheet (2023 restated to new segment structure)"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 3,
+    "v": {
+     "Europe": 1389,
+     "North America": 1159,
+     "Greater China": 670,
+     "Emerging Markets": 744,
+     "Latin America": 479,
+     "Japan/South Korea": 302,
+     "Other Businesses": 33
+    },
+    "src": "adidas FY2024 Fact Sheet (2023 restated to new segment structure)"
+   },
+   {
+    "end": "2024-03-31",
+    "months": 3,
+    "v": {
+     "Europe": 1733,
+     "North America": 1122,
+     "Greater China": 897,
+     "Emerging Markets": 712,
+     "Latin America": 615,
+     "Japan/South Korea": 339,
+     "Other Businesses": 32
+    },
+    "src": "adidas FY2024 Fact Sheet (2023 restated to new segment structure)"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 3,
+    "v": {
+     "Europe": 1912,
+     "North America": 1302,
+     "Greater China": 822,
+     "Emerging Markets": 749,
+     "Latin America": 673,
+     "Japan/South Korea": 321,
+     "Other Businesses": 23
+    },
+    "src": "adidas FY2024 Fact Sheet (2023 restated to new segment structure)"
+   },
+   {
+    "end": "2024-09-30",
+    "months": 3,
+    "v": {
+     "Europe": 2152,
+     "North America": 1362,
+     "Greater China": 946,
+     "Emerging Markets": 910,
+     "Latin America": 677,
+     "Japan/South Korea": 361,
+     "Other Businesses": 29
+    },
+    "src": "adidas FY2024 Fact Sheet (2023 restated to new segment structure)"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 3,
+    "v": {
+     "Europe": 1754,
+     "North America": 1342,
+     "Greater China": 794,
+     "Emerging Markets": 940,
+     "Latin America": 807,
+     "Japan/South Korea": 318,
+     "Other Businesses": 19
+    },
+    "src": "adidas FY2024 Fact Sheet (2023 restated to new segment structure)"
+   },
+   {
+    "end": "2025-03-31",
+    "months": 3,
+    "v": {
+     "Europe": 1986,
+     "North America": 1184,
+     "Greater China": 1029,
+     "Emerging Markets": 870,
+     "Latin America": 698,
+     "Japan/South Korea": 374
+    },
+    "src": "adidas 9M 2026 Fact Sheet (2025 col adjusted: Other Businesses into HQ, product reclass)"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 3,
+    "v": {
+     "Europe": 1997,
+     "North America": 1339,
+     "Greater China": 798,
+     "Emerging Markets": 762,
+     "Latin America": 673,
+     "Japan/South Korea": 355
+    },
+    "src": "adidas 9M 2026 Fact Sheet (2025 col adjusted: Other Businesses into HQ, product reclass)"
+   },
+   {
+    "end": "2025-09-30",
+    "months": 3,
+    "v": {
+     "Europe": 2328,
+     "North America": 1298,
+     "Greater China": 947,
+     "Emerging Markets": 935,
+     "Latin America": 720,
+     "Japan/South Korea": 358
+    },
+    "src": "adidas 9M 2026 Fact Sheet (2025 col adjusted: Other Businesses into HQ, product reclass)"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 3,
+    "v": {
+     "Europe": 1825,
+     "North America": 1266,
+     "Greater China": 848,
+     "Emerging Markets": 943,
+     "Latin America": 835,
+     "Japan/South Korea": 319
+    },
+    "src": "adidas 9M 2026 Fact Sheet (2025 col adjusted: Other Businesses into HQ, product reclass)"
+   },
+   {
+    "end": "2026-03-31",
+    "months": 3,
+    "v": {
+     "Europe": 2090,
+     "North America": 1200,
+     "Greater China": 1135,
+     "Emerging Markets": 869,
+     "Latin America": 831,
+     "Japan/South Korea": 405
+    },
+    "src": "adidas 9M 2026 Fact Sheet (2025 col adjusted: Other Businesses into HQ, product reclass)"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 3,
+    "v": {
+     "Europe": 2108,
+     "North America": 1522,
+     "Greater China": 953,
+     "Emerging Markets": 848,
+     "Latin America": 907,
+     "Japan/South Korea": 376
+    },
+    "src": "adidas 9M 2026 Fact Sheet (2025 col adjusted: Other Businesses into HQ, product reclass)"
+   },
+   {
+    "end": "2026-09-30",
+    "months": 3,
+    "v": {
+     "Europe": 2236,
+     "North America": 1474,
+     "Greater China": 1138,
+     "Emerging Markets": 1075,
+     "Latin America": 928,
+     "Japan/South Korea": 411
+    },
+    "src": "adidas 9M 2026 Fact Sheet (2025 col adjusted: Other Businesses into HQ, product reclass)"
+   }
+  ]
+ },
+ "note": "seg = 제품 구분(Footwear / Apparel / Accessories; 2019~2020 이름은 Hardware, 2022~2024 'Accessories and gear' → Accessories 로 통일). geo = 회사의 영업 부문(지역 시장 세그먼트). 구조가 세 번 바뀜: 2018~2019 Europe·North America·Asia-Pacific·Russia/CIS·Latin America·Emerging Markets·Other Businesses(리복 포함, 2019 구조로 2018 재작성값); 2020~2022 EMEA·North America·Greater China·Asia-Pacific·Latin America·Other Businesses(리복 제외 계속영업, 2020 은 2021 재작성값, 2022 는 2023 년 북미↔중남미 조정값); 2023~ Europe·North America·Greater China·Emerging Markets·Latin America·Japan/South Korea(2023 은 2024 재작성값). 2025 부터 Other Businesses 를 HQ 로 통합(2025 재작성). 4Q22 만 지역 합 5,322 vs 총매출 5,205(+2.3%) — 회사 FY2022 부문 합(22,628)도 총매출(22,511)보다 117 많음(부문에 귀속 안 된 조정·하이퍼인플레이션 등, 음수 조정 줄은 넣지 않음). 계산 분기: 2018 1Q·2020 1Q 지역 = 반기 − 2Q. 검산: 지역 합은 총매출과 ±1% 안(2023~ '직접 귀속 안 되는 항목' 차이 최대 약 0.7%), 제품 합은 총매출과 일치. 빈칸: seg 2018·2020 — 2018 은 분기 제품 표를 찾지 못함, 2020 은 리복 제외 재작성 분기 제품값을 못 찾음(반기 합계만 있음). 2018~2019 는 리복 포함이라 2020 과 기준이 끊긴다."
+}

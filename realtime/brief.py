@@ -134,6 +134,34 @@ def _run_ai(cmd, **kw):
         _drop_later()
 
 
+def _cc_read(stdout, tok, i):
+    """stream-json 을 읽어 답 글자를 돌려준다. **한도에 닿기 전에 그 계정을 쉬게 한다**(12/13 회원님: 1번은 자동 충전이라
+    한도 터치만 해도 넘어가게) — 상태가 allowed 가 아니거나, 추가 사용(overage)이거나, 창 사용률이 90% 를 넘으면 풀릴 때까지 쉰다."""
+    res = ""
+    for line in (stdout or "").splitlines():
+        if '"rate_limit' in line:
+            try:
+                info = json.loads(line).get("rate_limit_info") or {}
+            except ValueError:
+                info = {}
+            ut = max([float((w or {}).get("utilization") or 0) for w in (info.get("unifiedWindows") or {}).values()] + [0])
+            st = str(info.get("status") or "")
+            if info.get("isUsingOverage") or (st and st != "allowed") or ut >= float(os.environ.get("CLAUDE_SWITCH_AT", "0.9")):
+                until = float(info.get("resetsAt") or 0) or time.time() + 3600
+                if _REST.get(tok, 0) < until:
+                    LOG(f"⚠️ Claude 계정{i + 1} 한도 근접({st or 'overage'} · 사용 {ut:.0%}) — 풀릴 때까지 다음 계정으로",
+                        time.strftime("%m/%d %H:%MZ", time.gmtime(until)))
+                _REST[tok] = max(_REST.get(tok, 0), until)
+        elif '"result"' in line:
+            try:
+                o = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(o, dict) and o.get("type") == "result" and not o.get("is_error"):
+                res = o.get("result") or ""
+    return res
+
+
 def _ask(user, timeout, system=None):
     sysm = system or SYSTEM
     if shutil.which("claude"):
@@ -142,13 +170,14 @@ def _ask(user, timeout, system=None):
                 continue
             # 도구를 끄고 저장소 밖에서 부른다(11/13): /app 에서 부르면 CLAUDE.md(7만 토큰)가 매번 붙고, 모델이 도구를 쓰려다
             # "Reached max turns (1)" 로 죽었다 — 그때마다 Codex 로 넘어갔는데 Codex 로그인이 만료돼 요약이 통째로 비었다.
-            r = _run_ai(["claude", "-p", "--model", CC_MODEL, "--output-format", "text", "--max-turns", "1", "--tools", "",
-                                "--strict-mcp-config", "--disable-slash-commands"],
-                               input=sysm + "\n\n" + user, capture_output=True, text=True, timeout=timeout,
-                               cwd=tempfile.gettempdir(), env={**os.environ, "CLAUDE_CODE_OAUTH_TOKEN": tok})
-            if r.returncode == 0 and r.stdout.strip():
+            r = _run_ai(["claude", "-p", "--model", CC_MODEL, "--output-format", "stream-json", "--verbose", "--max-turns", "1",
+                         "--tools", "", "--strict-mcp-config", "--disable-slash-commands"],
+                        input=sysm + "\n\n" + user, capture_output=True, text=True, timeout=timeout,
+                        cwd=tempfile.gettempdir(), env={**os.environ, "CLAUDE_CODE_OAUTH_TOKEN": tok})
+            out = _cc_read(r.stdout, tok, i)
+            if r.returncode == 0 and out.strip():
                 VIA["last"] = f"claude{i + 1}"
-                return r.stdout
+                return out
             err = (r.stderr or r.stdout)[-300:]
             LOG(f"Claude Code 계정{i + 1} 실패:", r.returncode, err)
             if _LIMIT.search(err):

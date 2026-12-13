@@ -1,0 +1,379 @@
+{
+"code": "229640",
+"name": "LS에코에너지",
+"basis": "부문 매출(연결조정·부문간 내부거래 제거 전, 검산 기준=소계). geo도 제거 전 지역 매출(합계=부문 소계). 부문은 회사(법인) 단위",
+"alias": {
+"LS Eco Advanced Cable., Ltd.": "LS Eco Advanced Cable",
+"LS Eco Advanced Cable,.Ltd": "LS Eco Advanced Cable",
+"LS Eco Advanced Cable Ltd": "LS Eco Advanced Cable",
+"LS Eco Advanced Cable Ltd.": "LS Eco Advanced Cable"
+},
+"seg": {
+"names": [
+"지주부문",
+"LS-VINA Cable & System Joint Stock Co.",
+"LS Cable & System Vietnam Co., Ltd.",
+"LS-Gaon Cable Myanmar Co., Ltd.",
+"LS Eco Advanced Cable"
+],
+"q": {
+"1Q19": {
+"지주부문": 751280000,
+"LS-VINA Cable & System Joint Stock Co.": 108227024000,
+"LS Cable & System Vietnam Co., Ltd.": 45807218000,
+"LS-Gaon Cable Myanmar Co., Ltd.": 1804975000
+},
+"2Q19": {
+"지주부문": 901467000,
+"LS-VINA Cable & System Joint Stock Co.": 134809441000,
+"LS Cable & System Vietnam Co., Ltd.": 50781397000,
+"LS-Gaon Cable Myanmar Co., Ltd.": 3053741000
+},
+"3Q19": {
+"지주부문": 714786000,
+"LS-VINA Cable & System Joint Stock Co.": 132220344000,
+"LS Cable & System Vietnam Co., Ltd.": 50023015000,
+"LS-Gaon Cable Myanmar Co., Ltd.": 2957644000
+},
+"4Q19": {
+"지주부문": 6290074000,
+"LS-VINA Cable & System Joint Stock Co.": 128828334000,
+"LS Cable & System Vietnam Co., Ltd.": 52915220000,
+"LS-Gaon Cable Myanmar Co., Ltd.": 2685779000
+},
+"1Q20": {
+"지주부문": 754484000,
+"LS-VINA Cable & System Joint Stock Co.": 134969762000,
+"LS Cable & System Vietnam Co., Ltd.": 51065739000,
+"LS-Gaon Cable Myanmar Co., Ltd.": 5857134000
+},
+"2Q20": {
+"지주부문": 31947482000,
+"LS-VINA Cable & System Joint Stock Co.": 136496000000,
+"LS Cable & System Vietnam Co., Ltd.": 51619797000,
+"LS-Gaon Cable Myanmar Co., Ltd.": 5762941000
+},
+"3Q20": {
+"지주부문": 895081000,
+"LS-VINA Cable & System Joint Stock Co.": 150095077000,
+"LS Cable & System Vietnam Co., Ltd.": 58419808000,
+"LS-Gaon Cable Myanmar Co., Ltd.": 6657639000
+},
+"4Q20": {
+"지주부문": 54103000,
+"LS-VINA Cable & System Joint Stock Co.": 166763725000,
+"LS Cable & System Vietnam Co., Ltd.": 62123936000,
+"LS-Gaon Cable Myanmar Co., Ltd.": 6190738000
+},
+"1Q21": {
+"지주부문": 800819000,
+"LS-VINA Cable & System Joint Stock Co.": 156150150000,
+"LS Cable & System Vietnam Co., Ltd.": 56447982000,
+"LS-Gaon Cable Myanmar Co., Ltd.": 3415321000
+},
+"2Q21": {
+"지주부문": 949578000,
+"LS-VINA Cable & System Joint Stock Co.": 222213549000,
+"LS Cable & System Vietnam Co., Ltd.": 77315107000,
+"LS-Gaon Cable Myanmar Co., Ltd.": 3055131000
+},
+"3Q21": {
+"지주부문": 4510047000,
+"LS-VINA Cable & System Joint Stock Co.": 213910567000,
+"LS Cable & System Vietnam Co., Ltd.": 68109902000,
+"LS-Gaon Cable Myanmar Co., Ltd.": 4781682000
+},
+"4Q21": {
+"지주부문": 119057000,
+"LS-VINA Cable & System Joint Stock Co.": 163656711000,
+"LS Cable & System Vietnam Co., Ltd.": 64634683000,
+"LS-Gaon Cable Myanmar Co., Ltd.": 3442808000
+},
+"1Q22": {
+"지주부문": 871815000,
+"LS-VINA Cable & System Joint Stock Co.": 189725053000,
+"LS Cable & System Vietnam Co., Ltd.": 69030014000,
+"LS-Gaon Cable Myanmar Co., Ltd.": 4345568000
+},
+"2Q22": {
+"지주부문": 9107881000,
+"LS-VINA Cable & System Joint Stock Co.": 225555760000,
+"LS Cable & System Vietnam Co., Ltd.": 75139533000,
+"LS-Gaon Cable Myanmar Co., Ltd.": 4736896000
+},
+"3Q22": {
+"지주부문": 147205000,
+"LS-VINA Cable & System Joint Stock Co.": 181229005000,
+"LS Cable & System Vietnam Co., Ltd.": 64106008000,
+"LS-Gaon Cable Myanmar Co., Ltd.": 5466998000
+},
+"4Q22": {
+"지주부문": 148805000,
+"LS-VINA Cable & System Joint Stock Co.": 177558906000,
+"LS Cable & System Vietnam Co., Ltd.": 63180156000,
+"LS-Gaon Cable Myanmar Co., Ltd.": 6398112000
+},
+"1Q23": {
+"지주부문": 136819000,
+"LS-VINA Cable & System Joint Stock Co.": 175113594000,
+"LS Cable & System Vietnam Co., Ltd.": 49679797000,
+"LS-Gaon Cable Myanmar Co., Ltd.": 318454000
+},
+"2Q23": {
+"지주부문": 4734538000,
+"LS-VINA Cable & System Joint Stock Co.": 183832393000,
+"LS Cable & System Vietnam Co., Ltd.": 54016246000,
+"LS-Gaon Cable Myanmar Co., Ltd.": 118475000
+},
+"3Q23": {
+"지주부문": 136153000,
+"LS-VINA Cable & System Joint Stock Co.": 165399740000,
+"LS Cable & System Vietnam Co., Ltd.": 54210848000,
+"LS-Gaon Cable Myanmar Co., Ltd.": 1805000
+},
+"4Q23": {
+"지주부문": 126909000,
+"LS-VINA Cable & System Joint Stock Co.": 200740335000,
+"LS Cable & System Vietnam Co., Ltd.": 60343028000,
+"LS-Gaon Cable Myanmar Co., Ltd.": 58420000
+},
+"1Q24": {
+"지주부문": 127312000,
+"LS-VINA Cable & System Joint Stock Co.": 172602990000,
+"LS Cable & System Vietnam Co., Ltd.": 62600732000,
+"LS-Gaon Cable Myanmar Co., Ltd.": 0
+},
+"2Q24": {
+"지주부문": 9972447000,
+"LS-VINA Cable & System Joint Stock Co.": 237505156000,
+"LS Cable & System Vietnam Co., Ltd.": 68051062000,
+"LS-Gaon Cable Myanmar Co., Ltd.": 0
+},
+"3Q24": {
+"지주부문": 110278000,
+"LS-VINA Cable & System Joint Stock Co.": 225363183000,
+"LS Cable & System Vietnam Co., Ltd.": 73728670000,
+"LS-Gaon Cable Myanmar Co., Ltd.": 0
+},
+"4Q24": {
+"지주부문": 99396000,
+"LS-VINA Cable & System Joint Stock Co.": 231457223000,
+"LS Cable & System Vietnam Co., Ltd.": 68248685000,
+"LS-Gaon Cable Myanmar Co., Ltd.": 0
+},
+"1Q25": {
+"지주부문": 851081000,
+"LS-VINA Cable & System Joint Stock Co.": 236825617000,
+"LS Cable & System Vietnam Co., Ltd.": 61447516000,
+"LS-Gaon Cable Myanmar Co., Ltd.": 0
+},
+"2Q25": {
+"지주부문": 13995225000,
+"LS-VINA Cable & System Joint Stock Co.": 259882120000,
+"LS Cable & System Vietnam Co., Ltd.": 71974428000,
+"LS-Gaon Cable Myanmar Co., Ltd.": 0
+},
+"3Q25": {
+"지주부문": 105357000,
+"LS-VINA Cable & System Joint Stock Co.": 243710965000,
+"LS Cable & System Vietnam Co., Ltd.": 67288132000,
+"LS-Gaon Cable Myanmar Co., Ltd.": 0,
+"LS Eco Advanced Cable": 0
+},
+"4Q25": {
+"지주부문": 108430000,
+"LS-VINA Cable & System Joint Stock Co.": 248538081000,
+"LS Cable & System Vietnam Co., Ltd.": 68228815000,
+"LS-Gaon Cable Myanmar Co., Ltd.": 0,
+"LS Eco Advanced Cable": 0
+},
+"1Q26": {
+"지주부문": 107222000,
+"LS-VINA Cable & System Joint Stock Co.": 295813942000,
+"LS Cable & System Vietnam Co., Ltd.": 67731866000,
+"LS-Gaon Cable Myanmar Co., Ltd.": 0,
+"LS Eco Advanced Cable": 0
+},
+"2Q26": {
+"지주부문": 21969464000,
+"LS-VINA Cable & System Joint Stock Co.": 354617449000,
+"LS Cable & System Vietnam Co., Ltd.": 84288000000,
+"LS-Gaon Cable Myanmar Co., Ltd.": 0,
+"LS Eco Advanced Cable": 0
+},
+"3Q26": {
+"지주부문": 100817000,
+"LS-VINA Cable & System Joint Stock Co.": 373769994000,
+"LS Cable & System Vietnam Co., Ltd.": 82831682000,
+"LS-Gaon Cable Myanmar Co., Ltd.": 449887000,
+"LS Eco Advanced Cable": 0
+}
+}
+},
+"geo": {
+"names": [
+"한국",
+"베트남",
+"미얀마"
+],
+"q": {
+"1Q19": {
+"한국": 751280000,
+"베트남": 154034242000,
+"미얀마": 1804975000
+},
+"2Q19": {
+"한국": 901467000,
+"베트남": 185590838000,
+"미얀마": 3053741000
+},
+"3Q19": {
+"한국": 714786000,
+"베트남": 182243359000,
+"미얀마": 2957644000
+},
+"4Q19": {
+"한국": 6290074000,
+"베트남": 181743554000,
+"미얀마": 2685779000
+},
+"1Q20": {
+"한국": 754484000,
+"베트남": 186035501000,
+"미얀마": 5857134000
+},
+"2Q20": {
+"한국": 31947482000,
+"베트남": 188115797000,
+"미얀마": 5762941000
+},
+"3Q20": {
+"한국": 895081000,
+"베트남": 208514885000,
+"미얀마": 6657639000
+},
+"4Q20": {
+"한국": 54103000,
+"베트남": 228887661000,
+"미얀마": 6190738000
+},
+"1Q21": {
+"한국": 800819000,
+"베트남": 212598132000,
+"미얀마": 3415321000
+},
+"2Q21": {
+"한국": 949578000,
+"베트남": 299528656000,
+"미얀마": 3055131000
+},
+"3Q21": {
+"한국": 4510047000,
+"베트남": 282020469000,
+"미얀마": 4781682000
+},
+"4Q21": {
+"한국": 119057000,
+"베트남": 228291394000,
+"미얀마": 3442808000
+},
+"1Q22": {
+"한국": 871815000,
+"베트남": 258755067000,
+"미얀마": 4345568000
+},
+"2Q22": {
+"한국": 9107881000,
+"베트남": 300695293000,
+"미얀마": 4736896000
+},
+"3Q22": {
+"한국": 147205000,
+"베트남": 245335013000,
+"미얀마": 5466998000
+},
+"4Q22": {
+"한국": 148805000,
+"베트남": 240739062000,
+"미얀마": 6398112000
+},
+"1Q23": {
+"한국": 136819000,
+"베트남": 224793391000,
+"미얀마": 318454000
+},
+"2Q23": {
+"한국": 4734538000,
+"베트남": 237848639000,
+"미얀마": 118475000
+},
+"3Q23": {
+"한국": 136153000,
+"베트남": 219610588000,
+"미얀마": 1805000
+},
+"4Q23": {
+"한국": 126909000,
+"베트남": 261083363000,
+"미얀마": 58420000
+},
+"1Q24": {
+"한국": 127312000,
+"베트남": 235203722000,
+"미얀마": 0
+},
+"2Q24": {
+"한국": 9972447000,
+"베트남": 305556218000,
+"미얀마": 0
+},
+"3Q24": {
+"한국": 110278000,
+"베트남": 299091853000,
+"미얀마": 0
+},
+"4Q24": {
+"한국": 99396000,
+"베트남": 299705908000,
+"미얀마": 0
+},
+"1Q25": {
+"한국": 851081000,
+"베트남": 298273133000,
+"미얀마": 0
+},
+"2Q25": {
+"한국": 13995225000,
+"베트남": 331856548000,
+"미얀마": 0
+},
+"3Q25": {
+"한국": 105357000,
+"베트남": 310999097000,
+"미얀마": 0
+},
+"4Q25": {
+"한국": 108430000,
+"베트남": 316766896000,
+"미얀마": 0
+},
+"1Q26": {
+"한국": 107222000,
+"베트남": 363545808000,
+"미얀마": 0
+},
+"2Q26": {
+"한국": 21969464000,
+"베트남": 438905449000,
+"미얀마": 0
+},
+"3Q26": {
+"한국": 100817000,
+"베트남": 456601676000,
+"미얀마": 449887000
+}
+}
+},
+"skipped": [],
+"single": false
+}

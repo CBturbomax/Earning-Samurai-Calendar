@@ -1,0 +1,365 @@
+{
+ "code": "HM.B",
+ "cur": "SEK",
+ "unit": "million",
+ "geo": {
+  "names": [
+   "Europe and Africa",
+   "North and South America",
+   "Asia and Oceania"
+  ],
+  "periods": [
+   {
+    "end": "2018-02-28",
+    "months": 3,
+    "v": {
+     "Europe and Africa": 31041,
+     "North and South America": 8028,
+     "Asia and Oceania": 7112
+    },
+    "src": "H&M 3M/6M/9M/Full-year 2019 reports (prior-year col), Segment reporting (YTD diff) — Q1 as reported"
+   },
+   {
+    "end": "2018-05-31",
+    "months": 3,
+    "v": {
+     "Europe and Africa": 36119,
+     "North and South America": 7933,
+     "Asia and Oceania": 7932
+    },
+    "src": "H&M 3M/6M/9M/Full-year 2019 reports (prior-year col), Segment reporting (YTD diff) — 6M minus 3M"
+   },
+   {
+    "end": "2018-08-31",
+    "months": 3,
+    "v": {
+     "Europe and Africa": 38271,
+     "North and South America": 9212,
+     "Asia and Oceania": 8338
+    },
+    "src": "H&M 3M/6M/9M/Full-year 2019 reports (prior-year col), Segment reporting (YTD diff) — 9M minus 6M"
+   },
+   {
+    "end": "2018-11-30",
+    "months": 3,
+    "v": {
+     "Europe and Africa": 38049,
+     "North and South America": 9845,
+     "Asia and Oceania": 8520
+    },
+    "src": "H&M 3M/6M/9M/Full-year 2019 reports (prior-year col), Segment reporting (YTD diff) — 12M minus 9M"
+   },
+   {
+    "end": "2019-02-28",
+    "months": 3,
+    "v": {
+     "Europe and Africa": 33162,
+     "North and South America": 9502,
+     "Asia and Oceania": 8351
+    },
+    "src": "H&M 3M/6M/9M/Full-year 2020 reports (prior-year col), Segment reporting (YTD diff) — Q1 as reported"
+   },
+   {
+    "end": "2019-05-31",
+    "months": 3,
+    "v": {
+     "Europe and Africa": 38143,
+     "North and South America": 10251,
+     "Asia and Oceania": 9080
+    },
+    "src": "H&M 3M/6M/9M/Full-year 2020 reports (prior-year col), Segment reporting (YTD diff) — 6M minus 3M"
+   },
+   {
+    "end": "2019-08-31",
+    "months": 3,
+    "v": {
+     "Europe and Africa": 41969,
+     "North and South America": 11525,
+     "Asia and Oceania": 9078
+    },
+    "src": "H&M 3M/6M/9M/Full-year 2020 reports (prior-year col), Segment reporting (YTD diff) — 9M minus 6M"
+   },
+   {
+    "end": "2019-11-30",
+    "months": 3,
+    "v": {
+     "Europe and Africa": 41281,
+     "North and South America": 11276,
+     "Asia and Oceania": 9137
+    },
+    "src": "H&M 3M/6M/9M/Full-year 2020 reports (prior-year col), Segment reporting (YTD diff) — 12M minus 9M"
+   },
+   {
+    "end": "2020-02-29",
+    "months": 3,
+    "v": {
+     "Europe and Africa": 35928,
+     "North and South America": 10901,
+     "Asia and Oceania": 8119
+    },
+    "src": "H&M 3M/6M/9M/Full-year 2021 reports (prior-year col), Segment reporting (YTD diff) — Q1 as reported"
+   },
+   {
+    "end": "2020-05-31",
+    "months": 3,
+    "v": {
+     "Europe and Africa": 20285,
+     "North and South America": 3038,
+     "Asia and Oceania": 5341
+    },
+    "src": "H&M 3M/6M/9M/Full-year 2021 reports (prior-year col), Segment reporting (YTD diff) — 6M minus 3M"
+   },
+   {
+    "end": "2020-08-31",
+    "months": 3,
+    "v": {
+     "Europe and Africa": 36768,
+     "North and South America": 7126,
+     "Asia and Oceania": 6976
+    },
+    "src": "H&M 3M/6M/9M/Full-year 2021 reports (prior-year col), Segment reporting (YTD diff) — 9M minus 6M"
+   },
+   {
+    "end": "2020-11-30",
+    "months": 3,
+    "v": {
+     "Europe and Africa": 35459,
+     "North and South America": 8940,
+     "Asia and Oceania": 8150
+    },
+    "src": "H&M 3M/6M/9M/Full-year 2021 reports (prior-year col), Segment reporting (YTD diff) — 12M minus 9M"
+   },
+   {
+    "end": "2021-02-28",
+    "months": 3,
+    "v": {
+     "Europe and Africa": 24776,
+     "North and South America": 8020,
+     "Asia and Oceania": 7264
+    },
+    "src": "H&M 3M/6M/9M/Full-year 2021 reports, Segment reporting (YTD diff) — Q1 as reported"
+   },
+   {
+    "end": "2021-05-31",
+    "months": 3,
+    "v": {
+     "Europe and Africa": 30479,
+     "North and South America": 9708,
+     "Asia and Oceania": 6322
+    },
+    "src": "H&M 3M/6M/9M/Full-year 2021 reports, Segment reporting (YTD diff) — 6M minus 3M"
+   },
+   {
+    "end": "2021-08-31",
+    "months": 3,
+    "v": {
+     "Europe and Africa": 39021,
+     "North and South America": 10751,
+     "Asia and Oceania": 5813
+    },
+    "src": "H&M 3M/6M/9M/Full-year 2021 reports, Segment reporting (YTD diff) — 9M minus 6M"
+   },
+   {
+    "end": "2021-11-30",
+    "months": 3,
+    "v": {
+     "Europe and Africa": 38158,
+     "North and South America": 11750,
+     "Asia and Oceania": 6905
+    },
+    "src": "H&M 3M/6M/9M/Full-year 2021 reports, Segment reporting (YTD diff) — 12M minus 9M"
+   },
+   {
+    "end": "2022-02-28",
+    "months": 3,
+    "v": {
+     "Europe and Africa": 31204,
+     "North and South America": 10928,
+     "Asia and Oceania": 7034
+    },
+    "src": "H&M 3M/6M/9M/Full-year 2023 reports (prior-year col), Segment reporting (YTD diff) — Q1 as reported"
+   },
+   {
+    "end": "2022-05-31",
+    "months": 3,
+    "v": {
+     "Europe and Africa": 34827,
+     "North and South America": 12588,
+     "Asia and Oceania": 7089
+    },
+    "src": "H&M 3M/6M/9M/Full-year 2023 reports (prior-year col), Segment reporting (YTD diff) — 6M minus 3M"
+   },
+   {
+    "end": "2022-08-31",
+    "months": 3,
+    "v": {
+     "Europe and Africa": 36723,
+     "North and South America": 13085,
+     "Asia and Oceania": 7642
+    },
+    "src": "H&M 3M/6M/9M/Full-year 2023 reports (prior-year col), Segment reporting (YTD diff) — 9M minus 6M"
+   },
+   {
+    "end": "2022-11-30",
+    "months": 3,
+    "v": {
+     "Europe and Africa": 40426,
+     "North and South America": 14387,
+     "Asia and Oceania": 7620
+    },
+    "src": "H&M 3M/6M/9M/Full-year 2023 reports (prior-year col), Segment reporting (YTD diff) — 12M minus 9M"
+   },
+   {
+    "end": "2023-02-28",
+    "months": 3,
+    "v": {
+     "Europe and Africa": 33827,
+     "North and South America": 13525,
+     "Asia and Oceania": 7520
+    },
+    "src": "H&M 3M/6M/9M/Full-year 2023 reports, Segment reporting (YTD diff) — Q1 as reported"
+   },
+   {
+    "end": "2023-05-31",
+    "months": 3,
+    "v": {
+     "Europe and Africa": 37365,
+     "North and South America": 12847,
+     "Asia and Oceania": 7404
+    },
+    "src": "H&M 3M/6M/9M/Full-year 2023 reports, Segment reporting (YTD diff) — 6M minus 3M"
+   },
+   {
+    "end": "2023-08-31",
+    "months": 3,
+    "v": {
+     "Europe and Africa": 40158,
+     "North and South America": 13447,
+     "Asia and Oceania": 7292
+    },
+    "src": "H&M 3M/6M/9M/Full-year 2023 reports, Segment reporting (YTD diff) — 9M minus 6M"
+   },
+   {
+    "end": "2023-11-30",
+    "months": 3,
+    "v": {
+     "Europe and Africa": 40958,
+     "North and South America": 13967,
+     "Asia and Oceania": 7725
+    },
+    "src": "H&M 3M/6M/9M/Full-year 2023 reports, Segment reporting (YTD diff) — 12M minus 9M"
+   },
+   {
+    "end": "2024-02-29",
+    "months": 3,
+    "v": {
+     "Europe and Africa": 33729,
+     "North and South America": 12728,
+     "Asia and Oceania": 7212
+    },
+    "src": "H&M 3M/6M/9M 2025 reports (prior-year col) + Full-year report 2025, Note 3 (YTD diff) — Q1 as reported"
+   },
+   {
+    "end": "2024-05-31",
+    "months": 3,
+    "v": {
+     "Europe and Africa": 39358,
+     "North and South America": 13006,
+     "Asia and Oceania": 7241
+    },
+    "src": "H&M 3M/6M/9M 2025 reports (prior-year col) + Full-year report 2025, Note 3 (YTD diff) — 6M minus 3M"
+   },
+   {
+    "end": "2024-08-31",
+    "months": 3,
+    "v": {
+     "Europe and Africa": 38997,
+     "North and South America": 13124,
+     "Asia and Oceania": 6890
+    },
+    "src": "H&M 3M/6M/9M 2025 reports (prior-year col) + Full-year report 2025, Note 3 (YTD diff) — 9M minus 6M"
+   },
+   {
+    "end": "2024-11-30",
+    "months": 3,
+    "v": {
+     "Europe and Africa": 41976,
+     "North and South America": 12941,
+     "Asia and Oceania": 7276
+    },
+    "src": "H&M 3M/6M/9M 2025 reports (prior-year col) + Full-year report 2025, Note 3 (YTD diff) — 12M minus 9M"
+   },
+   {
+    "end": "2025-02-28",
+    "months": 3,
+    "v": {
+     "Europe and Africa": 35020,
+     "North and South America": 13202,
+     "Asia and Oceania": 7111
+    },
+    "src": "H&M 3M/6M/9M 2026 reports (prior-year col) + Full-year report 2025, Note 3 (YTD diff) — Q1 as reported"
+   },
+   {
+    "end": "2025-05-31",
+    "months": 3,
+    "v": {
+     "Europe and Africa": 37956,
+     "North and South America": 12021,
+     "Asia and Oceania": 6737
+    },
+    "src": "H&M 3M/6M/9M 2026 reports (prior-year col) + Full-year report 2025, Note 3 (YTD diff) — 6M minus 3M"
+   },
+   {
+    "end": "2025-08-31",
+    "months": 3,
+    "v": {
+     "Europe and Africa": 38759,
+     "North and South America": 12084,
+     "Asia and Oceania": 6174
+    },
+    "src": "H&M 3M/6M/9M 2026 reports (prior-year col) + Full-year report 2025, Note 3 (YTD diff) — 9M minus 6M"
+   },
+   {
+    "end": "2025-11-30",
+    "months": 3,
+    "v": {
+     "Europe and Africa": 41059,
+     "North and South America": 11691,
+     "Asia and Oceania": 6471
+    },
+    "src": "H&M 3M/6M/9M 2026 reports (prior-year col) + Full-year report 2025, Note 3 (YTD diff) — 12M minus 9M"
+   },
+   {
+    "end": "2026-02-28",
+    "months": 3,
+    "v": {
+     "Europe and Africa": 32606,
+     "North and South America": 11172,
+     "Asia and Oceania": 5829
+    },
+    "src": "H&M 3M/6M/9M 2026 reports, Note 3 Segment reporting (YTD diff) — Q1 as reported"
+   },
+   {
+    "end": "2026-05-31",
+    "months": 3,
+    "v": {
+     "Europe and Africa": 36955,
+     "North and South America": 11529,
+     "Asia and Oceania": 6344
+    },
+    "src": "H&M 3M/6M/9M 2026 reports, Note 3 Segment reporting (YTD diff) — 6M minus 3M"
+   },
+   {
+    "end": "2026-08-31",
+    "months": 3,
+    "v": {
+     "Europe and Africa": 38493,
+     "North and South America": 12459,
+     "Asia and Oceania": 6237
+    },
+    "src": "H&M 3M/6M/9M 2026 reports, Note 3 Segment reporting (YTD diff) — 9M minus 6M"
+   }
+  ]
+ },
+ "note": "seg 없음(사업부 구분 없는 단일 사업 — 회사의 IFRS 8 부문 자체가 지역). geo = 회사 IFRS 8 영업부문 3개: Europe and Africa(남아공 포함) / North and South America / Asia and Oceania, 외부 매출(External net sales). 보고서는 누계(3M·6M·9M·12M)만 실으므로 2Q·3Q·4Q 는 누계 차감(1Q 는 3개월 보고서 그대로). 회계연도 12~11월(FY2018 = 2017-12~2018-11), end 는 실제 분기말(2·5·8·11월 말). 검산: 매 분기 3개 부문 합 = 그룹 순매출(제거 줄은 내부거래라 외부매출 합에 영향 없음) — 연간 FY2018 210,400 · FY2019 232,755 · FY2020 187,031 · FY2021 198,967 · FY2022 223,553 · FY2023 236,035 · FY2024 234,478 · FY2025 228,285 일치. 각 해 값은 다음 해 보고서의 비교 열(최신값) 사용. 2024 부터 보고서 본문에 6개 판매지역 표(Nordics·Western/Eastern/Southern Europe·Americas·Asia Oceania Africa)도 있으나 과거 연속성이 없어 IFRS 8 부문을 썼다."
+}

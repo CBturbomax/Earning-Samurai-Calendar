@@ -1,0 +1,253 @@
+{
+ "code": "IFX",
+ "cur": "EUR",
+ "unit": "million",
+ "seg": {
+  "names": [
+   "ATV",
+   "GIP",
+   "PSS",
+   "CSS",
+   "Other"
+  ],
+  "periods": [
+   {
+    "end": "2021-12-31",
+    "months": 3,
+    "v": {
+     "ATV": 1390.0,
+     "GIP": 382.0,
+     "PSS": 955.0,
+     "CSS": 426.0,
+     "Other": 6.0
+    },
+    "src": "Infineon FY22 (Q4 FY23 PR INFXX202311-022e) minus Q2-Q4 FY22, Segment Revenue"
+   },
+   {
+    "end": "2022-03-31",
+    "months": 3,
+    "v": {
+     "ATV": 1491.0,
+     "GIP": 430.0,
+     "PSS": 925.0,
+     "CSS": 448.0,
+     "Other": 4.0
+    },
+    "src": "Infineon Q2 FY23 PR INFXX202305-102e (prior-year column), Segment Revenue"
+   },
+   {
+    "end": "2022-06-30",
+    "months": 3,
+    "v": {
+     "ATV": 1701.0,
+     "GIP": 436.0,
+     "PSS": 1021.0,
+     "CSS": 456.0,
+     "Other": 4.0
+    },
+    "src": "Infineon Q3 FY23 PR INFXX202308-141e (prior-year column), Segment Revenue"
+   },
+   {
+    "end": "2022-09-30",
+    "months": 3,
+    "v": {
+     "ATV": 1934.0,
+     "GIP": 542.0,
+     "PSS": 1169.0,
+     "CSS": 492.0,
+     "Other": 6.0
+    },
+    "src": "Infineon Q4 FY23 PR INFXX202311-022e (prior-year column), Segment Revenue"
+   },
+   {
+    "end": "2022-12-31",
+    "months": 3,
+    "v": {
+     "ATV": 1872.0,
+     "GIP": 500.0,
+     "PSS": 1043.0,
+     "CSS": 531.0,
+     "Other": 5.0
+    },
+    "src": "Infineon Q2 FY23 PR INFXX202305-102e (prior-quarter column), Segment Revenue"
+   },
+   {
+    "end": "2023-03-31",
+    "months": 3,
+    "v": {
+     "ATV": 2080.0,
+     "GIP": 558.0,
+     "PSS": 925.0,
+     "CSS": 550.0,
+     "Other": 6.0
+    },
+    "src": "Infineon Q2 FY23 PR INFXX202305-102e, Segment Revenue"
+   },
+   {
+    "end": "2023-06-30",
+    "months": 3,
+    "v": {
+     "ATV": 2129.0,
+     "GIP": 565.0,
+     "PSS": 917.0,
+     "CSS": 474.0,
+     "Other": 4.0
+    },
+    "src": "Infineon Q3 FY23 PR INFXX202308-141e, Segment Revenue"
+   },
+   {
+    "end": "2023-09-30",
+    "months": 3,
+    "v": {
+     "ATV": 2162.0,
+     "GIP": 582.0,
+     "PSS": 912.0,
+     "CSS": 490.0,
+     "Other": 3.0
+    },
+    "src": "Infineon Q4 FY24 PR INFXX202411.020e, Segment Revenue"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 3,
+    "v": {
+     "ATV": 2085.0,
+     "GIP": 487.0,
+     "PSS": 765.0,
+     "CSS": 364.0
+    },
+    "src": "Infineon Q4 FY24 investor presentation, Segment Revenue"
+   },
+   {
+    "end": "2024-03-31",
+    "months": 3,
+    "v": {
+     "ATV": 2078.0,
+     "GIP": 469.0,
+     "PSS": 713.0,
+     "CSS": 371.0
+    },
+    "src": "Infineon Q4 FY24 investor presentation, Segment Revenue"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 3,
+    "v": {
+     "ATV": 2112.0,
+     "GIP": 475.0,
+     "PSS": 749.0,
+     "CSS": 366.0
+    },
+    "src": "Infineon Q4 FY24 investor presentation, Segment Revenue"
+   },
+   {
+    "end": "2024-09-30",
+    "months": 3,
+    "v": {
+     "ATV": 1969.0,
+     "GIP": 503.0,
+     "PSS": 1041.0,
+     "CSS": 406.0
+    },
+    "src": "Infineon Q4 FY25 investor presentation, Segment Revenue"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 3,
+    "v": {
+     "ATV": 1752.0,
+     "GIP": 340.0,
+     "PSS": 987.0,
+     "CSS": 344.0
+    },
+    "src": "Infineon Q4 FY25 investor presentation, Segment Revenue"
+   },
+   {
+    "end": "2025-03-31",
+    "months": 3,
+    "v": {
+     "ATV": 1858.0,
+     "GIP": 397.0,
+     "PSS": 979.0,
+     "CSS": 356.0
+    },
+    "src": "Infineon Q4 FY25 investor presentation, Segment Revenue"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 3,
+    "v": {
+     "ATV": 1870.0,
+     "GIP": 431.0,
+     "PSS": 1053.0,
+     "CSS": 349.0,
+     "Other": 1.0
+    },
+    "src": "Infineon Q4 FY25 PR INFXX202511.021e, Segment Revenue"
+   },
+   {
+    "end": "2025-09-30",
+    "months": 3,
+    "v": {
+     "ATV": 1921.0,
+     "GIP": 442.0,
+     "PSS": 1210.0,
+     "CSS": 369.0,
+     "Other": 1.0
+    },
+    "src": "Infineon Q4 FY26 PR infpr202611-025e, Segment Revenue"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 3,
+    "v": {
+     "ATV": 1821.0,
+     "GIP": 349.0,
+     "PSS": 1171.0,
+     "CSS": 321.0
+    },
+    "src": "Infineon Q4 FY26 investor presentation, Segment Revenue"
+   },
+   {
+    "end": "2026-03-31",
+    "months": 3,
+    "v": {
+     "ATV": 1830.0,
+     "GIP": 403.0,
+     "PSS": 1260.0,
+     "CSS": 319.0
+    },
+    "src": "Infineon Q4 FY26 investor presentation, Segment Revenue"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 3,
+    "v": {
+     "ATV": 1932.0,
+     "GIP": 447.0,
+     "PSS": 1442.0,
+     "CSS": 350.0,
+     "Other": 1.0
+    },
+    "src": "Infineon Q4 FY26 PR infpr202611-025e, Segment Revenue"
+   },
+   {
+    "end": "2026-09-30",
+    "months": 3,
+    "v": {
+     "ATV": 2089.0,
+     "GIP": 503.0,
+     "PSS": 1796.0,
+     "CSS": 318.0,
+     "Other": 0.0
+    },
+    "src": "Infineon Q4 FY26 PR infpr202611-025e, Segment Revenue"
+   }
+  ]
+ },
+ "geo": {
+  "names": [],
+  "periods": []
+ },
+ "note": "IFRS, 회계연도 9월 말. 출처: 분기 보도자료(PR)·Q4 투자자 프레젠테이션의 'Segment Revenue' 표(Q/Q-1/Q-4 열). 부문: ATV=Automotive, GIP=Green Industrial Power(FY22 이전 이름 IPC=Industrial Power Control), PSS=Power & Sensor Systems, CSS=Connected Secure Systems, Other=Other Operating Segments(Corporate & Eliminations 매출은 0). 기간: 2021-12-31(1Q FY22)~2026-09-30(4Q FY26) 20분기. 1Q FY22 는 FY22 연간(Q4 FY23 PR) − 2~4Q FY22. 기준 단절 2번: (1) 2025-01 Sense & Control 을 ATV→PSS 로 옮김 — 2024-09-30~2025-06-30 은 재작성값, 2023-09-30 이전·FY24 1~3Q 는 옛 기준(옛 기준 ATV 가 크고 PSS 가 작음). (2) 2025-10 PD&S 를 GIP→PSS 로 옮김 — 2025-09-30 이후는 새 기준(Q4 FY25 는 S&C 기준값 GIP 463/PSS 1,189 대신 새 기준 442/1,210 사용). 몇 분기는 Other 를 프레젠테이션에 따로 안 써서 빠짐(0~3m, 합계 차 <0.1%). 검산: 매 분기 부문합이 Infineon total 과 ±1% 안(대부분 정확히 일치), total 은 hand/IFX.json 매출과 같음. 빈칸: 2018~3Q21(2021-09 이전) — 당시 PR PDF 주소(fileId 링크)를 열 수 없어 못 채움. 지역(geo): 분기 PR·프레젠테이션에는 지역매출이 없고(연간 % 그림뿐), 반기보고서는 시간이 없어 확인 못 해 비움."
+}

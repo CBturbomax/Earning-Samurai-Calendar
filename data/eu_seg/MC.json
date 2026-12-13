@@ -1,0 +1,561 @@
+{
+ "code": "MC",
+ "cur": "EUR",
+ "unit": "million",
+ "seg": {
+  "names": [
+   "Wines & Spirits",
+   "Fashion & Leather Goods",
+   "Perfumes & Cosmetics",
+   "Watches & Jewelry",
+   "Selective Retailing",
+   "Other activities and eliminations"
+  ],
+  "periods": [
+   {
+    "end": "2018-03-31",
+    "months": 3,
+    "v": {
+     "Wines & Spirits": 1195.0,
+     "Fashion & Leather Goods": 4270.0,
+     "Perfumes & Cosmetics": 1500.0,
+     "Watches & Jewelry": 959.0,
+     "Selective Retailing": 3104.0
+    },
+    "src": "FY2019 results release (annex)"
+   },
+   {
+    "end": "2018-06-30",
+    "months": 3,
+    "v": {
+     "Wines & Spirits": 1076.0,
+     "Fashion & Leather Goods": 4324.0,
+     "Perfumes & Cosmetics": 1377.0,
+     "Watches & Jewelry": 1019.0,
+     "Selective Retailing": 3221.0
+    },
+    "src": "FY2019 results release (annex)"
+   },
+   {
+    "end": "2018-09-30",
+    "months": 3,
+    "v": {
+     "Wines & Spirits": 1294.0,
+     "Fashion & Leather Goods": 4458.0,
+     "Perfumes & Cosmetics": 1533.0,
+     "Watches & Jewelry": 1043.0,
+     "Selective Retailing": 3219.0
+    },
+    "src": "FY2019 results release (annex)"
+   },
+   {
+    "end": "2018-12-31",
+    "months": 3,
+    "v": {
+     "Wines & Spirits": 1578.0,
+     "Fashion & Leather Goods": 5403.0,
+     "Perfumes & Cosmetics": 1682.0,
+     "Watches & Jewelry": 1102.0,
+     "Selective Retailing": 4102.0
+    },
+    "src": "FY2019 results release (annex)"
+   },
+   {
+    "end": "2019-03-31",
+    "months": 3,
+    "v": {
+     "Wines & Spirits": 1349.0,
+     "Fashion & Leather Goods": 5111.0,
+     "Perfumes & Cosmetics": 1687.0,
+     "Watches & Jewelry": 1046.0,
+     "Selective Retailing": 3510.0
+    },
+    "src": "FY2019 results release (annex)"
+   },
+   {
+    "end": "2019-06-30",
+    "months": 3,
+    "v": {
+     "Wines & Spirits": 1137.0,
+     "Fashion & Leather Goods": 5314.0,
+     "Perfumes & Cosmetics": 1549.0,
+     "Watches & Jewelry": 1089.0,
+     "Selective Retailing": 3588.0
+    },
+    "src": "FY2019 results release (annex)"
+   },
+   {
+    "end": "2019-09-30",
+    "months": 3,
+    "v": {
+     "Wines & Spirits": 1433.0,
+     "Fashion & Leather Goods": 5448.0,
+     "Perfumes & Cosmetics": 1676.0,
+     "Watches & Jewelry": 1126.0,
+     "Selective Retailing": 3457.0,
+     "Other activities and eliminations": 176.0
+    },
+    "src": "FY2019 results release (annex)"
+   },
+   {
+    "end": "2019-12-31",
+    "months": 3,
+    "v": {
+     "Wines & Spirits": 1657.0,
+     "Fashion & Leather Goods": 6364.0,
+     "Perfumes & Cosmetics": 1923.0,
+     "Watches & Jewelry": 1144.0,
+     "Selective Retailing": 4236.0
+    },
+    "src": "FY2019 results release (annex)"
+   },
+   {
+    "end": "2020-03-31",
+    "months": 3,
+    "v": {
+     "Wines & Spirits": 1175.0,
+     "Fashion & Leather Goods": 4643.0,
+     "Perfumes & Cosmetics": 1382.0,
+     "Watches & Jewelry": 792.0,
+     "Selective Retailing": 2626.0
+    },
+    "src": "FY2021 results release (annex)"
+   },
+   {
+    "end": "2020-06-30",
+    "months": 3,
+    "v": {
+     "Wines & Spirits": 810.0,
+     "Fashion & Leather Goods": 3346.0,
+     "Perfumes & Cosmetics": 922.0,
+     "Watches & Jewelry": 527.0,
+     "Selective Retailing": 2218.0
+    },
+    "src": "FY2021 results release (annex)"
+   },
+   {
+    "end": "2020-09-30",
+    "months": 3,
+    "v": {
+     "Wines & Spirits": 1364.0,
+     "Fashion & Leather Goods": 5945.0,
+     "Perfumes & Cosmetics": 1370.0,
+     "Watches & Jewelry": 947.0,
+     "Selective Retailing": 2332.0
+    },
+    "src": "FY2021 results release (annex)"
+   },
+   {
+    "end": "2020-12-31",
+    "months": 3,
+    "v": {
+     "Wines & Spirits": 1406.0,
+     "Fashion & Leather Goods": 7273.0,
+     "Perfumes & Cosmetics": 1574.0,
+     "Watches & Jewelry": 1090.0,
+     "Selective Retailing": 2979.0
+    },
+    "src": "FY2021 results release (annex)"
+   },
+   {
+    "end": "2021-03-31",
+    "months": 3,
+    "v": {
+     "Wines & Spirits": 1510.0,
+     "Fashion & Leather Goods": 6738.0,
+     "Perfumes & Cosmetics": 1550.0,
+     "Watches & Jewelry": 1883.0,
+     "Selective Retailing": 2337.0
+    },
+    "src": "FY2021 results release (annex)"
+   },
+   {
+    "end": "2021-06-30",
+    "months": 3,
+    "v": {
+     "Wines & Spirits": 1195.0,
+     "Fashion & Leather Goods": 7125.0,
+     "Perfumes & Cosmetics": 1475.0,
+     "Watches & Jewelry": 2140.0,
+     "Selective Retailing": 2748.0,
+     "Other activities and eliminations": 23.0
+    },
+    "src": "FY2021 results release (annex)"
+   },
+   {
+    "end": "2021-09-30",
+    "months": 3,
+    "v": {
+     "Wines & Spirits": 1546.0,
+     "Fashion & Leather Goods": 7452.0,
+     "Perfumes & Cosmetics": 1642.0,
+     "Watches & Jewelry": 2137.0,
+     "Selective Retailing": 2710.0,
+     "Other activities and eliminations": 25.0
+    },
+    "src": "FY2021 results release (annex)"
+   },
+   {
+    "end": "2021-12-31",
+    "months": 3,
+    "v": {
+     "Wines & Spirits": 1723.0,
+     "Fashion & Leather Goods": 9581.0,
+     "Perfumes & Cosmetics": 1941.0,
+     "Watches & Jewelry": 2804.0,
+     "Selective Retailing": 3959.0,
+     "Other activities and eliminations": 30.0
+    },
+    "src": "FY2021 results release (annex)"
+   },
+   {
+    "end": "2022-03-31",
+    "months": 3,
+    "v": {
+     "Wines & Spirits": 1638.0,
+     "Fashion & Leather Goods": 9123.0,
+     "Perfumes & Cosmetics": 1905.0,
+     "Watches & Jewelry": 2338.0,
+     "Selective Retailing": 3040.0
+    },
+    "src": "FY2023 results release (annex)"
+   },
+   {
+    "end": "2022-06-30",
+    "months": 3,
+    "v": {
+     "Wines & Spirits": 1689.0,
+     "Fashion & Leather Goods": 9013.0,
+     "Perfumes & Cosmetics": 1714.0,
+     "Watches & Jewelry": 2570.0,
+     "Selective Retailing": 3591.0,
+     "Other activities and eliminations": 149.0
+    },
+    "src": "FY2023 results release (annex)"
+   },
+   {
+    "end": "2022-09-30",
+    "months": 3,
+    "v": {
+     "Wines & Spirits": 1899.0,
+     "Fashion & Leather Goods": 9687.0,
+     "Perfumes & Cosmetics": 1959.0,
+     "Watches & Jewelry": 2666.0,
+     "Selective Retailing": 3465.0,
+     "Other activities and eliminations": 79.0
+    },
+    "src": "FY2023 results release (annex)"
+   },
+   {
+    "end": "2022-12-31",
+    "months": 3,
+    "v": {
+     "Wines & Spirits": 1873.0,
+     "Fashion & Leather Goods": 10825.0,
+     "Perfumes & Cosmetics": 2145.0,
+     "Watches & Jewelry": 3006.0,
+     "Selective Retailing": 4757.0,
+     "Other activities and eliminations": 93.0
+    },
+    "src": "FY2023 results release (annex)"
+   },
+   {
+    "end": "2023-03-31",
+    "months": 3,
+    "v": {
+     "Wines & Spirits": 1694.0,
+     "Fashion & Leather Goods": 10728.0,
+     "Perfumes & Cosmetics": 2115.0,
+     "Watches & Jewelry": 2589.0,
+     "Selective Retailing": 3961.0
+    },
+    "src": "FY2023 results release (annex)"
+   },
+   {
+    "end": "2023-06-30",
+    "months": 3,
+    "v": {
+     "Wines & Spirits": 1486.0,
+     "Fashion & Leather Goods": 10434.0,
+     "Perfumes & Cosmetics": 1913.0,
+     "Watches & Jewelry": 2839.0,
+     "Selective Retailing": 4394.0,
+     "Other activities and eliminations": 140.0
+    },
+    "src": "FY2023 results release (annex)"
+   },
+   {
+    "end": "2023-09-30",
+    "months": 3,
+    "v": {
+     "Wines & Spirits": 1509.0,
+     "Fashion & Leather Goods": 9750.0,
+     "Perfumes & Cosmetics": 1993.0,
+     "Watches & Jewelry": 2524.0,
+     "Selective Retailing": 4076.0,
+     "Other activities and eliminations": 113.0
+    },
+    "src": "FY2023 results release (annex)"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 3,
+    "v": {
+     "Wines & Spirits": 1912.0,
+     "Fashion & Leather Goods": 11257.0,
+     "Perfumes & Cosmetics": 2250.0,
+     "Watches & Jewelry": 2951.0,
+     "Selective Retailing": 5454.0,
+     "Other activities and eliminations": 124.0
+    },
+    "src": "FY2023 results release (annex)"
+   },
+   {
+    "end": "2024-03-31",
+    "months": 3,
+    "v": {
+     "Wines & Spirits": 1417.0,
+     "Fashion & Leather Goods": 10490.0,
+     "Perfumes & Cosmetics": 2182.0,
+     "Watches & Jewelry": 2466.0,
+     "Selective Retailing": 4175.0
+    },
+    "src": "FY2025 results release (annex)"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 3,
+    "v": {
+     "Wines & Spirits": 1391.0,
+     "Fashion & Leather Goods": 10281.0,
+     "Perfumes & Cosmetics": 1953.0,
+     "Watches & Jewelry": 2685.0,
+     "Selective Retailing": 4457.0,
+     "Other activities and eliminations": 216.0
+    },
+    "src": "FY2025 results release (annex)"
+   },
+   {
+    "end": "2024-09-30",
+    "months": 3,
+    "v": {
+     "Wines & Spirits": 1386.0,
+     "Fashion & Leather Goods": 9151.0,
+     "Perfumes & Cosmetics": 2012.0,
+     "Watches & Jewelry": 2386.0,
+     "Selective Retailing": 3927.0,
+     "Other activities and eliminations": 214.0
+    },
+    "src": "FY2025 results release (annex)"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 3,
+    "v": {
+     "Wines & Spirits": 1669.0,
+     "Fashion & Leather Goods": 11139.0,
+     "Perfumes & Cosmetics": 2270.0,
+     "Watches & Jewelry": 3041.0,
+     "Selective Retailing": 5703.0,
+     "Other activities and eliminations": 108.0
+    },
+    "src": "FY2025 results release (annex)"
+   },
+   {
+    "end": "2025-03-31",
+    "months": 3,
+    "v": {
+     "Wines & Spirits": 1305.0,
+     "Fashion & Leather Goods": 10108.0,
+     "Perfumes & Cosmetics": 2178.0,
+     "Watches & Jewelry": 2482.0,
+     "Selective Retailing": 4189.0,
+     "Other activities and eliminations": 49.0
+    },
+    "src": "FY2025 results release (annex)"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 3,
+    "v": {
+     "Wines & Spirits": 1283.0,
+     "Fashion & Leather Goods": 9006.0,
+     "Perfumes & Cosmetics": 1904.0,
+     "Watches & Jewelry": 2608.0,
+     "Selective Retailing": 4431.0,
+     "Other activities and eliminations": 267.0
+    },
+    "src": "FY2025 results release (annex)"
+   },
+   {
+    "end": "2025-09-30",
+    "months": 3,
+    "v": {
+     "Wines & Spirits": 1330.0,
+     "Fashion & Leather Goods": 8497.0,
+     "Perfumes & Cosmetics": 1958.0,
+     "Watches & Jewelry": 2319.0,
+     "Selective Retailing": 3992.0,
+     "Other activities and eliminations": 185.0
+    },
+    "src": "FY2025 results release (annex)"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 3,
+    "v": {
+     "Wines & Spirits": 1441.0,
+     "Fashion & Leather Goods": 10159.0,
+     "Perfumes & Cosmetics": 2134.0,
+     "Watches & Jewelry": 3077.0,
+     "Selective Retailing": 5735.0,
+     "Other activities and eliminations": 171.0
+    },
+    "src": "FY2025 results release (annex)"
+   },
+   {
+    "end": "2026-03-31",
+    "months": 3,
+    "v": {
+     "Wines & Spirits": 1273.0,
+     "Fashion & Leather Goods": 9247.0,
+     "Perfumes & Cosmetics": 2038.0,
+     "Watches & Jewelry": 2443.0,
+     "Selective Retailing": 4048.0,
+     "Other activities and eliminations": 72.0
+    },
+    "src": "Q3 2026 revenue release (annex)"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 3,
+    "v": {
+     "Wines & Spirits": 1324.0,
+     "Fashion & Leather Goods": 8899.0,
+     "Perfumes & Cosmetics": 1876.0,
+     "Watches & Jewelry": 2782.0,
+     "Selective Retailing": 4358.0,
+     "Other activities and eliminations": 284.0
+    },
+    "src": "Q3 2026 revenue release (annex)"
+   },
+   {
+    "end": "2026-09-30",
+    "months": 3,
+    "v": {
+     "Wines & Spirits": 1429.0,
+     "Fashion & Leather Goods": 8245.0,
+     "Perfumes & Cosmetics": 2008.0,
+     "Watches & Jewelry": 2500.0,
+     "Selective Retailing": 4070.0,
+     "Other activities and eliminations": 251.0
+    },
+    "src": "Q3 2026 revenue release (annex)"
+   }
+  ]
+ },
+ "geo": {
+  "names": [
+   "France",
+   "Europe (excl. France)",
+   "United States",
+   "Japan",
+   "Asia (excl. Japan)",
+   "Other markets"
+  ],
+  "periods": [
+   {
+    "end": "2023-06-30",
+    "months": 6,
+    "v": {
+     "France": 3180.0,
+     "Europe (excl. France)": 6521.0,
+     "United States": 10318.0,
+     "Japan": 2956.0,
+     "Asia (excl. Japan)": 14147.0,
+     "Other markets": 5119.0
+    },
+    "src": "H1 2024 interim financial report (note 24.2)"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 6,
+    "v": {
+     "France": 3650.0,
+     "Europe (excl. France)": 7624.0,
+     "United States": 11446.0,
+     "Japan": 3358.0,
+     "Asia (excl. Japan)": 12430.0,
+     "Other markets": 5404.0
+    },
+    "src": "= FY - H1 (H1 2024 interim financial report (note 24.2); H1 2024 interim financial report (note 24.2))"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 6,
+    "v": {
+     "France": 3289.0,
+     "Europe (excl. France)": 6628.0,
+     "United States": 10256.0,
+     "Japan": 3770.0,
+     "Asia (excl. Japan)": 12367.0,
+     "Other markets": 5366.0
+    },
+    "src": "H1 2025 interim financial report (note 24.2)"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 6,
+    "v": {
+     "France": 3720.0,
+     "Europe (excl. France)": 7910.0,
+     "United States": 11298.0,
+     "Japan": 3705.0,
+     "Asia (excl. Japan)": 10879.0,
+     "Other markets": 5495.0
+    },
+    "src": "= FY - H1 (H1 2025 interim financial report (note 24.2); H1 2025 interim financial report (note 24.2))"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 6,
+    "v": {
+     "France": 3230.0,
+     "Europe (excl. France)": 6719.0,
+     "United States": 10002.0,
+     "Japan": 3249.0,
+     "Asia (excl. Japan)": 11114.0,
+     "Other markets": 5496.0
+    },
+    "src": "H1 2025 interim financial report (note 24.2)"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 6,
+    "v": {
+     "France": 3502.0,
+     "Europe (excl. France)": 7811.0,
+     "United States": 10684.0,
+     "Japan": 3129.0,
+     "Asia (excl. Japan)": 10275.0,
+     "Other markets": 5595.0
+    },
+    "src": "= FY - H1 (H1 2026 interim financial report (note 24.2); H1 2025 interim financial report (note 24.2))"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 6,
+    "v": {
+     "France": 3072.0,
+     "Europe (excl. France)": 6632.0,
+     "United States": 9687.0,
+     "Japan": 2987.0,
+     "Asia (excl. Japan)": 11059.0,
+     "Other markets": 5207.0
+    },
+    "src": "H1 2026 interim financial report (note 24.2)"
+   }
+  ]
+ },
+ "note": "seg: 2018Q1-2026Q3 all quarters from LVMH quarterly revenue annex (FY2019/FY2021/FY2023/FY2025 releases, Q3 2026 release). 'Other activities and eliminations' kept where positive; it is a negative eliminations line in 2018-03-31, 2018-06-30, 2018-09-30, 2018-12-31, 2019-03-31, 2019-06-30, 2019-12-31, 2020-03-31, 2020-06-30, 2020-09-30, 2020-12-31, 2021-03-31, 2022-03-31, 2023-03-31, 2024-03-31 and is left out there, so segment sum exceeds group total by ~1-2% in those quarters. geo: company regions (note 24.2) published only for half-year and full year, so geo is half-yearly (months 6): H1 2023-H1 2026, H2 = FY - H1 (calculated). FY2018-FY2022 regional figures exist (FY only) but H1 2018-2022 interim reports could not be retrieved, so 2018-2022 geo is empty. Geo sums equal totals."
+}

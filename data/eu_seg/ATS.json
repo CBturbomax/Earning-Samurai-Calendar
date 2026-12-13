@@ -1,0 +1,88 @@
+{
+ "code": "ATS",
+ "cur": "EUR",
+ "unit": "million",
+ "seg": {
+  "names": [
+   "Electronics Solutions",
+   "Microelectronics"
+  ],
+  "periods": [
+   {
+    "end": "2025-12-31",
+    "months": 3,
+    "v": {
+     "Electronics Solutions": 212,
+     "Microelectronics": 254
+    },
+    "src": "AT&S Investor presentation Q2 2026/27 (ats.net, segment slides 'Quarterly performance', 3rd party revenue) — Q3 2025/26"
+   },
+   {
+    "end": "2026-03-31",
+    "months": 3,
+    "v": {
+     "Electronics Solutions": 185,
+     "Microelectronics": 290
+    },
+    "src": "AT&S Investor presentation Q2 2026/27 (ats.net, segment slides 'Quarterly performance', 3rd party revenue) — Q4 2025/26"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 3,
+    "v": {
+     "Electronics Solutions": 205,
+     "Microelectronics": 344
+    },
+    "src": "AT&S Investor presentation Q2 2026/27 (ats.net, segment slides 'Quarterly performance', 3rd party revenue) — Q1 2026/27"
+   },
+   {
+    "end": "2026-09-30",
+    "months": 3,
+    "v": {
+     "Electronics Solutions": 259,
+     "Microelectronics": 423
+    },
+    "src": "AT&S Investor presentation Q2 2026/27 (ats.net, segment slides 'Quarterly performance', 3rd party revenue) — Q2 2026/27"
+   }
+  ]
+ },
+ "geo": {
+  "names": [
+   "Austria",
+   "Germany",
+   "Other European countries",
+   "China",
+   "Other Asian countries",
+   "Americas"
+  ],
+  "periods": [
+   {
+    "end": "2024-09-30",
+    "months": 6,
+    "v": {
+     "Austria": 7.1,
+     "Germany": 68.1,
+     "Other European countries": 47.4,
+     "China": 11.3,
+     "Other Asian countries": 44.8,
+     "Americas": 621.1
+    },
+    "src": "Half-Year Financial Report 2025/26 (cdn.financialreports.eu 736_ir_2025-11-04), revenue by customer region (HQ), H1 2024/25 comparative"
+   },
+   {
+    "end": "2025-09-30",
+    "months": 6,
+    "v": {
+     "Austria": 7.2,
+     "Germany": 86.1,
+     "Other European countries": 39.3,
+     "China": 5.6,
+     "Other Asian countries": 46.2,
+     "Americas": 661.9
+    },
+    "src": "Half-Year Financial Report 2025/26 (cdn.financialreports.eu 736_ir_2025-11-04), revenue by customer region (HQ), H1 2025/26"
+   }
+  ]
+ },
+ "note": "회계연도 4월~3월(end = 실제 분기 끝날). 부문 = 3rd party(외부) 매출, 2025/26 부터의 구분(Electronics Solutions/Microelectronics, Others 는 외부매출 사실상 0). 부문 합 검산: 3Q25 466 vs 467.7, 4Q25(1Q26 달력) 475 vs 476.8(=FY 1,790.8−9M 1,314.0), 549 vs 548.7, 682 vs 681.9 — 모두 ±0.4%. 발표자료 차트 숫자(정수). 2Q 2025/26(2025-09 분기)은 같은 자료 값(ES 256+ME 185=441)이 총매출 447.4 와 1.4% 어긋나 뺌. 그 이전(2018~2025/26 1Q)은 비움: 분기 부문값이 반기보고서·분기 발표자료에만 있는데 ats.net 다운로드 목록이 동적이라 주소를 못 얻었고 financialreports.eu·filings.xbrl.org 가 403(옛 구분 Mobile Devices & Substrates / Automotive, Industrial, Medical 시기 포함). 지역(geo)은 고객 본사 소재 기준, 반기(6개월)만 공시 → H1 2024/25·H1 2025/26 두 행만(검산 799.9·846.3 일치). H2 와 다른 해는 연차·반기보고서를 못 열어 비움."
+}

@@ -11,6 +11,7 @@
 | 테마 그룹을 바꾼다 | 해당 시장 `companies*.py`의 `GROUP_ORDER` |
 | 화면·기능·CSS | `build.py`의 `TEMPLATE` (HTML/CSS/JS가 전부 여기 있다) |
 | 종목 검색(맨 위) | `build.py`의 `FIND` / `fqSearch` / `fqOpen` — 아래 표의 `#q` 와 다른 것이다 |
+| **📊 실적 비교** 탭(여러 회사·사업부·지역 줄을 mil USD 로 겹쳐 그림 — 12/8) | 화면 `build.py` 의 `cmpSeries`/`cmpCard`/`cmpDraw`/`cmpRangeUI`/`cmpInit`(그림은 `segLines` 재사용) · GP 는 `scrape_fin_intl.py` 의 `write_gp` → `data/gp_q.json`(화면이 따로 받음), 상세창 「비교에 더하기」는 `openModal`. 환율 `scrape_fx.py` → `data/fx_q.json`(collect.yml 담당) → `load_fx` → `D.fx`. 의도 `docs/intent/compare.md` |
 | **상장은 했는데 실적 발표일이 없는 미국 회사**(신규 상장 — 검색·상세창에만) | 고르기 `markets.py` 의 `us_listed_only`(제외 규칙 `_LISTED_NOT_CO`/`_LISTED_IND_OUT`) · 싣기 `build.py` 의 `nodate` → `D.nodate` · 화면 `NODATE`/`rowOfKey` |
 | 갓 상장해 SEC 재무가 없는 회사의 분기 실적(앤트로픽 — 상장 서류에서 손으로) | `data/financials_hand.json` → `build.py` 의 `hand_fin` |
 | 회원님이 영원히 빼라고 한 회사(사이트·텔레그램) | `data/blocked.json` 의 keys — main 에만 올리면 된다(서버 재배포 필요 없음) |
@@ -18,6 +19,8 @@
 | 시장 이름·색·휴장일 | `markets.py` |
 | 업종·거래소·발표시각 한글 표기 | `markets.py`의 `SECTOR_KO` / `MARKET_KO` / `TIMING_KO` |
 | 시장을 하나 더 붙인다 | `markets.py` 항목 추가 → `scrape_*.py` → `companies_*.py` → `build.py`의 `DICTS` |
+| **한국 회사**(12/9 — 소비재·메모리·기판·전력기기, 시총 1조↑) | 자료 `kr_pack.py`(data/kr_raw → `earnings_kr.json`·`financials_kr.json`) · 업종→테마 `companies_kr.py` · 줄 만들기 `build.py` 의 `pack_kr`(시각은 `to_kst` 의 kr — 지난 공시는 비움, 어닝콜 예정은 「경」) · 시총 `scrape_caps.py` 의 `load_codes_kr`(.KS/.KQ), 없으면 `kr_caps_fallback`(cap_krw) · 비교 탭 GP `gp_kr` → `D.gpKr` |
+| **유럽 회사**(12/9 — 화장품·명품·반도체·전력기기 피어 26곳) | 목록 `companies_eu.py`(더하고 빼기는 여기만) · 수집 `scrape_eu.py`(워크플로 `eu.yml`, stockanalysis 실적·다음 발표일·시총) · 줄 `build.py` 의 `pack_eu` · 시총 `eu_caps_fallback` · 반기 회사는 `pack_fin` 이 알아서 반기로. 할 일: 반기 회사의 분기 매출(1Q·3Q), 2021년 이전 실적 |
 | 규모 필터 눈금·환율 | `markets.py`의 `CAP_STEPS` / `USD_KRW` |
 | 발표 시각을 옮기는 규칙 | `markets.py`의 `US_BMO`/`US_AMC`/`JP_TYPICAL`, `build.py`의 `to_kst` |
 | 미국 실적 수치를 더 받는다 | `scrape_fin.py` — 매출 태그는 `REV_TAGS` |
@@ -38,6 +41,7 @@
 | 부문을 어느 축으로 가를까 | `scrape_seg_sec.py`의 `axis_rank` / `AXIS_KO` |
 | 회사 사업 설명(한국어) | `descriptions.py`의 `DESC_KO` — 원문 수집은 `scrape_desc.py` |
 | 실적 브리핑(숫자 요약·문구) | `build.py`의 `briefBlock` — 한국어 코멘트는 `briefs.py`, 원문 수집은 `scrape_pr_us.py`(미국)·`scrape_fin_jp.py`의 `fcst`(일본 가이던스) |
+| 상세창 컨콜 탭(일본 설명회·미국 컨콜 질의응답·분기별 톤) | 자료 찾기 `scrape_qa_jp.py`·`scrape_qa_us.py` · AI 정리 `ai_qa_jp.py`·`ai_qa_us.py` · 화면 `build.py`의 `ccHtml`/`ccTab` — 먼저 `docs/notes/qa.md` |
 | 차트 모양·통화 표기 | `build.py`의 `finChart` / `segChart` / `CUR` |
 | 상세창 **연간 표**(컨센서스·PER·PBR·PSR) | 수집 `scrape_fcst.py` → `data/forecast.json`, 싣기 `build.py` 의 `pack_fcst`, 그리기 `fcstTable`. 무료 범위: 직전년도 실적·당해 매출/영업이익/순이익·차기 매출/EPS. 차기·차차기 매출·영업이익·순이익은 **Business Insider** 종목 페이지 Estimates 표(`bi` 주소, `by` 표 — 미국은 티커, 일본·홍콩은 영문 이름 검색 + ISIN 국가, 당해/차기 매출이 stockanalysis 와 ±12% 안일 때만 채택, 매출이 비면 순이익·EPS 로 대조). 검색어는 여러 꼴(전체·군더더기 뗀·앞 두 낱말·첫 낱말)로 넣고 이름 낱말 겹침으로 고른다. 미국도 티커 주소가 없으면 이름 검색. **소형주까지 전 종목**(MIN_CAP 0, 1만여)이라 제 워크플로 `fcst.yml`(25분·6갈래 병렬·이어달리기)이 돈다. 재무 통화가 주가 통화와 다르면(위안 보고 홍콩주) caps.json 환율로 옮긴다. BI 가 없으면 미국은 나스닥 연간 EPS(`ny`)로 순이익만. MarketScreener·finanzen.net 403, IFIS 503(2026-10 실측). 결산 끝났는데 발표 전인 해(소스가 est=0 으로 줌)는 숫자가 천 단위로 안 떨어지면 추정으로 돌린다(`pack_fcst`) |
 

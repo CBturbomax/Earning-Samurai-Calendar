@@ -108,11 +108,14 @@ def fetch_valid(day: date):
 
 
 def cap_to_busd(s: str) -> float:
-    """'$3,145,678,901,234' -> 3145.7 (십억 달러). 없으면 0."""
+    """'$3,145,678,901,234' -> 3145.679 (십억 달러). 없으면 0.
+
+    소수 셋째 자리(100만 달러)까지 둔다(12/11) — 첫째 자리(1억 달러 ≈ 1,300억 원)로 자르면 시총 500억 원 미만 회사가
+    0(=모름)으로 뭉개져 시총 하한(markets.MIN_KRW_BY_MKT)에 안 걸렸다."""
     digits = re.sub(r"[^\d]", "", s or "")
     if not digits:
         return 0.0
-    return round(int(digits) / 1e9, 1)
+    return round(int(digits) / 1e9, 3)
 
 
 def quarter_of(fq: str):
@@ -125,7 +128,8 @@ def quarter_of(fq: str):
     mon, year = MONTHS.get(m.group(1), 0), m.group(2)
     if not mon:
         return fq, ""
-    return f"{year}년 {mon}월 분기", f"{(mon - 1) // 3 + 1}Q"
+    mid = (mon - 2) % 12 + 1          # 석 달 중 두 달이 든 달력 분기(업계 관행 — 10월 끝 분기 = 3Q · build.us_cal_q 와 같다)
+    return f"{year}년 {mon}월 분기", f"{(mid - 1) // 3 + 1}Q"
 
 
 def load_exchanges() -> dict:

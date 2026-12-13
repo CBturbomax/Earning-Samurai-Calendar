@@ -1,0 +1,345 @@
+{
+ "code": "NEX",
+ "cur": "EUR",
+ "unit": "million",
+ "basis": "매출 = Sales at current metal prices (현재 금속가 기준 순매출, 손익계산서 NET SALES). standard/constant metal price 매출 아님. 영업이익 = Operating margin (회사 손익계산서 'OPERATING MARGIN' 줄, 구조조정비·코어노출효과·기타영업손익 전). 순이익 = Net income attributable to owners of the parent.",
+ "periods": [
+  {
+   "end": "2018-03-31",
+   "months": 3,
+   "rev": 1538,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2018 financial information (AMF FCCNS163704)"
+  },
+  {
+   "end": "2018-06-30",
+   "months": 3,
+   "rev": 1744,
+   "op": null,
+   "ni": null,
+   "src": "H1 2018 3,282 (H1 2019 release comparative) minus Q1"
+  },
+  {
+   "end": "2018-06-30",
+   "months": 6,
+   "rev": 3282,
+   "op": 82,
+   "ni": 40,
+   "src": "H1 2019 press release (H1 2018 comparative)"
+  },
+  {
+   "end": "2018-09-30",
+   "months": 3,
+   "rev": 1613,
+   "op": null,
+   "ni": null,
+   "src": "Q3 2019 financial information, Q3 2018 comparative"
+  },
+  {
+   "end": "2018-12-31",
+   "months": 3,
+   "rev": 1595,
+   "op": null,
+   "ni": null,
+   "src": "FY2018 6,490 (FY2019 accounts) − H1 3,282 − Q3 1,613"
+  },
+  {
+   "end": "2018-12-31",
+   "months": 6,
+   "rev": 3208,
+   "op": 106,
+   "ni": -26,
+   "src": "FY2018 (6,490 / 188 / 14, FY2019 consolidated statements) minus H1 2018"
+  },
+  {
+   "end": "2019-03-31",
+   "months": 3,
+   "rev": 1664,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2020 financial information, Q1 2019 comparative"
+  },
+  {
+   "end": "2019-06-30",
+   "months": 3,
+   "rev": 1768,
+   "op": null,
+   "ni": null,
+   "src": "H1 2019 3,432 minus Q1"
+  },
+  {
+   "end": "2019-06-30",
+   "months": 6,
+   "rev": 3432,
+   "op": 113,
+   "ni": -116,
+   "src": "H1 2019 press release"
+  },
+  {
+   "end": "2019-09-30",
+   "months": 3,
+   "rev": 1674,
+   "op": null,
+   "ni": null,
+   "src": "Q3 2019 financial information"
+  },
+  {
+   "end": "2019-12-31",
+   "months": 3,
+   "rev": 1629,
+   "op": null,
+   "ni": null,
+   "src": "FY2019 6,735 − H1 − Q3"
+  },
+  {
+   "end": "2019-12-31",
+   "months": 6,
+   "rev": 3303,
+   "op": 136,
+   "ni": -6,
+   "src": "FY2019 (6,735 / 249 / -122, FY2020 consolidated accounts) minus H1 2019"
+  },
+  {
+   "end": "2020-03-31",
+   "months": 3,
+   "rev": 1614,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2020 financial information"
+  },
+  {
+   "end": "2020-06-30",
+   "months": 3,
+   "rev": 1339,
+   "op": null,
+   "ni": null,
+   "src": "H1 2020 2,953 (H1 2021 release comparative) minus Q1"
+  },
+  {
+   "end": "2020-06-30",
+   "months": 6,
+   "rev": 2953,
+   "op": 83,
+   "ni": -55,
+   "src": "H1 2021 press release (H1 2020 comparative)"
+  },
+  {
+   "end": "2020-09-30",
+   "months": 3,
+   "rev": 1480,
+   "op": null,
+   "ni": null,
+   "src": "Q3 2020 financial information"
+  },
+  {
+   "end": "2020-12-31",
+   "months": 3,
+   "rev": 1546,
+   "op": null,
+   "ni": null,
+   "src": "FY2020 5,979 − H1 − Q3"
+  },
+  {
+   "end": "2020-12-31",
+   "months": 6,
+   "rev": 3026,
+   "op": 110,
+   "ni": 133,
+   "src": "FY2020 (5,979 / 193 / 78) minus H1 2020"
+  },
+  {
+   "end": "2021-03-31",
+   "months": 3,
+   "rev": 1756,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2022 release, Q1 2021 published"
+  },
+  {
+   "end": "2021-06-30",
+   "months": 3,
+   "rev": 1979,
+   "op": null,
+   "ni": null,
+   "src": "H1 2021 3,735 minus Q1"
+  },
+  {
+   "end": "2021-06-30",
+   "months": 6,
+   "rev": 3735,
+   "op": 145,
+   "ni": 81,
+   "src": "H1 2021 press release"
+  },
+  {
+   "end": "2021-09-30",
+   "months": 3,
+   "rev": 1712,
+   "op": null,
+   "ni": null,
+   "src": "Q3 2022 release, Q3 2021 published (9M 5,448)"
+  },
+  {
+   "end": "2021-12-31",
+   "months": 3,
+   "rev": 1927,
+   "op": null,
+   "ni": null,
+   "src": "H2 2021 3,639 (FY 7,374) minus Q3"
+  },
+  {
+   "end": "2022-03-31",
+   "months": 3,
+   "rev": 2065,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2022 financial information"
+  },
+  {
+   "end": "2022-06-30",
+   "months": 3,
+   "rev": 2277,
+   "op": null,
+   "ni": null,
+   "src": "H1 2022 4,342 (= 9M 6,336 − Q3) minus Q1"
+  },
+  {
+   "end": "2022-09-30",
+   "months": 3,
+   "rev": 1994,
+   "op": null,
+   "ni": null,
+   "src": "Q3 2022 financial information"
+  },
+  {
+   "end": "2022-12-31",
+   "months": 3,
+   "rev": 2033,
+   "op": null,
+   "ni": null,
+   "src": "H2 2022 4,027 minus Q3"
+  },
+  {
+   "end": "2023-03-31",
+   "months": 3,
+   "rev": 2035,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2023 financial information"
+  },
+  {
+   "end": "2023-06-30",
+   "months": 3,
+   "rev": 1974,
+   "op": null,
+   "ni": null,
+   "src": "9M 2023 5,904 − Q1 − Q3 (H1 4,009)"
+  },
+  {
+   "end": "2023-09-30",
+   "months": 3,
+   "rev": 1895,
+   "op": null,
+   "ni": null,
+   "src": "Q3 2023 financial information"
+  },
+  {
+   "end": "2023-12-31",
+   "months": 3,
+   "rev": 1886,
+   "op": null,
+   "ni": null,
+   "src": "FY2023 7,790 − 9M 5,904"
+  },
+  {
+   "end": "2024-03-31",
+   "months": 3,
+   "rev": 1971,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2024 financial information"
+  },
+  {
+   "end": "2024-06-30",
+   "months": 3,
+   "rev": 2253,
+   "op": null,
+   "ni": null,
+   "src": "H1 2024 4,224 minus Q1 (9M 2025 release pro forma: 2,252)"
+  },
+  {
+   "end": "2024-09-30",
+   "months": 3,
+   "rev": 2074,
+   "op": null,
+   "ni": null,
+   "src": "9M 2024 financial information (9M 6,298)"
+  },
+  {
+   "end": "2024-12-31",
+   "months": 3,
+   "rev": 2248,
+   "op": null,
+   "ni": null,
+   "src": "FY2024 as first reported 8,546 − 9M 6,298"
+  },
+  {
+   "end": "2025-03-31",
+   "months": 3,
+   "rev": 1932,
+   "op": null,
+   "ni": null,
+   "src": "FY2025 release appendix '2025 current sales' (IFRS 5 restated)"
+  },
+  {
+   "end": "2025-06-30",
+   "months": 3,
+   "rev": 2045,
+   "op": null,
+   "ni": null,
+   "src": "same (H1 2025 restated 3,977)"
+  },
+  {
+   "end": "2025-09-30",
+   "months": 3,
+   "rev": 1784,
+   "op": null,
+   "ni": null,
+   "src": "same"
+  },
+  {
+   "end": "2025-12-31",
+   "months": 3,
+   "rev": 2049,
+   "op": null,
+   "ni": null,
+   "src": "same (FY 7,810)"
+  },
+  {
+   "end": "2026-03-31",
+   "months": 3,
+   "rev": 2146,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2026 financial information (current sales)"
+  },
+  {
+   "end": "2026-06-30",
+   "months": 3,
+   "rev": 2590,
+   "op": null,
+   "ni": null,
+   "src": "H1 2026 current sales 4,736 minus Q1"
+  },
+  {
+   "end": "2026-09-30",
+   "months": 3,
+   "rev": null,
+   "op": null,
+   "ni": null,
+   "src": "Q3 2026: release found only at standard metal prices (1,698.2) — current-price figure not found"
+  }
+ ],
+ "note": "Q1·Q3 는 회사 분기 발표값, Q2 = H1 − Q1, Q4 = 연간(또는 H2) − 9개월 로 계산. 연간 합 검산: 2018 6,490 / 2019 6,735 / 2020 5,979 / 2021 7,374 / 2022 8,369 / 2023 7,790 / 2024 8,546 / 2025 7,810 일치. 기준 단절: 2025 행은 FY2025 발표의 IFRS 5 재작성값(Industry & Solutions = AmerCable·Lynxeo·Autoelectric 를 중단영업으로 제외) — 2025 처음 발표값(Q1 2,292, H1 4,696, Q3 1,951)보다 작다. 2024 행은 처음 발표값(연간 8,546; 재작성 연간은 6,917 이나 재작성 분기 현재가 매출은 공개표에 없음). 2018 Q2·Q4 는 H1 2018(2019 발표 비교값 3,282)과 원래 Q1 1,538 을 섞어 계산. 3Q26 현재가 매출은 못 찾아 비움(표준가 1,698.2 만 확인). 반기 H2 손익은 연간 − H1 계산값."
+}

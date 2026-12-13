@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-일본·홍콩 시가총액 수집 — 출처: Yahoo Finance quote API
+일본·홍콩·한국 시가총액 수집 — 출처: Yahoo Finance quote API
 
 나스닥은 미국 시총을 같이 주지만 닛케이·HKEXnews 는 안 준다. 시총이 없으면
 규모 필터가 반쪽이 된다 — 하루 800건씩 쏟아지는 캘린더에서 큰 회사만 골라볼 수가 없다.
@@ -13,7 +13,9 @@
 그 통화 종목은 통째로 버린다 — 엔 금액을 달러로 착각해 담으면 시총이 150배로
 부풀어 필터가 거꾸로 동작한다.
 
-결과: data/caps.json   {"jp:7203": 250.5, "hk:00700": 480.2}  (십억 달러)
+한국(12/9)도 받는다 — earnings_kr.json 의 companies(kr_pack.py 가 만든다)를 코스피 `코드.KS`·코스닥 `코드.KQ` 로.
+
+결과: data/caps.json   {"jp:7203": 250.5, "hk:00700": 480.2, "kr:005930": 400.1}  (십억 달러)
 """
 import json
 import re
@@ -144,6 +146,24 @@ def load_codes(market, filename):
     return symbols_for(market, codes)
 
 
+def load_codes_kr():
+    """한국 — earnings_kr.json 의 companies(+ rows). 거래소(mkt)로 접미사를 가른다: KOSPI → .KS, KOSDAQ → .KQ.
+    거래소를 모르는 회사는 건너뛴다(엉뚱한 시장의 시세를 담지 않게)."""
+    p = HERE / "data" / "earnings_kr.json"
+    if not p.exists():
+        print("  earnings_kr.json 없음 — 건너뛴다")
+        return {}
+    d = json.loads(p.read_text(encoding="utf-8"))
+    mkt = {c: (v or {}).get("mkt", "") for c, v in (d.get("companies") or {}).items()}
+    for r in d.get("rows", []):
+        if r.get("code"):
+            mkt.setdefault(r["code"], r.get("market", ""))
+    suf = {"KOSPI": ".KS", "KOSDAQ": ".KQ"}
+    out = {f"{c}{suf[m]}": c for c, m in mkt.items() if m in suf}
+    print(f"  kr: 종목 {len(out):,}개" + (f" (거래소 몰라 건너뜀 {len(mkt) - len(out)})" if len(out) < len(mkt) else ""))
+    return out
+
+
 NASDAQ_SCREENER = ("https://api.nasdaq.com/api/screener/stocks"
                    "?tableonly=true&limit=10000&download=true")
 
@@ -264,6 +284,8 @@ def main():
                     ("jp", "earnings_jp_sched.json"), ("hk", "earnings_hk.json")]:
         for sym, code in load_codes(mkt, fn).items():
             todo[sym] = (mkt, code)
+    for sym, code in load_codes_kr().items():
+        todo[sym] = ("kr", code)
 
     # 월차 전용 종목도 시총이 있어야 **일본 월차 화면을 진짜 시총순**으로
     # 정렬할 수 있다. 실적 캘린더에 아직 안 오른 신규/반기 종목이 월차에는

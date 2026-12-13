@@ -1,0 +1,308 @@
+{
+ "code": "GALD",
+ "cur": "USD",
+ "unit": "million",
+ "seg": {
+  "names": [
+   "Injectable Aesthetics",
+   "Dermatological Skincare",
+   "Therapeutic Dermatology"
+  ],
+  "periods": [
+   {
+    "end": "2023-03-31",
+    "months": 3,
+    "v": {
+     "Injectable Aesthetics": 430,
+     "Dermatological Skincare": 326,
+     "Therapeutic Dermatology": 198
+    },
+    "src": "Q1 2024 trading update (prior year)"
+   },
+   {
+    "end": "2023-06-30",
+    "months": 3,
+    "v": {
+     "Injectable Aesthetics": 584,
+     "Dermatological Skincare": 282,
+     "Therapeutic Dermatology": 183
+    },
+    "src": "derived: H1 2023 (H1 2024 results) - Q1 2023"
+   },
+   {
+    "end": "2023-09-30",
+    "months": 3,
+    "v": {
+     "Injectable Aesthetics": 538,
+     "Dermatological Skincare": 292,
+     "Therapeutic Dermatology": 176
+    },
+    "src": "derived: 9M 2023 (9M 2024 update) - H1 2023"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 3,
+    "v": {
+     "Injectable Aesthetics": 576,
+     "Dermatological Skincare": 312,
+     "Therapeutic Dermatology": 184
+    },
+    "src": "FY 2024 results, Appendix 2 (prior year)"
+   },
+   {
+    "end": "2024-03-31",
+    "months": 3,
+    "v": {
+     "Injectable Aesthetics": 511,
+     "Dermatological Skincare": 351,
+     "Therapeutic Dermatology": 209
+    },
+    "src": "Q1 2024 trading update"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 3,
+    "v": {
+     "Injectable Aesthetics": 628,
+     "Dermatological Skincare": 324,
+     "Therapeutic Dermatology": 179
+    },
+    "src": "H1 2025 results, Appendix 2 (prior year)"
+   },
+   {
+    "end": "2024-09-30",
+    "months": 3,
+    "v": {
+     "Injectable Aesthetics": 559,
+     "Dermatological Skincare": 315,
+     "Therapeutic Dermatology": 183
+    },
+    "src": "9M 2025 trading update, Appendix 2 (prior year)"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 3,
+    "v": {
+     "Injectable Aesthetics": 601,
+     "Dermatological Skincare": 341,
+     "Therapeutic Dermatology": 208
+    },
+    "src": "FY 2025 results, Appendix 2 (prior year)"
+   },
+   {
+    "end": "2025-03-31",
+    "months": 3,
+    "v": {
+     "Injectable Aesthetics": 547,
+     "Dermatological Skincare": 370,
+     "Therapeutic Dermatology": 212
+    },
+    "src": "derived: H1 2025 - Q2 2025"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 3,
+    "v": {
+     "Injectable Aesthetics": 693,
+     "Dermatological Skincare": 349,
+     "Therapeutic Dermatology": 277
+    },
+    "src": "H1 2025 results, Appendix 2"
+   },
+   {
+    "end": "2025-09-30",
+    "months": 3,
+    "v": {
+     "Injectable Aesthetics": 631,
+     "Dermatological Skincare": 344,
+     "Therapeutic Dermatology": 315
+    },
+    "src": "9M 2025 trading update, Appendix 2"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 3,
+    "v": {
+     "Injectable Aesthetics": 701,
+     "Dermatological Skincare": 387,
+     "Therapeutic Dermatology": 381
+    },
+    "src": "FY 2025 results, Appendix 2"
+   },
+   {
+    "end": "2026-03-31",
+    "months": 3,
+    "v": {
+     "Injectable Aesthetics": 647,
+     "Dermatological Skincare": 441,
+     "Therapeutic Dermatology": 384
+    },
+    "src": "derived: H1 2026 - Q2 2026"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 3,
+    "v": {
+     "Injectable Aesthetics": 790,
+     "Dermatological Skincare": 407,
+     "Therapeutic Dermatology": 464
+    },
+    "src": "H1 2026 results, Appendix 2"
+   },
+   {
+    "end": "2026-09-30",
+    "months": 3,
+    "v": {
+     "Injectable Aesthetics": 736,
+     "Dermatological Skincare": 396,
+     "Therapeutic Dermatology": 499
+    },
+    "src": "9M 2026 trading update, Appendix 2"
+   }
+  ]
+ },
+ "geo": {
+  "names": [
+   "International",
+   "U.S."
+  ],
+  "periods": [
+   {
+    "end": "2023-03-31",
+    "months": 3,
+    "v": {
+     "International": 567,
+     "U.S.": 387
+    },
+    "src": "Q1 2024 trading update (prior year)"
+   },
+   {
+    "end": "2023-06-30",
+    "months": 3,
+    "v": {
+     "International": 552,
+     "U.S.": 497
+    },
+    "src": "derived: H1 2023 (H1 2024 results) - Q1 2023"
+   },
+   {
+    "end": "2023-09-30",
+    "months": 3,
+    "v": {
+     "International": 578,
+     "U.S.": 429
+    },
+    "src": "derived: 9M 2023 (9M 2024 update) - H1 2023"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 3,
+    "v": {
+     "International": 574,
+     "U.S.": 498
+    },
+    "src": "FY 2024 results, Appendix 2 (prior year)"
+   },
+   {
+    "end": "2024-03-31",
+    "months": 3,
+    "v": {
+     "International": 660,
+     "U.S.": 411
+    },
+    "src": "Q1 2024 trading update"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 3,
+    "v": {
+     "International": 617,
+     "U.S.": 514
+    },
+    "src": "H1 2025 results, Appendix 2 (prior year)"
+   },
+   {
+    "end": "2024-09-30",
+    "months": 3,
+    "v": {
+     "International": 637,
+     "U.S.": 420
+    },
+    "src": "9M 2025 trading update, Appendix 2 (prior year)"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 3,
+    "v": {
+     "International": 686,
+     "U.S.": 465
+    },
+    "src": "FY 2025 results, Appendix 2 (prior year)"
+   },
+   {
+    "end": "2025-03-31",
+    "months": 3,
+    "v": {
+     "International": 697,
+     "U.S.": 432
+    },
+    "src": "derived: H1 2025 - Q2 2025"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 3,
+    "v": {
+     "International": 712,
+     "U.S.": 607
+    },
+    "src": "H1 2025 results, Appendix 2"
+   },
+   {
+    "end": "2025-09-30",
+    "months": 3,
+    "v": {
+     "International": 748,
+     "U.S.": 542
+    },
+    "src": "9M 2025 trading update, Appendix 2"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 3,
+    "v": {
+     "International": 819,
+     "U.S.": 650
+    },
+    "src": "FY 2025 results, Appendix 2"
+   },
+   {
+    "end": "2026-03-31",
+    "months": 3,
+    "v": {
+     "International": 862,
+     "U.S.": 610
+    },
+    "src": "derived: H1 2026 - Q2 2026"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 3,
+    "v": {
+     "International": 897,
+     "U.S.": 764
+    },
+    "src": "H1 2026 results, Appendix 2"
+   },
+   {
+    "end": "2026-09-30",
+    "months": 3,
+    "v": {
+     "International": 876,
+     "U.S.": 755
+    },
+    "src": "9M 2026 trading update, Appendix 2"
+   }
+  ]
+ },
+ "note": "Galderma press-release appendices (net sales by product category and geography, USD m). Listed Mar 2024; quarterly data from Q1 2023 (prior-year columns). 2018-2022 not available quarterly (pre-IPO). Q2 2023, Q3 2023, Q1 2025, Q1 2026 derived by subtracting from H1/9M cumulatives. Categories and geos sum to group total within ±2 (rounding). Geography is only reported as U.S. vs International."
+}

@@ -1,0 +1,345 @@
+{
+ "code": "ITP",
+ "cur": "EUR",
+ "unit": "million",
+ "basis": "영업이익 = Operating profit (회사 정의). 순이익 = Net income attributable to parent company shareholders (보도자료의 Net income = 지배주주 귀속, 2019 손익계산서로 확인: 50,633k)",
+ "periods": [
+  {
+   "end": "2018-03-31",
+   "months": 3,
+   "rev": 121.6,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2019 sales 보도자료 (Q1 2018 열)"
+  },
+  {
+   "end": "2018-06-30",
+   "months": 3,
+   "rev": 97.1,
+   "op": null,
+   "ni": null,
+   "src": "계산: H1 − 1Q (2019 First Half Report (H1 2018 열))"
+  },
+  {
+   "end": "2018-09-30",
+   "months": 3,
+   "rev": 118.5,
+   "op": null,
+   "ni": null,
+   "src": "계산: 9M − H1 (9M 2019 sales 보도자료 (2018 열))"
+  },
+  {
+   "end": "2018-12-31",
+   "months": 3,
+   "rev": 118.1,
+   "op": null,
+   "ni": null,
+   "src": "계산: 연간 − 9M (2019 results 보도자료 (2018 열))"
+  },
+  {
+   "end": "2018-06-30",
+   "months": 6,
+   "rev": 218.7,
+   "op": 34.8,
+   "ni": 25.2,
+   "src": "2019 First Half Report (H1 2018 열)"
+  },
+  {
+   "end": "2018-12-31",
+   "months": 6,
+   "rev": 236.6,
+   "op": 31.4,
+   "ni": 21.9,
+   "src": "계산: 연간 − H1 (2019 results 보도자료 (2018 열))"
+  },
+  {
+   "end": "2019-03-31",
+   "months": 3,
+   "rev": 126.6,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2019 sales 보도자료"
+  },
+  {
+   "end": "2019-06-30",
+   "months": 3,
+   "rev": 111.8,
+   "op": null,
+   "ni": null,
+   "src": "계산: H1 − 1Q (2019 First Half Report)"
+  },
+  {
+   "end": "2019-09-30",
+   "months": 3,
+   "rev": 129.2,
+   "op": null,
+   "ni": null,
+   "src": "계산: 9M − H1 (9M 2019 sales 보도자료 (3Q 129.2))"
+  },
+  {
+   "end": "2019-12-31",
+   "months": 3,
+   "rev": 116.7,
+   "op": null,
+   "ni": null,
+   "src": "계산: 연간 − 9M (2021 results 보도자료 (2019 열))"
+  },
+  {
+   "end": "2019-06-30",
+   "months": 6,
+   "rev": 238.4,
+   "op": 39.0,
+   "ni": 27.2,
+   "src": "2019 First Half Report"
+  },
+  {
+   "end": "2019-12-31",
+   "months": 6,
+   "rev": 245.9,
+   "op": 34.1,
+   "ni": 23.4,
+   "src": "계산: 연간 − H1 (2021 results 보도자료 (2019 열))"
+  },
+  {
+   "end": "2020-03-31",
+   "months": 3,
+   "rev": 103.5,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2021 sales 보도자료 (Q1 20 열)"
+  },
+  {
+   "end": "2020-06-30",
+   "months": 3,
+   "rev": 35.8,
+   "op": null,
+   "ni": null,
+   "src": "계산: H1 − 1Q (2021 First Half Report (H1 2020 열))"
+  },
+  {
+   "end": "2020-09-30",
+   "months": 3,
+   "rev": 111.0,
+   "op": null,
+   "ni": null,
+   "src": "계산: 9M − H1 (계산: 연간 367.4 − 4Q 117.1 (2020 annual sales 보도자료))"
+  },
+  {
+   "end": "2020-12-31",
+   "months": 3,
+   "rev": 117.1,
+   "op": null,
+   "ni": null,
+   "src": "계산: 연간 − 9M (2020 annual sales 보도자료)"
+  },
+  {
+   "end": "2020-06-30",
+   "months": 6,
+   "rev": 139.3,
+   "op": 10.4,
+   "ni": 8.9,
+   "src": "2021 First Half Report (H1 2020 열)"
+  },
+  {
+   "end": "2020-12-31",
+   "months": 6,
+   "rev": 228.1,
+   "op": 36.5,
+   "ni": 21.8,
+   "src": "계산: 연간 − H1 (2021 results 보도자료 (2020 열))"
+  },
+  {
+   "end": "2021-03-31",
+   "months": 3,
+   "rev": 132.6,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2021 sales 보도자료"
+  },
+  {
+   "end": "2021-06-30",
+   "months": 3,
+   "rev": 133.7,
+   "op": null,
+   "ni": null,
+   "src": "계산: H1 − 1Q (2021 First Half Report)"
+  },
+  {
+   "end": "2021-09-30",
+   "months": 3,
+   "rev": 174.8,
+   "op": null,
+   "ni": null,
+   "src": "계산: 9M − H1 (9M 2021 sales 보도자료 (3Q 174.8))"
+  },
+  {
+   "end": "2021-12-31",
+   "months": 3,
+   "rev": 119.7,
+   "op": null,
+   "ni": null,
+   "src": "계산: 연간 − 9M (2021 annual sales 보도자료 (4Q 119.7))"
+  },
+  {
+   "end": "2021-06-30",
+   "months": 6,
+   "rev": 266.3,
+   "op": 65.6,
+   "ni": 45.5,
+   "src": "2021 First Half Report"
+  },
+  {
+   "end": "2022-03-31",
+   "months": 3,
+   "rev": 162.4,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2024 sales 보도자료 (Q1 2022 열)"
+  },
+  {
+   "end": "2022-06-30",
+   "months": 3,
+   "rev": 156.3,
+   "op": null,
+   "ni": null,
+   "src": "계산: H1 − 1Q (9M 514.0 − 3Q 195.3)"
+  },
+  {
+   "end": "2022-09-30",
+   "months": 3,
+   "rev": 195.3,
+   "op": null,
+   "ni": null,
+   "src": "계산: 9M − H1 (9M 2023 sales 보도자료 (2022 열))"
+  },
+  {
+   "end": "2022-12-31",
+   "months": 3,
+   "rev": 192.6,
+   "op": null,
+   "ni": null,
+   "src": "계산: 연간 − 9M (2023 annual sales 보도자료 (2022 열, 4Q 192.6))"
+  },
+  {
+   "end": "2023-03-31",
+   "months": 3,
+   "rev": 214.6,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2024 sales 보도자료 (Q1 2023 열)"
+  },
+  {
+   "end": "2023-06-30",
+   "months": 3,
+   "rev": 181.5,
+   "op": null,
+   "ni": null,
+   "src": "계산: H1 − 1Q (9M 610.7 − 3Q 214.6)"
+  },
+  {
+   "end": "2023-09-30",
+   "months": 3,
+   "rev": 214.6,
+   "op": null,
+   "ni": null,
+   "src": "계산: 9M − H1 (9M 2023 sales 보도자료)"
+  },
+  {
+   "end": "2023-12-31",
+   "months": 3,
+   "rev": 187.8,
+   "op": null,
+   "ni": null,
+   "src": "계산: 연간 − 9M (2023 annual sales 보도자료 (4Q 187.8))"
+  },
+  {
+   "end": "2024-03-31",
+   "months": 3,
+   "rev": 212.7,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2024 sales 보도자료"
+  },
+  {
+   "end": "2024-06-30",
+   "months": 3,
+   "rev": 209.9,
+   "op": null,
+   "ni": null,
+   "src": "계산: H1 − 1Q (9M 680.2 − 3Q 257.6)"
+  },
+  {
+   "end": "2024-09-30",
+   "months": 3,
+   "rev": 257.6,
+   "op": null,
+   "ni": null,
+   "src": "계산: 9M − H1 (9M 2025 sales 보도자료 (2024 열))"
+  },
+  {
+   "end": "2024-12-31",
+   "months": 3,
+   "rev": 200.3,
+   "op": null,
+   "ni": null,
+   "src": "계산: 연간 − 9M (2025 annual sales 보도자료 (2024 열, 4Q 200.3))"
+  },
+  {
+   "end": "2025-03-31",
+   "months": 3,
+   "rev": 235.5,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2026 sales 보도자료 (Q1 2025 열)"
+  },
+  {
+   "end": "2025-06-30",
+   "months": 3,
+   "rev": 211.4,
+   "op": null,
+   "ni": null,
+   "src": "계산: H1 − 1Q (9M 700.4 − 3Q 253.5)"
+  },
+  {
+   "end": "2025-09-30",
+   "months": 3,
+   "rev": 253.5,
+   "op": null,
+   "ni": null,
+   "src": "계산: 9M − H1 (9M 2025 sales 보도자료)"
+  },
+  {
+   "end": "2025-12-31",
+   "months": 3,
+   "rev": 199.0,
+   "op": null,
+   "ni": null,
+   "src": "계산: 연간 − 9M (2025 annual sales 보도자료 (4Q 199.0))"
+  },
+  {
+   "end": "2026-03-31",
+   "months": 3,
+   "rev": 215.5,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2026 sales 보도자료"
+  },
+  {
+   "end": "2026-06-30",
+   "months": 3,
+   "rev": 198.8,
+   "op": null,
+   "ni": null,
+   "src": "계산: H1 − 1Q (9M 679.8 − 3Q 265.5)"
+  },
+  {
+   "end": "2026-09-30",
+   "months": 3,
+   "rev": 265.5,
+   "op": null,
+   "ni": null,
+   "src": "계산: 9M − H1 (Q3 2026 sales 보도자료(2026-10-21) — 9M 679.8 은 보도 인용(ideal-investisseur·Quartr), 원문 PDF 미확인)"
+  }
+ ],
+ "note": "출처: Interparfums SA 보도자료·반기보고서(AMF 사본 echanges.dila.gouv.fr). 2Q = H1−1Q, 3Q = 9M−H1, 4Q = 연간−9M; 계산한 3Q·4Q 는 보도자료 값과 모두 일치(예 2019 3Q 129.2 / 4Q 116.7, 2024 3Q 257.6 / 4Q 200.3). 2020 9M 은 보도자료 9M 대신 연간−4Q 로 얻음. 2026 9M(679.8)·3Q(265.5)는 회사 발표를 인용한 기사·Euronext 공시 제목(3Q 265.5)에서 확인, 회사 PDF 원문은 못 열었음 — H1 2026 = 414.3 은 회사 H1 매출 발표 헤드라인 414 M€ 와 일치. H2 손익 = 연간 − H1."
+}

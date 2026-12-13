@@ -1,0 +1,51 @@
+# 일본 사업부 연간·분기 이력 — edinetdb.jp 무료 API(하루 100건, 키 EDINETDB_KEY). scrape_seg_jp_edinetdb.py.
+# **이 워크플로가 data/segments_jp_hist.json 의 주인이다** — 다른 워크플로는 읽기만 한다.
+# 연간 부문(有報)은 결산 분기를 '연간 − 앞 세 분기'로 되살리는 밑절미다(build.py jp_q4_from_annual · seg_quarters).
+# (12/11) 이 수집기를 돌리는 워크플로가 없어 10월 뒤로 멈춰 있었다 — 연간을 한 번도 못 받은 회사가 1,800곳 남짓.
+# 키가 없으면 수집기가 "오늘은 쉰다"고 적고 끝난다(실패가 아니다).
+name: 일본 사업부 이력 (EDINET DB)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 21 * * *'      # 하루 한 번 — 무료 한도가 하루 100건이다
+  push:
+    branches: [main]
+    paths:
+      - 'scrape_seg_jp_edinetdb.py'
+      - '.github/workflows/segments_edinet.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: segedinet-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  edinet:
+    runs-on: ubuntu-latest
+    if: github.ref_name == 'main'
+    timeout-minutes: 20
+    env:
+      EDINETDB_KEY: ${{ secrets.EDINETDB_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: 최신 main 으로 맞춘다
+        run: |
+          git fetch --depth=1 origin main
+          git reset --hard FETCH_HEAD
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 🗾 EDINET DB 사업부 받기
+        continue-on-error: true
+        timeout-minutes: 15
+        run: |
+          set -o pipefail
+          python scrape_seg_jp_edinetdb.py | tee edinet.log
+          { echo '### 일본 사업부 이력 (EDINET DB)'; echo '```'; tail -20 edinet.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: 저장소에 반영
+        run: |
+          rm -f edinet.log
+          bash .github/scripts/save_owned.sh "일본 사업부 이력(EDINET DB) $(date -u +%F' '%H:%M) [skip ci]" data/segments_jp_hist.json

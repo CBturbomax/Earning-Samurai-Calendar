@@ -18,6 +18,8 @@ import os
 import re
 import shutil
 import subprocess
+
+import ai_seg
 import sys
 import tempfile
 import time
@@ -245,7 +247,7 @@ def ask_agent(prompt, cwd):
            "--strict-mcp-config", "--disable-slash-commands"]
     if os.environ.get("AI_MODEL"):
         cmd += ["--model", os.environ["AI_MODEL"]]
-    r = subprocess.run(cmd, input=prompt, cwd=str(cwd), capture_output=True, text=True, timeout=int(os.environ.get("AGENT_TIMEOUT", "1500")))
+    r = ai_seg.run_guarded(cmd, input=prompt, cwd=str(cwd), timeout=int(os.environ.get("AGENT_TIMEOUT", "1500")))
     try:
         j = json.loads(r.stdout)
     except ValueError:
@@ -307,7 +309,7 @@ def ask_web(prompt, cwd):
            "--strict-mcp-config", "--disable-slash-commands"]
     if os.environ.get("AI_MODEL"):
         cmd += ["--model", os.environ["AI_MODEL"]]
-    r = subprocess.run(cmd, input=prompt, cwd=str(cwd), capture_output=True, text=True, timeout=int(os.environ.get("AGENT_TIMEOUT", "1800")))
+    r = ai_seg.run_guarded(cmd, input=prompt, cwd=str(cwd), timeout=int(os.environ.get("AGENT_TIMEOUT", "1800")))
     try:
         j = json.loads(r.stdout)
     except ValueError:

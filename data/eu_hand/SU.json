@@ -1,0 +1,345 @@
+{
+ "code": "SU",
+ "cur": "EUR",
+ "unit": "million",
+ "basis": "영업이익 = Adjusted EBITA (회사 정의: 구조조정비·기타영업손익·인수무형자산상각 전). 순이익 = Profit attributable to owners of the parent. 반기 행만 손익, 분기 행은 매출만.",
+ "periods": [
+  {
+   "end": "2018-03-31",
+   "months": 3,
+   "rev": 5800,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2018 revenue release (AMF FCECO046635)"
+  },
+  {
+   "end": "2018-06-30",
+   "months": 3,
+   "rev": 6517,
+   "op": null,
+   "ni": null,
+   "src": "H1 2018 12,317 (H1 2019 report comparative) minus Q1"
+  },
+  {
+   "end": "2018-06-30",
+   "months": 6,
+   "rev": 12317,
+   "op": 1769,
+   "ni": 1020,
+   "src": "H1 2019 half-year financial report (H1 2018 comparative, as restated)"
+  },
+  {
+   "end": "2018-09-30",
+   "months": 3,
+   "rev": 6377,
+   "op": null,
+   "ni": null,
+   "src": "FY2018 25,720 − H1 12,317 − Q4 7,026"
+  },
+  {
+   "end": "2018-12-31",
+   "months": 3,
+   "rev": 7026,
+   "op": null,
+   "ni": null,
+   "src": "FY2018 results release (Q4 2018)"
+  },
+  {
+   "end": "2018-12-31",
+   "months": 6,
+   "rev": 13403,
+   "op": 2105,
+   "ni": 1314,
+   "src": "FY2018 (FY2019 report comparative: 25,720 / 3,874 / 2,334) minus H1 2018"
+  },
+  {
+   "end": "2019-03-31",
+   "months": 3,
+   "rev": 6307,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2019 revenue release"
+  },
+  {
+   "end": "2019-06-30",
+   "months": 3,
+   "rev": 6895,
+   "op": null,
+   "ni": null,
+   "src": "H1 2019 release (Q2 2019); H1 13,202 − Q1"
+  },
+  {
+   "end": "2019-06-30",
+   "months": 6,
+   "rev": 13202,
+   "op": 1960,
+   "ni": 993,
+   "src": "H1 2019 half-year financial report"
+  },
+  {
+   "end": "2019-09-30",
+   "months": 3,
+   "rev": 6646,
+   "op": null,
+   "ni": null,
+   "src": "Q3 2019 revenue release (AMF FCECO052835)"
+  },
+  {
+   "end": "2019-12-31",
+   "months": 3,
+   "rev": 7310,
+   "op": null,
+   "ni": null,
+   "src": "FY2019 release (Q4 2019); = FY 27,158 − 9M 19,848"
+  },
+  {
+   "end": "2019-12-31",
+   "months": 6,
+   "rev": 13956,
+   "op": 2278,
+   "ni": 1420,
+   "src": "FY2019 full-year report (27,158 / 4,238 / 2,413) minus H1 2019"
+  },
+  {
+   "end": "2020-03-31",
+   "months": 3,
+   "rev": 5830,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2020 revenue release"
+  },
+  {
+   "end": "2020-06-30",
+   "months": 3,
+   "rev": 5745,
+   "op": null,
+   "ni": null,
+   "src": "H1 2020 11,575 (H1 2021 report comparative) minus Q1"
+  },
+  {
+   "end": "2020-06-30",
+   "months": 6,
+   "rev": 11575,
+   "op": 1576,
+   "ni": 775,
+   "src": "H1 2021 half-year financial report (H1 2020 comparative)"
+  },
+  {
+   "end": "2020-09-30",
+   "months": 3,
+   "rev": 6458,
+   "op": null,
+   "ni": null,
+   "src": "Q3 2020 revenue release"
+  },
+  {
+   "end": "2020-12-31",
+   "months": 3,
+   "rev": 7126,
+   "op": null,
+   "ni": null,
+   "src": "FY2020 25,159 − H1 11,575 − Q3"
+  },
+  {
+   "end": "2020-12-31",
+   "months": 6,
+   "rev": 13584,
+   "op": 2350,
+   "ni": 1351,
+   "src": "FY2020 full-year report (25,159 / 3,926 / 2,126) minus H1 2020"
+  },
+  {
+   "end": "2021-03-31",
+   "months": 3,
+   "rev": 6526,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2021 revenue release"
+  },
+  {
+   "end": "2021-06-30",
+   "months": 3,
+   "rev": 7248,
+   "op": null,
+   "ni": null,
+   "src": "H1 2021 13,774 minus Q1"
+  },
+  {
+   "end": "2021-06-30",
+   "months": 6,
+   "rev": 13774,
+   "op": 2362,
+   "ni": 1556,
+   "src": "H1 2021 half-year financial report"
+  },
+  {
+   "end": "2021-09-30",
+   "months": 3,
+   "rev": 7221,
+   "op": null,
+   "ni": null,
+   "src": "Q3 2021 revenue release"
+  },
+  {
+   "end": "2021-12-31",
+   "months": 3,
+   "rev": 7910,
+   "op": null,
+   "ni": null,
+   "src": "H2 2021 15,131 (FY 28,905 − H1) minus Q3"
+  },
+  {
+   "end": "2022-03-31",
+   "months": 3,
+   "rev": 7566,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2022 revenue release"
+  },
+  {
+   "end": "2022-06-30",
+   "months": 3,
+   "rev": 8511,
+   "op": null,
+   "ni": null,
+   "src": "H1 2022 16,077 minus Q1"
+  },
+  {
+   "end": "2022-09-30",
+   "months": 3,
+   "rev": 8779,
+   "op": null,
+   "ni": null,
+   "src": "Q3 2022 revenue release"
+  },
+  {
+   "end": "2022-12-31",
+   "months": 3,
+   "rev": 9320,
+   "op": null,
+   "ni": null,
+   "src": "H2 2022 18,099 minus Q3"
+  },
+  {
+   "end": "2023-03-31",
+   "months": 3,
+   "rev": 8493,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2023 revenue release"
+  },
+  {
+   "end": "2023-06-30",
+   "months": 3,
+   "rev": 9140,
+   "op": null,
+   "ni": null,
+   "src": "H1 2023 17,633 minus Q1"
+  },
+  {
+   "end": "2023-09-30",
+   "months": 3,
+   "rev": 8789,
+   "op": null,
+   "ni": null,
+   "src": "Q3 2023 revenue release"
+  },
+  {
+   "end": "2023-12-31",
+   "months": 3,
+   "rev": 9480,
+   "op": null,
+   "ni": null,
+   "src": "H2 2023 18,269 minus Q3"
+  },
+  {
+   "end": "2024-03-31",
+   "months": 3,
+   "rev": 8606,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2024 revenue release"
+  },
+  {
+   "end": "2024-06-30",
+   "months": 3,
+   "rev": 9567,
+   "op": null,
+   "ni": null,
+   "src": "H1 2024 18,173 minus Q1 (= EM 7,793 + IA 1,774)"
+  },
+  {
+   "end": "2024-09-30",
+   "months": 3,
+   "rev": 9311,
+   "op": null,
+   "ni": null,
+   "src": "Q3 2024 revenue release"
+  },
+  {
+   "end": "2024-12-31",
+   "months": 3,
+   "rev": 10669,
+   "op": null,
+   "ni": null,
+   "src": "H2 2024 19,980 minus Q3 (= EM 8,827 + IA 1,842)"
+  },
+  {
+   "end": "2025-03-31",
+   "months": 3,
+   "rev": 9325,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2025 (EM 7,570 + IA 1,755)"
+  },
+  {
+   "end": "2025-06-30",
+   "months": 3,
+   "rev": 10011,
+   "op": null,
+   "ni": null,
+   "src": "H1 2025 19,336 minus Q1 (= EM 8,322 + IA 1,689)"
+  },
+  {
+   "end": "2025-09-30",
+   "months": 3,
+   "rev": 9721,
+   "op": null,
+   "ni": null,
+   "src": "Q3 2025 revenue release"
+  },
+  {
+   "end": "2025-12-31",
+   "months": 3,
+   "rev": 11095,
+   "op": null,
+   "ni": null,
+   "src": "H2 2025 20,816 minus Q3 (= EM 9,199 + IA 1,896)"
+  },
+  {
+   "end": "2026-03-31",
+   "months": 3,
+   "rev": 9767,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2026 revenue release (AMF FCECO081812)"
+  },
+  {
+   "end": "2026-06-30",
+   "months": 3,
+   "rev": 11459,
+   "op": null,
+   "ni": null,
+   "src": "H1 2026 21,226 minus Q1 (= EM 9,594 + IA 1,865)"
+  },
+  {
+   "end": "2026-09-30",
+   "months": 3,
+   "rev": 11460,
+   "op": null,
+   "ni": null,
+   "src": "Q3 2026 revenue release (EM 9,615 + IA 1,845)"
+  }
+ ],
+ "note": "분기 매출: Q1·Q3 는 회사 분기 매출 발표값, Q2 = H1 − Q1, Q4 = H2(또는 연간 − H1) − Q3 로 계산. 2018 Q2·Q3 는 H1 2018(재작성 12,317)·연간 25,720·Q4 7,026 으로 계산(Q3 2019 보고 성장률 +4.2% 역산 6,378 과 일치). 2022~2026 H1·H2 합계는 stockanalysis 반기값(회사 발표와 일치), 2024~2026 일부는 사업부(EM+IA) 합과 교차 확인. 검산: 연간 합 2018 25,720 / 2019 27,158 / 2020 25,159 / 2021 28,905 일치. 반기 손익 H2 는 연간 − H1 계산값. 2026-02 회사가 2023~2025 매출을 부문 재분류(recast)했으나 그룹 합계는 바뀌지 않은 것으로 봄 — 그룹 합계가 바뀌었다면 2023~2025 Q2·Q4 가 약간 다를 수 있음."
+}

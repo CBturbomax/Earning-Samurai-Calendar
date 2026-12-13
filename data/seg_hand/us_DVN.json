@@ -1,0 +1,194 @@
+{
+ "key": "us:DVN",
+ "cur": "USD",
+ "unit": "million",
+ "seg": {
+  "names": [
+   "원유·가스·NGL 판매",
+   "마케팅·미드스트림 매출"
+  ],
+  "periods": [
+   {
+    "end": "2021-12-31",
+    "months": 3,
+    "v": {
+     "원유·가스·NGL 판매": 2985,
+     "마케팅·미드스트림 매출": 1266
+    },
+    "src": "10-K 2021 연간 − 10-Q 3Q21 9개월 누계 · XBRL RevenueFromContractWithCustomer 제품 축"
+   },
+   {
+    "end": "2022-03-31",
+    "months": 3,
+    "v": {
+     "원유·가스·NGL 판매": 3175,
+     "마케팅·미드스트림 매출": 1320
+    },
+    "src": "10-Q 1Q22 · XBRL RevenueFromContractWithCustomer 제품 축"
+   },
+   {
+    "end": "2022-06-30",
+    "months": 3,
+    "v": {
+     "원유·가스·NGL 판매": 4100,
+     "마케팅·미드스트림 매출": 1696
+    },
+    "src": "10-Q 2Q22 · XBRL RevenueFromContractWithCustomer 제품 축"
+   },
+   {
+    "end": "2022-09-30",
+    "months": 3,
+    "v": {
+     "원유·가스·NGL 판매": 3668,
+     "마케팅·미드스트림 매출": 1516
+    },
+    "src": "10-Q 3Q22 · XBRL RevenueFromContractWithCustomer 제품 축"
+   },
+   {
+    "end": "2022-12-31",
+    "months": 3,
+    "v": {
+     "원유·가스·NGL 판매": 3139,
+     "마케팅·미드스트림 매출": 1213
+    },
+    "src": "10-K 2022 연간 − 10-Q 3Q22 9개월 누계 · XBRL RevenueFromContractWithCustomer 제품 축"
+   },
+   {
+    "end": "2023-03-31",
+    "months": 3,
+    "v": {
+     "원유·가스·NGL 판매": 2679,
+     "마케팅·미드스트림 매출": 1080
+    },
+    "src": "10-Q 1Q23 · XBRL RevenueFromContractWithCustomer 제품 축"
+   },
+   {
+    "end": "2023-06-30",
+    "months": 3,
+    "v": {
+     "원유·가스·NGL 판매": 2493,
+     "마케팅·미드스트림 매출": 1037
+    },
+    "src": "10-Q 2Q23 · XBRL RevenueFromContractWithCustomer 제품 축"
+   },
+   {
+    "end": "2023-09-30",
+    "months": 3,
+    "v": {
+     "원유·가스·NGL 판매": 2882,
+     "마케팅·미드스트림 매출": 1148
+    },
+    "src": "10-Q 3Q23 · XBRL RevenueFromContractWithCustomer 제품 축"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 3,
+    "v": {
+     "원유·가스·NGL 판매": 2737,
+     "마케팅·미드스트림 매출": 1084
+    },
+    "src": "10-K 2023 − 9M · XBRL RevenueFromContractWithCustomer 제품 축"
+   },
+   {
+    "end": "2024-03-31",
+    "months": 3,
+    "v": {
+     "원유·가스·NGL 판매": 2629,
+     "마케팅·미드스트림 매출": 1112
+    },
+    "src": "10-Q 1Q24 · XBRL RevenueFromContractWithCustomer 제품 축"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 3,
+    "v": {
+     "원유·가스·NGL 판매": 2796,
+     "마케팅·미드스트림 매출": 1098
+    },
+    "src": "10-Q 2Q24 · XBRL RevenueFromContractWithCustomer 제품 축"
+   },
+   {
+    "end": "2024-09-30",
+    "months": 3,
+    "v": {
+     "원유·가스·NGL 판매": 2665,
+     "마케팅·미드스트림 매출": 1132
+    },
+    "src": "10-Q 3Q24 · XBRL RevenueFromContractWithCustomer 제품 축"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 3,
+    "v": {
+     "원유·가스·NGL 판매": 3086,
+     "마케팅·미드스트림 매출": 1401
+    },
+    "src": "10-K 2024 − 9M · XBRL RevenueFromContractWithCustomer 제품 축"
+   },
+   {
+    "end": "2025-03-31",
+    "months": 3,
+    "v": {
+     "원유·가스·NGL 판매": 3126,
+     "마케팅·미드스트림 매출": 1424
+    },
+    "src": "10-Q 1Q25 · XBRL RevenueFromContractWithCustomer 제품 축"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 3,
+    "v": {
+     "원유·가스·NGL 판매": 2710,
+     "마케팅·미드스트림 매출": 1338
+    },
+    "src": "10-Q 2Q25 · XBRL RevenueFromContractWithCustomer 제품 축"
+   },
+   {
+    "end": "2025-09-30",
+    "months": 3,
+    "v": {
+     "원유·가스·NGL 판매": 2809,
+     "마케팅·미드스트림 매출": 1442
+    },
+    "src": "10-Q 3Q25 · XBRL RevenueFromContractWithCustomer 제품 축"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 3,
+    "v": {
+     "원유·가스·NGL 판매": 2578,
+     "마케팅·미드스트림 매출": 1359
+    },
+    "src": "10-K 2025 − 9M · XBRL RevenueFromContractWithCustomer 제품 축"
+   },
+   {
+    "end": "2026-03-31",
+    "months": 3,
+    "v": {
+     "원유·가스·NGL 판매": 2977,
+     "마케팅·미드스트림 매출": 1531
+    },
+    "src": "10-Q 1Q26 · XBRL RevenueFromContractWithCustomer 제품 축"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 3,
+    "v": {
+     "원유·가스·NGL 판매": 5106,
+     "마케팅·미드스트림 매출": 1897
+    },
+    "src": "10-Q 2Q26 · XBRL RevenueFromContractWithCustomer 제품 축"
+   },
+   {
+    "end": "2026-09-30",
+    "months": 3,
+    "v": {
+     "원유·가스·NGL 판매": 5939,
+     "마케팅·미드스트림 매출": 1835
+    },
+    "src": "10-Q 3Q26 (Coterra 합병 반영) · XBRL RevenueFromContractWithCustomer 제품 축"
+   }
+  ]
+ },
+ "note": "고객과의 계약 매출(원유·가스·NGL 판매 + 마케팅·미드스트림). 총매출(Revenues)에는 파생상품 손익이 더해져 있어 합이 총매출과 몇 % 어긋난다."
+}

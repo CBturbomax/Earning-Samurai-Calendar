@@ -1,0 +1,245 @@
+{
+ "code": "ITP",
+ "cur": "EUR",
+ "unit": "million",
+ "geo": {
+  "names": [
+   "Africa",
+   "Asia",
+   "Eastern Europe",
+   "France",
+   "Middle East",
+   "North America",
+   "South America",
+   "Western Europe"
+  ],
+  "periods": [
+   {
+    "end": "2023-03-31",
+    "months": 3,
+    "v": {
+     "Africa": 1.3,
+     "Asia": 32.9,
+     "Eastern Europe": 18.0,
+     "France": 10.8,
+     "Middle East": 15.1,
+     "North America": 76.9,
+     "South America": 20.6,
+     "Western Europe": 39.0
+    },
+    "src": "Q1 2024 release co250424 + Q3 2024 co221024 + FY2024 co230125 (interparfums-finance.fr)"
+   },
+   {
+    "end": "2023-06-30",
+    "months": 3,
+    "v": {
+     "Africa": 2.0,
+     "Asia": 31.7,
+     "Eastern Europe": 15.5,
+     "France": 10.4,
+     "Middle East": 14.3,
+     "North America": 63.1,
+     "South America": 15.0,
+     "Western Europe": 29.5
+    },
+    "src": "Q1 2024 release co250424 + Q3 2024 co221024 + FY2024 co230125 (interparfums-finance.fr) (Q2 = 9M - Q1 - Q3)"
+   },
+   {
+    "end": "2023-09-30",
+    "months": 3,
+    "v": {
+     "Africa": 0.8,
+     "Asia": 25.2,
+     "Eastern Europe": 18.5,
+     "France": 10.8,
+     "Middle East": 10.5,
+     "North America": 96.8,
+     "South America": 16.1,
+     "Western Europe": 35.9
+    },
+    "src": "Q1 2024 release co250424 + Q3 2024 co221024 + FY2024 co230125 (interparfums-finance.fr)"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 3,
+    "v": {
+     "Africa": 0.7,
+     "Asia": 26.3,
+     "Eastern Europe": 18.3,
+     "France": 11.2,
+     "Middle East": 10.8,
+     "North America": 86.0,
+     "South America": 14.5,
+     "Western Europe": 20.0
+    },
+    "src": "Q1 2024 release co250424 + Q3 2024 co221024 + FY2024 co230125 (interparfums-finance.fr)"
+   },
+   {
+    "end": "2024-03-31",
+    "months": 3,
+    "v": {
+     "Africa": 1.3,
+     "Asia": 37.0,
+     "Eastern Europe": 13.6,
+     "France": 13.6,
+     "Middle East": 14.6,
+     "North America": 66.9,
+     "South America": 26.3,
+     "Western Europe": 39.4
+    },
+    "src": "Q1 2025 co240425 + Q3 2024 co221024 + FY2025 release (webdisclosure C2512an)"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 3,
+    "v": {
+     "Africa": 1.6,
+     "Asia": 33.0,
+     "Eastern Europe": 17.1,
+     "France": 14.9,
+     "Middle East": 14.0,
+     "North America": 75.7,
+     "South America": 16.3,
+     "Western Europe": 37.3
+    },
+    "src": "Q1 2025 co240425 + Q3 2024 co221024 + FY2025 release (webdisclosure C2512an) (Q2 = 9M - Q1 - Q3)"
+   },
+   {
+    "end": "2024-09-30",
+    "months": 3,
+    "v": {
+     "Africa": 1.7,
+     "Asia": 29.9,
+     "Eastern Europe": 23.9,
+     "France": 12.5,
+     "Middle East": 15.4,
+     "North America": 105.2,
+     "South America": 18.1,
+     "Western Europe": 50.9
+    },
+    "src": "Q1 2025 co240425 + Q3 2024 co221024 + FY2025 release (webdisclosure C2512an)"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 3,
+    "v": {
+     "Africa": 1.4,
+     "Asia": 25.3,
+     "Eastern Europe": 21.5,
+     "France": 14.4,
+     "Middle East": 11.2,
+     "North America": 84.4,
+     "South America": 14.2,
+     "Western Europe": 27.8
+    },
+    "src": "Q1 2025 co240425 + Q3 2024 co221024 + FY2025 release (webdisclosure C2512an)"
+   },
+   {
+    "end": "2025-03-31",
+    "months": 3,
+    "v": {
+     "Africa": 1.6,
+     "Asia": 36.0,
+     "Eastern Europe": 21.4,
+     "France": 13.5,
+     "Middle East": 10.8,
+     "North America": 85.3,
+     "South America": 22.0,
+     "Western Europe": 44.9
+    },
+    "src": "Q1 2025 co240425 + Q3 2025 AMF FCECO079971 + FY2025 release"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 3,
+    "v": {
+     "Africa": 1.6,
+     "Asia": 26.6,
+     "Eastern Europe": 13.9,
+     "France": 13.8,
+     "Middle East": 14.1,
+     "North America": 78.6,
+     "South America": 23.1,
+     "Western Europe": 39.8
+    },
+    "src": "Q1 2025 co240425 + Q3 2025 AMF FCECO079971 + FY2025 release (Q2 = 9M - Q1 - Q3)"
+   },
+   {
+    "end": "2025-09-30",
+    "months": 3,
+    "v": {
+     "Africa": 1.7,
+     "Asia": 26.8,
+     "Eastern Europe": 21.7,
+     "France": 15.3,
+     "Middle East": 12.9,
+     "North America": 107.2,
+     "South America": 21.3,
+     "Western Europe": 46.5
+    },
+    "src": "Q1 2025 co240425 + Q3 2025 AMF FCECO079971 + FY2025 release"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 3,
+    "v": {
+     "Africa": 1.9,
+     "Asia": 25.6,
+     "Eastern Europe": 22.1,
+     "France": 15.3,
+     "Middle East": 14.4,
+     "North America": 75.9,
+     "South America": 12.3,
+     "Western Europe": 31.4
+    },
+    "src": "Q1 2025 co240425 + Q3 2025 AMF FCECO079971 + FY2025 release"
+   },
+   {
+    "end": "2026-03-31",
+    "months": 3,
+    "v": {
+     "Africa": 1.9,
+     "Asia": 28.7,
+     "Eastern Europe": 15.6,
+     "France": 14.2,
+     "Middle East": 6.5,
+     "North America": 84.9,
+     "South America": 27.0,
+     "Western Europe": 36.6
+    },
+    "src": "Q1 2026 AMF FCECO081678 + Q3 2026 release (webdisclosure)"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 3,
+    "v": {
+     "Africa": 1.5,
+     "Asia": 32.9,
+     "Eastern Europe": 12.4,
+     "France": 13.0,
+     "Middle East": 10.4,
+     "North America": 75.7,
+     "South America": 19.5,
+     "Western Europe": 33.5
+    },
+    "src": "Q1 2026 AMF FCECO081678 + Q3 2026 release (webdisclosure) (Q2 = 9M - Q1 - Q3)"
+   },
+   {
+    "end": "2026-09-30",
+    "months": 3,
+    "v": {
+     "Africa": 1.9,
+     "Asia": 35.3,
+     "Eastern Europe": 15.1,
+     "France": 15.1,
+     "Middle East": 8.7,
+     "North America": 115.5,
+     "South America": 24.4,
+     "Western Europe": 49.5
+    },
+    "src": "Q1 2026 AMF FCECO081678 + Q3 2026 release (webdisclosure)"
+   }
+  ]
+ },
+ "note": "Interparfums SA (Paris). Single business (prestige fragrances) -> geo only. Regions per company quarterly releases; Q2 derived as 9M - Q1 - Q3; Q4 as reported. Q4 2024 from FY2025 release comparatives (FY2024 release showed ME 11.2/NA 84.5, rounding). 2018-2022 not filled (older releases not retrieved). Not Interparfums Inc (IPAR, USD)."
+}

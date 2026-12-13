@@ -1,0 +1,145 @@
+{
+ "code": "GALD",
+ "cur": "USD",
+ "unit": "million",
+ "basis": "매출 = Net sales (회사 표기; IFRS 매출의 other revenue 는 빠짐 — stockanalysis 반기 매출은 other revenue 포함이라 반기당 10~35 더 크다). 영업이익·순이익은 이 파일에서 새로 채운 것 없음(상장 전 반기 손익 미공개).",
+ "periods": [
+  {
+   "end": "2022-06-30",
+   "months": 6,
+   "rev": 1914,
+   "op": null,
+   "ni": null,
+   "src": "H1 2022 results 보도자료(2022-08-25, 상장 전) — 순매출만 공개, 영업이익·순이익 미공개"
+  },
+  {
+   "end": "2022-12-31",
+   "months": 6,
+   "rev": 1846,
+   "op": null,
+   "ni": null,
+   "src": "계산: FY2022 3,760 (FY 2022 보도자료 2023-03-13) − H1 2022 1,914 — 손익 미공개"
+  },
+  {
+   "end": "2023-03-31",
+   "months": 3,
+   "rev": 954,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2024 net sales 보도자료 (Q1 2023 열)"
+  },
+  {
+   "end": "2023-06-30",
+   "months": 3,
+   "rev": 1049,
+   "op": null,
+   "ni": null,
+   "src": "계산: H1 2023 2,003 (H1 2024 results 부록) − 1Q 954"
+  },
+  {
+   "end": "2023-09-30",
+   "months": 3,
+   "rev": 1006,
+   "op": null,
+   "ni": null,
+   "src": "계산: 9M 2023 3,009 (9M 2024 보도자료 부록) − H1 2023 2,003"
+  },
+  {
+   "end": "2023-12-31",
+   "months": 3,
+   "rev": 1072,
+   "op": null,
+   "ni": null,
+   "src": "FY 2024 results 부록 2 (Q4 2023 열)"
+  },
+  {
+   "end": "2024-03-31",
+   "months": 3,
+   "rev": 1071,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2024 net sales 보도자료"
+  },
+  {
+   "end": "2024-06-30",
+   "months": 3,
+   "rev": 1131,
+   "op": null,
+   "ni": null,
+   "src": "계산: H1 2024 2,202 (H1 2024 results 부록) − 1Q 1,071"
+  },
+  {
+   "end": "2024-09-30",
+   "months": 3,
+   "rev": 1057,
+   "op": null,
+   "ni": null,
+   "src": "계산: 9M 2024 3,259 (9M 2024 보도자료) − H1 2,202"
+  },
+  {
+   "end": "2024-12-31",
+   "months": 3,
+   "rev": 1151,
+   "op": null,
+   "ni": null,
+   "src": "FY 2024 results 부록 2 (Q4 2024)"
+  },
+  {
+   "end": "2025-03-31",
+   "months": 3,
+   "rev": 1129,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2026 net sales 보도자료 부록 1 (Q1 2025 열)"
+  },
+  {
+   "end": "2025-06-30",
+   "months": 3,
+   "rev": 1320,
+   "op": null,
+   "ni": null,
+   "src": "H1 2026 results 부록 2 (Q2 2025 열)"
+  },
+  {
+   "end": "2025-09-30",
+   "months": 3,
+   "rev": 1289,
+   "op": null,
+   "ni": null,
+   "src": "9M 2026 보도자료 부록 2 (Q3 2025 열)"
+  },
+  {
+   "end": "2025-12-31",
+   "months": 3,
+   "rev": 1469,
+   "op": null,
+   "ni": null,
+   "src": "FY 2025 results 부록 2 (Q4 2025)"
+  },
+  {
+   "end": "2026-03-31",
+   "months": 3,
+   "rev": 1473,
+   "op": null,
+   "ni": null,
+   "src": "Q1 2026 net sales 보도자료"
+  },
+  {
+   "end": "2026-06-30",
+   "months": 3,
+   "rev": 1661,
+   "op": null,
+   "ni": null,
+   "src": "H1 2026 results 부록 2 (Q2 2026)"
+  },
+  {
+   "end": "2026-09-30",
+   "months": 3,
+   "rev": 1632,
+   "op": null,
+   "ni": null,
+   "src": "9M 2026 보도자료 부록 2 (Q3 2026)"
+  }
+ ],
+ "note": "분기 순매출 2023 1Q~2026 3Q 전부 회사 보도자료(investors.galderma.com·Business Wire 사본). 2023 이전 분기 매출은 공개되지 않음(상장 전 회사는 반기·연간 순매출만 보도자료로 냄). 반기: H1 2022 순매출 1,914 와 H2 2022(=FY 3,760 − H1) 만 채움; 2022 이하 반기 영업이익·순이익은 공개 자료 없음(상장설명서는 연간 IFRS 만). FY2021 순매출 3,417(Annual Review 2021)은 있으나 H1 2021 이 없어 반기로 못 나눔 — 비움. 검산: 2023 분기합 4,081 vs 연간 4,082(반올림), 2024 4,410=4,410, 2025 5,207=5,207. 2023 H1 은 최초 발표 \"2 B USD\"(2,000)에서 H1 2024 부록의 2,003 으로 바뀜 — 나중 값 사용. FY2023 은 FY2024 부록의 4,082 사용."
+}

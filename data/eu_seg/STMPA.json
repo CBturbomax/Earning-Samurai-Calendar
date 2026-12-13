@@ -1,0 +1,781 @@
+{
+ "code": "STMPA",
+ "cur": "USD",
+ "unit": "million",
+ "seg": {
+  "names": [
+   "AM&S",
+   "P&D",
+   "EMP",
+   "RF&OC",
+   "MCU",
+   "D&RF",
+   "ADG",
+   "AMS",
+   "MDG",
+   "Others"
+  ],
+  "periods": [
+   {
+    "end": "2018-03-31",
+    "months": 3,
+    "v": {
+     "ADG": 817.0,
+     "AMS": 655.0,
+     "MDG": 750.0,
+     "Others": 4.0
+    },
+    "src": "ST Q1 2019 6-K (SEC), Net revenues by reportable segment/product group"
+   },
+   {
+    "end": "2018-06-30",
+    "months": 3,
+    "v": {
+     "ADG": 870.0,
+     "AMS": 613.0,
+     "MDG": 782.0,
+     "Others": 4.0
+    },
+    "src": "ST Q2 2019 6-K (SEC), Net revenues by reportable segment/product group"
+   },
+   {
+    "end": "2018-09-29",
+    "months": 3,
+    "v": {
+     "ADG": 901.0,
+     "AMS": 899.0,
+     "MDG": 719.0,
+     "Others": 3.0
+    },
+    "src": "ST Q3 2019 6-K (SEC), Net revenues by reportable segment/product group"
+   },
+   {
+    "end": "2018-12-31",
+    "months": 3,
+    "v": {
+     "ADG": 967.0,
+     "AMS": 988.0,
+     "MDG": 689.0,
+     "Others": 4.0
+    },
+    "src": "ST Q1 2019 6-K (SEC), Net revenues by reportable segment/product group"
+   },
+   {
+    "end": "2019-03-30",
+    "months": 3,
+    "v": {
+     "ADG": 903.0,
+     "AMS": 552.0,
+     "MDG": 617.0,
+     "Others": 4.0
+    },
+    "src": "ST Q1 2020 6-K (SEC), Net revenues by reportable segment/product group"
+   },
+   {
+    "end": "2019-06-29",
+    "months": 3,
+    "v": {
+     "ADG": 885.0,
+     "AMS": 694.0,
+     "MDG": 591.0,
+     "Others": 3.0
+    },
+    "src": "ST Q2 2020 6-K (SEC), Net revenues by reportable segment/product group"
+   },
+   {
+    "end": "2019-09-28",
+    "months": 3,
+    "v": {
+     "ADG": 894.0,
+     "AMS": 968.0,
+     "MDG": 688.0,
+     "Others": 3.0
+    },
+    "src": "ST Q3 2020 6-K (SEC), Net revenues by reportable segment/product group"
+   },
+   {
+    "end": "2019-12-31",
+    "months": 3,
+    "v": {
+     "ADG": 924.0,
+     "AMS": 1085.0,
+     "MDG": 742.0,
+     "Others": 3.0
+    },
+    "src": "ST Q1 2020 6-K (SEC), Net revenues by reportable segment/product group"
+   },
+   {
+    "end": "2020-03-28",
+    "months": 3,
+    "v": {
+     "ADG": 753.0,
+     "AMS": 852.0,
+     "MDG": 623.0,
+     "Others": 3.0
+    },
+    "src": "ST Q1 2021 6-K (SEC), Net revenues by reportable segment/product group"
+   },
+   {
+    "end": "2020-06-27",
+    "months": 3,
+    "v": {
+     "ADG": 727.0,
+     "AMS": 624.0,
+     "MDG": 733.0,
+     "Others": 3.0
+    },
+    "src": "ST Q2 2021 6-K (SEC), Net revenues by reportable segment/product group"
+   },
+   {
+    "end": "2020-09-26",
+    "months": 3,
+    "v": {
+     "ADG": 851.0,
+     "AMS": 997.0,
+     "MDG": 815.0,
+     "Others": 3.0
+    },
+    "src": "ST Q3 2021 6-K (SEC), Net revenues by reportable segment/product group"
+   },
+   {
+    "end": "2020-12-31",
+    "months": 3,
+    "v": {
+     "ADG": 953.0,
+     "AMS": 1419.0,
+     "MDG": 859.0,
+     "Others": 4.0
+    },
+    "src": "ST Q1 2021 6-K (SEC), Net revenues by reportable segment/product group"
+   },
+   {
+    "end": "2021-04-03",
+    "months": 3,
+    "v": {
+     "ADG": 1043.0,
+     "AMS": 1083.0,
+     "MDG": 886.0,
+     "Others": 4.0
+    },
+    "src": "ST Q1 2022 6-K (SEC), Net revenues by reportable segment/product group"
+   },
+   {
+    "end": "2021-07-03",
+    "months": 3,
+    "v": {
+     "ADG": 1077.0,
+     "AMS": 1013.0,
+     "MDG": 897.0,
+     "Others": 5.0
+    },
+    "src": "ST Q2 2022 6-K (SEC), Net revenues by reportable segment/product group"
+   },
+   {
+    "end": "2021-10-02",
+    "months": 3,
+    "v": {
+     "ADG": 1005.0,
+     "AMS": 1268.0,
+     "MDG": 920.0,
+     "Others": 4.0
+    },
+    "src": "ST Q3 2021 6-K (SEC), Net revenues by reportable segment/product group"
+   },
+   {
+    "end": "2021-12-31",
+    "months": 3,
+    "v": {
+     "ADG": 1226.0,
+     "AMS": 1260.0,
+     "MDG": 1062.0,
+     "Others": 8.0
+    },
+    "src": "ST Q1 2022 6-K (SEC), Net revenues by reportable segment/product group"
+   },
+   {
+    "end": "2022-04-02",
+    "months": 3,
+    "v": {
+     "ADG": 1256.0,
+     "AMS": 1077.0,
+     "MDG": 1208.0,
+     "Others": 5.0
+    },
+    "src": "ST Q1 2023 6-K (SEC), Net revenues by reportable segment/product group"
+   },
+   {
+    "end": "2022-07-02",
+    "months": 3,
+    "v": {
+     "ADG": 1454.0,
+     "AMS": 1115.0,
+     "MDG": 1263.0,
+     "Others": 5.0
+    },
+    "src": "ST Q2 2023 6-K (SEC), Net revenues by reportable segment/product group"
+   },
+   {
+    "end": "2022-10-01",
+    "months": 3,
+    "v": {
+     "ADG": 1563.0,
+     "AMS": 1380.0,
+     "MDG": 1374.0,
+     "Others": 4.0
+    },
+    "src": "ST Q3 2023 6-K (SEC), Net revenues by reportable segment/product group"
+   },
+   {
+    "end": "2022-12-31",
+    "months": 3,
+    "v": {
+     "ADG": 1696.0,
+     "AMS": 1339.0,
+     "MDG": 1383.0,
+     "Others": 6.0
+    },
+    "src": "ST Q1 2023 6-K (SEC), Net revenues by reportable segment/product group"
+   },
+   {
+    "end": "2023-04-01",
+    "months": 3,
+    "v": {
+     "AM&S": 1400.0,
+     "P&D": 909.0,
+     "MCU": 1448.0,
+     "D&RF": 486.0,
+     "Others": 4.0
+    },
+    "src": "ST Q1 2024 6-K (SEC), Net revenues by reportable segment/product group"
+   },
+   {
+    "end": "2023-07-01",
+    "months": 3,
+    "v": {
+     "AM&S": 1293.0,
+     "P&D": 989.0,
+     "MCU": 1482.0,
+     "D&RF": 558.0,
+     "Others": 4.0
+    },
+    "src": "ST Q2 2024 6-K (SEC), Net revenues by reportable segment/product group"
+   },
+   {
+    "end": "2023-09-30",
+    "months": 3,
+    "v": {
+     "AM&S": 1367.0,
+     "P&D": 989.0,
+     "MCU": 1466.0,
+     "D&RF": 605.0,
+     "Others": 4.0
+    },
+    "src": "ST Q3 2024 6-K (SEC), Net revenues by reportable segment/product group"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 3,
+    "v": {
+     "AM&S": 1418.0,
+     "P&D": 965.0,
+     "MCU": 1272.0,
+     "D&RF": 623.0,
+     "Others": 4.0
+    },
+    "src": "ST Q1 2024 6-K (SEC), Net revenues by reportable segment/product group"
+   },
+   {
+    "end": "2024-03-30",
+    "months": 3,
+    "v": {
+     "AM&S": 1406.0,
+     "P&D": 631.0,
+     "EMP": 1047.0,
+     "RF&OC": 378.0,
+     "Others": 3.0
+    },
+    "src": "ST Q1 2025 6-K (SEC), Net revenues by reportable segment/product group"
+   },
+   {
+    "end": "2024-06-29",
+    "months": 3,
+    "v": {
+     "AM&S": 1336.0,
+     "P&D": 576.0,
+     "EMP": 906.0,
+     "RF&OC": 410.0,
+     "Others": 4.0
+    },
+    "src": "ST Q2 2025 6-K (SEC), Net revenues by reportable segment/product group"
+   },
+   {
+    "end": "2024-09-28",
+    "months": 3,
+    "v": {
+     "AM&S": 1340.0,
+     "P&D": 652.0,
+     "EMP": 898.0,
+     "RF&OC": 357.0,
+     "Others": 4.0
+    },
+    "src": "ST Q3 2025 6-K (SEC), Net revenues by reportable segment/product group"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 3,
+    "v": {
+     "AM&S": 1348.0,
+     "P&D": 602.0,
+     "EMP": 1002.0,
+     "RF&OC": 366.0,
+     "Others": 3.0
+    },
+    "src": "ST Q1 2025 6-K (SEC), Net revenues by reportable segment/product group"
+   },
+   {
+    "end": "2025-03-29",
+    "months": 3,
+    "v": {
+     "AM&S": 1069.0,
+     "P&D": 397.0,
+     "EMP": 742.0,
+     "RF&OC": 306.0,
+     "Others": 3.0
+    },
+    "src": "ST Q1 2026 6-K (SEC), Net revenues by reportable segment/product group"
+   },
+   {
+    "end": "2025-06-28",
+    "months": 3,
+    "v": {
+     "AM&S": 1133.0,
+     "P&D": 447.0,
+     "EMP": 847.0,
+     "RF&OC": 336.0,
+     "Others": 3.0
+    },
+    "src": "ST Q2 2026 6-K (SEC), Net revenues by reportable segment/product group"
+   },
+   {
+    "end": "2025-09-27",
+    "months": 3,
+    "v": {
+     "AM&S": 1434.0,
+     "P&D": 429.0,
+     "EMP": 976.0,
+     "RF&OC": 345.0,
+     "Others": 3.0
+    },
+    "src": "ST Q3 2026 6-K (SEC), Net revenues by reportable segment/product group"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 3,
+    "v": {
+     "AM&S": 1449.0,
+     "P&D": 412.0,
+     "EMP": 1015.0,
+     "RF&OC": 449.0,
+     "Others": 4.0
+    },
+    "src": "ST Q1 2026 6-K (SEC), Net revenues by reportable segment/product group"
+   },
+   {
+    "end": "2026-03-28",
+    "months": 3,
+    "v": {
+     "AM&S": 1318.0,
+     "P&D": 389.0,
+     "EMP": 975.0,
+     "RF&OC": 409.0,
+     "Others": 4.0
+    },
+    "src": "ST Q2 2026 6-K (SEC), Net revenues by reportable segment/product group"
+   },
+   {
+    "end": "2026-06-27",
+    "months": 3,
+    "v": {
+     "AM&S": 1426.0,
+     "P&D": 464.0,
+     "EMP": 1147.0,
+     "RF&OC": 445.0,
+     "Others": 5.0
+    },
+    "src": "ST Q3 2026 6-K (SEC), Net revenues by reportable segment/product group"
+   },
+   {
+    "end": "2026-09-26",
+    "months": 3,
+    "v": {
+     "AM&S": 1560.0,
+     "P&D": 477.0,
+     "EMP": 1212.0,
+     "RF&OC": 504.0,
+     "Others": 4.0
+    },
+    "src": "ST Q3 2026 6-K (SEC), Net revenues by reportable segment/product group"
+   }
+  ]
+ },
+ "geo": {
+  "names": [
+   "EMEA",
+   "Americas",
+   "Asia Pacific"
+  ],
+  "periods": [
+   {
+    "end": "2018-03-31",
+    "months": 3,
+    "v": {
+     "EMEA": 613.0,
+     "Americas": 293.0,
+     "Asia Pacific": 1320.0
+    },
+    "src": "ST Q1 2019 6-K (SEC), Net revenues by location of shipment"
+   },
+   {
+    "end": "2018-06-30",
+    "months": 3,
+    "v": {
+     "EMEA": 635.0,
+     "Americas": 314.0,
+     "Asia Pacific": 1320.0
+    },
+    "src": "ST Q2 2019 6-K (SEC), Net revenues by location of shipment"
+   },
+   {
+    "end": "2018-09-29",
+    "months": 3,
+    "v": {
+     "EMEA": 613.0,
+     "Americas": 315.0,
+     "Asia Pacific": 1594.0
+    },
+    "src": "ST Q3 2019 6-K (SEC), Net revenues by location of shipment"
+   },
+   {
+    "end": "2018-12-31",
+    "months": 3,
+    "v": {
+     "EMEA": 617.0,
+     "Americas": 342.0,
+     "Asia Pacific": 1689.0
+    },
+    "src": "ST Q1 2019 6-K (SEC), Net revenues by location of shipment"
+   },
+   {
+    "end": "2019-03-30",
+    "months": 3,
+    "v": {
+     "EMEA": 620.0,
+     "Americas": 347.0,
+     "Asia Pacific": 1109.0
+    },
+    "src": "ST Q1 2020 6-K (SEC), Net revenues by location of shipment"
+   },
+   {
+    "end": "2019-06-29",
+    "months": 3,
+    "v": {
+     "EMEA": 558.0,
+     "Americas": 318.0,
+     "Asia Pacific": 1297.0
+    },
+    "src": "ST Q2 2020 6-K (SEC), Net revenues by location of shipment"
+   },
+   {
+    "end": "2019-09-28",
+    "months": 3,
+    "v": {
+     "EMEA": 549.0,
+     "Americas": 326.0,
+     "Asia Pacific": 1678.0
+    },
+    "src": "ST Q3 2020 6-K (SEC), Net revenues by location of shipment"
+   },
+   {
+    "end": "2019-12-31",
+    "months": 3,
+    "v": {
+     "EMEA": 538.0,
+     "Americas": 360.0,
+     "Asia Pacific": 1856.0
+    },
+    "src": "ST Q1 2020 6-K (SEC), Net revenues by location of shipment"
+   },
+   {
+    "end": "2020-03-28",
+    "months": 3,
+    "v": {
+     "EMEA": 500.0,
+     "Americas": 283.0,
+     "Asia Pacific": 1448.0
+    },
+    "src": "ST Q1 2021 6-K (SEC), Net revenues by location of shipment"
+   },
+   {
+    "end": "2020-06-27",
+    "months": 3,
+    "v": {
+     "EMEA": 386.0,
+     "Americas": 247.0,
+     "Asia Pacific": 1454.0
+    },
+    "src": "ST Q2 2021 6-K (SEC), Net revenues by location of shipment"
+   },
+   {
+    "end": "2020-09-26",
+    "months": 3,
+    "v": {
+     "EMEA": 495.0,
+     "Americas": 289.0,
+     "Asia Pacific": 1882.0
+    },
+    "src": "ST Q3 2021 6-K (SEC), Net revenues by location of shipment"
+   },
+   {
+    "end": "2020-12-31",
+    "months": 3,
+    "v": {
+     "EMEA": 586.0,
+     "Americas": 346.0,
+     "Asia Pacific": 2303.0
+    },
+    "src": "ST Q1 2021 6-K (SEC), Net revenues by location of shipment"
+   },
+   {
+    "end": "2021-04-03",
+    "months": 3,
+    "v": {
+     "EMEA": 627.0,
+     "Americas": 375.0,
+     "Asia Pacific": 2014.0
+    },
+    "src": "ST Q1 2022 6-K (SEC), Net revenues by location of shipment"
+   },
+   {
+    "end": "2021-07-03",
+    "months": 3,
+    "v": {
+     "EMEA": 643.0,
+     "Americas": 378.0,
+     "Asia Pacific": 1971.0
+    },
+    "src": "ST Q2 2022 6-K (SEC), Net revenues by location of shipment"
+   },
+   {
+    "end": "2021-10-02",
+    "months": 3,
+    "v": {
+     "EMEA": 578.0,
+     "Americas": 360.0,
+     "Asia Pacific": 2259.0
+    },
+    "src": "ST Q3 2021 6-K (SEC), Net revenues by location of shipment"
+   },
+   {
+    "end": "2021-12-31",
+    "months": 3,
+    "v": {
+     "EMEA": 709.0,
+     "Americas": 412.0,
+     "Asia Pacific": 2435.0
+    },
+    "src": "ST Q1 2022 6-K (SEC), Net revenues by location of shipment"
+   },
+   {
+    "end": "2022-04-02",
+    "months": 3,
+    "v": {
+     "EMEA": 791.0,
+     "Americas": 494.0,
+     "Asia Pacific": 2261.0
+    },
+    "src": "ST Q1 2023 6-K (SEC), Net revenues by location of shipment"
+   },
+   {
+    "end": "2022-07-02",
+    "months": 3,
+    "v": {
+     "EMEA": 826.0,
+     "Americas": 562.0,
+     "Asia Pacific": 2449.0
+    },
+    "src": "ST Q2 2023 6-K (SEC), Net revenues by location of shipment"
+   },
+   {
+    "end": "2022-10-01",
+    "months": 3,
+    "v": {
+     "EMEA": 936.0,
+     "Americas": 586.0,
+     "Asia Pacific": 2799.0
+    },
+    "src": "ST Q3 2023 6-K (SEC), Net revenues by location of shipment"
+   },
+   {
+    "end": "2022-12-31",
+    "months": 3,
+    "v": {
+     "EMEA": 1065.0,
+     "Americas": 669.0,
+     "Asia Pacific": 2690.0
+    },
+    "src": "ST Q1 2023 6-K (SEC), Net revenues by location of shipment"
+   },
+   {
+    "end": "2023-04-01",
+    "months": 3,
+    "v": {
+     "EMEA": 1186.0,
+     "Americas": 687.0,
+     "Asia Pacific": 2374.0
+    },
+    "src": "ST Q1 2024 6-K (SEC), Net revenues by location of shipment"
+   },
+   {
+    "end": "2023-07-01",
+    "months": 3,
+    "v": {
+     "EMEA": 1244.0,
+     "Americas": 698.0,
+     "Asia Pacific": 2384.0
+    },
+    "src": "ST Q2 2024 6-K (SEC), Net revenues by location of shipment"
+   },
+   {
+    "end": "2023-09-30",
+    "months": 3,
+    "v": {
+     "EMEA": 1231.0,
+     "Americas": 685.0,
+     "Asia Pacific": 2515.0
+    },
+    "src": "ST Q3 2024 6-K (SEC), Net revenues by location of shipment"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 3,
+    "v": {
+     "EMEA": 1175.0,
+     "Americas": 654.0,
+     "Asia Pacific": 2453.0
+    },
+    "src": "ST Q1 2024 6-K (SEC), Net revenues by location of shipment"
+   },
+   {
+    "end": "2024-03-30",
+    "months": 3,
+    "v": {
+     "EMEA": 953.0,
+     "Americas": 520.0,
+     "Asia Pacific": 1992.0
+    },
+    "src": "ST Q1 2025 6-K (SEC), Net revenues by location of shipment"
+   },
+   {
+    "end": "2024-06-29",
+    "months": 3,
+    "v": {
+     "EMEA": 840.0,
+     "Americas": 505.0,
+     "Asia Pacific": 1887.0
+    },
+    "src": "ST Q2 2025 6-K (SEC), Net revenues by location of shipment"
+   },
+   {
+    "end": "2024-09-28",
+    "months": 3,
+    "v": {
+     "EMEA": 747.0,
+     "Americas": 540.0,
+     "Asia Pacific": 1964.0
+    },
+    "src": "ST Q3 2025 6-K (SEC), Net revenues by location of shipment"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 3,
+    "v": {
+     "EMEA": 789.0,
+     "Americas": 541.0,
+     "Asia Pacific": 1991.0
+    },
+    "src": "ST Q1 2025 6-K (SEC), Net revenues by location of shipment"
+   },
+   {
+    "end": "2025-03-29",
+    "months": 3,
+    "v": {
+     "EMEA": 563.0,
+     "Americas": 420.0,
+     "Asia Pacific": 1534.0
+    },
+    "src": "ST Q1 2026 6-K (SEC), Net revenues by location of shipment"
+   },
+   {
+    "end": "2025-06-28",
+    "months": 3,
+    "v": {
+     "EMEA": 560.0,
+     "Americas": 485.0,
+     "Asia Pacific": 1721.0
+    },
+    "src": "ST Q2 2026 6-K (SEC), Net revenues by location of shipment"
+   },
+   {
+    "end": "2025-09-27",
+    "months": 3,
+    "v": {
+     "EMEA": 661.0,
+     "Americas": 446.0,
+     "Asia Pacific": 2080.0
+    },
+    "src": "ST Q3 2026 6-K (SEC), Net revenues by location of shipment"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 3,
+    "v": {
+     "EMEA": 665.0,
+     "Americas": 545.0,
+     "Asia Pacific": 2119.0
+    },
+    "src": "ST Q1 2026 6-K (SEC), Net revenues by location of shipment"
+   },
+   {
+    "end": "2026-03-28",
+    "months": 3,
+    "v": {
+     "EMEA": 732.0,
+     "Americas": 467.0,
+     "Asia Pacific": 1896.0
+    },
+    "src": "ST Q2 2026 6-K (SEC), Net revenues by location of shipment"
+   },
+   {
+    "end": "2026-06-27",
+    "months": 3,
+    "v": {
+     "EMEA": 774.0,
+     "Americas": 469.0,
+     "Asia Pacific": 2244.0
+    },
+    "src": "ST Q3 2026 6-K (SEC), Net revenues by location of shipment"
+   },
+   {
+    "end": "2026-09-26",
+    "months": 3,
+    "v": {
+     "EMEA": 741.0,
+     "Americas": 470.0,
+     "Asia Pacific": 2546.0
+    },
+    "src": "ST Q3 2026 6-K (SEC), Net revenues by location of shipment"
+   }
+  ]
+ },
+ "note": "보고통화 USD(US GAAP). 출처: ST 분기 6-K(Operating and Financial Review) 표, 각 분기는 가장 나중에 본 비교열. 검산: 매 분기 부문합(Others 포함)·지역합 = Total consolidated net revenues 정확히 일치(2018Q1~2026Q3 35분기). 부문 개편 3번: (1) 2018~2022: ADG·AMS·MDG(+Others). 2022-07 Low Power RF 가 AMS→MDG 로 옮겨 2022 분기는 재작성값, 2021 이전은 옛 기준(분기 $10~12m 차이). (2) 2023: 2024년 구조(AM&S·P&D·MCU·D&RF) 로 재작성된 값 — ADG/AMS/MDG 2023 값은 버림. (3) 2024~2026: 2025년 구조(AM&S·P&D·EMP·RF&OC)로 재작성된 값(2026 보고서의 RFOC = RF&OC). 주의: 2023 의 AM&S·P&D 는 2024 구조 기준이라 2024 이후 AM&S·P&D 와 경계가 다르다(예: 3Q24 AM&S 옛 1,185 → 새 1,340). 지역 = location of shipment(EMEA/Americas/Asia Pacific), 기간 내내 같은 구분."
+}
