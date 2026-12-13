@@ -8255,6 +8255,7 @@ body:not(.ph) .md .finsvg.endlab { max-width:calc(900px * var(--k)); min-width:0
 .pxret { font-size:15px; font-weight:800; margin-left:8px; }
 .pxbtns { margin-left:auto; display:inline-flex; gap:4px; float:right; }
 .pxb { background:#17202a; color:#9fb0c0; border:1px solid #2a3642; border-radius:6px; padding:3px 10px; font-size:13px; font-weight:700; cursor:pointer; }
+.pxb.pxlog { margin-left:8px; }
 .pxb.on { background:#22374d; color:#e6edf3; border-color:#5B9BD5; }
 .pxsvg { touch-action:none; cursor:crosshair; user-select:none; }
 .finlegend .seglg.off { opacity:.35; text-decoration:line-through; }
@@ -10188,6 +10189,8 @@ function fcstTable(m, code) {
 // 기간 버튼(YTD~10년) · 실적 발표일 점선과 「실적 발표 후 주가 반응」 · 끌면 그 구간 수익률.
 // 반응 셈: 장후 = 발표일 종가→다음 거래일 종가, 장전 = 전날→발표일, 장중 = 전날→다음 거래일(이틀).
 const PX = {};
+let PXLOG = false;
+try { PXLOG = localStorage.getItem('es.pxlog') === '1'; } catch (e) {}
 function pxSlot(key) {
   if (!RT) return '';
   setTimeout(() => pxFill(key), 0);
@@ -10233,15 +10236,31 @@ function pxRender(key) {
   const W = 960, H = 380 + VOL, L = 62, R = 66, T = 86, B = 34, BASE = H - B - VOL;
   const vs = ohlc ? bars.flatMap(b => [b.h, b.l]) : pts.map(p => p[1]);
   let lo = Math.min(...vs), hi = Math.max(...vs);
-  const sp = (hi - lo) || hi * 0.1 || 1; lo -= sp * 0.06; hi += sp * 0.04;
-  const st = niceStep((hi - lo) / 4); lo = Math.max(0, Math.floor(lo / st) * st); hi = Math.ceil(hi / st) * st;
+  // **로그 눈금**(회원님 12/13 "예전 주가가 잘 안 보인다") — 몇 배 오른 회사도 옛 구간의 오르내림이 보이게. 같은 비율은 같은 높이.
+  const lg = PXLOG && lo > 0;
+  let ty, ticks = [];
+  if (lg) {
+    const a = Math.log(lo * 0.96), b = Math.log(hi * 1.03);
+    ty = v => BASE - (BASE - T) * (Math.log(Math.max(v, 1e-9)) - a) / (b - a);
+    const lo2 = Math.exp(a), hi2 = Math.exp(b);
+    for (const ms of [[1, 2, 5], [1, 1.5, 2, 3, 5, 7], [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 7, 8, 9]]) {
+      ticks = [];
+      for (let k = Math.floor(Math.log10(lo2)) - 1; k <= Math.ceil(Math.log10(hi2)); k++)
+        ms.forEach(m => { const v = +(m * Math.pow(10, k)).toPrecision(6); if (v >= lo2 && v <= hi2) ticks.push(v); });
+      if (ticks.length >= 4) break;
+    }
+  } else {
+    const sp = (hi - lo) || hi * 0.1 || 1; lo -= sp * 0.06; hi += sp * 0.04;
+    const st = niceStep((hi - lo) / 4); lo = Math.max(0, Math.floor(lo / st) * st); hi = Math.ceil(hi / st) * st;
+    ty = v => BASE - (BASE - T) * (v - lo) / (hi - lo);
+    for (let v = lo; v <= hi + 1e-9; v += st) ticks.push(v);
+  }
   const d0 = dOf(pts[0][0]), d1 = dOf(pts[n - 1][0]);
   const tx = s => L + (W - L - R) * (dOf(s) - d0) / ((d1 - d0) || 1);
-  const ty = v => BASE - (BASE - T) * (v - lo) / (hi - lo);
   let s = '';
-  for (let v = lo; v <= hi + 1e-9; v += st)
+  for (const v of ticks)
     s += '<line class="fz" x1="' + L + '" y1="' + ty(v).toFixed(1) + '" x2="' + (W - R) + '" y2="' + ty(v).toFixed(1) + '"/>' +
-      '<text class="fx" x="' + (L - 8) + '" y="' + (ty(v) + 5).toFixed(1) + '" text-anchor="end" style="font-size:15px">' + fmtP(v) + '</text>';
+      '<text class="fx" x="' + (L - 8) + '" y="' + (ty(v) + 5).toFixed(1) + '" text-anchor="end" style="font-size:15px">' + (Number.isInteger(v) ? v.toLocaleString() : fmtP(v)) + '</text>';
   // 아래 이름 — 1년 남짓이면 달마다(1월은 「26년 1월」), 길면 해마다. 해가 바뀌는 자리에 이름 줄에만 칸막이.
   const long = d1 - d0 > 400, every = (d1 - d0) > 200 ? 2 : 1;
   let prev = '';
@@ -10313,7 +10332,8 @@ function pxRender(key) {
     '<text class="fx" x="4" y="' + (T - 14) + '" style="font-size:14px;font-weight:700">주가 반응</text>';
   S.view = { pts, tx, L, R, W };
   const r1 = pts[n - 1][1] / pts[0][1] - 1;
-  const btn = ['YTD', '1년', '2년', '3년', '5년', '10년'].map(k => '<button class="pxb' + (k === S.range ? ' on' : '') + '" data-pxk="' + key + '" data-r="' + k + '">' + k + '</button>').join('');
+  const btn = ['YTD', '1년', '2년', '3년', '5년', '10년'].map(k => '<button class="pxb' + (k === S.range ? ' on' : '') + '" data-pxk="' + key + '" data-r="' + k + '">' + k + '</button>').join('') +
+    '<button class="pxb pxlog' + (PXLOG ? ' on' : '') + '" data-pxk="' + key + '" data-r="log" title="로그 눈금 — 같은 비율은 같은 높이">로그</button>';
   return '<div class="finhead">주가 <span class="dim">(' + esc(S.cur) + ')</span><span class="pxret" style="color:' + (r1 >= 0 ? '#ff6b6b' : '#5fb3ff') + '">' +
     S.range + ' ' + (r1 >= 0 ? '+' : '') + (r1 * 100).toFixed(1) + '%</span><span class="pxbtns">' + btn + '</span></div>' +
     '<div class="finbox"><svg viewBox="0 0 ' + W + ' ' + H + '" class="finsvg pxsvg" data-pxk="' + key + '">' + s + '</svg></div>' +
@@ -10324,7 +10344,8 @@ document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('.pxb');
   if (!b) return;
   const S = PX[b.dataset.pxk]; if (!S) return;
-  S.range = b.dataset.r; S.sel = null;
+  if (b.dataset.r === 'log') { PXLOG = !PXLOG; try { localStorage.setItem('es.pxlog', PXLOG ? '1' : ''); } catch (er) {} }
+  else { S.range = b.dataset.r; S.sel = null; }
   const el = document.querySelector('.pxslot[data-key="' + b.dataset.pxk + '"]'); if (el) el.innerHTML = pxRender(b.dataset.pxk);
 });
 (() => {                                                   // 끌기 — 마우스·손가락 둘 다
