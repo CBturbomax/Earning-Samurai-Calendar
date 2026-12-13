@@ -23,14 +23,15 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
 
+import ai_seg
 import scrape_qa_jp as S
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "data" / "qa_jp_seed.json"
-SECS = int(os.environ.get("QA_SEED_SECS", "900"))
+SECS = int(os.environ.get("QA_SEED_SECS", "780"))
 WORKERS = int(os.environ.get("QA_SEED_WORKERS", "8"))
 RETRY_DAYS = 7
-PV = "2"                     # 묻는 글을 바꾸면 올린다 — 옛 글로 못 찾은 회사를 다시 묻는다
+PV = "3"                     # 3: 클로드(웹 검색·웹 읽기)로 다시 묻는다(12/13)                     # 묻는 글을 바꾸면 올린다 — 옛 글로 못 찾은 회사를 다시 묻는다
 
 PROMPT = """너는 웹 조사 도우미다. 일본 상장사 「{name}」(증권코드 {code}, 홈페이지 {home})의 **결산설명회 질의응답 자료**를 찾아라.
 
@@ -55,6 +56,27 @@ PROMPT = """너는 웹 조사 도우미다. 일본 상장사 「{name}」(증권
 
 
 def agent(prompt):
+    if ai_seg.ENGINE != "codex":
+        return agent_claude(prompt)
+    return agent_codex(prompt)
+
+
+def agent_claude(prompt):
+    """claude -p — 웹 검색·웹 읽기만 허락(셸·파일 쓰기 없음). 회사 IR 페이지를 직접 열어 확인하며 찾는다."""
+    cmd = ["claude", "-p", prompt, "--output-format", "text", "--max-turns", "30",
+           "--tools", "WebSearch,WebFetch", "--allowedTools", "WebSearch,WebFetch",
+           "--system-prompt", "You are a research assistant. Use web search and web fetch to find official Japanese IR documents. Reply with JSON only.",
+           "--strict-mcp-config", "--disable-slash-commands"]
+    if os.environ.get("AI_MODEL"):
+        cmd += ["--model", os.environ["AI_MODEL"]]
+    try:
+        r = subprocess.run(cmd, stdin=subprocess.DEVNULL, cwd=tempfile.gettempdir(), capture_output=True, text=True, timeout=600)
+    except subprocess.TimeoutExpired:
+        return "", "시간 초과"
+    return r.stdout or "", ((r.stdout or "") + (r.stderr or ""))[-300:]
+
+
+def agent_codex(prompt):
     with tempfile.NamedTemporaryFile("r", suffix=".txt", delete=False) as f:
         last = f.name
     cmd = ["codex", "exec", "--skip-git-repo-check", "--sandbox", "read-only", "--color", "never",
