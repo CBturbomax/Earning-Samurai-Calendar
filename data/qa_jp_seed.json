@@ -116,21 +116,67 @@
 },
 "2269": {
 "pages": [
-"https://www.meiji.com/investor/library/presentation/"
+"https://www.meiji.com/investor/library/presentation/",
+"https://www.meiji.com/investor/library/"
 ],
 "pres": [],
 "qa": []
 },
 "2281": {
 "pages": [
-"https://w3.primaham.co.jp/ir/library/kessansetumei.html"
+"https://www.primaham.co.jp/ir/library/explanationdata/"
 ],
-"pres": [],
-"qa": []
+"pres": [
+{
+"date": "2026-11-11",
+"label": "2027年3月期上期決算説明会資料",
+"url": "https://www.primaham.co.jp/ir/library/attaches/pdf/20261111_4.pdf"
+},
+{
+"date": "2026-05-13",
+"label": "2026年3月期決算説明会資料",
+"url": "https://www.primaham.co.jp/ir/library/attaches/pdf/20260513_1.pdf"
+},
+{
+"date": "2025-11-19",
+"label": "2026年3月期上期決算説明会資料",
+"url": "https://www.primaham.co.jp/ir/library/attaches/pdf/20251119_1.pdf"
+}
+],
+"qa": [
+{
+"date": "2026-11-12",
+"label": "2027年3月期上期決算説明会議事録",
+"url": "https://www.primaham.co.jp/ir/library/attaches/pdf/20261112_2.pdf"
+},
+{
+"date": "2026-05-15",
+"label": "2026年3月期決算説明会議事録",
+"url": "https://www.primaham.co.jp/ir/library/attaches/pdf/20260515_1.pdf"
+},
+{
+"date": "2025-11-20",
+"label": "2026年3月期上期決算説明会議事録",
+"url": "https://www.primaham.co.jp/ir/library/attaches/pdf/20251120_1.pdf"
+}
+]
 },
 "2371": {
 "pages": [
-"https://corporate.kakaku.com/ir/library"
+"https://corporate.kakaku.com/ir/library",
+"https://corporate.kakaku.com/ir/library/managementplan"
+],
+"pres": [
+{
+"date": "2026-05-08",
+"label": "2026年3月期 決算説明資料",
+"url": "https://www2.jpx.co.jp/disc/23710/140120260507518783.pdf"
+},
+{
+"date": "2025-11-05",
+"label": "2026年3月期 第2四半期 決算説明資料",
+"url": "https://finance.logmi.jp/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBNURIQXc9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--84964c4e30d8e637f434804dccf1fd064289df5c/20251105587593_pdf_general.pdf"
+}
 ],
 "qa": []
 },
@@ -332,7 +378,6 @@
 },
 "2587": {
 "pages": [
-"https://www.suntory.co.jp/softdrink/ir/library_earnings/",
 "https://www.suntory.co.jp/softdrink/ir/"
 ],
 "pres": [],
@@ -536,9 +581,7 @@
 },
 "3048": {
 "pages": [
-"https://www.biccamera.co.jp/ir/library/materials/",
-"https://www.biccamera.co.jp/ir/library/results/",
-"https://www.biccamera.co.jp/ir/calendar/"
+"https://www.biccamera.co.jp/ir/"
 ],
 "pres": [],
 "qa": []
@@ -914,6 +957,30 @@
 }
 ]
 },
+"3765": {
+"pages": [
+"https://ssl4.eir-parts.net/doc/3765/ir_material_for_fiscal_ym/198784/00.pdf"
+],
+"pres": [
+{
+"date": "2025-11-07",
+"label": "2025年12月期 第3四半期決算説明会資料",
+"url": "https://ssl4.eir-parts.net/doc/3765/ir_material_for_fiscal_ym/189991/00.pdf"
+},
+{
+"date": "",
+"label": "2025年12月期 決算説明会資料",
+"url": "https://ssl4.eir-parts.net/doc/3765/ir_material_for_fiscal_ym/198300/00.pdf"
+}
+],
+"qa": [
+{
+"date": "",
+"label": "2025年12月期 決算説明会 説明内容",
+"url": "https://ssl4.eir-parts.net/doc/3765/ir_material_for_fiscal_ym/198784/00.pdf"
+}
+]
+},
 "417A": {
 "pages": [
 "https://www.bluezonesholdings.co.jp/ir/library/presentation.html",
@@ -979,10 +1046,10 @@
 },
 "4661": {
 "pages": [
-"https://www.olc.co.jp/ja/ir/reports/presentations.html",
-"https://www.olc.co.jp/ja/ir/reports/presentations/2025.html",
-"https://www.olc.co.jp/ja/ir/reports/presentations/archive.html"
+"https://www.olc.co.jp/ja/ir/library/presentations.html",
+"https://www.olc.co.jp/ja/ir/reports/presentations.html"
 ],
+"pres": [],
 "qa": []
 },
 "4666": {
@@ -1026,6 +1093,15 @@
 "url": "https://www.round1-group.co.jp/docs/pdf/2026/20260821_summary.pdf"
 }
 ]
+},
+"4686": {
+"pages": [
+"https://www.justsystems.com/jp/ir/",
+"https://www.justsystems.com/jp/ir/financial-results.html",
+"https://www.justsystems.com/jp/ir/finance/index.html"
+],
+"pres": [],
+"qa": []
 },
 "4751": {
 "pages": [
@@ -1308,9 +1384,10 @@
 },
 "7453": {
 "pages": [
-"https://www.ryohin-keikaku.jp/ir/briefing-materials",
-"https://www.ryohin-keikaku.jp/ir/library/news"
+"https://www.ryohin-keikaku.jp/ir/finance_results/briefing_materials/",
+"https://www.ryohin-keikaku.jp/en/ir/ir-presentation"
 ],
+"pres": [],
 "qa": []
 },
 "7532": {
@@ -1375,6 +1452,40 @@
 ],
 "qa": []
 },
+"7581": {
+"pages": [
+"https://www.saizeriya.co.jp/corporate/investor/ir/investor-meeting-materials/",
+"https://www.saizeriya.co.jp/corporate/investor/ir/"
+],
+"pres": [
+{
+"date": "2026-01-14",
+"label": "2026年8月期　第1四半期決算説明資料",
+"url": "https://www.saizeriya.co.jp/files/541q決算説明資料-社外用6.pdf"
+},
+{
+"date": "2026-04-08",
+"label": "2026年8月期　第2四半期決算説明資料",
+"url": "https://www.saizeriya.co.jp/files/542q決算説明資料-社外用7.pdf"
+},
+{
+"date": "2026-07-15",
+"label": "2026年8月期　第3四半期決算説明資料",
+"url": "https://www.saizeriya.co.jp/files/543q決算説明資料-社外用7.pdf"
+},
+{
+"date": "2026-10-14",
+"label": "2026年8月期　決算説明会資料",
+"url": "https://www.saizeriya.co.jp/files/544q決算説明資料-社外用8.pdf"
+},
+{
+"date": "2025-10-15",
+"label": "2025年8月期　決算説明会資料",
+"url": "https://www.saizeriya.co.jp/files/534q決算説明資料-社外用13.pdf"
+}
+],
+"qa": []
+},
 "7611": {
 "pages": [
 "https://www.hiday.co.jp/ir/index5-2.html"
@@ -1429,6 +1540,13 @@
 "url": "https://www2.jpx.co.jp/disc/76160/140120251113501447.pdf"
 }
 ],
+"qa": []
+},
+"7649": {
+"pages": [
+"https://www.sugi-hd.co.jp/ir/"
+],
+"pres": [],
 "qa": []
 },
 "7780": {
@@ -1729,6 +1847,30 @@
 ],
 "qa": []
 },
+"8237": {
+"pages": [
+"https://www.matsuya.com/corp/ir/library/",
+"https://www.matsuya.com/corp/ir/"
+],
+"pres": [
+{
+"date": "2025-10-10",
+"label": "2025年版 第157期中間期決算説明資料",
+"url": "https://contents.xj-storage.jp/xcontents/82370/6bcd1cc3/078d/4c62/9432/90216b808423/20251009194812318s.pdf"
+},
+{
+"date": "2026-04-15",
+"label": "2026年版 第157期決算説明資料（アナリスト説明会資料）",
+"url": "https://contents.xj-storage.jp/xcontents/82370/afa867f5/fd77/4ba5/86f9/1f81e732e251/20260413191647791s.pdf"
+},
+{
+"date": "2026-10-15",
+"label": "2026年版 IR資料 第158期 中間期決算 説明会資料",
+"url": "https://contents.xj-storage.jp/xcontents/82370/18199616/59e7/47e8/9914/ddb5a684b787/20261014104002959s.pdf"
+}
+],
+"qa": []
+},
 "8282": {
 "pages": [
 "https://www.ksdenki.co.jp/ir/library/",
@@ -1805,6 +1947,19 @@
 "url": "https://ntt-ir.webcdn.stream.ne.jp/20261104/text/jp/Gx82rKWa/index.html"
 }
 ]
+},
+"9436": {
+"pages": [
+"https://edinetdb.jp/company/E04460/presentations/"
+],
+"pres": [
+{
+"date": "2026-05-08",
+"label": "2026年3月期 決算短信〔日本基準〕（連結）",
+"url": "https://www2.jpx.co.jp/disc/94360/140120260508519191.pdf"
+}
+],
+"qa": []
 },
 "9601": {
 "pages": [
@@ -2043,6 +2198,14 @@
 "url": "https://finance.logmi.jp/articles/385933"
 }
 ]
+},
+"9989": {
+"pages": [
+"https://www.sundrug.co.jp/ir/irdata",
+"https://www.sundrug.co.jp/ir/irdata/appendix"
+],
+"pres": [],
+"qa": []
 }
 },
 "tried": {
@@ -2051,27 +2214,27 @@
 "2206": "2026-12-12|2",
 "2212": "2026-12-12|2",
 "2264": "2026-12-12|2",
-"2269": "2026-12-12|2",
-"2281": "2026-12-12|2",
-"2371": "2026-12-12|2",
+"2269": "2026-12-13|3",
+"2281": "2026-12-13|3",
+"2371": "2026-12-13|3",
 "2413": "2026-12-12|2",
 "2432": "2026-12-12",
 "2501": "2026-12-12",
 "2502": "2026-12-12",
 "2503": "2026-12-12",
 "2579": "2026-12-12|2",
-"2587": "2026-12-12|2",
+"2587": "2026-12-13|3",
 "2602": "2026-12-12",
-"2659": "2026-12-12|2",
+"2659": "2026-12-13|3",
 "2702": "2026-12-12|2",
 "2726": "2026-12-12|2",
-"2730": "2026-12-12|2",
+"2730": "2026-12-13|3",
 "2782": "2026-12-12",
 "2802": "2026-12-12",
 "2811": "2026-12-12",
 "2914": "2026-12-12",
 "3046": "2026-12-12|2",
-"3048": "2026-12-12|2",
+"3048": "2026-12-13|3",
 "3050": "2026-12-12|2",
 "3087": "2026-12-12|2",
 "3088": "2026-12-12|2",
@@ -2081,40 +2244,40 @@
 "3191": "2026-12-12|2",
 "3197": "2026-12-12",
 "3222": "2026-12-12",
-"3349": "2026-12-12|2",
+"3349": "2026-12-13|3",
 "3391": "2026-12-12",
 "3397": "2026-12-12|2",
 "3543": "2026-12-12|2",
 "3563": "2026-12-12|2",
 "3659": "2026-12-12",
-"3765": "2026-12-12|2",
+"3765": "2026-12-13|3",
 "417A": "2026-12-12",
 "4385": "2026-12-12",
 "456A": "2026-12-12",
-"4661": "2026-12-12|2",
-"4666": "2026-12-12|2",
+"4661": "2026-12-13|3",
+"4666": "2026-12-13|3",
 "4676": "2026-12-12",
 "4680": "2026-12-12",
-"4686": "2026-12-12|2",
+"4686": "2026-12-13|3",
 "4751": "2026-12-12|2",
 "4922": "2026-12-12",
 "4927": "2026-12-12",
 "581A": "2026-12-12",
 "6750": "2026-12-12",
-"6752": "2026-12-12|2",
-"6758": "2026-12-12|2",
+"6752": "2026-12-13|3",
+"6758": "2026-12-13|3",
 "6952": "2026-12-12",
 "7201": "2026-12-12",
 "7261": "2026-12-12",
 "7272": "2026-12-12",
-"7453": "2026-12-12|2",
+"7453": "2026-12-13|3",
 "7532": "2026-12-12",
 "7550": "2026-12-12|2",
-"7581": "2026-12-12|2",
+"7581": "2026-12-13|3",
 "7611": "2026-12-12|2",
 "7616": "2026-12-12|2",
-"7630": "2026-12-12|2",
-"7649": "2026-12-12|2",
+"7630": "2026-12-13|3",
+"7649": "2026-12-13|3",
 "7780": "2026-12-12|2",
 "7806": "2026-12-12|2",
 "7846": "2026-12-12|2",
@@ -2127,22 +2290,22 @@
 "8153": "2026-12-12|2",
 "8214": "2026-12-12",
 "8227": "2026-12-12",
-"8237": "2026-12-12|2",
+"8237": "2026-12-13|3",
 "8282": "2026-12-12|2",
 "9267": "2026-12-12",
 "9404": "2026-12-12|2",
 "9432": "2026-12-12",
-"9436": "2026-12-12|2",
+"9436": "2026-12-13|3",
 "9601": "2026-12-12|2",
 "9602": "2026-12-12",
 "9605": "2026-12-12|2",
 "9684": "2026-12-12",
 "9697": "2026-12-12",
 "9766": "2026-12-12|2",
-"9831": "2026-12-12|2",
+"9831": "2026-12-13|3",
 "9861": "2026-12-12|2",
 "9936": "2026-12-12",
 "9974": "2026-12-12",
-"9989": "2026-12-12|2"
+"9989": "2026-12-13|3"
 }
 }
