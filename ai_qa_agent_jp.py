@@ -33,7 +33,7 @@ SECS = int(os.environ.get("QA_AGENT_SECS", "1320"))
 WORKERS = int(os.environ.get("QA_AGENT_WORKERS", "4"))
 BACK = int(os.environ.get("QA_BACK", "4"))
 RETRY_DAYS = 7
-AV = "1"
+AV = "2"                 # 올리면 7일 안 기다리고 다시 묻는다(12/13 발언 필수로 바꿈)
 RULES = A.PROMPT.split("규칙\n", 1)[1].split("\n\n지난 분기", 1)[0].replace("{{", "{").replace("}}", "}")
 RULES = "\n".join(l for l in RULES.splitlines() if "none" not in l)
 
@@ -51,6 +51,8 @@ PROMPT = """너는 일본 상장사 IR 자료를 읽는 조사원이다. 「{nam
   "url": "실제로 읽은 자료 주소", "kind": "qa 또는 pres",
   "core": [...], "quotes": [...], "qa": [...], "tone": [...], "shift": ""}}]}}
 core·quotes·qa·tone·shift 의 모양과 규칙은 아래와 같다(kind 가 pres 면 qa 는 [] — 문답을 지어내지 마라).
+**quotes 와 tone 은 kind 가 pres 여도 반드시 채운다** — 설명자료·발표 원고에 실린 사장·CFO 의 말(メッセージ·方針·見通し 문장)을
+quotes 에, 그 말에 드러난 경영진의 자신감을 tone 에 쓴다. 자료에 경영진의 말이 한 줄도 없으면 그 분기는 빼라(빈 quotes·tone 으로 내지 마라).
 
 {rules}
 """
