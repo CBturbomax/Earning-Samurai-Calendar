@@ -8222,6 +8222,7 @@ td.dim { color:var(--mute); font-size:18px; }
 .hdtab tr.hdf > * { background:rgba(255,203,5,.08); }
 .hdtab tr.hdf th { color:#FFCB05; border-left:3px solid #FFCB05; }
 .hdtab tr.hdf .hdbar i { background:#FFCB05; }
+.hdtab tr.hdmg > * { border-top:1px solid #3a4a58; } .hdtab tr.hdmg th { color:#9fd0a0; } .hdtab tr.hdmg .hdbar i { background:#6fbf73; }
 .hdtab th.hdm { cursor:help; text-decoration:underline dotted rgba(255,203,5,.6); text-underline-offset:4px; }
 .hdtip { display:none; position:fixed; z-index:9999; max-width:340px; padding:10px 12px; background:#0f161d; border:1px solid #FFCB05;
   color:var(--fg); font-size:13px; line-height:1.6; box-shadow:0 6px 18px rgba(0,0,0,.5); pointer-events:none; }
@@ -10267,7 +10268,7 @@ function fcstTable(m, code) {
     const m = th.dataset.m;   // 구성원마다 지분율이 있으면 [{n,p}](12/14 회원님 "각각 몇 퍼 갖고 있는지도"), 없으면 ' · ' 로 이은 이름
     const pf = p => p >= 9.95 ? Math.round(p) + '%' : p.toFixed(1) + '%';
     tip.innerHTML = '<b>' + esc(th.textContent) + '</b>' + (m[0] === '['
-      ? '<table>' + JSON.parse(m).map(x => '<tr><td>' + esc(x.n) + '</td><td>' + (x.p != null ? pf(x.p) : '') + '</td></tr>').join('') + '</table>'
+      ? '<table>' + JSON.parse(m).map(x => '<tr><td>' + esc(x.n) + '</td><td>' + (x.lt1 ? '1% 미만' : x.p == null ? '' : x.p > 0 && x.p < 0.05 ? '&lt;0.1%' : pf(x.p)) + '</td></tr>').join('') + '</table>'
       : m.split(' · ').map(x => '<div>' + esc(x) + '</div>').join(''));
     const b = th.getBoundingClientRect();
     tip.style.display = 'block';
@@ -10294,8 +10295,13 @@ function holdersBox(key) {
     (r.v != null ? '<small>의결권 ' + Math.round(r.v) + '%</small>' : '') + '</th>' +
     '<td class="hdb"><span><span class="hdbar"><i style="width:' + (100 * (r.p || 0) / mx).toFixed(1) + '%"></i></span>' +
     '<b>' + pf(r.p || 0) + '</b></span></td>' + dl(r) + '</tr>').join('');
+  // **경영진 합계**(회원님 12/14 "경영진이 지분을 좀 갖고 있는지가 주요 포인트") — 맨 아래 따로 한 줄. 누가 몇 % 인지는 마우스를 올리면.
+  // 창업주가 경영진이면 위 일가 줄과 겹친다(본인 명의만 셈). 자료 없는 회사는 줄을 안 띄운다.
+  const G = H.mg, mgRow = !G || (G.p == null && !G.lt1) ? '' : '<tr class="hdmg"><th' + (G.mm && G.mm.length ? ' class="hdm" data-m="' + esc(JSON.stringify(G.mm)) + '"' : '') + '>경영진 합계</th>' +
+    '<td class="hdb"><span><span class="hdbar"><i style="width:' + Math.min(100, 100 * (G.p || 0) / mx).toFixed(1) + '%"></i></span>' +
+    '<b>' + (G.lt1 ? '&lt;1%' : G.p > 0 && G.p < 0.05 ? '&lt;0.1%' : pf(G.p)) + '</b></span></td><td class="hdd na">' + (G.n ? G.n + '명' : '') + '</td></tr>';
   return '<div class="hdbox"><div class="hdwrap"><table class="hdtab"><colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup><thead><tr><th>주요 주주</th><th>지분율</th><th>' +
-    (H.prev ? '전년 대비' : '변화') + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    (H.prev ? '전년 대비' : '변화') + '</th></tr></thead><tbody>' + rows + mgRow + '</tbody></table></div>' +
     '<div class="hdnote">' + [H.asof ? ym(H.asof) + ' 기준' : '', H.prev ? '전년 ' + ym(H.prev) + ' 대비' : ''].filter(Boolean).join(' · ') + '</div></div>';
 }
 
