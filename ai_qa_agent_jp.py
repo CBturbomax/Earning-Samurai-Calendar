@@ -47,7 +47,7 @@ PROMPT = """너는 일본 상장사 IR 자료를 읽는 조사원이다. 「{nam
 참고 주소(열리면 쓰고, 안 열리면 무시): {urls}
 
 답은 JSON 하나만:
-{{"events": [{{"period": "자료에 적힌 결산 기간 표기 원문 그대로(예: 2027年3月期 第2四半期)", "date": "설명회 날짜 YYYY-MM-DD",
+{{"events": [{{"period": "결산기 끝 기준 표기(예: 2027年3月期 第2四半期 — 「2026年度」라고 적혀 있으면 결산기 끝 해로 바꿔 쓴다)", "date": "설명회 날짜 YYYY-MM-DD",
   "url": "실제로 읽은 자료 주소", "kind": "qa 또는 pres",
   "core": [...], "quotes": [...], "qa": [...], "tone": [...], "shift": ""}}]}}
 core·quotes·qa·tone·shift 의 모양과 규칙은 아래와 같다(kind 가 pres 면 qa 는 [] — 문답을 지어내지 마라).
@@ -122,6 +122,10 @@ def main():
             if not isinstance(e, dict):
                 continue
             per = str(e.get("period") or "")
+            fm = fym.get(c, 3)
+            m_ = re.match(r"\s*(?:FY\s*)?(20\d\d)\s*年度", per)      # 「2026年度」 = 4월 시작 회계연도(3월 결산이면 2027年3月期) — 12/14 소니가 이렇게 써서 버려졌다
+            if m_ and fm in (1, 2, 3, 12):
+                per = f"{int(m_.group(1)) + (1 if fm <= 3 else 0)}年{fm}月期 " + per[m_.end():]
             q = S.period_q(per, fym.get(c, 3)) if re.search(r"四半期|Q\s*\d|\dQ|[上下]期|半期|中間|通期|期末|決算", per, re.I) else ""
             if not q or q in have or q in [g["q"] for g in got]:
                 continue
