@@ -8219,6 +8219,10 @@ td.dim { color:var(--mute); font-size:18px; }
 .hdtab tr.hdf > * { background:rgba(255,203,5,.08); }
 .hdtab tr.hdf th { color:#FFCB05; border-left:3px solid #FFCB05; }
 .hdtab tr.hdf .hdbar i { background:#FFCB05; }
+.hdtab th.hdm { cursor:help; text-decoration:underline dotted rgba(255,203,5,.6); text-underline-offset:4px; }
+.hdtip { display:none; position:fixed; z-index:9999; max-width:340px; padding:10px 12px; background:#0f161d; border:1px solid #FFCB05;
+  color:var(--fg); font-size:13px; line-height:1.6; box-shadow:0 6px 18px rgba(0,0,0,.5); pointer-events:none; }
+.hdtip b { display:block; color:#FFCB05; font-size:14px; margin-bottom:4px; }
 .hdnote { margin-top:6px; font-size:12px; color:#8fa7ba; text-align:right; }
 .rtseg { margin:14px 0 4px; border:1px solid var(--line); border-radius:10px; overflow:hidden; display:inline-block; }
 .rtseg table { border-collapse:collapse; font-size:16px; font-variant-numeric:tabular-nums; }
@@ -10251,6 +10255,23 @@ function fcstTable(m, code) {
    창업주 본인·일가·그들의 자산관리회사·재단은 「〈창업주〉 일가」 한 줄로 묶었다(12/14 회원님 "누군지도 알려줘" — 이름은 n, 묶음 구성은 m 을 마우스를 올리면). 확신 없는 것은 안 묶음.
    막대 = 지분율(가장 큰 주주 기준 길이), 오른쪽 = 직전 보고서 대비 지분율 차(소수 하나, % 로 · 오름 빨강·내림 파랑), 처음 오른 주주는 「신규」.
    자료가 없는 회사는 표를 띄우지 않는다 — 지어 넣지 않는다. */
+// 창업자 줄 구성 말풍선 — 마우스를 올리거나(PC) 누르면(폰) 뜬다(12/14 회원님 "마우스 올려도 팝업이 안 떠" — title 은 늦고 폰에선 안 떴다)
+(function () {
+  let tip = null;
+  const show = th => {
+    if (!tip) { tip = document.createElement('div'); tip.className = 'hdtip'; document.body.appendChild(tip); }
+    tip.innerHTML = '<b>' + esc(th.textContent) + '</b>' + th.dataset.m.split(' · ').map(x => '<div>' + esc(x) + '</div>').join('');
+    const b = th.getBoundingClientRect();
+    tip.style.display = 'block';
+    const w = tip.offsetWidth;
+    tip.style.left = Math.max(8, Math.min(b.left, innerWidth - w - 8)) + 'px';
+    tip.style.top = (b.bottom + 6) + 'px';
+  };
+  const hide = () => { if (tip) tip.style.display = 'none'; };
+  document.addEventListener('mouseover', e => { const th = e.target.closest && e.target.closest('th.hdm'); th ? show(th) : hide(); });
+  document.addEventListener('click', e => { const th = e.target.closest && e.target.closest('th.hdm'); if (th) show(th); });
+  document.addEventListener('scroll', hide, true);
+})();
 function holdersBox(key) {
   const H = D.holders && D.holders[key];
   if (!H || !H.rows || !H.rows.length) return '';
@@ -10261,7 +10282,7 @@ function holdersBox(key) {
     : Math.abs(r.d) < 0.05 ? '<td class="hdd na">0.0%</td>'
     : '<td class="hdd ' + (r.d > 0 ? 'up' : 'dn') + '">' + (r.d > 0 ? '▲' : '▼') + Math.abs(r.d).toFixed(1) + '%</td>';
   const pf = p => p >= 9.95 ? Math.round(p) + '%' : p.toFixed(1) + '%';   // 두 자리는 소수점 없이, 한 자리만 소수 하나(12/14)
-  const rows = H.rows.map(r => '<tr' + (r.f ? ' class="hdf"' : '') + '><th title="' + esc(r.m ? r.n + ' — ' + r.m : r.n) + '">' + esc(r.n) +
+  const rows = H.rows.map(r => '<tr' + (r.f ? ' class="hdf"' : '') + '><th' + (r.m ? ' class="hdm" data-m="' + esc(r.m) + '"' : ' title="' + esc(r.n) + '"') + '>' + esc(r.n) +
     (r.v != null ? '<small>의결권 ' + Math.round(r.v) + '%</small>' : '') + '</th>' +
     '<td class="hdb"><span><span class="hdbar"><i style="width:' + (100 * (r.p || 0) / mx).toFixed(1) + '%"></i></span>' +
     '<b>' + pf(r.p || 0) + '</b></span></td>' + dl(r) + '</tr>').join('');
