@@ -17,12 +17,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: 🔎 일본 결산 발표 예정 시각을 주는 곳(11/19)
+      - name: 🔎 주주·임원 지분 자료를 CI 에서 받을 수 있나(12/14)
         continue-on-error: true
+        env:
+          K: ${{ secrets.EDINETDB_KEY }}
         run: |
-          curl -sS -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0" -o /tmp/tr.html https://www.traders.co.jp/market_jp/earnings_calendar
-          curl -sS -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0" -o /tmp/tr2.html "https://www.traders.co.jp/market_jp/earnings_calendar/all/all/2" || true
-          ls -la /tmp/tr*.html > /tmp/probe.txt
+          U="Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0"
+          { echo "== edinetdb docs"; curl -sS -A "$U" https://edinetdb.jp/developers | grep -oE '/v1/[a-zA-Z0-9_/{}.-]+' | sort -u | head -60
+            for e in "" /shareholders /major-shareholders /officers /large-holdings /financials; do echo "== edinetdb E07801$e"; curl -sS -H "X-API-Key: $K" "https://edinetdb.jp/v1/companies/E07801$e" | head -c 700; echo; done
+            echo "== edinet v2 nokey"; curl -sS -o /dev/null -w "%{http_code}\n" "https://api.edinet-fsa.go.jp/api/v2/documents.json?date=2026-12-10&type=2"
+            echo "== edinet web"; curl -sS -A "$U" -o /dev/null -w "%{http_code}\n" "https://disclosure2.edinet-fsa.go.jp/week0010.aspx"
+            echo "== dart"; curl -sS -A "$U" -o /dev/null -w "%{http_code}\n" "https://dart.fss.or.kr/dsab007/main.do"
+            echo "== opendart"; curl -sS "https://opendart.fss.or.kr/api/list.json?crtfc_key=x" | head -c 200; echo
+          } > /tmp/probe.txt 2>&1
       - name: 결과를 probe-out 가지에
         if: always()
         run: |
