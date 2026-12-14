@@ -8186,7 +8186,13 @@ td.dim { color:var(--mute); font-size:18px; }
 .fccap b { color:#fff; font-size:22px; font-weight:800; letter-spacing:-.2px; }
 .fcbox .fcwrap { display:block; }
 /* 주요 주주 표 — 연간 표 오른쪽(회원님 12/13). 좁으면 아래로 내려간다. */
-.fcrow { display:flex; flex-wrap:wrap; align-items:flex-end; gap:0 18px; }
+.fcrow { display:flex; flex-wrap:nowrap; align-items:flex-end; gap:0 16px; }   /* 옆에 — 밑으로 내리지 않는다(12/14 회원님 "옆에 하라니까") */
+.fcrow > .fcbox { flex:0 0 auto; }
+.fcrow > .hdbox { flex:1 1 0; min-width:0; }
+.fcrow .hdtab { width:100%; table-layout:fixed; }
+.fcrow .hdtab col.c1 { width:auto; } .fcrow .hdtab col.c2 { width:150px; } .fcrow .hdtab col.c3 { width:72px; }
+.fcrow .hdtab tbody th { overflow:hidden; text-overflow:ellipsis; }
+@media (max-width:760px) { .fcrow { flex-wrap:wrap; } .fcrow > .hdbox { flex-basis:100%; } }
 .hdbox { margin:0 0 16px; }
 .hdwrap { border:1px solid var(--line); border-radius:10px; overflow:hidden; }
 .hdtab { border-collapse:collapse; font-size:16px; font-variant-numeric:tabular-nums; }
@@ -10249,11 +10255,11 @@ function holdersBox(key) {
     : Math.abs(r.d) < 0.05 ? '<td class="hdd na">0.0%</td>'
     : '<td class="hdd ' + (r.d > 0 ? 'up' : 'dn') + '">' + (r.d > 0 ? '▲' : '▼') + Math.abs(r.d).toFixed(1) + '%</td>';
   const pf = p => p >= 9.95 ? Math.round(p) + '%' : p.toFixed(1) + '%';   // 두 자리는 소수점 없이, 한 자리만 소수 하나(12/14)
-  const rows = H.rows.map(r => '<tr' + (r.f ? ' class="hdf"' : '') + '><th>' + esc(r.n) +
+  const rows = H.rows.map(r => '<tr' + (r.f ? ' class="hdf"' : '') + '><th title="' + esc(r.n) + '">' + esc(r.n) +
     (r.v != null ? '<small>의결권 ' + Math.round(r.v) + '%</small>' : '') + '</th>' +
     '<td class="hdb"><span><span class="hdbar"><i style="width:' + (100 * (r.p || 0) / mx).toFixed(1) + '%"></i></span>' +
     '<b>' + pf(r.p || 0) + '</b></span></td>' + dl(r) + '</tr>').join('');
-  return '<div class="hdbox"><div class="hdwrap"><table class="hdtab"><thead><tr><th>주요 주주</th><th>지분율</th><th>' +
+  return '<div class="hdbox"><div class="hdwrap"><table class="hdtab"><colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup><thead><tr><th>주요 주주</th><th>지분율</th><th>' +
     (H.prev ? '전년 대비' : '변화') + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
     '<div class="hdnote">' + [H.asof ? ym(H.asof) + ' 기준' : '', H.prev ? '전년 ' + ym(H.prev) + ' 대비' : ''].filter(Boolean).join(' · ') + '</div></div>';
 }

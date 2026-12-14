@@ -76,7 +76,7 @@ def main():
             return []
 
     if only:
-        todo = only
+        todo = [c for c in only if S.in_shard(c)]          # 조각마다 제 몫만
     else:
         todo = []
         for c in codes:
@@ -152,8 +152,8 @@ def main():
                 path.write_text(json.dumps(cur, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
                 cnt["ev"] += len(got)
         print(f"  {c} {names.get(c, '')[:12]}: {len(got)}분기 {' '.join(g['q'] for g in got)}")
-        if only:
-            print((ans or "")[:2000])
+        if only or not got:                               # 빈손이면 왜 빈손인지 답 앞부분을 남긴다(12/14 회원님 "왜 빈손인데?")
+            print("    답: " + re.sub(r"\s+", " ", ans or "(빈 답)")[:(2000 if only else 400)])
 
     with ThreadPoolExecutor(WORKERS) as ex:
         list(ex.map(one, todo))
