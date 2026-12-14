@@ -10248,7 +10248,7 @@ function fcstTable(m, code) {
 }
 
 /* **주요 주주 표(회원님 12/13 — docs/intent/shareholders.md).** 연간 표 오른쪽 빈자리에 「실제 주인이 누구인가」.
-   창업주 본인·일가·그들의 자산관리회사·재단은 「창업자 일가」 한 줄로 묶었다(확신 없는 것은 안 묶음, 근거는 안 단다).
+   창업주 본인·일가·그들의 자산관리회사·재단은 「〈창업주〉 일가」 한 줄로 묶었다(12/14 회원님 "누군지도 알려줘" — 이름은 n, 묶음 구성은 m 을 마우스를 올리면). 확신 없는 것은 안 묶음.
    막대 = 지분율(가장 큰 주주 기준 길이), 오른쪽 = 직전 보고서 대비 지분율 차(소수 하나, % 로 · 오름 빨강·내림 파랑), 처음 오른 주주는 「신규」.
    자료가 없는 회사는 표를 띄우지 않는다 — 지어 넣지 않는다. */
 function holdersBox(key) {
@@ -10261,7 +10261,7 @@ function holdersBox(key) {
     : Math.abs(r.d) < 0.05 ? '<td class="hdd na">0.0%</td>'
     : '<td class="hdd ' + (r.d > 0 ? 'up' : 'dn') + '">' + (r.d > 0 ? '▲' : '▼') + Math.abs(r.d).toFixed(1) + '%</td>';
   const pf = p => p >= 9.95 ? Math.round(p) + '%' : p.toFixed(1) + '%';   // 두 자리는 소수점 없이, 한 자리만 소수 하나(12/14)
-  const rows = H.rows.map(r => '<tr' + (r.f ? ' class="hdf"' : '') + '><th title="' + esc(r.n) + '">' + esc(r.n) +
+  const rows = H.rows.map(r => '<tr' + (r.f ? ' class="hdf"' : '') + '><th title="' + esc(r.m ? r.n + ' — ' + r.m : r.n) + '">' + esc(r.n) +
     (r.v != null ? '<small>의결권 ' + Math.round(r.v) + '%</small>' : '') + '</th>' +
     '<td class="hdb"><span><span class="hdbar"><i style="width:' + (100 * (r.p || 0) / mx).toFixed(1) + '%"></i></span>' +
     '<b>' + pf(r.p || 0) + '</b></span></td>' + dl(r) + '</tr>').join('');

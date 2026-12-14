@@ -323,7 +323,7 @@ def main():
         if not shutil.which("codex"):
             print("codex CLI 가 없다 — 아무것도 안 한다.")
             return
-    elif not shutil.which("claude") or not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
+    elif not shutil.which("claude") or not (os.environ.get("CLAUDE_CODE_OAUTH_TOKEN") or os.environ.get("CLAUDE_CODE_REMOTE")):
         print("claude CLI 나 CLAUDE_CODE_OAUTH_TOKEN 이 없다 — 아무것도 안 한다.")
         return
     src = json.loads(SRC.read_text(encoding="utf-8"))
