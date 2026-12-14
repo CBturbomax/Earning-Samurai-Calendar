@@ -8223,6 +8223,7 @@ td.dim { color:var(--mute); font-size:18px; }
 .hdtip { display:none; position:fixed; z-index:9999; max-width:340px; padding:10px 12px; background:#0f161d; border:1px solid #FFCB05;
   color:var(--fg); font-size:13px; line-height:1.6; box-shadow:0 6px 18px rgba(0,0,0,.5); pointer-events:none; }
 .hdtip b { display:block; color:#FFCB05; font-size:14px; margin-bottom:4px; }
+.hdtip table { border-collapse:collapse; } .hdtip td { padding:1px 0; } .hdtip td + td { padding-left:16px; text-align:right; font-weight:700; color:#fff; font-variant-numeric:tabular-nums; }
 .hdnote { margin-top:6px; font-size:12px; color:#8fa7ba; text-align:right; }
 .rtseg { margin:14px 0 4px; border:1px solid var(--line); border-radius:10px; overflow:hidden; display:inline-block; }
 .rtseg table { border-collapse:collapse; font-size:16px; font-variant-numeric:tabular-nums; }
@@ -10260,7 +10261,11 @@ function fcstTable(m, code) {
   let tip = null;
   const show = th => {
     if (!tip) { tip = document.createElement('div'); tip.className = 'hdtip'; document.body.appendChild(tip); }
-    tip.innerHTML = '<b>' + esc(th.textContent) + '</b>' + th.dataset.m.split(' · ').map(x => '<div>' + esc(x) + '</div>').join('');
+    const m = th.dataset.m;   // 구성원마다 지분율이 있으면 [{n,p}](12/14 회원님 "각각 몇 퍼 갖고 있는지도"), 없으면 ' · ' 로 이은 이름
+    const pf = p => p >= 9.95 ? Math.round(p) + '%' : p.toFixed(1) + '%';
+    tip.innerHTML = '<b>' + esc(th.textContent) + '</b>' + (m[0] === '['
+      ? '<table>' + JSON.parse(m).map(x => '<tr><td>' + esc(x.n) + '</td><td>' + (x.p != null ? pf(x.p) : '') + '</td></tr>').join('') + '</table>'
+      : m.split(' · ').map(x => '<div>' + esc(x) + '</div>').join(''));
     const b = th.getBoundingClientRect();
     tip.style.display = 'block';
     const w = tip.offsetWidth;
@@ -10282,7 +10287,7 @@ function holdersBox(key) {
     : Math.abs(r.d) < 0.05 ? '<td class="hdd na">0.0%</td>'
     : '<td class="hdd ' + (r.d > 0 ? 'up' : 'dn') + '">' + (r.d > 0 ? '▲' : '▼') + Math.abs(r.d).toFixed(1) + '%</td>';
   const pf = p => p >= 9.95 ? Math.round(p) + '%' : p.toFixed(1) + '%';   // 두 자리는 소수점 없이, 한 자리만 소수 하나(12/14)
-  const rows = H.rows.map(r => '<tr' + (r.f ? ' class="hdf"' : '') + '><th' + (r.m ? ' class="hdm" data-m="' + esc(r.m) + '"' : ' title="' + esc(r.n) + '"') + '>' + esc(r.n) +
+  const rows = H.rows.map(r => '<tr' + (r.f ? ' class="hdf"' : '') + '><th' + (r.mm || r.m ? ' class="hdm" data-m="' + esc(r.mm ? JSON.stringify(r.mm) : r.m) + '"' : ' title="' + esc(r.n) + '"') + '>' + esc(r.n) +
     (r.v != null ? '<small>의결권 ' + Math.round(r.v) + '%</small>' : '') + '</th>' +
     '<td class="hdb"><span><span class="hdbar"><i style="width:' + (100 * (r.p || 0) / mx).toFixed(1) + '%"></i></span>' +
     '<b>' + pf(r.p || 0) + '</b></span></td>' + dl(r) + '</tr>').join('');
