@@ -2728,6 +2728,8 @@ def eu_seg_hand(sub="eu_seg", prefix="eu:"):
             pts = [x for x in pts if any(y is not None for y in x[1:])]
             if len(pts) >= 2:
                 one[ax] = {"names": [names[j] for j in keep], "pts": pts}
+                if g.get("one_basis"):   # 전 분기가 한 표·한 기준(애니컬러 12/14) — 화면이 '기준 바뀜'으로 자르지 않게
+                    one[ax]["one"] = 1
         if one:
             out[rec.get("key") or prefix + rec.get("code", p.stem)] = one
     if out:
@@ -6884,6 +6886,8 @@ def build():
     for k_, v_ in KR_SEG.items():
         if k_ in on_screen and (v_.get("seg") or {}).get("pts"):
             seg[k_] = {"names": v_["seg"]["names"], "pts": v_["seg"]["pts"]}
+            if v_["seg"].get("one"):
+                seg[k_]["one"] = 1
     # 수집기가 틀리게 잡은 칸을 IR 원문 숫자로 갈아끼운다(data/seg_hand_cells.json — 리크루트 4Q24, 12/9)
     for k_, v_ in (_read_stocks("seg_hand_cells.json").get("stocks") or {}).items():
         g_ = seg.get(k_)
@@ -10834,8 +10838,10 @@ function segChart(sg, cur) {
   // 바뀐 자리 ① 지금 매출의 10% 넘는 큰 부문이 한 분기 만에 4배 넘게 뛰거나 1/4 밑으로(인텔 Foundry 2024 개편)
   //          ② 최근 두 분기에 값이 없는 부문(옛 이름)이 마지막으로 값을 가진 다음 분기.
   // 빈 칸은 근거로 안 쓴다(수집 구멍일 수 있다).
+  // 손으로 깐 값이 '전 분기 한 표·한 기준'이면(sg.one) ① 을 쓰지 않는다 — 애니컬러 이벤트처럼 분기마다 들쭉날쭉한
+  // 부문(1 → 741, 69 → 1,707)을 기준 바뀜으로 잘못 읽어 옛 분기를 지우던 것(회원님 12/14 "이벤트 매출은 왜 2개밖에?").
   let cut = 0;
-  {
+  if (!sg.one) {
     const lastRow = pts[pts.length - 1];
     const tot = lastRow.slice(1).reduce((a, v) => a + (v > 0 ? v : 0), 0);
     const big = names.map((_, j) => j).filter(j => lastRow[j + 1] != null && lastRow[j + 1] >= tot * 0.1);
