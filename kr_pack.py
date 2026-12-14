@@ -120,6 +120,9 @@ def pack_seg():
             pts = [r for r in pts if any(v is not None for v in r[1:])]
             if len(pts) >= 2:
                 one[ax] = {"names": names, "pts": pts}
+                for k in ("ci", "marks"):                     # 색 번호 · 기준 바뀐 자리 점선(실리콘투 12/14) — 있으면 그대로 넘긴다
+                    if g.get(k):
+                        one[ax][k] = g[k]
         if one:
             out["kr:" + rec["code"]] = one
     return out
