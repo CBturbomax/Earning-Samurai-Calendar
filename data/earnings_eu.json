@@ -1,6 +1,6 @@
 {
  "source": "stockanalysis.com 개요 페이지의 다음 발표일 (scrape_eu.py)",
- "ts": "2026-12-13T07:05",
+ "ts": "2026-12-14T07:12",
  "companies": {
   "OR": {
    "name": "로레알",
@@ -161,7 +161,7 @@
    "en": "Prysmian",
    "sector": "전력기기·전선",
    "cur": "EUR",
-   "cap": 30421209012.0
+   "cap": 30427373780.0
   },
   "NEX": {
    "name": "넥상스",
