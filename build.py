@@ -8223,7 +8223,7 @@ td.dim { color:var(--mute); font-size:18px; }
 .hdtip { display:none; position:fixed; z-index:9999; max-width:340px; padding:10px 12px; background:#0f161d; border:1px solid #FFCB05;
   color:var(--fg); font-size:13px; line-height:1.6; box-shadow:0 6px 18px rgba(0,0,0,.5); pointer-events:none; }
 .hdtip b { display:block; color:#FFCB05; font-size:14px; margin-bottom:4px; }
-.hdtip table { border-collapse:collapse; } .hdtip td { padding:1px 0; } .hdtip td + td { padding-left:16px; text-align:right; font-weight:700; color:#fff; font-variant-numeric:tabular-nums; }
+.hdtip table { border-collapse:collapse; margin:0; width:auto; background:none; } .hdtip td { padding:1px 0; font-size:13px; border:0 !important; background:none !important; line-height:1.6; } .hdtip td + td { padding-left:16px; text-align:right; font-weight:700; color:#fff; font-variant-numeric:tabular-nums; }
 .hdnote { margin-top:6px; font-size:12px; color:#8fa7ba; text-align:right; }
 .rtseg { margin:14px 0 4px; border:1px solid var(--line); border-radius:10px; overflow:hidden; display:inline-block; }
 .rtseg table { border-collapse:collapse; font-size:16px; font-variant-numeric:tabular-nums; }
