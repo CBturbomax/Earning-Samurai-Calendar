@@ -68,7 +68,7 @@ jobs:
           ONLY: ${{ github.event.inputs.only }}
         run: |
           set -o pipefail
-          python scrape_holders_watch.py $ONLY | tee watch.log
+          python scrape_holders_watch.py ${ONLY:-us kr} | tee watch.log     # 일본은 주간 세션이 맡는다(tools/ai/HOLDERS_JP_WEEK.md)
           { echo '### 주요 주주 — 바뀐 회사 찾기'; echo '```'; tail -15 watch.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: 🤖 바뀐 회사만 AI 로 정리
         id: ai

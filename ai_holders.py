@@ -340,7 +340,8 @@ def main():
     co = src.setdefault("co", {})
     w = load(WATCH, {})
     wco = w.get("co") or {}
-    todo = [k for k, v in wco.items() if (v.get("changed") or k in only) and (not only or k in only)]
+    todo = [k for k, v in wco.items() if (v.get("changed") or k in only) and (not only or k in only)
+            and (k in only or not k.startswith("jp:"))]   # 일본은 주간 세션 몫(tools/ai/HOLDERS_JP_WEEK.md)
     todo.sort(key=lambda k: wco[k].get("since") or "")
     if not todo:
         print("바뀐 회사가 없다.")
