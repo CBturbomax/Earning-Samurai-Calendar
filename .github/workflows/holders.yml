@@ -8,8 +8,8 @@
 name: 주요 주주 표
 
 on:
-  # schedule:   # 손 채우기(12/14~15)가 끝나면 켠다 — 그때까지 holders.json 에 쓰는 손이 둘이 되지 않게
-  #   - cron: '47 19 * * 1,4'    # 월·목 19:47 UTC(화·금 04:47 KST) — 정각 피함, segments_edinet(21:17)보다 앞
+  schedule:                      # 미국·한국만(일본은 주간 예약 세션 — tools/ai/HOLDERS_JP_WEEK.md)
+    - cron: '47 19 * * 1,4'    # 월·목 19:47 UTC(화·금 04:47 KST) — 정각 피함, segments_edinet(21:17)보다 앞
   workflow_dispatch:
     inputs:
       only:
