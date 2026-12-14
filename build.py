@@ -2226,6 +2226,26 @@ def prepend_old(base, old):
     return len(rows)
 
 
+AXIS_CLASH = {}          # 지역 축과 사업부 축이 부딪쳐 사업부 그림에서 뺀 지역 기록(load_seg) — load_geo 가 지역 그림에 쓴다
+def _clash_geo(key, v):
+    """사업부 자리에 실린 지역 기록을 지역 그림 몫으로 모은다(긴 쪽이 뼈대)."""
+    old = AXIS_CLASH.get(key)
+    v = dict(v, axis="지역", names=list(v["names"]), pts=[list(r) for r in v.get("pts") or []])
+    if not old:
+        AXIS_CLASH[key] = v
+    elif len(v["pts"]) > len(old.get("pts") or []):
+        splice(v, dict(old, axis="지역"))
+        AXIS_CLASH[key] = v
+    else:
+        splice(old, v)
+
+
+def _is_geo(rec):
+    """지역 축 기록인가(축 표시가 '지역'). 이름만으로 가르는 판도 시험했으나(12/14) 'US·Non Us' 를 품목 줄과 함께 가진 회사(IRMD)에서
+    품목이 통째로 빠지는 등 곁가지 손실이 커서 쓰지 않는다."""
+    return bool(rec) and rec.get("axis") == "지역"
+
+
 def load_seg():
     """사업부별 매출. 두 곳에서 온다. 열쇠는 미국 코드라 'us:' 를 붙여 맞춘다.
 
@@ -2262,6 +2282,15 @@ def load_seg():
                 continue
             key = k if ":" in k else "us:" + k
             old = out.get(key)
+            # **지역 축과 사업부·제품 축은 잇지 않는다**(힘스 12/14 — 벌크는 미국/비미국, stockanalysis 는 온라인/도매인데
+            # 온라인≈미국 값이 0.5% 안으로 같아 splice 가 한 줄로 짝지어, 그림에 온라인·도매·미국·비미국이 섞였다).
+            # 사업부·제품 쪽을 남기고 지역 쪽은 버린다(지역은 지역 그림이 따로 맡는다).
+            if old and _is_geo(old) != _is_geo(v):
+                if _is_geo(old):
+                    out[key] = v
+                _clash_geo(key, old if _is_geo(old) else v)
+                n += 1
+                continue
             # **긴 쪽이 뼈대다.** stockanalysis(segments.json)가 뒤에 와서 SEC 벌크를 통째로 갈아치우면
             # 1Q18 부터 받아 둔 이력이 그쪽 길이(몇 분기)로 줄어든다. 더 긴 쪽에 짧은 쪽의 빈 분기만 잇는다.
             if old and len(old.get("pts") or []) > len(v.get("pts") or []):
@@ -2299,6 +2328,9 @@ def load_seg():
                 out[key] = v                                  # LLY: 벌크는 'Reportable' 한 줄(=총매출)뿐, 10-Q 엔 제품별이 있다
                 new += 1
                 continue
+            if _is_geo(v) and not _is_geo(base):           # 사업부 그림에 지역 줄을 잇지 않는다 — 지역 그림 몫으로 모은다(12/14)
+                _clash_geo(key, v)
+                continue
             n_add = splice(base, v)
             added += bool(n_add)
         print(f"  segments_edgar.json: 최근 분기를 이어 붙인 종목 {added:,}"
@@ -2320,6 +2352,8 @@ def load_seg():
             if base is None:
                 out[key] = v
                 hn += 1
+            elif _is_geo(v) and not _is_geo(base):
+                _clash_geo(key, v)
             elif splice(base, v):
                 hadd += 1
             elif prepend_old(base, v):
@@ -2866,6 +2900,11 @@ def load_geo():
             out[key] = g
         else:
             added += bool(splice(out[key], g))
+    for k, v in AXIS_CLASH.items():                 # 사업부 자리에 실렸던 지역 기록(힘스 미국·비미국) — 지역 그림이 없을 때만
+        if k not in out and v.get("names") and v.get("pts"):
+            out[k] = dict(v, axis="지역")
+        elif k in out:
+            splice(out[k], dict(v, axis="지역"))
     jp = load_geo_jp()
     for k, v in jp.items():
         out.setdefault(k, v)
@@ -3912,6 +3951,10 @@ def seg_repair():
                         if len(q3) == 3 and all(set(ak) <= set(q) for q in q3):
                             cands.append({n: v - sum(q[kk] for q in q3) for kk, (n, v) in ak.items() if v - sum(q[kk] for q in q3) > 0})
             for h in hist.get(k, []):
+                # **지역 축 줄은 사업부 칸의 후보가 아니다**(힘스 12/14 — 합이 맞는다고 3Q26 칸에 '미국·비미국'이 앉았다).
+                # (목록을 미리 걸러 두면 아래 '결산 분기 총매출 고치기'가 hist 에 더하는 줄을 못 본다 — 여기서 거른다)
+                if _is_geo(h) != _is_geo(base):
+                    continue
                 for r in h.get("pts") or []:
                     if re.match(r"\d{4}-\d\d-\d\d$", str(r[0])) and abs((date.fromisoformat(r[0]) - _d).days) <= 20:
                         cands.append({n: v for n, v in zip(h.get("names") or [], r[1:]) if v})
