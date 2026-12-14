@@ -6941,6 +6941,9 @@ def build():
                         if any(x_ is not None for x_ in row_[1:]):
                             pts_.append(row_)
             geo_out[k_] = {"names": v_["geo"]["names"], "pts": pts_, "ax": "지역"}
+            for f_ in ("ci", "marks"):   # 색 번호 · 공시 기준 바뀐 자리 점선(실리콘투 12/14)
+                if v_["geo"].get(f_):
+                    geo_out[k_][f_] = v_["geo"][f_]
     by_m = Counter(k.split(":")[0] for k in geo_out)
     by_o = Counter(k.split(":")[0] for k in ord_out)
     print(f"  지역별 매출 {len(geo_out):,}종목 {dict(by_m)} · 수주 {len(ord_out):,}종목 {dict(by_o)}")
@@ -10867,6 +10870,9 @@ function segChart(sg, cur) {
   let pts = (sg.pts || []).filter(p => labFrom18(p[0])).slice(-40);   // 1Q18 부터(회원님 10/30·11/02)
   if (pts.length < 2) return '';
   const names = sg.names || [];
+  // 공시 기준이 바뀐 자리를 손으로 적어 둔 회사(sg.marks — 실리콘투 지역 3Q24 나라 목록 바뀜, 회원님 12/14 "그외 해외로 뭉뚱그리지 말구")는
+  // 둘로 나누지 않고 한 그림에 옛·새 이름을 다 그린 뒤 그 자리에 점선을 긋는다(segLines 의 marks).
+  if (sg.marks) return segDraw(sg, names, onAxis(pts, names.length), cur, '');
   // **사업부 기준이 바뀌면 차트를 둘로 — 지금 기준과 옛 기준**(회원님 10/30: "둘 다 보여줘, 옛 기준은 최대한").
   // 바뀐 자리 ① 지금 매출의 10% 넘는 큰 부문이 한 분기 만에 4배 넘게 뛰거나 1/4 밑으로(인텔 Foundry 2024 개편)
   //          ② 최근 두 분기에 값이 없는 부문(옛 이름)이 마지막으로 값을 가진 다음 분기.
@@ -11111,6 +11117,20 @@ function segLines(names, pts, vis, opt) {
         'px;font-weight:800;paint-order:stroke;stroke:#0b0f14;stroke-width:4px;fill:#e6edf3">' + tots[i] + '</text>';
     });
   }
+  // 점 숫자 하나 — 실적 YoY 와 같은 자리 규칙: 기본은 점 위, 음수·위로 넘친 점은 점 아래. 막히면 반대쪽·한 칸 더. 자리가 없으면 안 적는다('').
+  const putLab = (x, yy, v, c) => {
+    const txt = opt.fmt(v), w = txt.length * FS * 0.6;
+    const down = opt.pct && ((v < 0 && v >= lo) || v > hi);
+    const o1 = FS * 0.77, o2 = FS * 1.46, o3 = FS * 1.85, o4 = FS * 2.54;
+    const cand = (down ? [o2, -o1, o4, -o3] : [-o1, o2, -o3, o4]).map(o => yy + o).filter(t => t > 12 && t < BASE - 2);
+    const ty = cand.find(t => !hit(x, t, w));
+    if (ty == null) return '';
+    placed.push([x, ty, w]);
+    return '<text class="vn" x="' + x.toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="middle" style="font-size:' + FS + 'px;font-weight:800;' +
+      'paint-order:stroke;stroke:#0b0f14;stroke-width:4px;stroke-linejoin:round;fill:' +   // 모든 선 그림 숫자에 어두운 테두리(12/9 가독성)
+      (opt.pct && !multi && v < 0 ? '#5fb3ff' : c) + '">' + txt + '</text>';
+  };
+  const later = [];
   if (!opt.stack) names.forEach((nm, j) => {
     if (!vis(j)) return;
     const c = (opt.colors && opt.colors[j]) || SEG_COLORS[j % SEG_COLORS.length];
@@ -11121,7 +11141,8 @@ function segLines(names, pts, vis, opt) {
     body += '<g class="sl" data-j="' + j + '"><path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + (opt.sw || 3) + '"/>';
     const lastP = ps[ps.length - 1];
     // 선이 맨 끝 분기 전에 끝나도(지역 숫자가 한 분기 늦게 오는 브로드컴 등) 이름표는 단다 — 높이는 그 선의 마지막 값(12/11 회원님)
-    if (opt.endLab) ends.push({ y: y(lastP[1]), c, j, nm, v: lastP[1] });
+    // 단 기준이 바뀌어 옛 이름이 끝난 그림(opt.marks)에서는 두 분기 넘게 앞서 끝난 선에 끝 이름표를 안 단다(오른쪽 끝에 옛 나라 이름이 쌓인다 — 범례에 있다)
+    if (opt.endLab && !(opt.marks && lastP[0] < n - 3)) ends.push({ y: y(lastP[1]), c, j, nm, v: lastP[1] });
     // 바닥에 깔린 작은 부문(축 높이의 4% 밑)은 숫자를 안 적는다 — 아래 분기 이름과 겹쳐 둘 다 안 읽혔다(에스티로더 '기타').
     const tiny = !opt.pct && !opt.log && multi && Math.max(...ps.map(q => Math.abs(q[1]))) < (hi - lo) * 0.04;
     ps.forEach(([i, v]) => {
@@ -11130,20 +11151,17 @@ function segLines(names, pts, vis, opt) {
         esc(nm) + ' ' + pts[i][0] + ' ' + opt.fmt(v) + '</title></circle>';
       if (tiny || (opt.label && !opt.label.has(j)) || (opt.lastOnly && i !== ps[ps.length - 1][0])) return;
       // lastOnly: 칸이 많으면 끝 숫자만   // 부문이 많으면 핵심 부문만 숫자를 적는다(선·점은 다 그린다)
-      const txt = opt.fmt(v), w = txt.length * FS * 0.6;
-      // 실적 YoY 와 같은 자리 규칙: 기본은 점 위, 음수·위로 넘친 점은 점 아래. 막히면 반대쪽·한 칸 더.
-      const down = opt.pct && ((v < 0 && v >= lo) || v > hi);
-      const o1 = FS * 0.77, o2 = FS * 1.46, o3 = FS * 1.85, o4 = FS * 2.54;
-      const cand = (down ? [o2, -o1, o4, -o3] : [-o1, o2, -o3, o4]).map(o => yy + o).filter(t => t > 12 && t < BASE - 2);
-      const ty = cand.find(t => !hit(x, t, w));
-      if (ty == null) return;
-      placed.push([x, ty, w]);
-      body += '<text class="vn" x="' + x.toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="middle" style="font-size:' + FS + 'px;font-weight:800;' +
-        'paint-order:stroke;stroke:#0b0f14;stroke-width:4px;stroke-linejoin:round;fill:' +   // 모든 선 그림 숫자에 어두운 테두리(12/9 가독성)
-        (opt.pct && !multi && v < 0 ? '#5fb3ff' : c) + '">' + txt + '</text>';
+      // 선이 많은 기준 바뀜 그림(opt.marks)은 숫자를 나중에 한꺼번에 — 맨 끝 분기 숫자부터 자리를 잡는다(실리콘투: 3Q26 '기타 국가' 1,361 이 빠졌다)
+      if (opt.marks) { later.push({ j, i, v, x, yy, c }); return; }
+      body += putLab(x, yy, v, c);
     });
     body += '</g>';
   });
+  if (later.length) {
+    const lastI = Math.max(...later.map(q => q.i));
+    later.filter(q => q.i === lastI).sort((p, q) => q.v - p.v).concat(later.filter(q => q.i !== lastI))
+      .forEach(q => { const t = putLab(q.x, q.yy, q.v, q.c); if (t) body += '<g class="sl" data-j="' + q.j + '">' + t + '</g>'; });
+  }
   if (ends.length) {
     // 이름표 자리에 안 들어가면: 글씨를 조금 줄이고(최소 13px) → 그래도 길면 **두 줄로 내린다**(회원님 12/11 — '…'로 자르지 말 것).
     const ex = W - R + 8, room = R - 8 + EX - 2;
@@ -11183,6 +11201,14 @@ function segLines(names, pts, vis, opt) {
         e.L.map((s, i) => '<tspan x="' + ex + '"' + (i ? ' dy="' + (e.f + 2) + '"' : '') + '>' + esc(s) + '</tspan>').join('') + '</text>';
     }).join('');
   }
+  // 기준 바뀐 자리(opt.marks: [[분기, 이름]]) — 그 분기 왼쪽 칸막이에 점선, 위에 사건 이름(회원님 12/14 — 날짜 + 사건 이름)
+  (opt.marks || []).forEach(([lab, nm]) => {
+    const i = pts.findIndex(r => r[0] === lab);
+    if (i <= 0) return;
+    const x = (cx(i) - step / 2).toFixed(1);
+    body += '<line x1="' + x + '" y1="' + (T - 18) + '" x2="' + x + '" y2="' + BASE + '" style="stroke:rgba(255,255,255,.55);stroke-width:1.5;stroke-dasharray:5 4;pointer-events:none"/>' +
+      (opt.pct ? '' : '<text x="' + (+x + 6) + '" y="' + (T - 22) + '" style="font-size:' + AX + 'px;font-weight:700;fill:#cfd8e3;paint-order:stroke;stroke:#0b0f14;stroke-width:4px">' + esc(nm) + '</text>');
+  });
   let ticks = opt.pct ? M.ticks : (lo < 0 ? [lo, 0, hi] : [0, hi / 2, hi]);
   if (opt.log && !opt.pct) {                               // 1·2·5 눈금 — 너무 많으면 10배 눈금만
     ticks = [];
@@ -11215,7 +11241,9 @@ function segRender(id) {
   const allV = pts.flatMap(r => r.slice(1).filter(v => v != null));
   const usdBig = sg.usd && Math.max(...pts.map(r => r.slice(1).reduce((x, v) => x + (v > 0 ? v : 0), 0)), 0) >= 1e10;   // 분기 합 100억 달러↑ 는 bil(실적 그림과 같은 기준)
   const U = sg.usd ? (usdBig ? { div: 1e9, ko: 'bil USD' } : { div: 1e6, ko: 'mil USD' }) : unitFor(Math.max(...allV.filter((v, k) => true), 1), cur);
-  const top = segLines(names, pts, vis, { vals: (i, j) => pts[i][j + 1] == null ? null : pts[i][j + 1] / U.div, fmt: fmtN, endLab: true,
+  // sg.ci: 이름마다 색 번호(때가 안 겹치는 옛·새 이름은 같은 색을 나눠 쓴다 — 실리콘투 15개 지역) · sg.marks: 기준 바뀐 자리 점선
+  const colors = sg.ci ? sg.ci.map(k => SEG_COLORS[k % SEG_COLORS.length]) : null, marks = sg.marks || null;
+  const top = segLines(names, pts, vis, { vals: (i, j) => pts[i][j + 1] == null ? null : pts[i][j + 1] / U.div, fmt: fmtN, endLab: true, colors, marks,
     stack: SEGSTK && sg.ax !== '수주' });   // 수주·수주잔고는 더하면 뜻이 없다 — 선 그대로
   // 전년 같은 기간과 견준 성장률 — 분기 회사는 4칸, 반기 회사는 2칸 전. 앞 기간이 없거나 0 이하면 비운다.
   // 전년 같은 분기·반기를 **이름으로** 찾는다(3Q26 -> 3Q25). 칸 수로 세면 빈 분기가 있는 회사에서 엉뚱한 칸과 견준다.
@@ -11243,7 +11271,7 @@ function segRender(id) {
       if ((acc < 0.7 && label.size < 3) || sh >= 0.2) { label.add(j); acc += sh; }
     }
   }
-  const bot = segLines(names, pts, vis, { vals: yoy, fmt: pcS, pct: true, H: 300, label, endLab: true });
+  const bot = segLines(names, pts, vis, { vals: yoy, fmt: pcS, pct: true, H: 300, label, endLab: true, colors, marks });
   const ax = esc(sg.ax || '사업부');
   // 수주 지표(수주고·수주잔고·RPO)는 '…별 매출'이 아니다 — 제목을 따로 단다.
   const ttl = sg.ax === '수주' ? '수주 · 수주잔고' : ax + '별 매출';
@@ -11255,7 +11283,7 @@ function segRender(id) {
     (bot ? '<div class="finhead sub">' + ttlY + '</div>' + bot : '') +
     '<div class="finlegend">' + names.map((nm, j) => !has(j) ? '' :
       '<span class="lg seglg' + (off.has(j) ? ' off' : '') + '" data-sid="' + id + '" data-j="' + j + '" style="--c:' +
-      SEG_COLORS[j % SEG_COLORS.length] + '">' + esc(nm) + '</span>').join('') +
+      (colors ? colors[j] : SEG_COLORS[j % SEG_COLORS.length]) + '">' + esc(nm) + '</span>').join('') +
     (SEG_UVSET && pts.some(r => SEG_UVSET.has(r[0])) ? '<span class="src" style="font-size:15px"><span style="color:#f0a030">? 붙은 분기는 검산 안 된 값(원문과 총매출이 안 맞음)</span></span>' : '') + '</div>';
 }
 // 한 줄 강조(회원님 12/11) — 범례 이름이나 선·숫자에 마우스를 올리면 그 줄만 진하게
