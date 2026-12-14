@@ -116,3 +116,5 @@
 - 저장소 맨 위 `claude_acct.txt` 가 `2` 면 `ai_seg` 를 쓰는 모든 수집이 2번 토큰(TOK2)으로 시작하고, 2번이 막혀도 1번으로 돌아가지 않는다(Codex 로).
 - `claude_acct.yml`(매시 17분)이 파일이 `2` 일 때만 1번에 짧게 한 번 묻고, 5시간 창 < 50%·다른 창 < 85% 면 `1` 로 되돌린다.
 - 직접 `claude` 를 부르던 `ai_agent_co`·`ai_jp_co`·`ai_web_co`·`ai_fpi_co` 도 `ai_seg.run_guarded` 로 한도 감시. 실시간 서버(`realtime/brief.py`)는 `_cc_read` 가 그 계정을 풀릴 때까지 쉬게 한다.
+- 12/14 세션에서 위키 도구(InvestingWiki `jp_tdnet` — TDnet 결산설명 자료 원문)로 빈 B2C 17곳을 읽어 JT·메르카리·소니 11분기를 채웠다(숫자는 읽은 원문과 `ai_qa_jp.clean` 으로 대조). 나머지 14곳은 TDnet 에 설명자료를 안 올리고 회사 사이트는 막혀 있다.
+  qa_jp 실행 중에 jp_*.json 을 올리면 그 실행의 save 가 덮으니, 실행이 끝난 뒤에 올린다.
