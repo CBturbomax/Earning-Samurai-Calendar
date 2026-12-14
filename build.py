@@ -6962,7 +6962,9 @@ def build():
     for k, r in AI.items():
         if k not in on_screen or not r.get("label"):
             continue
-        if r.get("alt") or not seg.get(k):
+        # 손값(seg_hand)이 같은 기준(같은 이름)으로 깔린 회사는 alt 여도 잇는다 — 애니컬러처럼 공식 부문이 없어
+        # 설명자료의 매출 구분을 손으로 깐 회사(12/14). 이름이 둘 이상 맞아야 붙는다(아래 검사).
+        if (r.get("alt") and k not in SEG_HAND_KEYS) or not seg.get(k):
             continue                 # 기준이 다르면 이어 붙이지 않는다 — 아래 '지금 기준 시계열'이 대신한다
         lab, vals = r["label"], dict(zip(r.get("names") or [], r.get("vals") or []))
         cur = seg.get(k)
@@ -6985,9 +6987,19 @@ def build():
         if k not in on_screen:
             continue
         labs = sorted(r.get("pts") or {}, key=lab_key)
+        cur = seg.get(k)
+        if k in SEG_HAND_KEYS and cur:
+            # 손값 회사는 통째로 바꾸지 않고, 손값 뒤 새 분기만 같은 이름 칸에 잇는다(애니컬러 12/14).
+            for l in labs:
+                if lab_key(l) <= lab_key(cur["pts"][-1][0]):
+                    continue
+                v = r["pts"][l]
+                if sum(1 for n in cur["names"] if v.get(n) is not None) < 2:
+                    continue
+                cur["pts"].append([l] + [int(v[n]) if v.get(n) is not None else None for n in cur["names"]])
+            continue
         if len(labs) < 4:
             continue
-        cur = seg.get(k)
         if cur and lab_key(cur["pts"][-1][0]) >= lab_key(labs[-1]) and len(cur["pts"]) >= len(labs):
             continue
         names = r["names"]
