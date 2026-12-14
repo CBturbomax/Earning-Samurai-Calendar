@@ -118,3 +118,5 @@
 - 직접 `claude` 를 부르던 `ai_agent_co`·`ai_jp_co`·`ai_web_co`·`ai_fpi_co` 도 `ai_seg.run_guarded` 로 한도 감시. 실시간 서버(`realtime/brief.py`)는 `_cc_read` 가 그 계정을 풀릴 때까지 쉬게 한다.
 - 12/14 세션에서 위키 도구(InvestingWiki `jp_tdnet` — TDnet 결산설명 자료 원문)로 빈 B2C 17곳을 읽어 JT·메르카리·소니 11분기를 채웠다(숫자는 읽은 원문과 `ai_qa_jp.clean` 으로 대조). 나머지 14곳은 TDnet 에 설명자료를 안 올리고 회사 사이트는 막혀 있다.
   qa_jp 실행 중에 jp_*.json 을 올리면 그 실행의 save 가 덮으니, 실행이 끝난 뒤에 올린다.
+- 12/14 회원님 "뭐가 됐든 허가할 테니 다 채워" — 이 세션 네트워크를 earning-samurai 환경으로 옮기고 빈 회사 IR 호스트를 허용해 **세션 안에서** `QA_SAVE=1 scrape_qa_jp.py 코드…` → `ai_qa_jp.py 코드…`(세션 안 클로드, `CLAUDE_CODE_REMOTE` 면 토큰 없이 돈다)로 메이지 5분기를 채웠다.
+  무인양품(429)·stockanalysis(403)는 사이트가 막아 손대지 않았다. 나머지(산에이·에디온·빅카메라·파크24·저스트·이치방야·스기·선드럭 …)는 회사 사이트에 질의응답·설명자료가 안 보인다.
