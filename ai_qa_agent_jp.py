@@ -33,7 +33,7 @@ SECS = int(os.environ.get("QA_AGENT_SECS", "1320"))
 WORKERS = int(os.environ.get("QA_AGENT_WORKERS", "4"))
 BACK = int(os.environ.get("QA_BACK", "4"))
 RETRY_DAYS = 7
-AV = "2"                 # 올리면 7일 안 기다리고 다시 묻는다(12/13 발언 필수로 바꿈)
+AV = "3"                 # 올리면 7일 안 기다리고 다시 묻는다(12/13 발언 필수로 바꿈)
 RULES = A.PROMPT.split("규칙\n", 1)[1].split("\n\n지난 분기", 1)[0].replace("{{", "{").replace("}}", "}")
 RULES = "\n".join(l for l in RULES.splitlines() if "none" not in l)
 
@@ -44,6 +44,9 @@ PROMPT = """너는 일본 상장사 IR 자료를 읽는 조사원이다. 「{nam
    이미 정리된 분기는 빼라: {have}
 2. 질의응답 자료가 없는 분기는 그 분기 결산설명회 자료(決算説明資料·プレゼン·발표 원고)를 읽는다.
 3. 회사 공식 자료(IR 사이트·TDnet)를 우선. 결산설명회 전문을 옮긴 書き起こし 기사도 된다. 증권사·블로그의 해석은 쓰지 마라.
+4. 회사 사이트가 막혀(403·429·응답 없음) 못 읽으면 **영어 컨콜 전문**(earnings call transcript — Motley Fool·회사 영문 IR 의
+   transcript·script 등, 경영진·애널리스트 발언이 그대로 실린 것)을 찾아 읽는다. 큰 회사(ADR·해외 투자자 대상 설명회)는 대개 있다.
+   이것도 원문 발언 그대로 옮긴 것만 쓴다(요약 기사·AI 요약 사이트는 안 된다).
 참고 주소(열리면 쓰고, 안 열리면 무시): {urls}
 
 답은 JSON 하나만:
