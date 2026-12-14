@@ -23,16 +23,15 @@ jobs:
           K: ${{ secrets.EDINETDB_KEY }}
         run: |
           U="Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0"
-          { echo "== edinetdb docs"; curl -sS -A "$U" https://edinetdb.jp/developers | grep -oE '/v1/[a-zA-Z0-9_/{}.-]+' | sort -u | head -60
-            for e in "" /shareholders /major-shareholders /officers /large-holdings /financials; do echo "== edinetdb E07801$e"; curl -sS -H "X-API-Key: $K" "https://edinetdb.jp/v1/companies/E07801$e" | head -c 700; echo; done
-            echo "== edinet v2 nokey"; curl -sS -o /dev/null -w "%{http_code}\n" "https://api.edinet-fsa.go.jp/api/v2/documents.json?date=2026-12-10&type=2"
-            echo "== edinet web"; curl -sS -A "$U" -o /dev/null -w "%{http_code}\n" "https://disclosure2.edinet-fsa.go.jp/week0010.aspx"
-            echo "== dart"; curl -sS -A "$U" -o /dev/null -w "%{http_code}\n" "https://dart.fss.or.kr/dsab007/main.do"
-            echo "== opendart"; curl -sS "https://opendart.fss.or.kr/api/list.json?crtfc_key=x" | head -c 200; echo
+          { echo "== status"; curl -sS -H "X-API-Key: $K" "https://edinetdb.jp/v1/status" | head -c 600; echo
+            echo "== text-blocks"; curl -sS -H "X-API-Key: $K" "https://edinetdb.jp/v1/companies/E07801/text-blocks" | python3 -c "import sys,json;d=json.load(sys.stdin);print(json.dumps(d,ensure_ascii=False)[:2500])"
+            echo "== shareholders full"; curl -sS -H "X-API-Key: $K" "https://edinetdb.jp/v1/companies/E07801/shareholders" | python3 -c "import sys,json;d=json.load(sys.stdin);print(len(d.get('data',[])), json.dumps(d['data'][:3],ensure_ascii=False)[:2000]); print({k:v for k,v in d.items() if k!='data'})"
+            echo "== major full"; curl -sS -H "X-API-Key: $K" "https://edinetdb.jp/v1/companies/E07801/major-shareholders" | python3 -c "import sys,json;d=json.load(sys.stdin);print(len(d.get('data',[])), [ (r.get('fiscal_year'),r.get('holder_name'),r.get('ratio_pct')) for r in d['data'][:12]]); print({k:v for k,v in d.items() if k!='data'})"
+            echo "== edinet v2 body"; curl -sS "https://api.edinet-fsa.go.jp/api/v2/documents.json?date=2026-12-10&type=2" | head -c 300; echo
           } > /tmp/probe.txt 2>&1
       - name: 결과를 probe-out 가지에
         if: always()
         run: |
           cd /tmp && rm -rf po && mkdir po && cd po && git init -q
-          cp /tmp/probe.txt /tmp/tr*.html . ; git add . && git -c user.name=bot -c user.email=b@b commit -qm probe
+          cp /tmp/probe.txt . ; git add . && git -c user.name=bot -c user.email=b@b commit -qm probe
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/probe-out
