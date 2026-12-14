@@ -8189,6 +8189,12 @@ td.dim { color:var(--mute); font-size:18px; }
 .fcrow { display:flex; flex-wrap:nowrap; align-items:flex-end; gap:0 16px; }   /* 옆에 — 밑으로 내리지 않는다(12/14 회원님 "옆에 하라니까") */
 .fcrow > .fcbox { flex:0 0 auto; }
 .fcrow > .hdbox { flex:1 1 0; min-width:0; }
+/* 칸 높이·윗선을 연간 표와 맞춘다(12/14 회원님 "왜 저렇게 다 제각각이야") — 머리 52px · 줄 37px, 시가총액 상자만큼 내려 표 윗선을 같게 */
+.fcrow:has(.fccap) { align-items:flex-start; }
+.fcrow:has(.fccap) > .hdbox { margin-top:59px; }
+.fcrow .hdtab th, .fcrow .hdtab td { padding-top:0; padding-bottom:0; }
+.fcrow .hdtab thead tr { height:52px; }
+.fcrow .hdtab tbody tr { height:37px; }
 .fcrow .hdtab { width:100%; table-layout:fixed; }
 .fcrow .hdtab col.c1 { width:auto; } .fcrow .hdtab col.c2 { width:150px; } .fcrow .hdtab col.c3 { width:72px; }
 .fcrow .hdtab tbody th { overflow:hidden; text-overflow:ellipsis; }
