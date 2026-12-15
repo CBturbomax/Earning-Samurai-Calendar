@@ -2941,6 +2941,12 @@ def load_ord():
         have = rp.setdefault("us:" + t, {})
         for d, v in rec.get("pts") or []:
             have.setdefault(d, v)
+    # 10-Q 전에 보도자료 본문에서 옮긴 RPO(data/seg_hand_cells.json 의 "rpo" — 오라클 4Q26, 12/15). 공시 값이 오면 그쪽이 이긴다.
+    for k, rec in (_read_stocks("seg_hand_cells.json").get("stocks") or {}).items():
+        if k.startswith("us:") and rec.get("rpo"):
+            have = rp.setdefault(k, {})
+            for d, v in rec["rpo"].items():
+                have.setdefault(d, v)
     for k, by_d in rp.items():
         if len(by_d) >= 2:
             out[k] = {"names": ["수주잔고(RPO)"], "pts": [[d, v] for d, v in sorted(by_d.items())]}
