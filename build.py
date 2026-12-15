@@ -5341,10 +5341,26 @@ def load_monthly(packed):
     except (ValueError, OSError) as e:
         print(f"  ! monthly_jp.json 읽기 실패: {e}")
         td_rows = []
+    td_all = td_rows
     td_rows = [r for r in td_rows if _monthly_sales_td(r)]
 
     web = load_monthly_web()
     ir = load_monthly_ir()
+    # **이미 회사 IR·기사로 화면에 실리는 회사**는 제목이 KPI 꼴이라 걸러진 TDnet 공시도 다시 넣는다 — 그 공시의 첨부에서 바로 그 달이
+    # 읽혔을 때만(12/15 핏이지 212A: 제목 「主要KPI（会員数…）」 이라 TDnet 줄이 빠지고, 같은 공시를 옮긴 회사 IR 사본은 예전 규칙으로
+    # 10월까지만 읽혀 11월 141.7 을 읽어 놓고도 화면은 10월에 머물렀다).
+    try:
+        _nums = json.loads((HERE / "data" / "monthly_nums_jp.json").read_text(encoding="utf-8")).get("codes", {})
+    except (ValueError, OSError):
+        _nums = {}
+    _kept = {id(r) for r in td_rows}
+    for r in td_all:
+        code = str(r.get("code") or "")
+        if id(r) in _kept or not (code in ir or code in web):
+            continue
+        v = ((_nums.get(code) or {}).get("months") or {}).get(str(r.get("period") or ""))
+        if v and r.get("doc") and v.get("doc") == r.get("doc"):
+            td_rows.append(r)
 
     known, sect = {}, {}
     for q in packed:
