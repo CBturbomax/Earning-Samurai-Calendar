@@ -7433,6 +7433,8 @@ def build():
         "noAuto": [m for m in MARKET_ORDER if MARKETS[m].get("auto") is False],
         "euSa": {c: v["sa"] for c, v in companies_eu.COMPANIES.items()},
         "ord": ord_out,
+        # 운영 지표(매장 수·회원 수 등) — 회사 공시에서 손으로 옮긴 것(data/kpi_hand.json · 회원님 12/15 핏이지). 매출이 아니라 따로 그린다.
+        "kpi": {k: v for k, v in _read_stocks("kpi_hand.json").get("stocks", {}).items() if k in on_screen},
         # 일본 월매출(月次). [날짜, 시각, 코드, 한글명, 원문명, 대상월, 달정확도,
         #                  제목, 첨부, 시총, 업종] — 여기는 '무엇을 언제 냈나'고
         # 숫자는 monthlyNum 에 따로 있다(못 읽은 종목은 거기 없다).
@@ -10739,6 +10741,8 @@ function finBlock(m, code) {
   const gg = usdSeg(D.geo && D.geo[key], cur0), og = usdSeg(D.ord && D.ord[key], cur0);
   if (gg) html += segChart(gg, f.cur || 'USD');
   if (og) html += segChart(og, f.cur || 'USD');
+  // 운영 지표(매장 수·회원 수 — 회원님 12/15 핏이지) — 지표마다 그림 하나. 단위가 돈이 아니라 환산하지 않는다.
+  ((D.kpi && D.kpi[key]) || []).forEach(k => { html += segChart(Object.assign({ kpi: 1 }, k), ''); });
   // 사업부·지역 그림 밑에도 같은 기간 막대 — 맨 위까지 올라가지 않고 고치게(회원님 12/10)
   // 사업부·지역 밑 기간 막대도 뺐다(12/12) — 각 차트의 분기 글씨 줄로 고른다
   html += rtSegBlock(key);
@@ -11454,11 +11458,12 @@ function segRender(id) {
   const vis = j => has(j) && !off.has(j);
   const allV = pts.flatMap(r => r.slice(1).filter(v => v != null));
   const usdBig = sg.usd && Math.max(...pts.map(r => r.slice(1).reduce((x, v) => x + (v > 0 ? v : 0), 0)), 0) >= 1e10;   // 분기 합 100억 달러↑ 는 bil(실적 그림과 같은 기준)
-  const U = sg.usd ? (usdBig ? { div: 1e9, ko: 'bil USD' } : { div: 1e6, ko: 'mil USD' }) : unitFor(Math.max(...allV.filter((v, k) => true), 1), cur);
+  const U = sg.kpi ? { div: 1, ko: sg.unit || '' } :
+    sg.usd ? (usdBig ? { div: 1e9, ko: 'bil USD' } : { div: 1e6, ko: 'mil USD' }) : unitFor(Math.max(...allV.filter((v, k) => true), 1), cur);
   // sg.ci: 이름마다 색 번호(때가 안 겹치는 옛·새 이름은 같은 색을 나눠 쓴다 — 실리콘투 15개 지역) · sg.marks: 기준 바뀐 자리 점선
   const colors = sg.ci ? sg.ci.map(k => SEG_COLORS[k % SEG_COLORS.length]) : null, marks = sg.marks || null;
   const top = segLines(names, pts, vis, { vals: (i, j) => pts[i][j + 1] == null ? null : pts[i][j + 1] / U.div, fmt: fmtN, endLab: true, colors, marks,
-    stack: SEGSTK && sg.ax !== '수주' });   // 수주·수주잔고는 더하면 뜻이 없다 — 선 그대로
+    stack: SEGSTK && sg.ax !== '수주' && !sg.kpi });   // 수주·수주잔고는 더하면 뜻이 없다 — 선 그대로
   // 전년 같은 기간과 견준 성장률 — 분기 회사는 4칸, 반기 회사는 2칸 전. 앞 기간이 없거나 0 이하면 비운다.
   // 전년 같은 분기·반기를 **이름으로** 찾는다(3Q26 -> 3Q25). 칸 수로 세면 빈 분기가 있는 회사에서 엉뚱한 칸과 견준다.
   // 그림은 1Q18 부터지만 2017년 값(sg.pts 전체)으로 1Q18 의 YoY 도 낸다.
@@ -11490,8 +11495,8 @@ function segRender(id) {
   const bot = segLines(names, pts, visY, { vals: yoy, fmt: pcS, pct: true, H: 300, label, endLab: true, colors, marks });
   const ax = esc(sg.ax || '사업부');
   // 수주 지표(수주고·수주잔고·RPO)는 '…별 매출'이 아니다 — 제목을 따로 단다.
-  const ttl = sg.ax === '수주' ? '수주 · 수주잔고' : ax + '별 매출';
-  const ttlY = sg.ax === '수주' ? '수주 · 수주잔고 성장률 (YoY)' : ax + '별 매출 성장률 (YoY)';
+  const ttl = sg.kpi ? esc(sg.ttl || '운영 지표') : sg.ax === '수주' ? '수주 · 수주잔고' : ax + '별 매출';
+  const ttlY = sg.kpi ? esc(sg.ttl || '운영 지표') + ' 증가율 (YoY)' : sg.ax === '수주' ? '수주 · 수주잔고 성장률 (YoY)' : ax + '별 매출 성장률 (YoY)';
   // 범례 — 매출 그림 밑(k='')과 성장률 그림 밑(k='y')에 하나씩. 누르면 그 그림의 선만 끄고 켠다.
   const leg = (o, k) => '<div class="finlegend">' + names.map((nm, j) => !has(j) ? '' :
     '<span class="lg seglg' + (o.has(j) ? ' off' : '') + '" data-sid="' + id + '" data-k="' + k + '" data-j="' + j + '" style="--c:' +
