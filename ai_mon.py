@@ -15,7 +15,7 @@ import json
 import os
 import re
 import time
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import ai_seg
@@ -99,6 +99,28 @@ def main():
         else:
             continue
         todo.append((url, code, day, name, title))
+    # **표 규칙이 읽기는 했는데 이번 달이 빠진 공시**(12/15 회원님 "212A 11월 월매출 나왔는데 그대로 10월"). 12월 공시 176곳 중
+    # 22곳이 「읽음」으로 끝났지만 정작 보고한 달(11월)은 없었다 — 두 단 표의 아랫단·첫 달 한 칸 표 같은 구멍. 표 규칙을 고쳐도 새 꼴은
+    # 또 나온다. 그래서 **최근 45일 공시 중 보고한 달이 어느 소스에도 없는 것**은 AI 에 묻는다(한 번만 — asked).
+    try:
+        have_m = {}
+        srcs = [nums] + [json.loads(f.read_text(encoding="utf-8")) for f in (HERE / "data").glob("monthly_*_jp*.json")
+                          if f.name.startswith(("monthly_nums", "monthly_rt", "monthly_ir", "monthly_web", "monthly_ai"))]
+        for d in srcs:
+            for c, r in (d.get("codes") or {}).items():
+                if isinstance(r, dict):
+                    have_m.setdefault(c, set()).update(r.get("months") or {})
+        cut45 = (date.today() - timedelta(days=45)).isoformat()
+        queued = {t[0] for t in todo}
+        for r in rows:
+            url, code, per = r.get("doc"), r.get("code"), r.get("period") or ""
+            if (not url or url in asked_all or url in queued or r.get("date", "") < cut45 or not r.get("pok")
+                    or not re.fullmatch(r"20\d\d-\d\d", per) or per in have_m.get(code, set())):
+                continue
+            todo.append((url, code, r["date"], r.get("name", ""), r.get("title", "")))
+            queued.add(url)
+    except (OSError, ValueError) as e:
+        print(f"  ! 이번 달 빠진 공시 고르기 실패: {e!r}"[:160])
     # 회사 IR 페이지의 월차 PDF 중 표 규칙이 못 읽은 것(monthly_ir_jp.json 의 skip) — 주소의 도메인으로 회사를 잇는다.
     # 2023년 이전으로 보이는 파일은 뺀다(화면은 최근 2년). 발표일을 모르니 오늘로 두고, 달은 PDF 가 말하는 대로 받되 오늘보다 앞이어야 한다.
     try:
