@@ -8338,8 +8338,10 @@ body:not(.ph) .md .finsvg.endlab { max-width:calc(900px * var(--k)); min-width:0
 .finsvg .fl.yoy { stroke:#5B9BD5; }
 .finsvg .dot { stroke:#0f1419; stroke-width:1.2; }
 /* 한 줄 강조(회원님 12/11): 범례나 선에 올리면(폰은 누르면) 그 줄만 진하게, 나머지는 흐리게 */
-.segwrap.hl .finsvg .sl { opacity:.12; transition:opacity .12s; }
-.segwrap.hl .finsvg .sl.on { opacity:1; }
+.segwrap.hl .finsvg .sl > * { transition:opacity .12s; }
+.segwrap.hl .finsvg .sl:not(.on) > :not(.qon) { opacity:.12; }
+/* 강조한 줄은 숨긴 숫자까지 전부, 짚은 분기 숫자는 흐린 줄이어도 또렷하게(회원님 12/15) */
+.segwrap.hl .finsvg .sl.on .vh { display:inline; }
 .segwrap.hl .finsvg .sl.on path { stroke-width:4.5; }
 .finsvg .dot.opm { fill:#ED7D31; }
 /* 분기 짚기(12/15) — 숨긴 숫자는 그 분기를 짚을 때만 */
@@ -11157,12 +11159,12 @@ function segLines(names, pts, vis, opt) {
         // 테두리(허연 번짐) 없이 맨글씨 — 조각 밝기로 고른 검정/흰색만으로 읽힌다(회원님 12/15 "흐림처리 별로").
         const st = 'font-weight:800;fill:' + tf + ';stroke:none;pointer-events:none';
         if (tw(f) <= bw + 1 && h >= f + 2)
-          g += '<text x="' + x.toFixed(1) + '" y="' + ((ya + yb) / 2 + f * 0.36).toFixed(1) + '" text-anchor="middle" style="font-size:' + f + 'px;' + st + '">' + txt + '</text>';
+          g += '<text data-q="' + esc(r[0]) + '" x="' + x.toFixed(1) + '" y="' + ((ya + yb) / 2 + f * 0.36).toFixed(1) + '" text-anchor="middle" style="font-size:' + f + 'px;' + st + '">' + txt + '</text>';
         else {
           let fv = Math.min(IF, Math.floor(bw - 2));        // 세로 — 글씨 높이는 막대 폭 안, 길이는 조각 높이 안
           while (fv > 9 && tw(fv) > h - 3) fv--;
           if (fv >= 9 && tw(fv) <= h - 3)
-            g += '<text transform="translate(' + (x + fv * 0.36).toFixed(1) + ',' + ((ya + yb) / 2).toFixed(1) + ') rotate(-90)" text-anchor="middle" style="font-size:' + fv + 'px;' + st + '">' + txt + '</text>';
+            g += '<text data-q="' + esc(r[0]) + '" transform="translate(' + (x + fv * 0.36).toFixed(1) + ',' + ((ya + yb) / 2).toFixed(1) + ') rotate(-90)" text-anchor="middle" style="font-size:' + fv + 'px;' + st + '">' + txt + '</text>';
           // 조각이 작아 못 적은 숫자 — 평소엔 숨기고 그 분기에 마우스를 올리면(폰은 누르면) 조각 옆에 띄운다(회원님 12/15)
           else g += '<text class="vn vh" data-q="' + esc(r[0]) + '" x="' + (x + bw / 2 + 4).toFixed(1) + '" y="' + ((ya + yb) / 2 + IF * 0.36).toFixed(1) +
             '" style="font-size:' + IF + 'px;font-weight:800;paint-order:stroke;stroke:#0b0f14;stroke-width:4px;fill:' + c + '">' + txt + '</text>';
@@ -11188,7 +11190,7 @@ function segLines(names, pts, vis, opt) {
     });
   }
   // 점 숫자 하나 — 실적 YoY 와 같은 자리 규칙: 기본은 점 위, 음수·위로 넘친 점은 점 아래. 막히면 반대쪽·한 칸 더. 자리가 없으면 안 적는다('').
-  const putLab = (x, yy, v, c) => {
+  const putLab = (x, yy, v, c, q) => {
     const txt = opt.fmt(v), w = txt.length * FS * 0.6;
     const down = opt.pct && ((v < 0 && v >= lo) || v > hi);
     const o1 = FS * 0.77, o2 = FS * 1.46, o3 = FS * 1.85, o4 = FS * 2.54;
@@ -11196,7 +11198,7 @@ function segLines(names, pts, vis, opt) {
     const ty = cand.find(t => !hit(x, t, w));
     if (ty == null) return '';
     placed.push([x, ty, w]);
-    return '<text class="vn" x="' + x.toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="middle" style="font-size:' + FS + 'px;font-weight:800;' +
+    return '<text class="vn" data-q="' + esc(q) + '" x="' + x.toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="middle" style="font-size:' + FS + 'px;font-weight:800;' +
       'paint-order:stroke;stroke:#0b0f14;stroke-width:4px;stroke-linejoin:round;fill:' +   // 모든 선 그림 숫자에 어두운 테두리(12/9 가독성)
       (opt.pct && !multi && v < 0 ? '#5fb3ff' : c) + '">' + txt + '</text>';
   };
@@ -11223,7 +11225,7 @@ function segLines(names, pts, vis, opt) {
       // lastOnly: 칸이 많으면 끝 숫자만   // 부문이 많으면 핵심 부문만 숫자를 적는다(선·점은 다 그린다)
       // 선이 많은 기준 바뀜 그림(opt.marks)은 숫자를 나중에 한꺼번에 — 맨 끝 분기 숫자부터 자리를 잡는다(실리콘투: 3Q26 '기타 국가' 1,361 이 빠졌다)
       if (opt.marks) { later.push({ j, i, v, x, yy, c }); return; }
-      const t = putLab(x, yy, v, c);
+      const t = putLab(x, yy, v, c, pts[i][0]);
       if (t) body += t; else hid.push({ j, i, v, x, yy, c });
     });
     body += '</g>';
@@ -11231,7 +11233,7 @@ function segLines(names, pts, vis, opt) {
   if (later.length) {
     const lastI = Math.max(...later.map(q => q.i));
     later.filter(q => q.i === lastI).sort((p, q) => q.v - p.v).concat(later.filter(q => q.i !== lastI))
-      .forEach(q => { const t = putLab(q.x, q.yy, q.v, q.c); if (t) body += '<g class="sl" data-j="' + q.j + '">' + t + '</g>'; else hid.push(q); });
+      .forEach(q => { const t = putLab(q.x, q.yy, q.v, q.c, pts[q.i][0]); if (t) body += '<g class="sl" data-j="' + q.j + '">' + t + '</g>'; else hid.push(q); });
   }
   // 숨긴 숫자의 자리 — 보이는 숫자와 같은 칸의 다른 숨긴 숫자를 피해서. 자리가 없으면 점 바로 위(그 분기만 잠깐 보이니 괜찮다).
   if (hid.length) {
@@ -11241,9 +11243,10 @@ function segLines(names, pts, vis, opt) {
       const down = opt.pct && ((q.v < 0 && q.v >= lo) || q.v > hi);
       const o1 = FS * 0.77, o2 = FS * 1.46, o3 = FS * 1.85, o4 = FS * 2.54;
       const cand = (down ? [o2, -o1, o4, -o3] : [-o1, o2, -o3, o4]).map(o => q.yy + o).filter(t => t > 12 && t < BASE - 2);
-      const free = t => !hit(q.x, t, w) && !hp.some(z => z[0] === q.i && Math.abs(z[1] - t) < FS + 1);
-      const ty = cand.find(free) ?? cand.find(t => !hp.some(z => z[0] === q.i && Math.abs(z[1] - t) < FS + 1)) ?? cand[0] ?? q.yy - o1;
-      hp.push([q.i, ty]);
+      // 다른 숨긴 숫자는 같은 칸뿐 아니라 옆 칸 것과도 안 겹치게 — 한 줄을 강조하면 그 줄 숨긴 숫자가 한꺼번에 뜬다
+      const near = t => hp.some(z => Math.abs(z[2] - q.x) < (z[3] + w) / 2 + 2 && Math.abs(z[1] - t) < FS + 1);
+      const ty = cand.find(t => !hit(q.x, t, w) && !near(t)) ?? cand.find(t => !near(t)) ?? cand[0] ?? q.yy - o1;
+      hp.push([q.i, ty, q.x, w]);
       body += '<g class="sl" data-j="' + q.j + '"><text class="vn vh" data-q="' + esc(pts[q.i][0]) + '" x="' + q.x.toFixed(1) + '" y="' + ty.toFixed(1) +
         '" text-anchor="middle" style="font-size:' + FS + 'px;font-weight:800;paint-order:stroke;stroke:#0b0f14;stroke-width:4px;stroke-linejoin:round;fill:' +
         (opt.pct && !multi && q.v < 0 ? '#5fb3ff' : q.c) + '">' + txt + '</text></g>';
