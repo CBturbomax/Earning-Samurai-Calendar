@@ -10954,11 +10954,21 @@ function segChart(sg, cur) {
     const lastRow = pts[pts.length - 1];
     const tot = lastRow.slice(1).reduce((a, v) => a + (v > 0 ? v : 0), 0);
     const big = names.map((_, j) => j).filter(j => lastRow[j + 1] != null && lastRow[j + 1] >= tot * 0.1);
+    // 다만 **부문 이름이 앞뒤로 똑같고 모두 한 방향으로 움직였으면**(다 늘거나 다 줄면) 기준 바뀜이 아니라 인수·회복·급성장이다 —
+    // 그 자리에서 자르지 않는다(회원님 12/15 이글루: 파이오링크 편입으로 솔루션이 15배 → 옛 기준으로 갈려 1Q18~3Q25 가 따로 놀았다.
+    // 전수 381종목 — 로열캐리비안 3Q21 회복 · 부킹 3Q20 등). 기준 바뀜은 한쪽이 늘고 다른 쪽이 줄거나(옮겨 감) 이름이 바뀐다.
     for (let i = pts.length - 1; i > 0; i--) {
-      if (big.some(j => { const a = pts[i - 1][j + 1], b = pts[i][j + 1];
-                          return a != null && b != null && a > 0 && (b / a > 4 || b / a < 0.25); })) {
-        if (pts.length - i >= 2) cut = i;
-        break;
+      // 계절 타는 부문(이글루 솔루션: 4분기에 몰려 1Q 가 4Q 의 1/17)은 전년 같은 분기와도 4배 넘게 달라야 바뀐 자리로 본다(12/15).
+      const jump = (a, b) => a != null && b != null && a > 0 && (b / a > 4 || b / a < 0.25);
+      if (big.some(j => jump(pts[i - 1][j + 1], pts[i][j + 1]))) {
+        const has = r => names.map((_, j) => j).filter(j => r[j + 1] != null && r[j + 1] > 0 && pts.slice(-2).some(q => q[j + 1] != null));
+        const A = has(pts[i - 1]), B = has(pts[i]);
+        const rs = A.map(j => pts[i][j + 1] / pts[i - 1][j + 1]);
+        const oneWay = A.length && A.join() === B.join() && (rs.every(x => x >= 0.7) || rs.every(x => x <= 1.43));
+        const season = !big.some(j => { const b = pts[i][j + 1], y = i >= 4 ? pts[i - 4][j + 1] : null;
+                                       return jump(pts[i - 1][j + 1], b) && (y == null || !(y > 0) || jump(y, b)); });
+        if (!oneWay && !season && pts.length - i >= 2) cut = i;
+        break;                                        // 가장 최근 자리만 본다 — 가짜면 안 자를 뿐 더 앞을 찾지 않는다(찾으면 옛 분기를 더 잃었다, 시험 116종목)
       }
     }
   }
@@ -10966,7 +10976,12 @@ function segChart(sg, cur) {
   if (live.size >= 2 && live.size < names.length) {
     let lastDead = -1;
     pts.forEach((r, i) => { if (r.slice(1).some((v, j) => v != null && !live.has(j))) lastDead = i; });
-    if (!cut && lastDead >= 0 && pts.length - (lastDead + 1) >= 2) cut = lastDead + 1;
+    // 끝난 줄이 **늘 매출의 5% 미만**이고 남은 부문이 그 자리 앞뒤로 다 있으면 기준 바뀜이 아니다 — 자잘한 '기타'·조정 줄이 끊긴 것뿐
+    // (이글루 3Q24 '기타' 6억 하나가 4Q24 를 기준 바뀐 자리로 만들었다). 그 줄은 아래 onlyLive 가 지운다. 전수 157종목.
+    const tot = r => r.slice(1).reduce((a, v) => a + (v > 0 ? v : 0), 0);
+    const tiny = names.map((_, j) => j).filter(j => !live.has(j)).every(j => pts.every(r => !(r[j + 1] > 0) || r[j + 1] < tot(r) * 0.05));
+    const keep = lastDead >= 0 && [...live].every(j => pts[lastDead][j + 1] != null);
+    if (!cut && lastDead >= 0 && pts.length - (lastDead + 1) >= 2 && !(tiny && keep)) cut = lastDead + 1;
   }
   const onlyLive = r => [r[0]].concat(r.slice(1).map((v, j) => live.size >= 2 && !live.has(j) ? null : v));
   let nowPts = pts.slice(cut).map(onlyLive);

@@ -6,7 +6,7 @@
 "2025-10-14",
 "2027-02-23"
 ],
-"count": 455,
+"count": 395,
 "ok_days": [
 "2025-10-14",
 "2025-10-22",
@@ -25,7 +25,6 @@
 "2025-11-12",
 "2025-11-13",
 "2025-11-14",
-"2026-01-06",
 "2026-01-08",
 "2026-01-23",
 "2026-01-26",
@@ -74,7 +73,6 @@
 "2026-05-14",
 "2026-05-15",
 "2026-07-07",
-"2026-07-14",
 "2026-07-20",
 "2026-07-23",
 "2026-07-27",
@@ -138,10 +136,9 @@
 "2025-11-07": 7,
 "2025-11-10": 8,
 "2025-11-11": 3,
-"2025-11-12": 5,
-"2025-11-13": 9,
-"2025-11-14": 32,
-"2026-01-06": 1,
+"2025-11-12": 4,
+"2025-11-13": 6,
+"2025-11-14": 24,
 "2026-01-08": 1,
 "2026-01-23": 1,
 "2026-01-26": 2,
@@ -149,7 +146,7 @@
 "2026-01-28": 2,
 "2026-01-29": 1,
 "2026-01-30": 1,
-"2026-02-02": 2,
+"2026-02-02": 1,
 "2026-02-04": 5,
 "2026-02-05": 3,
 "2026-02-06": 6,
@@ -159,19 +156,19 @@
 "2026-02-12": 3,
 "2026-02-13": 2,
 "2026-02-20": 2,
-"2026-02-23": 3,
+"2026-02-23": 2,
 "2026-02-25": 4,
-"2026-02-26": 4,
+"2026-02-26": 3,
 "2026-03-11": 2,
-"2026-03-12": 2,
+"2026-03-12": 1,
 "2026-03-16": 1,
 "2026-03-17": 2,
 "2026-03-18": 10,
-"2026-03-19": 5,
+"2026-03-19": 4,
 "2026-03-20": 2,
-"2026-03-23": 7,
+"2026-03-23": 2,
 "2026-03-24": 2,
-"2026-04-07": 2,
+"2026-04-07": 1,
 "2026-04-14": 1,
 "2026-04-21": 2,
 "2026-04-23": 1,
@@ -186,11 +183,10 @@
 "2026-05-08": 8,
 "2026-05-11": 2,
 "2026-05-12": 8,
-"2026-05-13": 6,
-"2026-05-14": 9,
-"2026-05-15": 26,
+"2026-05-13": 4,
+"2026-05-14": 6,
+"2026-05-15": 19,
 "2026-07-07": 1,
-"2026-07-14": 1,
 "2026-07-20": 1,
 "2026-07-23": 1,
 "2026-07-27": 3,
@@ -205,9 +201,9 @@
 "2026-08-07": 6,
 "2026-08-10": 2,
 "2026-08-11": 5,
-"2026-08-12": 6,
-"2026-08-13": 6,
-"2026-08-14": 28,
+"2026-08-12": 5,
+"2026-08-13": 5,
+"2026-08-14": 19,
 "2026-10-08": 1,
 "2026-10-19": 1,
 "2026-10-20": 1,
@@ -225,8 +221,8 @@
 "2026-11-10": 3,
 "2026-11-11": 6,
 "2026-11-12": 4,
-"2026-11-13": 15,
-"2026-11-16": 20,
+"2026-11-13": 8,
+"2026-11-16": 15,
 "2027-01-25": 1,
 "2027-01-27": 1,
 "2027-01-28": 3,
@@ -348,12 +344,6 @@
 "mkt": "KOSDAQ",
 "cap_krw": 178341087300
 },
-"041460": {
-"name": "한국전자인증",
-"sector": "보안",
-"mkt": "KOSDAQ",
-"cap_krw": 87300000000
-},
 "041510": {
 "name": "에스엠",
 "sector": "엔터",
@@ -371,12 +361,6 @@
 "sector": "보안",
 "mkt": "KOSDAQ",
 "cap_krw": 272100000000
-},
-"050960": {
-"name": "수산아이앤티",
-"sector": "보안",
-"mkt": "KOSDAQ",
-"cap_krw": 66800000000
 },
 "051900": {
 "name": "LG생활건강",
@@ -504,12 +488,6 @@
 "mkt": "KOSDAQ",
 "cap_krw": 878479303000
 },
-"131090": {
-"name": "시큐브",
-"sector": "보안",
-"mkt": "KOSDAQ",
-"cap_krw": 36900000000
-},
 "136540": {
 "name": "윈스테크넷",
 "sector": "보안",
@@ -534,18 +512,6 @@
 "mkt": "KOSPI",
 "cap_krw": 3009647317500
 },
-"184230": {
-"name": "SGA솔루션즈",
-"sector": "보안",
-"mkt": "KOSDAQ",
-"cap_krw": 56800000000
-},
-"192250": {
-"name": "케이사인",
-"sector": "보안",
-"mkt": "KOSDAQ",
-"cap_krw": 83000000000
-},
 "192820": {
 "name": "코스맥스",
 "sector": "화장품 ODM",
@@ -557,12 +523,6 @@
 "sector": "보안",
 "mkt": "KOSDAQ",
 "cap_krw": 363600000000
-},
-"208350": {
-"name": "지란지교시큐리티",
-"sector": "보안",
-"mkt": "KOSDAQ",
-"cap_krw": 26700000000
 },
 "214150": {
 "name": "클래시스",
@@ -606,12 +566,6 @@
 "mkt": "KOSDAQ",
 "cap_krw": 1924662996200
 },
-"258790": {
-"name": "소프트캠프",
-"sector": "보안",
-"mkt": "KOSDAQ",
-"cap_krw": 31000000000
-},
 "263860": {
 "name": "지니언스",
 "sector": "보안",
@@ -647,12 +601,6 @@
 "sector": "식품",
 "mkt": "KOSPI",
 "cap_krw": 1298765391400
-},
-"290270": {
-"name": "휴네시온",
-"sector": "보안",
-"mkt": "KOSDAQ",
-"cap_krw": 40400000000
 },
 "290650": {
 "name": "엘앤씨바이오",
@@ -702,12 +650,6 @@
 "mkt": "KOSDAQ",
 "cap_krw": 1039300251000
 },
-"356890": {
-"name": "싸이버원",
-"sector": "보안",
-"mkt": "KOSDAQ",
-"cap_krw": 34400000000
-},
 "376300": {
 "name": "디어유",
 "sector": "엔터",
@@ -731,24 +673,6 @@
 "sector": "보안",
 "mkt": "KOSDAQ",
 "cap_krw": 118200000000
-},
-"418250": {
-"name": "시큐레터",
-"sector": "보안",
-"mkt": "KOSDAQ",
-"cap_krw": 50000000000
-},
-"430690": {
-"name": "한싹",
-"sector": "보안",
-"mkt": "KOSDAQ",
-"cap_krw": 52000000000
-},
-"434480": {
-"name": "모니터랩",
-"sector": "보안",
-"mkt": "KOSDAQ",
-"cap_krw": 41600000000
 },
 "473980": {
 "name": "노머스",
@@ -775,7 +699,7 @@
 "cap_krw": 810694199100
 }
 },
-"ts": "2026-12-14T11:09",
+"ts": "2026-12-15T05:20",
 "rows": [
 {
 "date": "2025-10-14",
@@ -1330,30 +1254,6 @@
 "upcoming": false
 },
 {
-"date": "2025-11-12",
-"time": null,
-"code": "434480",
-"name": "모니터랩",
-"q": "3Q25",
-"kind": "분기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20251112000012",
-"upcoming": false
-},
-{
-"date": "2025-11-13",
-"time": null,
-"code": "050960",
-"name": "수산아이앤티",
-"q": "3Q25",
-"kind": "분기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20251113000905",
-"upcoming": false
-},
-{
 "date": "2025-11-13",
 "time": null,
 "code": "053300",
@@ -1392,18 +1292,6 @@
 {
 "date": "2025-11-13",
 "time": null,
-"code": "258790",
-"name": "소프트캠프",
-"q": "3Q25",
-"kind": "분기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20251113000613",
-"upcoming": false
-},
-{
-"date": "2025-11-13",
-"time": null,
 "code": "271560",
 "name": "오리온",
 "q": "3Q25",
@@ -1411,18 +1299,6 @@
 "sector": "식품",
 "market": "KOSPI",
 "rcept_no": "20251113000368",
-"upcoming": false
-},
-{
-"date": "2025-11-13",
-"time": null,
-"code": "290270",
-"name": "휴네시온",
-"q": "3Q25",
-"kind": "분기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20251113000116",
 "upcoming": false
 },
 {
@@ -1560,18 +1436,6 @@
 {
 "date": "2025-11-14",
 "time": null,
-"code": "041460",
-"name": "한국전자인증",
-"q": "3Q25",
-"kind": "분기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20251114002990",
-"upcoming": false
-},
-{
-"date": "2025-11-14",
-"time": null,
 "code": "042510",
 "name": "라온시큐어",
 "q": "3Q25",
@@ -1668,42 +1532,6 @@
 {
 "date": "2025-11-14",
 "time": null,
-"code": "131090",
-"name": "시큐브",
-"q": "3Q25",
-"kind": "분기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20251114002912",
-"upcoming": false
-},
-{
-"date": "2025-11-14",
-"time": null,
-"code": "184230",
-"name": "SGA솔루션즈",
-"q": "3Q25",
-"kind": "분기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20251114000561",
-"upcoming": false
-},
-{
-"date": "2025-11-14",
-"time": null,
-"code": "192250",
-"name": "케이사인",
-"q": "3Q25",
-"kind": "분기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20251114000214",
-"upcoming": false
-},
-{
-"date": "2025-11-14",
-"time": null,
 "code": "203650",
 "name": "드림시큐리티",
 "q": "3Q25",
@@ -1711,18 +1539,6 @@
 "sector": "보안",
 "market": "KOSDAQ",
 "rcept_no": "20251114002823",
-"upcoming": false
-},
-{
-"date": "2025-11-14",
-"time": null,
-"code": "208350",
-"name": "지란지교시큐리티",
-"q": "3Q25",
-"kind": "분기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20251114001654",
 "upcoming": false
 },
 {
@@ -1764,18 +1580,6 @@
 {
 "date": "2025-11-14",
 "time": null,
-"code": "356890",
-"name": "싸이버원",
-"q": "3Q25",
-"kind": "분기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20251114001035",
-"upcoming": false
-},
-{
-"date": "2025-11-14",
-"time": null,
 "code": "389650",
 "name": "넥스트바이오메디컬",
 "q": "3Q25",
@@ -1800,30 +1604,6 @@
 {
 "date": "2025-11-14",
 "time": null,
-"code": "418250",
-"name": "시큐레터",
-"q": "3Q25",
-"kind": "분기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20251114000070",
-"upcoming": false
-},
-{
-"date": "2025-11-14",
-"time": null,
-"code": "430690",
-"name": "한싹",
-"q": "3Q25",
-"kind": "분기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20251114002210",
-"upcoming": false
-},
-{
-"date": "2025-11-14",
-"time": null,
 "code": "488280",
 "name": "에스투더블유",
 "q": "3Q25",
@@ -1831,18 +1611,6 @@
 "sector": "보안",
 "market": "KOSDAQ",
 "rcept_no": "20251114000758",
-"upcoming": false
-},
-{
-"date": "2026-01-06",
-"time": null,
-"code": "258790",
-"name": "소프트캠프",
-"q": "4Q25",
-"kind": "잠정실적",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20260106900126",
 "upcoming": false
 },
 {
@@ -1975,18 +1743,6 @@
 "sector": "보안",
 "market": "KOSDAQ",
 "rcept_no": "20260202901163",
-"upcoming": false
-},
-{
-"date": "2026-02-02",
-"time": null,
-"code": "192250",
-"name": "케이사인",
-"q": "4Q25",
-"kind": "잠정실적",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20260202901052",
 "upcoming": false
 },
 {
@@ -2340,18 +2096,6 @@
 {
 "date": "2026-02-23",
 "time": null,
-"code": "041460",
-"name": "한국전자인증",
-"q": "4Q25",
-"kind": "잠정실적",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20260223901195",
-"upcoming": false
-},
-{
-"date": "2026-02-23",
-"time": null,
 "code": "054920",
 "name": "한컴위드",
 "q": "4Q25",
@@ -2448,18 +2192,6 @@
 {
 "date": "2026-02-26",
 "time": null,
-"code": "184230",
-"name": "SGA솔루션즈",
-"q": "4Q25",
-"kind": "잠정실적",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20260226900290",
-"upcoming": false
-},
-{
-"date": "2026-02-26",
-"time": null,
 "code": "257720",
 "name": "실리콘투",
 "q": "4Q25",
@@ -2503,18 +2235,6 @@
 "sector": "제약·화장품",
 "market": "KOSDAQ",
 "rcept_no": "20260312001256",
-"upcoming": false
-},
-{
-"date": "2026-03-12",
-"time": null,
-"code": "434480",
-"name": "모니터랩",
-"q": "4Q25",
-"kind": "사업보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20260312000469",
 "upcoming": false
 },
 {
@@ -2722,18 +2442,6 @@
 "upcoming": false
 },
 {
-"date": "2026-03-19",
-"time": null,
-"code": "290270",
-"name": "휴네시온",
-"q": "4Q25",
-"kind": "사업보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20260319000482",
-"upcoming": false
-},
-{
 "date": "2026-03-20",
 "time": null,
 "code": "039830",
@@ -2767,66 +2475,6 @@
 "sector": "기판",
 "market": "KOSPI",
 "rcept_no": "20260323000847",
-"upcoming": false
-},
-{
-"date": "2026-03-23",
-"time": null,
-"code": "050960",
-"name": "수산아이앤티",
-"q": "4Q25",
-"kind": "사업보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20260323001694",
-"upcoming": false
-},
-{
-"date": "2026-03-23",
-"time": null,
-"code": "131090",
-"name": "시큐브",
-"q": "4Q25",
-"kind": "사업보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20260323001582",
-"upcoming": false
-},
-{
-"date": "2026-03-23",
-"time": null,
-"code": "208350",
-"name": "지란지교시큐리티",
-"q": "4Q25",
-"kind": "사업보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20260323001717",
-"upcoming": false
-},
-{
-"date": "2026-03-23",
-"time": null,
-"code": "356890",
-"name": "싸이버원",
-"q": "4Q25",
-"kind": "사업보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20260323000912",
-"upcoming": false
-},
-{
-"date": "2026-03-23",
-"time": null,
-"code": "430690",
-"name": "한싹",
-"q": "4Q25",
-"kind": "사업보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20260323000952",
 "upcoming": false
 },
 {
@@ -2875,18 +2523,6 @@
 "sector": "메모리",
 "market": "KOSPI",
 "rcept_no": "20260407800002",
-"upcoming": false
-},
-{
-"date": "2026-04-07",
-"time": null,
-"code": "418250",
-"name": "시큐레터",
-"q": "4Q25",
-"kind": "사업보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20260407003575",
 "upcoming": false
 },
 {
@@ -3490,30 +3126,6 @@
 "upcoming": false
 },
 {
-"date": "2026-05-13",
-"time": null,
-"code": "258790",
-"name": "소프트캠프",
-"q": "1Q26",
-"kind": "분기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20260513000559",
-"upcoming": false
-},
-{
-"date": "2026-05-13",
-"time": null,
-"code": "434480",
-"name": "모니터랩",
-"q": "1Q26",
-"kind": "분기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20260513000430",
-"upcoming": false
-},
-{
 "date": "2026-05-14",
 "time": null,
 "code": "035900",
@@ -3523,18 +3135,6 @@
 "sector": "엔터",
 "market": "KOSDAQ",
 "rcept_no": "20260514900885",
-"upcoming": false
-},
-{
-"date": "2026-05-14",
-"time": null,
-"code": "050960",
-"name": "수산아이앤티",
-"q": "1Q26",
-"kind": "분기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20260514001290",
 "upcoming": false
 },
 {
@@ -3564,18 +3164,6 @@
 {
 "date": "2026-05-14",
 "time": null,
-"code": "192250",
-"name": "케이사인",
-"q": "1Q26",
-"kind": "분기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20260514001115",
-"upcoming": false
-},
-{
-"date": "2026-05-14",
-"time": null,
 "code": "411080",
 "name": "샌즈랩",
 "q": "1Q26",
@@ -3583,18 +3171,6 @@
 "sector": "보안",
 "market": "KOSDAQ",
 "rcept_no": "20260514001375",
-"upcoming": false
-},
-{
-"date": "2026-05-14",
-"time": null,
-"code": "418250",
-"name": "시큐레터",
-"q": "1Q26",
-"kind": "분기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20260514000934",
 "upcoming": false
 },
 {
@@ -3708,18 +3284,6 @@
 {
 "date": "2026-05-15",
 "time": null,
-"code": "041460",
-"name": "한국전자인증",
-"q": "1Q26",
-"kind": "분기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20260515002889",
-"upcoming": false
-},
-{
-"date": "2026-05-15",
-"time": null,
 "code": "042510",
 "name": "라온시큐어",
 "q": "1Q26",
@@ -3792,30 +3356,6 @@
 {
 "date": "2026-05-15",
 "time": null,
-"code": "131090",
-"name": "시큐브",
-"q": "1Q26",
-"kind": "분기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20260515002983",
-"upcoming": false
-},
-{
-"date": "2026-05-15",
-"time": null,
-"code": "184230",
-"name": "SGA솔루션즈",
-"q": "1Q26",
-"kind": "분기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20260515001063",
-"upcoming": false
-},
-{
-"date": "2026-05-15",
-"time": null,
 "code": "203650",
 "name": "드림시큐리티",
 "q": "1Q26",
@@ -3823,18 +3363,6 @@
 "sector": "보안",
 "market": "KOSDAQ",
 "rcept_no": "20260515002858",
-"upcoming": false
-},
-{
-"date": "2026-05-15",
-"time": null,
-"code": "208350",
-"name": "지란지교시큐리티",
-"q": "1Q26",
-"kind": "분기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20260515000691",
 "upcoming": false
 },
 {
@@ -3864,18 +3392,6 @@
 {
 "date": "2026-05-15",
 "time": null,
-"code": "290270",
-"name": "휴네시온",
-"q": "1Q26",
-"kind": "분기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20260515002178",
-"upcoming": false
-},
-{
-"date": "2026-05-15",
-"time": null,
 "code": "340570",
 "name": "티앤엘",
 "q": "1Q26",
@@ -3900,30 +3416,6 @@
 {
 "date": "2026-05-15",
 "time": null,
-"code": "356890",
-"name": "싸이버원",
-"q": "1Q26",
-"kind": "분기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20260515003062",
-"upcoming": false
-},
-{
-"date": "2026-05-15",
-"time": null,
-"code": "430690",
-"name": "한싹",
-"q": "1Q26",
-"kind": "분기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20260515001391",
-"upcoming": false
-},
-{
-"date": "2026-05-15",
-"time": null,
 "code": "491000",
 "name": "리브스메드",
 "q": "1Q26",
@@ -3943,18 +3435,6 @@
 "sector": "메모리",
 "market": "KOSPI",
 "rcept_no": "20260707800004",
-"upcoming": false
-},
-{
-"date": "2026-07-14",
-"time": null,
-"code": "258790",
-"name": "소프트캠프",
-"q": "2Q26",
-"kind": "잠정실적",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20260714900620",
 "upcoming": false
 },
 {
@@ -4558,18 +4038,6 @@
 "upcoming": false
 },
 {
-"date": "2026-08-12",
-"time": null,
-"code": "434480",
-"name": "모니터랩",
-"q": "2Q26",
-"kind": "반기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20260812000320",
-"upcoming": false
-},
-{
 "date": "2026-08-13",
 "time": null,
 "code": "000080",
@@ -4603,18 +4071,6 @@
 "sector": "항공",
 "market": "KOSPI",
 "rcept_no": "20260813001054",
-"upcoming": false
-},
-{
-"date": "2026-08-13",
-"time": null,
-"code": "430690",
-"name": "한싹",
-"q": "2Q26",
-"kind": "반기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20260813001256",
 "upcoming": false
 },
 {
@@ -4728,18 +4184,6 @@
 {
 "date": "2026-08-14",
 "time": null,
-"code": "041460",
-"name": "한국전자인증",
-"q": "2Q26",
-"kind": "반기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20260814003008",
-"upcoming": false
-},
-{
-"date": "2026-08-14",
-"time": null,
 "code": "042510",
 "name": "라온시큐어",
 "q": "2Q26",
@@ -4747,18 +4191,6 @@
 "sector": "보안",
 "market": "KOSDAQ",
 "rcept_no": "20260814002339",
-"upcoming": false
-},
-{
-"date": "2026-08-14",
-"time": null,
-"code": "050960",
-"name": "수산아이앤티",
-"q": "2Q26",
-"kind": "반기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20260814002705",
 "upcoming": false
 },
 {
@@ -4824,42 +4256,6 @@
 {
 "date": "2026-08-14",
 "time": null,
-"code": "131090",
-"name": "시큐브",
-"q": "2Q26",
-"kind": "반기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20260814004159",
-"upcoming": false
-},
-{
-"date": "2026-08-14",
-"time": null,
-"code": "184230",
-"name": "SGA솔루션즈",
-"q": "2Q26",
-"kind": "반기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20260814002630",
-"upcoming": false
-},
-{
-"date": "2026-08-14",
-"time": null,
-"code": "192250",
-"name": "케이사인",
-"q": "2Q26",
-"kind": "반기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20260814002127",
-"upcoming": false
-},
-{
-"date": "2026-08-14",
-"time": null,
 "code": "203650",
 "name": "드림시큐리티",
 "q": "2Q26",
@@ -4867,18 +4263,6 @@
 "sector": "보안",
 "market": "KOSDAQ",
 "rcept_no": "20260814001026",
-"upcoming": false
-},
-{
-"date": "2026-08-14",
-"time": null,
-"code": "208350",
-"name": "지란지교시큐리티",
-"q": "2Q26",
-"kind": "반기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20260814003330",
 "upcoming": false
 },
 {
@@ -4896,18 +4280,6 @@
 {
 "date": "2026-08-14",
 "time": null,
-"code": "290270",
-"name": "휴네시온",
-"q": "2Q26",
-"kind": "반기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20260814003283",
-"upcoming": false
-},
-{
-"date": "2026-08-14",
-"time": null,
 "code": "356680",
 "name": "엑스게이트",
 "q": "2Q26",
@@ -4920,18 +4292,6 @@
 {
 "date": "2026-08-14",
 "time": null,
-"code": "356890",
-"name": "싸이버원",
-"q": "2Q26",
-"kind": "반기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20260814001369",
-"upcoming": false
-},
-{
-"date": "2026-08-14",
-"time": null,
 "code": "411080",
 "name": "샌즈랩",
 "q": "2Q26",
@@ -4939,18 +4299,6 @@
 "sector": "보안",
 "market": "KOSDAQ",
 "rcept_no": "20260814002039",
-"upcoming": false
-},
-{
-"date": "2026-08-14",
-"time": null,
-"code": "418250",
-"name": "시큐레터",
-"q": "2Q26",
-"kind": "반기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20260814003243",
 "upcoming": false
 },
 {
@@ -5652,18 +5000,6 @@
 {
 "date": "2026-11-13",
 "time": null,
-"code": "041460",
-"name": "한국전자인증",
-"q": "3Q26",
-"kind": "분기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20261113001313",
-"upcoming": false
-},
-{
-"date": "2026-11-13",
-"time": null,
 "code": "053300",
 "name": "한국정보인증",
 "q": "3Q26",
@@ -5700,54 +5036,6 @@
 {
 "date": "2026-11-13",
 "time": null,
-"code": "184230",
-"name": "SGA솔루션즈",
-"q": "3Q26",
-"kind": "분기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20261113001484",
-"upcoming": false
-},
-{
-"date": "2026-11-13",
-"time": null,
-"code": "192250",
-"name": "케이사인",
-"q": "3Q26",
-"kind": "분기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20261113001310",
-"upcoming": false
-},
-{
-"date": "2026-11-13",
-"time": null,
-"code": "208350",
-"name": "지란지교시큐리티",
-"q": "3Q26",
-"kind": "분기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20261113001054",
-"upcoming": false
-},
-{
-"date": "2026-11-13",
-"time": null,
-"code": "258790",
-"name": "소프트캠프",
-"q": "3Q26",
-"kind": "분기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20261113001285",
-"upcoming": false
-},
-{
-"date": "2026-11-13",
-"time": null,
 "code": "340570",
 "name": "티앤엘",
 "q": "3Q26",
@@ -5755,30 +5043,6 @@
 "sector": "의료기기",
 "market": "KOSDAQ",
 "rcept_no": "20261113000647",
-"upcoming": false
-},
-{
-"date": "2026-11-13",
-"time": null,
-"code": "356890",
-"name": "싸이버원",
-"q": "3Q26",
-"kind": "분기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20261113000450",
-"upcoming": false
-},
-{
-"date": "2026-11-13",
-"time": null,
-"code": "418250",
-"name": "시큐레터",
-"q": "3Q26",
-"kind": "분기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20261113001200",
 "upcoming": false
 },
 {
@@ -5856,18 +5120,6 @@
 {
 "date": "2026-11-16",
 "time": null,
-"code": "050960",
-"name": "수산아이앤티",
-"q": "3Q26",
-"kind": "분기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20261116000773",
-"upcoming": false
-},
-{
-"date": "2026-11-16",
-"time": null,
 "code": "086450",
 "name": "동국제약",
 "q": "3Q26",
@@ -5899,18 +5151,6 @@
 "sector": "로봇",
 "market": "KOSDAQ",
 "rcept_no": "20261116000816",
-"upcoming": false
-},
-{
-"date": "2026-11-16",
-"time": null,
-"code": "131090",
-"name": "시큐브",
-"q": "3Q26",
-"kind": "분기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20261116002136",
 "upcoming": false
 },
 {
@@ -5952,18 +5192,6 @@
 {
 "date": "2026-11-16",
 "time": null,
-"code": "290270",
-"name": "휴네시온",
-"q": "3Q26",
-"kind": "분기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20261116001490",
-"upcoming": false
-},
-{
-"date": "2026-11-16",
-"time": null,
 "code": "356680",
 "name": "엑스게이트",
 "q": "3Q26",
@@ -5983,30 +5211,6 @@
 "sector": "보안",
 "market": "KOSDAQ",
 "rcept_no": "20261116000632",
-"upcoming": false
-},
-{
-"date": "2026-11-16",
-"time": null,
-"code": "430690",
-"name": "한싹",
-"q": "3Q26",
-"kind": "분기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20261116000196",
-"upcoming": false
-},
-{
-"date": "2026-11-16",
-"time": null,
-"code": "434480",
-"name": "모니터랩",
-"q": "3Q26",
-"kind": "분기보고서",
-"sector": "보안",
-"market": "KOSDAQ",
-"rcept_no": "20261116001708",
 "upcoming": false
 },
 {
