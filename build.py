@@ -6541,6 +6541,18 @@ def pack_fcst(packed):
                                          else cap[k] * 1e9 * KRW_NOW / rec["mcap"]),
             "ts": (rec.get("ts") or "")[:10],
         }
+    # 연간 실적 원문 값(data/financials_hand.json 의 ann {결산일: [매출, 영업이익, 순이익]}) — 소스가 다른 기준으로 준 해를 덮는다.
+    # 스페이스X 2025 영업이익: stockanalysis −20.6억 · 424B4 원문 −25.9억(회원님 12/15). 분기 넷의 합과 맞는 쪽.
+    try:
+        hand = json.loads((HERE / "data" / "financials_hand.json").read_text(encoding="utf-8"))["stocks"]
+    except (OSError, ValueError, KeyError):
+        hand = {}
+    for k, rec in hand.items():
+        if k in out and rec.get("ann"):
+            for y in out[k]["y"]:
+                v = rec["ann"].get(y[0])
+                if v and not y[5]:
+                    y[1], y[2], y[3] = v
     return out
 
 
