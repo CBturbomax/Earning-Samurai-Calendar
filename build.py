@@ -8347,6 +8347,8 @@ body:not(.ph) .md .finsvg.endlab { max-width:calc(900px * var(--k)); min-width:0
 /* 분기 짚기(12/15) — 숨긴 숫자는 그 분기를 짚을 때만 */
 .finsvg .vh { display:none; pointer-events:none; }
 .finsvg .vh.qon { display:inline; }
+.finsvg .qhide { visibility:hidden; }
+.finsvg .qtop { pointer-events:none; }
 .finsvg .qband { fill:rgba(255,255,255,.07); pointer-events:none; }
 .finsvg circle.dot.qon { r:6.5px; stroke:#ffffff; stroke-width:2; }
 .finsvg rect.fb.qon { fill:#FFCB05; }
@@ -11527,6 +11529,8 @@ function qBand(base) { return '<rect class="qband" x="0" y="0" width="0" height=
   const clear = () => {
     if (!grp) return;
     grp.querySelectorAll('.qon').forEach(x => x.classList.remove('qon'));
+    grp.querySelectorAll('g.qtop').forEach(x => x.remove());
+    grp.querySelectorAll('.qhide').forEach(x => x.classList.remove('qhide'));
     grp.querySelectorAll('rect.qband').forEach(b => b.setAttribute('width', 0));
     grp = cur = null;
   };
@@ -11553,6 +11557,28 @@ function qBand(base) { return '<rect class="qband" x="0" y="0" width="0" height=
       b.setAttribute('x', (+svg.dataset.ql + st * i).toFixed(1)); b.setAttribute('width', st.toFixed(1));
     });
     g.querySelectorAll('[data-q="' + CSS.escape(cur) + '"]').forEach(x => x.classList.add('qon'));
+    if (g.classList.contains('segwrap')) g.querySelectorAll('svg.finsvg[data-qlabs]').forEach(lay);
+  };
+  // 짚은 분기의 숫자는 맨 위 겹으로 옮겨 다시 줄 세운다(회원님 12/15 "올리면 숫자 뜬다며 어닌데?") — 커진 점·다른 줄에 가리지 않고,
+  // 숫자끼리도 한 줄 높이씩 떨어지게. 원래 숫자는 그동안 숨기고, 마우스가 떠나면 되돌린다.
+  const lay = svg => {
+    const ts = [...svg.querySelectorAll('text.vn.qon[data-q]')]
+      .filter(t => t.hasAttribute('y') && !t.hasAttribute('transform') && getComputedStyle(t).display !== 'none');
+    if (!ts.length) return;
+    const fs = parseFloat(ts[0].style.fontSize) || 16, gap = fs + 1, band = svg.querySelector('rect.qband');
+    const bot = band ? +band.getAttribute('height') - 2 : 1e9;
+    const it = ts.map(t => ({ t, y: +t.getAttribute('y') })).sort((a, b) => a.y - b.y);
+    for (let k = 1; k < it.length; k++) it[k].y = Math.max(it[k].y, it[k - 1].y + gap);
+    const over = it[it.length - 1].y - bot;
+    if (over > 0) { it[it.length - 1].y -= over; for (let k = it.length - 2; k >= 0; k--) it[k].y = Math.min(it[k].y, it[k + 1].y - gap); }
+    const top = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    top.setAttribute('class', 'qtop');
+    it.forEach(o => {
+      const c = o.t.cloneNode(true);
+      c.setAttribute('y', o.y.toFixed(1)); c.classList.remove('vh'); c.removeAttribute('data-q');
+      top.appendChild(c); o.t.classList.add('qhide');
+    });
+    svg.appendChild(top);
   };
   document.addEventListener('pointermove', show);
   document.addEventListener('pointerdown', show);
