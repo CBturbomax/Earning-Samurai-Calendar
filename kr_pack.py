@@ -73,7 +73,7 @@ def pack_rows(cos):
     return out
 
 
-def pack_seg():
+def pack_seg(cos=None):
     """data/kr_raw/seg/<코드>.json → data/segments_kr.json {stocks:{kr:코드:{seg:{names,pts},geo:{names,pts}}}}
     pts 는 [분기 이름, 값...](names 순서, 원). 분기는 시간순."""
     out = {}
@@ -81,6 +81,8 @@ def pack_seg():
         return (int(lab[2:]), int(lab[0]))
     for p in sorted((RAW / "seg").glob("[0-9]*.json")):
         rec = json.loads(p.read_text(encoding="utf-8"))
+        if cos is not None and rec["code"] not in cos:      # 목록에서 뺀 회사(raw 만 남은 것)는 싣지 않는다
+            continue
         one = {}
         gu = rec.get("geo_usd")                                   # 회원님이 준 USD 값 — DART 표가 없는 분기만 원화로 바꿔 채운다
         if gu:
@@ -128,12 +130,13 @@ def pack_seg():
     return out
 
 
-def pack_fcst():
+def pack_fcst(cos=None):
     """data/kr_raw/fcst.json → data/forecast_kr.json — 상세창 연간 표(직전 실적 · 당해 · 차기 · 차차기 컨센서스)."""
     p = RAW / "fcst.json"
     if not p.exists():
         return {}
-    return json.loads(p.read_text(encoding="utf-8")).get("stocks", {})
+    st = json.loads(p.read_text(encoding="utf-8")).get("stocks", {})
+    return {k: v for k, v in st.items() if cos is None or k in cos}
 
 
 def main():
@@ -154,11 +157,11 @@ def main():
          "companies": {c: {"name": r["name"], "sector": r.get("sector", ""), "mkt": r.get("mkt", ""),
                            "cap_krw": r.get("cap_krw")} for c, r in cos.items()},
          "ts": now, "rows": rows}, ensure_ascii=False, indent=0), encoding="utf-8")
-    seg = pack_seg()
+    seg = pack_seg(cos)
     (HERE / "data" / "segments_kr.json").write_text(json.dumps(
         {"source": "DART 정기보고서 영업부문 주석(K-IFRS 1108) — MCP 로 한 번 받은 것", "count": len(seg), "stocks": seg},
         ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    fc = pack_fcst()
+    fc = pack_fcst(cos)
     (HERE / "data" / "forecast_kr.json").write_text(json.dumps(
         {"source": "실적 DART · 컨센서스(MCP kr_consensus) — 한 번 받은 것", "count": len(fc), "stocks": fc},
         ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
