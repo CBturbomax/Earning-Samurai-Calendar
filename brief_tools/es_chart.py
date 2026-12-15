@@ -46,8 +46,8 @@ def get_html():
     except Exception:
         pass
     if not tries:
-        for url in [f"https://cbturbomax.github.io/Earning-Samurai-Calendar/index.html",
-                    f"https://raw.githubusercontent.com/{REPO}/main/index.html"]:
+        for url in [f"https://raw.githubusercontent.com/{REPO}/main/index.html",
+                    f"https://cbturbomax.github.io/Earning-Samurai-Calendar/index.html"]:
             try:
                 b = urllib.request.urlopen(url, timeout=120).read()
                 if _ok(b):
