@@ -6,8 +6,10 @@ HERE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(HERE))
 import montable as NEW  # noqa
 import scrape_mon_jp as M  # noqa
-src = subprocess.run(["git", "show", "origin/main:montable.py"], capture_output=True, text=True, cwd=HERE).stdout
+subprocess.run(["git", "fetch", "-q", "--depth=1", "origin", "main"], cwd=HERE)
+src = subprocess.run(["git", "show", "FETCH_HEAD:montable.py"], capture_output=True, text=True, cwd=HERE).stdout
 OLD = types.ModuleType("montable_old"); OLD.__file__ = str(HERE / "montable_old.py")
+assert "def read" in src
 exec(compile(src, "montable_old.py", "exec"), OLD.__dict__)
 rows = json.loads((HERE/"data"/"monthly_jp.json").read_text(encoding="utf-8"))["rows"]
 cut = (date.today() - timedelta(days=40)).isoformat()
