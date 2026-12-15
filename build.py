@@ -11148,7 +11148,8 @@ function segLines(names, pts, vis, opt) {
         const txt = opt.fmt(v), tw = f => txt.length * f * 0.58;
         let f = IF;
         while (f > 9 && (tw(f) > bw + 1 || h < f + 2)) f--;
-        const st = 'font-weight:800;fill:' + tf + ';paint-order:stroke;stroke:' + ts + ';stroke-width:2px;pointer-events:none';
+        // 테두리(허연 번짐) 없이 맨글씨 — 조각 밝기로 고른 검정/흰색만으로 읽힌다(회원님 12/15 "흐림처리 별로").
+        const st = 'font-weight:800;fill:' + tf + ';stroke:none;pointer-events:none';
         if (tw(f) <= bw + 1 && h >= f + 2)
           g += '<text x="' + x.toFixed(1) + '" y="' + ((ya + yb) / 2 + f * 0.36).toFixed(1) + '" text-anchor="middle" style="font-size:' + f + 'px;' + st + '">' + txt + '</text>';
         else {
@@ -11174,7 +11175,7 @@ function segLines(names, pts, vis, opt) {
       for (let k = 0; k < 6 && boxes.some(q => Math.abs(q[0] - x) < (q[2] + w) / 2 + 2 && Math.abs(q[1] - yy) < TF + 1); k++) yy -= TF + 1;
       boxes.push([x, yy, w]);
       body += '<text class="vn" x="' + x.toFixed(1) + '" y="' + yy.toFixed(1) + '" text-anchor="middle" style="font-size:' + TF +
-        'px;font-weight:800;paint-order:stroke;stroke:#0b0f14;stroke-width:4px;fill:#e6edf3">' + tots[i] + '</text>';
+        'px;font-weight:800;stroke:none;fill:#ffffff">' + tots[i] + '</text>';   // 합계도 테두리 없이(12/15)
     });
   }
   // 점 숫자 하나 — 실적 YoY 와 같은 자리 규칙: 기본은 점 위, 음수·위로 넘친 점은 점 아래. 막히면 반대쪽·한 칸 더. 자리가 없으면 안 적는다('').
