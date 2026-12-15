@@ -3609,7 +3609,8 @@ def mon_series_pick(code, series):
 
 
 def jp_mon_process(row, day, replay=False):
-    """월차 — 표를 읽어 최근 달의 전년비. 기존점 우선. +15% 이상이면 알림(회원님 10/30 +10% → 11/22 +15%)."""
+    """월차 — 표를 읽어 최근 달의 전년비. 기존점 우선. +15% 이상이면 알림(회원님 10/30 +10% → 11/22 +15%).
+    표 읽기는 저장소의 montable — 12/15 첫 달 한 칸 표(핏이지 212A)·두 단 표 아랫단을 읽게 고친 판을 이 서버에도 올렸다."""
     code = row["code"]
     if H.skip("jp", code, row["name"]):
         return
