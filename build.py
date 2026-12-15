@@ -3410,6 +3410,20 @@ except (OSError, ValueError):
     pass
 
 
+ISO_KO = {   # 지역 축 나라 코드 -> 한글(미국 주 약자 CO·CA·PA·IN·ID·MT·AR·LA·GA·DE·MA 등과 겹치는 것은 일부러 뺐다)
+    "EC": "에콰도르", "IT": "이탈리아", "RU": "러시아", "ES": "스페인", "PL": "폴란드", "ZA": "남아프리카공화국", "NO": "노르웨이",
+    "PH": "필리핀", "LU": "룩셈부르크", "AE": "아랍에미리트", "CR": "코스타리카", "TT": "트리니다드토바고", "CL": "칠레",
+    "TH": "태국", "PT": "포르투갈", "JM": "자메이카", "BS": "바하마", "BB": "바베이도스", "SK": "슬로바키아", "HU": "헝가리",
+    "EG": "이집트", "NZ": "뉴질랜드", "PE": "페루", "AT": "오스트리아", "DK": "덴마크", "GR": "그리스", "CZ": "체코",
+    "RO": "루마니아", "VN": "베트남", "VG": "영국령 버진아일랜드", "PR": "푸에르토리코", "GB": "영국", "UK": "영국", "FR": "프랑스",
+    "JP": "일본", "CN": "중국", "KR": "한국", "TW": "대만", "HK": "홍콩", "SG": "싱가포르", "MX": "멕시코", "BR": "브라질",
+    "AU": "호주", "NL": "네덜란드", "CH": "스위스", "SE": "스웨덴", "BE": "벨기에", "IE": "아일랜드", "IL": "이스라엘",
+    "TR": "튀르키예", "SA": "사우디아라비아", "QA": "카타르", "KW": "쿠웨이트", "MY": "말레이시아", "NG": "나이지리아",
+    "KE": "케냐", "FI": "핀란드", "UA": "우크라이나", "KZ": "카자흐스탄", "DO": "도미니카공화국",
+    "GT": "과테말라", "HN": "온두라스", "SV": "엘살바도르", "UY": "우루과이", "BO": "볼리비아", "PY": "파라과이",
+}
+
+
 def seg_ko(name):
     """부문 이름 -> 한글. 확신이 없으면 원문 그대로."""
     name = (name or "").strip()
@@ -5039,7 +5053,12 @@ def pack_seg(rec, fin_rec):
         rows = [[r[0]] + [r[j + 1] for j in keep] for r in rows]
     # 이름은 화면 직전에 한글로 옮긴다(아는 이름만 — seg_ko). 여기서 옮겨야
     # 미국·일본·홍콩이 한 길로 지나간다.
-    kn = [seg_ko(n) for n in names]
+    # 지역 축의 두 글자 대문자는 나라 코드다 — 번역 사전에 넘기면 'EC'(에콰도르)가 '전자상거래'가 된다(그란티에라 12/15).
+    # 미국 주 약자와 겹치지 않는 코드는 나라 이름 표(ISO_KO)를 먼저 본다. 나머지는 예전처럼 사전으로.
+    if rec.get("axis") == "지역":
+        kn = [ISO_KO.get(n) or seg_ko(n) for n in names]
+    else:
+        kn = [seg_ko(n) for n in names]
     # 한글로 못 옮긴 이름 가운데 **문장 토막**(「これらの結果、」「前第」「…の割合」)은 부문이 아니다 — 표 옆 글을 이름으로 읽은 것이라 줄째 뺀다(11/16).
     junk = {j for j, n in enumerate(kn) if _CJK_LEFT.search(n) and _SEG_JUNK.search(n)}
     # 같은 한글 이름으로 옮겨진 두 줄(「近畿」·「近畿地方」)은 값이 겹치지 않을 때만 한 줄로 잇는다.
@@ -6913,8 +6932,10 @@ def build():
     # 수집기가 빵꾸 낸 회사를 공시 원문으로 통째로 채운 것(data/seg_hand/<시장_코드>.json · 스시 체인, 회원님 12/9).
     # 손 값이 이기고, 손 값 마지막 분기보다 **뒤** 분기는 수집기 값을 같은 이름 칸에 이어 붙인다(새 분기는 저절로 들어오게).
     SEG_HAND_KEYS = set()
+    SEG_HAND_AX = {}     # 열쇠 -> 손값 파일에 든 축({"seg", "geo"}) — 같은 그림 두 벌일 때 손으로 옮긴 쪽을 남긴다
     for k_, v_ in eu_seg_hand("seg_hand", "").items():
         SEG_HAND_KEYS.add(k_)
+        SEG_HAND_AX[k_] = {a_ for a_ in ("seg", "geo") if v_.get(a_)}
         for ax_ in ("seg", "geo"):
             h_ = v_.get(ax_)
             if not h_:
@@ -7074,6 +7095,7 @@ def build():
     GEO_WORD = re.compile(r"미국|북미|남미|중남미|중미|아메리카|미주|유럽|아시아|일본|중국|중화권|한국|대한민국|캐나다|해외|국내|기타|EMEA|중동|아프리카|태평양|"
                           r"인터내셔널|글로벌|지역|PRC|영국|독일|호주|국가|콜롬비아|멕시코|브라질|인도|대만|홍콩")
     seg_geo_dup = [0, 0]
+    SEG_AS_GEO = {}      # 지역 그림과 같아서 뺀 사업부 그림 — 빈칸 목록(seg_holes·audit_gaps)에선 '있음'으로 본다. 안 그러면 수집기·AI 가 그 회사를 매번 다시 두드린다.
     for k_, g_ in geo_out.items():
         sg_ = seg.get(k_)
         if not sg_ or k_ in SEG_HAND_KEYS:
@@ -7101,7 +7123,7 @@ def build():
             continue
         left_ = [j_ for j_ in range(len(sg_["names"])) if j_ not in drop_]
         if len(left_) < 2 or all(GEO_WORD.search(sg_["names"][j_]) for j_ in left_):
-            del seg[k_]
+            SEG_AS_GEO[k_] = seg.pop(k_)
             seg_geo_dup[0] += 1
             continue
         rows_ = [[r_[0]] + [r_[j_ + 1] for j_ in left_] for r_ in sg_["pts"]]
@@ -7169,6 +7191,91 @@ def build():
                 del G_[k_]
                 stale_[i_] += 1
     print(f"  두 해 넘게 멈춘 그림·줄 하나뿐인 그림 뺌: 사업부 {stale_[0]:,} · 지역 {stale_[1]:,}")
+    # **같은 그림 두 벌**(회원님 12/15 에어비앤비: 지역별 매출이 사업부 칸과 지역 칸에 똑같이 두 번 — "말하지 않아도 알아서").
+    # 위의 검사는 이름이 같아야만 잡는다 — 'EMEA(유럽·중동·아프리카)' 와 '유럽·중동·아프리카'처럼 번역만 다르면 놓쳤다.
+    # 여기는 **값**으로 본다: 최근 8분기에서 사업부 줄마다 값이 2% 안으로 같은 지역 줄을 찾고, 짝지은 줄이 둘 이상이며
+    # 짝지은 줄이 양쪽 그림 모두 최근 4분기 매출의 95% 이상이면 같은 그림이다. 하나만 남긴다 —
+    # 사업부 그림이 사실 지역이면(축이 '지역'이거나 줄 이름이 전부 지역) 사업부 쪽을, 아니면(허쉬·킴벌리클라크처럼
+    # 사업부 이름이 지역 칸에 들어간 것) 지역 쪽을 뺀다. 손값 사업부(SEG_HAND_KEYS)는 늘 남긴다.
+    def _dup_cols(r_, labs_):
+        return {n_: {p_[0]: p_[j_ + 1] for p_ in r_["pts"] if p_[0] in labs_ and p_[j_ + 1] is not None}
+                for j_, n_ in enumerate(r_["names"])}
+
+    def _recent_share(r_, names_):
+        rows_ = [p_ for p_ in r_["pts"] if any(x_ is not None for x_ in p_[1:])][-4:]
+        tot_ = sum(abs(x_) for p_ in rows_ for x_ in p_[1:] if x_ is not None)
+        got_ = sum(abs(p_[j_ + 1]) for p_ in rows_ for j_, n_ in enumerate(r_["names"]) if n_ in names_ and p_[j_ + 1] is not None)
+        return got_ / tot_ if tot_ else 0.0
+
+    same_ = {"seg": [], "geo": []}
+    for k_ in list(seg):
+        g_ = geo_out.get(k_)
+        if not g_ or not g_.get("pts") or not seg[k_].get("pts"):
+            continue
+        sg_ = seg[k_]
+        labs_ = {p_[0] for p_ in [p_ for p_ in sg_["pts"] if any(x_ is not None for x_ in p_[1:])][-8:]}
+        ca_, cb_ = _dup_cols(sg_, labs_), _dup_cols(g_, labs_)
+        pairs_, used_ = [], set()
+        for n_, a_ in ca_.items():
+            for m_, b_ in cb_.items():
+                if m_ in used_:
+                    continue
+                ok_ = sum(1 for l_, x_ in a_.items() if b_.get(l_) is not None and abs(x_ - b_[l_]) <= 0.02 * max(abs(x_), abs(b_[l_]), 1))
+                bad_ = sum(1 for l_, x_ in a_.items() if b_.get(l_) is not None) - ok_
+                if ok_ >= 2 and ok_ >= bad_ * 3:
+                    pairs_.append((n_, m_))
+                    used_.add(m_)
+                    break
+        if len(pairs_) < 2:
+            continue
+        if min(_recent_share(sg_, {a_ for a_, _ in pairs_}), _recent_share(g_, {b_ for _, b_ in pairs_})) < 0.95:
+            continue
+        live_ = [n_ for n_ in sg_["names"] if ca_.get(n_)]
+        hand_ = SEG_HAND_AX.get(k_, set())
+        if hand_ == {"geo"}:                 # 지역만 손으로 옮겼다(에어비앤비) — 손값 지역 그림을 남긴다
+            seg_is_geo_ = True
+        elif hand_ == {"seg"}:
+            seg_is_geo_ = False
+        else:
+            seg_is_geo_ = sg_.get("ax") == "지역" or bool(live_ and all(GEO_WORD.search(n_) for n_ in live_))
+        if seg_is_geo_:
+            SEG_AS_GEO[k_] = seg.pop(k_)
+            same_["seg"].append(k_)
+        else:
+            del geo_out[k_]
+            same_["geo"].append(k_)
+    print(f"  사업부·지역 그림이 값까지 똑같아 하나 뺌: 사업부 쪽 {len(same_['seg'])}곳 {same_['seg'][:12]} · "
+          f"지역 쪽 {len(same_['geo'])}곳 {same_['geo'][:12]}")
+    # 한 그림 안에서 **두 줄이 값까지 똑같은 것**도 같은 줄 두 번이다(엔씨노 '구독'·'라이선스 & 서비스' — 이름만 바꾼 것,
+    # 보잉 수주 '수주잔고(RPO)'·'수주잔고'). 같이 있는 분기가 셋 이상이고 모두 0.5% 안이면 한 줄로 합친다 —
+    # 최근 분기까지 이어진 이름을 남기고, 빈 분기는 다른 줄 값으로 메운다.
+    twin_ = []
+    for G_ in (seg, geo_out, ord_out):
+        for k_, g_ in G_.items():
+            while True:
+                nm_ = g_["names"]
+                cs_ = [{r_[0]: r_[j_ + 1] for r_ in g_["pts"] if r_[j_ + 1] is not None} for j_ in range(len(nm_))]
+                hit_ = None
+                for i_ in range(len(nm_)):
+                    for j_ in range(i_ + 1, len(nm_)):
+                        sh_ = [l_ for l_ in cs_[i_] if l_ in cs_[j_]]
+                        if len(sh_) >= 3 and all(abs(cs_[i_][l_] - cs_[j_][l_]) <= 0.005 * max(abs(cs_[i_][l_]), 1) for l_ in sh_):
+                            hit_ = (i_, j_)
+                            break
+                    if hit_:
+                        break
+                if not hit_:
+                    break
+                i_, j_ = hit_
+                last_ = lambda c_: max((_lab_key(l_) for l_ in c_), default=(0, 0))
+                keep_, drop_ = (j_, i_) if last_(cs_[j_]) > last_(cs_[i_]) else (i_, j_)
+                for r_ in g_["pts"]:
+                    if r_[keep_ + 1] is None:
+                        r_[keep_ + 1] = r_[drop_ + 1]
+                g_["names"] = [n_ for t_, n_ in enumerate(nm_) if t_ != drop_]
+                g_["pts"] = [[r_[0]] + [x_ for t_, x_ in enumerate(r_[1:]) if t_ != drop_] for r_ in g_["pts"]]
+                twin_.append(f"{k_} {nm_[drop_]}→{nm_[keep_]}")
+    print(f"  한 그림 안에 값이 똑같은 두 줄 합침 {len(twin_)}곳 {twin_[:10]}")
     print(f"  사업부 칸이 지역 숫자와 똑같아 뺌: 사업부 그림 통째로 {seg_geo_dup[0]:,}곳 · 지역 칸만 {seg_geo_dup[1]:,}곳")
     if SEG:
         note = f"  사업부별 매출 {len(seg):,}종목"
@@ -7335,12 +7442,12 @@ def build():
     }
 
     try:                                          # 수집기들이 '이미 채운 분기'를 다시 안 보게 — 회사별 빈 분기 종료일(11/05)
-        write_seg_holes(payload["seg"])
+        write_seg_holes({**SEG_AS_GEO, **payload["seg"]})
     except Exception as e:                        # noqa: BLE001
         print(f"  ! 빈 분기 목록 실패: {e!r}")
     try:
         # 한국은 수집기가 없다(kr_pack.py 로 손으로 묶는다) — 빈칸 목록에 올리면 다른 시장 수집기가 kr: 열쇠를 두드린다
-        audit_gaps([p for p in packed if p[9] not in ("kr", "eu")], {k: v for k, v in payload["fin"].items() if not k.startswith(("kr:", "eu:"))}, payload["seg"])
+        audit_gaps([p for p in packed if p[9] not in ("kr", "eu")], {k: v for k, v in payload["fin"].items() if not k.startswith(("kr:", "eu:"))}, {**SEG_AS_GEO, **payload["seg"]})
     except Exception as e:                        # noqa: BLE001 — 점검이 실패해도 페이지는 만든다
         print(f"  ! 빈칸 점검 실패: {e!r}")
 
