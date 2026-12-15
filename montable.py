@@ -38,6 +38,8 @@ NUMCELL = re.compile(r"^[（(]?[-△▲]?\d[\d,]*(?:\.\d+)?[%]?[)）]?$")
 AMOUNT_LABEL = re.compile(
     r"売上高|売上収益|営業収益|営業収入|仕入高|受注高|取扱高|販売高|総取扱高|"
     r"流通総額|月商|月次|売上|チェーン全店|全店|既存店|合計|グループ")
+# 「全社」만 있는 줄(캔두 2698) — 새 달 보태기 쪽에서만 금액 줄로 본다. 예전 규칙에 넣으면 유나이티드애로즈 7606 이 기존점 → 전사 줄로 바뀐다.
+ZENSHA_LABEL = re.compile(r"^全社$")
 # 전년비 줄의 이름표.
 YOY_LABEL = re.compile(r"前年|対前年|昨対|YoY")
 # **전년비에는 두 가지 자가 섞여 있다.** 「前年同月比111.2%」 는 비율이고
@@ -490,7 +492,7 @@ def read(data: bytes, ann: str, max_pages: int = 12, title: str = "", prefer_pop
     pop = getattr(pdftext, "poppler_cells", lambda *a: [])
     order = [(pop, "poppler"), (pdftext.extract_cells, "")] if prefer_poppler else [(pdftext.extract_cells, ""), (pop, "poppler")]
     first = None
-    for fn, via in order:
+    for n, (fn, via) in enumerate(order):
         got = _read(data, ann, max_pages, title, fn)
         if prefer_poppler:
             got = _sane(got, ann)
@@ -499,6 +501,8 @@ def read(data: bytes, ann: str, max_pages: int = 12, title: str = "", prefer_pop
                 got["via"] = via
             if not got.get("series") and first and first.get("series"):
                 got["series"] = first["series"]
+            if prefer_poppler and n == 0:
+                got = _fill_from(got, _sane(_read(data, ann, max_pages, title, order[1][0]), ann))
             return got
         if got and (got.get("series") and not (first or {}).get("series")):
             first = got
@@ -506,7 +510,65 @@ def read(data: bytes, ann: str, max_pages: int = 12, title: str = "", prefer_pop
     return first
 
 
+def _fill_from(got, other):
+    """**두 길이 같은 표를 읽었으면 빈 달을 서로 메운다**(12/15). 스기HD 11월 공시를 poppler 는 분기 칸(第１Q)에 값을 잘못 붙여
+    5·8·11월을 잃었고 우리 해석기는 열두 칸을 다 읽었다 — poppler 가 먼저라 **이번 달 11월이 빠졌다.**
+    겹치는 달이 둘 이상이고 전부 같은 값일 때만(같은 줄을 읽었다는 뜻) 다른 길에만 있는 달을 보탠다. 겹치는 달의 값은 안 바꾼다."""
+    if not other or not other.get("rows"):
+        return got
+    mine = {r["period"]: r for r in got["rows"]}
+    theirs = {r["period"]: r for r in other["rows"]}
+    both = set(mine) & set(theirs)
+    if len(both) < 2:
+        return got
+    for p in both:
+        a, b = mine[p], theirs[p]
+        if (a.get("yoy") is None) != (b.get("yoy") is None) or (a.get("rev") is None) != (b.get("rev") is None):
+            return got
+        if a.get("yoy") is not None and abs(a["yoy"] - b["yoy"]) > 0.05:
+            return got
+        if a.get("rev") is not None and abs(a["rev"] - b["rev"]) > max(1.0, abs(a["rev"]) * 0.001):
+            return got
+    extra = [dict(r) for p, r in theirs.items() if p not in mine]
+    if not extra:
+        return got
+    return {**got, "rows": sorted(got["rows"] + extra, key=lambda r: r["period"]), "filled": len(extra)}
+
+
 def _read(data: bytes, ann: str, max_pages: int, title: str, cells_of):
+    """**12/15 에 더한 두 규칙(두 단 표 이어 읽기 · 첫 달 한 칸)은 「새 달 보태기」로만 쓴다.**
+    예전 규칙으로 읽은 결과가 있으면 그대로 두고, 새 규칙이 읽은 달 중 **예전 결과보다 뒤인 달만** 보탠다 —
+    그것도 겹치는 달이 하나 이상 있고 그 값이 전부 같을 때(같은 줄을 읽었다는 뜻)만. 예전 결과가 없을 때만 새 결과를 통째로 쓴다.
+    지난 40일 공시 327건 전후 비교에서 새 규칙이 코메효 2780(매출 → 매입액 줄로 바뀜) · 유나이티드애로즈 7606(기존점 → 전사)
+    · 하드오프 2674(4~9월을 잃음)처럼 이미 맞게 읽던 달을 바꿔 버린 일을 막는다."""
+    base = _read1(data, ann, max_pages, title, cells_of, ext=False)
+    new = _read1(data, ann, max_pages, title, cells_of, ext=True)
+    if not base or not base.get("rows"):
+        return new if new and new.get("rows") else base
+    if not new or not new.get("rows"):
+        return base
+    mine = {r["period"]: r for r in base["rows"]}
+    theirs = {r["period"]: r for r in new["rows"]}
+    both = set(mine) & set(theirs)
+    if not both:
+        return base
+    for p in both:
+        a, b = mine[p], theirs[p]
+        if (a.get("yoy") is None) != (b.get("yoy") is None) or (a.get("rev") is None) != (b.get("rev") is None):
+            return base
+        if a.get("yoy") is not None and abs(a["yoy"] - b["yoy"]) > 0.05:
+            return base
+        if a.get("rev") is not None and abs(a["rev"] - b["rev"]) > max(1.0, abs(a["rev"]) * 0.001):
+            return base
+    last = max(mine)
+    extra = [dict(r) for p, r in theirs.items() if p > last]
+    if not extra:
+        return base
+    return {**base, "rows": sorted(base["rows"] + extra, key=lambda r: r["period"])}
+
+
+def _read1(data: bytes, ann: str, max_pages: int, title: str, cells_of, ext: bool = True):
+    _amt = (lambda lab: AMOUNT_LABEL.search(lab or "") or (ext and ZENSHA_LABEL.search(lab or "")))
     """PDF -> {'rows': [...], 'basis': ...} 또는 None.
 
     rows: [{'period': 'YYYY-MM', 'rev': 원화가 아닌 **엔**, 'yoy': 전년동월비(%),
@@ -527,6 +589,9 @@ def _read(data: bytes, ann: str, max_pages: int, title: str, cells_of):
 
     cands = []
     series = {}
+    prev = None          # 바로 앞 표의 머리 사정(이어지는 아랫단 표가 물려받는다)
+    # 보고하는 달(공시한 달의 전달) — 첫 칸에 값이 하나뿐인 줄을 받을 때 쓴다
+    rep_mo = 12 if aday.month == 1 else aday.month - 1
     for i, cells in enumerate(table):
         hdr = _headers(cells)
         if not hdr:
@@ -541,6 +606,17 @@ def _read(data: bytes, ann: str, max_pages: int, title: str, cells_of):
         # 규칙인데, 「月次前年比（単位：％）」 로 **전년비만 내는 표**까지 같이
         # 막고 있었다 — 워크맨(7564)·시마추 같은 회사가 통째로 안 읽혔다.
         # 날수·점포수·대수는 여전히 막힌다.
+        # **윗단·아랫단으로 나뉜 표는 아랫단이 단위를 물려받는다**(12/15). 워크맨·캔두·타카큐·아사쿠마는 한 해 표를
+        # 「3월~8월 / 9월~2월」 두 단으로 싣고 「（単位：％）」 는 윗단 머리에만 적는다. 아랫단만 단위를 못 찾아 통째로 버려져
+        # **이번 달(11월)이 늘 빠졌다.** 아랫단의 첫 달이 윗단의 마지막 달 바로 다음이고 스무 줄 안일 때만 잇는다.
+        cols0 = [m for _x, m, _y in hdr]
+        cont = (ext and prev is not None and i - prev["i"] <= 20 and not UNIT_DECL.search(cap_txt)
+                and not CAP_YOY.search(cap_txt) and cols0[0] == prev["last"] % 12 + 1
+                and prev["n"] + len(cols0) <= 12)          # 두 단을 합쳐 한 해(열두 달) 안 — 인터메스틱 262A 의 「지난해 표」를 막는다
+        if cont:
+            cap_txt = prev["cap"] + cap_txt
+            decl = UNIT_DECL.search(cap_txt)
+        prev = {"i": i, "last": cols0[-1], "cap": cap_txt, "n": len(cols0)}
         if decl and not re.search(r"[円%％]", decl.group(1)):
             continue
         cap_unit, cap_mul = _unit(cap_txt)
@@ -563,6 +639,8 @@ def _read(data: bytes, ann: str, max_pages: int, title: str, cells_of):
         # 아랫줄까지 본다. 지어내는 것이 아니라 같은 표의 같은 줄을 읽는 것이다.
         # 「（単位 Unit：％）」(이온 — UNIT_DECL 은 단위 바로 뒤 ： 만 본다)·「(YoY sales)」 처럼 머리 언저리에 %·전년이 적힌 표
         ctx = "".join(_norm(t) for row in table[max(0, i - 3):i + 3] for _x, t in row)
+        if cont:
+            ctx = prev["cap"] + ctx
         ser_pct = bool(re.search(r"単位[^)）]{0,10}[%％]|YoY|前年|前期比", ctx)) and not cap_mul
         pending = ""
         # 이름표 줄 아래로 여덟 줄까지 본다. 그 아래는 다른 표다.
@@ -576,7 +654,11 @@ def _read(data: bytes, ann: str, max_pages: int, title: str, cells_of):
             _series_row(series, table, i, hdr, lab or pending, vals, cells2, aday, pct_decl or cap_yoy or ser_pct)
             if k >= i + 9:
                 continue
-            if len(vals) < 2:
+            # **회계연도 첫 달에는 올해 표에 값이 한 칸뿐이다**(12/15 핏이지 212A: 11월 결산 시작이라 11월 공시의 올해 표가
+            # 「11月 32.7 / 前年同月比 141.7」 한 칸). 값이 둘 미만이면 이름표 줄로 보고 넘겨 **이번 달이 통째로 빠졌다.**
+            # 값이 맨 첫 칸 하나이고 그 칸이 보고하는 달(공시한 달의 전달)일 때만 값 줄로 받는다.
+            lone = ext and len(vals) == 1 and 0 in vals and cols0[0] == rep_mo
+            if len(vals) < 2 and not lone:
                 # 값이 없는 줄은 다음 줄의 이름표일 수 있다. 단위 안내줄
                 # (「(単位：百万円)」)은 이름이 아니므로 물려주지 않는다 —
                 # 그것이 이름표가 되면 매출 줄이 단위 줄로 둔갑한다.
@@ -588,6 +670,17 @@ def _read(data: bytes, ann: str, max_pages: int, title: str, cells_of):
             else:
                 pending = ""
             if SKIP_LABEL.search(lab or ""):
+                continue
+            if lone:
+                # 한 칸짜리는 **전년비 줄만**, 40~250 안의 값을 그대로 받는다. 금액·증감폭(「前年同月比 19」 가 백만엔 차이인
+                # 아산테 6073)은 한 칸만으로는 무엇인지 못 가른다 — 받지 않는다.
+                v1 = vals[0]
+                if not (40.0 <= v1 <= 250.0) or lab_has_other(lab) or DELTA_LABEL.search(lab or ""):
+                    continue
+                if YOY_LABEL.search(lab or ""):
+                    yoys.append((lab, vals))
+                elif (cap_yoy or pct_decl) and _amt(lab):
+                    cap_yoys.append((lab or title_metric, vals))
                 continue
             rowtext = "".join(_norm(t) for _, t in cells2)
             # **전년비 줄은 이름표에 '전년'이 있어야 한다.** 한때 '％가 있고
@@ -608,9 +701,9 @@ def _read(data: bytes, ann: str, max_pages: int, title: str, cells_of):
             # **이름표가 약해도 줄에 통화 단위가 있으면 금액 줄이다.**
             # 값 줄의 이름표가 결산기(「2026年12月期」)뿐인 공시가 흔한데,
             # 낱말 사전만 보면 그런 표가 통째로 버려진다(3276·3983).
-            if mul and (AMOUNT_LABEL.search(lab or "") or "円" in rowtext):
+            if mul and (_amt(lab) or "円" in rowtext):
                 amounts.append((lab or title_metric, unit, mul, vals))
-            elif cap_mul and (AMOUNT_LABEL.search(lab or "")
+            elif cap_mul and (_amt(lab)
                               and not lab_has_other(lab)
                               or tm and WEAK_LABEL.fullmatch(lab or "")):
                 # 줄에는 단위가 없지만 **표 바깥에 돈 단위가 적혀 있다.**
@@ -620,7 +713,7 @@ def _read(data: bytes, ann: str, max_pages: int, title: str, cells_of):
                 # 적혀 있을 때만** 담는다(스기HD 의 「26年3月…」 표).
                 amounts.append((lab or title_metric, cap_unit, cap_mul, vals))
             elif (cap_yoy or pct_decl) and not mul \
-                    and AMOUNT_LABEL.search(lab or "") and not lab_has_other(lab):
+                    and _amt(lab) and not lab_has_other(lab):
                 # 단위가 %이고 행 이름이 売上高/既存店売上高인 표도 전년비다.
                 # +8.5/-0.4식이면 108.5/99.6으로 정규화한다.
                 if DELTA_LABEL.search(lab or "") or _looks_delta(vals):
