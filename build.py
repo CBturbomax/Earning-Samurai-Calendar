@@ -8342,6 +8342,12 @@ body:not(.ph) .md .finsvg.endlab { max-width:calc(900px * var(--k)); min-width:0
 .segwrap.hl .finsvg .sl.on { opacity:1; }
 .segwrap.hl .finsvg .sl.on path { stroke-width:4.5; }
 .finsvg .dot.opm { fill:#ED7D31; }
+/* 분기 짚기(12/15) — 숨긴 숫자는 그 분기를 짚을 때만 */
+.finsvg .vh { display:none; pointer-events:none; }
+.finsvg .vh.qon { display:inline; }
+.finsvg .qband { fill:rgba(255,255,255,.07); pointer-events:none; }
+.finsvg circle.dot.qon { r:6.5px; stroke:#ffffff; stroke-width:2; }
+.finsvg rect.fb.qon { fill:#FFCB05; }
 .finsvg .dot.yoy { fill:#5B9BD5; }
 .finsvg .fz { stroke:#28323c; }
 .finsvg .fzero { stroke:#4a5661; }
@@ -11143,7 +11149,7 @@ function segLines(names, pts, vis, opt) {
         let a;
         if (v > 0) { a = pa[i]; pa[i] += v; } else { a = na[i]; na[i] += v; }
         const ya = y(Math.max(a, a + v)), yb = y(Math.min(a, a + v)), h = Math.max(0.6, yb - ya), x = cx(i);
-        g += '<rect x="' + (x - bw / 2).toFixed(1) + '" y="' + ya.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) +
+        g += '<rect data-q="' + esc(r[0]) + '" x="' + (x - bw / 2).toFixed(1) + '" y="' + ya.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) +
           '" rx="1.5" fill="' + c + '" style="stroke:#0b0f14;stroke-width:1"><title>' + esc(nm) + ' ' + r[0] + ' ' + opt.fmt(v) + '</title></rect>';
         const txt = opt.fmt(v), tw = f => txt.length * f * 0.58;
         let f = IF;
@@ -11157,6 +11163,9 @@ function segLines(names, pts, vis, opt) {
           while (fv > 9 && tw(fv) > h - 3) fv--;
           if (fv >= 9 && tw(fv) <= h - 3)
             g += '<text transform="translate(' + (x + fv * 0.36).toFixed(1) + ',' + ((ya + yb) / 2).toFixed(1) + ') rotate(-90)" text-anchor="middle" style="font-size:' + fv + 'px;' + st + '">' + txt + '</text>';
+          // 조각이 작아 못 적은 숫자 — 평소엔 숨기고 그 분기에 마우스를 올리면(폰은 누르면) 조각 옆에 띄운다(회원님 12/15)
+          else g += '<text class="vn vh" data-q="' + esc(r[0]) + '" x="' + (x + bw / 2 + 4).toFixed(1) + '" y="' + ((ya + yb) / 2 + IF * 0.36).toFixed(1) +
+            '" style="font-size:' + IF + 'px;font-weight:800;paint-order:stroke;stroke:#0b0f14;stroke-width:4px;fill:' + c + '">' + txt + '</text>';
         }
         li = i; lm = (ya + yb) / 2; lv = v;
       });
@@ -11191,7 +11200,7 @@ function segLines(names, pts, vis, opt) {
       'paint-order:stroke;stroke:#0b0f14;stroke-width:4px;stroke-linejoin:round;fill:' +   // 모든 선 그림 숫자에 어두운 테두리(12/9 가독성)
       (opt.pct && !multi && v < 0 ? '#5fb3ff' : c) + '">' + txt + '</text>';
   };
-  const later = [];
+  const later = [], hid = [];   // hid: 규칙대로 안 적은 점 숫자 — 숨겨 두고 그 분기에 마우스를 올리면 보인다(회원님 12/15)
   if (!opt.stack) names.forEach((nm, j) => {
     if (!vis(j)) return;
     const c = (opt.colors && opt.colors[j]) || SEG_COLORS[j % SEG_COLORS.length];
@@ -11208,20 +11217,37 @@ function segLines(names, pts, vis, opt) {
     const tiny = !opt.pct && !opt.log && multi && Math.max(...ps.map(q => Math.abs(q[1]))) < (hi - lo) * 0.04;
     ps.forEach(([i, v]) => {
       const yy = y(v), x = cx(i);
-      body += '<circle class="dot" cx="' + x.toFixed(1) + '" cy="' + yy.toFixed(1) + '" r="3.8" fill="' + c + '"><title>' +
+      body += '<circle class="dot" data-q="' + esc(pts[i][0]) + '" cx="' + x.toFixed(1) + '" cy="' + yy.toFixed(1) + '" r="3.8" fill="' + c + '"><title>' +
         esc(nm) + ' ' + pts[i][0] + ' ' + opt.fmt(v) + '</title></circle>';
-      if (tiny || (opt.label && !opt.label.has(j)) || (opt.lastOnly && i !== ps[ps.length - 1][0])) return;
+      if (tiny || (opt.label && !opt.label.has(j)) || (opt.lastOnly && i !== ps[ps.length - 1][0])) { hid.push({ j, i, v, x, yy, c }); return; }
       // lastOnly: 칸이 많으면 끝 숫자만   // 부문이 많으면 핵심 부문만 숫자를 적는다(선·점은 다 그린다)
       // 선이 많은 기준 바뀜 그림(opt.marks)은 숫자를 나중에 한꺼번에 — 맨 끝 분기 숫자부터 자리를 잡는다(실리콘투: 3Q26 '기타 국가' 1,361 이 빠졌다)
       if (opt.marks) { later.push({ j, i, v, x, yy, c }); return; }
-      body += putLab(x, yy, v, c);
+      const t = putLab(x, yy, v, c);
+      if (t) body += t; else hid.push({ j, i, v, x, yy, c });
     });
     body += '</g>';
   });
   if (later.length) {
     const lastI = Math.max(...later.map(q => q.i));
     later.filter(q => q.i === lastI).sort((p, q) => q.v - p.v).concat(later.filter(q => q.i !== lastI))
-      .forEach(q => { const t = putLab(q.x, q.yy, q.v, q.c); if (t) body += '<g class="sl" data-j="' + q.j + '">' + t + '</g>'; });
+      .forEach(q => { const t = putLab(q.x, q.yy, q.v, q.c); if (t) body += '<g class="sl" data-j="' + q.j + '">' + t + '</g>'; else hid.push(q); });
+  }
+  // 숨긴 숫자의 자리 — 보이는 숫자와 같은 칸의 다른 숨긴 숫자를 피해서. 자리가 없으면 점 바로 위(그 분기만 잠깐 보이니 괜찮다).
+  if (hid.length) {
+    const hp = [];
+    hid.sort((p, q) => p.i - q.i || p.yy - q.yy).forEach(q => {
+      const txt = opt.fmt(q.v), w = txt.length * FS * 0.6;
+      const down = opt.pct && ((q.v < 0 && q.v >= lo) || q.v > hi);
+      const o1 = FS * 0.77, o2 = FS * 1.46, o3 = FS * 1.85, o4 = FS * 2.54;
+      const cand = (down ? [o2, -o1, o4, -o3] : [-o1, o2, -o3, o4]).map(o => q.yy + o).filter(t => t > 12 && t < BASE - 2);
+      const free = t => !hit(q.x, t, w) && !hp.some(z => z[0] === q.i && Math.abs(z[1] - t) < FS + 1);
+      const ty = cand.find(free) ?? cand.find(t => !hp.some(z => z[0] === q.i && Math.abs(z[1] - t) < FS + 1)) ?? cand[0] ?? q.yy - o1;
+      hp.push([q.i, ty]);
+      body += '<g class="sl" data-j="' + q.j + '"><text class="vn vh" data-q="' + esc(pts[q.i][0]) + '" x="' + q.x.toFixed(1) + '" y="' + ty.toFixed(1) +
+        '" text-anchor="middle" style="font-size:' + FS + 'px;font-weight:800;paint-order:stroke;stroke:#0b0f14;stroke-width:4px;stroke-linejoin:round;fill:' +
+        (opt.pct && !multi && q.v < 0 ? '#5fb3ff' : q.c) + '">' + txt + '</text></g>';
+    });
   }
   if (ends.length) {
     // 이름표 자리에 안 들어가면: 글씨를 조금 줄이고(최소 13px) → 그래도 길면 **두 줄로 내린다**(회원님 12/11 — '…'로 자르지 말 것).
@@ -11292,10 +11318,10 @@ function segLines(names, pts, vis, opt) {
     return sep + t;
   }).join('');
   return '<div class="finbox"><svg viewBox="0 0 ' + (W + EX) + ' ' + H + '" class="finsvg' + (EX ? ' endlab" style="--k:' + ((W + EX) / W).toFixed(4) : '') +
-    '" data-n="' + n + '">' + axis + body + xlab + axHit(pts.map(r => r[0]), L, step, BASE, B) + '</svg></div>';
+    '" data-n="' + n + '"' + qAttr(pts.map(r => r[0]), L, step) + '>' + qBand(BASE) + axis + body + xlab + axHit(pts.map(r => r[0]), L, step, BASE, B) + '</svg></div>';
 }
 function segRender(id) {
-  const { sg, names, pts, cur, tag, off } = SEGR[id];
+  const { sg, names, pts, cur, tag, off } = SEGR[id], offY = SEGR[id].offY || (SEGR[id].offY = new Set());
   SEG_UVSET = (sg.uv && sg.uv.length) ? new Set(sg.uv) : null;
   const has = j => pts.some(r => r[j + 1] != null);
   const vis = j => has(j) && !off.has(j);
@@ -11318,7 +11344,9 @@ function segRender(id) {
   const pcS = pcN;
   // **부문이 넷을 넘으면 성장률 숫자는 매출을 끄는 핵심 셋만**(회원님 11/04: "숫자가 너무 많아 지저분하면 키팩터 2~3개만").
   // 핵심 = 보이는 부문 중 최근 네 분기 매출 합이 큰 셋. 범례로 끄고 켜면 남은 것 중에서 다시 고른다. 나머지는 선·점만(짚으면 숫자).
-  const visJ = names.map((_, j) => j).filter(vis);
+  // 성장률 그림은 범례를 따로 둔다(회원님 12/15: "매출은 있더라도 YoY 는 끄게") — 매출 그림과 따로 끄고 켠다
+  const visY = j => has(j) && !offY.has(j);
+  const visJ = names.map((_, j) => j).filter(visY);
   let label = null;
   if (visJ.length > 4) {
     const recent = j => pts.slice(-4).reduce((a, r) => a + (r[j + 1] || 0), 0);
@@ -11332,19 +11360,21 @@ function segRender(id) {
       if ((acc < 0.7 && label.size < 3) || sh >= 0.2) { label.add(j); acc += sh; }
     }
   }
-  const bot = segLines(names, pts, vis, { vals: yoy, fmt: pcS, pct: true, H: 300, label, endLab: true, colors, marks });
+  const bot = segLines(names, pts, visY, { vals: yoy, fmt: pcS, pct: true, H: 300, label, endLab: true, colors, marks });
   const ax = esc(sg.ax || '사업부');
   // 수주 지표(수주고·수주잔고·RPO)는 '…별 매출'이 아니다 — 제목을 따로 단다.
   const ttl = sg.ax === '수주' ? '수주 · 수주잔고' : ax + '별 매출';
   const ttlY = sg.ax === '수주' ? '수주 · 수주잔고 성장률 (YoY)' : ax + '별 매출 성장률 (YoY)';
+  // 범례 — 매출 그림 밑(k='')과 성장률 그림 밑(k='y')에 하나씩. 누르면 그 그림의 선만 끄고 켠다.
+  const leg = (o, k) => '<div class="finlegend">' + names.map((nm, j) => !has(j) ? '' :
+    '<span class="lg seglg' + (o.has(j) ? ' off' : '') + '" data-sid="' + id + '" data-k="' + k + '" data-j="' + j + '" style="--c:' +
+    (colors ? colors[j] : SEG_COLORS[j % SEG_COLORS.length]) + '">' + esc(nm) + '</span>').join('') + '</div>';
   return '<div class="finhead sub">' + ttl + (tag ? ' <span class="now">' + esc(tag) + '</span>' : '') +
     '<span class="dim">(단위: ' + esc(U.ko) +
     (sg.cov ? ' · 총매출의 ' + sg.cov + '%' + (sg.cov > 105 ? ' — 부문끼리 주고받은 것 포함' : '') : '') + ')</span></div>' +
-    top +
+    top + leg(off, '') +
     (bot ? '<div class="finhead sub">' + ttlY + '</div>' + bot : '') +
-    '<div class="finlegend">' + names.map((nm, j) => !has(j) ? '' :
-      '<span class="lg seglg' + (off.has(j) ? ' off' : '') + '" data-sid="' + id + '" data-j="' + j + '" style="--c:' +
-      (colors ? colors[j] : SEG_COLORS[j % SEG_COLORS.length]) + '">' + esc(nm) + '</span>').join('') +
+    (bot ? leg(offY, 'y').slice(0, -6) : '<div class="finlegend">') +
     (SEG_UVSET && pts.some(r => SEG_UVSET.has(r[0])) ? '<span class="src" style="font-size:15px"><span style="color:#f0a030">? 붙은 분기는 검산 안 된 값(원문과 총매출이 안 맞음)</span></span>' : '') + '</div>';
 }
 // 한 줄 강조(회원님 12/11) — 범례 이름이나 선·숫자에 마우스를 올리면 그 줄만 진하게
@@ -11363,10 +11393,10 @@ document.addEventListener('click', e => {
   const t = e.target.closest && e.target.closest('.seglg');
   if (!t) return;
   const R = SEGR[t.dataset.sid]; if (!R) return;
-  const j = +t.dataset.j;
-  R.off.has(j) ? R.off.delete(j) : R.off.add(j);
-  const vis = R.names.filter((_, k) => R.pts.some(r => r[k + 1] != null) && !R.off.has(k));
-  if (!vis.length) R.off.delete(j);                    // 다 끄면 빈 그림이 된다 — 마지막 하나는 안 꺼진다
+  const j = +t.dataset.j, O = t.dataset.k === 'y' ? (R.offY || (R.offY = new Set())) : R.off;   // 성장률 범례는 성장률 그림만
+  O.has(j) ? O.delete(j) : O.add(j);
+  const vis = R.names.filter((_, k) => R.pts.some(r => r[k + 1] != null) && !O.has(k));
+  if (!vis.length) O.delete(j);                        // 다 끄면 빈 그림이 된다 — 마지막 하나는 안 꺼진다
   const w = document.querySelector('.segwrap[data-sid="' + t.dataset.sid + '"]');
   if (w) w.innerHTML = segRender(t.dataset.sid);
 });
@@ -11482,6 +11512,48 @@ function finRangeUI(lo, hi, a, b) {
    글씨 위에 안 보이는 칸(axhit)만 얹는다 — 모양은 하나도 안 바뀐다. 끌면 옅은 띠로 고른 칸을 보여 주고, 놓으면 위 기간 막대와
    같은 기간(FINRG)이 된다. 두 번 누르면 전체 기간. 상세창(#mdFin) 안의 차트에서만 — 실적 비교 화면은 제 막대를 쓴다.
    차트 프로그램처럼(회원님 12/12): **왼→오로 긁으면 확대, 오→왼으로 긁으면 한 단계 전으로**(확대 이력 AX_HIST, 없으면 전체). */
+/* 분기 짚기(회원님 12/15): 그림 위에 마우스를 올리면(폰은 누르면) 그 분기 칸에 옅은 띠, 점을 키우고 막대를 노랗게,
+   규칙대로 숨겨 둔 숫자(.vh)도 그 분기 것은 보인다. 같은 묶음(사업부 그림 = .segwrap, 실적 그림 = .finwrap)의
+   다른 그림(금액↔YoY)도 같은 분기를 같이 짚는다. 칸 자리는 svg 의 data-ql·data-qs·data-qlabs 로 안다. */
+function qAttr(labs, L, step) {
+  return ' data-ql="' + L + '" data-qs="' + step.toFixed(3) + '" data-qlabs="' + labs.map(esc).join(',') + '"';
+}
+function qBand(base) { return '<rect class="qband" x="0" y="0" width="0" height="' + base + '"/>'; }
+(function qHoverInit() {
+  let grp = null, cur = null;
+  const clear = () => {
+    if (!grp) return;
+    grp.querySelectorAll('.qon').forEach(x => x.classList.remove('qon'));
+    grp.querySelectorAll('rect.qband').forEach(b => b.setAttribute('width', 0));
+    grp = cur = null;
+  };
+  const at = e => {
+    const svg = e.target.closest && e.target.closest('svg.finsvg[data-qlabs]');
+    if (!svg) return null;
+    const m = svg.getScreenCTM(); if (!m) return null;
+    const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+    const x = pt.matrixTransform(m.inverse()).x, labs = svg.dataset.qlabs.split(',');
+    const i = Math.floor((x - +svg.dataset.ql) / +svg.dataset.qs);
+    if (i < 0 || i >= labs.length) return null;
+    return { svg, q: labs[i] };
+  };
+  const show = e => {
+    const h = at(e);
+    if (!h) { if (e.type !== 'pointermove' || e.pointerType === 'mouse') clear(); return; }
+    const g = h.svg.closest('.segwrap') || h.svg.closest('.finwrap') || h.svg.parentNode;
+    if (g === grp && h.q === cur) return;
+    clear(); grp = g; cur = h.q;
+    g.querySelectorAll('svg.finsvg[data-qlabs]').forEach(svg => {
+      const labs = svg.dataset.qlabs.split(','), i = labs.indexOf(cur), b = svg.querySelector('rect.qband');
+      if (i < 0 || !b) return;
+      const st = +svg.dataset.qs;
+      b.setAttribute('x', (+svg.dataset.ql + st * i).toFixed(1)); b.setAttribute('width', st.toFixed(1));
+    });
+    g.querySelectorAll('[data-q="' + CSS.escape(cur) + '"]').forEach(x => x.classList.add('qon'));
+  };
+  document.addEventListener('pointermove', show);
+  document.addEventListener('pointerdown', show);
+})();
 var AX_HIST = [];
 function axHit(labs, L, step, y0, h) {
   return '<rect class="axhit" x="' + L + '" y="' + y0 + '" width="' + (step * labs.length).toFixed(1) + '" height="' + h +
@@ -11707,7 +11779,7 @@ function finChart(f, rg) {
         '" text-anchor="middle" style="font-size:12px;font-weight:800;fill:#FFCB05;paint-order:stroke;stroke:#0f1419;stroke-width:3px">' + (NQ[2] === 'cons' ? '컨센' : '가이던스') + '</text>';
       return;
     }
-    bars += '<rect class="fb" x="' + x.toFixed(1) + '" y="' + ry(v).toFixed(1) +
+    bars += '<rect class="fb" data-q="' + esc(p[0]) + '" x="' + x.toFixed(1) + '" y="' + ry(v).toFixed(1) +
       '" width="' + (step * 0.68).toFixed(1) + '" height="' + h.toFixed(1) + '"/>' +
       '<text class="vn rev" x="' + cx(i).toFixed(1) +
       '" y="' + ty.toFixed(1) + '" text-anchor="middle" style="font-size:14px;font-weight:800;letter-spacing:-0.3px">' + fmtN(v) + '</text>';
@@ -11727,7 +11799,7 @@ function finChart(f, rg) {
     opmSvg = '<path class="fl opm" d="' +
       act.map((o, j) => (j ? 'L' : 'M') + cx(o[0]).toFixed(1) + ',' + oy(o[1]).toFixed(1)).join(' ') +
       '"/>' + act.map(o =>
-      '<circle class="dot opm" cx="' + cx(o[0]).toFixed(1) + '" cy="' + oy(o[1]).toFixed(1) + '" r="3.5"/>' +
+      '<circle class="dot opm" data-q="' + esc(pts[o[0]][0]) + '" cx="' + cx(o[0]).toFixed(1) + '" cy="' + oy(o[1]).toFixed(1) + '" r="3.5"/>' +
       '<text class="vn opm" x="' + cx(o[0]).toFixed(1) + '" y="' + opmTy[o[0]].toFixed(1) +
       '" text-anchor="middle" style="font-size:16px;font-weight:800">' + pcN(o[1]) + '</text>').join('') +
       (!oE ? '' : (oP && oP[0] === iE - 1 ? '<line x1="' + cx(oP[0]).toFixed(1) + '" y1="' + oy(oP[1]).toFixed(1) + '" x2="' + cx(iE).toFixed(1) +
@@ -11770,11 +11842,11 @@ function finChart(f, rg) {
       '<text class="vn yoy" x="' + cx(iE).toFixed(1) + '" y="' + yTy(hE).toFixed(1) +
       '" text-anchor="middle" style="font-size:16px;font-weight:800;fill:#FFCB05">' + pcN(hE[1]) + '</text>';
     yoySvg = '<div class="finhead sub">매출 성장률 <span class="dim">(YoY)</span></div>' +
-      '<div class="finbox"><svg viewBox="0 0 ' + W + ' ' + H2 + '" class="finsvg">' + band(BASE2, T2) + axis +
+      '<div class="finbox"><svg viewBox="0 0 ' + W + ' ' + H2 + '" class="finsvg"' + qAttr(pts.map(p => p[0]), L, step) + '>' + qBand(BASE2) + band(BASE2, T2) + axis +
       '<path class="fl yoy" d="' +
       act.map((o, j) => (j ? 'L' : 'M') + cx(o[0]).toFixed(1) + ',' + gy(o[1]).toFixed(1)).join(' ') +
       '" style="stroke-width:2.6"/>' + act.map(o =>
-        '<circle class="dot yoy" cx="' + cx(o[0]).toFixed(1) + '" cy="' + gy(o[1]).toFixed(1) + '" r="3.8"/>' +
+        '<circle class="dot yoy" data-q="' + esc(pts[o[0]][0]) + '" cx="' + cx(o[0]).toFixed(1) + '" cy="' + gy(o[1]).toFixed(1) + '" r="3.8"/>' +
         '<text class="vn yoy" x="' + cx(o[0]).toFixed(1) + '" y="' + yTy(o).toFixed(1) +
         '" text-anchor="middle" style="font-size:16px;font-weight:800' + (o[1] < 0 ? ';fill:#5fb3ff' : '') + '">' + pcN(o[1]) + '</text>').join('') +
       eSvg + xlab(H2) + axHit(pts.map(p => p[0]), L, step, H2 - B, B) + '</svg></div>';
@@ -11791,8 +11863,8 @@ function finChart(f, rg) {
     '<div class="finhead">' + per + ' 매출 · 영업이익률' +
     '<span class="dim">(단위: ' + esc(U.ko) + ')</span>' +
     (notes.length ? '<span class="warn">' + notes.join(' · ') + '</span>' : '') + '</div>' +
-    '<div class="finbox"><svg viewBox="0 0 ' + W + ' ' + H1 + '" class="finsvg">' +
-    band(BASE1, T1) + rAxis + bars + opmSvg + opmAxis + xlab(H1) + axHit(pts.map(p => p[0]), L, step, H1 - B, B) + '</svg></div>' +
+    '<div class="finbox"><svg viewBox="0 0 ' + W + ' ' + H1 + '" class="finsvg"' + qAttr(pts.map(p => p[0]), L, step) + '>' +
+    qBand(BASE1) + band(BASE1, T1) + rAxis + bars + opmSvg + opmAxis + xlab(H1) + axHit(pts.map(p => p[0]), L, step, H1 - B, B) + '</svg></div>' +
     '<div class="finlegend"><span class="lg rev">매출 (왼쪽)</span>' +
     '<span class="lg opm">영업이익률 (오른쪽)</span></div>' +
     yoySvg +
