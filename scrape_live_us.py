@@ -47,7 +47,8 @@ KEEP_DAYS = 4
 # 보도자료 표 읽기 규칙 판. 올리면 이미 읽은 종목도 다시 읽는다(pr_table 을 고칠 때).
 # 2: 누계 열 거르기(직전 분기의 0.5~2배) · 영업이익·순이익 전년 대조 0.6%
 # 3: 직전 분기 0.6~1.7배 · 전년 분기 0.5~2.0배 (CVLT·LECO 오검출)
-PR_V = 4
+# 5: SEC 에 분기가 없으면(연간만·FPI) stockanalysis 분기로 전년 대조 · 연간 점은 대조에 안 씀(12/15 오라클)
+PR_V = 5
 
 
 def et_today():
@@ -249,6 +250,7 @@ def _ex99_by_index(cik, acc):
 
 
 _FIN = None
+_INTL = None
 
 
 def sec_prior(sym, period):
@@ -269,6 +271,8 @@ def sec_prior(sym, period):
     mon = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split().index(m.group(1)) + 1
     year = int(m.group(2))
     pts = (_FIN.get(sym) or {}).get("points") or []
+    if (_FIN.get(sym) or {}).get("freq") == "A":
+        pts = []                                 # 연간 점은 분기 대조에 못 쓴다
 
     def near(y):
         tgt = date(y, mon, 28)
@@ -283,7 +287,22 @@ def sec_prior(sym, period):
         return best[1] if best else None
     pr, cur = near(year - 1), near(year)
     if not pr or not pr.get("rev"):
-        return None
+        # **SEC 쪽에 분기가 없으면 stockanalysis 분기로 맞춰 본다**(12/15 오라클 — financials.json 에 연간만 있어
+        # 보도자료를 아예 안 읽었다. LHX·RKLB·DVN 도 같은 꼴). 전년 매출이 0.6% 안에 맞아야 싣는 건 같다.
+        # stockanalysis 영업이익은 기준이 달라(오라클: 무형자산 상각을 더함) 안 맞으면 pr_table 이 영업이익을 뺀다.
+        global _INTL
+        if _INTL is None:
+            try:
+                _INTL = json.loads((HERE / "data" / "financials_intl.json").read_text(encoding="utf-8"))["stocks"]
+            except (ValueError, OSError, KeyError):
+                _INTL = {}
+        alt = _INTL.get("us:" + sym) or {}
+        if alt.get("freq") != "Q" or (alt.get("cur") or "USD") != "USD":
+            return None
+        pts = alt.get("points") or []
+        pr, cur = near(year - 1), near(year)
+        if not pr or not pr.get("rev"):
+            return None
     known = [p["rev"] for p in pts if p.get("rev") and p["end"] > pr["end"]
              and (not cur or p["end"] < cur["end"])]
     return {"rev": pr["rev"], "opi": pr.get("opi"), "ni": pr.get("ni"),
@@ -479,7 +498,8 @@ def main():
             for sym, rec in list(stocks.items()):
                 if time.time() - t0 > SECS:
                     break
-                if not (isinstance(rec, dict) and rec.get("acc") and rec.get("pr") and rec.get("prv") != PR_V):
+                # 못 읽었던 종목(pr 없음)도 다시 본다 — 판 5 는 대조 소스가 늘어 그쪽이 새로 읽힌다(12/15 오라클·HOFT·COE·LITB)
+                if not (isinstance(rec, dict) and rec.get("acc") and rec.get("prv") != PR_V):
                     continue
                 pri = sec_prior(sym, rec.get("period"))
                 cik = ss.cik_of(cikmap, sym)
