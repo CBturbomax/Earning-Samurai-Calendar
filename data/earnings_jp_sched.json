@@ -1,14 +1,13 @@
 {
  "source": "JPX 결산발표 예정일",
  "source_url": "https://www.jpx.co.jp/listing/event-schedules/financial-announcement/index.html",
- "fetched": "2026-12-16T23:58+09:00",
+ "fetched": "2026-12-17T00:16+09:00",
  "files": [
   "kessan10_1204.xlsx",
   "kessan11_1204.xlsx"
  ],
  "count": 645,
  "ok_days": [
-  "2026-12-16",
   "2026-12-17",
   "2026-12-18",
   "2026-12-19",
