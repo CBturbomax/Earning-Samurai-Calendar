@@ -1,15 +1,9 @@
 {
 "source": "トレーダーズ・ウェブ 決算発表予定",
 "source_url": "https://www.traders.co.jp/market_jp/earnings_calendar",
-"fetched": "2026-12-16T23:58+09:00",
+"fetched": "2026-12-17T00:16+09:00",
 "count": 500,
 "rows": [
-{
-"date": "2026-12-16",
-"time": "",
-"code": "6594",
-"kind": "連1Q"
-},
 {
 "date": "2026-12-17",
 "time": "15:30",
@@ -3002,6 +2996,12 @@
 "date": "2027-02-12",
 "time": "",
 "code": "9612",
+"kind": "連本決算"
+},
+{
+"date": "2027-02-12",
+"time": "15:00",
+"code": "6376",
 "kind": "連本決算"
 }
 ]
