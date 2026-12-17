@@ -446,14 +446,20 @@ def accept(reads):
         if not old or set(old) == set(new):
             continue
         tot = sum(v for v in new.values() if v) or 1
-        if sum(v for n, v in new.items() if v and n in old) < 0.5 * tot and _restated(old, new):
+        so = sum(v for v in old.values() if v) or 1
+        disjoint = not (_bigset(old) & _bigset(new))
+        if sum(v for n, v in new.items() if v and n in old) < 0.5 * tot and (
+                _restated(old, new) or (disjoint and abs(so / tot - 1) <= 0.005)):
+            # 이름이 하나도 안 겹치는 개편(우시앱텍 2021: 지역별 실험실 → 화학·테스트·생물학)은 총합이 같으면 회사가 다시 쓴 숫자로
             cands[pe] = {n: v for n, v in new.items() if v is not None}
     # 한 해 안의 누적(반기·연간)을 다 바꿀 수 있을 때만 바꾼다 — 반만 바꾸면 '새 기준 연간 − 옛 기준 반기'가 돼 하반기가 빈다(타이거메드 2019)
     for y in {k[0][:4] for k in cands}:
         yk = [k for k in ok if k[0][:4] == y]
-        if all(k in cands for k in yk):
+        newn = {n for k in yk if k in cands for n in cands[k]}
+        if all(k in cands or _bigset(ok[k]) <= newn for k in yk):
             for k in yk:
-                ok[k] = cands[k]
+                if k in cands:
+                    ok[k] = cands[k]
     # 다시 쓴 1년 전 누적(다음 해 공고 전년 칸) — 같은 해 안에서 기준이 바뀐 회사(우시앱텍: 3분기 보고서는 옛 기준, 연간은 매각
     # 사업을 뺀 새 기준)의 4분기를 '새 기준 연간 − 새 기준 9개월'로 빼려고 둔다. 이미 실린 값과 맞는(_same) 것만.
     alt = {}
