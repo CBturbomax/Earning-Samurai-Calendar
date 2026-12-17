@@ -190,8 +190,9 @@ For a segment matching none of these, make a short Korean name (Korean only), e.
 Take numbers from the TABLE (exact figures), never rounded figures in the narrative. Convert to MILLIONS of the reporting
 currency. Never estimate or compute anything that is not printed. Rows must be the parts that add up to total revenue
 (no "of which" sub-lines, no inter-segment eliminations unless they are a printed line of the same table).
-If this document does not print a segment / business-line revenue table for exactly that {L}-month cumulative period,
-answer {{"none": "why"}}.
+If the table prints only the CURRENT period (no comparative column — common in mainland China reports' "主营业务" tables),
+give the current values and set every "prior" to null. If the document has no segment / business-line revenue table for
+exactly that {L}-month cumulative period, answer {{"none": "why"}}.
 
 Answer with ONLY a JSON object:
 {{"currency": "CNY", "period_end": "YYYY-MM-DD", "months": {L}, "total_current": 0, "total_prior": 0,
@@ -285,6 +286,8 @@ def ask_back(key, name, names, url, end, L):
         return None, "줄이 둘 미만"
     for vals, tot, lab in ((cur, tc, "이번"), (pri, tp, "전년")):
         s = sum(v for v in vals.values() if v)
+        if not s:
+            continue                                   # 전년 칸이 없는 표(본토 보고서) — 이번 칸만. 다음 해 공고 전년 칸으로 검산된다
         if tot and s and abs(s / tot - 1) > 0.03:
             return None, f"{lab} 줄 합 {s:,.0f} ≠ 총매출 {tot:,.0f}"
     big = [v for v in cur.values() if v and abs(v) >= 1000]
