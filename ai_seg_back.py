@@ -464,14 +464,8 @@ def same_basis(got, per, cad):
     """뒤 기간과 같은 기준으로 이어지는 옛 기간만 남긴다(12/17 우시바이오: 손값은 'CRDMO/상품', 옛 공고는 '임상 단계별'이라
     이름이 하나도 안 겹친다 — 섞으면 그림이 엉킨다). 최신부터 거꾸로 가며, 큰 줄(5%+) 값의 절반 이상이 바로 뒤 기간의 이름과
     겹쳐야 잇는다. 한 번 끊기면 그 앞은 버린다."""
-    allp = {}
-    for (e, m), v in per.items():
-        if m == cad:
-            allp[e] = (v, "hand")
-    for (e, m), v in got.items():
-        allp.setdefault(e, (v, "ai"))
     # 12/17 회원님 "1H18 부터 채우라니까" — 기준이 바뀌어도 버리지 않는다. 화면이 바뀐 자리에 점선을 긋는다(build.py marks).
-    return {(e, cad): v for e, (v, src) in allp.items() if src == "ai"}
+    return {k: v for k, v in got.items() if k not in per}
 
 
 def ko_name(n):
@@ -584,6 +578,13 @@ def run(keys, list_only=False):
         b["names"] = [n for n in names if n not in hnames]
         ok, why = accept(list(b["reads"].values()))
         got = derive(ok, cad, getattr(accept, "alt", {}))
+        if cad == 3:
+            # 분기 회사라도 옛 해는 분기 사업부가 없다(우시앱텍 2018~21: 분기 보고서에 사업부 표 없음) — 반기로도 만들어 둔다.
+            # 화면은 분기 그림 밑에 '반기 사업부' 긴 그림(1H18~)을 따로 그린다(build.py seg.h).
+            q_years = {e[:4] for (e, m) in got}
+            for (e, m), v in derive(ok, 6, getattr(accept, "alt", {})).items():
+                if e[:4] not in q_years:
+                    got[(e, 6)] = v
         b["why"] = {f"{k[0]}/{k[1]}": w for k, w in why.items()}
         lst = [r for r in (stocks.get(key) or {}).get("periods") or [] if not r.get("back")]
         hp = ((rec.get("seg") or {}).get("periods") or []) if rec.get("seg") else []
