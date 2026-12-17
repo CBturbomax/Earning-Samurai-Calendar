@@ -436,6 +436,7 @@ def accept(reads):
     # 기준이 바뀐 해: 새 기준 첫해 공고의 전년 칸은 회사가 '새 기준으로 다시 쓴' 1년 전 숫자다(아심켐 2025: 상업화·임상 CDMO
     # → 소분자 CDMO). 옛 기준 값과 총합이 같고 큰 줄 하나가 딱 맞으면(_restated) 그 1년 전 칸을 새 기준 값으로 바꿔 끼운다 —
     # 그래야 새 기준 줄이 한 해 더 길어진다. 바꾸는 건 새 기준 이름이 옛 값에 거의 없을 때만.
+    cands = {}
     for k in sorted(ok, reverse=True):
         r = by_cur.get(k)
         if not r:
@@ -446,7 +447,13 @@ def accept(reads):
             continue
         tot = sum(v for v in new.values() if v) or 1
         if sum(v for n, v in new.items() if v and n in old) < 0.5 * tot and _restated(old, new):
-            ok[pe] = {n: v for n, v in new.items() if v is not None}
+            cands[pe] = {n: v for n, v in new.items() if v is not None}
+    # 한 해 안의 누적(반기·연간)을 다 바꿀 수 있을 때만 바꾼다 — 반만 바꾸면 '새 기준 연간 − 옛 기준 반기'가 돼 하반기가 빈다(타이거메드 2019)
+    for y in {k[0][:4] for k in cands}:
+        yk = [k for k in ok if k[0][:4] == y]
+        if all(k in cands for k in yk):
+            for k in yk:
+                ok[k] = cands[k]
     # 다시 쓴 1년 전 누적(다음 해 공고 전년 칸) — 같은 해 안에서 기준이 바뀐 회사(우시앱텍: 3분기 보고서는 옛 기준, 연간은 매각
     # 사업을 뺀 새 기준)의 4분기를 '새 기준 연간 − 새 기준 9개월'로 빼려고 둔다. 이미 실린 값과 맞는(_same) 것만.
     alt = {}

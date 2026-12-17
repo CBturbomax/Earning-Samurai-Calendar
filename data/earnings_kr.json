@@ -6,7 +6,7 @@
 "2025-10-14",
 "2027-02-23"
 ],
-"count": 395,
+"count": 499,
 "ok_days": [
 "2025-10-14",
 "2025-10-22",
@@ -26,6 +26,7 @@
 "2025-11-13",
 "2025-11-14",
 "2026-01-08",
+"2026-01-21",
 "2026-01-23",
 "2026-01-26",
 "2026-01-27",
@@ -33,6 +34,7 @@
 "2026-01-29",
 "2026-01-30",
 "2026-02-02",
+"2026-02-03",
 "2026-02-04",
 "2026-02-05",
 "2026-02-06",
@@ -57,6 +59,7 @@
 "2026-04-07",
 "2026-04-14",
 "2026-04-21",
+"2026-04-22",
 "2026-04-23",
 "2026-04-24",
 "2026-04-27",
@@ -90,7 +93,9 @@
 "2026-08-12",
 "2026-08-13",
 "2026-08-14",
+"2026-10-02",
 "2026-10-08",
+"2026-10-12",
 "2026-10-19",
 "2026-10-20",
 "2026-10-21",
@@ -109,6 +114,7 @@
 "2026-11-12",
 "2026-11-13",
 "2026-11-16",
+"2026-12-01",
 "2027-01-25",
 "2027-01-27",
 "2027-01-28",
@@ -125,21 +131,22 @@
 "2025-10-14": 1,
 "2025-10-22": 1,
 "2025-10-23": 1,
-"2025-10-28": 1,
-"2025-10-29": 3,
+"2025-10-28": 2,
+"2025-10-29": 4,
 "2025-10-30": 2,
 "2025-10-31": 1,
-"2025-11-03": 1,
-"2025-11-04": 4,
-"2025-11-05": 3,
+"2025-11-03": 2,
+"2025-11-04": 5,
+"2025-11-05": 5,
 "2025-11-06": 6,
-"2025-11-07": 7,
+"2025-11-07": 8,
 "2025-11-10": 8,
-"2025-11-11": 3,
+"2025-11-11": 4,
 "2025-11-12": 4,
-"2025-11-13": 6,
-"2025-11-14": 24,
+"2025-11-13": 9,
+"2025-11-14": 32,
 "2026-01-08": 1,
+"2026-01-21": 1,
 "2026-01-23": 1,
 "2026-01-26": 2,
 "2026-01-27": 2,
@@ -147,82 +154,87 @@
 "2026-01-29": 1,
 "2026-01-30": 1,
 "2026-02-02": 1,
+"2026-02-03": 1,
 "2026-02-04": 5,
-"2026-02-05": 3,
+"2026-02-05": 4,
 "2026-02-06": 6,
-"2026-02-09": 3,
+"2026-02-09": 4,
 "2026-02-10": 1,
 "2026-02-11": 4,
 "2026-02-12": 3,
 "2026-02-13": 2,
 "2026-02-20": 2,
 "2026-02-23": 2,
-"2026-02-25": 4,
+"2026-02-25": 5,
 "2026-02-26": 3,
 "2026-03-11": 2,
-"2026-03-12": 1,
-"2026-03-16": 1,
+"2026-03-12": 3,
+"2026-03-16": 2,
 "2026-03-17": 2,
-"2026-03-18": 10,
-"2026-03-19": 4,
-"2026-03-20": 2,
-"2026-03-23": 2,
+"2026-03-18": 13,
+"2026-03-19": 5,
+"2026-03-20": 5,
+"2026-03-23": 5,
 "2026-03-24": 2,
 "2026-04-07": 1,
 "2026-04-14": 1,
 "2026-04-21": 2,
+"2026-04-22": 1,
 "2026-04-23": 1,
 "2026-04-24": 1,
-"2026-04-27": 3,
+"2026-04-27": 4,
 "2026-04-28": 1,
 "2026-04-29": 7,
-"2026-04-30": 5,
+"2026-04-30": 12,
 "2026-05-04": 1,
-"2026-05-06": 3,
+"2026-05-06": 6,
 "2026-05-07": 3,
-"2026-05-08": 8,
+"2026-05-08": 11,
 "2026-05-11": 2,
 "2026-05-12": 8,
 "2026-05-13": 4,
-"2026-05-14": 6,
-"2026-05-15": 19,
+"2026-05-14": 9,
+"2026-05-15": 27,
 "2026-07-07": 1,
 "2026-07-20": 1,
-"2026-07-23": 1,
-"2026-07-27": 3,
-"2026-07-28": 2,
+"2026-07-23": 2,
+"2026-07-27": 5,
+"2026-07-28": 3,
 "2026-07-29": 4,
-"2026-07-30": 6,
+"2026-07-30": 7,
 "2026-07-31": 4,
 "2026-08-03": 1,
-"2026-08-04": 3,
+"2026-08-04": 4,
 "2026-08-05": 5,
 "2026-08-06": 2,
-"2026-08-07": 6,
-"2026-08-10": 2,
-"2026-08-11": 5,
+"2026-08-07": 8,
+"2026-08-10": 3,
+"2026-08-11": 6,
 "2026-08-12": 5,
 "2026-08-13": 5,
-"2026-08-14": 19,
+"2026-08-14": 27,
+"2026-10-02": 1,
 "2026-10-08": 1,
+"2026-10-12": 1,
 "2026-10-19": 1,
 "2026-10-20": 1,
-"2026-10-21": 1,
-"2026-10-27": 2,
-"2026-10-28": 3,
+"2026-10-21": 2,
+"2026-10-27": 5,
+"2026-10-28": 4,
 "2026-10-29": 3,
 "2026-10-30": 4,
 "2026-11-02": 1,
-"2026-11-03": 5,
+"2026-11-03": 6,
 "2026-11-04": 6,
-"2026-11-05": 2,
-"2026-11-06": 5,
-"2026-11-09": 5,
+"2026-11-05": 4,
+"2026-11-06": 6,
+"2026-11-09": 6,
 "2026-11-10": 3,
 "2026-11-11": 6,
 "2026-11-12": 4,
-"2026-11-13": 8,
-"2026-11-16": 15,
+"2026-11-13": 13,
+"2026-11-16": 20,
+"2026-12-01": 1,
 "2027-01-25": 1,
 "2027-01-27": 1,
 "2027-01-28": 3,
@@ -241,6 +253,12 @@
 "sector": "음료·주류",
 "mkt": "KOSPI",
 "cap_krw": 1176841992580
+},
+"000100": {
+"name": "유한양행",
+"sector": "제약",
+"mkt": "KOSPI",
+"cap_krw": 5965605314900
 },
 "000500": {
 "name": "가온전선",
@@ -338,6 +356,12 @@
 "mkt": "KOSDAQ",
 "cap_krw": 1687793370000
 },
+"038290": {
+"name": "마크로젠",
+"sector": "연구 서비스",
+"mkt": "KOSDAQ",
+"cap_krw": 152863740000
+},
 "039830": {
 "name": "오로라월드",
 "sector": "완구",
@@ -410,6 +434,18 @@
 "mkt": "KOSDAQ",
 "cap_krw": 144000000000
 },
+"068270": {
+"name": "셀트리온",
+"sector": "바이오시밀러",
+"mkt": "KOSPI",
+"cap_krw": 49533939378000
+},
+"068760": {
+"name": "셀트리온제약",
+"sector": "제약",
+"mkt": "KOSDAQ",
+"cap_krw": 1789413979600
+},
 "069620": {
 "name": "대웅제약",
 "sector": "제약·미용",
@@ -421,6 +457,12 @@
 "sector": "의류",
 "mkt": "KOSPI",
 "cap_krw": 1765303680000
+},
+"086040": {
+"name": "바이오톡스텍",
+"sector": "CRO",
+"mkt": "KOSDAQ",
+"cap_krw": 36943341805
 },
 "086450": {
 "name": "동국제약",
@@ -452,11 +494,23 @@
 "mkt": "KOSPI",
 "cap_krw": 264454775690
 },
+"092040": {
+"name": "아미코젠",
+"sector": "바이오 소재",
+"mkt": "KOSDAQ",
+"cap_krw": 81536316598
+},
 "092730": {
 "name": "네오팜",
 "sector": "화장품",
 "mkt": "KOSDAQ",
 "cap_krw": 386274800000
+},
+"096530": {
+"name": "씨젠",
+"sector": "진단",
+"mkt": "KOSDAQ",
+"cap_krw": 1342208045800
 },
 "097950": {
 "name": "CJ제일제당",
@@ -488,11 +542,29 @@
 "mkt": "KOSDAQ",
 "cap_krw": 878479303000
 },
+"128940": {
+"name": "한미약품",
+"sector": "제약",
+"mkt": "KOSPI",
+"cap_krw": 5893055860000
+},
 "136540": {
 "name": "윈스테크넷",
 "sector": "보안",
 "mkt": "KOSDAQ",
 "cap_krw": 210000000000
+},
+"137310": {
+"name": "에스디바이오센서",
+"sector": "진단",
+"mkt": "KOSPI",
+"cap_krw": 751059414440
+},
+"141080": {
+"name": "리가켐바이오",
+"sector": "바이오텍",
+"mkt": "KOSDAQ",
+"cap_krw": 2472897122400
 },
 "145020": {
 "name": "휴젤",
@@ -518,11 +590,23 @@
 "mkt": "KOSPI",
 "cap_krw": 3626168125500
 },
+"196170": {
+"name": "알테오젠",
+"sector": "바이오텍",
+"mkt": "KOSDAQ",
+"cap_krw": 9495499979600
+},
 "203650": {
 "name": "드림시큐리티",
 "sector": "보안",
 "mkt": "KOSDAQ",
 "cap_krw": 363600000000
+},
+"207940": {
+"name": "삼성바이오로직스",
+"sector": "바이오 CDMO",
+"mkt": "KOSPI",
+"cap_krw": 64946204253000
 },
 "214150": {
 "name": "클래시스",
@@ -542,11 +626,23 @@
 "mkt": "KOSDAQ",
 "cap_krw": 4300592782700
 },
+"226950": {
+"name": "올릭스",
+"sector": "바이오텍",
+"mkt": "KOSDAQ",
+"cap_krw": 2340661854500
+},
 "229640": {
 "name": "LS에코에너지",
 "sector": "전선",
 "mkt": "KOSPI",
 "cap_krw": 1264807502700
+},
+"237690": {
+"name": "에스티팜",
+"sector": "바이오 CDMO",
+"mkt": "KOSDAQ",
+"cap_krw": 1718147307400
 },
 "241710": {
 "name": "코스메카코리아",
@@ -614,17 +710,47 @@
 "mkt": "KOSPI",
 "cap_krw": 20458058312000
 },
+"298380": {
+"name": "에이비엘바이오",
+"sector": "바이오텍",
+"mkt": "KOSDAQ",
+"cap_krw": 2704194462900
+},
 "298690": {
 "name": "에어부산",
 "sector": "항공",
 "mkt": "KOSPI",
 "cap_krw": 244372308000
 },
+"302440": {
+"name": "SK바이오사이언스",
+"sector": "백신·CDMO",
+"mkt": "KOSPI",
+"cap_krw": 2918583771600
+},
+"310210": {
+"name": "보로노이",
+"sector": "바이오텍",
+"mkt": "KOSDAQ",
+"cap_krw": 3702610749000
+},
+"326030": {
+"name": "SK바이오팜",
+"sector": "제약",
+"mkt": "KOSPI",
+"cap_krw": 6687951550000
+},
 "340570": {
 "name": "티앤엘",
 "sector": "의료기기",
 "mkt": "KOSDAQ",
 "cap_krw": 480496588000
+},
+"347850": {
+"name": "디앤디파마텍",
+"sector": "바이오텍",
+"mkt": "KOSDAQ",
+"cap_krw": 1702867174350
 },
 "352820": {
 "name": "하이브",
@@ -649,6 +775,12 @@
 "sector": "기판",
 "mkt": "KOSDAQ",
 "cap_krw": 1039300251000
+},
+"372320": {
+"name": "큐로셀",
+"sector": "바이오텍",
+"mkt": "KOSDAQ",
+"cap_krw": 381409245900
 },
 "376300": {
 "name": "디어유",
@@ -699,7 +831,7 @@
 "cap_krw": 810694199100
 }
 },
-"ts": "2026-12-15T05:20",
+"ts": "2026-12-17T07:12",
 "rows": [
 {
 "date": "2025-10-14",
@@ -735,6 +867,18 @@
 "sector": "전력기기",
 "market": "KOSPI",
 "rcept_no": "20251023800145",
+"upcoming": false
+},
+{
+"date": "2025-10-28",
+"time": null,
+"code": "207940",
+"name": "삼성바이오로직스",
+"q": "3Q25",
+"kind": "잠정실적",
+"sector": "바이오 CDMO",
+"market": "KOSPI",
+"rcept_no": "20251028800430",
 "upcoming": false
 },
 {
@@ -786,6 +930,18 @@
 "upcoming": false
 },
 {
+"date": "2025-10-29",
+"time": null,
+"code": "237690",
+"name": "에스티팜",
+"q": "3Q25",
+"kind": "잠정실적",
+"sector": "바이오 CDMO",
+"market": "KOSDAQ",
+"rcept_no": "20251029900213",
+"upcoming": false
+},
+{
 "date": "2025-10-30",
 "time": null,
 "code": "001440",
@@ -831,6 +987,30 @@
 "sector": "보안",
 "market": "KOSDAQ",
 "rcept_no": "20251103900637",
+"upcoming": false
+},
+{
+"date": "2025-11-03",
+"time": null,
+"code": "302440",
+"name": "SK바이오사이언스",
+"q": "3Q25",
+"kind": "잠정실적",
+"sector": "백신·CDMO",
+"market": "KOSPI",
+"rcept_no": "20251103800373",
+"upcoming": false
+},
+{
+"date": "2025-11-04",
+"time": null,
+"code": "068270",
+"name": "셀트리온",
+"q": "3Q25",
+"kind": "잠정실적",
+"sector": "바이오시밀러",
+"market": "KOSPI",
+"rcept_no": "20251104800295",
 "upcoming": false
 },
 {
@@ -884,6 +1064,18 @@
 {
 "date": "2025-11-05",
 "time": null,
+"code": "000100",
+"name": "유한양행",
+"q": "3Q25",
+"kind": "잠정실적",
+"sector": "제약",
+"market": "KOSPI",
+"rcept_no": "20251105800241",
+"upcoming": false
+},
+{
+"date": "2025-11-05",
+"time": null,
 "code": "041510",
 "name": "에스엠",
 "q": "3Q25",
@@ -903,6 +1095,18 @@
 "sector": "전력기기",
 "market": "KOSPI",
 "rcept_no": "20251105800429",
+"upcoming": false
+},
+{
+"date": "2025-11-05",
+"time": null,
+"code": "326030",
+"name": "SK바이오팜",
+"q": "3Q25",
+"kind": "잠정실적",
+"sector": "제약",
+"market": "KOSPI",
+"rcept_no": "20251105800102",
 "upcoming": false
 },
 {
@@ -1011,6 +1215,18 @@
 "sector": "화장품",
 "market": "KOSDAQ",
 "rcept_no": "20251107900485",
+"upcoming": false
+},
+{
+"date": "2025-11-07",
+"time": null,
+"code": "096530",
+"name": "씨젠",
+"q": "3Q25",
+"kind": "잠정실적",
+"sector": "진단",
+"market": "KOSDAQ",
+"rcept_no": "20251107900414",
 "upcoming": false
 },
 {
@@ -1206,6 +1422,18 @@
 "upcoming": false
 },
 {
+"date": "2025-11-11",
+"time": null,
+"code": "298380",
+"name": "에이비엘바이오",
+"q": "3Q25",
+"kind": "분기보고서",
+"sector": "바이오텍",
+"market": "KOSDAQ",
+"rcept_no": "20251111000265",
+"upcoming": false
+},
+{
 "date": "2025-11-12",
 "time": null,
 "code": "035900",
@@ -1268,6 +1496,18 @@
 {
 "date": "2025-11-13",
 "time": null,
+"code": "086040",
+"name": "바이오톡스텍",
+"q": "3Q25",
+"kind": "분기보고서",
+"sector": "CRO",
+"market": "KOSDAQ",
+"rcept_no": "20251113000096",
+"upcoming": false
+},
+{
+"date": "2025-11-13",
+"time": null,
 "code": "103590",
 "name": "일진전기",
 "q": "3Q25",
@@ -1275,6 +1515,18 @@
 "sector": "전력기기",
 "market": "KOSPI",
 "rcept_no": "20251113000171",
+"upcoming": false
+},
+{
+"date": "2025-11-13",
+"time": null,
+"code": "137310",
+"name": "에스디바이오센서",
+"q": "3Q25",
+"kind": "분기보고서",
+"sector": "진단",
+"market": "KOSPI",
+"rcept_no": "20251113000515",
 "upcoming": false
 },
 {
@@ -1323,6 +1575,18 @@
 "sector": "보안",
 "market": "KOSDAQ",
 "rcept_no": "20251113000834",
+"upcoming": false
+},
+{
+"date": "2025-11-13",
+"time": null,
+"code": "372320",
+"name": "큐로셀",
+"q": "3Q25",
+"kind": "분기보고서",
+"sector": "바이오텍",
+"market": "KOSDAQ",
+"rcept_no": "20251113000742",
 "upcoming": false
 },
 {
@@ -1424,6 +1688,18 @@
 {
 "date": "2025-11-14",
 "time": null,
+"code": "038290",
+"name": "마크로젠",
+"q": "3Q25",
+"kind": "분기보고서",
+"sector": "연구 서비스",
+"market": "KOSDAQ",
+"rcept_no": "20251114002099",
+"upcoming": false
+},
+{
+"date": "2025-11-14",
+"time": null,
 "code": "039830",
 "name": "오로라월드",
 "q": "3Q25",
@@ -1455,6 +1731,18 @@
 "sector": "의료기기",
 "market": "KOSDAQ",
 "rcept_no": "20251114003051",
+"upcoming": false
+},
+{
+"date": "2025-11-14",
+"time": null,
+"code": "068760",
+"name": "셀트리온제약",
+"q": "3Q25",
+"kind": "분기보고서",
+"sector": "제약",
+"market": "KOSDAQ",
+"rcept_no": "20251114001846",
 "upcoming": false
 },
 {
@@ -1532,6 +1820,42 @@
 {
 "date": "2025-11-14",
 "time": null,
+"code": "128940",
+"name": "한미약품",
+"q": "3Q25",
+"kind": "분기보고서",
+"sector": "제약",
+"market": "KOSPI",
+"rcept_no": "20251114001959",
+"upcoming": false
+},
+{
+"date": "2025-11-14",
+"time": null,
+"code": "141080",
+"name": "리가켐바이오",
+"q": "3Q25",
+"kind": "분기보고서",
+"sector": "바이오텍",
+"market": "KOSDAQ",
+"rcept_no": "20251114000697",
+"upcoming": false
+},
+{
+"date": "2025-11-14",
+"time": null,
+"code": "196170",
+"name": "알테오젠",
+"q": "3Q25",
+"kind": "분기보고서",
+"sector": "바이오텍",
+"market": "KOSDAQ",
+"rcept_no": "20251114000465",
+"upcoming": false
+},
+{
+"date": "2025-11-14",
+"time": null,
 "code": "203650",
 "name": "드림시큐리티",
 "q": "3Q25",
@@ -1539,6 +1863,18 @@
 "sector": "보안",
 "market": "KOSDAQ",
 "rcept_no": "20251114002823",
+"upcoming": false
+},
+{
+"date": "2025-11-14",
+"time": null,
+"code": "226950",
+"name": "올릭스",
+"q": "3Q25",
+"kind": "분기보고서",
+"sector": "바이오텍",
+"market": "KOSDAQ",
+"rcept_no": "20251114002029",
 "upcoming": false
 },
 {
@@ -1568,6 +1904,18 @@
 {
 "date": "2025-11-14",
 "time": null,
+"code": "310210",
+"name": "보로노이",
+"q": "3Q25",
+"kind": "분기보고서",
+"sector": "바이오텍",
+"market": "KOSDAQ",
+"rcept_no": "20251114002179",
+"upcoming": false
+},
+{
+"date": "2025-11-14",
+"time": null,
 "code": "340570",
 "name": "티앤엘",
 "q": "3Q25",
@@ -1575,6 +1923,18 @@
 "sector": "의료기기",
 "market": "KOSDAQ",
 "rcept_no": "20251114001298",
+"upcoming": false
+},
+{
+"date": "2025-11-14",
+"time": null,
+"code": "347850",
+"name": "디앤디파마텍",
+"q": "3Q25",
+"kind": "분기보고서",
+"sector": "바이오텍",
+"market": "KOSDAQ",
+"rcept_no": "20251114000468",
 "upcoming": false
 },
 {
@@ -1623,6 +1983,18 @@
 "sector": "메모리",
 "market": "KOSPI",
 "rcept_no": "20260108800001",
+"upcoming": false
+},
+{
+"date": "2026-01-21",
+"time": null,
+"code": "207940",
+"name": "삼성바이오로직스",
+"q": "4Q25",
+"kind": "잠정실적",
+"sector": "바이오 CDMO",
+"market": "KOSPI",
+"rcept_no": "20260121800492",
 "upcoming": false
 },
 {
@@ -1746,6 +2118,18 @@
 "upcoming": false
 },
 {
+"date": "2026-02-03",
+"time": null,
+"code": "302440",
+"name": "SK바이오사이언스",
+"q": "4Q25",
+"kind": "잠정실적",
+"sector": "백신·CDMO",
+"market": "KOSPI",
+"rcept_no": "20260203800694",
+"upcoming": false
+},
+{
 "date": "2026-02-04",
 "time": null,
 "code": "005300",
@@ -1815,6 +2199,18 @@
 "sector": "전력기기",
 "market": "KOSPI",
 "rcept_no": "20260205800643",
+"upcoming": false
+},
+{
+"date": "2026-02-05",
+"time": null,
+"code": "068270",
+"name": "셀트리온",
+"q": "4Q25",
+"kind": "잠정실적",
+"sector": "바이오시밀러",
+"market": "KOSPI",
+"rcept_no": "20260205800031",
 "upcoming": false
 },
 {
@@ -1947,6 +2343,18 @@
 "sector": "식품",
 "market": "KOSPI",
 "rcept_no": "20260209801328",
+"upcoming": false
+},
+{
+"date": "2026-02-09",
+"time": null,
+"code": "237690",
+"name": "에스티팜",
+"q": "4Q25",
+"kind": "잠정실적",
+"sector": "바이오 CDMO",
+"market": "KOSDAQ",
+"rcept_no": "20260209900586",
 "upcoming": false
 },
 {
@@ -2132,6 +2540,18 @@
 {
 "date": "2026-02-25",
 "time": null,
+"code": "096530",
+"name": "씨젠",
+"q": "4Q25",
+"kind": "잠정실적",
+"sector": "진단",
+"market": "KOSDAQ",
+"rcept_no": "20260225900818",
+"upcoming": false
+},
+{
+"date": "2026-02-25",
+"time": null,
 "code": "161890",
 "name": "한국콜마",
 "q": "4Q25",
@@ -2228,6 +2648,18 @@
 {
 "date": "2026-03-12",
 "time": null,
+"code": "000100",
+"name": "유한양행",
+"q": "4Q25",
+"kind": "사업보고서",
+"sector": "제약",
+"market": "KOSPI",
+"rcept_no": "20260312001236",
+"upcoming": false
+},
+{
+"date": "2026-03-12",
+"time": null,
 "code": "086450",
 "name": "동국제약",
 "q": "4Q25",
@@ -2235,6 +2667,18 @@
 "sector": "제약·화장품",
 "market": "KOSDAQ",
 "rcept_no": "20260312001256",
+"upcoming": false
+},
+{
+"date": "2026-03-12",
+"time": null,
+"code": "298380",
+"name": "에이비엘바이오",
+"q": "4Q25",
+"kind": "사업보고서",
+"sector": "바이오텍",
+"market": "KOSDAQ",
+"rcept_no": "20260312000744",
 "upcoming": false
 },
 {
@@ -2247,6 +2691,18 @@
 "sector": "전선",
 "market": "KOSPI",
 "rcept_no": "20260316000969",
+"upcoming": false
+},
+{
+"date": "2026-03-16",
+"time": null,
+"code": "068760",
+"name": "셀트리온제약",
+"q": "4Q25",
+"kind": "사업보고서",
+"sector": "제약",
+"market": "KOSDAQ",
+"rcept_no": "20260316001332",
 "upcoming": false
 },
 {
@@ -2348,6 +2804,18 @@
 {
 "date": "2026-03-18",
 "time": null,
+"code": "137310",
+"name": "에스디바이오센서",
+"q": "4Q25",
+"kind": "사업보고서",
+"sector": "진단",
+"market": "KOSPI",
+"rcept_no": "20260318001064",
+"upcoming": false
+},
+{
+"date": "2026-03-18",
+"time": null,
 "code": "192820",
 "name": "코스맥스",
 "q": "4Q25",
@@ -2360,6 +2828,18 @@
 {
 "date": "2026-03-18",
 "time": null,
+"code": "226950",
+"name": "올릭스",
+"q": "4Q25",
+"kind": "사업보고서",
+"sector": "바이오텍",
+"market": "KOSDAQ",
+"rcept_no": "20260318000903",
+"upcoming": false
+},
+{
+"date": "2026-03-18",
+"time": null,
 "code": "272450",
 "name": "진에어",
 "q": "4Q25",
@@ -2367,6 +2847,18 @@
 "sector": "항공",
 "market": "KOSPI",
 "rcept_no": "20260318000946",
+"upcoming": false
+},
+{
+"date": "2026-03-18",
+"time": null,
+"code": "326030",
+"name": "SK바이오팜",
+"q": "4Q25",
+"kind": "사업보고서",
+"sector": "제약",
+"market": "KOSPI",
+"rcept_no": "20260318000773",
 "upcoming": false
 },
 {
@@ -2403,6 +2895,18 @@
 "sector": "기판",
 "market": "KOSPI",
 "rcept_no": "20260319000865",
+"upcoming": false
+},
+{
+"date": "2026-03-19",
+"time": null,
+"code": "086040",
+"name": "바이오톡스텍",
+"q": "4Q25",
+"kind": "사업보고서",
+"sector": "CRO",
+"market": "KOSDAQ",
+"rcept_no": "20260319000711",
 "upcoming": false
 },
 {
@@ -2456,6 +2960,42 @@
 {
 "date": "2026-03-20",
 "time": null,
+"code": "128940",
+"name": "한미약품",
+"q": "4Q25",
+"kind": "사업보고서",
+"sector": "제약",
+"market": "KOSPI",
+"rcept_no": "20260320001130",
+"upcoming": false
+},
+{
+"date": "2026-03-20",
+"time": null,
+"code": "310210",
+"name": "보로노이",
+"q": "4Q25",
+"kind": "사업보고서",
+"sector": "바이오텍",
+"market": "KOSDAQ",
+"rcept_no": "20260320000892",
+"upcoming": false
+},
+{
+"date": "2026-03-20",
+"time": null,
+"code": "347850",
+"name": "디앤디파마텍",
+"q": "4Q25",
+"kind": "사업보고서",
+"sector": "바이오텍",
+"market": "KOSDAQ",
+"rcept_no": "20260320001088",
+"upcoming": false
+},
+{
+"date": "2026-03-20",
+"time": null,
 "code": "356860",
 "name": "티엘비",
 "q": "4Q25",
@@ -2475,6 +3015,42 @@
 "sector": "기판",
 "market": "KOSPI",
 "rcept_no": "20260323000847",
+"upcoming": false
+},
+{
+"date": "2026-03-23",
+"time": null,
+"code": "038290",
+"name": "마크로젠",
+"q": "4Q25",
+"kind": "사업보고서",
+"sector": "연구 서비스",
+"market": "KOSDAQ",
+"rcept_no": "20260323001371",
+"upcoming": false
+},
+{
+"date": "2026-03-23",
+"time": null,
+"code": "141080",
+"name": "리가켐바이오",
+"q": "4Q25",
+"kind": "사업보고서",
+"sector": "바이오텍",
+"market": "KOSDAQ",
+"rcept_no": "20260323001538",
+"upcoming": false
+},
+{
+"date": "2026-03-23",
+"time": null,
+"code": "196170",
+"name": "알테오젠",
+"q": "4Q25",
+"kind": "사업보고서",
+"sector": "바이오텍",
+"market": "KOSDAQ",
+"rcept_no": "20260323001596",
 "upcoming": false
 },
 {
@@ -2562,6 +3138,18 @@
 "upcoming": false
 },
 {
+"date": "2026-04-22",
+"time": null,
+"code": "207940",
+"name": "삼성바이오로직스",
+"q": "1Q26",
+"kind": "잠정실적",
+"sector": "바이오 CDMO",
+"market": "KOSPI",
+"rcept_no": "20260422800406",
+"upcoming": false
+},
+{
 "date": "2026-04-23",
 "time": null,
 "code": "000660",
@@ -2619,6 +3207,18 @@
 "sector": "의료기기",
 "market": "KOSDAQ",
 "rcept_no": "20260427900111",
+"upcoming": false
+},
+{
+"date": "2026-04-27",
+"time": null,
+"code": "237690",
+"name": "에스티팜",
+"q": "1Q26",
+"kind": "잠정실적",
+"sector": "바이오 CDMO",
+"market": "KOSDAQ",
+"rcept_no": "20260427900327",
 "upcoming": false
 },
 {
@@ -2720,6 +3320,18 @@
 {
 "date": "2026-04-30",
 "time": null,
+"code": "000100",
+"name": "유한양행",
+"q": "1Q26",
+"kind": "잠정실적",
+"sector": "제약",
+"market": "KOSPI",
+"rcept_no": "20260430800505",
+"upcoming": false
+},
+{
+"date": "2026-04-30",
+"time": null,
 "code": "009150",
 "name": "삼성전기",
 "q": "1Q26",
@@ -2751,6 +3363,78 @@
 "sector": "전력기기",
 "market": "KOSPI",
 "rcept_no": "20260430800951",
+"upcoming": false
+},
+{
+"date": "2026-04-30",
+"time": null,
+"code": "092040",
+"name": "아미코젠",
+"q": "4Q25",
+"kind": "사업보고서",
+"sector": "바이오 소재",
+"market": "KOSDAQ",
+"rcept_no": "20260430001612",
+"upcoming": false
+},
+{
+"date": "2026-04-30",
+"time": null,
+"code": "092040",
+"name": "아미코젠",
+"q": "3Q25",
+"kind": "분기보고서",
+"sector": "바이오 소재",
+"market": "KOSDAQ",
+"rcept_no": "20260430001569",
+"upcoming": false
+},
+{
+"date": "2026-04-30",
+"time": null,
+"code": "092040",
+"name": "아미코젠",
+"q": "2Q25",
+"kind": "반기보고서",
+"sector": "바이오 소재",
+"market": "KOSDAQ",
+"rcept_no": "20260430001557",
+"upcoming": false
+},
+{
+"date": "2026-04-30",
+"time": null,
+"code": "092040",
+"name": "아미코젠",
+"q": "1Q25",
+"kind": "분기보고서",
+"sector": "바이오 소재",
+"market": "KOSDAQ",
+"rcept_no": "20260430001544",
+"upcoming": false
+},
+{
+"date": "2026-04-30",
+"time": null,
+"code": "092040",
+"name": "아미코젠",
+"q": "4Q24",
+"kind": "사업보고서",
+"sector": "바이오 소재",
+"market": "KOSDAQ",
+"rcept_no": "20260430001525",
+"upcoming": false
+},
+{
+"date": "2026-04-30",
+"time": null,
+"code": "128940",
+"name": "한미약품",
+"q": "1Q26",
+"kind": "잠정실적",
+"sector": "제약",
+"market": "KOSPI",
+"rcept_no": "20260430801066",
 "upcoming": false
 },
 {
@@ -2804,6 +3488,30 @@
 {
 "date": "2026-05-06",
 "time": null,
+"code": "068270",
+"name": "셀트리온",
+"q": "1Q26",
+"kind": "잠정실적",
+"sector": "바이오시밀러",
+"market": "KOSPI",
+"rcept_no": "20260506800093",
+"upcoming": false
+},
+{
+"date": "2026-05-06",
+"time": null,
+"code": "068760",
+"name": "셀트리온제약",
+"q": "1Q26",
+"kind": "잠정실적",
+"sector": "제약",
+"market": "KOSDAQ",
+"rcept_no": "20260506900554",
+"upcoming": false
+},
+{
+"date": "2026-05-06",
+"time": null,
 "code": "222800",
 "name": "심텍",
 "q": "1Q26",
@@ -2811,6 +3519,18 @@
 "sector": "기판",
 "market": "KOSDAQ",
 "rcept_no": "20260506900751",
+"upcoming": false
+},
+{
+"date": "2026-05-06",
+"time": null,
+"code": "302440",
+"name": "SK바이오사이언스",
+"q": "1Q26",
+"kind": "잠정실적",
+"sector": "백신·CDMO",
+"market": "KOSPI",
+"rcept_no": "20260506800645",
 "upcoming": false
 },
 {
@@ -2888,6 +3608,18 @@
 {
 "date": "2026-05-08",
 "time": null,
+"code": "096530",
+"name": "씨젠",
+"q": "1Q26",
+"kind": "잠정실적",
+"sector": "진단",
+"market": "KOSDAQ",
+"rcept_no": "20260508900623",
+"upcoming": false
+},
+{
+"date": "2026-05-08",
+"time": null,
 "code": "122870",
 "name": "와이지엔터테인먼트",
 "q": "1Q26",
@@ -2907,6 +3639,18 @@
 "sector": "화장품 ODM",
 "market": "KOSPI",
 "rcept_no": "20260508800086",
+"upcoming": false
+},
+{
+"date": "2026-05-08",
+"time": null,
+"code": "196170",
+"name": "알테오젠",
+"q": "1Q26",
+"kind": "잠정실적",
+"sector": "바이오텍",
+"market": "KOSDAQ",
+"rcept_no": "20260508900289",
 "upcoming": false
 },
 {
@@ -2955,6 +3699,18 @@
 "sector": "식품",
 "market": "KOSPI",
 "rcept_no": "20260508800354",
+"upcoming": false
+},
+{
+"date": "2026-05-08",
+"time": null,
+"code": "298380",
+"name": "에이비엘바이오",
+"q": "1Q26",
+"kind": "분기보고서",
+"sector": "바이오텍",
+"market": "KOSDAQ",
+"rcept_no": "20260508001030",
 "upcoming": false
 },
 {
@@ -3152,6 +3908,30 @@
 {
 "date": "2026-05-14",
 "time": null,
+"code": "092040",
+"name": "아미코젠",
+"q": "1Q26",
+"kind": "분기보고서",
+"sector": "바이오 소재",
+"market": "KOSDAQ",
+"rcept_no": "20260514001106",
+"upcoming": false
+},
+{
+"date": "2026-05-14",
+"time": null,
+"code": "137310",
+"name": "에스디바이오센서",
+"q": "1Q26",
+"kind": "분기보고서",
+"sector": "진단",
+"market": "KOSPI",
+"rcept_no": "20260514000917",
+"upcoming": false
+},
+{
+"date": "2026-05-14",
+"time": null,
 "code": "150900",
 "name": "파수AI",
 "q": "1Q26",
@@ -3159,6 +3939,18 @@
 "sector": "보안",
 "market": "KOSDAQ",
 "rcept_no": "20260514001008",
+"upcoming": false
+},
+{
+"date": "2026-05-14",
+"time": null,
+"code": "372320",
+"name": "큐로셀",
+"q": "1Q26",
+"kind": "분기보고서",
+"sector": "바이오텍",
+"market": "KOSDAQ",
+"rcept_no": "20260514000229",
 "upcoming": false
 },
 {
@@ -3284,6 +4076,18 @@
 {
 "date": "2026-05-15",
 "time": null,
+"code": "038290",
+"name": "마크로젠",
+"q": "1Q26",
+"kind": "분기보고서",
+"sector": "연구 서비스",
+"market": "KOSDAQ",
+"rcept_no": "20260515000764",
+"upcoming": false
+},
+{
+"date": "2026-05-15",
+"time": null,
 "code": "042510",
 "name": "라온시큐어",
 "q": "1Q26",
@@ -3320,6 +4124,18 @@
 {
 "date": "2026-05-15",
 "time": null,
+"code": "086040",
+"name": "바이오톡스텍",
+"q": "1Q26",
+"kind": "분기보고서",
+"sector": "CRO",
+"market": "KOSDAQ",
+"rcept_no": "20260515002769",
+"upcoming": false
+},
+{
+"date": "2026-05-15",
+"time": null,
 "code": "086450",
 "name": "동국제약",
 "q": "1Q26",
@@ -3327,6 +4143,18 @@
 "sector": "제약·화장품",
 "market": "KOSDAQ",
 "rcept_no": "20260515000353",
+"upcoming": false
+},
+{
+"date": "2026-05-15",
+"time": null,
+"code": "096530",
+"name": "씨젠",
+"q": "4Q24",
+"kind": "사업보고서",
+"sector": "진단",
+"market": "KOSDAQ",
+"rcept_no": "20260515001029",
 "upcoming": false
 },
 {
@@ -3356,6 +4184,18 @@
 {
 "date": "2026-05-15",
 "time": null,
+"code": "141080",
+"name": "리가켐바이오",
+"q": "1Q26",
+"kind": "분기보고서",
+"sector": "바이오텍",
+"market": "KOSDAQ",
+"rcept_no": "20260515002175",
+"upcoming": false
+},
+{
+"date": "2026-05-15",
+"time": null,
 "code": "203650",
 "name": "드림시큐리티",
 "q": "1Q26",
@@ -3363,6 +4203,18 @@
 "sector": "보안",
 "market": "KOSDAQ",
 "rcept_no": "20260515002858",
+"upcoming": false
+},
+{
+"date": "2026-05-15",
+"time": null,
+"code": "226950",
+"name": "올릭스",
+"q": "1Q26",
+"kind": "분기보고서",
+"sector": "바이오텍",
+"market": "KOSDAQ",
+"rcept_no": "20260515002011",
 "upcoming": false
 },
 {
@@ -3392,6 +4244,30 @@
 {
 "date": "2026-05-15",
 "time": null,
+"code": "310210",
+"name": "보로노이",
+"q": "1Q26",
+"kind": "분기보고서",
+"sector": "바이오텍",
+"market": "KOSDAQ",
+"rcept_no": "20260515001480",
+"upcoming": false
+},
+{
+"date": "2026-05-15",
+"time": null,
+"code": "326030",
+"name": "SK바이오팜",
+"q": "1Q26",
+"kind": "분기보고서",
+"sector": "제약",
+"market": "KOSPI",
+"rcept_no": "20260515001253",
+"upcoming": false
+},
+{
+"date": "2026-05-15",
+"time": null,
 "code": "340570",
 "name": "티앤엘",
 "q": "1Q26",
@@ -3399,6 +4275,18 @@
 "sector": "의료기기",
 "market": "KOSDAQ",
 "rcept_no": "20260515000285",
+"upcoming": false
+},
+{
+"date": "2026-05-15",
+"time": null,
+"code": "347850",
+"name": "디앤디파마텍",
+"q": "1Q26",
+"kind": "분기보고서",
+"sector": "바이오텍",
+"market": "KOSDAQ",
+"rcept_no": "20260515001092",
 "upcoming": false
 },
 {
@@ -3462,6 +4350,18 @@
 "upcoming": false
 },
 {
+"date": "2026-07-23",
+"time": null,
+"code": "207940",
+"name": "삼성바이오로직스",
+"q": "2Q26",
+"kind": "잠정실적",
+"sector": "바이오 CDMO",
+"market": "KOSPI",
+"rcept_no": "20260723800003",
+"upcoming": false
+},
+{
 "date": "2026-07-27",
 "time": null,
 "code": "011070",
@@ -3471,6 +4371,18 @@
 "sector": "기판",
 "market": "KOSPI",
 "rcept_no": "20260727800269",
+"upcoming": false
+},
+{
+"date": "2026-07-27",
+"time": null,
+"code": "068270",
+"name": "셀트리온",
+"q": "2Q26",
+"kind": "잠정실적",
+"sector": "바이오시밀러",
+"market": "KOSPI",
+"rcept_no": "20260727800078",
 "upcoming": false
 },
 {
@@ -3488,6 +4400,18 @@
 {
 "date": "2026-07-27",
 "time": null,
+"code": "237690",
+"name": "에스티팜",
+"q": "2Q26",
+"kind": "잠정실적",
+"sector": "바이오 CDMO",
+"market": "KOSDAQ",
+"rcept_no": "20260727900237",
+"upcoming": false
+},
+{
+"date": "2026-07-27",
+"time": null,
 "code": "298690",
 "name": "에어부산",
 "q": "2Q26",
@@ -3495,6 +4419,18 @@
 "sector": "항공",
 "market": "KOSPI",
 "rcept_no": "20260727800462",
+"upcoming": false
+},
+{
+"date": "2026-07-28",
+"time": null,
+"code": "128940",
+"name": "한미약품",
+"q": "2Q26",
+"kind": "잠정실적",
+"sector": "제약",
+"market": "KOSPI",
+"rcept_no": "20260728800599",
 "upcoming": false
 },
 {
@@ -3567,6 +4503,18 @@
 "sector": "제약·미용",
 "market": "KOSPI",
 "rcept_no": "20260729800126",
+"upcoming": false
+},
+{
+"date": "2026-07-30",
+"time": null,
+"code": "000100",
+"name": "유한양행",
+"q": "2Q26",
+"kind": "잠정실적",
+"sector": "제약",
+"market": "KOSPI",
+"rcept_no": "20260730800381",
 "upcoming": false
 },
 {
@@ -3699,6 +4647,18 @@
 "sector": "기판",
 "market": "KOSDAQ",
 "rcept_no": "20260803900381",
+"upcoming": false
+},
+{
+"date": "2026-08-04",
+"time": null,
+"code": "068760",
+"name": "셀트리온제약",
+"q": "2Q26",
+"kind": "잠정실적",
+"sector": "제약",
+"market": "KOSDAQ",
+"rcept_no": "20260804900438",
 "upcoming": false
 },
 {
@@ -3848,6 +4808,18 @@
 {
 "date": "2026-08-07",
 "time": null,
+"code": "096530",
+"name": "씨젠",
+"q": "2Q26",
+"kind": "잠정실적",
+"sector": "진단",
+"market": "KOSDAQ",
+"rcept_no": "20260807900495",
+"upcoming": false
+},
+{
+"date": "2026-08-07",
+"time": null,
 "code": "122870",
 "name": "와이지엔터테인먼트",
 "q": "2Q26",
@@ -3855,6 +4827,18 @@
 "sector": "엔터",
 "market": "KOSDAQ",
 "rcept_no": "20260807900186",
+"upcoming": false
+},
+{
+"date": "2026-08-07",
+"time": null,
+"code": "196170",
+"name": "알테오젠",
+"q": "2Q26",
+"kind": "잠정실적",
+"sector": "바이오텍",
+"market": "KOSDAQ",
+"rcept_no": "20260807900145",
 "upcoming": false
 },
 {
@@ -3918,6 +4902,18 @@
 "upcoming": false
 },
 {
+"date": "2026-08-10",
+"time": null,
+"code": "302440",
+"name": "SK바이오사이언스",
+"q": "2Q26",
+"kind": "잠정실적",
+"sector": "백신·CDMO",
+"market": "KOSPI",
+"rcept_no": "20260810800429",
+"upcoming": false
+},
+{
 "date": "2026-08-11",
 "time": null,
 "code": "097950",
@@ -3975,6 +4971,18 @@
 "sector": "미용",
 "market": "KOSDAQ",
 "rcept_no": "20260811900225",
+"upcoming": false
+},
+{
+"date": "2026-08-11",
+"time": null,
+"code": "298380",
+"name": "에이비엘바이오",
+"q": "2Q26",
+"kind": "반기보고서",
+"sector": "바이오텍",
+"market": "KOSDAQ",
+"rcept_no": "20260811000637",
 "upcoming": false
 },
 {
@@ -4172,6 +5180,18 @@
 {
 "date": "2026-08-14",
 "time": null,
+"code": "038290",
+"name": "마크로젠",
+"q": "2Q26",
+"kind": "반기보고서",
+"sector": "연구 서비스",
+"market": "KOSDAQ",
+"rcept_no": "20260814003702",
+"upcoming": false
+},
+{
+"date": "2026-08-14",
+"time": null,
 "code": "039830",
 "name": "오로라월드",
 "q": "2Q26",
@@ -4232,6 +5252,18 @@
 {
 "date": "2026-08-14",
 "time": null,
+"code": "086040",
+"name": "바이오톡스텍",
+"q": "2Q26",
+"kind": "반기보고서",
+"sector": "CRO",
+"market": "KOSDAQ",
+"rcept_no": "20260814003645",
+"upcoming": false
+},
+{
+"date": "2026-08-14",
+"time": null,
 "code": "086450",
 "name": "동국제약",
 "q": "2Q26",
@@ -4256,6 +5288,30 @@
 {
 "date": "2026-08-14",
 "time": null,
+"code": "137310",
+"name": "에스디바이오센서",
+"q": "2Q26",
+"kind": "반기보고서",
+"sector": "진단",
+"market": "KOSPI",
+"rcept_no": "20260814002250",
+"upcoming": false
+},
+{
+"date": "2026-08-14",
+"time": null,
+"code": "141080",
+"name": "리가켐바이오",
+"q": "2Q26",
+"kind": "반기보고서",
+"sector": "바이오텍",
+"market": "KOSDAQ",
+"rcept_no": "20260814003700",
+"upcoming": false
+},
+{
+"date": "2026-08-14",
+"time": null,
 "code": "203650",
 "name": "드림시큐리티",
 "q": "2Q26",
@@ -4263,6 +5319,18 @@
 "sector": "보안",
 "market": "KOSDAQ",
 "rcept_no": "20260814001026",
+"upcoming": false
+},
+{
+"date": "2026-08-14",
+"time": null,
+"code": "226950",
+"name": "올릭스",
+"q": "2Q26",
+"kind": "반기보고서",
+"sector": "바이오텍",
+"market": "KOSDAQ",
+"rcept_no": "20260814002988",
 "upcoming": false
 },
 {
@@ -4280,6 +5348,30 @@
 {
 "date": "2026-08-14",
 "time": null,
+"code": "326030",
+"name": "SK바이오팜",
+"q": "2Q26",
+"kind": "반기보고서",
+"sector": "제약",
+"market": "KOSPI",
+"rcept_no": "20260814002274",
+"upcoming": false
+},
+{
+"date": "2026-08-14",
+"time": null,
+"code": "347850",
+"name": "디앤디파마텍",
+"q": "2Q26",
+"kind": "반기보고서",
+"sector": "바이오텍",
+"market": "KOSDAQ",
+"rcept_no": "20260814002436",
+"upcoming": false
+},
+{
+"date": "2026-08-14",
+"time": null,
 "code": "356680",
 "name": "엑스게이트",
 "q": "2Q26",
@@ -4287,6 +5379,18 @@
 "sector": "보안",
 "market": "KOSDAQ",
 "rcept_no": "20260814002276",
+"upcoming": false
+},
+{
+"date": "2026-08-14",
+"time": null,
+"code": "372320",
+"name": "큐로셀",
+"q": "2Q26",
+"kind": "반기보고서",
+"sector": "바이오텍",
+"market": "KOSDAQ",
+"rcept_no": "20260814000734",
 "upcoming": false
 },
 {
@@ -4326,6 +5430,18 @@
 "upcoming": false
 },
 {
+"date": "2026-10-02",
+"time": null,
+"code": "310210",
+"name": "보로노이",
+"q": "2Q26",
+"kind": "반기보고서",
+"sector": "바이오텍",
+"market": "KOSDAQ",
+"rcept_no": "20261002000482",
+"upcoming": false
+},
+{
 "date": "2026-10-08",
 "time": null,
 "code": "005930",
@@ -4335,6 +5451,18 @@
 "sector": "메모리",
 "market": "KOSPI",
 "rcept_no": "20261008800004",
+"upcoming": false
+},
+{
+"date": "2026-10-12",
+"time": null,
+"code": "092040",
+"name": "아미코젠",
+"q": "2Q26",
+"kind": "반기보고서",
+"sector": "바이오 소재",
+"market": "KOSDAQ",
+"rcept_no": "20261012000122",
 "upcoming": false
 },
 {
@@ -4374,6 +5502,18 @@
 "upcoming": false
 },
 {
+"date": "2026-10-21",
+"time": null,
+"code": "207940",
+"name": "삼성바이오로직스",
+"q": "3Q26",
+"kind": "잠정실적",
+"sector": "바이오 CDMO",
+"market": "KOSPI",
+"rcept_no": "20261021800344",
+"upcoming": false
+},
+{
 "date": "2026-10-27",
 "time": null,
 "code": "011070",
@@ -4388,6 +5528,42 @@
 {
 "date": "2026-10-27",
 "time": null,
+"code": "068270",
+"name": "셀트리온",
+"q": "3Q26",
+"kind": "잠정실적",
+"sector": "바이오시밀러",
+"market": "KOSPI",
+"rcept_no": "20261027800047",
+"upcoming": false
+},
+{
+"date": "2026-10-27",
+"time": null,
+"code": "128940",
+"name": "한미약품",
+"q": "3Q26",
+"kind": "잠정실적",
+"sector": "제약",
+"market": "KOSPI",
+"rcept_no": "20261027800461",
+"upcoming": false
+},
+{
+"date": "2026-10-27",
+"time": null,
+"code": "237690",
+"name": "에스티팜",
+"q": "3Q26",
+"kind": "잠정실적",
+"sector": "바이오 CDMO",
+"market": "KOSDAQ",
+"rcept_no": "20261027900160",
+"upcoming": false
+},
+{
+"date": "2026-10-27",
+"time": null,
 "code": "267260",
 "name": "HD현대일렉트릭",
 "q": "3Q26",
@@ -4395,6 +5571,18 @@
 "sector": "전력기기",
 "market": "KOSPI",
 "rcept_no": "20261027800226",
+"upcoming": false
+},
+{
+"date": "2026-10-28",
+"time": null,
+"code": "000100",
+"name": "유한양행",
+"q": "3Q26",
+"kind": "잠정실적",
+"sector": "제약",
+"market": "KOSPI",
+"rcept_no": "20261028800270",
 "upcoming": false
 },
 {
@@ -4556,6 +5744,18 @@
 {
 "date": "2026-11-03",
 "time": null,
+"code": "196170",
+"name": "알테오젠",
+"q": "3Q26",
+"kind": "잠정실적",
+"sector": "바이오텍",
+"market": "KOSDAQ",
+"rcept_no": "20261103900196",
+"upcoming": false
+},
+{
+"date": "2026-11-03",
+"time": null,
 "code": "222800",
 "name": "심텍",
 "q": "3Q26",
@@ -4676,6 +5876,30 @@
 {
 "date": "2026-11-05",
 "time": null,
+"code": "302440",
+"name": "SK바이오사이언스",
+"q": "3Q26",
+"kind": "잠정실적",
+"sector": "백신·CDMO",
+"market": "KOSPI",
+"rcept_no": "20261105800512",
+"upcoming": false
+},
+{
+"date": "2026-11-05",
+"time": null,
+"code": "326030",
+"name": "SK바이오팜",
+"q": "3Q26",
+"kind": "잠정실적",
+"sector": "제약",
+"market": "KOSPI",
+"rcept_no": "20261105800127",
+"upcoming": false
+},
+{
+"date": "2026-11-05",
+"time": null,
 "code": "356860",
 "name": "티엘비",
 "q": "3Q26",
@@ -4695,6 +5919,18 @@
 "sector": "식품",
 "market": "KOSPI",
 "rcept_no": "20261106800605",
+"upcoming": false
+},
+{
+"date": "2026-11-06",
+"time": null,
+"code": "096530",
+"name": "씨젠",
+"q": "3Q26",
+"kind": "잠정실적",
+"sector": "진단",
+"market": "KOSDAQ",
+"rcept_no": "20261106900600",
 "upcoming": false
 },
 {
@@ -4755,6 +5991,18 @@
 "sector": "음료·주류",
 "market": "KOSPI",
 "rcept_no": "20261109800266",
+"upcoming": false
+},
+{
+"date": "2026-11-09",
+"time": null,
+"code": "068760",
+"name": "셀트리온제약",
+"q": "3Q26",
+"kind": "잠정실적",
+"sector": "제약",
+"market": "KOSDAQ",
+"rcept_no": "20261109900452",
 "upcoming": false
 },
 {
@@ -5036,6 +6284,42 @@
 {
 "date": "2026-11-13",
 "time": null,
+"code": "092040",
+"name": "아미코젠",
+"q": "3Q26",
+"kind": "분기보고서",
+"sector": "바이오 소재",
+"market": "KOSDAQ",
+"rcept_no": "20261113001147",
+"upcoming": false
+},
+{
+"date": "2026-11-13",
+"time": null,
+"code": "137310",
+"name": "에스디바이오센서",
+"q": "3Q26",
+"kind": "분기보고서",
+"sector": "진단",
+"market": "KOSPI",
+"rcept_no": "20261113000959",
+"upcoming": false
+},
+{
+"date": "2026-11-13",
+"time": null,
+"code": "141080",
+"name": "리가켐바이오",
+"q": "3Q26",
+"kind": "분기보고서",
+"sector": "바이오텍",
+"market": "KOSDAQ",
+"rcept_no": "20261113000479",
+"upcoming": false
+},
+{
+"date": "2026-11-13",
+"time": null,
 "code": "340570",
 "name": "티앤엘",
 "q": "3Q26",
@@ -5043,6 +6327,30 @@
 "sector": "의료기기",
 "market": "KOSDAQ",
 "rcept_no": "20261113000647",
+"upcoming": false
+},
+{
+"date": "2026-11-13",
+"time": null,
+"code": "347850",
+"name": "디앤디파마텍",
+"q": "3Q26",
+"kind": "분기보고서",
+"sector": "바이오텍",
+"market": "KOSDAQ",
+"rcept_no": "20261113001099",
+"upcoming": false
+},
+{
+"date": "2026-11-13",
+"time": null,
+"code": "372320",
+"name": "큐로셀",
+"q": "3Q26",
+"kind": "분기보고서",
+"sector": "바이오텍",
+"market": "KOSDAQ",
+"rcept_no": "20261113001156",
 "upcoming": false
 },
 {
@@ -5096,6 +6404,18 @@
 {
 "date": "2026-11-16",
 "time": null,
+"code": "038290",
+"name": "마크로젠",
+"q": "3Q26",
+"kind": "분기보고서",
+"sector": "연구 서비스",
+"market": "KOSDAQ",
+"rcept_no": "20261116001377",
+"upcoming": false
+},
+{
+"date": "2026-11-16",
+"time": null,
 "code": "039830",
 "name": "오로라월드",
 "q": "3Q26",
@@ -5115,6 +6435,18 @@
 "sector": "보안",
 "market": "KOSDAQ",
 "rcept_no": "20261116001256",
+"upcoming": false
+},
+{
+"date": "2026-11-16",
+"time": null,
+"code": "086040",
+"name": "바이오톡스텍",
+"q": "3Q26",
+"kind": "분기보고서",
+"sector": "CRO",
+"market": "KOSDAQ",
+"rcept_no": "20261116001445",
 "upcoming": false
 },
 {
@@ -5180,6 +6512,18 @@
 {
 "date": "2026-11-16",
 "time": null,
+"code": "226950",
+"name": "올릭스",
+"q": "3Q26",
+"kind": "분기보고서",
+"sector": "바이오텍",
+"market": "KOSDAQ",
+"rcept_no": "20261116001301",
+"upcoming": false
+},
+{
+"date": "2026-11-16",
+"time": null,
 "code": "271560",
 "name": "오리온",
 "q": "3Q26",
@@ -5187,6 +6531,30 @@
 "sector": "식품",
 "market": "KOSPI",
 "rcept_no": "20261116001033",
+"upcoming": false
+},
+{
+"date": "2026-11-16",
+"time": null,
+"code": "298380",
+"name": "에이비엘바이오",
+"q": "3Q26",
+"kind": "분기보고서",
+"sector": "바이오텍",
+"market": "KOSDAQ",
+"rcept_no": "20261116001483",
+"upcoming": false
+},
+{
+"date": "2026-11-16",
+"time": null,
+"code": "310210",
+"name": "보로노이",
+"q": "3Q26",
+"kind": "분기보고서",
+"sector": "바이오텍",
+"market": "KOSDAQ",
+"rcept_no": "20261116001355",
 "upcoming": false
 },
 {
@@ -5235,6 +6603,18 @@
 "sector": "보안",
 "market": "KOSDAQ",
 "rcept_no": "20261116001381",
+"upcoming": false
+},
+{
+"date": "2026-12-01",
+"time": null,
+"code": "372320",
+"name": "큐로셀",
+"q": "4Q25",
+"kind": "사업보고서",
+"sector": "바이오텍",
+"market": "KOSDAQ",
+"rcept_no": "20261201000290",
 "upcoming": false
 },
 {
