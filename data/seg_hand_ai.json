@@ -1464,7 +1464,7 @@
    "n": 1
   }
  },
- "ts": "2026-12-17T07:06",
+ "ts": "2026-12-17T07:10",
  "back": {
   "hk:02359": {
    "names": [
@@ -2402,7 +2402,7 @@
     "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0318/ltn201903181229.pdf": 2,
     "https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0820/ltn20180820746.pdf": 2,
     "https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0319/ltn20180319327.pdf": 2,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1107/2023110700057.pdf": 1
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1107/2023110700057.pdf": 2
    },
    "cad": 6,
    "ccy": "CNY",
@@ -3063,6 +3063,24 @@
      "tp": 2294.12,
      "ccy": "CNY",
      "url": "http://static.cninfo.com.cn/finalpage/2019-04-19/1206052938.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2019-08-16/1206533701.PDF": {
+     "end": "2019-06-30",
+     "L": 6,
+     "cur": {
+      "실험실 서비스": 1059.855946,
+      "CMC 서비스": 376.885417,
+      "임상연구 서비스": 190.21455
+     },
+     "pri": {
+      "실험실 서비스": null,
+      "CMC 서비스": null,
+      "임상연구 서비스": null
+     },
+     "tc": 1636.513075,
+     "tp": 1270.572864,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2019-08-16/1206533701.PDF"
     }
    },
    "tried": {
@@ -3071,7 +3089,8 @@
    "cad": 6,
    "ccy": "CNY",
    "why": {
-    "2018-12-31/12": "두 번 읽은 값이 다름"
+    "2018-12-31/12": "두 번 읽은 값이 다름",
+    "2019-06-30/6": "두 번 읽은 값이 다름"
    }
   },
   "hk:03347": {
@@ -3342,6 +3361,38 @@
      "tp": 1174.538203,
      "ccy": "CNY",
      "url": "http://static.cninfo.com.cn/finalpage/2018-04-20/1204669051.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2019-08-23/1206556254.PDF": {
+     "end": "2019-06-30",
+     "L": 6,
+     "cur": {
+      "임상시험 기술서비스": 633.846,
+      "임상시험 관련 서비스 및 실험실 서비스": 697.066
+     },
+     "pri": {
+      "임상시험 기술서비스": null,
+      "임상시험 관련 서비스 및 실험실 서비스": null
+     },
+     "tc": 1330.912,
+     "tp": null,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2019-08-23/1206556254.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2018-08-28/1205342345.PDF": {
+     "end": "2018-06-30",
+     "L": 6,
+     "cur": {
+      "임상시험 기술서비스": 500.478859,
+      "임상시험 관련 서비스 및 실험실 서비스": 531.517118
+     },
+     "pri": {
+      "임상시험 기술서비스": null,
+      "임상시험 관련 서비스 및 실험실 서비스": null
+     },
+     "tc": 1031.995977,
+     "tp": null,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2018-08-28/1205342345.PDF"
     }
    },
    "tried": {
@@ -3350,7 +3401,10 @@
    },
    "cad": 6,
    "ccy": "CNY",
-   "why": {}
+   "why": {
+    "2018-06-30/6": "두 번 읽은 값이 다름",
+    "2019-06-30/6": "두 번 읽은 값이 다름"
+   }
   },
   "hk:06821": {
    "names": [
@@ -3722,7 +3776,12 @@
    "why": {}
   },
   "hk:06127": {
-   "names": [],
+   "names": [
+    "임상전 연구 서비스",
+    "약물감시 서비스",
+    "실험동물 및 부속제품 판매",
+    "임상 서비스"
+   ],
    "reads": {
     "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801141.pdf": {
      "end": "2026-06-30",
@@ -3939,19 +3998,77 @@
      "tp": 639.379,
      "ccy": "CNY",
      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0329/2021032902506.pdf"
+    },
+    "http://static.cninfo.com.cn/finalpage/2020-04-13/1207488162.PDF": {
+     "end": "2019-12-31",
+     "L": 12,
+     "cur": {
+      "임상전 연구 서비스": 628.84158972,
+      "약물감시 서비스": 2.15287204,
+      "실험동물 및 부속제품 판매": 4.2818208,
+      "임상 서비스": 2.75403024
+     },
+     "pri": {
+      "임상전 연구 서비스": null,
+      "약물감시 서비스": null,
+      "실험동물 및 부속제품 판매": null,
+      "임상 서비스": null
+     },
+     "tc": 638.0303128,
+     "tp": null,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2020-04-13/1207488162.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2019-03-02/1205870954.PDF": {
+     "end": "2018-12-31",
+     "L": 12,
+     "cur": {
+      "임상전 연구 서비스": 402.52075164,
+      "약물감시 서비스": 0.15770187,
+      "실험동물 및 부속제품 판매": 4.872055
+     },
+     "pri": {
+      "임상전 연구 서비스": null,
+      "약물감시 서비스": null,
+      "실험동물 및 부속제품 판매": null
+     },
+     "tc": 407.55050851,
+     "tp": null,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2019-03-02/1205870954.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2018-02-28/1204436018.PDF": {
+     "end": "2017-12-31",
+     "L": 12,
+     "cur": {
+      "임상전 연구 서비스": 291.750307,
+      "실험동물 및 부속제품 판매": 9.00979
+     },
+     "pri": {
+      "임상전 연구 서비스": null,
+      "실험동물 및 부속제품 판매": null
+     },
+     "tc": 300.760097,
+     "tp": null,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2018-02-28/1204436018.PDF"
     }
    },
    "tried": {
-    "http://static.cninfo.com.cn/finalpage/2020-08-31/1208345623.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2020-08-31/1208345623.PDF": 2,
     "http://static.cninfo.com.cn/finalpage/2020-04-13/1207488162.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2019-08-13/1206516306.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2019-08-13/1206516306.PDF": 2,
     "http://static.cninfo.com.cn/finalpage/2019-03-02/1205870954.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2018-08-30/1205358045.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2018-08-30/1205358045.PDF": 2,
     "http://static.cninfo.com.cn/finalpage/2018-02-28/1204436018.PDF": 1
    },
    "cad": 6,
    "ccy": "CNY",
-   "why": {}
+   "why": {
+    "2017-12-31/12": "두 번 읽은 값이 다름",
+    "2018-12-31/12": "두 번 읽은 값이 다름",
+    "2019-12-31/12": "두 번 읽은 값이 다름"
+   }
   }
  }
 }
