@@ -335,41 +335,7 @@
    ]
   },
   "hk:02269": {
-   "periods": [
-    {
-     "end": "2019-06-30",
-     "months": 6,
-     "v": {
-      "임상 전 IND 서비스(Pre-IND services)": 815.2,
-      "임상 후 IND 서비스(Post-IND services)": 791.9
-     },
-     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
-     "back": 1
-    },
-    {
-     "end": "2019-12-31",
-     "months": 6,
-     "v": {
-      "임상 전 IND 서비스(Pre-IND services)": 993.2,
-      "임상 후 IND 서비스(Post-IND services)": 1360.1,
-      "기타(Others)": 23.3
-     },
-     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
-     "back": 1
-    },
-    {
-     "end": "2022-06-30",
-     "months": 6,
-     "v": {
-      "임상 전 IND 서비스(Pre-IND services)": 2637.7,
-      "초기 임상(1·2상) 서비스(Early-phase (phases I & II) services)": 1284.4,
-      "후기 임상(3상) 서비스 및 상업 생산(Late-phase (phase III) services & commercial manufacturing)": 3151.5,
-      "기타(Others)": 132.8
-     },
-     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
-     "back": 1
-    }
-   ]
+   "periods": []
   },
   "hk:02268": {
    "periods": []
@@ -696,54 +662,6 @@
   },
   "hk:06821": {
    "periods": [
-    {
-     "end": "2022-06-30",
-     "months": 6,
-     "v": {
-      "임상 단계 CDMO 솔루션(Clinical stage CDMO solutions)": 966.407,
-      "상업화 단계 CDMO 솔루션(Commercial stage CDMO solutions)": 3670.602,
-      "신흥 사업(Emerging business)": 392.761,
-      "기타(Others)": 4.295
-     },
-     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
-     "back": 1
-    },
-    {
-     "end": "2022-12-31",
-     "months": 6,
-     "v": {
-      "상업화 단계 CDMO 솔루션(Commercial stage CDMO solutions)": 3897.607,
-      "임상 단계 CDMO 솔루션(Clinical stage CDMO solutions)": 695.834,
-      "신흥 사업(Emerging business)": 600.717,
-      "기타(Others)": 1.963
-     },
-     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
-     "back": 1
-    },
-    {
-     "end": "2023-06-30",
-     "months": 6,
-     "v": {
-      "상업화 단계 CDMO 솔루션(Commercial stage CDMO solutions)": 3209.311,
-      "임상 단계 CDMO 솔루션(Clinical stage CDMO solutions)": 854.544,
-      "신흥 사업(Emerging business)": 527.592,
-      "기타(Others)": 4.261
-     },
-     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
-     "back": 1
-    },
-    {
-     "end": "2023-12-31",
-     "months": 6,
-     "v": {
-      "상업화 단계 CDMO 솔루션(Commercial stage CDMO solutions)": 1898.176,
-      "임상 단계 CDMO 솔루션(Clinical stage CDMO solutions)": 643.114,
-      "신흥 사업(Emerging business)": 642.607,
-      "기타(Others)": 1.831
-     },
-     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
-     "back": 1
-    },
     {
      "end": "2025-06-30",
      "months": 6,
@@ -1073,7 +991,7 @@
    "n": 1
   }
  },
- "ts": "2026-12-17T05:44",
+ "ts": "2026-12-17T05:46",
  "back": {
   "hk:02359": {
    "names": [
@@ -2009,7 +1927,6 @@
    "ccy": "CNY",
    "why": {
     "2020-06-30/6": "두 번 읽은 값이 다름(다시 쓴 공고일 수 있음)",
-    "2020-12-31/12": "두 번 읽은 값이 다름(다시 쓴 공고일 수 있음)",
     "2021-06-30/6": "두 번 읽은 값이 다름(다시 쓴 공고일 수 있음)",
     "2022-12-31/12": "두 번 읽은 값이 다름(다시 쓴 공고일 수 있음)",
     "2023-06-30/6": "두 번 읽은 값이 다름(다시 쓴 공고일 수 있음)"
@@ -2210,14 +2127,7 @@
    "why": {}
   },
   "hk:03759": {
-   "names": [
-    "실험실서비스(Laboratory services)",
-    "CDMO서비스(CDMO services)",
-    "임상개발서비스(Clinical development services)",
-    "기타(Others)",
-    "CMC(저분자 CDMO)서비스(CMC (small molecule CDMO) services)",
-    "바이오로직스 및 CGT서비스(Biologics and CGT services)"
-   ],
+   "names": [],
    "reads": {
     "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0820/2026082001533.pdf": {
      "end": "2026-06-30",
@@ -2532,10 +2442,7 @@
    }
   },
   "hk:03347": {
-   "names": [
-    "임상시험 솔루션(Clinical Trial Solutions)",
-    "임상 관련 및 실험실 서비스(Clinical-related and Laboratory Services)"
-   ],
+   "names": [],
    "reads": {
     "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082800477.pdf": {
      "end": "2026-06-30",
@@ -2752,13 +2659,7 @@
    "why": {}
   },
   "hk:06821": {
-   "names": [
-    "소분자 CDMO(Small molecule CDMO business)",
-    "신흥 사업(Emerging business)",
-    "기타(Others)",
-    "상업화 단계 CDMO 솔루션(Commercial stage CDMO solutions)",
-    "임상 단계 CDMO 솔루션(Clinical stage CDMO solutions)"
-   ],
+   "names": [],
    "reads": {
     "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0824/2026082401539.pdf": {
      "end": "2026-06-30",
@@ -2965,11 +2866,7 @@
    }
   },
   "hk:06127": {
-   "names": [
-    "비임상 연구 서비스(Non-clinical studies services)",
-    "임상시험 및 관련 서비스(Clinical trial and related services)",
-    "실험모델 판매(Sales of research models)"
-   ],
+   "names": [],
    "reads": {
     "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801141.pdf": {
      "end": "2026-06-30",
