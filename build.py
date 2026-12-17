@@ -3929,6 +3929,46 @@ def dedupe_moved(rows):
     return [r for r in rows if id(r) not in drop]
 
 
+def drop_reported(rows):
+    """**이미 실적을 낸 분기에 나스닥이 뒤늦은 날짜를 붙인 줄을 뺀다**(회원님 12/17 "날짜 이거 앞으로도 좀 개선해야").
+    줄이 하나뿐이라 dedupe_moved 에 안 걸리던 것: 어치브라이프사이언시스(QUIT) 3Q 를 11/10 에 냈는데 12/17 줄,
+    한국전력(KEP) 3Q 6-K 를 12/15 에 냈는데 12/17 줄. 근거는 두 곳의 '실제 발표일'뿐이다 —
+    Zacks 서프라이즈 이력(scrape_surprise.py, 분기별 실제 발표일 — StockNow 와 대조해 맞음)에서 5일 이상 앞이거나,
+    외국 회사 분기 6-K 접수일(fpi_co.json)이 2일 이상 앞이면 뺀다(하루 차이는 시차라 둔다).
+    실제 발표일을 모르면 건드리지 않는다 — 오늘 막 낸 회사의 줄을 지우면 안 된다."""
+    rep = {}
+    for f in sorted((HERE / "data").glob("surprise_us*.json")):
+        try:
+            for t, v in json.loads(f.read_text(encoding="utf-8")).get("stocks", {}).items():
+                for x in v.get("s") or []:
+                    if len(x) >= 2 and re.match(r"\d{4}-\d\d-\d\d$", str(x[1] or "")):
+                        rep.setdefault(t, {})[x[0]] = (x[1], 5)
+        except (OSError, ValueError):
+            pass
+    try:
+        fpi = json.loads((HERE / "data" / "fpi_co.json").read_text(encoding="utf-8")).get("stocks", {})
+    except (OSError, ValueError):
+        fpi = {}
+    for k, v in fpi.items():
+        for e, q in (v.get("q") or {}).items():
+            m = re.search(r"_filed(\d{4}-\d\d-\d\d)", str((q or {}).get("src") or ""))
+            if m and k.startswith("us:"):
+                old = rep.setdefault(k[3:], {}).get(e[:7])
+                if not old or m.group(1) < old[0]:
+                    rep[k[3:]][e[:7]] = (m.group(1), 2)
+    out, gone = [], []
+    for r in rows:
+        m = re.match(r"(\d{4})년 (\d{1,2})월", r[3] or "")
+        hit = m and (rep.get(str(r[1])) or {}).get(f"{m.group(1)}-{int(m.group(2)):02d}")
+        if hit and (date.fromisoformat(r[0]) - date.fromisoformat(hit[0])).days >= hit[1]:
+            gone.append(f"{r[1]} {r[0]}(실제 {hit[0]})")
+            continue
+        out.append(r)
+    if gone:
+        print(f"  us: 이미 발표한 분기에 늦게 붙은 날짜 {len(gone):,}건 뺌 — 최근: {', '.join(gone[-5:])}")
+    return out
+
+
 _NQ_MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
 
@@ -6984,7 +7024,7 @@ def build():
                 print(f"  hk: 설명회·콜 안내 공시 {n0 - len(rows):,}건 뺌")
         got = [pack_jp(r) if m == "jp" else pack_kr(r) if m == "kr" else pack_eu(r) if m == "eu" else pack_en(r, m) for r in rows]
         if m == "us":
-            got = dedupe_moved(got)
+            got = drop_reported(dedupe_moved(got))
         packed += got
         ok_days[m] = raw["ok_days"] if raw else []
         if raw:
@@ -7040,6 +7080,13 @@ def build():
     nm_of = {r[2]: r[4] for r in monthly}
     for c in [c for c in monthly_nums if excluded("jp", nm_of.get(c, "") or (monthly_nums[c].get("name") or ""))]:
         monthly_nums.pop(c, None)
+    # 회원님이 영원히 빼라고 한 회사(data/blocked.json)는 월매출 목록·카드에서도 뺀다 — 달력에서만 빠지고 월매출에 남았다(12/17 아스쿨 2678)
+    _bl = [c for c in {r[2] for r in monthly} | set(monthly_nums) if blocked("jp", c) or blocked("kr", c)]
+    if _bl:
+        monthly = [r for r in monthly if r[2] not in _bl]
+        for c in _bl:
+            monthly_nums.pop(c, None)
+        print(f"  월매출: 영구 제외 회사 {len(_bl)}곳 뺌 — {' '.join(sorted(_bl))}")
     # 마지막 거름 — 손으로 대조한 표·월차 원장 보충까지 합친 뒤에도 마지막 달이 가장 새 달보다 석 달 넘게 뒤면 카드를 안 낸다(11/04)
     stale = [c for c, v in monthly_nums.items() if v.get("m") and NEWEST_MON and _mon_key(max(r[0] for r in v["m"])) < NEWEST_MON - 3]
     for c in stale:
