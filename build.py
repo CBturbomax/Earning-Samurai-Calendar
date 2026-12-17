@@ -737,6 +737,7 @@ def pack_fin(rec, key=""):
             UNSTACK_OFF[0] += 1
         out["points"] = [[lab, p["rev"], p.get("opi")]
                          for lab, p in zip(labs, pts)]
+        out["_e2l"] = {p["end"]: lab for lab, p in zip(labs, pts) if p.get("end")}   # 종료일 → 분기 이름(attach_mg 가 쓰고 지운다)
         # 가장 최근 분기의 **종료일**. 점마다 날짜를 실으면 파일이 1MB 늘어나므로
         # 종목당 한 칸만 담는다. 화면은 이걸로 '방금 발표한 분기를 우리가 갖고
         # 있나'를 가린다 — ✓ 를 진하게 달지 말지가 여기서 갈린다.
@@ -1361,41 +1362,6 @@ FIN = load_fin()
 FIN_DROP = {}
 
 
-def _fin_from_seg_ai():
-    """AI 가 옛 공고로 이은 사업부(seg_hand_ai.json)가 있는데 실적 차트에 그 분기·반기 총매출이 없으면, 사업부 합(= 공고 총매출,
-    3% 안으로 검산한 것)으로 칸을 새로 넣는다. 있는 칸은 안 건드린다 — 사업부 그림의 기간 축이 실적 차트를 따라가서, 총매출이
-    없으면 옛 사업부가 안 보였다(12/17 우시앱텍: 야후가 1Q25 부터라 2022~24 사업부가 잘렸다). 통화가 같을 때만."""
-    n = 0
-    for key, st in _SEG_HAND_AI.items():
-        fp = FIN_PK.get(key)
-        if not fp or fp.get("freq") not in ("Q", "H"):
-            continue
-        hf = HERE / "data" / "seg_hand" / (key.replace(":", "_") + ".json")
-        try:
-            hrec = json.loads(hf.read_text(encoding="utf-8")) if hf.exists() else {}
-        except ValueError:
-            hrec = {}
-        cur = hrec.get("cur") or st.get("cur")
-        if (cur or "").upper() != (fp.get("cur") or "").upper():
-            continue
-        m = 3 if fp["freq"] == "Q" else 6
-        from scrape_fin_intl import label_of as _lo
-        have = {p[0] for p in fp["points"]}
-        add = []
-        for r in ((hrec.get("seg") or {}).get("periods") or []) + (st.get("periods") or []):
-            if r.get("months") != m:
-                continue
-            lab = _lo(r["end"]) if m == 3 else h_label(r["end"])
-            tot = sum(x for x in (r.get("v") or {}).values() if x and x > 0)
-            if lab not in have and tot > 0:
-                add.append([lab, round(tot * 1e6), None])
-                have.add(lab)
-        if add:
-            fp["points"] = sorted(fp["points"] + add, key=lambda p: _lab_key(p[0]))
-            n += len(add)
-    print(f"  사업부 합으로 채운 총매출 칸(AI 옛 공고): {n:,}칸")
-
-
 def _fin_cells():
     try:
         cells = json.loads((HERE / "data" / "fin_cells.json").read_text(encoding="utf-8"))["stocks"]
@@ -1440,6 +1406,87 @@ def _fin_cells():
 FIN_PK = {}
 NEWEST_MON = 0
 NQ_STAT = {}
+
+
+# 조정 EBITDA · FCF · FCF−SBC 마진(회원님 12/17 로블록스 — "OP 가 항상 적자로 나와서 의미가 없다").
+# 대상: 최근 4분기 중 영업적자가 한 번이라도 있거나, 주식보상비가 매출의 5% 이상인 미국 회사. 나머지는 영업이익률만.
+# 값은 **최근 4분기 합**(분기 현금흐름은 들쭉날쭉) ÷ 매출(부킹을 주 지표로 내는 회사는 부킹 = 매출 + 이연매출 증감).
+#   조정 EBITDA = 영업이익 + 감가상각 + 주식보상(+ 부킹 회사는 이연매출 증감 − 이연원가 증감) — 자체 계산, 회사 공식 수치 아님
+#   FCF = 영업현금흐름 − 설비투자 · FCF−SBC = FCF − 주식보상
+# 재료는 data/cashflow.json(scrape_cf.py · cf.yml). FIN_PK[key]["mg"] = {"b": 부킹이면 1, "p": [[분기, ebitda, fcf, fcf-sbc], ...]}
+MG_BOOK = {"us:RBLX"}       # scrape_cf.BOOKINGS 와 같은 목록
+MG_MIN_REV = 20e6           # 4분기 매출이 이보다 작으면(매출 없는 신약 회사 등) 비율이 수천 % 라 그리지 않는다
+
+
+def attach_mg():
+    try:
+        cfs = json.loads((HERE / "data" / "cashflow.json").read_text(encoding="utf-8")).get("stocks", {})
+    except (OSError, ValueError):
+        cfs = {}
+    n = 0
+    for key, f in FIN_PK.items():
+        e2l = f.pop("_e2l", None) or {}
+        rec = cfs.get(key[3:]) if key.startswith("us:") else None
+        raw = FIN.get(key) or {}
+        if not rec or not rec.get("q") or f.get("freq") != "Q" or raw.get("freq") != "Q":
+            continue
+        book = key in MG_BOOK
+        cf = {r[0]: r for r in rec["q"]}
+        cfd = [(date.fromisoformat(k), r) for k, r in cf.items()]
+
+        def cf_at(e):
+            if e in cf:
+                return cf[e]
+            d0 = date.fromisoformat(e)
+            hit = [r for d, r in cfd if abs((d - d0).days) <= 7]
+            return hit[0] if hit else None
+        fp = sorted((p for p in raw.get("points") or [] if p.get("end") and p.get("rev") is not None), key=lambda p: p["end"])
+        rows = []
+        for p in fp:
+            c = cf_at(p["end"])
+            rows.append((p["end"], p["rev"], p.get("opi"), c))
+        out = []
+        last_sbc = None
+        for i in range(3, len(rows)):
+            w = rows[i - 3:i + 1]
+            span = (date.fromisoformat(w[-1][0]) - date.fromisoformat(w[0][0])).days
+            if not 250 <= span <= 300 or any(r[3] is None for r in w):
+                continue                                          # 네 분기가 이어져 있고 현금흐름이 다 있어야
+            rev4 = sum(r[1] for r in w)
+            c = [r[3] for r in w]
+            den = rev4
+            if book:
+                if any(len(x) < 7 or x[5] is None for x in c):
+                    continue
+                den = rev4 + sum(x[5] for x in c)
+            if rev4 < MG_MIN_REV or den <= 0:
+                continue
+            fcf = sum(x[1] - x[2] for x in c)
+            sbc = None if any(x[3] is None for x in c) else sum(x[3] for x in c)
+            eb = None
+            if sbc is not None and all(r[2] is not None for r in w) and all(x[4] is not None for x in c):
+                eb = sum(r[2] for r in w) + sum(x[4] for x in c) + sbc
+                if book:
+                    eb = None if any(x[6] is None for x in c) else eb + sum(x[5] - x[6] for x in c)
+            lab = e2l.get(w[-1][0])
+            if not lab:
+                d0 = date.fromisoformat(w[-1][0])
+                lab = next((l for e, l in e2l.items() if abs((date.fromisoformat(e) - d0).days) <= 7), None)
+            if not lab:
+                continue
+            r4 = lambda v: None if v is None else round(v / den, 4)
+            out.append([lab, r4(eb), r4(fcf), r4(None if sbc is None else fcf - sbc)])
+            if i == len(rows) - 1 and sbc is not None:
+                last_sbc = sbc / rev4
+        if len(out) < 4:
+            continue
+        recent = [p.get("opi") for p in fp[-4:]]
+        loss = any(v is not None and v < 0 for v in recent)
+        if not (loss or (last_sbc is not None and last_sbc >= 0.05)):
+            continue
+        f["mg"] = {"b": 1, "p": out} if book else {"p": out}
+        n += 1
+    print(f"  현금흐름 마진(조정 EBITDA·FCF·FCF−SBC): {n:,}곳 · 현금흐름 받은 곳 {len(cfs):,}")
 
 
 def attach_nq():
@@ -2810,24 +2857,16 @@ def eu_seg_hand(sub="eu_seg", prefix="eu:"):
                     ps = sorted(rec["seg"]["periods"], key=lambda r: r["end"])
                     cad_ = ps[-1].get("months")
                     ps = [r for r in ps if r.get("months") == cad_]
-                    mk = list(rec["seg"].get("marks") or [])
-                    shr = {}
+                    mk, prev = list(rec["seg"].get("marks") or []), None
                     for r in ps:
                         v = r.get("v") or {}
                         t = sum(x for x in v.values() if x) or 1
-                        for n_, x in v.items():
-                            shr[n_] = max(shr.get(n_, 0), (x or 0) / t)
-                    labs = [(_lo(r["end"]) if cad_ == 3 else h_label(r["end"])) for r in ps]
-                    for n_, sh in shr.items():                 # 3%+ 줄이 처음 생기거나 사라진 자리만(들쭉날쭉한 자잘한 줄은 무시)
-                        if sh < 0.03:
-                            continue
-                        idx = [i for i, r in enumerate(ps) if (r.get("v") or {}).get(n_)]
-                        if not idx:
-                            continue
-                        for i in (idx[0], idx[-1] + 1):
-                            if 0 < i < len(ps) and labs[i] not in {m_[0] for m_ in mk}:
-                                mk.append([labs[i], "사업부 기준 바뀜"])
-                    mk.sort(key=lambda m_: labs.index(m_[0]) if m_[0] in labs else 0)
+                        big = {n for n, x in v.items() if x and x > 0.03 * t}
+                        if prev is not None and big != prev:
+                            lab = _lo(r["end"]) if cad_ == 3 else h_label(r["end"])
+                            if lab not in {m[0] for m in mk}:
+                                mk.append([lab, "사업부 기준 바뀜"])
+                        prev = big
                     if mk:
                         rec["seg"]["marks"] = mk
         one = {}
@@ -3823,37 +3862,19 @@ def dedupe_moved(rows):
     for r in rows:
         by.setdefault((r[1], r[3]), []).append(r)
     drop = set()
-    stale = 0
     for (code, fy), rs in by.items():
         if len(rs) < 2 or not fy:
             continue
         rs = sorted(rs, key=lambda r: r[0])
-        per = _nq_period(fy)
-        done = {x.get("period") for x in ((FIN.get("us:" + str(code)) or {}).get("eps") or {}).get("done") or []}
         for a_, b_ in zip(rs, rs[1:]):
             if (date.fromisoformat(b_[0]) - date.fromisoformat(a_[0])).days > 20:
-                # **이미 낸 분기를 나스닥이 몇 주 뒤에 또 세운 줄**(12/17 회원님 "왜 자꾸 날짜를 틀리냐" 점검: 트립닷컴 11/16·12/01,
-                # 캐네디언솔라 11/12·12/03, 브루어 11/16·12/08 …). 나스닥 EPS 이력에 그 분기 실제치가 이미 있으면 뒷줄을 뺀다.
-                # 실제치가 없으면 둔다 — 10-Q 를 미룬 회사(허브그룹 NT 10-Q)는 정말 늦게 발표한다.
-                if per and per in done:
-                    drop.add(id(b_))
-                    stale += 1
                 continue
             ka, kb = (a_[14] == 1), (b_[14] == 1)
             loser = a_ if (kb and not ka) or (ka == kb) else b_
             drop.add(id(loser))
     if drop:
-        print(f"  us: 날짜를 옮긴 회사의 옛 줄 {len(drop) - stale:,}건 · 이미 낸 분기를 다시 세운 줄 {stale:,}건 뺌")
+        print(f"  us: 날짜를 옮긴 회사의 옛 줄 {len(drop):,}건 뺌")
     return [r for r in rows if id(r) not in drop]
-
-
-_NQ_MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
-
-
-def _nq_period(fy):
-    """'2026년 9월 분기' -> 'Sep 2026'(나스닥 EPS 이력의 period 꼴). 못 읽으면 ''."""
-    m = re.match(r"(\d{4})년 (\d{1,2})월", fy or "")
-    return f"{_NQ_MON[int(m.group(2)) - 1]} {m.group(1)}" if m else ""
 
 
 def write_seg_holes(screen=None):
@@ -7043,8 +7064,8 @@ def build():
               if (rec.get("points") or rec.get("eps")) and s in on_screen}
     print(f"  반을 갈라 만든 가짜 분기 → 반기로: {FAKE_Q[0]}곳")
     _fin_cells()
-    _fin_from_seg_ai()
     attach_nq()
+    attach_mg()
     names_of = {}
     for p in packed + nodate:
         names_of.setdefault(p[9] + ":" + p[1], set()).update([p[2], p[7]])
@@ -10857,7 +10878,7 @@ function finBlock(m, code) {
     .filter(l => !rg || (cmpQi(l) != null && cmpQi(l) >= rg[0] && cmpQi(l) <= rg[1])) : null;
   SEG_RG = rg;
   html += tools;
-  if (pts.length >= 2) html += finChart(f, rg);
+  if (pts.length >= 2) html += finChart(f, rg) + mgChart(f0);
   // 반기에만 이익을 내는 유럽 회사 — 위는 분기 매출, 아래에 반기 매출·영업이익률을 따로(회원님 12/9 '분기 매출 + 반기 이익')
   if (f.half && (f.half.points || []).length >= 2)
     html += '<h4 class="finh">반기 매출 · 영업이익률 <span class="dim">(이익은 반기에만 발표)</span></h4>' + finChart(f.half);
@@ -11349,6 +11370,17 @@ function onAxis0(rows, nn) {
 // 두 그림이 같은 범례를 쓴다. 끈 선은 축 계산에서도 빠져 남은 것들이 크게 보인다.
 const SEGR = {};
 let SEGN = 0;
+// 조정 EBITDA · FCF · FCF−SBC 마진(회원님 12/17 로블록스) — 영업이익률 그림 바로 밑. 값은 build.py attach_mg(최근 4분기 합).
+// 영업적자가 최근 4분기에 있거나 주식보상이 매출의 5% 이상인 미국 회사만 실린다. 위 실적 그림과 같은 분기 칸(SEG_AXIS)을 쓴다.
+function mgChart(f) {
+  const g = f && f.mg;
+  if (!g || !g.p) return '';
+  const rows = onAxis(g.p.filter(r => labFrom18(r[0]) && (!SEG_AXIS || SEG_AXIS.includes(r[0]))), 3);
+  if (rows.filter(r => r.slice(1).some(v => v != null)).length < 2) return '';
+  const sg = { kpi: 1, noYoY: 1, pctv: 1, unit: '%', ci: [0, 3, 1], ttl: '조정 EBITDA · FCF · FCF−SBC 마진',
+    unitNote: '최근 4분기 합 ÷ ' + (g.b ? '부킹' : '매출') + ' · 자체 계산, 회사 공식 수치 아님' };
+  return segDraw(sg, ['조정 EBITDA', 'FCF', 'FCF−SBC'], rows, 'USD', '');
+}
 function segDraw(sg, names, pts, cur, tag) {
   const id = 'sg' + (++SEGN);
   SEGR[id] = { sg, names, pts, cur, tag, off: new Set() };
@@ -11608,7 +11640,7 @@ function segRender(id) {
     sg.usd ? (usdBig ? { div: 1e9, ko: 'bil USD' } : { div: 1e6, ko: 'mil USD' }) : unitFor(Math.max(...allV.filter((v, k) => true), 1), cur);
   // sg.ci: 이름마다 색 번호(때가 안 겹치는 옛·새 이름은 같은 색을 나눠 쓴다 — 실리콘투 15개 지역) · sg.marks: 기준 바뀐 자리 점선
   const colors = sg.ci ? sg.ci.map(k => SEG_COLORS[k % SEG_COLORS.length]) : null, marks = sg.marks || null;
-  const top = segLines(names, pts, vis, { vals: (i, j) => pts[i][j + 1] == null ? null : pts[i][j + 1] / U.div, fmt: fmtN, endLab: true, colors, marks,
+  const top = segLines(names, pts, vis, { vals: (i, j) => pts[i][j + 1] == null ? null : pts[i][j + 1] / U.div, fmt: sg.pctv ? pcN : fmtN, pct: !!sg.pctv, endLab: true, colors, marks,
     stack: SEGSTK && sg.ax !== '수주' && !sg.kpi });   // 수주·수주잔고는 더하면 뜻이 없다 — 선 그대로
   // 전년 같은 기간과 견준 성장률 — 분기 회사는 4칸, 반기 회사는 2칸 전. 앞 기간이 없거나 0 이하면 비운다.
   // 전년 같은 분기·반기를 **이름으로** 찾는다(3Q26 -> 3Q25). 칸 수로 세면 빈 분기가 있는 회사에서 엉뚱한 칸과 견준다.
@@ -11648,7 +11680,7 @@ function segRender(id) {
     '<span class="lg seglg' + (o.has(j) ? ' off' : '') + '" data-sid="' + id + '" data-k="' + k + '" data-j="' + j + '" style="--c:' +
     (colors ? colors[j] : SEG_COLORS[j % SEG_COLORS.length]) + '">' + esc(nm) + '</span>').join('') + '</div>';
   return '<div class="finhead sub">' + ttl + (tag ? ' <span class="now">' + esc(tag) + '</span>' : '') +
-    '<span class="dim">(단위: ' + esc(U.ko) +
+    '<span class="dim">(단위: ' + esc(U.ko) + (sg.unitNote ? ' · ' + esc(sg.unitNote) : '') +
     (sg.cov ? ' · 총매출의 ' + sg.cov + '%' + (sg.cov > 105 ? ' — 부문끼리 주고받은 것 포함' : '') : '') + ')</span></div>' +
     top + leg(off, '') +
     (bot ? '<div class="finhead sub">' + ttlY + '</div>' + bot : '') +
@@ -11704,7 +11736,7 @@ function niceMax(v) {
   for (const m of [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8]) if (p * m >= v) return p * m;
   return p * 10;
 }
-const pcN = v => (v * 100).toFixed(0) + '%';
+const pcN = v => { const r = Math.round(v * 100); return (r === 0 ? 0 : r) + '%'; };   // '-0%' 를 안 쓴다
 /* 성장률 축 — 회원님(11/01): 코로나 전후(20~22년) -50%·+180% 같은 값 때문에 최근이 납작해진다,
    역성장은 -20% 밑으로는 안 봐도 된다. 그래서 아래는 -20% 에서 자르고, 위는 **최근 12기간**의 최댓값으로 잡는다.
    넘치는 점은 축 끝에 붙이되 숫자는 실제 값을 적는다(눌러 담되 속이지 않는다). */
@@ -13277,13 +13309,6 @@ function rtApply(ev) {
   // 예정일보다 이르거나, 장후 회사인데 그날 장 마감(15:55 ET) 전 기사면 발표가 아니다. 이미 실제 시각(8-K)으로 굳은 줄도 안 옮긴다.
   const news = /뉴스/.test(ev.src || '');
   if (r && news && (r[14] === 1 || ev.date < r[0] || (ev.date === r[0] && r[10] === '장후' && (ev.time || '') < '15:55'))) return false;
-  // 캘린더 예정일(±4일)에 없는 공시·기사는 **새 분기 숫자가 있을 때만** 발표로 싣는다(회원님 12/17: "앱러빈 오늘 실적발표 아니잖아").
-  // 12/16 앱러빈은 6주 지난 3분기 기사, 스틸다이내믹스는 분기 중간 가이던스 — 둘 다 이미 가진 3Q26 숫자였는데 새 줄(✓)을 만들었다.
-  if (!r) {
-    const lab = ev.point && ev.point[0];
-    const have = lab && ((D.fin[key] || {}).points || []).some(p => p[0] === lab && p[1] != null);
-    if (have || /이미 발표된 분기|실적 아님/.test(ev.tgWhy || '') || (m === 'us' && !lab)) return false;
-  }
   if (r && lateFile) {}                                   // 다음 날 아침 서류 — 날짜도 안 옮기고 줄도 새로 만들지 않는다
   else if (r) { r[0] = ev.date; r[12] = ev.kstDate; r[13] = ev.kstTime; r[14] = 1; }
   else {
