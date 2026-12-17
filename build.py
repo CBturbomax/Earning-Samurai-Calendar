@@ -2730,6 +2730,12 @@ SEG = load_seg()
 # 지표도 — 숫자와 YoY 차트 둘 다." 사업부 그림과 **같은 그림·같은 규칙**을 쓴다
 # (총매출과 대 보기 seg_fit, 기준 바뀜 current_basis, 이름 한글 seg_ko).
 # 축을 섞지 않는다는 규칙은 그대로다 — 사업부 그림과 지역 그림이 각자 축 하나씩이다.
+try:
+    _SEG_HAND_AI = json.loads((HERE / "data" / "seg_hand_ai.json").read_text(encoding="utf-8")).get("stocks") or {}
+except (OSError, ValueError):
+    _SEG_HAND_AI = {}
+
+
 def eu_seg_hand(sub="eu_seg", prefix="eu:"):
     """data/eu_seg/<코드>.json → {eu:코드: {seg:{names,pts}, geo:{names,pts}}} — 한국 segments_kr.json 과 같은 모양.
     값은 백만 단위로 적혀 있어 1e6 을 곱한다. 분기(months 3)로 그리고, 분기가 없는 축만 반기(1H·2H)로 — 둘을 섞지 않는다."""
@@ -2741,6 +2747,18 @@ def eu_seg_hand(sub="eu_seg", prefix="eu:"):
         except Exception as e:
             print(f"  유럽 사업부 파일 못 읽음 {p.name}: {e}")
             continue
+        # 손값 뒤 새 반기를 AI 가 공고에서 우리 이름으로 읽은 것(data/seg_hand_ai.json — ai_seg_hand.py, 회원님 12/17
+        # "수집기 이름이 달라도 AI 가 알아서 채워 넣어야지"). 손값과 같은 기간이면 손값이 이긴다.
+        if sub == "seg_hand" and (rec.get("seg") or {}).get("periods"):
+            more = (_SEG_HAND_AI.get(rec.get("key")) or {}).get("periods") or []
+            if more:
+                have = {(r.get("end"), r.get("months")) for r in rec["seg"]["periods"]}
+                for r in more:
+                    if (r.get("end"), r.get("months")) not in have:
+                        rec["seg"]["periods"].append(r)
+                        for n in r.get("v") or {}:
+                            if n not in rec["seg"]["names"]:
+                                rec["seg"]["names"].append(n)
         one = {}
         for ax in ("seg", "geo"):
             g = rec.get(ax) or {}
