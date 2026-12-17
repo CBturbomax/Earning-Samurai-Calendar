@@ -22,8 +22,10 @@
 | `segments.yml` | 30분 | `data/segments_sec.json` · `data/segments_edgar.json` · `data/segments_fpi.json` · `data/financials_fpi.json` · `data/rpo_us.json` |
 | `monthly.yml` | 10분 | `data/monthly_nums_jp.json` (월매출 수치 — 첨부 PDF) · `data/monthly_web_jp.json` (월매출 — 流通ニュース) · `data/monthly_ir_jp.json` (월매출 — 회사 IR) |
 | `segments_edinet.yml` | 하루 1번 | `data/segments_jp_hist.json` (EDINETDB_KEY 있을 때만 · 12/11 전엔 돌리는 워크플로가 없어 10월에 멈춰 있었다) |
+| `holders.yml` | 주 2회(월·목 19:47 UTC) | `data/holders.json` · `data/holders_watch.json` (주요 주주 표 — `scrape_holders_watch.py` 가 새 공시 난 회사를 찾고 `ai_holders.py` 가 그 회사만 Claude 로 다시 정리. **미국·한국만** — 일본은 주간 예약 세션이 `tools/ai/HOLDERS_JP_WEEK.md` 대로 같은 파일을 고친다(키 없이 InvestingWiki EDINET 목록 한 번으로 한 주치 5% 보고). holders.json 은 이 둘이 같이 쓰는 예외 — 시장이 달라 줄이 안 겹친다. 12/14) |
 | `geo_jp.yml` | 30분 + 이어달리기 | `data/geo_jp.json` (일본 지역별 매출·수주 — 최근 TDnet + 옛 JPX 보관소 거슬러 받기, 세 갈래) |
 | `ai_seg.yml` | 30분 | `data/segments_aipr.json` (AI 사업부 판독 — 최근 분기 보도자료) |
+| `seg_hand_ai.yml` | 하루 세 번(10:17·18:17·22:17 KST) | `data/seg_hand_ai.json` (손값 홍콩 사업부의 새 반기 — `ai_seg_hand.py` 가 공고 PDF 를 AI 로 읽어 우리 이름으로. 12/17) |
 | `qa_jp.yml` | 하루 두 번(10:23·18:23 KST) + 이어달리기 · 12조각 동시 → `save` 가 합쳐 한 번 푸시 | `data/qa_jp.json` · `data/qa_ai_jp.json` · `data/qa/jp_*.json` (일본 결산설명회 질의응답 — 상세창 컨콜 탭) |
 | `qa_us.yml` | 하루 두 번(09:41·21:41 KST) + 이어달리기 | `data/qa_us.json` · `data/qa_us_ir.json`(회사 IR 대본) · `data/qa_ai_us.json` · `data/qa/us_*.json` (미국 컨콜 — 모틀리풀 원문, GPT 정리) |
 | `codex_refresh.yml` | 하루 한 번(06:17 KST) | Actions 캐시 `codex-auth-*` (코덱스 로그인 — 잠가 둔 auth.json, 공개 저장소라 커밋하지 않는다. 매일 일부러 갱신해 새 토큰 저장, 다른 코덱스 워크플로는 `.github/scripts/codex_auth.sh` 로 읽기만) |
@@ -139,6 +141,11 @@ UTC 에 아홉 시간을 더한다.
   `CODEX_AUTH_JSON` 을 들고 각자 갱신하고 새 토큰은 아무도 저장하지 않아 며칠 만에 "refresh token was already used" 로 죽었다.
 - 지금: 회원님이 웹에서 기기 코드로 새로 로그인(코드는 공개키로 잠가 공개 로그에 안 남김) → Actions 캐시 `codex-auth-*`(~/.codex-store/auth.enc)에 잠가 둠 — 공개 저장소라 파일로 커밋하지 않는다
   (열쇠 = sha256("codex-auth:"+EDINETDB_KEY), aes-256-cbc pbkdf2). 주인은 `codex_refresh.yml` 하나 — 매일 갱신·재저장.
-  코덱스 쓰는 워크플로 여덟(ai_desc·ai_fill·ai_fpi·ai_mon·ai_names·ai_seg·qa_jp·qa_us)은 `codex_auth.sh` 로 읽기만(못 열면 Secrets).
+  코덱스 쓰는 워크플로 아홉(ai_desc·ai_fill·ai_fpi·ai_mon·ai_names·ai_seg·qa_jp·qa_us·seg_hand_ai)은 `codex_auth.sh` 로 읽기만(못 열면 Secrets).
+- 다시 로그인하는 법(12/17 실제로 한 것): `probe-codexlogin` 가지의 probe.yml 을 `gh workflow run probe.yml --ref probe-codexlogin` 으로 돌린다 →
+  주소·코드가 세션이 만든 공개키로 잠겨 `probe-login` 가지에 올라온다(세션의 개인키로 풀어 회원님께 드림, 15분 안) → 회원님이
+  https://auth.openai.com/codex/device 에 코드 입력 → 로그인이 `probe-out/codex_auth.enc` 로 → main 에서 codex_refresh.yml 을 돌리면
+  그 파일을 캐시보다 먼저 쓰고 저장한 뒤 probe-out 에서 지운다. 세션이 바뀌면 키를 새로 만들어 `.github/login_pub.pem` 을 바꾼다.
+- 12/17: 로그인은 됐는데 코덱스 호출이 "Your workspace is out of credits" — 로그인한 챗GPT 작업공간에 코덱스 사용량이 없음.
 - Railway 는 따로(Railway 변수의 CODEX_AUTH_JSON). 같은 로그인을 나눠 쓰면 서로 갱신 토큰을 죽이니 섞지 않는다.
 - 다시 죽으면: probe.yml 의 기기 코드 로그인을 가지에서 돌려 회원님께 주소·코드를 드리고, codex_refresh.yml 의 「처음 한 번」 단계처럼 캐시에 넣는다(캐시가 비면 probe-out 의 codex_auth.enc 를 받는다 — 넣은 뒤엔 probe-out 에서 지운다).

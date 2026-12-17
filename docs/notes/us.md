@@ -40,6 +40,12 @@
 맞춰 보니 **41/41 항목이 SEC 값과 일치**했다(오검출 0). 못 맞추면 안 싣는다.
 build.py 가 그 분기를 차트에 얹고(SEC 에 이미 있으면 SEC 가 이긴다) 상세창에
 「8-K 보도자료에서 읽은 값」과 GAAP 희석 EPS·원문을 적는다.
+**SEC 쪽에 분기가 없으면 stockanalysis 분기로 전년 열을 맞춘다(PR_V 5, 12/15).** 오라클이 financials.json 에
+연간 점만 있어(SEC 에는 분기가 다 있는데 scrape_fin 이 연간으로 남겼다 — LHX·RKLB·DVN·TKO·VTRS 도) 대조할 전년 분기가
+없다며 보도자료를 아예 안 읽었다. 연간 점은 대조에 안 쓴다(12월 결산사의 연간 값이 4분기 표의 12개월 열과 맞을 수 있다).
+stockanalysis 영업이익은 기준이 다를 수 있어(오라클은 무형자산 상각을 더함) 안 맞으면 영업이익만 빠진다. 판을 올리면
+못 읽었던 종목(pr 없음)도 다시 본다. 10-Q 전에 급히 넣은 오라클 4Q26 은 손값(financials_hand · seg_hand_cells 의
+cells·geo_cells·rpo)이고, 공시·stockanalysis 값이 오면 그쪽이 이긴다.
 
 **일본 미국 기준(米国基準) 회사는 XBRL 이름 끝에 `US` 가 붙는다**(`NetSalesUS`·
 `OperatingIncomeUS`·`NetIncomeUS`·노무라 `TotalRevenuesAfterDeductingFinancialExpenseUS`).
@@ -78,3 +84,5 @@ results'·trading update 꼴을 찾는다(보도자료 꼬리의 "actual results
 주가(`scrape_px`)·한글명(`ai_names`) 수집 대상에도 넣었다. 스크리너나 캘린더가 껍데기(1,000줄 미만)면 빈 목록을 낸다.
 남은 것: ① 첫 발표일을 60일보다 일찍 잡는 길(나스닥 종목별 일정)은 12/1 세션에서 api.nasdaq.com 이 막혀 실측하지 못했다.
 ② RELX·SBSW 는 신규 상장이 아니라 6-K 판정(`judge`)에서 빠진 것 — 지금은 검색에만 뜬다. ③ PSUS·ASA 같은 이름에 표가 없는 폐쇄형 펀드가 섞인다.
+- 12/17: 나스닥이 **이미 낸 분기를 몇 주 뒤 또 세운 줄**은 뺀다(`dedupe_moved`) — 나스닥 EPS 이력(`eps.done`)에 그 분기 실제치가 있을 때만. 없으면 둔다(NT 10-Q 로 미룬 허브그룹처럼 정말 늦는 회사가 있다).
+  한전 ADR(KEP)·어치브(QUIT)는 앞줄 없이 12/17 에 3Q 줄 하나만 섰다(실제 발표 11/12·11/10) — 일반 규칙으로 가를 근거가 없어 남는다.

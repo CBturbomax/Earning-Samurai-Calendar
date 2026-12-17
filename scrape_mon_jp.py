@@ -72,7 +72,7 @@ def get(url, timeout=40):
         return None
 
 
-POPPLER_VER = 2      # 2: 표의 전년비 줄 전부(series)를 같이 담는다(11/23) — 최근 40일 공시를 한 번 다시 읽는다
+POPPLER_VER = 3      # 2: 표의 전년비 줄 전부(series)를 같이 담는다(11/23). 3: 두 단 표·첫 달 한 칸·두 길 메우기(12/15) — 최근 40일 공시를 한 번 다시 읽는다
 REREAD = False
 
 

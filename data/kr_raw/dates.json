@@ -3791,6 +3791,1311 @@
    "kind": "잠정실적",
    "rcept_no": "20261109900455",
    "upcoming": false
+  },
+  {
+   "code": "039830",
+   "q": "3Q25",
+   "date": "2025-11-14",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20251114001757",
+   "upcoming": false
+  },
+  {
+   "code": "039830",
+   "q": "4Q25",
+   "date": "2026-03-20",
+   "time": null,
+   "kind": "사업보고서",
+   "rcept_no": "20260320000852",
+   "upcoming": false
+  },
+  {
+   "code": "039830",
+   "q": "1Q26",
+   "date": "2026-04-29",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20260429900154",
+   "upcoming": false
+  },
+  {
+   "code": "039830",
+   "q": "2Q26",
+   "date": "2026-08-14",
+   "time": null,
+   "kind": "반기보고서",
+   "rcept_no": "20260814002692",
+   "upcoming": false
+  },
+  {
+   "code": "039830",
+   "q": "3Q26",
+   "date": "2026-11-16",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20261116000867",
+   "upcoming": false
+  },
+  {
+   "code": "089590",
+   "q": "3Q25",
+   "date": "2025-11-14",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20251114002624",
+   "upcoming": false
+  },
+  {
+   "code": "089590",
+   "q": "4Q25",
+   "date": "2026-02-09",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20260209801493",
+   "upcoming": false
+  },
+  {
+   "code": "089590",
+   "q": "1Q26",
+   "date": "2026-05-08",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20260508800883",
+   "upcoming": false
+  },
+  {
+   "code": "089590",
+   "q": "2Q26",
+   "date": "2026-08-04",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20260804800599",
+   "upcoming": false
+  },
+  {
+   "code": "089590",
+   "q": "3Q26",
+   "date": "2026-11-03",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20261103800430",
+   "upcoming": false
+  },
+  {
+   "code": "272450",
+   "q": "3Q25",
+   "date": "2025-11-07",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20251107800439",
+   "upcoming": false
+  },
+  {
+   "code": "272450",
+   "q": "4Q25",
+   "date": "2026-03-18",
+   "time": null,
+   "kind": "사업보고서",
+   "rcept_no": "20260318000946",
+   "upcoming": false
+  },
+  {
+   "code": "272450",
+   "q": "1Q26",
+   "date": "2026-05-12",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20260512800784",
+   "upcoming": false
+  },
+  {
+   "code": "272450",
+   "q": "2Q26",
+   "date": "2026-08-07",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20260807800627",
+   "upcoming": false
+  },
+  {
+   "code": "272450",
+   "q": "3Q26",
+   "date": "2026-11-06",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20261106800652",
+   "upcoming": false
+  },
+  {
+   "code": "091810",
+   "q": "3Q25",
+   "date": "2025-11-14",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20251114800012",
+   "upcoming": false
+  },
+  {
+   "code": "091810",
+   "q": "4Q25",
+   "date": "2026-02-26",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20260226801669",
+   "upcoming": false
+  },
+  {
+   "code": "091810",
+   "q": "1Q26",
+   "date": "2026-05-11",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20260511800388",
+   "upcoming": false
+  },
+  {
+   "code": "091810",
+   "q": "2Q26",
+   "date": "2026-08-13",
+   "time": null,
+   "kind": "반기보고서",
+   "rcept_no": "20260813001054",
+   "upcoming": false
+  },
+  {
+   "code": "091810",
+   "q": "3Q26",
+   "date": "2026-11-16",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20261116000851",
+   "upcoming": false
+  },
+  {
+   "code": "298690",
+   "q": "3Q25",
+   "date": "2025-11-13",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20251113000535",
+   "upcoming": false
+  },
+  {
+   "code": "298690",
+   "q": "4Q25",
+   "date": "2026-03-17",
+   "time": null,
+   "kind": "사업보고서",
+   "rcept_no": "20260317000736",
+   "upcoming": false
+  },
+  {
+   "code": "298690",
+   "q": "1Q26",
+   "date": "2026-04-21",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20260421800548",
+   "upcoming": false
+  },
+  {
+   "code": "298690",
+   "q": "2Q26",
+   "date": "2026-07-27",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20260727800462",
+   "upcoming": false
+  },
+  {
+   "code": "298690",
+   "q": "3Q26",
+   "date": "2026-11-04",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20261104800551",
+   "upcoming": false
+  },
+  {
+   "code": "041460",
+   "q": "3Q25",
+   "date": "2025-11-14",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20251114002990",
+   "upcoming": false
+  },
+  {
+   "code": "041460",
+   "q": "4Q25",
+   "date": "2026-02-23",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20260223901195",
+   "upcoming": false
+  },
+  {
+   "code": "041460",
+   "q": "1Q26",
+   "date": "2026-05-15",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20260515002889",
+   "upcoming": false
+  },
+  {
+   "code": "041460",
+   "q": "2Q26",
+   "date": "2026-08-14",
+   "time": null,
+   "kind": "반기보고서",
+   "rcept_no": "20260814003008",
+   "upcoming": false
+  },
+  {
+   "code": "041460",
+   "q": "3Q26",
+   "date": "2026-11-13",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20261113001313",
+   "upcoming": false
+  },
+  {
+   "code": "042510",
+   "q": "3Q25",
+   "date": "2025-11-14",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20251114002120",
+   "upcoming": false
+  },
+  {
+   "code": "042510",
+   "q": "4Q25",
+   "date": "2026-02-06",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20260206901740",
+   "upcoming": false
+  },
+  {
+   "code": "042510",
+   "q": "1Q26",
+   "date": "2026-05-15",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20260515002682",
+   "upcoming": false
+  },
+  {
+   "code": "042510",
+   "q": "2Q26",
+   "date": "2026-08-14",
+   "time": null,
+   "kind": "반기보고서",
+   "rcept_no": "20260814002339",
+   "upcoming": false
+  },
+  {
+   "code": "042510",
+   "q": "3Q26",
+   "date": "2026-11-16",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20261116001256",
+   "upcoming": false
+  },
+  {
+   "code": "050960",
+   "q": "3Q25",
+   "date": "2025-11-13",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20251113000905",
+   "upcoming": false
+  },
+  {
+   "code": "050960",
+   "q": "4Q25",
+   "date": "2026-03-23",
+   "time": null,
+   "kind": "사업보고서",
+   "rcept_no": "20260323001694",
+   "upcoming": false
+  },
+  {
+   "code": "050960",
+   "q": "1Q26",
+   "date": "2026-05-14",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20260514001290",
+   "upcoming": false
+  },
+  {
+   "code": "050960",
+   "q": "2Q26",
+   "date": "2026-08-14",
+   "time": null,
+   "kind": "반기보고서",
+   "rcept_no": "20260814002705",
+   "upcoming": false
+  },
+  {
+   "code": "050960",
+   "q": "3Q26",
+   "date": "2026-11-16",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20261116000773",
+   "upcoming": false
+  },
+  {
+   "code": "053300",
+   "q": "3Q25",
+   "date": "2025-11-13",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20251113000551",
+   "upcoming": false
+  },
+  {
+   "code": "053300",
+   "q": "4Q25",
+   "date": "2026-02-11",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20260211901075",
+   "upcoming": false
+  },
+  {
+   "code": "053300",
+   "q": "1Q26",
+   "date": "2026-05-14",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20260514001340",
+   "upcoming": false
+  },
+  {
+   "code": "053300",
+   "q": "2Q26",
+   "date": "2026-08-13",
+   "time": null,
+   "kind": "반기보고서",
+   "rcept_no": "20260813001697",
+   "upcoming": false
+  },
+  {
+   "code": "053300",
+   "q": "3Q26",
+   "date": "2026-11-13",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20261113000895",
+   "upcoming": false
+  },
+  {
+   "code": "053800",
+   "q": "3Q25",
+   "date": "2025-10-29",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20251029900104",
+   "upcoming": false
+  },
+  {
+   "code": "053800",
+   "q": "4Q25",
+   "date": "2026-02-12",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20260212901152",
+   "upcoming": false
+  },
+  {
+   "code": "053800",
+   "q": "1Q26",
+   "date": "2026-04-27",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20260427900596",
+   "upcoming": false
+  },
+  {
+   "code": "053800",
+   "q": "2Q26",
+   "date": "2026-07-29",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20260729900196",
+   "upcoming": false
+  },
+  {
+   "code": "053800",
+   "q": "3Q26",
+   "date": "2026-10-28",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20261028900061",
+   "upcoming": false
+  },
+  {
+   "code": "054920",
+   "q": "3Q25",
+   "date": "2025-11-12",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20251112000207",
+   "upcoming": false
+  },
+  {
+   "code": "054920",
+   "q": "4Q25",
+   "date": "2026-02-23",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20260223900994",
+   "upcoming": false
+  },
+  {
+   "code": "054920",
+   "q": "1Q26",
+   "date": "2026-05-15",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20260515001849",
+   "upcoming": false
+  },
+  {
+   "code": "054920",
+   "q": "2Q26",
+   "date": "2026-08-14",
+   "time": null,
+   "kind": "반기보고서",
+   "rcept_no": "20260814003170",
+   "upcoming": false
+  },
+  {
+   "code": "054920",
+   "q": "3Q26",
+   "date": "2026-11-13",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20261113000091",
+   "upcoming": false
+  },
+  {
+   "code": "067920",
+   "q": "3Q25",
+   "date": "2025-11-12",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20251112000242",
+   "upcoming": false
+  },
+  {
+   "code": "067920",
+   "q": "4Q25",
+   "date": "2026-02-25",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20260225900675",
+   "upcoming": false
+  },
+  {
+   "code": "067920",
+   "q": "1Q26",
+   "date": "2026-05-13",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20260513000297",
+   "upcoming": false
+  },
+  {
+   "code": "067920",
+   "q": "2Q26",
+   "date": "2026-08-14",
+   "time": null,
+   "kind": "반기보고서",
+   "rcept_no": "20260814001978",
+   "upcoming": false
+  },
+  {
+   "code": "067920",
+   "q": "3Q26",
+   "date": "2026-11-11",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20261111000183",
+   "upcoming": false
+  },
+  {
+   "code": "131090",
+   "q": "3Q25",
+   "date": "2025-11-14",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20251114002912",
+   "upcoming": false
+  },
+  {
+   "code": "131090",
+   "q": "4Q25",
+   "date": "2026-03-23",
+   "time": null,
+   "kind": "사업보고서",
+   "rcept_no": "20260323001582",
+   "upcoming": false
+  },
+  {
+   "code": "131090",
+   "q": "1Q26",
+   "date": "2026-05-15",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20260515002983",
+   "upcoming": false
+  },
+  {
+   "code": "131090",
+   "q": "2Q26",
+   "date": "2026-08-14",
+   "time": null,
+   "kind": "반기보고서",
+   "rcept_no": "20260814004159",
+   "upcoming": false
+  },
+  {
+   "code": "131090",
+   "q": "3Q26",
+   "date": "2026-11-16",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20261116002136",
+   "upcoming": false
+  },
+  {
+   "code": "136540",
+   "q": "3Q25",
+   "date": "2025-11-03",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20251103900637",
+   "upcoming": false
+  },
+  {
+   "code": "136540",
+   "q": "4Q25",
+   "date": "2026-02-02",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20260202901163",
+   "upcoming": false
+  },
+  {
+   "code": "136540",
+   "q": "1Q26",
+   "date": "2026-04-30",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20260430901333",
+   "upcoming": false
+  },
+  {
+   "code": "136540",
+   "q": "2Q26",
+   "date": "2026-07-30",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20260730900549",
+   "upcoming": false
+  },
+  {
+   "code": "136540",
+   "q": "3Q26",
+   "date": "2026-11-02",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20261102900745",
+   "upcoming": false
+  },
+  {
+   "code": "150900",
+   "q": "3Q25",
+   "date": "2025-11-13",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20251113000644",
+   "upcoming": false
+  },
+  {
+   "code": "150900",
+   "q": "4Q25",
+   "date": "2026-02-12",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20260212900960",
+   "upcoming": false
+  },
+  {
+   "code": "150900",
+   "q": "1Q26",
+   "date": "2026-05-14",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20260514001008",
+   "upcoming": false
+  },
+  {
+   "code": "150900",
+   "q": "2Q26",
+   "date": "2026-07-31",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20260731900212",
+   "upcoming": false
+  },
+  {
+   "code": "150900",
+   "q": "3Q26",
+   "date": "2026-11-16",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20261116000021",
+   "upcoming": false
+  },
+  {
+   "code": "184230",
+   "q": "3Q25",
+   "date": "2025-11-14",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20251114000561",
+   "upcoming": false
+  },
+  {
+   "code": "184230",
+   "q": "4Q25",
+   "date": "2026-02-26",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20260226900290",
+   "upcoming": false
+  },
+  {
+   "code": "184230",
+   "q": "1Q26",
+   "date": "2026-05-15",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20260515001063",
+   "upcoming": false
+  },
+  {
+   "code": "184230",
+   "q": "2Q26",
+   "date": "2026-08-14",
+   "time": null,
+   "kind": "반기보고서",
+   "rcept_no": "20260814002630",
+   "upcoming": false
+  },
+  {
+   "code": "184230",
+   "q": "3Q26",
+   "date": "2026-11-13",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20261113001484",
+   "upcoming": false
+  },
+  {
+   "code": "192250",
+   "q": "3Q25",
+   "date": "2025-11-14",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20251114000214",
+   "upcoming": false
+  },
+  {
+   "code": "192250",
+   "q": "4Q25",
+   "date": "2026-02-02",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20260202901052",
+   "upcoming": false
+  },
+  {
+   "code": "192250",
+   "q": "1Q26",
+   "date": "2026-05-14",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20260514001115",
+   "upcoming": false
+  },
+  {
+   "code": "192250",
+   "q": "2Q26",
+   "date": "2026-08-14",
+   "time": null,
+   "kind": "반기보고서",
+   "rcept_no": "20260814002127",
+   "upcoming": false
+  },
+  {
+   "code": "192250",
+   "q": "3Q26",
+   "date": "2026-11-13",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20261113001310",
+   "upcoming": false
+  },
+  {
+   "code": "203650",
+   "q": "3Q25",
+   "date": "2025-11-14",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20251114002823",
+   "upcoming": false
+  },
+  {
+   "code": "203650",
+   "q": "4Q25",
+   "date": "2026-02-25",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20260225901773",
+   "upcoming": false
+  },
+  {
+   "code": "203650",
+   "q": "1Q26",
+   "date": "2026-05-15",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20260515002858",
+   "upcoming": false
+  },
+  {
+   "code": "203650",
+   "q": "2Q26",
+   "date": "2026-08-14",
+   "time": null,
+   "kind": "반기보고서",
+   "rcept_no": "20260814001026",
+   "upcoming": false
+  },
+  {
+   "code": "203650",
+   "q": "3Q26",
+   "date": "2026-11-16",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20261116000829",
+   "upcoming": false
+  },
+  {
+   "code": "208350",
+   "q": "3Q25",
+   "date": "2025-11-14",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20251114001654",
+   "upcoming": false
+  },
+  {
+   "code": "208350",
+   "q": "4Q25",
+   "date": "2026-03-23",
+   "time": null,
+   "kind": "사업보고서",
+   "rcept_no": "20260323001717",
+   "upcoming": false
+  },
+  {
+   "code": "208350",
+   "q": "1Q26",
+   "date": "2026-05-15",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20260515000691",
+   "upcoming": false
+  },
+  {
+   "code": "208350",
+   "q": "2Q26",
+   "date": "2026-08-14",
+   "time": null,
+   "kind": "반기보고서",
+   "rcept_no": "20260814003330",
+   "upcoming": false
+  },
+  {
+   "code": "208350",
+   "q": "3Q26",
+   "date": "2026-11-13",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20261113001054",
+   "upcoming": false
+  },
+  {
+   "code": "258790",
+   "q": "3Q25",
+   "date": "2025-11-13",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20251113000613",
+   "upcoming": false
+  },
+  {
+   "code": "258790",
+   "q": "4Q25",
+   "date": "2026-01-06",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20260106900126",
+   "upcoming": false
+  },
+  {
+   "code": "258790",
+   "q": "1Q26",
+   "date": "2026-05-13",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20260513000559",
+   "upcoming": false
+  },
+  {
+   "code": "258790",
+   "q": "2Q26",
+   "date": "2026-07-14",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20260714900620",
+   "upcoming": false
+  },
+  {
+   "code": "258790",
+   "q": "3Q26",
+   "date": "2026-11-13",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20261113001285",
+   "upcoming": false
+  },
+  {
+   "code": "263860",
+   "q": "3Q25",
+   "date": "2025-11-14",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20251114002551",
+   "upcoming": false
+  },
+  {
+   "code": "263860",
+   "q": "4Q25",
+   "date": "2026-02-23",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20260223900825",
+   "upcoming": false
+  },
+  {
+   "code": "263860",
+   "q": "1Q26",
+   "date": "2026-05-15",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20260515000001",
+   "upcoming": false
+  },
+  {
+   "code": "263860",
+   "q": "2Q26",
+   "date": "2026-08-04",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20260804900037",
+   "upcoming": false
+  },
+  {
+   "code": "263860",
+   "q": "3Q26",
+   "date": "2026-11-12",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20261112000006",
+   "upcoming": false
+  },
+  {
+   "code": "290270",
+   "q": "3Q25",
+   "date": "2025-11-13",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20251113000116",
+   "upcoming": false
+  },
+  {
+   "code": "290270",
+   "q": "4Q25",
+   "date": "2026-03-19",
+   "time": null,
+   "kind": "사업보고서",
+   "rcept_no": "20260319000482",
+   "upcoming": false
+  },
+  {
+   "code": "290270",
+   "q": "1Q26",
+   "date": "2026-05-15",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20260515002178",
+   "upcoming": false
+  },
+  {
+   "code": "290270",
+   "q": "2Q26",
+   "date": "2026-08-14",
+   "time": null,
+   "kind": "반기보고서",
+   "rcept_no": "20260814003283",
+   "upcoming": false
+  },
+  {
+   "code": "290270",
+   "q": "3Q26",
+   "date": "2026-11-16",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20261116001490",
+   "upcoming": false
+  },
+  {
+   "code": "356680",
+   "q": "3Q25",
+   "date": "2025-11-13",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20251113000834",
+   "upcoming": false
+  },
+  {
+   "code": "356680",
+   "q": "4Q25",
+   "date": "2026-03-18",
+   "time": null,
+   "kind": "사업보고서",
+   "rcept_no": "20260318000875",
+   "upcoming": false
+  },
+  {
+   "code": "356680",
+   "q": "1Q26",
+   "date": "2026-05-15",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20260515000908",
+   "upcoming": false
+  },
+  {
+   "code": "356680",
+   "q": "2Q26",
+   "date": "2026-08-14",
+   "time": null,
+   "kind": "반기보고서",
+   "rcept_no": "20260814002276",
+   "upcoming": false
+  },
+  {
+   "code": "356680",
+   "q": "3Q26",
+   "date": "2026-11-16",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20261116001052",
+   "upcoming": false
+  },
+  {
+   "code": "356890",
+   "q": "3Q25",
+   "date": "2025-11-14",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20251114001035",
+   "upcoming": false
+  },
+  {
+   "code": "356890",
+   "q": "4Q25",
+   "date": "2026-03-23",
+   "time": null,
+   "kind": "사업보고서",
+   "rcept_no": "20260323000912",
+   "upcoming": false
+  },
+  {
+   "code": "356890",
+   "q": "1Q26",
+   "date": "2026-05-15",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20260515003062",
+   "upcoming": false
+  },
+  {
+   "code": "356890",
+   "q": "2Q26",
+   "date": "2026-08-14",
+   "time": null,
+   "kind": "반기보고서",
+   "rcept_no": "20260814001369",
+   "upcoming": false
+  },
+  {
+   "code": "356890",
+   "q": "3Q26",
+   "date": "2026-11-13",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20261113000450",
+   "upcoming": false
+  },
+  {
+   "code": "411080",
+   "q": "3Q25",
+   "date": "2025-11-14",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20251114000232",
+   "upcoming": false
+  },
+  {
+   "code": "411080",
+   "q": "4Q25",
+   "date": "2026-01-26",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20260126900296",
+   "upcoming": false
+  },
+  {
+   "code": "411080",
+   "q": "1Q26",
+   "date": "2026-05-14",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20260514001375",
+   "upcoming": false
+  },
+  {
+   "code": "411080",
+   "q": "2Q26",
+   "date": "2026-08-14",
+   "time": null,
+   "kind": "반기보고서",
+   "rcept_no": "20260814002039",
+   "upcoming": false
+  },
+  {
+   "code": "411080",
+   "q": "3Q26",
+   "date": "2026-11-16",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20261116000632",
+   "upcoming": false
+  },
+  {
+   "code": "418250",
+   "q": "3Q25",
+   "date": "2025-11-14",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20251114000070",
+   "upcoming": false
+  },
+  {
+   "code": "418250",
+   "q": "4Q25",
+   "date": "2026-04-07",
+   "time": null,
+   "kind": "사업보고서",
+   "rcept_no": "20260407003575",
+   "upcoming": false
+  },
+  {
+   "code": "418250",
+   "q": "1Q26",
+   "date": "2026-05-14",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20260514000934",
+   "upcoming": false
+  },
+  {
+   "code": "418250",
+   "q": "2Q26",
+   "date": "2026-08-14",
+   "time": null,
+   "kind": "반기보고서",
+   "rcept_no": "20260814003243",
+   "upcoming": false
+  },
+  {
+   "code": "418250",
+   "q": "3Q26",
+   "date": "2026-11-13",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20261113001200",
+   "upcoming": false
+  },
+  {
+   "code": "430690",
+   "q": "3Q25",
+   "date": "2025-11-14",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20251114002210",
+   "upcoming": false
+  },
+  {
+   "code": "430690",
+   "q": "4Q25",
+   "date": "2026-03-23",
+   "time": null,
+   "kind": "사업보고서",
+   "rcept_no": "20260323000952",
+   "upcoming": false
+  },
+  {
+   "code": "430690",
+   "q": "1Q26",
+   "date": "2026-05-15",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20260515001391",
+   "upcoming": false
+  },
+  {
+   "code": "430690",
+   "q": "2Q26",
+   "date": "2026-08-13",
+   "time": null,
+   "kind": "반기보고서",
+   "rcept_no": "20260813001256",
+   "upcoming": false
+  },
+  {
+   "code": "430690",
+   "q": "3Q26",
+   "date": "2026-11-16",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20261116000196",
+   "upcoming": false
+  },
+  {
+   "code": "434480",
+   "q": "3Q25",
+   "date": "2025-11-12",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20251112000012",
+   "upcoming": false
+  },
+  {
+   "code": "434480",
+   "q": "4Q25",
+   "date": "2026-03-12",
+   "time": null,
+   "kind": "사업보고서",
+   "rcept_no": "20260312000469",
+   "upcoming": false
+  },
+  {
+   "code": "434480",
+   "q": "1Q26",
+   "date": "2026-05-13",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20260513000430",
+   "upcoming": false
+  },
+  {
+   "code": "434480",
+   "q": "2Q26",
+   "date": "2026-08-12",
+   "time": null,
+   "kind": "반기보고서",
+   "rcept_no": "20260812000320",
+   "upcoming": false
+  },
+  {
+   "code": "434480",
+   "q": "3Q26",
+   "date": "2026-11-16",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20261116001708",
+   "upcoming": false
+  },
+  {
+   "code": "488280",
+   "q": "3Q25",
+   "date": "2025-11-14",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20251114000758",
+   "upcoming": false
+  },
+  {
+   "code": "488280",
+   "q": "4Q25",
+   "date": "2026-02-25",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20260225901435",
+   "upcoming": false
+  },
+  {
+   "code": "488280",
+   "q": "1Q26",
+   "date": "2026-05-14",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20260514001399",
+   "upcoming": false
+  },
+  {
+   "code": "488280",
+   "q": "2Q26",
+   "date": "2026-08-13",
+   "time": null,
+   "kind": "반기보고서",
+   "rcept_no": "20260813001570",
+   "upcoming": false
+  },
+  {
+   "code": "488280",
+   "q": "3Q26",
+   "date": "2026-11-16",
+   "time": null,
+   "kind": "분기보고서",
+   "rcept_no": "20261116001381",
+   "upcoming": false
   }
  ]
 }

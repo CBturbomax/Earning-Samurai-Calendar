@@ -1,0 +1,94 @@
+# 주요 주주 표 자동 갱신 — 새 공시가 난 회사만 AI 로 다시 정리한다(12/14). 설명 docs/notes/screen.md 「주요 주주 표」.
+# **이 워크플로가 data/holders.json · data/holders_watch.json 의 주인이다** — 다른 워크플로는 읽기만 한다.
+#   1) scrape_holders_watch.py — 코드만: 일본 edinetdb(5% 보고·大株主) · 미국 EDGAR(DEF 14A/20-F · 13D/13G) · 한국 OpenDART
+#      → data/holders_watch.json 에 원자료와 changed 표시.
+#   2) ai_holders.py — changed 회사만 Claude 로 {asof, rows, mg} 다시 정리, 검사 통과분만 data/holders.json 에.
+# edinetdb 무료 100건/일은 segments_edinet.yml(하루 90건을 늘 다 쓴다)과 같이 쓴다 — 여기는 한 실행 30건, 주 2회.
+# 키: EDINETDB_KEY(일본) · DART_KEY(한국, 없으면 "DART_KEY 없음 — 한국은 건너뜀") · CLAUDE_CODE_OAUTH_TOKEN(_2).
+name: 주요 주주 표
+
+on:
+  schedule:                      # 미국·한국만(일본은 주간 예약 세션 — tools/ai/HOLDERS_JP_WEEK.md)
+    - cron: '47 19 * * 1,4'    # 월·목 19:47 UTC(화·금 04:47 KST) — 정각 피함, segments_edinet(21:17)보다 앞
+  workflow_dispatch:
+    inputs:
+      only:
+        description: '몇 회사만 (예: jp:6098 us:AAPL) — 비우면 전부'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: holders-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  holders:
+    runs-on: ubuntu-latest
+    if: github.ref_name == 'main'
+    timeout-minutes: 60              # 단계 합(25 + 30) + 저장 — 작업 제한은 단계 합보다 크게(workflows.md 11/02)
+    env:
+      EDINETDB_KEY: ${{ secrets.EDINETDB_KEY }}
+      DART_KEY: ${{ secrets.DART_KEY }}
+      SEC_UA: 'Earning Samurai Calendar (cbpark@wisdomasset.co.kr)'
+      HOLDERS_EDB_PER_RUN: '30'
+      CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
+      TOK1: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      TOK2: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN_2 }}
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      AI_ENGINE: claude              # 한도면 2번 토큰 → Codex(ai_seg._switch)
+    steps:
+      - uses: actions/cache/restore@v4      # 코덱스 로그인(잠근 auth.json) — 주인은 codex_refresh.yml(12/12). 클로드가 다 막혔을 때만 쓴다
+        with:
+          path: ~/.codex-store
+          key: codex-auth-none
+          restore-keys: codex-auth-
+      - uses: actions/checkout@v4
+      - name: 최신 main 으로 맞춘다
+        run: |
+          git fetch --depth=1 origin main
+          git reset --hard FETCH_HEAD
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Claude CLI
+        run: |
+          [ -n "$TOK1$TOK2" ] && npm install -g @anthropic-ai/claude-code >/dev/null 2>&1 && claude --version || true
+          if [ -n "$CODEX_AUTH_JSON" ]; then
+            mkdir -p ~/.codex && bash "$GITHUB_WORKSPACE/.github/scripts/codex_auth.sh" > ~/.codex/auth.json && chmod 600 ~/.codex/auth.json || true
+          fi
+      - name: 🔎 바뀐 회사 찾기(코드)
+        continue-on-error: true
+        timeout-minutes: 25
+        env:
+          HOLDERS_SECS: '1320'
+          ONLY: ${{ github.event.inputs.only }}
+        run: |
+          set -o pipefail
+          python scrape_holders_watch.py ${ONLY:-us kr} | tee watch.log     # 일본은 주간 세션이 맡는다(tools/ai/HOLDERS_JP_WEEK.md)
+          { echo '### 주요 주주 — 바뀐 회사 찾기'; echo '```'; tail -15 watch.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: 🤖 바뀐 회사만 AI 로 정리
+        id: ai
+        continue-on-error: true
+        timeout-minutes: 30
+        env:
+          HOLDERS_AI_SECS: '1560'
+          ONLY: ${{ github.event.inputs.only }}
+        run: |
+          set -o pipefail
+          W=$PWD; (cd /tmp && python "$W/ai_holders.py" $ONLY) | tee ai.log     # 저장소 밖에서 — CLAUDE.md 가 프롬프트에 붙지 않게
+          { echo '### 주요 주주 — AI 정리'; echo '```'; tail -40 ai.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: 저장소에 반영
+        if: always()
+        run: |
+          rm -f watch.log ai.log
+          bash .github/scripts/save_owned.sh "주요 주주 표 $(date -u +%F' '%H:%M) [skip ci]" data/holders_watch.json data/holders.json
+      # 봇 푸시는 build-page.yml 의 push 조건을 안 깨운다 — 고친 회사가 있으면 직접 부른다.
+      - name: 페이지 다시 만들기
+        if: steps.ai.outputs.updated != '' && steps.ai.outputs.updated != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run build-page.yml --repo "${{ github.repository }}" --ref main || true

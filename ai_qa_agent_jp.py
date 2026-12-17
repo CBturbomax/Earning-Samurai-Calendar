@@ -33,7 +33,7 @@ SECS = int(os.environ.get("QA_AGENT_SECS", "1320"))
 WORKERS = int(os.environ.get("QA_AGENT_WORKERS", "4"))
 BACK = int(os.environ.get("QA_BACK", "4"))
 RETRY_DAYS = 7
-AV = "1"
+AV = "3"                 # 올리면 7일 안 기다리고 다시 묻는다(12/13 발언 필수로 바꿈)
 RULES = A.PROMPT.split("규칙\n", 1)[1].split("\n\n지난 분기", 1)[0].replace("{{", "{").replace("}}", "}")
 RULES = "\n".join(l for l in RULES.splitlines() if "none" not in l)
 
@@ -44,13 +44,18 @@ PROMPT = """너는 일본 상장사 IR 자료를 읽는 조사원이다. 「{nam
    이미 정리된 분기는 빼라: {have}
 2. 질의응답 자료가 없는 분기는 그 분기 결산설명회 자료(決算説明資料·プレゼン·발표 원고)를 읽는다.
 3. 회사 공식 자료(IR 사이트·TDnet)를 우선. 결산설명회 전문을 옮긴 書き起こし 기사도 된다. 증권사·블로그의 해석은 쓰지 마라.
+4. 회사 사이트가 막혀(403·429·응답 없음) 못 읽으면 **영어 컨콜 전문**(earnings call transcript — Motley Fool·회사 영문 IR 의
+   transcript·script 등, 경영진·애널리스트 발언이 그대로 실린 것)을 찾아 읽는다. 큰 회사(ADR·해외 투자자 대상 설명회)는 대개 있다.
+   이것도 원문 발언 그대로 옮긴 것만 쓴다(요약 기사·AI 요약 사이트는 안 된다).
 참고 주소(열리면 쓰고, 안 열리면 무시): {urls}
 
 답은 JSON 하나만:
-{{"events": [{{"period": "자료에 적힌 결산 기간 표기 원문 그대로(예: 2027年3月期 第2四半期)", "date": "설명회 날짜 YYYY-MM-DD",
+{{"events": [{{"period": "결산기 끝 기준 표기(예: 2027年3月期 第2四半期 — 「2026年度」라고 적혀 있으면 결산기 끝 해로 바꿔 쓴다)", "date": "설명회 날짜 YYYY-MM-DD",
   "url": "실제로 읽은 자료 주소", "kind": "qa 또는 pres",
   "core": [...], "quotes": [...], "qa": [...], "tone": [...], "shift": ""}}]}}
 core·quotes·qa·tone·shift 의 모양과 규칙은 아래와 같다(kind 가 pres 면 qa 는 [] — 문답을 지어내지 마라).
+**quotes 와 tone 은 kind 가 pres 여도 반드시 채운다** — 설명자료·발표 원고에 실린 사장·CFO 의 말(メッセージ·方針·見通し 문장)을
+quotes 에, 그 말에 드러난 경영진의 자신감을 tone 에 쓴다. 자료에 경영진의 말이 한 줄도 없으면 그 분기는 빼라(빈 quotes·tone 으로 내지 마라).
 
 {rules}
 """
@@ -74,7 +79,7 @@ def main():
             return []
 
     if only:
-        todo = only
+        todo = [c for c in only if S.in_shard(c)]          # 조각마다 제 몫만
     else:
         todo = []
         for c in codes:
@@ -120,6 +125,10 @@ def main():
             if not isinstance(e, dict):
                 continue
             per = str(e.get("period") or "")
+            fm = fym.get(c, 3)
+            m_ = re.match(r"\s*(?:FY\s*)?(20\d\d)\s*年度", per)      # 「2026年度」 = 4월 시작 회계연도(3월 결산이면 2027年3月期) — 12/14 소니가 이렇게 써서 버려졌다
+            if m_ and fm in (1, 2, 3, 12):
+                per = f"{int(m_.group(1)) + (1 if fm <= 3 else 0)}年{fm}月期 " + per[m_.end():]
             q = S.period_q(per, fym.get(c, 3)) if re.search(r"四半期|Q\s*\d|\dQ|[上下]期|半期|中間|通期|期末|決算", per, re.I) else ""
             if not q or q in have or q in [g["q"] for g in got]:
                 continue
@@ -150,8 +159,8 @@ def main():
                 path.write_text(json.dumps(cur, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
                 cnt["ev"] += len(got)
         print(f"  {c} {names.get(c, '')[:12]}: {len(got)}분기 {' '.join(g['q'] for g in got)}")
-        if only:
-            print((ans or "")[:2000])
+        if only or not got:                               # 빈손이면 왜 빈손인지 답 앞부분을 남긴다(12/14 회원님 "왜 빈손인데?")
+            print("    답: " + re.sub(r"\s+", " ", ans or "(빈 답)")[:(2000 if only else 400)])
 
     with ThreadPoolExecutor(WORKERS) as ex:
         list(ex.map(one, todo))
