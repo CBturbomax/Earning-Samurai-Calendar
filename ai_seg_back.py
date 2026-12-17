@@ -118,7 +118,7 @@ customers"; if the company has one segment, use the business-line revenue breakd
   PRIOR   = the same {L}-month period one year earlier (the comparative column)
 Row names: we label rows in Korean. Known names (reuse EXACTLY when the meaning is the same, even if the company renamed it slightly):
 {names}
-For a segment matching none of these, make a short Korean name with the English name in parentheses, e.g. "화학(WuXi Chemistry)".
+For a segment matching none of these, make a short Korean name (Korean only), e.g. "실험실 서비스".
 Take numbers from the TABLE (exact figures), never rounded figures in the narrative. Convert to MILLIONS of the reporting
 currency. Never estimate or compute anything that is not printed. Rows must be the parts that add up to total revenue
 (no "of which" sub-lines, no inter-segment eliminations unless they are a printed line of the same table).
@@ -253,10 +253,23 @@ def accept(reads):
         tot = sum(v for v in new.values() if v) or 1
         if sum(v for n, v in new.items() if v and n in old) < 0.5 * tot and _restated(old, new):
             ok[pe] = {n: v for n, v in new.items() if v is not None}
+    # 다시 쓴 1년 전 누적(다음 해 공고 전년 칸) — 같은 해 안에서 기준이 바뀐 회사(우시앱텍: 3분기 보고서는 옛 기준, 연간은 매각
+    # 사업을 뺀 새 기준)의 4분기를 '새 기준 연간 − 새 기준 9개월'로 빼려고 둔다. 이미 실린 값과 맞는(_same) 것만.
+    alt = {}
+    for r in reads:
+        pe = (H._shift(date.fromisoformat(r["end"]), -12).isoformat(), r["L"])
+        if pe in ok and ok[pe] != r["pri"] and _same(ok[pe], r["pri"]):
+            alt[pe] = {n: v for n, v in r["pri"].items() if v is not None}
+    accept.alt = alt
     return ok, why
 
 
-def derive(ok, cad):
+def _bigset(v, th=0.01):
+    t = sum(x for x in v.values() if x) or 1
+    return {n for n, x in v.items() if x and x > th * t}
+
+
+def derive(ok, cad, alt=None):
     """누적 -> 분기(cad 3) 또는 반기(cad 6). 빼기는 같은 해 두 누적이 다 있을 때만."""
     out = {}
     steps = [3, 6, 9, 12] if cad == 3 else [6, 12]
@@ -274,6 +287,14 @@ def derive(ok, cad):
             elif prev is None:
                 continue
             else:
+                if _bigset(cur) != _bigset(prev):          # 두 누적의 기준이 다르면 빼지 않는다(섞인 4분기를 만들지 않게)
+                    pk = (H._shift(date(int(y), 1, 31), steps[steps.index(L) - 1] - 1).isoformat(), steps[steps.index(L) - 1])
+                    a2 = (alt or {}).get(pk)
+                    if a2 and _bigset(a2) == _bigset(cur):
+                        prev = a2
+                    else:
+                        prev = cur
+                        continue
                 tot = sum(x for x in cur.values() if x) or 1
                 v, bad = {}, False
                 for n, x in cur.items():
@@ -322,6 +343,21 @@ def same_basis(got, per, cad):
     return keep
 
 
+def ko_name(n):
+    """AI 가 지은 '실험실서비스(Laboratory services)' → '실험실서비스'. 끝의 영어 괄호만 뗀다(한글이 남을 때만)."""
+    n = n.strip()
+    if n.endswith(")"):
+        d = 0
+        for i in range(len(n) - 1, -1, -1):
+            d += {")": 1, "(": -1}.get(n[i], 0)
+            if d == 0:
+                head, tail = n[:i].strip(), n[i + 1:-1]
+                if head and re.search(r"[가-힣]", head) and not re.search(r"[가-힣]", tail):
+                    return head
+                break
+    return n
+
+
 def run(keys, list_only=False):
     store = H._read(OUT, {}) or {}
     store.setdefault("v", 1)
@@ -338,6 +374,13 @@ def run(keys, list_only=False):
             continue
         b = back.setdefault(key, {"names": [], "reads": {}, "tried": {}})
         rec, hnames, per = hand.get(key, ({}, [], {}))
+        # '손값' = 손값 파일 + 앞으로 이은 AI 기간. 앞서 이 파일이 만든 옛 기간·이름은 빼고 다시 계산한다(매번 같은 결과)
+        fwd = [r for r in (stocks.get(key) or {}).get("periods") or [] if not r.get("back")]
+        hseg = rec.get("seg") or {}
+        hnames = list(hseg.get("names") or [])
+        per = {(r["end"], r.get("months")): r.get("v") or {} for r in (hseg.get("periods") or []) + fwd}
+        for r in fwd:
+            hnames += [n for n in r.get("v") or {} if n not in hnames]
         cad = H.cadence(per)[0] if per else 6
         b["cad"] = cad
         name = rec.get("name") or hname or key
@@ -377,7 +420,7 @@ def run(keys, list_only=False):
                 b["tried"][u] = b["tried"].get(u, 0) + 1
         b["names"] = [n for n in names if n not in hnames]
         ok, why = accept(list(b["reads"].values()))
-        got = derive(ok, cad)
+        got = derive(ok, cad, getattr(accept, "alt", {}))
         b["why"] = {f"{k[0]}/{k[1]}": w for k, w in why.items()}
         lst = [r for r in (stocks.get(key) or {}).get("periods") or [] if not r.get("back")]
         hp = ((rec.get("seg") or {}).get("periods") or []) if rec.get("seg") else []
@@ -385,8 +428,19 @@ def run(keys, list_only=False):
         got = same_basis(got, hper, cad)
         have = {(r["end"], r["months"]) for r in lst} | {(r["end"], r.get("months")) for r in hp}
         n_new = 0
+        hn = set(hnames)
+        rn = {n: (n if n in hn else ko_name(n)) for v in got.values() for n in v}       # 손값 이름은 그대로
+        # 어느 기간에도 1.5% 안 되는 자잘한 줄(기타 1·2억 위안)은 싣지 않는다 — 성장률 그림에서 수백 %로 튄다
+        share = {}
+        for v in got.values():
+            t = sum(x for x in v.values() if x) or 1
+            for n, x in v.items():
+                share[n] = max(share.get(n, 0), (x or 0) / t)
         for (e, m), v in sorted(got.items()):
-            if (e, m) in have or len([x for x in v.values() if x]) < 2:
+            if (e, m) in have:
+                continue
+            v = {rn[n]: x for n, x in v.items() if n in hn or share.get(n, 0) >= 0.015}
+            if len([x for x in v.values() if x]) < 2:
                 continue
             lst.append({"end": e, "months": m, "v": v, "src": "AI 판독(옛 공고 두 번 읽어 맞춤)", "back": 1})
             n_new += 1
@@ -394,7 +448,7 @@ def run(keys, list_only=False):
         st = stocks.setdefault(key, {})
         st["periods"] = lst
         if not rec.get("seg"):                        # 손값이 없는 회사 — build 가 이걸로 새 줄을 만든다
-            st["names"] = names
+            st["names"] = list(dict.fromkeys(n for r in sorted(lst, key=lambda r: r["end"], reverse=True) for n in r["v"]))
             st["cur"] = b.get("ccy") or "CNY"
             st["name"] = name
         print(f"  → {key}: 누적 기간 {len(ok)}개 통과 · {n_new}칸 실음 · 못 실은 기간 {len(why)}")
