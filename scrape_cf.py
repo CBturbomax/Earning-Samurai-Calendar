@@ -183,10 +183,11 @@ def main():
 
     cikmap = {v["ticker"].upper(): v["cik_str"] for v in get(TICKERS, SEC_UA).values()}
     stocks = dict(old)
-    done = fail = streak = 0
+    done = fail = streak = tried = 0
     for _d, _c, sym in pend:
         if time.time() - t0 > SECS:
             break
+        tried += 1                                   # CIK 없는 회사(상장폐지·합병 — WBD·KVUE 등 97곳)·깨진 회사도 '본 것'으로 센다
         cik = cik_of(cikmap, sym)
         if not cik:
             continue
@@ -216,7 +217,8 @@ def main():
         time.sleep(GAP)
     OUT.write_text(json.dumps({"v": CF_VER, "updated": now.strftime("%Y-%m-%dT%H:%M"), "stocks": stocks},
                               ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    left = len(pend) - done - fail
+    # 남음 = 시간이 모자라 아예 못 본 회사만. 예전엔 CIK 없는 97곳이 늘 남아 이어달리기가 30초마다 끝없이 돌았다(12/17).
+    left = len(pend) - tried
     print(f"  받음 {done} · 막힘 {fail} · 남음 {max(0, left)} · {int(time.time() - t0)}초")
     gho = os.environ.get("GITHUB_OUTPUT")
     if gho:
