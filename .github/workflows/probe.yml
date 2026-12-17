@@ -1,4 +1,5 @@
-# 소스를 떠보는 자리. 결과만 probe-out 가지에 남기고 아무것도 커밋하지 않는다. **dispatch 전용이다.**
+# 코덱스 기기 코드 로그인(12/17) — 이 가지에서만 돈다. 화면 주소·코드는 공개키로 잠가 probe-login 가지에(공개 로그에 안 남긴다),
+# 로그인이 끝나면 auth.json 을 EDINETDB_KEY 열쇠로 잠가 probe-out 가지의 codex_auth.enc 로 둔다 → main 의 codex_refresh 가 가져간다.
 name: 소스 접근 확인
 
 on:
@@ -7,31 +8,39 @@ on:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     permissions:
       contents: write
     env:
-      SEC_UA: 'Earning Samurai Calendar (cbpark@wisdomasset.co.kr)'
+      EDINETDB_KEY: ${{ secrets.EDINETDB_KEY }}
+      R: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: 🔎 주주·임원 지분 자료를 CI 에서 받을 수 있나(12/14)
-        continue-on-error: true
-        env:
-          K: ${{ secrets.EDINETDB_KEY }}
+      - name: 코덱스 기기 코드 로그인
         run: |
-          U="Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0"
-          { echo "== status"; curl -sS -H "X-API-Key: $K" "https://edinetdb.jp/v1/status" | head -c 600; echo
-            echo "== text-blocks"; curl -sS -H "X-API-Key: $K" "https://edinetdb.jp/v1/companies/E07801/text-blocks" | python3 -c "import sys,json;d=json.load(sys.stdin);print(json.dumps(d,ensure_ascii=False)[:2500])"
-            echo "== shareholders full"; curl -sS -H "X-API-Key: $K" "https://edinetdb.jp/v1/companies/E07801/shareholders" | python3 -c "import sys,json;d=json.load(sys.stdin);print(len(d.get('data',[])), json.dumps(d['data'][:3],ensure_ascii=False)[:2000]); print({k:v for k,v in d.items() if k!='data'})"
-            echo "== major full"; curl -sS -H "X-API-Key: $K" "https://edinetdb.jp/v1/companies/E07801/major-shareholders" | python3 -c "import sys,json;d=json.load(sys.stdin);print(len(d.get('data',[])), [ (r.get('fiscal_year'),r.get('holder_name'),r.get('ratio_pct')) for r in d['data'][:12]]); print({k:v for k,v in d.items() if k!='data'})"
-            echo "== edinet v2 body"; curl -sS "https://api.edinet-fsa.go.jp/api/v2/documents.json?date=2026-12-10&type=2" | head -c 300; echo
-          } > /tmp/probe.txt 2>&1
-      - name: 결과를 probe-out 가지에
-        if: always()
-        run: |
+          set -u
+          npm install -g @openai/codex >/dev/null 2>&1 && codex --version
+          PUB=$PWD/.github/login_pub.pem
+          push_log() {
+            cd /tmp && rm -rf pl && mkdir pl && cd pl && git init -q
+            openssl rand -hex 32 > /tmp/sym
+            openssl pkeyutl -encrypt -pubin -inkey "$PUB" -in /tmp/sym -out k.enc
+            openssl enc -aes-256-cbc -pbkdf2 -salt -pass file:/tmp/sym -in /tmp/login.log -out log.enc
+            git add . && git -c user.name=bot -c user.email=b@b commit -qm code && git push -qf "$R" HEAD:refs/heads/probe-login
+            cd /tmp
+          }
+          (codex login --device-auth > /tmp/login.log 2>&1; echo "EXIT $?" >> /tmp/login.log) &
+          sent=""
+          for i in $(seq 1 130); do
+            sleep 8
+            h=$(md5sum /tmp/login.log | cut -c1-32)
+            [ "$h" != "$sent" ] && { push_log; sent=$h; }
+            grep -q '^EXIT' /tmp/login.log && break
+          done
+          push_log
+          grep -q '^EXIT 0' /tmp/login.log || { echo "로그인 안 끝남"; exit 1; }
+          K=$(printf 'codex-auth:%s' "$EDINETDB_KEY" | sha256sum | cut -c1-64)
           cd /tmp && rm -rf po && mkdir po && cd po && git init -q
-          cp /tmp/probe.txt . ; git add . && git -c user.name=bot -c user.email=b@b commit -qm probe
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/probe-out
+          K="$K" openssl enc -aes-256-cbc -pbkdf2 -salt -pass env:K -in ~/.codex/auth.json -out codex_auth.enc
+          git add . && git -c user.name=bot -c user.email=b@b commit -qm auth && git push -qf "$R" HEAD:refs/heads/probe-out
+          echo "로그인 저장 끝"
