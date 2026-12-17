@@ -1,0 +1,344 @@
+# -*- coding: utf-8 -*-
+"""**홍콩 회사 사업부를 2018년까지 거꾸로 채운다** — 홍콩거래소 옛 실적 공고를 AI 가 읽는다(회원님 12/17:
+"우시앱텍, 우시바이오 뭐 이런 애들도 다 했어?" — 진스크립트처럼 1H18 부터).
+
+ai_seg_hand.py 는 손값 '뒤'(새 기간)를 잇고, 이 파일은 손값 '앞'(옛 기간)과 손값이 아예 없는 회사를 채운다.
+결과는 같은 data/seg_hand_ai.json 에 — 주인 워크플로도 같은 seg_hand_ai.yml 하나다.
+
+**한 기간을 두 번 읽어 맞을 때만 싣는다.**
+  기간 P 는 P 의 공고(이번 칸)와 P+1년 공고(전년 칸)에 두 번 실린다. 두 번 읽은 값이 줄마다 0.5% 안이면 싣는다.
+  가장 최근 기간처럼 다음 해 공고가 아직 없으면, 그 공고의 전년 칸이 이미 실린 전년 값과 0.5% 안일 때만 싣는다.
+  줄 합이 그 공고의 총매출과 3% 안이 아니면(빠진 줄·남는 줄) 버린다. 본문의 반올림 숫자도 버린다.
+  공고는 '연초부터 누적'(1분기 3·반기 6·3분기 9·연간 12개월)으로 읽고, 분기·반기는 빼기로 만든다(2H = 연간 − 반기).
+
+    python ai_seg_back.py hk:02359 hk:02269        # 이 회사들
+    python ai_seg_back.py --list hk:02359          # 읽을 공고 목록만(AI 안 부름)
+"""
+import json
+import os
+import re
+import sys
+import time
+import urllib.parse
+from datetime import date, datetime, timezone
+from pathlib import Path
+
+import ai_seg
+import ai_seg_hand as H
+import scrape_hk as hk
+
+HERE = Path(__file__).parent
+OUT = H.OUT
+SECS = int(os.environ.get("SEGBACK_SECS", "1500"))
+MAX_CALLS = int(os.environ.get("SEGBACK_MAX", "60"))
+FROM = os.environ.get("SEGBACK_FROM", "20170601")       # 1H18 을 두 번 읽으려면 2018 공고부터면 되지만, 2017 연간의 전년 칸도 쓴다
+# 바이오 밸류체인 홍콩 종목(12/17) — 우시 삼형제·크리스탈파이·CRO 동료들
+DEFAULT = ["hk:02359", "hk:02269", "hk:02268", "hk:02228", "hk:03759", "hk:03347", "hk:06821", "hk:06127"]
+NOT_RES = re.compile(r"poll|general\s+meeting|presentation|convening|holding of|estimated|voluntary|profit\s+warning|"
+                     r"positive\s+profit|clarification|supplement|delay|postpone|date of board|board meeting|"
+                     r"inside information|environmental|esg|sustainab|dividend only", re.I)
+WANT = re.compile(r"results|quarterly report|interim report|annual report", re.I)
+
+
+def stock_id(code):
+    t = hk.get("https://www1.hkexnews.hk/search/prefix.do?" + urllib.parse.urlencode(
+        {"callback": "callback", "lang": "EN", "type": "A", "name": code, "market": "SEHK", "_": int(time.time() * 1000)}))
+    m = re.search(r"\((\{.*\})\)", t, re.S)
+    for s in (json.loads(m.group(1)).get("stockInfo") or []) if m else []:
+        if str(s.get("code")).zfill(5) == code:
+            return s.get("stockId"), s.get("name")
+    return None, None
+
+
+def listing(code):
+    """그 회사의 실적 공고(연초 누적 기간이 제목에서 읽히는 것) — [(종료일, 누적 개월, 제목, 주소, 공고일)] 최신부터."""
+    sid, name = stock_id(code)
+    if not sid:
+        raise RuntimeError(f"{code} stockId 못 찾음")
+    url = hk.SEARCH + "?" + urllib.parse.urlencode({
+        "sortDir": 0, "sortByOptions": "DateTime", "category": 0, "market": "SEHK", "stockId": sid, "documentType": -1,
+        "fromDate": FROM, "toDate": date.today().strftime("%Y%m%d"), "title": "", "searchType": 1,
+        "t1code": -2, "t2Gcode": -2, "t2code": -2, "rowRange": 3000, "lang": "EN"})
+    raw, _ = hk.unwrap(hk.get(url))
+    got = {}
+    for r in raw:
+        title = re.sub(r"\s+", " ", __import__("html").unescape(r.get("TITLE") or "")).strip()
+        link = r.get("FILE_LINK") or ""
+        if not link.lower().endswith(".pdf") or not WANT.search(title) or NOT_RES.search(title):
+            continue
+        end, L = ytd_period(title)
+        if not end:
+            continue
+        d, _t = hk.norm_dt(r.get("DATE_TIME", ""))
+        if not d or not (end.isoformat() < d <= H._shift(end, 6).isoformat()):
+            continue
+        rep = bool(re.search(r"\breport\b", title, re.I)) and not re.search(r"results", title, re.I)
+        k = (end, L)
+        # 실적 공고(짧다)를 보고서(길다)보다 먼저. 같은 종류면 먼저 난 것.
+        cand = (rep, d, title, "https://www1.hkexnews.hk" + link)
+        if k not in got or cand < got[k]:
+            got[k] = cand
+    rows = [(e, L, c[2], c[3], c[1]) for (e, L), c in got.items()]
+    return sorted(rows, key=lambda x: (x[0], x[1]), reverse=True), name
+
+
+def ytd_period(title):
+    """제목 -> (종료일, 연초부터 누적 개월 3·6·9·12). 결산월 12월 회사만(바이오 홍콩 종목은 다 그렇다)."""
+    t = title.lower()
+    end, mm = H.title_period(title, 12)
+    if re.search(r"nine[\s-]months|third\s+quarter|q3\b", t):
+        L = 9
+    elif re.search(r"first\s+quarter|q1\b|three[\s-]months", t) and not re.search(r"six[\s-]months", t):
+        L = 3
+    elif re.search(r"six[\s-]months|interim|half[\s-]?year", t):
+        L = 6
+    elif re.search(r"year\s+ended|annual|final|full\s+year|twelve", t):
+        L = 12
+    else:
+        return None, None
+    y = None
+    if end:
+        y = end.year
+    else:
+        ys = [int(v) for v in re.findall(r"(?<!\d)(20\d\d)(?!\d)", t)]
+        y = max(ys) if ys else None
+    if not y:
+        return None, None
+    mon = L                                         # 결산월 12월: 누적 L개월이면 L월 말
+    import calendar
+    return date(y, mon, calendar.monthrange(y, mon)[1]), L
+
+
+PROMPT = """You are reading a Hong Kong-listed company's results announcement / report (PDF text below, table columns separated by " | ").
+
+Company: {name} ({code}).
+Give the revenue breakdown by OPERATING SEGMENT (the segment note: "Sales to external customers" / "Revenue from external
+customers"; if the company has one segment, use the business-line revenue breakdown in the MD&A, e.g. by service type) for:
+  CURRENT = the cumulative period from the start of the financial year to {end} ({L} months)
+  PRIOR   = the same {L}-month period one year earlier (the comparative column)
+Row names: we label rows in Korean. Known names (reuse EXACTLY when the meaning is the same, even if the company renamed it slightly):
+{names}
+For a segment matching none of these, make a short Korean name with the English name in parentheses, e.g. "화학(WuXi Chemistry)".
+Take numbers from the TABLE (exact figures), never rounded figures in the narrative. Convert to MILLIONS of the reporting
+currency. Never estimate or compute anything that is not printed. Rows must be the parts that add up to total revenue
+(no "of which" sub-lines, no inter-segment eliminations unless they are a printed line of the same table).
+If this document does not print a segment / business-line revenue table for exactly that {L}-month cumulative period,
+answer {{"none": "why"}}.
+
+Answer with ONLY a JSON object:
+{{"currency": "CNY", "period_end": "YYYY-MM-DD", "months": {L}, "total_current": 0, "total_prior": 0,
+  "rows": [{{"name": "...", "current": 0, "prior": 0}}]}}
+
+DOCUMENT TEXT:
+{text}"""
+
+
+def ask_back(key, name, names, url, end, L):
+    lines = H.fetch_text(url)
+    if not lines:
+        return None, "PDF 글자 없음"
+    ans = ai_seg.claude(PROMPT.format(name=name, code=key, end=end, L=L, names=json.dumps(names, ensure_ascii=False),
+                                      text=H.focus(lines)))
+    m = re.search(r"\{.*\}", ans or "", re.S)
+    if not m:
+        return None, "JSON 없음"
+    try:
+        j = json.loads(m.group(0))
+    except ValueError:
+        return None, "JSON 깨짐"
+    if j.get("none"):
+        return None, f"표 없음: {str(j['none'])[:70]}"
+    try:
+        e2 = date.fromisoformat(str(j.get("period_end"))[:10])
+    except ValueError:
+        return None, "기간 못 읽음"
+    if e2 != end or j.get("months") not in (L, str(L)):
+        return None, f"AI 기간 {e2}/{j.get('months')} ≠ {end}/{L}"
+    cur = {(r.get("name") or "").strip(): H._num(r.get("current")) for r in j.get("rows") or []}
+    pri = {(r.get("name") or "").strip(): H._num(r.get("prior")) for r in j.get("rows") or []}
+    cur.pop("", None), pri.pop("", None)
+    tc, tp = H._num(j.get("total_current")), H._num(j.get("total_prior"))
+    if len([v for v in cur.values() if v]) < 2:
+        return None, "줄이 둘 미만"
+    for vals, tot, lab in ((cur, tc, "이번"), (pri, tp, "전년")):
+        s = sum(v for v in vals.values() if v)
+        if tot and s and abs(s / tot - 1) > 0.03:
+            return None, f"{lab} 줄 합 {s:,.0f} ≠ 총매출 {tot:,.0f}"
+    big = [v for v in cur.values() if v and abs(v) >= 1000]
+    if len(big) >= 2 and all(abs(v - round(v, -2)) < 1e-6 for v in big):
+        return None, "반올림한 숫자를 읽음"
+    return {"end": end.isoformat(), "L": L, "cur": cur, "pri": pri, "tc": tc, "tp": tp,
+            "ccy": j.get("currency"), "url": url}, None
+
+
+def _agree(a, b, tol=0.005):
+    """두 번 읽은 값이 맞나 — 총합 5% 넘는 줄은 모두 tol 안, 이름도 같은 줄끼리. 큰 줄 이름이 한쪽에만 있으면 안 맞음."""
+    sa = sum(v for v in a.values() if v) or 1
+    sb = sum(v for v in b.values() if v) or 1
+    if abs(sa / sb - 1) > tol:
+        return False
+    for n in set(a) | set(b):
+        va, vb = a.get(n), b.get(n)
+        if max(abs(va or 0), abs(vb or 0)) <= 0.05 * sa:
+            continue
+        if va is None or vb is None or abs(va - vb) > tol * max(abs(va), abs(vb)):
+            return False
+    return True
+
+
+def accept(reads):
+    """읽은 것들 -> {(종료일, 누적 개월): 값}. 두 번 읽어 맞은 것(+최신은 전년 칸 이어짐)만."""
+    by_cur = {(r["end"], r["L"]): r for r in reads}
+    by_pri = {}
+    for r in reads:
+        pe = H._shift(date.fromisoformat(r["end"]), -12).isoformat()
+        by_pri[(pe, r["L"])] = r
+    ok, why = {}, {}
+    for k in sorted(by_cur):
+        r = by_cur[k]
+        nxt = by_pri.get(k)
+        if nxt:
+            if _agree(r["cur"], nxt["pri"]):
+                ok[k] = r["cur"]
+            else:
+                why[k] = "두 번 읽은 값이 다름(다시 쓴 공고일 수 있음)"
+            continue
+        pe = (H._shift(date.fromisoformat(k[0]), -12).isoformat(), k[1])
+        if pe in ok and _agree(ok[pe], r["pri"]):
+            ok[k] = r["cur"]
+        else:
+            why[k] = "다음 해 공고 없음 + 전년 칸이 이어지지 않음"
+    # 전년 칸만 있는 가장 옛 기간(2017 등)은 한 번만 읽혀 싣지 않는다
+    return ok, why
+
+
+def derive(ok, cad):
+    """누적 -> 분기(cad 3) 또는 반기(cad 6). 빼기는 같은 해 두 누적이 다 있을 때만."""
+    out = {}
+    steps = [3, 6, 9, 12] if cad == 3 else [6, 12]
+    years = sorted({k[0][:4] for k in ok})
+    for y in years:
+        prev = None
+        for L in steps:
+            e = H._shift(date(int(y), 1, 31), L - 1).isoformat()
+            cur = ok.get((e, L))
+            if cur is None:
+                prev = None
+                continue
+            if L == steps[0]:
+                v = {n: x for n, x in cur.items() if x is not None}
+            elif prev is None:
+                continue
+            else:
+                tot = sum(x for x in cur.values() if x) or 1
+                v, bad = {}, False
+                for n, x in cur.items():
+                    if x is None:
+                        continue
+                    p = prev.get(n)
+                    if p is None:
+                        if x > 0.05 * tot:
+                            bad = True            # 큰 줄이 앞 누적에 없다 — 이름이 어긋났을 수 있다. 연간을 반기로 앉히지 않는다
+                            break
+                        p = 0.0
+                    d = x - p
+                    if d < 0 and abs(d) > 0.01 * tot:
+                        bad = True
+                        break
+                    v[n] = max(d, 0.0)
+                if bad:
+                    prev = cur
+                    continue
+            out[(e, cad)] = {n: round(x, 3) for n, x in v.items()}
+            prev = cur
+    return out
+
+
+def run(keys, list_only=False):
+    store = H._read(OUT, {}) or {}
+    store.setdefault("v", 1)
+    stocks = store.setdefault("stocks", {})
+    back = store.setdefault("back", {})
+    t0, calls = time.time(), 0
+    hand = {k: (rec, names, per) for k, rec, names, per in H.hand_recs(set(keys))}
+    for key in keys:
+        code = key.split(":")[1]
+        try:
+            rows, hname = listing(code)
+        except Exception as e:
+            print(f"  {key} 공고 목록 못 받음: {e}")
+            continue
+        b = back.setdefault(key, {"names": [], "reads": {}, "tried": {}})
+        rec, hnames, per = hand.get(key, ({}, [], {}))
+        cad = H.cadence(per)[0] if per else 6
+        b["cad"] = cad
+        name = rec.get("name") or hname or key
+        names = list(dict.fromkeys(hnames + b["names"]))
+        print(f"{key} {name}: 공고 {len(rows)}건 · 칸 {cad}개월 · 손값 {len(per)}칸")
+        if list_only:
+            for e, L, t, u, d in rows:
+                print(f"   {e} {L:>2}개월 {d} {t[:80]}")
+            continue
+        for e, L, t, u, d in rows:                     # 최신부터 — 이름이 새 공고에서 옛 공고로 이어지게
+            if u in b["reads"] or b["tried"].get(u, 0) >= 2:
+                continue
+            if e.year < 2018 and L != 12:
+                continue
+            if time.time() - t0 > SECS or calls >= MAX_CALLS:
+                print("  시간·횟수 다 씀 — 다음 실행이 잇는다")
+                break
+            calls += 1
+            try:
+                got, why = ask_back(key, name, names, u, e, L)
+            except ai_seg.Limited as ex:
+                print(f"  ! 한도 — 멈춤: {str(ex)[:150]}")
+                calls = MAX_CALLS
+                break
+            except Exception as ex:
+                got, why = None, f"오류 {type(ex).__name__}: {str(ex)[:100]}"
+            print(f"   {e} {L:>2}개월 {t[:55]} → {why or '읽음 ' + ', '.join(n for n in got['cur'] if got['cur'][n])[:90]}")
+            if got:
+                b["reads"][u] = got
+                b.setdefault("ccy", got.get("ccy"))
+                for n in got["cur"]:
+                    if n not in names:
+                        names.append(n)
+            else:
+                b["tried"][u] = b["tried"].get(u, 0) + 1
+        b["names"] = [n for n in names if n not in hnames]
+        ok, why = accept(list(b["reads"].values()))
+        got = derive(ok, cad)
+        b["why"] = {f"{k[0]}/{k[1]}": w for k, w in why.items()}
+        lst = [r for r in (stocks.get(key) or {}).get("periods") or [] if not r.get("back")]
+        hp = ((rec.get("seg") or {}).get("periods") or []) if rec.get("seg") else []
+        have = {(r["end"], r["months"]) for r in lst} | {(r["end"], r.get("months")) for r in hp}
+        n_new = 0
+        for (e, m), v in sorted(got.items()):
+            if (e, m) in have or len([x for x in v.values() if x]) < 2:
+                continue
+            lst.append({"end": e, "months": m, "v": v, "src": "AI 판독(옛 공고 두 번 읽어 맞춤)", "back": 1})
+            n_new += 1
+        lst.sort(key=lambda r: r["end"])
+        st = stocks.setdefault(key, {})
+        st["periods"] = lst
+        if not rec.get("seg"):                        # 손값이 없는 회사 — build 가 이걸로 새 줄을 만든다
+            st["names"] = names
+            st["cur"] = b.get("ccy") or "CNY"
+            st["name"] = name
+        print(f"  → {key}: 누적 기간 {len(ok)}개 통과 · {n_new}칸 실음 · 못 실은 기간 {len(why)}")
+        if calls >= MAX_CALLS or time.time() - t0 > SECS:
+            break
+    if not list_only:
+        store["ts"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M")
+        OUT.write_text(json.dumps(store, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"옛 기간 채우기: {calls}번 물음 · 토큰 {ai_seg.USED}")
+    return calls >= MAX_CALLS or time.time() - t0 > SECS
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    lo = "--list" in a
+    keys = [x for x in a if ":" in x] or DEFAULT
+    more = run(keys, lo)
+    if os.environ.get("GITHUB_OUTPUT") and more:
+        open(os.environ["GITHUB_OUTPUT"], "a").write("more=1\n")
