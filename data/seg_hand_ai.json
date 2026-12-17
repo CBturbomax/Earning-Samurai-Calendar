@@ -121,28 +121,6 @@
     }
    ]
   },
-  "hk:06618": {
-   "periods": [
-    {
-     "end": "2025-06-30",
-     "months": 6,
-     "v": {
-      "의약·건강제품 판매": 29300.0,
-      "시장·광고 및 기타 서비스": 6000.0
-     },
-     "src": "AI 판독: 실적 공고 외부 고객 매출 · https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0814/2025081400898.pdf"
-    },
-    {
-     "end": "2026-06-30",
-     "months": 6,
-     "v": {
-      "의약·건강제품 판매": 33900.0,
-      "시장·광고 및 기타 서비스": 7000.0
-     },
-     "src": "AI 판독: 실적 공고 외부 고객 매출 · https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0813/2026081300236.pdf"
-    }
-   ]
-  },
   "hk:06862": {
    "periods": [
     {
@@ -314,27 +292,6 @@
   },
   "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0823/2026082300003.pdf": {
    "key": "hk:01818",
-   "at": "2026-12-17",
-   "ok": true,
-   "why": "",
-   "n": 1
-  },
-  "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0814/2025081400898.pdf": {
-   "key": "hk:06618",
-   "at": "2026-12-17",
-   "ok": true,
-   "why": "",
-   "n": 1
-  },
-  "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0305/2026030500466.pdf": {
-   "key": "hk:06618",
-   "at": "2026-12-17",
-   "ok": false,
-   "why": "공고에 그 기간 없음: The provided announcement text is truncated before any reven",
-   "n": 1
-  },
-  "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0813/2026081300236.pdf": {
-   "key": "hk:06618",
    "at": "2026-12-17",
    "ok": true,
    "why": "",
