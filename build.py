@@ -11474,7 +11474,7 @@ function segLines(names, pts, vis, opt) {
   if (opt.pct) {
     const rec = [];                                          // 최근 12칸의 값으로 가운데 띠를 잡는다(yoyMap)
     names.forEach((nm, j) => { if (vis(j)) for (let i = Math.max(0, n - 12); i < n; i++) { const v = opt.vals(i, j); if (v != null) rec.push(v); } });
-    var M = yoyMap(all, rec); lo = M.lo; hi = M.hi;
+    var M = opt.mg ? mgMap(all) : yoyMap(all, rec); lo = M.lo; hi = M.hi;
   } else if (opt.log) {
     // 로그 축(실적 비교 · 회원님 12/10): 매출 차이가 큰 회사끼리 견줘도 작은 회사 선이 바닥에 깔리지 않게
     const pos = all.filter(v => v > 0);
@@ -11702,7 +11702,7 @@ function segRender(id) {
     sg.usd ? (usdBig ? { div: 1e9, ko: 'bil USD' } : { div: 1e6, ko: 'mil USD' }) : unitFor(Math.max(...allV.filter((v, k) => true), 1), cur);
   // sg.ci: 이름마다 색 번호(때가 안 겹치는 옛·새 이름은 같은 색을 나눠 쓴다 — 실리콘투 15개 지역) · sg.marks: 기준 바뀐 자리 점선
   const colors = sg.ci ? sg.ci.map(k => SEG_COLORS[k % SEG_COLORS.length]) : null, marks = sg.marks || null;
-  const top = segLines(names, pts, vis, { vals: (i, j) => pts[i][j + 1] == null ? null : pts[i][j + 1] / U.div, fmt: sg.pctv ? pcN : fmtN, pct: !!sg.pctv, endLab: true, colors, marks,
+  const top = segLines(names, pts, vis, { vals: (i, j) => pts[i][j + 1] == null ? null : pts[i][j + 1] / U.div, fmt: sg.pctv ? pcN : fmtN, pct: !!sg.pctv, mg: !!sg.pctv, endLab: true, colors, marks,
     stack: SEGSTK && sg.ax !== '수주' && !sg.kpi });   // 수주·수주잔고는 더하면 뜻이 없다 — 선 그대로
   // 전년 같은 기간과 견준 성장률 — 분기 회사는 4칸, 반기 회사는 2칸 전. 앞 기간이 없거나 0 이하면 비운다.
   // 전년 같은 분기·반기를 **이름으로** 찾는다(3Q26 -> 3Q25). 칸 수로 세면 빈 분기가 있는 회사에서 엉뚱한 칸과 견준다.
@@ -11816,6 +11816,19 @@ function yoyMap(vals, recent) {
   if (top) ticks.push(vmax);
   if (bot) ticks.unshift(vmin);
   return { lo, hi, pos, ticks, breaks: [top ? hi : null, bot ? lo : null].filter(v => v != null) };
+}
+/* 마진 축(mgChart · 회원님 12/17 로블록스) — 성장률 축(yoyMap)처럼 위를 눌러 담으면 4Q20 31% 가 30% 보다 한참 위로 그려져 속인다.
+   그래서 0 을 끼고 고르게 — 눈금은 10%·20%·50% 중 7칸 안에 드는 것. 적자 회사의 -60% 밑만 아래 띠에 눌러 담는다(숫자는 실제 값). */
+function mgMap(vals) {
+  const vmin = Math.min(0, ...vals), mx = Math.max(0.05, ...vals), mn = Math.max(-0.6, vmin);
+  let stp = 0.05, lo = 0, hi = 0;
+  for (stp of [0.05, 0.1, 0.2, 0.5, 1]) { lo = Math.floor(mn / stp + 1e-9) * stp; hi = Math.ceil(mx / stp - 1e-9) * stp; if ((hi - lo) / stp <= 7) break; }
+  const bot = vmin < lo - 1e-9 ? 0.15 : 0, core = 1 - bot;
+  const pos = v => v < lo ? bot * (v - vmin) / (lo - vmin) : bot + core * (Math.min(v, hi) - lo) / (hi - lo);
+  const ticks = [];
+  for (let v = lo; v <= hi + 1e-9; v += stp) ticks.push(Math.round(v * 1000) / 1000);
+  if (bot) ticks.unshift(vmin);
+  return { lo, hi, pos, ticks, breaks: bot ? [lo] : [] };
 }
 function yoyRange(vals, recent) {
   const r = (recent && recent.length ? recent : vals);
