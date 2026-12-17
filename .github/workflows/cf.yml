@@ -1,0 +1,61 @@
+# 현금흐름(조정 EBITDA · FCF · FCF−SBC 마진 차트 재료) — 미국 SEC companyfacts(12/17 로블록스). 설명 docs/notes/financials.md 「현금흐름 마진」.
+# **이 워크플로가 data/cashflow.json 의 주인이다** — 다른 워크플로는 읽기만 한다.
+# 처음엔 3천여 곳이라 한 실행(20분)에 다 못 받는다 — 남으면 스스로 다음 실행을 부른다(이어달리기).
+# 그 뒤로는 실적(financials.json)에 새 분기가 들어온 회사만 다시 받는다.
+name: 현금흐름 마진
+
+on:
+  schedule:
+    - cron: '37 */2 * * *'       # 두 시간마다(정각 피함)
+  workflow_dispatch:
+    inputs:
+      only:
+        description: '몇 회사만 (예: RBLX SNAP) — 비우면 받을 것 전부'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: cf-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  cf:
+    runs-on: ubuntu-latest
+    if: github.ref_name == 'main'
+    timeout-minutes: 35              # 단계 합(25) + 저장 — 작업 제한은 단계 합보다 크게(workflows.md 11/02)
+    env:
+      SEC_UA: 'Earning Samurai Calendar (cbpark@wisdomasset.co.kr)'
+    steps:
+      - uses: actions/checkout@v4
+      - name: 최신 main 으로 맞춘다
+        run: |
+          git fetch --depth=1 origin main
+          git reset --hard FETCH_HEAD
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 💵 현금흐름 받기
+        id: cf
+        continue-on-error: true
+        timeout-minutes: 25
+        env:
+          CF_SECS: '1200'
+          ONLY: ${{ github.event.inputs.only }}
+        run: |
+          set -o pipefail
+          python scrape_cf.py $ONLY | tee cf.log
+          { echo '### 현금흐름'; echo '```'; tail -15 cf.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: 저장소에 반영
+        if: always()
+        run: |
+          rm -f cf.log
+          bash .github/scripts/save_owned.sh "현금흐름 $(date -u +%F' '%H:%M) [skip ci]" data/cashflow.json
+      - name: 남았으면 이어 받기
+        if: steps.cf.outputs.left != '' && steps.cf.outputs.left != '0' && github.event.inputs.only == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run cf.yml --ref main -R "$GITHUB_REPOSITORY" || echo "예약 실패 — 크론에 맡긴다"

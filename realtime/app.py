@@ -1062,6 +1062,32 @@ def _apply_point(ev, pts, point):
     return pts
 
 
+def cal_gap(ev):
+    """이 사건 날짜 − 캘린더에서 가장 가까운 그 회사 발표 예정일(일). 줄이 없으면 None."""
+    with H.lock:
+        r = H.row(ev["key"], ev["date"])
+    try:
+        return (date.fromisoformat(ev["date"]) - date.fromisoformat(r[0])).days if r else None
+    except (ValueError, TypeError):
+        return None
+
+
+def not_release(ev, pts, had_labels):
+    """**실적 발표가 아닌 것을 사이트에 '발표 완료'로 올리지 않는다(회원님 12/17: "앱러빈 오늘 실적발표 아니잖아").**
+    12/16 앱러빈은 6주 지난 3분기 실적을 다시 쓴 야후 기사(「AppLovin (APP) Posts Strong Q3 2026 Results…」)로,
+    스틸다이내믹스는 분기 중간 가이던스 보도자료(「Provides Fourth Quarter 2026 Earnings Guidance」)로 잡혀 12/17 칸에 ✓ 로 섰다.
+    둘 다 AI 가 읽은 숫자는 이미 발표된 3Q26 이었다 — 예전엔 텔레그램만 막고 사이트에는 그대로 실었다.
+    지금은 ① 읽은 분기(없으면 이번 분기 이름)가 이 사건 전에 이미 사이트에 있고 캘린더 예정일과 이틀 넘게 떨어졌으면(또는 줄이 없으면) 버린다
+    ② 미국은 캘린더 예정일 ±4일 밖인데 새 분기 숫자를 못 읽었으면 버린다(가이던스·인수 발표·지난 실적 기사). 사유를 돌려준다."""
+    gap = cal_gap(ev)
+    lab = (ev.get("point") or [None])[0] or ev.get("tlab") or _target_label(ev, pts)
+    if lab and lab in had_labels and (gap is None or gap >= 2 or gap < -4):
+        return f"이미 발표된 분기({lab})"
+    if ev["mkt"] == "us" and not ev.get("point") and (gap is None or abs(gap) > 4):
+        return "캘린더 예정일 밖 · 새 분기 숫자 없음"
+    return None
+
+
 def _target_label(ev, pts):
     """이번 공시가 낸 분기 이름 — 미국은 캘린더 결산기, 그 밖은 이력의 마지막 분기 다음."""
     if ev["mkt"] == "us":
@@ -1346,6 +1372,11 @@ def finish(ev, point=None):
     # **이번 분기 숫자가 없으면 텔레그램을 보내지 않는다(회원님 11/02: "확실하게 3Q 숫자까지 다 채워진 상태에서만 보내").**
     # ① 보도자료 손익 표를 AI 가 읽은 값(전년 같은 분기가 우리 SEC 값과 2% 안일 때만) ② 그래도 없으면 사이트에는 싣고
     # 텔레그램은 미뤄 PENDING 에 넣는다 — pending_loop 가 5분마다 이력(SEC·TDnet·stockanalysis)에 그 분기가 생겼는지 보고 그때 보낸다.
+    if point is None and not ev.get("replay") and not ev.get("_pend") and ev["mkt"] == "us":
+        g0 = cal_gap(ev)
+        if g0 is None or abs(g0) > 4:            # 예정일 밖인데 숫자도 없다 — 숫자 대기로 사이트에 올리지 않는다(12/17)
+            log("실적 아님으로 봄 — 사이트에 안 올림", key, "캘린더 예정일 밖 · 숫자 없음", ev.get("title", "")[:80])
+            return
     if point is None and not ev.get("replay") and ev["mkt"] in ("us", "jp", "hk"):
         lab0 = _target_label(ev, pts)
         have = next((p for p in pts if p[0] == lab0 and p[1]), None) if lab0 else None
@@ -1383,6 +1414,11 @@ def finish(ev, point=None):
             log("숫자 대기 — 이번 분기 숫자를 구할 때까지 텔레그램 보류", key)
             return
     ev.pop("hold", None)
+    if not ev.get("replay") and not ev.get("_pend"):
+        nr = not_release(ev, pts, had_labels)
+        if nr:
+            log("실적 아님으로 봄 — 사이트에 안 올림", key, nr, ev.get("title", "")[:80])
+            return
     with H.lock:
         ann = H.D.get("ann", {}).get(key)
         G = H.D.get("fcst", {}).get(key)
@@ -2842,6 +2878,8 @@ PR_NOT = re.compile(r"gears up|what to expect|preview|ahead of|to report|will re
                     r"\bbeat|\bmiss|analyst|transcript|\bstock\b|\bshares\b|investors|watch|\bvs\.?\b|key metrics|"
                     r"wall street|\bwhy\b|\bhow\b|\?|conference call|webcast|to announce|will announce|date|schedule|"
                     r"exchange offer|tender offer|expiration|\bnotes\b|dividend|redemption|pricing|consent solicitation|trial|study|phase", re.I)
+PR_GUIDE = re.compile(r"\b(guidance|outlook|preliminary|pre-announce|business update|mid-quarter)\b", re.I)
+PR_RESULT = re.compile(r"\b(results|reports?|reported|posts?)\b", re.I)
 _PR_STOP = re.compile(r"\b(the|inc|incorporated|corp|corporation|co|company|companies|holdings?|group|ltd|limited|plc|n\.?v|s\.?a|"
                       r"class [a-c]|common stock|ordinary shares|ads|american depositary shares?)\b\.?", re.I)
 
@@ -2910,6 +2948,8 @@ def pr_watch():
                     done_note = bool(YAHOO_DONE.search(title)) and bool(hit) and not PR_PREVIEW.search(title)
                     if not done_note and (not PR_TITLE.search(title) or PR_NOT.search(title)):
                         continue                                 # 예고·분석 기사(「Gears Up to Report Q3 Earnings: What to Expect」)는 발표가 아니다
+                    if PR_GUIDE.search(title) and not PR_RESULT.search(title):
+                        continue                                 # 가이던스·전망만 낸 보도자료(12/16 스틸다이내믹스 「Provides Fourth Quarter … Earnings Guidance」)는 실적이 아니다
                     if len(hit) != 1:                            # 못 찾거나 둘 이상이면 안 보낸다(엉뚱한 회사보다 8-K 를 기다리는 게 낫다)
                         continue
                     try:
