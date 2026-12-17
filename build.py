@@ -2925,6 +2925,21 @@ def eu_seg_hand(sub="eu_seg", prefix="eu:"):
                 lab = r.get("label") or (label_of(r["end"]) if r["months"] == 3 else h_label(r["end"]))
                 byk[r["months"]][lab] = [(None if v.get(n) is None or v[n] < 0 else round(v[n] * 1e6)) for n in names]
             rows = byk[3] if len(byk[3]) >= 2 else byk[6]   # 분기 숫자가 없는 축(인디텍스 브랜드 · ASML 지역)은 반기로
+            # 분기 그림인데 그보다 옛 해는 반기만 있으면(우시앱텍 2018~21) — 반기 긴 그림을 따로 붙인다(분기 두 개 합 = 반기).
+            hlong = None
+            if ax == "seg" and rows is byk[3] and byk[6]:
+                hh = dict(byk[6])
+                qs = {lab: vals for lab, vals in byk[3].items()}
+                for lab in list(qs):
+                    q, yy = int(lab[0]), lab[2:]
+                    if q in (2, 4):
+                        a_, b_ = qs.get(f"{q - 1}Q{yy}"), qs[lab]
+                        hl = f"{q // 2}H{yy}"
+                        if a_ and hl not in hh:
+                            hh[hl] = [(None if x is None or y is None else x + y) for x, y in zip(a_, b_)]
+                first_q = min((_lab_key(l) for l in byk[3]), default=None)
+                if first_q and sum(1 for l in byk[6] if _lab_key(l) < first_q) >= 2:
+                    hlong = hh
             keep = [j for j in range(len(names)) if any(x[j] is not None for x in rows.values())]
             if len(keep) < 2:
                 continue
@@ -2937,6 +2952,22 @@ def eu_seg_hand(sub="eu_seg", prefix="eu:"):
                     one[ax]["one"] = 1
                 if g.get("marks"):       # 공시 기준 바뀐 자리 점선(진스크립트 1H24 레전드 연결 제외, 12/17) — 둘로 안 나누고 한 그림에
                     one[ax]["marks"] = g["marks"]
+                if hlong:
+                    kp = [j for j in range(len(names)) if any(x[j] is not None for x in hlong.values())]
+                    hp = [[lab] + [hlong[lab][j] for j in kp] for lab in sorted(hlong, key=lambda l: (int(l[2:]), int(l[0])))]
+                    hp = [x for x in hp if any(y is not None for y in x[1:])]
+                    hn = [names[j] for j in kp]
+                    mk = []
+                    for jj, nm in enumerate(hn):          # 3%+ 줄이 처음 생기거나 사라진 반기에 점선
+                        idx = [i for i, r in enumerate(hp) if r[jj + 1]]
+                        sh = max(((r[jj + 1] or 0) / (sum(x for x in r[1:] if x and x > 0) or 1)) for r in hp)
+                        if not idx or sh < 0.03:
+                            continue
+                        for i in (idx[0], idx[-1] + 1):
+                            if 0 < i < len(hp) and hp[i][0] not in {m_[0] for m_ in mk}:
+                                mk.append([hp[i][0], "사업부 기준 바뀜"])
+                    if len(hp) >= 4:
+                        one[ax]["h"] = {"names": hn, "pts": hp, "marks": mk or [[hp[0][0], ""]]}
         if one:
             out[rec.get("key") or prefix + rec.get("code", p.stem)] = one
     if out:
@@ -7228,6 +7259,8 @@ def build():
                 seg[k_]["one"] = 1
             if v_["seg"].get("marks"):
                 seg[k_]["marks"] = v_["seg"]["marks"]
+            if v_["seg"].get("h"):                   # 반기 긴 그림(분기 그림보다 옛 해 — 우시앱텍 1H18~, 12/17)
+                seg[k_]["h"] = v_["seg"]["h"]
     # 수집기가 틀리게 잡은 칸을 IR 원문 숫자로 갈아끼운다(data/seg_hand_cells.json — 리크루트 4Q24, 12/9)
     for k_, v_ in (_read_stocks("seg_hand_cells.json").get("stocks") or {}).items():
         g_ = seg.get(k_)
@@ -11008,6 +11041,9 @@ function finBlock(m, code) {
   }
   // 사업부별은 매출·성장률 아래에 붙인다. 큰 그림을 먼저 보고 쪼개 보는 순서다.
   if (sg) html += segChart(sg, f.cur || 'USD');
+  // 분기 사업부보다 옛 해를 반기로 길게(우시앱텍 1H18~ — 옛 분기 보고서엔 사업부 표가 없다, 12/17)
+  if (sg && D.seg[key] && D.seg[key].h) { const sh = usdSeg(Object.assign({}, D.seg[key].h), cur0);
+    if (sh) html += segChart(Object.assign(sh, { ax: '반기 사업부', marks: (sh.marks || []).filter(m => m[1]) }), f.cur || 'USD'); }
   const sn = D.segNone && D.segNone[key];
   if (!sg && sn && sn.s) html += '<p class="finnote">이 회사는 <b>사업부를 나누지 않습니다</b> — 결산단신에 「単一セグメント」' +
     '(단일 사업부라 세그먼트 정보 생략)로 적혀 있어 사업부별 매출이 공시되지 않습니다.</p>';
