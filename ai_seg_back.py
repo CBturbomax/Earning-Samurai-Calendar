@@ -186,6 +186,19 @@ def _agree(a, b, tol=0.005):
     return True
 
 
+def _agree_basis(a, b, tol=0.005):
+    """회사가 옛 숫자를 다시 쓴 경우(우시앱텍 2025: 매각 사업을 '중단 사업'으로 뺌) — 두 번 읽은 값의 이름이 다르다.
+    그럴 땐 **두 쪽에 다 있는 줄만** 견준다: 그 줄들이 양쪽 합의 절반 이상이고, 줄마다 tol 안이면 같은 표를 맞게 읽은 것.
+    (각 읽기의 줄 합 = 그 공고 총매출 3% 안은 ask_back 이 이미 봤다.)"""
+    com = [n for n in set(a) & set(b) if a.get(n) and b.get(n)]
+    sa = sum(v for v in a.values() if v) or 1
+    sb = sum(v for v in b.values() if v) or 1
+    if sum(a[n] for n in com) < 0.5 * sa or sum(b[n] for n in com) < 0.5 * sb:
+        return False
+    return all(abs(a[n] - b[n]) <= tol * max(abs(a[n]), abs(b[n])) for n in com
+               if max(a[n], b[n]) > 0.02 * sa)
+
+
 def accept(reads):
     """읽은 것들 -> {(종료일, 누적 개월): 값}. 두 번 읽어 맞은 것(+최신은 전년 칸 이어짐)만."""
     by_cur = {(r["end"], r["L"]): r for r in reads}
@@ -198,13 +211,13 @@ def accept(reads):
         r = by_cur[k]
         nxt = by_pri.get(k)
         if nxt:
-            if _agree(r["cur"], nxt["pri"]):
+            if _agree(r["cur"], nxt["pri"]) or _agree_basis(r["cur"], nxt["pri"]):
                 ok[k] = r["cur"]
             else:
                 why[k] = "두 번 읽은 값이 다름(다시 쓴 공고일 수 있음)"
             continue
         pe = (H._shift(date.fromisoformat(k[0]), -12).isoformat(), k[1])
-        if pe in ok and _agree(ok[pe], r["pri"]):
+        if pe in ok and (_agree(ok[pe], r["pri"]) or _agree_basis(ok[pe], r["pri"])):
             ok[k] = r["cur"]
         else:
             why[k] = "다음 해 공고 없음 + 전년 칸이 이어지지 않음"
@@ -252,6 +265,30 @@ def derive(ok, cad):
             out[(e, cad)] = {n: round(x, 3) for n, x in v.items()}
             prev = cur
     return out
+
+
+def same_basis(got, per, cad):
+    """뒤 기간과 같은 기준으로 이어지는 옛 기간만 남긴다(12/17 우시바이오: 손값은 'CRDMO/상품', 옛 공고는 '임상 단계별'이라
+    이름이 하나도 안 겹친다 — 섞으면 그림이 엉킨다). 최신부터 거꾸로 가며, 큰 줄(5%+) 값의 절반 이상이 바로 뒤 기간의 이름과
+    겹쳐야 잇는다. 한 번 끊기면 그 앞은 버린다."""
+    allp = {}
+    for (e, m), v in per.items():
+        if m == cad:
+            allp[e] = (v, "hand")
+    for (e, m), v in got.items():
+        allp.setdefault(e, (v, "ai"))
+    keep, nxt = {}, None
+    for e in sorted(allp, reverse=True):
+        v, src = allp[e]
+        if nxt is not None:
+            tot = sum(x for x in v.values() if x) or 1
+            big = {n: x for n, x in v.items() if x and x > 0.05 * tot}
+            if sum(x for n, x in big.items() if n in nxt) < 0.5 * sum(big.values()):
+                break
+        if src == "ai":
+            keep[(e, cad)] = v
+        nxt = {n for n, x in v.items() if x}
+    return keep
 
 
 def run(keys, list_only=False):
@@ -313,6 +350,8 @@ def run(keys, list_only=False):
         b["why"] = {f"{k[0]}/{k[1]}": w for k, w in why.items()}
         lst = [r for r in (stocks.get(key) or {}).get("periods") or [] if not r.get("back")]
         hp = ((rec.get("seg") or {}).get("periods") or []) if rec.get("seg") else []
+        hper = {(r["end"], r.get("months")): r.get("v") or {} for r in hp + lst}     # 손값 + 앞으로 이은 AI(옛 기간 것은 빼고)
+        got = same_basis(got, hper, cad)
         have = {(r["end"], r["months"]) for r in lst} | {(r["end"], r.get("months")) for r in hp}
         n_new = 0
         for (e, m), v in sorted(got.items()):
