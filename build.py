@@ -11026,7 +11026,7 @@ function finBlock(m, code) {
   // 나아졌나"를 볼 수 없어서 애초에 보려던 그림이 아니다. 분기(또는 홍콩 반기)만 낸다.
   const pts = (f.points || []).filter(() => f.freq === 'Q' || f.freq === 'H');
   // 아래 사업부·지역·수주 그림이 실적 차트와 **같은 분기 칸**을 쓰게 축을 넘겨준다(회원님 11/02: "다 똑같은 형태").
-  let rg = null;
+  let rg = null, rgOpen = [false, false];
   FINRG_UI = null;
   if (pts.length >= 2) {
     // 기간은 엑셀처럼 끌어서 고른다(회원님 12/10) — 실적 비교 칸과 같은 막대. 아래 사업부·지역 그림도 같은 칸을 따른다.
@@ -11039,13 +11039,16 @@ function finBlock(m, code) {
       if (FINRG.w) { b = hi; a = Math.max(lo, hi - FINRG.w); }
       if (b - a < 1) a = Math.max(lo, b - 1);
       rg = [a, b];
+      rgOpen = [a <= lo, b >= hi];
       // 위 기간 막대는 그리지 않는다(회원님 12/12 "미니멀하게") — 차트 밑 분기 글씨 줄을 긁어서 고른다(axHit)
       FINRG_UI = [lo, hi, a, b];
     }
   }
   SEG_AXIS = pts.length >= 2 ? pts.map(p => p[0]).filter(labFrom18).slice(-36)
     .filter(l => !rg || (cmpQi(l) != null && cmpQi(l) >= rg[0] && cmpQi(l) <= rg[1])) : null;
-  SEG_RG = rg;
+  // 기간을 안 좁혔으면(양 끝) 사업부 그림을 실적 첫 분기에서 자르지 않는다 — 사업부가 실적보다 옛 해까지 있으면 다 보이게
+  // (12/17 타이거메드: 실적은 1Q19 부터, 사업부는 1H18 부터)
+  SEG_RG = rg ? [rgOpen[0] ? -1e9 : rg[0], rgOpen[1] ? 1e9 : rg[1]] : null;
   html += tools;
   if (pts.length >= 2) html += finChart(f, rg) + mgChart(f0);
   // 반기에만 이익을 내는 유럽 회사 — 위는 분기 매출, 아래에 반기 매출·영업이익률을 따로(회원님 12/9 '분기 매출 + 반기 이익')
