@@ -1361,6 +1361,41 @@ FIN = load_fin()
 FIN_DROP = {}
 
 
+def _fin_from_seg_ai():
+    """AI 가 옛 공고로 이은 사업부(seg_hand_ai.json)가 있는데 실적 차트에 그 분기·반기 총매출이 없으면, 사업부 합(= 공고 총매출,
+    3% 안으로 검산한 것)으로 칸을 새로 넣는다. 있는 칸은 안 건드린다 — 사업부 그림의 기간 축이 실적 차트를 따라가서, 총매출이
+    없으면 옛 사업부가 안 보였다(12/17 우시앱텍: 야후가 1Q25 부터라 2022~24 사업부가 잘렸다). 통화가 같을 때만."""
+    n = 0
+    for key, st in _SEG_HAND_AI.items():
+        fp = FIN_PK.get(key)
+        if not fp or fp.get("freq") not in ("Q", "H"):
+            continue
+        hf = HERE / "data" / "seg_hand" / (key.replace(":", "_") + ".json")
+        try:
+            hrec = json.loads(hf.read_text(encoding="utf-8")) if hf.exists() else {}
+        except ValueError:
+            hrec = {}
+        cur = hrec.get("cur") or st.get("cur")
+        if (cur or "").upper() != (fp.get("cur") or "").upper():
+            continue
+        m = 3 if fp["freq"] == "Q" else 6
+        from scrape_fin_intl import label_of as _lo
+        have = {p[0] for p in fp["points"]}
+        add = []
+        for r in ((hrec.get("seg") or {}).get("periods") or []) + (st.get("periods") or []):
+            if r.get("months") != m:
+                continue
+            lab = _lo(r["end"]) if m == 3 else h_label(r["end"])
+            tot = sum(x for x in (r.get("v") or {}).values() if x and x > 0)
+            if lab not in have and tot > 0:
+                add.append([lab, round(tot * 1e6), None])
+                have.add(lab)
+        if add:
+            fp["points"] = sorted(fp["points"] + add, key=lambda p: _lab_key(p[0]))
+            n += len(add)
+    print(f"  사업부 합으로 채운 총매출 칸(AI 옛 공고): {n:,}칸")
+
+
 def _fin_cells():
     try:
         cells = json.loads((HERE / "data" / "fin_cells.json").read_text(encoding="utf-8"))["stocks"]
@@ -2775,16 +2810,24 @@ def eu_seg_hand(sub="eu_seg", prefix="eu:"):
                     ps = sorted(rec["seg"]["periods"], key=lambda r: r["end"])
                     cad_ = ps[-1].get("months")
                     ps = [r for r in ps if r.get("months") == cad_]
-                    mk, prev = list(rec["seg"].get("marks") or []), None
+                    mk = list(rec["seg"].get("marks") or [])
+                    shr = {}
                     for r in ps:
                         v = r.get("v") or {}
                         t = sum(x for x in v.values() if x) or 1
-                        big = {n for n, x in v.items() if x and x > 0.03 * t}
-                        if prev is not None and big != prev:
-                            lab = _lo(r["end"]) if cad_ == 3 else h_label(r["end"])
-                            if lab not in {m[0] for m in mk}:
-                                mk.append([lab, "사업부 기준 바뀜"])
-                        prev = big
+                        for n_, x in v.items():
+                            shr[n_] = max(shr.get(n_, 0), (x or 0) / t)
+                    labs = [(_lo(r["end"]) if cad_ == 3 else h_label(r["end"])) for r in ps]
+                    for n_, sh in shr.items():                 # 3%+ 줄이 처음 생기거나 사라진 자리만(들쭉날쭉한 자잘한 줄은 무시)
+                        if sh < 0.03:
+                            continue
+                        idx = [i for i, r in enumerate(ps) if (r.get("v") or {}).get(n_)]
+                        if not idx:
+                            continue
+                        for i in (idx[0], idx[-1] + 1):
+                            if 0 < i < len(ps) and labs[i] not in {m_[0] for m_ in mk}:
+                                mk.append([labs[i], "사업부 기준 바뀜"])
+                    mk.sort(key=lambda m_: labs.index(m_[0]) if m_[0] in labs else 0)
                     if mk:
                         rec["seg"]["marks"] = mk
         one = {}
@@ -7000,6 +7043,7 @@ def build():
               if (rec.get("points") or rec.get("eps")) and s in on_screen}
     print(f"  반을 갈라 만든 가짜 분기 → 반기로: {FAKE_Q[0]}곳")
     _fin_cells()
+    _fin_from_seg_ai()
     attach_nq()
     names_of = {}
     for p in packed + nodate:
