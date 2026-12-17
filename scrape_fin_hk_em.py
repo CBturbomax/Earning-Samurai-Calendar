@@ -33,7 +33,11 @@ NEAR_DAYS = 4                            # 홍콩 캘린더에 최근 발표가 
 API = ("https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_HKF10_FN_INCOME_PC"
        "&columns=REPORT_DATE,START_DATE,STD_ITEM_NAME,AMOUNT&pageNumber=1&pageSize=500&sortTypes=-1"
        "&sortColumns=REPORT_DATE&source=F10&client=PC&filter=")
-ITEMS = ("营业额", "营运收入", "经营溢利", "股东应占溢利")
+ITEMS = ("营业额", "营运收入", "经营溢利", "股东应占溢利",
+         # 본업 영업이익 = 毛利 − 销售及分销费用 − 行政开支 − 研发费用(build.py). 经营溢利 는 회사가 적은 '경영이익'이라
+         # 투자 처분익·공정가치 평가익(其他收益)이 들어 있다 — 우시앱텍 4Q25 이익률이 70% 로 찍혔다(회원님 12/17 "OPM 맞아?").
+         "毛利", "销售及分销费用", "行政开支", "研发费用")
+VER = 2                                  # 항목을 늘리면 올린다 — 옛 판으로 받은 종목은 다시 받는다
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"}
 
 
@@ -136,7 +140,7 @@ def main():
 
     def stale(c):
         rec = st.get("hk:" + c)
-        if not rec or not rec.get("ts") or "cum" not in rec:
+        if not rec or not rec.get("ts") or "cum" not in rec or rec.get("v", 1) < VER:
             return True
         age = (now - datetime.fromisoformat(rec["ts"])).total_seconds() / 86400
         near = last.get(c) and (date.fromisoformat(today) - date.fromisoformat(last[c])).days <= NEAR_DAYS
@@ -161,7 +165,7 @@ def main():
             stt, en = (r.get("START_DATE") or "")[:10], (r.get("REPORT_DATE") or "")[:10]
             if stt and en and r.get("AMOUNT") is not None:
                 cum.setdefault(stt + "/" + en, {})[r["STD_ITEM_NAME"]] = float(r["AMOUNT"])
-        st["hk:" + c] = {"freq": freq, "src": "em", "points": pts, "cum": cum, "ts": now.isoformat(timespec="minutes")}
+        st["hk:" + c] = {"freq": freq, "src": "em", "points": pts, "cum": cum, "ts": now.isoformat(timespec="minutes"), "v": VER}
         got += 1
         if only:
             print(c, freq, len(pts), pts[:2], pts[-2:])

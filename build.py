@@ -1098,8 +1098,13 @@ def hk_long_fin(out):
             r = rate(cur, st, en, how)
             n, _ = mlist(st, en)
             if r and v.get(item) is not None:
+                # opc: 본업 영업이익(毛利 − 판매비 − 관리비 − 연구개발비). 经营溢利 에는 투자 처분익·공정가치 평가익이 섞인다
+                # (우시앱텍 4Q25 70% · 2Q18 46% — 회원님 12/17 "OPM 맞아?"). 아래에서 stockanalysis 영업이익과 더 잘 맞는 쪽을 쓴다.
+                opc = (v["毛利"] - v["行政开支"] - (v.get("销售及分销费用") or 0) - (v.get("研发费用") or 0)) * r \
+                    if v.get("毛利") is not None and v.get("行政开支") is not None else None
                 c[(st, en)] = (n, {"rev": v[item] * r,
                                    "opi": v["经营溢利"] * r if v.get("经营溢利") is not None else None,
+                                   "opc": opc,
                                    "ni": v["股东应占溢利"] * r if v.get("股东应占溢利") is not None else None})
         q = any(n in (3, 9) for n, _ in c.values())
         step = 3 if q else 6
@@ -1117,7 +1122,7 @@ def hk_long_fin(out):
                 pts.append(dict(v, end=en, mid=(e - timedelta(days=45 if q else 90)).isoformat()))
         return ("Q" if q else "H"), sorted(pts, key=lambda p: p["end"])
 
-    used = skip = 0
+    used = skip = core = 0
     for key, rec in em.items():
         sa = out.get(key)
         if not sa or not sa.get("points") or not rec.get("cum"):
@@ -1146,8 +1151,15 @@ def hk_long_fin(out):
             skip += 1
             continue
         _, pts, pairs = best
-        opi_ok = [abs(p["opi"] / q["opi"] - 1) <= 0.05 for p, q in pairs if p.get("opi") and q.get("opi")]
-        opi_same = bool(opi_ok) and sum(opi_ok) / len(opi_ok) >= 0.8
+        def agree(k):
+            ok = [abs(p[k] / q["opi"] - 1) <= 0.05 for p, q in pairs if p.get(k) and q.get("opi")]
+            return bool(ok) and sum(ok) / len(ok) >= 0.8
+        # 본업 영업이익(opc)이 stockanalysis 와 맞고 모든 기간에 있으면 그것으로 — 经营溢利 보다 먼저(12/17)
+        if all(p.get("opc") is not None for p in pts if p.get("opi") is not None) and agree("opc"):
+            pts = [dict(p, opi=p["opc"]) for p in pts]
+            core += 1
+        pts = [{k: x for k, x in p.items() if k != "opc"} for p in pts]
+        opi_same = agree("opi")
         # stockanalysis 에 없는 기간은 **앞·가운데·뒤 어디든** 채운다(CATL 3Q25 처럼 가운데가 빈 회사, 11/01).
         add = [dict(p, label=q_label(p["end"])) for p in pts if not near(p["end"])]
         if not add:
@@ -1163,7 +1175,7 @@ def hk_long_fin(out):
                     base[i] = dict(q, opi=ep[e]["opi"])
         out[key] = dict(sa, points=sorted(add + base, key=lambda p: p.get("end", "")), src="em")
         used += 1
-    print(f"  홍콩 긴 이력(동방재부): {used:,}종목 앞 기간을 채움 · 값이 안 맞아 뺀 {skip:,}종목")
+    print(f"  홍콩 긴 이력(동방재부): {used:,}종목 앞 기간을 채움 · 값이 안 맞아 뺀 {skip:,}종목 · 본업 영업이익 {core:,}종목")
 
 
 def jp_old_fin():
