@@ -1123,6 +1123,7 @@ def hk_long_fin(out):
         return ("Q" if q else "H"), sorted(pts, key=lambda p: p["end"])
 
     used = skip = core = 0
+    rst = []
     for key, rec in em.items():
         sa = out.get(key)
         if not sa or not sa.get("points") or not rec.get("cum"):
@@ -1147,10 +1148,20 @@ def hk_long_fin(out):
                 sc = (sum(x <= 0.02 for x in errs) / len(errs), -errs[len(errs) // 2])
                 if not best or sc > best[0]:
                     best = (sc, pts, pairs)
+        # 회사가 매각 사업을 빼고 최근 분기를 다시 써서(우시앱텍 2025 — 동방재부는 다시 쓴 값, 야후는 처음 값) 맞는 칸이 80% 밑이면:
+        # 가장 최근 두 칸이 0.5% 안에서 맞고 안 맞는 칸이 모두 동방재부 쪽이 85~100%(뺀 만큼 작다)일 때만 받아들인다.
+        # 이때 안 맞는 칸은 짝에서 뺀다(영업이익 비교도 맞는 칸으로만).
+        if best and best[0][0] < 0.8:
+            _, pts_, pairs_ = best
+            pr = sorted(pairs_, key=lambda t: t[0]["end"])
+            ok_ = lambda t: abs(t[0]["rev"] / t[1]["rev"] - 1) <= 0.02
+            if len(pr) >= 3 and all(abs(p["rev"] / q["rev"] - 1) <= 0.005 for p, q in pr[-2:]) and \
+                    all(0.85 <= p["rev"] / q["rev"] < 1 for p, q in pr if not ok_((p, q))):
+                best = ((1.0, 0), pts_, [t for t in pr if ok_(t)], True)
         if not best or best[0][0] < 0.8:
             skip += 1
             continue
-        _, pts, pairs = best
+        pts, pairs, restated = best[1], best[2], len(best) > 3
         def agree(k):
             ok = [abs(p[k] / q["opi"] - 1) <= 0.05 for p, q in pairs if p.get(k) and q.get("opi")]
             return bool(ok) and sum(ok) / len(ok) >= 0.8
@@ -1165,6 +1176,14 @@ def hk_long_fin(out):
         if not add:
             continue
         base = list(sa["points"])
+        if restated:
+            rst.append(key)
+            # 다시 쓴 기준으로 한 줄을 맞춘다 — 야후의 처음 값(매각 사업 포함)을 동방재부의 다시 쓴 값으로 바꾼다(전년비가 안 부풀게).
+            ep = {p["end"]: p for p in pts}
+            for i, q in enumerate(base):
+                e = q.get("end") and min(ep, key=lambda x: abs((date.fromisoformat(x) - date.fromisoformat(q["end"])).days))
+                if e and abs((date.fromisoformat(e) - date.fromisoformat(q["end"])).days) <= 10:
+                    base[i] = dict(q, rev=ep[e]["rev"], opi=ep[e].get("opi"), ni=ep[e].get("ni"))
         if not opi_same:
             # 영업이익 정의가 다르면(텐센트·BYD — stockanalysis opinc ≠ 经营溢利) 한 줄 안에서 섞지 않는다:
             # 동방재부에 있는 기간은 전부 동방재부 영업이익으로. 동방재부에 아직 없는 최근 기간만 원래 값.
@@ -1175,7 +1194,7 @@ def hk_long_fin(out):
                     base[i] = dict(q, opi=ep[e]["opi"])
         out[key] = dict(sa, points=sorted(add + base, key=lambda p: p.get("end", "")), src="em")
         used += 1
-    print(f"  홍콩 긴 이력(동방재부): {used:,}종목 앞 기간을 채움 · 값이 안 맞아 뺀 {skip:,}종목 · 본업 영업이익 {core:,}종목")
+    print(f"  홍콩 긴 이력(동방재부): {used:,}종목 앞 기간을 채움 · 값이 안 맞아 뺀 {skip:,}종목 · 본업 영업이익 {core:,}종목 · 다시 쓴 기준으로 맞춤 {len(rst):,}종목 {' '.join(rst[:12])}")
 
 
 def jp_old_fin():
