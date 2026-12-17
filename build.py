@@ -7508,6 +7508,12 @@ def build():
     mkt_css = "\n".join(
         f'.m-{m} {{ --mk:{MARKETS[m]["accent"]}; }}' for m in MARKET_ORDER)
 
+    # k(천) 단위 금지 검사(회원님 12/17 트위스트 바이오) — 화면 코드에 천 단위 눈금이나 'k USD' 가 다시 들어오면 빌드를 멈춘다.
+    # 단위는 화면(JS)이 고르므로 눈금 표(SCALES·STEP_SM)에서 1e3 을 막으면 어떤 회사·어떤 앞날의 자료도 k 로 안 나온다.
+    _kbad = re.findall(r"\[1e3,\s*'[kK]'\]|\bk (?:USD|HKD|JPY|EUR|GBP|CAD|AUD|CHF|CNY|TWD|SGD)\b", TEMPLATE)
+    if _kbad:
+        raise SystemExit(f"build.py: k(천) 단위가 화면 코드에 있다 — mil 아래 눈금은 쓰지 않는다: {_kbad[:5]}")
+
     html = TEMPLATE.replace("__ICON__", logo_uri()) \
                    .replace("__FLAGCSS__", flag_css()) \
                    .replace("__HEAD__", head) \
@@ -10322,7 +10328,7 @@ const CUR = {
    모르는 통화는 달러식으로 끊고 통화 이름만 원문 그대로 적는다 — 지어내지 않는다. */
 const CUR_BIG = { JPY: 1, KRW: 1, CNY: 1, TWD: 1, INR: 1, IDR: 1 };
 const STEP_BIG = [[1e12, '조'], [1e8, '억'], [1e4, '만']];
-const STEP_SM = [[1e9, 'B'], [1e6, 'M'], [1e3, 'K']];
+const STEP_SM = [[1e9, 'B'], [1e6, 'M']];   // K(천)는 안 쓴다(회원님 12/17) — 100만 아래는 0.45M 처럼
 function curOf(code) {
   const c = code || 'USD';
   return { ko: CUR[c] || c, steps: CUR_BIG[c] ? STEP_BIG : STEP_SM };
@@ -10794,9 +10800,9 @@ function finBlock(m, code) {
 function briefMoney(v, cur) {
   const U = curOf(cur);
   const a = Math.abs(v);
-  const hit = U.steps.find(([n]) => a >= n);
+  const hit = U.steps.find(([n]) => a >= n) || (U.steps === STEP_SM && a >= 1e3 ? [1e6, 'M'] : null);
   const num = hit ? (a / hit[0] >= 100 ? Math.round(v / hit[0]).toLocaleString()
-                                       : (v / hit[0]).toFixed(1)) + hit[1]
+                                       : (v / hit[0]).toFixed(a / hit[0] >= 1 ? 1 : 2)) + hit[1]
                   : fmtN(v);
   return num + ' ' + U.ko;
 }
@@ -11565,7 +11571,9 @@ document.addEventListener('click', e => {
    대신 눈금 하나를 골라 제목에 '(단위: bil JPY)' 로 한 번만 적는다.
    눈금은 제일 큰 값이 세 자리 이상 되는 것 중 가장 큰 것으로 고른다 —
    도요타는 bil JPY(13,525), 산리오는 mil JPY(55,500) 가 된다. */
-const SCALES = [[1e12, 'tril'], [1e9, 'bil'], [1e6, 'mil'], [1e3, 'k'], [1, '']];
+/* **k(천) 단위는 어떤 경우에도 쓰지 않는다 — 제일 작은 눈금은 mil**(회원님 12/17 트위스트 바이오: "어떤 경우에도 k usd 로는 하지마라 mil USD로 해라").
+   작은 회사는 21.6 · 9.2 처럼 작은 수가 되지만 fmtN 이 두 자리부터 소수점을 뗀다. 주당 값(USD/주)은 unitFor 를 안 탄다. */
+const SCALES = [[1e12, 'tril'], [1e9, 'bil'], [1e6, 'mil']];
 function unitFor(max, cur) {
   if (cur === 'KRW') return { div: 1e8, ko: '억 원' };   // 회원님 12/9: 한국 실적은 억 원으로(국내 관행)
   const hit = SCALES.find(([n]) => max / n >= 100) || SCALES[SCALES.length - 1];
