@@ -346,6 +346,46 @@ def _same(a, b):
     return _agree(a, b) or _agree_basis(a, b) or _restated(a, b)
 
 
+def _norm(n):
+    return re.sub(r"[\s·・]", "", ko_name(n))
+
+
+def canon(reads):
+    """같은 부문이 읽을 때마다 조금 다른 이름(실험실서비스(Laboratory services) / 실험실 서비스)으로 온다 — 하나로 묶는다.
+    ① 띄어쓰기·영어 괄호를 뗀 이름이 같으면 같은 줄. ② 같은 기간을 두 번 읽었는데 이름만 다르고 값이 0.5% 안으로 딱 맞는
+    줄이 한 쌍뿐이면 같은 줄(CMC 서비스 = CMC(저분자 CDMO)서비스). 새 공고 쪽 이름으로 통일한다."""
+    rs = sorted(reads, key=lambda r: r["end"], reverse=True)
+    alias = {}
+
+    def name(n):
+        k = _norm(n)
+        return alias.setdefault(k, n)
+
+    for r in rs:
+        for part in ("cur", "pri"):
+            r[part] = {name(n): v for n, v in r[part].items()}
+    by_pri = {}
+    for r in rs:
+        if r.get("multi"):
+            continue
+        by_pri[(H._shift(date.fromisoformat(r["end"]), -12).isoformat(), r["L"])] = r
+    for r in rs:                                     # 새 공고(전년 칸)의 이름 ← 옛 공고(이번 칸)의 이름
+        nxt = by_pri.get((r["end"], r["L"]))
+        if not nxt:
+            continue
+        a, b = r["cur"], nxt["pri"]
+        oa = [n for n in a if n not in b and a[n]]
+        ob = [n for n in b if n not in a and b[n]]
+        for n in oa:
+            hit = [m for m in ob if abs(a[n] - b[m]) <= 0.005 * max(abs(a[n]), abs(b[m]))]
+            if len(hit) == 1:
+                alias[_norm(n)] = hit[0]
+    for r in rs:                                     # 붙인 별칭으로 다시
+        for part in ("cur", "pri"):
+            r[part] = {alias.get(_norm(n), n): v for n, v in r[part].items()}
+    return rs
+
+
 def accept(reads):
     """읽은 것들 -> {(종료일, 누적 개월): 값}. 아래 둘 중 하나면 싣는다.
     ① 그 기간을 두 번 읽은 값(그 해 공고 이번 칸 · 다음 해 공고 전년 칸)이 맞음
@@ -370,6 +410,16 @@ def accept(reads):
             ok[k] = r["cur"]
         else:
             why[k] = "두 번 읽은 값이 다름" if nxt else "다음 해 공고 없음 + 전년 칸이 이어지지 않음"
+    # ③ 전년 칸이 없는 본토 표(이번 칸만 — 칸을 헷갈릴 일이 없다)는 줄 합이 그 서류 총매출과 2% 안이면 싣는다
+    #    (본토 반기·연간 '主营业务' 표는 전년 칸이 없어 ①·②로 못 잇던 것 — 타이거메드 1H18·1H19 · 파마론 2018, 12/17)
+    for k in sorted(by_cur):
+        r = by_cur[k]
+        if k in ok or r.get("multi") or any(v for v in r["pri"].values()):
+            continue
+        sm = sum(v for v in r["cur"].values() if v)
+        if r.get("tc") and sm and abs(sm / r["tc"] - 1) <= 0.02:
+            ok[k] = r["cur"]
+            why.pop(k, None)
     # 투자설명서: 그 서류의 한 기간이라도 정기 공고(다른 서류)와 맞았으면 그 서류를 믿고 나머지 기간도 싣는다(합=총매출 3% 안은 이미 봤다)
     trusted = {r["url"] for r in reads if r.get("multi") and (r["end"], r["L"]) in ok and by_cur.get((r["end"], r["L"])) is r}
     for r in reads:
@@ -579,7 +629,7 @@ def run(keys, list_only=False):
             else:
                 b["tried"][u] = b["tried"].get(u, 0) + 1
         b["names"] = [n for n in names if n not in hnames]
-        ok, why = accept(list(b["reads"].values()))
+        ok, why = accept(canon([json.loads(json.dumps(r)) for r in b["reads"].values()]))
         got = derive(ok, cad, getattr(accept, "alt", {}))
         if cad == 3:
             # 분기 회사라도 옛 해는 분기 사업부가 없다(우시앱텍 2018~21: 분기 보고서에 사업부 표 없음) — 반기로도 만들어 둔다.
