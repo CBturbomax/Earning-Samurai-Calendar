@@ -203,7 +203,8 @@ def fetch_text(url):
 
 def focus(lines, limit=60000):
     """부문 표가 있을 만한 곳만 — 프롬프트를 짧게(한도를 아낀다)."""
-    hit = re.compile(r"segment|external customer|revenue by|disaggregat|分部|外部客戶|operating\s+segments", re.I)
+    hit = re.compile(r"segment|external customer|revenue by|disaggregat|分部|外部客戶|外部客户|operating\s+segments|"
+                     r"主营业务|主營業務|分产品|分行业|分業務|分业务|营业收入构成|收入构成", re.I)
     keep = set()
     for i, ln in enumerate(lines):
         if hit.search(ln):
