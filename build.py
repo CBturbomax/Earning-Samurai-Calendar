@@ -2768,6 +2768,25 @@ def eu_seg_hand(sub="eu_seg", prefix="eu:"):
                         for n in r.get("v") or {}:
                             if n not in rec["seg"]["names"]:
                                 rec["seg"]["names"].append(n)
+                # AI 가 옛 공고로 이은 회사는 사업부 기준이 바뀐 자리에 점선(3%+ 줄 이름이 바뀐 첫 기간 · 한 그림으로 — 안 그러면 화면이 새 기준만 남기고 옛 기간을
+                # 잘라 버린다, 12/17 우시앱텍 2022~24 · 파마론 1H26). 큰 줄(5%+) 이름이 바뀐 첫 기간에 단다.
+                if any(r.get("back") for r in more):
+                    from scrape_fin_intl import label_of as _lo
+                    ps = sorted(rec["seg"]["periods"], key=lambda r: r["end"])
+                    cad_ = ps[-1].get("months")
+                    ps = [r for r in ps if r.get("months") == cad_]
+                    mk, prev = list(rec["seg"].get("marks") or []), None
+                    for r in ps:
+                        v = r.get("v") or {}
+                        t = sum(x for x in v.values() if x) or 1
+                        big = {n for n, x in v.items() if x and x > 0.03 * t}
+                        if prev is not None and big != prev:
+                            lab = _lo(r["end"]) if cad_ == 3 else h_label(r["end"])
+                            if lab not in {m[0] for m in mk}:
+                                mk.append([lab, "사업부 기준 바뀜"])
+                        prev = big
+                    if mk:
+                        rec["seg"]["marks"] = mk
         one = {}
         for ax in ("seg", "geo"):
             g = rec.get(ax) or {}
