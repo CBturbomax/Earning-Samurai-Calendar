@@ -2764,6 +2764,8 @@ def eu_seg_hand(sub="eu_seg", prefix="eu:"):
                 one[ax] = {"names": [names[j] for j in keep], "pts": pts}
                 if g.get("one_basis"):   # 전 분기가 한 표·한 기준(애니컬러 12/14) — 화면이 '기준 바뀜'으로 자르지 않게
                     one[ax]["one"] = 1
+                if g.get("marks"):       # 공시 기준 바뀐 자리 점선(진스크립트 1H24 레전드 연결 제외, 12/17) — 둘로 안 나누고 한 그림에
+                    one[ax]["marks"] = g["marks"]
         if one:
             out[rec.get("key") or prefix + rec.get("code", p.stem)] = one
     if out:
@@ -6986,6 +6988,8 @@ def build():
             seg[k_] = {"names": v_["seg"]["names"], "pts": v_["seg"]["pts"]}
             if v_["seg"].get("one"):
                 seg[k_]["one"] = 1
+            if v_["seg"].get("marks"):
+                seg[k_]["marks"] = v_["seg"]["marks"]
     # 수집기가 틀리게 잡은 칸을 IR 원문 숫자로 갈아끼운다(data/seg_hand_cells.json — 리크루트 4Q24, 12/9)
     for k_, v_ in (_read_stocks("seg_hand_cells.json").get("stocks") or {}).items():
         g_ = seg.get(k_)
