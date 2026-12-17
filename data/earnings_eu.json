@@ -1,6 +1,6 @@
 {
  "source": "stockanalysis.com 개요 페이지의 다음 발표일 (scrape_eu.py)",
- "ts": "2026-12-16T23:34",
+ "ts": "2026-12-17T07:21",
  "companies": {
   "OR": {
    "name": "로레알",
@@ -183,6 +183,41 @@
    "sector": "전력기기·전선",
    "cur": "EUR",
    "cap": 188272901659.0
+  },
+  "LONN": {
+   "name": "론자",
+   "en": "Lonza",
+   "sector": "바이오",
+   "cur": "CHF",
+   "cap": 49086524141.0
+  },
+  "SRT3": {
+   "name": "사토리우스",
+   "en": "Sartorius",
+   "sector": "바이오",
+   "cur": "EUR",
+   "cap": 18077739908.0
+  },
+  "BANB": {
+   "name": "바켐",
+   "en": "Bachem",
+   "sector": "바이오",
+   "cur": "CHF",
+   "cap": 4788381006.0
+  },
+  "MRK": {
+   "name": "머크 KGaA",
+   "en": "Merck KGaA",
+   "sector": "바이오",
+   "cur": "EUR",
+   "cap": 65217000000.0
+  },
+  "ROG": {
+   "name": "로슈",
+   "en": "Roche",
+   "sector": "바이오",
+   "cur": "",
+   "cap": null
   }
  },
  "rows": [
@@ -191,6 +226,14 @@
    "code": "MC",
    "name": "LVMH",
    "sector": "명품·의류",
+   "upcoming": true,
+   "est": false
+  },
+  {
+   "date": "2027-01-26",
+   "code": "LONN",
+   "name": "Lonza",
+   "sector": "바이오",
    "upcoming": true,
    "est": false
   },
@@ -315,6 +358,14 @@
    "est": false
   },
   {
+   "date": "2027-02-23",
+   "code": "SRT3",
+   "name": "Sartorius",
+   "sector": "바이오",
+   "upcoming": true,
+   "est": false
+  },
+  {
    "date": "2027-02-24",
    "code": "ITP",
    "name": "Interparfums",
@@ -367,6 +418,22 @@
    "code": "ADS",
    "name": "adidas",
    "sector": "명품·의류",
+   "upcoming": true,
+   "est": false
+  },
+  {
+   "date": "2027-03-04",
+   "code": "BANB",
+   "name": "Bachem",
+   "sector": "바이오",
+   "upcoming": true,
+   "est": false
+  },
+  {
+   "date": "2027-03-04",
+   "code": "MRK",
+   "name": "Merck KGaA",
+   "sector": "바이오",
    "upcoming": true,
    "est": false
   },
