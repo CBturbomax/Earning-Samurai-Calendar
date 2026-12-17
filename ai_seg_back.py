@@ -34,7 +34,7 @@ MAX_CALLS = int(os.environ.get("SEGBACK_MAX", "60"))
 FROM = os.environ.get("SEGBACK_FROM", "20170601")       # 1H18 을 두 번 읽으려면 2018 공고부터면 되지만, 2017 연간의 전년 칸도 쓴다
 # 바이오 밸류체인 홍콩 종목(12/17) — 우시 삼형제·크리스탈파이·CRO 동료들
 DEFAULT = ["hk:02359", "hk:02269", "hk:02268", "hk:02228", "hk:03759", "hk:03347", "hk:06821", "hk:06127"]
-NOT_RES = re.compile(r"poll|general\s+meeting|presentation|convening|holding of|estimated|voluntary|profit\s+warning|"
+NOT_RES = re.compile(r"poll|general\s+meeting|presentation|convening|holding of|estimat|voluntary|profit\s+warning|"
                      r"positive\s+profit|clarification|supplement|delay|postpone|date of board|board meeting|"
                      r"inside information|environmental|esg|sustainab|dividend only", re.I)
 WANT = re.compile(r"results|quarterly report|interim report|annual report", re.I)
@@ -284,6 +284,8 @@ def run(keys, list_only=False):
                 continue
             if e.year < 2018 and L != 12:
                 continue
+            if cad == 6 and L in (3, 9):
+                continue                               # 반기 회사 — 분기 보고서는 안 읽는다(한도 아끼기)
             if time.time() - t0 > SECS or calls >= MAX_CALLS:
                 print("  시간·횟수 다 씀 — 다음 실행이 잇는다")
                 break
