@@ -2899,7 +2899,8 @@ def eu_seg_hand(sub="eu_seg", prefix="eu:"):
                                 rec["seg"]["names"].append(n)
                 # AI 가 옛 공고로 이은 회사는 사업부 기준이 바뀐 자리에 점선(3%+ 줄 이름이 바뀐 첫 기간 · 한 그림으로 — 안 그러면 화면이 새 기준만 남기고 옛 기간을
                 # 잘라 버린다, 12/17 우시앱텍 2022~24 · 파마론 1H26). 큰 줄(5%+) 이름이 바뀐 첫 기간에 단다.
-                if any(r.get("back") for r in more):
+                # 손값에 점선을 사건 이름으로 다 적어 둔 회사(marks_fixed — 우시앱텍 12/17)는 저절로 긋는 '사업부 기준 바뀜'을 더하지 않는다
+                if any(r.get("back") for r in more) and not rec["seg"].get("marks_fixed"):
                     from scrape_fin_intl import label_of as _lo
                     ps = sorted(rec["seg"]["periods"], key=lambda r: r["end"])
                     cad_ = ps[-1].get("months")
@@ -2964,6 +2965,8 @@ def eu_seg_hand(sub="eu_seg", prefix="eu:"):
                     one[ax]["one"] = 1
                 if g.get("marks"):       # 공시 기준 바뀐 자리 점선(진스크립트 1H24 레전드 연결 제외, 12/17) — 둘로 안 나누고 한 그림에
                     one[ax]["marks"] = g["marks"]
+                if g.get("yoyo"):        # 회사가 같은 기준으로 다시 낸 전년비 {이름: {분기: 비율|null}} — 기준이 바뀐 해(우시앱텍 테스트 2025, 12/17)
+                    one[ax]["yoyo"] = g["yoyo"]
                 if hlong:
                     kp = [j for j in range(len(names)) if any(x[j] is not None for x in hlong.values())]
                     hp = [[lab] + [hlong[lab][j] for j in kp] for lab in sorted(hlong, key=lambda l: (int(l[2:]), int(l[0])))]
@@ -2979,8 +2982,12 @@ def eu_seg_hand(sub="eu_seg", prefix="eu:"):
                             hl_ = [r[0] for r in hp]
                             if 0 < i < len(hp) and not any(abs(i - hl_.index(m_[0])) <= 1 for m_ in mk if m_[0] in hl_):
                                 mk.append([hp[i][0], "사업부 기준 바뀜"])   # 바로 옆 칸 점선은 하나만(글자 겹침)
+                    if g.get("hmarks"):  # 반기 그림 점선을 사건 이름으로 손으로(우시앱텍 12/17)
+                        mk = [m_ for m_ in g["hmarks"] if m_[0] in [r[0] for r in hp]]
                     if len(hp) >= 4:
                         one[ax]["h"] = {"names": hn, "pts": hp, "marks": mk or [[hp[0][0], ""]]}
+                        if g.get("yoyo"):
+                            one[ax]["h"]["yoyo"] = g["yoyo"]
         if one:
             out[rec.get("key") or prefix + rec.get("code", p.stem)] = one
     if out:
@@ -7272,6 +7279,8 @@ def build():
                 seg[k_]["one"] = 1
             if v_["seg"].get("marks"):
                 seg[k_]["marks"] = v_["seg"]["marks"]
+            if v_["seg"].get("yoyo"):
+                seg[k_]["yoyo"] = v_["seg"]["yoyo"]
             if v_["seg"].get("h"):                   # 반기 긴 그림(분기 그림보다 옛 해 — 우시앱텍 1H18~, 12/17)
                 seg[k_]["h"] = v_["seg"]["h"]
     # 수집기가 틀리게 잡은 칸을 IR 원문 숫자로 갈아끼운다(data/seg_hand_cells.json — 리크루트 4Q24, 12/9)
@@ -11568,7 +11577,7 @@ function segLines(names, pts, vis, opt) {
   // **분기 줄은 위 실적 그림과 딱 맞춘다**(회원님 12/11): 그림 칸을 좁혔더니 3Q26 이 위 그림과 어긋났다. 그래서 그림 칸(W·L·R)은
   // finChart 와 똑같이 두고, 이름표 자리(EX)만 오른쪽에 덧붙인다. SVG 를 그만큼 넓게 그려 배율을 위 그림과 같게(CSS --k).
   // 이름표가 그 자리를 넘으면 글씨를 조금 줄이고, 그래도 길면 두 줄로(아래 fit).
-  const W = opt.W || Math.max(820, n * 28), L = opt.endLab ? 62 : 58, R = opt.endLab ? 56 : 52, T = opt.pct ? 36 : 46, H = opt.H || 420;   // opt.W: 실적 비교의 작은 그림(폭 고정)
+  const W = opt.W || Math.max(820, n * 28), L = opt.endLab ? 62 : 58, R = opt.endLab ? 56 : 52, T = opt.pct ? 36 : (opt.marks && opt.marks.length > 1 ? 64 : 46), H = opt.H || 420;   // 점선 이름이 둘 넘으면 두 줄 자리   // opt.W: 실적 비교의 작은 그림(폭 고정)
   // 이름표 자리 — 상세창 칸(950px)이 그림(900px)보다 50px 넓은 만큼만. 더 넓히면 칸에 막혀 배율이 어긋난다(플래닛랩스 8px).
   const EX = opt.endLab ? Math.floor(W * 0.055) : 0;
   const step = (W - L - R) / n, rot = step < 40, B = rot ? 58 : 44, BASE = H - B;
@@ -11766,12 +11775,24 @@ function segLines(names, pts, vis, opt) {
     }).join('');
   }
   // 기준 바뀐 자리(opt.marks: [[분기, 이름]]) — 그 분기 왼쪽 칸막이에 점선, 위에 사건 이름(회원님 12/14 — 날짜 + 사건 이름)
+  // 이름은 점선 오른쪽에 — 다음 점선·그림 끝에 걸리면 왼쪽에, 그래도 겹치면 한 줄 위에(우시앱텍 4Q24·1Q25 이 붙어 있다, 12/17).
+  const mxs = (opt.marks || []).map(([lab]) => pts.findIndex(r => r[0] === lab)).filter(i => i > 0).map(i => cx(i) - step / 2);
+  const mbox = [];
   (opt.marks || []).forEach(([lab, nm]) => {
     const i = pts.findIndex(r => r[0] === lab);
     if (i <= 0) return;
-    const x = (cx(i) - step / 2).toFixed(1);
-    body += '<line x1="' + x + '" y1="' + (T - 18) + '" x2="' + x + '" y2="' + BASE + '" style="stroke:rgba(255,255,255,.55);stroke-width:1.5;stroke-dasharray:5 4;pointer-events:none"/>' +
-      (opt.pct ? '' : '<text x="' + (+x + 6) + '" y="' + (T - 22) + '" style="font-size:' + AX + 'px;font-weight:700;fill:#cfd8e3;paint-order:stroke;stroke:#0b0f14;stroke-width:4px">' + esc(nm) + '</text>');
+    const xn = cx(i) - step / 2, x = xn.toFixed(1);
+    body += '<line x1="' + x + '" y1="' + (T - 18) + '" x2="' + x + '" y2="' + BASE + '" style="stroke:rgba(255,255,255,.55);stroke-width:1.5;stroke-dasharray:5 4;pointer-events:none"/>';
+    if (opt.pct || !nm) return;
+    const tw = [...nm].reduce((a, ch) => a + (ch.charCodeAt(0) > 0x2e80 ? AX : AX * 0.6), 0);
+    const tries = [];
+    [T - 22, T - 40].forEach(yy => { if (yy > AX) tries.push([xn + 6, yy, 'start'], [xn - 6 - tw, yy, 'end']); });
+    const ok = ([a, yy]) => a >= 4 && a + tw <= W - R && !mxs.some(m => m > a - 2 && m < a + tw + 2) &&
+      !mbox.some(b => b[1] === yy && a < b[0] + b[2] + 10 && b[0] < a + tw + 10);
+    const t = tries.find(ok) || tries[0];
+    mbox.push([t[0], t[1], tw]);
+    body += '<text x="' + (t[2] === 'end' ? xn - 6 : xn + 6).toFixed(1) + '" y="' + t[1] + '" text-anchor="' + t[2] +
+      '" style="font-size:' + AX + 'px;font-weight:700;fill:#cfd8e3;paint-order:stroke;stroke:#0b0f14;stroke-width:4px">' + esc(nm) + '</text>';
   });
   let ticks = opt.pct ? M.ticks : (lo < 0 ? [lo, 0, hi] : [0, hi / 2, hi]);
   if (opt.log && !opt.pct) {                               // 1·2·5 눈금 — 너무 많으면 10배 눈금만
@@ -11808,8 +11829,31 @@ function segRender(id) {
     sg.usd ? (usdBig ? { div: 1e9, ko: 'bil USD' } : { div: 1e6, ko: 'mil USD' }) : unitFor(Math.max(...allV.filter((v, k) => true), 1), cur);
   // sg.ci: 이름마다 색 번호(때가 안 겹치는 옛·새 이름은 같은 색을 나눠 쓴다 — 실리콘투 15개 지역) · sg.marks: 기준 바뀐 자리 점선
   const colors = sg.ci ? sg.ci.map(k => SEG_COLORS[k % SEG_COLORS.length]) : null, marks = sg.marks || null;
-  const top = segLines(names, pts, vis, { vals: (i, j) => pts[i][j + 1] == null ? null : pts[i][j + 1] / U.div, fmt: sg.pctv ? pcN : fmtN, pct: !!sg.pctv, mg: !!sg.pctv, endLab: true, colors, marks,
-    stack: SEGSTK && sg.ax !== '수주' && !sg.kpi });   // 수주·수주잔고는 더하면 뜻이 없다 — 선 그대로
+  // 큰 부문 하나가 축을 다 먹어 작은 부문 셋 넘게가 바닥에 깔리면(우시앱텍: 화학 14,000 · 나머지 1,500 밑 — 숫자가 뭉개졌다, 회원님 12/17)
+  // 위 그림엔 작은 부문 숫자를 숨기고(선·점은 그대로, 마우스 올리면 숫자), 바로 밑에 작은 부문만 제 축으로 한 번 더 그려 숫자를 다 적는다.
+  const stk = SEGSTK && sg.ax !== '수주' && !sg.kpi;
+  let small = null;
+  if (!stk && !sg.pctv && !sg.kpi) {
+    const vj = names.map((_, j) => j).filter(vis), mxj = j => Math.max(...pts.map(r => r[j + 1] || 0));
+    const big = Math.max(0, ...vj.map(mxj)), sm = vj.filter(j => mxj(j) < big * 0.25);
+    if (sm.length >= 3 && sm.length < vj.length) small = new Set(sm);
+  }
+  const vTop = (i, j) => pts[i][j + 1] == null ? null : pts[i][j + 1] / U.div;
+  const top = segLines(names, pts, vis, { vals: vTop, fmt: sg.pctv ? pcN : fmtN, pct: !!sg.pctv, mg: !!sg.pctv, endLab: true, colors, marks,
+    label: small ? new Set(names.map((_, j) => j).filter(j => !small.has(j))) : null,
+    stack: stk });   // 수주·수주잔고는 더하면 뜻이 없다 — 선 그대로
+  // 작은 그림 안에서도 또 한 줄이 축을 먹으면(우시앱텍: 테스트 1,700 · 세포치료·기타 300 밑) 한 번 더 나눈다 — 숫자를 다 보이게.
+  let zoom = '', rest = small, gone = names.map((_, j) => j).filter(j => vis(j) && !(small && small.has(j)));
+  const nmOf = js => js.map(j => names[j].replace(/\s*\(.*\)\s*$/, '')).join('·');
+  while (rest) {
+    const rj = [...rest], mxj = j => Math.max(...pts.map(r => r[j + 1] || 0)), big2 = Math.max(0, ...rj.map(mxj));
+    const sm2 = rj.filter(j => mxj(j) < big2 * 0.25), nxt = (sm2.length >= 2 && sm2.length < rj.length) ? new Set(sm2) : null;
+    zoom += '<div class="finhead sub">' + esc((sg.ax || '사업부') + '별 매출 — ' + (gone.length > 3 ? '작은 ' + (sg.ax === '지역' ? '지역' : '부문') + '만' : nmOf(gone) + ' 뺀 나머지')) + '</div>' +
+      segLines(names, pts, j => vis(j) && rest.has(j), { vals: vTop, fmt: fmtN, endLab: true, colors, marks, H: 400,
+        label: nxt ? new Set(rj.filter(j => !nxt.has(j))) : null });
+    if (nxt) gone = gone.concat(rj.filter(j => !nxt.has(j)));
+    rest = nxt;
+  }
   // 전년 같은 기간과 견준 성장률 — 분기 회사는 4칸, 반기 회사는 2칸 전. 앞 기간이 없거나 0 이하면 비운다.
   // 전년 같은 분기·반기를 **이름으로** 찾는다(3Q26 -> 3Q25). 칸 수로 세면 빈 분기가 있는 회사에서 엉뚱한 칸과 견준다.
   // 그림은 1Q18 부터지만 2017년 값(sg.pts 전체)으로 1Q18 의 YoY 도 낸다.
@@ -11817,7 +11861,10 @@ function segRender(id) {
   const byLab = {};
   (sg.names === names ? (sg.pts || []) : []).concat(pts).forEach(r => { byLab[r[0]] = r; });
   const prevLab = l => { const m = /^(\d)([QH])(\d\d)$/.exec(l); return m ? m[1] + m[2] + String(+m[3] - 1).padStart(2, '0') : null; };
-  const yoy = (i, j) => { const a = pts[i][j + 1], pr = byLab[prevLab(pts[i][0])], b = pr ? pr[j + 1] : null;
+  // sg.yoyo: 기준을 바꿔 다시 쓴 해는 회사가 같은 기준으로 낸 전년비를 그대로(없으면 null — 다른 기준끼리 나누지 않는다, 우시앱텍 테스트 2025)
+  const yoy = (i, j) => { const o = sg.yoyo && !sg.usd && sg.yoyo[names[j]];
+    if (o && pts[i][0] in o) return o[pts[i][0]];
+    const a = pts[i][j + 1], pr = byLab[prevLab(pts[i][0])], b = pr ? pr[j + 1] : null;
     return (a != null && b != null && b > 0) ? a / b - 1 : null; };
   const pcS = pcN;
   // **부문이 넷을 넘으면 성장률 숫자는 매출을 끄는 핵심 셋만**(회원님 11/04: "숫자가 너무 많아 지저분하면 키팩터 2~3개만").
@@ -11850,7 +11897,7 @@ function segRender(id) {
   return '<div class="finhead sub">' + ttl + (tag ? ' <span class="now">' + esc(tag) + '</span>' : '') +
     '<span class="dim">(단위: ' + esc(U.ko) + (sg.unitNote ? ' · ' + esc(sg.unitNote) : '') +
     (sg.cov ? ' · 총매출의 ' + sg.cov + '%' + (sg.cov > 105 ? ' — 부문끼리 주고받은 것 포함' : '') : '') + ')</span></div>' +
-    top + leg(off, '') +
+    top + leg(off, '') + zoom +
     (bot ? '<div class="finhead sub">' + ttlY + '</div>' + bot : '') +
     (bot ? leg(offY, 'y').slice(0, -6) : '<div class="finlegend">') +
     (SEG_UVSET && pts.some(r => SEG_UVSET.has(r[0])) ? '<span class="src" style="font-size:15px"><span style="color:#f0a030">? 붙은 분기는 검산 안 된 값(원문과 총매출이 안 맞음)</span></span>' : '') + '</div>';
