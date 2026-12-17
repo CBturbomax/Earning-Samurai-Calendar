@@ -191,16 +191,40 @@ def _agree_basis(a, b, tol=0.005):
     그럴 땐 **두 쪽에 다 있는 줄만** 견준다: 그 줄들이 양쪽 합의 절반 이상이고, 줄마다 tol 안이면 같은 표를 맞게 읽은 것.
     (각 읽기의 줄 합 = 그 공고 총매출 3% 안은 ask_back 이 이미 봤다.)"""
     com = [n for n in set(a) & set(b) if a.get(n) and b.get(n)]
+    same = [n for n in com if abs(a[n] - b[n]) <= tol * max(abs(a[n]), abs(b[n]))]
     sa = sum(v for v in a.values() if v) or 1
     sb = sum(v for v in b.values() if v) or 1
-    if sum(a[n] for n in com) < 0.5 * sa or sum(b[n] for n in com) < 0.5 * sb:
+    # 맞는 줄이 양쪽 합의 절반 이상이면 같은 표·같은 칸을 읽은 것(다시 쓴 줄 — 우시앱텍 테스트 사업부의 임상 매각분 — 은 다를 수 있다)
+    cov_a, cov_b = sum(a[n] for n in same), sum(b[n] for n in same)
+    # 줄을 합치거나 쪼갠 개편(아심켐 2025: 상업화+임상 CDMO → 소분자 CDMO)은 '한쪽에만 있는 줄들의 합'끼리 맞으면 같은 돈
+    oa = sum(v for n, v in a.items() if v and n not in b)
+    ob = sum(v for n, v in b.items() if v and n not in a)
+    if oa and ob and abs(oa - ob) <= tol * max(oa, ob) and any(a[n] > 0.05 * sa for n in same):
+        cov_a, cov_b = cov_a + oa, cov_b + ob
+    if cov_a >= 0.5 * sa and cov_b >= 0.5 * sb:
+        return True
+    # 큰 줄(5%+) 둘 이상이 0.5% 안으로 딱 맞으면 같은 표를 맞게 읽은 것(파마론 2023: 실험실·바이오 줄만 다시 씀)
+    return len([n for n in same if a[n] > 0.05 * sa]) >= 2
+
+
+def _restated(a, b, tol=0.005):
+    """회사가 그 기간 숫자를 다시 썼을 때 — 총합이 0.5% 안이고 큰 줄(5%+) 하나 이상이 딱 맞으면 같은 기간·같은 칸을 읽은 것."""
+    sa = sum(v for v in a.values() if v) or 1
+    sb = sum(v for v in b.values() if v) or 1
+    if abs(sa / sb - 1) > tol:
         return False
-    return all(abs(a[n] - b[n]) <= tol * max(abs(a[n]), abs(b[n])) for n in com
-               if max(a[n], b[n]) > 0.02 * sa)
+    return any(a.get(n) and b.get(n) and a[n] > 0.05 * sa and abs(a[n] - b[n]) <= tol * max(a[n], b[n]) for n in set(a) & set(b))
+
+
+def _same(a, b):
+    return _agree(a, b) or _agree_basis(a, b) or _restated(a, b)
 
 
 def accept(reads):
-    """읽은 것들 -> {(종료일, 누적 개월): 값}. 두 번 읽어 맞은 것(+최신은 전년 칸 이어짐)만."""
+    """읽은 것들 -> {(종료일, 누적 개월): 값}. 아래 둘 중 하나면 싣는다.
+    ① 그 기간을 두 번 읽은 값(그 해 공고 이번 칸 · 다음 해 공고 전년 칸)이 맞음
+    ② 그 공고의 전년 칸이 이미 실린 1년 전 값과 맞음 — 같은 표·같은 칸 방향을 맞게 읽었다는 뜻(최신 기간, 다시 쓴 해)
+    '맞음' = 줄마다 0.5% 안 · 다시 쓴 해는 맞는 줄이 절반 이상 / 큰 줄 둘 이상 딱 맞음 / 총합 같고 큰 줄 하나 딱 맞음."""
     by_cur = {(r["end"], r["L"]): r for r in reads}
     by_pri = {}
     for r in reads:
@@ -210,18 +234,25 @@ def accept(reads):
     for k in sorted(by_cur):
         r = by_cur[k]
         nxt = by_pri.get(k)
-        if nxt:
-            if _agree(r["cur"], nxt["pri"]) or _agree_basis(r["cur"], nxt["pri"]):
-                ok[k] = r["cur"]
-            else:
-                why[k] = "두 번 읽은 값이 다름(다시 쓴 공고일 수 있음)"
-            continue
         pe = (H._shift(date.fromisoformat(k[0]), -12).isoformat(), k[1])
-        if pe in ok and (_agree(ok[pe], r["pri"]) or _agree_basis(ok[pe], r["pri"])):
+        if (nxt and _same(r["cur"], nxt["pri"])) or (pe in ok and _same(ok[pe], r["pri"])):
             ok[k] = r["cur"]
         else:
-            why[k] = "다음 해 공고 없음 + 전년 칸이 이어지지 않음"
-    # 전년 칸만 있는 가장 옛 기간(2017 등)은 한 번만 읽혀 싣지 않는다
+            why[k] = "두 번 읽은 값이 다름" if nxt else "다음 해 공고 없음 + 전년 칸이 이어지지 않음"
+    # 기준이 바뀐 해: 새 기준 첫해 공고의 전년 칸은 회사가 '새 기준으로 다시 쓴' 1년 전 숫자다(아심켐 2025: 상업화·임상 CDMO
+    # → 소분자 CDMO). 옛 기준 값과 총합이 같고 큰 줄 하나가 딱 맞으면(_restated) 그 1년 전 칸을 새 기준 값으로 바꿔 끼운다 —
+    # 그래야 새 기준 줄이 한 해 더 길어진다. 바꾸는 건 새 기준 이름이 옛 값에 거의 없을 때만.
+    for k in sorted(ok, reverse=True):
+        r = by_cur.get(k)
+        if not r:
+            continue
+        pe = (H._shift(date.fromisoformat(k[0]), -12).isoformat(), k[1])
+        old, new = ok.get(pe), r["pri"]
+        if not old or set(old) == set(new):
+            continue
+        tot = sum(v for v in new.values() if v) or 1
+        if sum(v for n, v in new.items() if v and n in old) < 0.5 * tot and _restated(old, new):
+            ok[pe] = {n: v for n, v in new.items() if v is not None}
     return ok, why
 
 
