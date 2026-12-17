@@ -1,0 +1,358 @@
+{
+ "v": 1,
+ "note": "손값 홍콩 회사(data/seg_hand/hk_*.json)의 새 기간을 AI 가 실적 공고에서 우리 이름으로 읽은 것 — ai_seg_hand.py. 전년 같은 기간 값이 손값과 맞고 줄 합/총매출 비가 전년과 같을 때만. build.py 가 손값 뒤에 잇는다(손값이 이긴다).",
+ "stocks": {
+  "hk:00066": {
+   "periods": [
+    {
+     "end": "2026-06-30",
+     "months": 6,
+     "v": {
+      "홍콩 여객 사업": 11850.0,
+      "홍콩 역사 상업활동": 2615.0,
+      "홍콩 부동산 임대·관리": 2593.0,
+      "중국 본토·해외 철도, 부동산 임대·관리": 8845.0,
+      "기타 전체 사업": 328.0,
+      "중국 본토 부동산 개발": 0.0
+     },
+     "src": "AI 판독: 실적 공고 외부 고객 매출 · https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0813/2026081300228.pdf"
+    }
+   ]
+  },
+  "hk:00291": {
+   "periods": [
+    {
+     "end": "2025-06-30",
+     "months": 6,
+     "v": {
+      "맥주": 23161.0,
+      "백주": 781.0
+     },
+     "src": "AI 판독: 실적 공고 외부 고객 매출 · https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0819/2025081900143.pdf"
+    },
+    {
+     "end": "2025-12-31",
+     "months": 6,
+     "v": {
+      "맥주": 13328.0,
+      "백주": 715.0
+     },
+     "src": "AI 판독: 실적 공고 외부 고객 매출 (연간 − 상반기) · https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0323/2026032300265.pdf"
+    },
+    {
+     "end": "2026-06-30",
+     "months": 6,
+     "v": {
+      "맥주": 23670.0,
+      "백주": 570.0
+     },
+     "src": "AI 판독: 실적 공고 외부 고객 매출 · https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0819/2026081900245.pdf"
+    }
+   ]
+  },
+  "hk:00392": {
+   "periods": [
+    {
+     "end": "2025-06-30",
+     "months": 6,
+     "v": {
+      "배관 가스 사업": 32563.91,
+      "맥주 사업": 7393.556,
+      "고형폐기물 처리 사업": 4530.233,
+      "기업 및 기타 사업": 41.171
+     },
+     "src": "AI 판독: 실적 공고 외부 고객 매출 · https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0828/2025082800479.pdf"
+    },
+    {
+     "end": "2025-12-31",
+     "months": 6,
+     "v": {
+      "배관 가스 사업": 31958.533,
+      "맥주 사업": 5779.688,
+      "고형폐기물 처리 사업": 4925.03,
+      "기업 및 기타 사업": 35.674
+     },
+     "src": "AI 판독: 실적 공고 외부 고객 매출 (연간 − 상반기) · https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0326/2026032600576.pdf"
+    },
+    {
+     "end": "2026-06-30",
+     "months": 6,
+     "v": {
+      "배관 가스 사업": 32274.417,
+      "맥주 사업": 7717.535,
+      "고형폐기물 처리 사업": 4979.784,
+      "기업 및 기타 사업": 32.822
+     },
+     "src": "AI 판독: 실적 공고 외부 고객 매출 · https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0827/2026082700230.pdf"
+    }
+   ]
+  },
+  "hk:01818": {
+   "periods": [
+    {
+     "end": "2025-06-30",
+     "months": 6,
+     "v": {
+      "금 사업": 6163.75,
+      "구리 사업": 223.616,
+      "기타": 585.475
+     },
+     "src": "AI 판독: 실적 공고 외부 고객 매출 · https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0824/2025082400045.pdf"
+    },
+    {
+     "end": "2025-12-31",
+     "months": 6,
+     "v": {
+      "금 사업": 9608.751,
+      "구리 사업": 350.056,
+      "기타": 1123.903
+     },
+     "src": "AI 판독: 실적 공고 외부 고객 매출 (연간 − 상반기) · https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0322/2026032200059.pdf"
+    },
+    {
+     "end": "2026-06-30",
+     "months": 6,
+     "v": {
+      "금 사업": 7810.201,
+      "구리 사업": 189.099,
+      "기타": 1022.399
+     },
+     "src": "AI 판독: 실적 공고 외부 고객 매출 · https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0823/2026082300003.pdf"
+    }
+   ]
+  },
+  "hk:06862": {
+   "periods": [
+    {
+     "end": "2026-06-30",
+     "months": 6,
+     "v": {
+      "레스토랑 사업": 19108.056,
+      "배달 사업": 2051.445,
+      "조미료 제품 및 식자재 판매": 902.201,
+      "가맹 사업": 254.278,
+      "기타": 20.926
+     },
+     "src": "AI 판독: 실적 공고 외부 고객 매출 · https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0825/2026082501119.pdf"
+    }
+   ]
+  },
+  "hk:06990": {
+   "periods": [
+    {
+     "end": "2025-06-30",
+     "months": 6,
+     "v": {
+      "라이선스 및 협력계약 수익": 628.015,
+      "연구개발 서비스 수익": 12.674,
+      "의약품 판매 수익": 309.756
+     },
+     "src": "AI 판독: 실적 공고 외부 고객 매출 · https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0818/2025081800695.pdf"
+    },
+    {
+     "end": "2025-12-31",
+     "months": 6,
+     "v": {
+      "라이선스 및 협력계약 수익": 870.029,
+      "연구개발 서비스 수익": 4.501,
+      "의약품 판매 수익": 232.945
+     },
+     "src": "AI 판독: 실적 공고 외부 고객 매출 (연간 − 상반기) · https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0323/2026032300872.pdf"
+    },
+    {
+     "end": "2026-06-30",
+     "months": 6,
+     "v": {
+      "라이선스 및 협력계약 수익": 314.518,
+      "연구개발 서비스 수익": 6.781,
+      "의약품 판매 수익": 657.041
+     },
+     "src": "AI 판독: 실적 공고 외부 고객 매출 · https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0817/2026081701363.pdf"
+    }
+   ]
+  },
+  "hk:09633": {
+   "periods": [
+    {
+     "end": "2025-06-30",
+     "months": 6,
+     "v": {
+      "즉석 차음료": 10088.816,
+      "물 제품": 9442.66,
+      "기능성 음료": 2897.818,
+      "과즙 음료": 2563.885,
+      "기타제품": 629.022
+     },
+     "src": "AI 판독: 실적 공고 외부 고객 매출 · https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0826/2025082600883.pdf"
+    },
+    {
+     "end": "2025-12-31",
+     "months": 6,
+     "v": {
+      "즉석 차음료": 11507.081,
+      "물 제품": 9266.294,
+      "기능성 음료": 2864.455,
+      "과즙 음료": 2612.42,
+      "기타제품": 680.459
+     },
+     "src": "AI 판독: 실적 공고 외부 고객 매출 (연간 − 상반기) · https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0324/2026032401065.pdf"
+    },
+    {
+     "end": "2026-06-30",
+     "months": 6,
+     "v": {
+      "즉석 차음료": 13122.46,
+      "물 제품": 9640.815,
+      "기능성 음료": 3348.468,
+      "과즙 음료": 2922.49,
+      "기타제품": 683.867
+     },
+     "src": "AI 판독: 실적 공고 외부 고객 매출 · https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0825/2026082501292.pdf"
+    }
+   ]
+  }
+ },
+ "asked": {
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0813/2026081300228.pdf": {
+   "key": "hk:00066",
+   "at": "2026-12-17",
+   "ok": true,
+   "why": "",
+   "n": 1
+  },
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0819/2025081900143.pdf": {
+   "key": "hk:00291",
+   "at": "2026-12-17",
+   "ok": true,
+   "why": "",
+   "n": 1
+  },
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0323/2026032300265.pdf": {
+   "key": "hk:00291",
+   "at": "2026-12-17",
+   "ok": true,
+   "why": "",
+   "n": 1
+  },
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0819/2026081900245.pdf": {
+   "key": "hk:00291",
+   "at": "2026-12-17",
+   "ok": true,
+   "why": "",
+   "n": 1
+  },
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0828/2025082800479.pdf": {
+   "key": "hk:00392",
+   "at": "2026-12-17",
+   "ok": true,
+   "why": "",
+   "n": 1
+  },
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0326/2026032600576.pdf": {
+   "key": "hk:00392",
+   "at": "2026-12-17",
+   "ok": true,
+   "why": "",
+   "n": 1
+  },
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0827/2026082700230.pdf": {
+   "key": "hk:00392",
+   "at": "2026-12-17",
+   "ok": true,
+   "why": "",
+   "n": 1
+  },
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0819/2026081901231.pdf": {
+   "key": "hk:01766",
+   "at": "2026-12-17",
+   "ok": false,
+   "why": "공고에 그 기간 없음: The announcement is a six-month interim results announcement",
+   "n": 1
+  },
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0324/2026032400608.pdf": {
+   "key": "hk:01810",
+   "at": "2026-12-17",
+   "ok": false,
+   "why": "공고에 그 기간 없음: The text only prints full-year (12-month) segment tables. Th",
+   "n": 1
+  },
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0824/2025082400045.pdf": {
+   "key": "hk:01818",
+   "at": "2026-12-17",
+   "ok": true,
+   "why": "",
+   "n": 1
+  },
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0322/2026032200059.pdf": {
+   "key": "hk:01818",
+   "at": "2026-12-17",
+   "ok": true,
+   "why": "",
+   "n": 1
+  },
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0823/2026082300003.pdf": {
+   "key": "hk:01818",
+   "at": "2026-12-17",
+   "ok": true,
+   "why": "",
+   "n": 1
+  },
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0825/2026082501119.pdf": {
+   "key": "hk:06862",
+   "at": "2026-12-17",
+   "ok": true,
+   "why": "",
+   "n": 1
+  },
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0818/2025081800695.pdf": {
+   "key": "hk:06990",
+   "at": "2026-12-17",
+   "ok": true,
+   "why": "",
+   "n": 1
+  },
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0323/2026032300872.pdf": {
+   "key": "hk:06990",
+   "at": "2026-12-17",
+   "ok": true,
+   "why": "",
+   "n": 1
+  },
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0817/2026081701363.pdf": {
+   "key": "hk:06990",
+   "at": "2026-12-17",
+   "ok": true,
+   "why": "",
+   "n": 1
+  },
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0826/2025082600883.pdf": {
+   "key": "hk:09633",
+   "at": "2026-12-17",
+   "ok": true,
+   "why": "",
+   "n": 1
+  },
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0324/2026032401065.pdf": {
+   "key": "hk:09633",
+   "at": "2026-12-17",
+   "ok": true,
+   "why": "",
+   "n": 1
+  },
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0825/2026082501292.pdf": {
+   "key": "hk:09633",
+   "at": "2026-12-17",
+   "ok": true,
+   "why": "",
+   "n": 1
+  },
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032000718.pdf": {
+   "key": "hk:09868",
+   "at": "2026-12-17",
+   "ok": false,
+   "why": "공고에 그 기간 없음: The announcement text provided only prints full-year (twelve",
+   "n": 1
+  }
+ },
+ "ts": "2026-12-17T05:02"
+}

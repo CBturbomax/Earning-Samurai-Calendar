@@ -194,7 +194,7 @@ def fetch_text(url):
     return lines
 
 
-def focus(lines, limit=30000):
+def focus(lines, limit=60000):
     """부문 표가 있을 만한 곳만 — 프롬프트를 짧게(한도를 아낀다)."""
     hit = re.compile(r"segment|external customer|revenue by|disaggregat|分部|外部客戶|operating\s+segments", re.I)
     keep = set()
@@ -223,6 +223,7 @@ Match our rows by MEANING, not spelling (our names are Korean translations; the 
 If one of our rows has no counterpart, use null. If the announcement has a segment that is none of our rows, put it in
 "unmapped" with a short Korean name ("name_ko") and its CURRENT and PRIOR values.
 Convert the announcement's unit to MILLIONS of {cur}. Never estimate or compute anything that is not printed.
+Take the numbers from the TABLE (exact figures, e.g. RMB'000), never the rounded figures in the narrative text ("RMB29.3 billion").
 If the announcement does not print figures for exactly that period length, answer {{"none": "why"}}.
 Also give the group's total revenue for CURRENT and PRIOR, the CURRENT period end date and its length in months.
 
@@ -296,6 +297,12 @@ def judge(key, rec, names, per, ans, t_end, mm, cad):
     for n in none_rows:                  # AI 가 비운 큰 줄 — 다른 줄에 묶인 게 아니면 못 믿는다
         if ours[n] > 0.05 * s_ours and n not in merged:
             return None, f"전년 {n} 를 AI 가 못 찾음 (우리 {ours[n]:,.1f})"
+    # 반올림 숫자(본문의 '293억 위안' 같은 것)를 읽어 왔으면 버린다 — 표 숫자가 아니다(12/17 징둥헬스 29300·6000)
+    def _round(v):
+        return v is not None and abs(v) >= 1000 and abs(v - round(v, -2)) < 1e-6
+    big_c = [v for v in cur.values() if v is not None and abs(v) >= 1000]
+    if len(big_c) >= 2 and all(_round(v) for v in big_c) and not all(_round(v) for v in ours.values() if v and abs(v) >= 1000):
+        return None, "반올림한 숫자를 읽음(표 숫자 아님)"
     # 2) 이번 기간 줄 합 ÷ 총매출 — 전년 비와 같아야 한다(빠진 줄·남는 줄)
     s_cur = sum(v for v in cur.values() if v and v > 0)
     if tc and tp:
