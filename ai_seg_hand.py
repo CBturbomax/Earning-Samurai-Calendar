@@ -154,6 +154,13 @@ def hand_recs(only=()):
                 if n not in names:
                     names.append(n)
         yield key, rec, names, per
+    # 손값 파일이 없고 AI 가 옛 공고로 처음 만든 회사(ai_seg_back.py — 파마론 등)도 새 기간을 잇는다
+    files = {p.stem.replace("_", ":", 1) for p in (HERE / "data" / "seg_hand").glob("hk_*.json")}
+    for key, st in ai.items():
+        if key in files or not st.get("names") or not st.get("periods") or (only and key not in only):
+            continue
+        per = {(r["end"], r.get("months")): dict(r.get("v") or {}) for r in st["periods"]}
+        yield key, {"key": key, "cur": st.get("cur"), "name": st.get("name"), "seg": {}}, list(st["names"]), per
 
 
 def cadence(per):

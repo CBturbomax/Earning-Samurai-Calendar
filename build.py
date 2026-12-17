@@ -2741,15 +2741,24 @@ def eu_seg_hand(sub="eu_seg", prefix="eu:"):
     값은 백만 단위로 적혀 있어 1e6 을 곱한다. 분기(months 3)로 그리고, 분기가 없는 축만 반기(1H·2H)로 — 둘을 섞지 않는다."""
     from scrape_fin_intl import label_of
     out = {}
-    for p in sorted((HERE / "data" / sub).glob("*.json")):
-        try:
+    srcs = sorted((HERE / "data" / sub).glob("*.json"))
+    if sub == "seg_hand":
+        # 손값 파일 없이 AI 가 옛 공고로 처음 만든 회사(ai_seg_back.py — 파마론·타이거메드 등, 12/17)
+        files = {p.stem.replace("_", ":", 1) for p in srcs}
+        srcs += [{"key": k, "cur": v.get("cur"), "unit": "million", "seg": {"names": list(v["names"]), "periods": []}}
+                 for k, v in _SEG_HAND_AI.items() if k not in files and v.get("names") and v.get("periods")]
+    for p in srcs:
+        if isinstance(p, dict):
+            rec = p
+        else:
+          try:
             rec = json.loads(p.read_text(encoding="utf-8"))
-        except Exception as e:
+          except Exception as e:
             print(f"  유럽 사업부 파일 못 읽음 {p.name}: {e}")
             continue
         # 손값 뒤 새 반기를 AI 가 공고에서 우리 이름으로 읽은 것(data/seg_hand_ai.json — ai_seg_hand.py, 회원님 12/17
         # "수집기 이름이 달라도 AI 가 알아서 채워 넣어야지"). 손값과 같은 기간이면 손값이 이긴다.
-        if sub == "seg_hand" and (rec.get("seg") or {}).get("periods"):
+        if sub == "seg_hand" and (rec.get("seg") or {}).get("names"):
             more = (_SEG_HAND_AI.get(rec.get("key")) or {}).get("periods") or []
             if more:
                 have = {(r.get("end"), r.get("months")) for r in rec["seg"]["periods"]}

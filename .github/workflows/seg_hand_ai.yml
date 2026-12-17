@@ -12,6 +12,10 @@ on:
         description: '몇 종목만 (예: hk:01548) — 비우면 전부'
         required: false
         default: ''
+      back:
+        description: '옛 기간 채우기 종목(예: hk:02359) — 비우면 기본 바이오 8종목. "list" 를 앞에 붙이면 공고 목록만'
+        required: false
+        default: ''
       replay:
         description: '검산 시험: "hk:01548 공고PDF주소" — 이미 손값이 있는 기간을 다시 읽혀 견준다(저장 안 함)'
         required: false
@@ -19,6 +23,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: seghandai-${{ github.ref_name }}
@@ -28,7 +33,7 @@ jobs:
   ai:
     runs-on: ubuntu-latest
     if: github.ref_name == 'main'
-    timeout-minutes: 30
+    timeout-minutes: 55
     env:
       CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
       EDINETDB_KEY: ${{ secrets.EDINETDB_KEY }}     # 잠근 코덱스 로그인을 여는 열쇠(codex_auth.sh)
@@ -73,12 +78,31 @@ jobs:
           if [ -n "$REPLAY" ]; then (cd /tmp && python "$W/ai_seg_hand.py" --replay $REPLAY) | tee ai.log
           else (cd /tmp && python "$W/ai_seg_hand.py" $ONLY) | tee ai.log; fi       # 저장소 밖에서 — CLAUDE.md 가 프롬프트에 붙지 않게
           { echo '### 손값 사업부 이어 채우기'; echo '```'; tail -40 ai.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: 🤖 옛 기간 채우기(2018년까지 거꾸로 — ai_seg_back.py)
+        id: back
+        if: (env.CODEX_AUTH_JSON != '' || env.TOK1 != '') && github.event.inputs.replay == ''
+        continue-on-error: true
+        timeout-minutes: 30
+        env:
+          SEGBACK_SECS: '1500'
+          BACK: ${{ github.event.inputs.back }}
+        run: |
+          set -o pipefail
+          W=$PWD
+          A=""; case "$BACK" in list*) A="--list ${BACK#list}";; *) A="$BACK";; esac
+          (cd /tmp && python "$W/ai_seg_back.py" $A) | tee back.log
+          { echo '### 옛 기간 채우기'; echo '```'; tail -60 back.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: 저장소에 반영
         if: (env.CODEX_AUTH_JSON != '' || env.TOK1 != '') && github.event.inputs.replay == ''
         run: |
           set -u
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          rm -f ai.log
+          rm -f ai.log back.log
           [ -f data/seg_hand_ai.json ] || exit 0
           bash .github/scripts/save_owned.sh "AI 손값 사업부 $(date -u +%F' '%H:%M) [skip ci]" data/seg_hand_ai.json
+      - name: 다음 실행(옛 기간이 남았으면 이어달리기)
+        if: always() && steps.back.outputs.more == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run seg_hand_ai.yml --repo "${{ github.repository }}" --ref main -f back="${{ github.event.inputs.back }}" || true
