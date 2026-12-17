@@ -111,10 +111,10 @@ def pack_seg(cos=None):
                     o = cell.get(rest["of"])
                     if cell.get(rest["name"]) is None and o is not None and rev.get(lab) and rev[lab] > o:
                         cell[rest["name"]] = round(rev[lab] - o)
-        for ax in ("seg", "geo"):
+        for ax in ("seg", "geo", "ord"):
             g = rec.get(ax) or {}
             names, q = g.get("names") or [], g.get("q") or {}
-            if len(names) < 2 or not q:
+            if len(names) < (1 if ax == "ord" else 2) or not q:   # 수주(ord)는 잔고 한 줄이어도 싣는다(삼성바이오 등, 12/17)
                 continue
             # 누적에서 빼서 생긴 작은 음수(기준 차이)는 그리지 않는다
             pts = [[lab] + [(v if v is None or v >= 0 else None) for v in (q[lab].get(n) for n in names)]

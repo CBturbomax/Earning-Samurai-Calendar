@@ -7318,6 +7318,11 @@ def build():
             for f_ in ("ci", "marks"):   # 색 번호 · 공시 기준 바뀐 자리 점선(실리콘투 12/14)
                 if v_["geo"].get(f_):
                     geo_out[k_][f_] = v_["geo"][f_]
+    # 한국 수주 — DART 정기보고서 「수주상황」 표의 수주잔고(data/kr_raw/seg 의 ord · 삼성바이오로직스 등, 12/17). 시점값이라 매출과 대 보지 않는다.
+    for k_, v_ in KR_SEG.items():
+        o_ = v_.get("ord") or {}
+        if k_ in on_screen and o_.get("pts") and len(o_["pts"]) >= 2:
+            ord_out[k_] = {"names": list(o_["names"]), "pts": [list(r_) for r_ in o_["pts"]][-SEG_KEEP - 4:], "ax": "수주"}
     by_m = Counter(k.split(":")[0] for k in geo_out)
     by_o = Counter(k.split(":")[0] for k in ord_out)
     print(f"  지역별 매출 {len(geo_out):,}종목 {dict(by_m)} · 수주 {len(ord_out):,}종목 {dict(by_o)}")
