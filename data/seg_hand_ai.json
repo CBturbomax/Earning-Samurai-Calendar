@@ -232,6 +232,187 @@
      "src": "AI 판독: 실적 공고 외부 고객 매출 · https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0813/2026081300236.pdf"
     }
    ]
+  },
+  "hk:02359": {
+   "periods": [
+    {
+     "end": "2022-03-31",
+     "months": 3,
+     "v": {
+      "화학(WuXi Chemistry)": 6118.0,
+      "테스트(WuXi Testing)": 1279.4,
+      "생물학(WuXi Biology)": 532.6,
+      "세포·유전자 치료(WuXi ATU)": 298.6,
+      "의약품 개발·제조 부서(WuXi DDSU)": 240.6,
+      "기타": 5.2
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2022-06-30",
+     "months": 3,
+     "v": {
+      "화학(WuXi Chemistry)": 6856.122,
+      "테스트(WuXi Testing)": 1325.646,
+      "생물학(WuXi Biology)": 558.055,
+      "세포·유전자 치료(WuXi ATU)": 316.804,
+      "의약품 개발·제조 부서(WuXi DDSU)": 214.473,
+      "기타": 10.758
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2022-09-30",
+     "months": 3,
+     "v": {
+      "화학(WuXi Chemistry)": 7842.578,
+      "테스트(WuXi Testing)": 1572.054,
+      "생물학(WuXi Biology)": 688.745,
+      "세포·유전자 치료(WuXi ATU)": 306.196,
+      "의약품 개발·제조 부서(WuXi DDSU)": 216.727
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2022-12-31",
+     "months": 3,
+     "v": {
+      "화학(WuXi Chemistry)": 8033.032,
+      "테스트(WuXi Testing)": 1541.553,
+      "생물학(WuXi Biology)": 695.747,
+      "세포·유전자 치료(WuXi ATU)": 386.402,
+      "의약품 개발·제조 부서(WuXi DDSU)": 297.829,
+      "기타": 33.615
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2023-03-31",
+     "months": 3,
+     "v": {
+      "화학(WuXi Chemistry)": 6432.8,
+      "테스트(WuXi Testing)": 1452.9,
+      "생물학(WuXi Biology)": 577.0,
+      "세포·유전자 치료(WuXi ATU)": 324.5,
+      "의약품 개발·제조 부서(WuXi DDSU)": 166.0,
+      "기타": 10.6
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2023-06-30",
+     "months": 3,
+     "v": {
+      "화학(WuXi Chemistry)": 7034.403,
+      "테스트(WuXi Testing)": 1638.1,
+      "생물학(WuXi Biology)": 655.635,
+      "세포·유전자 치료(WuXi ATU)": 389.127,
+      "의약품 개발·제조 부서(WuXi DDSU)": 175.987,
+      "기타": 14.233
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2023-09-30",
+     "months": 3,
+     "v": {
+      "화학(WuXi Chemistry)": 7774.197,
+      "테스트(WuXi Testing)": 1763.2,
+      "생물학(WuXi Biology)": 662.265,
+      "세포·유전자 치료(WuXi ATU)": 314.673,
+      "의약품 개발·제조 부서(WuXi DDSU)": 149.113,
+      "기타": 6.567
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    }
+   ]
+  },
+  "hk:02269": {
+   "periods": [
+    {
+     "end": "2019-06-30",
+     "months": 6,
+     "v": {
+      "임상 전 IND 서비스(Pre-IND services)": 815.2,
+      "임상 후 IND 서비스(Post-IND services)": 791.9
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2019-12-31",
+     "months": 6,
+     "v": {
+      "임상 전 IND 서비스(Pre-IND services)": 993.2,
+      "임상 후 IND 서비스(Post-IND services)": 1360.1,
+      "기타(Others)": 23.3
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2022-06-30",
+     "months": 6,
+     "v": {
+      "임상 전 IND 서비스(Pre-IND services)": 2637.7,
+      "초기 임상(1·2상) 서비스(Early-phase (phases I & II) services)": 1284.4,
+      "후기 임상(3상) 서비스 및 상업 생산(Late-phase (phase III) services & commercial manufacturing)": 3151.5,
+      "기타(Others)": 132.8
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    }
+   ]
+  },
+  "hk:02268": {
+   "periods": []
+  },
+  "hk:02228": {
+   "periods": [
+    {
+     "end": "2025-06-30",
+     "months": 6,
+     "v": {
+      "신약 발굴 솔루션(Drug discovery solutions)": 435.212,
+      "AI4S 지능형 솔루션(AI for Science intelligent solutions)": 81.864
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2025-12-31",
+     "months": 6,
+     "v": {
+      "신약 발굴 솔루션(Drug discovery solutions)": 102.721,
+      "AI4S 지능형 솔루션(AI for Science intelligent solutions)": 182.826
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2026-06-30",
+     "months": 6,
+     "v": {
+      "신약 발굴 솔루션(Drug discovery solutions)": 200.109,
+      "AI4S 지능형 솔루션(AI for Science intelligent solutions)": 193.518
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    }
+   ],
+   "names": [
+    "신약 발굴 솔루션(Drug discovery solutions)",
+    "AI4S 지능형 솔루션(AI for Science intelligent solutions)"
+   ],
+   "cur": "CNY",
+   "name": "XTALPI"
   }
  },
  "asked": {
@@ -397,5 +578,1135 @@
    "n": 1
   }
  },
- "ts": "2026-12-17T05:34"
+ "ts": "2026-12-17T05:40",
+ "back": {
+  "hk:02359": {
+   "names": [
+    "세포·유전자 치료(WuXi ATU)",
+    "의약품 개발·제조 부서(WuXi DDSU)",
+    "중국 기반 실험실 서비스(China-based Laboratory Services)",
+    "미국 기반 실험실 서비스(U.S.-based Laboratory Services)",
+    "임상 연구 및 기타 CRO 서비스(Clinical Research and Other CRO Services)",
+    "CDMO 서비스(CDMO Services)"
+   ],
+   "reads": {
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1026/2026102600416.pdf": {
+     "end": "2026-09-30",
+     "L": 9,
+     "cur": {
+      "화학(WuXi Chemistry)": 39361.7,
+      "테스트(WuXi Testing)": 3910.9,
+      "생물학(WuXi Biology)": 2187.8,
+      "기타": 77.0,
+      "중단 사업(매각)": 0.0
+     },
+     "pri": {
+      "화학(WuXi Chemistry)": 25978.1,
+      "테스트(WuXi Testing)": 2963.4,
+      "생물학(WuXi Biology)": 1947.3,
+      "기타": 232.7,
+      "중단 사업(매각)": 1735.3
+     },
+     "tc": 45537.4,
+     "tp": 32856.7,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1026/2026102600416.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0803/2026080302540.pdf": {
+     "end": "2026-06-30",
+     "L": 6,
+     "cur": {
+      "화학(WuXi Chemistry)": 24985.953,
+      "테스트(WuXi Testing)": 2480.598,
+      "생물학(WuXi Biology)": 1391.88,
+      "기타": 39.048,
+      "중단 사업(매각)": 0.0
+     },
+     "pri": {
+      "화학(WuXi Chemistry)": 16301.37,
+      "테스트(WuXi Testing)": 1885.901,
+      "생물학(WuXi Biology)": 1251.605,
+      "기타": 86.63,
+      "중단 사업(매각)": 1273.776
+     },
+     "tc": 28897.479,
+     "tp": 20799.282,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0803/2026080302540.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0427/2026042700630.pdf": {
+     "end": "2026-03-31",
+     "L": 3,
+     "cur": {
+      "화학(WuXi Chemistry)": 10619.7986,
+      "테스트(WuXi Testing)": 1127.2928,
+      "생물학(WuXi Biology)": 668.1314,
+      "기타": 20.5538,
+      "중단 사업(매각)": 0.0
+     },
+     "pri": {
+      "화학(WuXi Chemistry)": 7390.9703,
+      "테스트(WuXi Testing)": 884.5213,
+      "생물학(WuXi Biology)": 607.0727,
+      "기타": 36.0304,
+      "중단 사업(매각)": 736.0006
+     },
+     "tc": 12435.7766,
+     "tp": 9654.5953,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0427/2026042700630.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0323/2026032300516.pdf": {
+     "end": "2025-12-31",
+     "L": 12,
+     "cur": {
+      "화학(WuXi Chemistry)": 36465.847,
+      "테스트(WuXi Testing)": 4041.701,
+      "생물학(WuXi Biology)": 2677.175,
+      "기타": 236.101,
+      "중단 사업(매각)": 2035.342
+     },
+     "pri": {
+      "화학(WuXi Chemistry)": 29052.409,
+      "테스트(WuXi Testing)": 3860.646,
+      "생물학(WuXi Biology)": 2543.926,
+      "기타": 309.764,
+      "중단 사업(매각)": 3474.686
+     },
+     "tc": 45456.166,
+     "tp": 39241.431,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0323/2026032300516.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1026/2025102600009.pdf": {
+     "end": "2025-09-30",
+     "L": 9,
+     "cur": {
+      "화학(WuXi Chemistry)": 25978.0552,
+      "테스트(WuXi Testing)": 4169.4738,
+      "생물학(WuXi Biology)": 1947.273,
+      "기타": 355.2627,
+      "중단 사업(매각)": 406.6518
+     },
+     "pri": {
+      "화학(WuXi Chemistry)": 20093.8097,
+      "테스트(WuXi Testing)": 4171.1377,
+      "생물학(WuXi Biology)": 1825.9401,
+      "기타": 396.8065,
+      "중단 사업(매각)": 1214.3083
+     },
+     "tc": 32856.7165,
+     "tp": 27702.0023,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1026/2025102600009.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0728/2025072800842.pdf": {
+     "end": "2025-06-30",
+     "L": 6,
+     "cur": {
+      "화학(WuXi Chemistry)": 16301.37,
+      "테스트(WuXi Testing)": 2688.647,
+      "생물학(WuXi Biology)": 1251.605,
+      "기타": 163.481,
+      "중단 사업(매각)": 394.179
+     },
+     "pri": {
+      "화학(WuXi Chemistry)": 12209.867,
+      "테스트(WuXi Testing)": 2721.384,
+      "생물학(WuXi Biology)": 1168.91,
+      "기타": 324.098,
+      "중단 사업(매각)": 816.659
+     },
+     "tc": 20799.282,
+     "tp": 17240.918,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0728/2025072800842.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0428/2025042802066.pdf": {
+     "end": "2025-03-31",
+     "L": 3,
+     "cur": {
+      "화학(WuXi Chemistry)": 7390.9703,
+      "테스트(WuXi Testing)": 1292.3202,
+      "생물학(WuXi Biology)": 607.0727,
+      "기타": 99.7317,
+      "중단 사업(매각)": 264.5004
+     },
+     "pri": {
+      "화학(WuXi Chemistry)": 5562.6285,
+      "테스트(WuXi Testing)": 1346.6918,
+      "생물학(WuXi Biology)": 560.8076,
+      "기타": 156.1018,
+      "중단 사업(매각)": 355.7045
+     },
+     "tc": 9654.5953,
+     "tp": 7981.9342,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0428/2025042802066.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0317/2025031701400.pdf": {
+     "end": "2024-12-31",
+     "L": 12,
+     "cur": {
+      "화학(WuXi Chemistry)": 29052.409,
+      "테스트(WuXi Testing)": 5670.738,
+      "생물학(WuXi Biology)": 2543.926,
+      "기타": 650.709,
+      "중단 사업(매각)": 1323.649
+     },
+     "pri": {
+      "화학(WuXi Chemistry)": 29171.488,
+      "테스트(WuXi Testing)": 5957.731,
+      "생물학(WuXi Biology)": 2552.554,
+      "기타": 996.227,
+      "중단 사업(매각)": 1662.807
+     },
+     "tc": 39241.431,
+     "tp": 40340.807,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0317/2025031701400.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1028/2024102800886.pdf": {
+     "end": "2024-09-30",
+     "L": 9,
+     "cur": {
+      "화학(WuXi Chemistry)": 20093.8097,
+      "테스트(WuXi Testing)": 4618.3202,
+      "생물학(WuXi Biology)": 1825.9401,
+      "세포·유전자 치료(WuXi ATU)": 853.0365,
+      "의약품 개발·제조 부서(WuXi DDSU)": 289.7017,
+      "기타": 21.194
+     },
+     "pri": {
+      "화학(WuXi Chemistry)": 21241.3851,
+      "테스트(WuXi Testing)": 4854.2443,
+      "생물학(WuXi Biology)": 1894.9126,
+      "세포·유전자 치료(WuXi ATU)": 1028.2547,
+      "의약품 개발·제조 부서(WuXi DDSU)": 491.1001,
+      "기타": 31.4294
+     },
+     "tc": 27702.0023,
+     "tp": 29541.3261,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1028/2024102800886.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0729/2024072901197.pdf": {
+     "end": "2024-06-30",
+     "L": 6,
+     "cur": {
+      "화학(WuXi Chemistry)": 12209.867,
+      "테스트(WuXi Testing)": 3018.356,
+      "생물학(WuXi Biology)": 1168.91,
+      "세포·유전자 치료(WuXi ATU)": 574.953,
+      "의약품 개발·제조 부서(WuXi DDSU)": 257.178,
+      "기타": 11.654
+     },
+     "pri": {
+      "화학(WuXi Chemistry)": 13467.203,
+      "테스트(WuXi Testing)": 3091.0,
+      "생물학(WuXi Biology)": 1232.635,
+      "세포·유전자 치료(WuXi ATU)": 713.627,
+      "의약품 개발·제조 부서(WuXi DDSU)": 341.987,
+      "기타": 24.833
+     },
+     "tc": 17240.918,
+     "tp": 18871.285,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0729/2024072901197.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0429/2024042904975.pdf": {
+     "end": "2024-03-31",
+     "L": 3,
+     "cur": {
+      "화학(WuXi Chemistry)": 5562.6285,
+      "테스트(WuXi Testing)": 1490.6103,
+      "생물학(WuXi Biology)": 560.8076,
+      "세포·유전자 치료(WuXi ATU)": 280.2663,
+      "의약품 개발·제조 부서(WuXi DDSU)": 80.0782,
+      "기타": 7.5434
+     },
+     "pri": {
+      "화학(WuXi Chemistry)": 6432.782,
+      "테스트(WuXi Testing)": 1452.8767,
+      "생물학(WuXi Biology)": 576.9975,
+      "세포·유전자 치료(WuXi ATU)": 324.4854,
+      "의약품 개발·제조 부서(WuXi DDSU)": 165.976,
+      "기타": 10.624
+     },
+     "tc": 7981.9342,
+     "tp": 8963.7416,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0429/2024042904975.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0318/2024031801504.pdf": {
+     "end": "2023-12-31",
+     "L": 12,
+     "cur": {
+      "화학(WuXi Chemistry)": 29171.488,
+      "테스트(WuXi Testing)": 6539.667,
+      "생물학(WuXi Biology)": 2552.554,
+      "세포·유전자 치료(WuXi ATU)": 1309.597,
+      "의약품 개발·제조 부서(WuXi DDSU)": 726.453,
+      "기타": 41.048
+     },
+     "pri": {
+      "화학(WuXi Chemistry)": 28849.732,
+      "테스트(WuXi Testing)": 5718.653,
+      "생물학(WuXi Biology)": 2475.147,
+      "세포·유전자 치료(WuXi ATU)": 1308.002,
+      "의약품 개발·제조 부서(WuXi DDSU)": 969.629,
+      "기타": 33.615
+     },
+     "tc": 40340.807,
+     "tp": 39354.778,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0318/2024031801504.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1030/2023103001588.pdf": {
+     "end": "2023-09-30",
+     "L": 9,
+     "cur": {
+      "화학(WuXi Chemistry)": 21241.4,
+      "테스트(WuXi Testing)": 4854.2,
+      "생물학(WuXi Biology)": 1894.9,
+      "세포·유전자 치료(WuXi ATU)": 1028.3,
+      "의약품 개발·제조 부서(WuXi DDSU)": 491.1,
+      "기타": 31.4
+     },
+     "pri": {
+      "화학(WuXi Chemistry)": 20816.7,
+      "테스트(WuXi Testing)": 4177.1,
+      "생물학(WuXi Biology)": 1779.4,
+      "세포·유전자 치료(WuXi ATU)": 921.6,
+      "의약품 개발·제조 부서(WuXi DDSU)": 671.8,
+      "기타": 28.0
+     },
+     "tc": 29541.3,
+     "tp": 28394.6,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1030/2023103001588.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0731/2023073101204.pdf": {
+     "end": "2023-06-30",
+     "L": 6,
+     "cur": {
+      "화학(WuXi Chemistry)": 13467.203,
+      "테스트(WuXi Testing)": 3091.0,
+      "생물학(WuXi Biology)": 1232.635,
+      "세포·유전자 치료(WuXi ATU)": 713.627,
+      "의약품 개발·제조 부서(WuXi DDSU)": 341.987,
+      "기타": 24.833
+     },
+     "pri": {
+      "화학(WuXi Chemistry)": 12974.122,
+      "테스트(WuXi Testing)": 2605.046,
+      "생물학(WuXi Biology)": 1090.655,
+      "세포·유전자 치료(WuXi ATU)": 615.404,
+      "의약품 개발·제조 부서(WuXi DDSU)": 455.073,
+      "기타": 15.958
+     },
+     "tc": 18871.285,
+     "tp": 17756.258,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0731/2023073101204.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0424/2023042402410.pdf": {
+     "end": "2023-03-31",
+     "L": 3,
+     "cur": {
+      "화학(WuXi Chemistry)": 6432.8,
+      "테스트(WuXi Testing)": 1452.9,
+      "생물학(WuXi Biology)": 577.0,
+      "세포·유전자 치료(WuXi ATU)": 324.5,
+      "의약품 개발·제조 부서(WuXi DDSU)": 166.0,
+      "기타": 10.6
+     },
+     "pri": {
+      "화학(WuXi Chemistry)": 6118.0,
+      "테스트(WuXi Testing)": 1279.4,
+      "생물학(WuXi Biology)": 532.6,
+      "세포·유전자 치료(WuXi ATU)": 298.6,
+      "의약품 개발·제조 부서(WuXi DDSU)": 240.6,
+      "기타": 5.2
+     },
+     "tc": 8963.7,
+     "tp": 8474.4,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0424/2023042402410.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0320/2023032001669.pdf": {
+     "end": "2022-12-31",
+     "L": 12,
+     "cur": {
+      "화학(WuXi Chemistry)": 28849.732,
+      "테스트(WuXi Testing)": 5718.653,
+      "생물학(WuXi Biology)": 2475.147,
+      "세포·유전자 치료(WuXi ATU)": 1308.002,
+      "의약품 개발·제조 부서(WuXi DDSU)": 969.629,
+      "기타": 33.615
+     },
+     "pri": {
+      "화학(WuXi Chemistry)": 14087.22,
+      "테스트(WuXi Testing)": 4525.111,
+      "생물학(WuXi Biology)": 1985.093,
+      "세포·유전자 치료(WuXi ATU)": 1026.401,
+      "의약품 개발·제조 부서(WuXi DDSU)": 1251.04,
+      "기타": 27.52
+     },
+     "tc": 39354.778,
+     "tp": 22902.385,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0320/2023032001669.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/1026/2022102601272.pdf": {
+     "end": "2022-09-30",
+     "L": 9,
+     "cur": {
+      "화학(WuXi Chemistry)": 20816.7,
+      "테스트(WuXi Testing)": 4177.1,
+      "생물학(WuXi Biology)": 1779.4,
+      "세포·유전자 치료(WuXi ATU)": 921.6,
+      "의약품 개발·제조 부서(WuXi DDSU)": 671.8
+     },
+     "pri": {
+      "화학(WuXi Chemistry)": 10077.2,
+      "테스트(WuXi Testing)": 3334.5,
+      "생물학(WuXi Biology)": 1424.3,
+      "세포·유전자 치료(WuXi ATU)": 735.9,
+      "의약품 개발·제조 부서(WuXi DDSU)": 931.8
+     },
+     "tc": 28394.6,
+     "tp": null,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/1026/2022102601272.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0726/2022072601254.pdf": {
+     "end": "2022-06-30",
+     "L": 6,
+     "cur": {
+      "화학(WuXi Chemistry)": 12974.122,
+      "테스트(WuXi Testing)": 2605.046,
+      "생물학(WuXi Biology)": 1090.655,
+      "세포·유전자 치료(WuXi ATU)": 615.404,
+      "의약품 개발·제조 부서(WuXi DDSU)": 455.073,
+      "기타": 15.958
+     },
+     "pri": {
+      "화학(WuXi Chemistry)": 6425.785,
+      "테스트(WuXi Testing)": 2107.24,
+      "생물학(WuXi Biology)": 920.225,
+      "세포·유전자 치료(WuXi ATU)": 453.409,
+      "의약품 개발·제조 부서(WuXi DDSU)": 620.743,
+      "기타": 9.156
+     },
+     "tc": 17756.258,
+     "tp": 10536.558,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0726/2022072601254.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0425/2022042502324.pdf": {
+     "end": "2022-03-31",
+     "L": 3,
+     "cur": {
+      "화학(WuXi Chemistry)": 6118.0,
+      "테스트(WuXi Testing)": 1279.4,
+      "생물학(WuXi Biology)": 532.6,
+      "세포·유전자 치료(WuXi ATU)": 298.6,
+      "의약품 개발·제조 부서(WuXi DDSU)": 240.6,
+      "기타": 5.2
+     },
+     "pri": {
+      "화학(WuXi Chemistry)": 3027.0,
+      "테스트(WuXi Testing)": 971.4,
+      "생물학(WuXi Biology)": 422.1,
+      "세포·유전자 치료(WuXi ATU)": 218.0,
+      "의약품 개발·제조 부서(WuXi DDSU)": 306.8,
+      "기타": 5.1
+     },
+     "tc": 8474.4,
+     "tp": 4950.5,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0425/2022042502324.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0323/2022032301498.pdf": {
+     "end": "2021-12-31",
+     "L": 12,
+     "cur": {
+      "화학(WuXi Chemistry)": 14087.22,
+      "테스트(WuXi Testing)": 4525.111,
+      "생물학(WuXi Biology)": 1985.093,
+      "세포·유전자 치료(WuXi ATU)": 1026.401,
+      "의약품 개발·제조 부서(WuXi DDSU)": 1251.04,
+      "기타": 27.52
+     },
+     "pri": {
+      "화학(WuXi Chemistry)": 9587.666,
+      "테스트(WuXi Testing)": 3278.439,
+      "생물학(WuXi Biology)": 1526.41,
+      "세포·유전자 치료(WuXi ATU)": 1055.821,
+      "의약품 개발·제조 부서(WuXi DDSU)": 1064.99,
+      "기타": 22.105
+     },
+     "tc": 22902.385,
+     "tp": 16535.431,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0323/2022032301498.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/1029/2021102902450.pdf": {
+     "end": "2021-09-30",
+     "L": 9,
+     "cur": {
+      "화학(WuXi Chemistry)": 10077.1857,
+      "테스트(WuXi Testing)": 3334.5108,
+      "생물학(WuXi Biology)": 1424.3277,
+      "세포·유전자 치료(WuXi ATU)": 735.931,
+      "의약품 개발·제조 부서(WuXi DDSU)": 931.796
+     },
+     "pri": {
+      "화학(WuXi Chemistry)": 6831.8211,
+      "테스트(WuXi Testing)": 2317.7453,
+      "생물학(WuXi Biology)": 1069.7068,
+      "세포·유전자 치료(WuXi ATU)": 776.3884,
+      "의약품 개발·제조 부서(WuXi DDSU)": 800.2152
+     },
+     "tc": null,
+     "tp": null,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/1029/2021102902450.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0813/2021081300031.pdf": {
+     "end": "2021-06-30",
+     "L": 6,
+     "cur": {
+      "중국 기반 실험실 서비스(China-based Laboratory Services)": 5487.325,
+      "미국 기반 실험실 서비스(U.S.-based Laboratory Services)": 658.876,
+      "임상 연구 및 기타 CRO 서비스(Clinical Research and Other CRO Services)": 782.531,
+      "CDMO 서비스(CDMO Services)": 3598.671,
+      "기타": 9.155
+     },
+     "pri": {
+      "중국 기반 실험실 서비스(China-based Laboratory Services)": 3779.958,
+      "미국 기반 실험실 서비스(U.S.-based Laboratory Services)": 781.657,
+      "임상 연구 및 기타 CRO 서비스(Clinical Research and Other CRO Services)": 499.998,
+      "CDMO 서비스(CDMO Services)": 2161.503,
+      "기타": 8.318
+     },
+     "tc": 10536.558,
+     "tp": 7231.434,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0813/2021081300031.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0330/2021033003456.pdf": {
+     "end": "2020-12-31",
+     "L": 12,
+     "cur": {
+      "중국 기반 실험실 서비스(China-based Laboratory Services)": 8545.824,
+      "미국 기반 실험실 서비스(U.S.-based Laboratory Services)": 1516.597,
+      "임상 연구 및 기타 CRO 서비스(Clinical Research and Other CRO Services)": 1168.852,
+      "CDMO 서비스(CDMO Services)": 5282.054,
+      "기타": 22.104
+     },
+     "pri": {
+      "중국 기반 실험실 서비스(China-based Laboratory Services)": 6473.214,
+      "미국 기반 실험실 서비스(U.S.-based Laboratory Services)": 1562.928,
+      "임상 연구 및 기타 CRO 서비스(Clinical Research and Other CRO Services)": 1062.79,
+      "CDMO 서비스(CDMO Services)": 3752.054,
+      "기타": 21.22
+     },
+     "tc": 16535.431,
+     "tp": 12872.206,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0330/2021033003456.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0813/2020081301502.pdf": {
+     "end": "2020-06-30",
+     "L": 6,
+     "cur": {
+      "중국 기반 실험실 서비스(China-based Laboratory Services)": 3779.958,
+      "미국 기반 실험실 서비스(U.S.-based Laboratory Services)": 781.657,
+      "임상 연구 및 기타 CRO 서비스(Clinical Research and Other CRO Services)": 499.998,
+      "CDMO 서비스(CDMO Services)": 2161.503,
+      "기타": 8.318
+     },
+     "pri": {
+      "중국 기반 실험실 서비스(China-based Laboratory Services)": 2988.906,
+      "미국 기반 실험실 서비스(U.S.-based Laboratory Services)": 709.821,
+      "임상 연구 및 기타 CRO 서비스(Clinical Research and Other CRO Services)": 472.067,
+      "CDMO 서비스(CDMO Services)": 1717.729,
+      "기타": 5.835
+     },
+     "tc": 7231.434,
+     "tp": 5894.358,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0813/2020081301502.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0324/2020032400720.pdf": {
+     "end": "2019-12-31",
+     "L": 12,
+     "cur": {
+      "중국 기반 실험실 서비스(China-based Laboratory Services)": 6473.214,
+      "미국 기반 실험실 서비스(U.S.-based Laboratory Services)": 1562.928,
+      "임상 연구 및 기타 CRO 서비스(Clinical Research and Other CRO Services)": 1062.79,
+      "CDMO 서비스(CDMO Services)": 3752.054,
+      "기타": 21.22
+     },
+     "pri": {
+      "중국 기반 실험실 서비스(China-based Laboratory Services)": 5113.405,
+      "미국 기반 실험실 서비스(U.S.-based Laboratory Services)": 1204.153,
+      "임상 연구 및 기타 CRO 서비스(Clinical Research and Other CRO Services)": 584.63,
+      "CDMO 서비스(CDMO Services)": 2698.885,
+      "기타": 12.611
+     },
+     "tc": 12872.206,
+     "tp": 9613.684,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0324/2020032400720.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0819/ltn20190819817.pdf": {
+     "end": "2019-06-30",
+     "L": 6,
+     "cur": {
+      "중국 기반 실험실 서비스(China-based Laboratory Services)": 2988.906,
+      "미국 기반 실험실 서비스(U.S.-based Laboratory Services)": 709.821,
+      "임상 연구 및 기타 CRO 서비스(Clinical Research and Other CRO Services)": 472.067,
+      "CDMO 서비스(CDMO Services)": 1717.729,
+      "기타": 5.835
+     },
+     "pri": {
+      "중국 기반 실험실 서비스(China-based Laboratory Services)": 2416.292,
+      "미국 기반 실험실 서비스(U.S.-based Laboratory Services)": 546.081,
+      "임상 연구 및 기타 CRO 서비스(Clinical Research and Other CRO Services)": 231.154,
+      "CDMO 서비스(CDMO Services)": 1209.385,
+      "기타": 6.295
+     },
+     "tc": 5894.358,
+     "tp": 4409.207,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0819/ltn20190819817.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0322/ltn201903221099.pdf": {
+     "end": "2018-12-31",
+     "L": 12,
+     "cur": {
+      "중국 기반 실험실 서비스(China-based Laboratory Services)": 5113.405,
+      "미국 기반 실험실 서비스(U.S.-based Laboratory Services)": 1204.153,
+      "임상 연구 및 기타 CRO 서비스(Clinical Research and Other CRO Services)": 584.63,
+      "CDMO 서비스(CDMO Services)": 2698.885,
+      "기타": 12.611
+     },
+     "pri": {
+      "중국 기반 실험실 서비스(China-based Laboratory Services)": 4120.576,
+      "미국 기반 실험실 서비스(U.S.-based Laboratory Services)": 1134.881,
+      "임상 연구 및 기타 CRO 서비스(Clinical Research and Other CRO Services)": 356.109,
+      "CDMO 서비스(CDMO Services)": 2108.554,
+      "기타": 45.14
+     },
+     "tc": 9613.684,
+     "tp": 7765.26,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0322/ltn201903221099.pdf"
+    }
+   },
+   "tried": {
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0429/2021042902921.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/1029/2020102901191.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0429/2020042901448.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/1030/ltn20191030241.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0430/ltn20190430045.pdf": 1
+   },
+   "cad": 3,
+   "ccy": "CNY",
+   "why": {
+    "2020-12-31/12": "두 번 읽은 값이 다름(다시 쓴 공고일 수 있음)",
+    "2021-06-30/6": "두 번 읽은 값이 다름(다시 쓴 공고일 수 있음)",
+    "2023-12-31/12": "두 번 읽은 값이 다름(다시 쓴 공고일 수 있음)",
+    "2024-03-31/3": "두 번 읽은 값이 다름(다시 쓴 공고일 수 있음)",
+    "2024-06-30/6": "두 번 읽은 값이 다름(다시 쓴 공고일 수 있음)",
+    "2024-09-30/9": "두 번 읽은 값이 다름(다시 쓴 공고일 수 있음)",
+    "2024-12-31/12": "두 번 읽은 값이 다름(다시 쓴 공고일 수 있음)",
+    "2025-03-31/3": "두 번 읽은 값이 다름(다시 쓴 공고일 수 있음)",
+    "2025-06-30/6": "두 번 읽은 값이 다름(다시 쓴 공고일 수 있음)",
+    "2025-09-30/9": "두 번 읽은 값이 다름(다시 쓴 공고일 수 있음)",
+    "2025-12-31/12": "다음 해 공고 없음 + 전년 칸이 이어지지 않음",
+    "2026-03-31/3": "다음 해 공고 없음 + 전년 칸이 이어지지 않음",
+    "2026-06-30/6": "다음 해 공고 없음 + 전년 칸이 이어지지 않음",
+    "2026-09-30/9": "다음 해 공고 없음 + 전년 칸이 이어지지 않음"
+   }
+  },
+  "hk:02269": {
+   "names": [
+    "바이오로직스(Biologics)",
+    "XDC(XDC)",
+    "임상 전 IND 서비스(Pre-IND services)",
+    "초기 임상(1·2상) 서비스(Early-phase (phases I & II) services)",
+    "후기 임상(3상) 서비스 및 상업 생산(Late-phase (phase III) services & commercial manufacturing)",
+    "기타(Others)",
+    "임상 후 IND 서비스(Post-IND services)",
+    "상업 생산(Commercial manufacturing)"
+   ],
+   "reads": {
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0825/2026082500945.pdf": {
+     "end": "2026-06-30",
+     "L": 6,
+     "cur": {
+      "바이오로직스(Biologics)": 8105.347,
+      "XDC(XDC)": 3681.891
+     },
+     "pri": {
+      "바이오로직스(Biologics)": 7281.02,
+      "XDC(XDC)": 2672.196
+     },
+     "tc": 11787.238,
+     "tp": 9953.216,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0825/2026082500945.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0324/2026032400734.pdf": {
+     "end": "2025-12-31",
+     "L": 12,
+     "cur": {
+      "바이오로직스(Biologics)": 15889.806,
+      "XDC(XDC)": 5900.212
+     },
+     "pri": {
+      "바이오로직스(Biologics)": 14731.421,
+      "XDC(XDC)": 3943.95
+     },
+     "tc": 21790.018,
+     "tp": 18675.371,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0324/2026032400734.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0819/2025081901288.pdf": {
+     "end": "2025-06-30",
+     "L": 6,
+     "cur": {
+      "바이오로직스(Biologics)": 7281.02,
+      "XDC(XDC)": 2672.196
+     },
+     "pri": {
+      "바이오로직스(Biologics)": 6961.624,
+      "XDC(XDC)": 1612.59
+     },
+     "tc": 9953.216,
+     "tp": 8574.214,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0819/2025081901288.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0325/2025032500397.pdf": {
+     "end": "2024-12-31",
+     "L": 12,
+     "cur": {
+      "바이오로직스(Biologics)": 14731.421,
+      "XDC(XDC)": 3943.95
+     },
+     "pri": {
+      "바이오로직스(Biologics)": 15128.154,
+      "XDC(XDC)": 1906.101
+     },
+     "tc": 18675.371,
+     "tp": 17034.255,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0325/2025032500397.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0821/2024082100957.pdf": {
+     "end": "2024-06-30",
+     "L": 6,
+     "cur": {
+      "바이오로직스(Biologics)": 6961.624,
+      "XDC(XDC)": 1612.59
+     },
+     "pri": {
+      "바이오로직스(Biologics)": 7634.822,
+      "XDC(XDC)": 857.224
+     },
+     "tc": 8574.214,
+     "tp": 8492.046,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0821/2024082100957.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0326/2024032601537.pdf": {
+     "end": "2023-12-31",
+     "L": 12,
+     "cur": {
+      "바이오로직스(Biologics)": 15128.154,
+      "XDC(XDC)": 1906.101
+     },
+     "pri": {
+      "바이오로직스(Biologics)": 14649.042,
+      "XDC(XDC)": 619.618
+     },
+     "tc": 17034.255,
+     "tp": 15268.66,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0326/2024032601537.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0823/2023082301068.pdf": {
+     "end": "2023-06-30",
+     "L": 6,
+     "cur": {
+      "임상 전 IND 서비스(Pre-IND services)": 2810.7,
+      "초기 임상(1·2상) 서비스(Early-phase (phases I & II) services)": 1949.7,
+      "후기 임상(3상) 서비스 및 상업 생산(Late-phase (phase III) services & commercial manufacturing)": 3603.3,
+      "기타(Others)": 128.3
+     },
+     "pri": {
+      "임상 전 IND 서비스(Pre-IND services)": 2637.7,
+      "초기 임상(1·2상) 서비스(Early-phase (phases I & II) services)": 1284.4,
+      "후기 임상(3상) 서비스 및 상업 생산(Late-phase (phase III) services & commercial manufacturing)": 3151.5,
+      "기타(Others)": 132.8
+     },
+     "tc": 8492.0,
+     "tp": 7206.4,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0823/2023082301068.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0322/2023032200863.pdf": {
+     "end": "2022-12-31",
+     "L": 12,
+     "cur": {
+      "임상 전 IND 서비스(Pre-IND services)": 4945.6,
+      "초기 임상(1·2상) 서비스(Early-phase (phases I & II) services)": 3207.8,
+      "후기 임상(3상) 서비스 및 상업 생산(Late-phase (phase III) services & commercial manufacturing)": 6854.3,
+      "기타(Others)": 261.0
+     },
+     "pri": {
+      "임상 전 IND 서비스(Pre-IND services)": 3392.0,
+      "초기 임상(1·2상) 서비스(Early-phase (phases I & II) services)": 1602.7,
+      "후기 임상(3상) 서비스 및 상업 생산(Late-phase (phase III) services & commercial manufacturing)": 4930.5,
+      "기타(Others)": 364.9
+     },
+     "tc": 15268.7,
+     "tp": 10290.1,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0322/2023032200863.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0817/2022081701085.pdf": {
+     "end": "2022-06-30",
+     "L": 6,
+     "cur": {
+      "임상 전 IND 서비스(Pre-IND services)": 2637.7,
+      "초기 임상(1·2상) 서비스(Early-phase (phases I & II) services)": 1284.4,
+      "후기 임상(3상) 서비스 및 상업 생산(Late-phase (phase III) services & commercial manufacturing)": 3151.5,
+      "기타(Others)": 132.8
+     },
+     "pri": {
+      "임상 전 IND 서비스(Pre-IND services)": 1448.5,
+      "초기 임상(1·2상) 서비스(Early-phase (phases I & II) services)": 900.1,
+      "후기 임상(3상) 서비스 및 상업 생산(Late-phase (phase III) services & commercial manufacturing)": 1928.1,
+      "기타(Others)": 130.1
+     },
+     "tc": 7206.4,
+     "tp": 4406.8,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0817/2022081701085.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0322/2022032201080.pdf": {
+     "end": "2021-12-31",
+     "L": 12,
+     "cur": {
+      "임상 전 IND 서비스(Pre-IND services)": 3392.0,
+      "초기 임상(1·2상) 서비스(Early-phase (phases I & II) services)": 1602.7,
+      "후기 임상(3상) 서비스 및 상업 생산(Late-phase (phase III) services & commercial manufacturing)": 4930.5,
+      "기타(Others)": 364.9
+     },
+     "pri": {
+      "임상 전 IND 서비스(Pre-IND services)": 2800.3,
+      "초기 임상(1·2상) 서비스(Early-phase (phases I & II) services)": 1470.3,
+      "후기 임상(3상) 서비스 및 상업 생산(Late-phase (phase III) services & commercial manufacturing)": 1254.5,
+      "기타(Others)": 87.3
+     },
+     "tc": 10290.1,
+     "tp": 5612.4,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0322/2022032201080.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0823/2021082300349.pdf": {
+     "end": "2021-06-30",
+     "L": 6,
+     "cur": {
+      "임상 전 IND 서비스(Pre-IND services)": 1448.5,
+      "임상 후 IND 서비스(Post-IND services)": 1939.3,
+      "상업 생산(Commercial manufacturing)": 888.9,
+      "기타(Others)": 130.1
+     },
+     "pri": {
+      "임상 전 IND 서비스(Pre-IND services)": 963.2,
+      "임상 후 IND 서비스(Post-IND services)": 927.2,
+      "상업 생산(Commercial manufacturing)": 29.4,
+      "기타(Others)": 24.3
+     },
+     "tc": 4406.8,
+     "tp": 1944.1,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0823/2021082300349.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0323/2021032300847.pdf": {
+     "end": "2020-12-31",
+     "L": 12,
+     "cur": {
+      "임상 전 IND 서비스(Pre-IND services)": 2800.3,
+      "임상 후 IND 서비스(Post-IND services)": 2724.8,
+      "기타(Others)": 87.3
+     },
+     "pri": {
+      "임상 전 IND 서비스(Pre-IND services)": 1808.4,
+      "임상 후 IND 서비스(Post-IND services)": 2152.0,
+      "기타(Others)": 23.3
+     },
+     "tc": 5612.4,
+     "tp": 3983.7,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0323/2021032300847.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0817/2020081701423.pdf": {
+     "end": "2020-06-30",
+     "L": 6,
+     "cur": {
+      "임상 전 IND 서비스(Pre-IND services)": 963.2,
+      "임상 후 IND 서비스(Post-IND services)": 956.6,
+      "기타(Others)": 24.3
+     },
+     "pri": {
+      "임상 전 IND 서비스(Pre-IND services)": 815.2,
+      "임상 후 IND 서비스(Post-IND services)": 791.9,
+      "기타(Others)": 0.0
+     },
+     "tc": 1944.1,
+     "tp": 1607.1,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0817/2020081701423.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0326/2020032601196.pdf": {
+     "end": "2019-12-31",
+     "L": 12,
+     "cur": {
+      "임상 전 IND 서비스(Pre-IND services)": 1808.4,
+      "임상 후 IND 서비스(Post-IND services)": 2152.0,
+      "기타(Others)": 23.3
+     },
+     "pri": {
+      "임상 전 IND 서비스(Pre-IND services)": 1451.0,
+      "임상 후 IND 서비스(Post-IND services)": 1083.5,
+      "기타(Others)": 0.0
+     },
+     "tc": 3983.7,
+     "tp": 2534.5,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0326/2020032601196.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0819/ltn20190819617.pdf": {
+     "end": "2019-06-30",
+     "L": 6,
+     "cur": {
+      "임상 전 IND 서비스(Pre-IND services)": 815.2,
+      "임상 후 IND 서비스(Post-IND services)": 791.9
+     },
+     "pri": {
+      "임상 전 IND 서비스(Pre-IND services)": 656.3,
+      "임상 후 IND 서비스(Post-IND services)": 398.1
+     },
+     "tc": 1607.1,
+     "tp": 1054.4,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0819/ltn20190819617.pdf"
+    }
+   },
+   "tried": {
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0318/ltn201903181229.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0820/ltn20180820746.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0319/ltn20180319327.pdf": 1
+   },
+   "cad": 6,
+   "ccy": "CNY",
+   "why": {
+    "2020-06-30/6": "두 번 읽은 값이 다름(다시 쓴 공고일 수 있음)",
+    "2020-12-31/12": "두 번 읽은 값이 다름(다시 쓴 공고일 수 있음)",
+    "2021-06-30/6": "두 번 읽은 값이 다름(다시 쓴 공고일 수 있음)",
+    "2022-12-31/12": "두 번 읽은 값이 다름(다시 쓴 공고일 수 있음)",
+    "2023-06-30/6": "두 번 읽은 값이 다름(다시 쓴 공고일 수 있음)"
+   }
+  },
+  "hk:02268": {
+   "names": [],
+   "reads": {
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0824/2026082401213.pdf": {
+     "end": "2026-06-30",
+     "L": 6,
+     "cur": {
+      "IND 이전 서비스(발견·전임상)": 1543.922,
+      "IND 이후 서비스(임상·상업화)": 2157.456
+     },
+     "pri": {
+      "IND 이전 서비스(발견·전임상)": 1116.274,
+      "IND 이후 서비스(임상·상업화)": 1584.595
+     },
+     "tc": 3701.378,
+     "tp": 2700.869,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0824/2026082401213.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0323/2026032301346.pdf": {
+     "end": "2025-12-31",
+     "L": 12,
+     "cur": {
+      "IND 이전 서비스(발견·전임상)": 2511.731,
+      "IND 이후 서비스(임상·상업화)": 3432.514
+     },
+     "pri": {
+      "IND 이전 서비스(발견·전임상)": 1675.643,
+      "IND 이후 서비스(임상·상업화)": 2376.677
+     },
+     "tc": 5944.245,
+     "tp": 4052.32,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0323/2026032301346.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0818/2025081801387.pdf": {
+     "end": "2025-06-30",
+     "L": 6,
+     "cur": {
+      "IND 이전 서비스(발견·전임상)": 1116.274,
+      "IND 이후 서비스(임상·상업화)": 1584.595
+     },
+     "pri": {
+      "IND 이전 서비스(발견·전임상)": 654.421,
+      "IND 이후 서비스(임상·상업화)": 1010.778
+     },
+     "tc": 2700.869,
+     "tp": 1665.199,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0818/2025081801387.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0324/2025032401212.pdf": {
+     "end": "2024-12-31",
+     "L": 12,
+     "cur": {
+      "IND 이전 서비스(발견·전임상)": 1675.643,
+      "IND 이후 서비스(임상·상업화)": 2376.677
+     },
+     "pri": {
+      "IND 이전 서비스(발견·전임상)": 926.774,
+      "IND 이후 서비스(임상·상업화)": 1197.065
+     },
+     "tc": 4052.32,
+     "tp": 2123.839,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0324/2025032401212.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0820/2024082001370.pdf": {
+     "end": "2024-06-30",
+     "L": 6,
+     "cur": {
+      "IND 이전 서비스(발견·전임상)": 654.421,
+      "IND 이후 서비스(임상·상업화)": 1010.778
+     },
+     "pri": {
+      "IND 이전 서비스(발견·전임상)": 371.273,
+      "IND 이후 서비스(임상·상업화)": 622.195
+     },
+     "tc": 1665.199,
+     "tp": 993.468,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0820/2024082001370.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0325/2024032500897.pdf": {
+     "end": "2023-12-31",
+     "L": 12,
+     "cur": {
+      "IND 이전 서비스(발견·전임상)": 926.774,
+      "IND 이후 서비스(임상·상업화)": 1197.065
+     },
+     "pri": {
+      "IND 이전 서비스(발견·전임상)": 381.071,
+      "IND 이후 서비스(임상·상업화)": 609.352
+     },
+     "tc": 2123.839,
+     "tp": 990.423,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0325/2024032500897.pdf"
+    }
+   },
+   "tried": {},
+   "cad": 6,
+   "ccy": "CNY",
+   "why": {}
+  },
+  "hk:02228": {
+   "names": [
+    "신약 발굴 솔루션(Drug discovery solutions)",
+    "AI4S 지능형 솔루션(AI for Science intelligent solutions)"
+   ],
+   "reads": {
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0819/2026081900919.pdf": {
+     "end": "2026-06-30",
+     "L": 6,
+     "cur": {
+      "신약 발굴 솔루션(Drug discovery solutions)": 200.109,
+      "AI4S 지능형 솔루션(AI for Science intelligent solutions)": 193.518
+     },
+     "pri": {
+      "신약 발굴 솔루션(Drug discovery solutions)": 435.212,
+      "AI4S 지능형 솔루션(AI for Science intelligent solutions)": 81.864
+     },
+     "tc": 393.627,
+     "tp": 517.076,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0819/2026081900919.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0325/2026032501035.pdf": {
+     "end": "2025-12-31",
+     "L": 12,
+     "cur": {
+      "신약 발굴 솔루션(Drug discovery solutions)": 537.933,
+      "AI4S 지능형 솔루션(AI for Science intelligent solutions)": 264.69
+     },
+     "pri": {
+      "신약 발굴 솔루션(Drug discovery solutions)": 103.662,
+      "AI4S 지능형 솔루션(AI for Science intelligent solutions)": 162.771
+     },
+     "tc": 802.623,
+     "tp": 266.433,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0325/2026032501035.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0827/2025082701123.pdf": {
+     "end": "2025-06-30",
+     "L": 6,
+     "cur": {
+      "신약 발굴 솔루션(Drug discovery solutions)": 435.212,
+      "AI4S 지능형 솔루션(AI for Science intelligent solutions)": 81.864
+     },
+     "pri": {
+      "신약 발굴 솔루션(Drug discovery solutions)": 60.85,
+      "AI4S 지능형 솔루션(AI for Science intelligent solutions)": 41.78
+     },
+     "tc": 517.076,
+     "tp": 102.63,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0827/2025082701123.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0328/2025032801325.pdf": {
+     "end": "2024-12-31",
+     "L": 12,
+     "cur": {
+      "AI4S 지능형 솔루션(AI for Science intelligent solutions)": 162.771,
+      "신약 발굴 솔루션(Drug discovery solutions)": 103.662
+     },
+     "pri": {
+      "AI4S 지능형 솔루션(AI for Science intelligent solutions)": 86.692,
+      "신약 발굴 솔루션(Drug discovery solutions)": 87.728
+     },
+     "tc": 266.433,
+     "tp": 174.42,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0328/2025032801325.pdf"
+    }
+   },
+   "tried": {},
+   "cad": 6,
+   "ccy": "CNY",
+   "why": {}
+  }
+ }
 }
