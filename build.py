@@ -1362,6 +1362,41 @@ FIN = load_fin()
 FIN_DROP = {}
 
 
+def _fin_from_seg_ai():
+    """AI 가 옛 공고로 이은 사업부(seg_hand_ai.json)가 있는데 실적 차트에 그 분기·반기 총매출이 없으면, 사업부 합(= 공고 총매출,
+    3% 안으로 검산한 것)으로 칸을 새로 넣는다. 있는 칸은 안 건드린다 — 사업부 그림의 기간 축이 실적 차트를 따라가서, 총매출이
+    없으면 옛 사업부가 안 보였다(12/17 우시앱텍: 야후가 1Q25 부터라 2022~24 사업부가 잘렸다). 통화가 같을 때만."""
+    n = 0
+    for key, st in _SEG_HAND_AI.items():
+        fp = FIN_PK.get(key)
+        if not fp or fp.get("freq") not in ("Q", "H"):
+            continue
+        hf = HERE / "data" / "seg_hand" / (key.replace(":", "_") + ".json")
+        try:
+            hrec = json.loads(hf.read_text(encoding="utf-8")) if hf.exists() else {}
+        except ValueError:
+            hrec = {}
+        cur = hrec.get("cur") or st.get("cur")
+        if (cur or "").upper() != (fp.get("cur") or "").upper():
+            continue
+        m = 3 if fp["freq"] == "Q" else 6
+        from scrape_fin_intl import label_of as _lo
+        have = {p[0] for p in fp["points"]}
+        add = []
+        for r in ((hrec.get("seg") or {}).get("periods") or []) + (st.get("periods") or []):
+            if r.get("months") != m:
+                continue
+            lab = _lo(r["end"]) if m == 3 else h_label(r["end"])
+            tot = sum(x for x in (r.get("v") or {}).values() if x and x > 0)
+            if lab not in have and tot > 0:
+                add.append([lab, round(tot * 1e6), None])
+                have.add(lab)
+        if add:
+            fp["points"] = sorted(fp["points"] + add, key=lambda p: _lab_key(p[0]))
+            n += len(add)
+    print(f"  사업부 합으로 채운 총매출 칸(AI 옛 공고): {n:,}칸")
+
+
 def _fin_cells():
     try:
         cells = json.loads((HERE / "data" / "fin_cells.json").read_text(encoding="utf-8"))["stocks"]
@@ -2857,16 +2892,24 @@ def eu_seg_hand(sub="eu_seg", prefix="eu:"):
                     ps = sorted(rec["seg"]["periods"], key=lambda r: r["end"])
                     cad_ = ps[-1].get("months")
                     ps = [r for r in ps if r.get("months") == cad_]
-                    mk, prev = list(rec["seg"].get("marks") or []), None
+                    mk = list(rec["seg"].get("marks") or [])
+                    shr = {}
                     for r in ps:
                         v = r.get("v") or {}
                         t = sum(x for x in v.values() if x) or 1
-                        big = {n for n, x in v.items() if x and x > 0.03 * t}
-                        if prev is not None and big != prev:
-                            lab = _lo(r["end"]) if cad_ == 3 else h_label(r["end"])
-                            if lab not in {m[0] for m in mk}:
-                                mk.append([lab, "사업부 기준 바뀜"])
-                        prev = big
+                        for n_, x in v.items():
+                            shr[n_] = max(shr.get(n_, 0), (x or 0) / t)
+                    labs = [(_lo(r["end"]) if cad_ == 3 else h_label(r["end"])) for r in ps]
+                    for n_, sh in shr.items():                 # 3%+ 줄이 처음 생기거나 사라진 자리만(들쭉날쭉한 자잘한 줄은 무시)
+                        if sh < 0.03:
+                            continue
+                        idx = [i for i, r in enumerate(ps) if (r.get("v") or {}).get(n_)]
+                        if not idx:
+                            continue
+                        for i in (idx[0], idx[-1] + 1):
+                            if 0 < i < len(ps) and labs[i] not in {m_[0] for m_ in mk}:
+                                mk.append([labs[i], "사업부 기준 바뀜"])
+                    mk.sort(key=lambda m_: labs.index(m_[0]) if m_[0] in labs else 0)
                     if mk:
                         rec["seg"]["marks"] = mk
         one = {}
@@ -3862,19 +3905,37 @@ def dedupe_moved(rows):
     for r in rows:
         by.setdefault((r[1], r[3]), []).append(r)
     drop = set()
+    stale = 0
     for (code, fy), rs in by.items():
         if len(rs) < 2 or not fy:
             continue
         rs = sorted(rs, key=lambda r: r[0])
+        per = _nq_period(fy)
+        done = {x.get("period") for x in ((FIN.get("us:" + str(code)) or {}).get("eps") or {}).get("done") or []}
         for a_, b_ in zip(rs, rs[1:]):
             if (date.fromisoformat(b_[0]) - date.fromisoformat(a_[0])).days > 20:
+                # **이미 낸 분기를 나스닥이 몇 주 뒤에 또 세운 줄**(12/17 회원님 "왜 자꾸 날짜를 틀리냐" 점검: 트립닷컴 11/16·12/01,
+                # 캐네디언솔라 11/12·12/03, 브루어 11/16·12/08 …). 나스닥 EPS 이력에 그 분기 실제치가 이미 있으면 뒷줄을 뺀다.
+                # 실제치가 없으면 둔다 — 10-Q 를 미룬 회사(허브그룹 NT 10-Q)는 정말 늦게 발표한다.
+                if per and per in done:
+                    drop.add(id(b_))
+                    stale += 1
                 continue
             ka, kb = (a_[14] == 1), (b_[14] == 1)
             loser = a_ if (kb and not ka) or (ka == kb) else b_
             drop.add(id(loser))
     if drop:
-        print(f"  us: 날짜를 옮긴 회사의 옛 줄 {len(drop):,}건 뺌")
+        print(f"  us: 날짜를 옮긴 회사의 옛 줄 {len(drop) - stale:,}건 · 이미 낸 분기를 다시 세운 줄 {stale:,}건 뺌")
     return [r for r in rows if id(r) not in drop]
+
+
+_NQ_MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+
+
+def _nq_period(fy):
+    """'2026년 9월 분기' -> 'Sep 2026'(나스닥 EPS 이력의 period 꼴). 못 읽으면 ''."""
+    m = re.match(r"(\d{4})년 (\d{1,2})월", fy or "")
+    return f"{_NQ_MON[int(m.group(2)) - 1]} {m.group(1)}" if m else ""
 
 
 def write_seg_holes(screen=None):
@@ -7064,6 +7125,7 @@ def build():
               if (rec.get("points") or rec.get("eps")) and s in on_screen}
     print(f"  반을 갈라 만든 가짜 분기 → 반기로: {FAKE_Q[0]}곳")
     _fin_cells()
+    _fin_from_seg_ai()
     attach_nq()
     attach_mg()
     names_of = {}
@@ -13309,6 +13371,13 @@ function rtApply(ev) {
   // 예정일보다 이르거나, 장후 회사인데 그날 장 마감(15:55 ET) 전 기사면 발표가 아니다. 이미 실제 시각(8-K)으로 굳은 줄도 안 옮긴다.
   const news = /뉴스/.test(ev.src || '');
   if (r && news && (r[14] === 1 || ev.date < r[0] || (ev.date === r[0] && r[10] === '장후' && (ev.time || '') < '15:55'))) return false;
+  // 캘린더 예정일(±4일)에 없는 공시·기사는 **새 분기 숫자가 있을 때만** 발표로 싣는다(회원님 12/17: "앱러빈 오늘 실적발표 아니잖아").
+  // 12/16 앱러빈은 6주 지난 3분기 기사, 스틸다이내믹스는 분기 중간 가이던스 — 둘 다 이미 가진 3Q26 숫자였는데 새 줄(✓)을 만들었다.
+  if (!r) {
+    const lab = ev.point && ev.point[0];
+    const have = lab && ((D.fin[key] || {}).points || []).some(p => p[0] === lab && p[1] != null);
+    if (have || /이미 발표된 분기|실적 아님/.test(ev.tgWhy || '') || (m === 'us' && !lab)) return false;
+  }
   if (r && lateFile) {}                                   // 다음 날 아침 서류 — 날짜도 안 옮기고 줄도 새로 만들지 않는다
   else if (r) { r[0] = ev.date; r[12] = ev.kstDate; r[13] = ev.kstTime; r[14] = 1; }
   else {
