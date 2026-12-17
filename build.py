@@ -2907,7 +2907,7 @@ def eu_seg_hand(sub="eu_seg", prefix="eu:"):
                         if not idx:
                             continue
                         for i in (idx[0], idx[-1] + 1):
-                            if 0 < i < len(ps) and labs[i] not in {m_[0] for m_ in mk}:
+                            if 0 < i < len(ps) and not any(abs(i - labs.index(m_[0])) <= 1 for m_ in mk if m_[0] in labs):
                                 mk.append([labs[i], "사업부 기준 바뀜"])
                     mk.sort(key=lambda m_: labs.index(m_[0]) if m_[0] in labs else 0)
                     if mk:
@@ -2964,8 +2964,9 @@ def eu_seg_hand(sub="eu_seg", prefix="eu:"):
                         if not idx or sh < 0.03:
                             continue
                         for i in (idx[0], idx[-1] + 1):
-                            if 0 < i < len(hp) and hp[i][0] not in {m_[0] for m_ in mk}:
-                                mk.append([hp[i][0], "사업부 기준 바뀜"])
+                            hl_ = [r[0] for r in hp]
+                            if 0 < i < len(hp) and not any(abs(i - hl_.index(m_[0])) <= 1 for m_ in mk if m_[0] in hl_):
+                                mk.append([hp[i][0], "사업부 기준 바뀜"])   # 바로 옆 칸 점선은 하나만(글자 겹침)
                     if len(hp) >= 4:
                         one[ax]["h"] = {"names": hn, "pts": hp, "marks": mk or [[hp[0][0], ""]]}
         if one:
@@ -11043,7 +11044,9 @@ function finBlock(m, code) {
   if (sg) html += segChart(sg, f.cur || 'USD');
   // 분기 사업부보다 옛 해를 반기로 길게(우시앱텍 1H18~ — 옛 분기 보고서엔 사업부 표가 없다, 12/17)
   if (sg && D.seg[key] && D.seg[key].h) { const sh = usdSeg(Object.assign({}, D.seg[key].h), cur0);
-    if (sh) html += segChart(Object.assign(sh, { ax: '반기 사업부', marks: (sh.marks || []).filter(m => m[1]) }), f.cur || 'USD'); }
+    const rg0 = SEG_RG; SEG_RG = null;                 // 위 기간 고르기(분기)에 안 묶는다 — 1H18 부터 다(12/17)
+    if (sh) html += segChart(Object.assign(sh, { ax: '반기 사업부', marks: (sh.marks || []).filter(m => m[1]) }), f.cur || 'USD');
+    SEG_RG = rg0; }
   const sn = D.segNone && D.segNone[key];
   if (!sg && sn && sn.s) html += '<p class="finnote">이 회사는 <b>사업부를 나누지 않습니다</b> — 결산단신에 「単一セグメント」' +
     '(단일 사업부라 세그먼트 정보 생략)로 적혀 있어 사업부별 매출이 공시되지 않습니다.</p>';
