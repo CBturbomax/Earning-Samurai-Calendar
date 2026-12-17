@@ -142,5 +142,10 @@ UTC 에 아홉 시간을 더한다.
 - 지금: 회원님이 웹에서 기기 코드로 새로 로그인(코드는 공개키로 잠가 공개 로그에 안 남김) → Actions 캐시 `codex-auth-*`(~/.codex-store/auth.enc)에 잠가 둠 — 공개 저장소라 파일로 커밋하지 않는다
   (열쇠 = sha256("codex-auth:"+EDINETDB_KEY), aes-256-cbc pbkdf2). 주인은 `codex_refresh.yml` 하나 — 매일 갱신·재저장.
   코덱스 쓰는 워크플로 아홉(ai_desc·ai_fill·ai_fpi·ai_mon·ai_names·ai_seg·qa_jp·qa_us·seg_hand_ai)은 `codex_auth.sh` 로 읽기만(못 열면 Secrets).
+- 다시 로그인하는 법(12/17 실제로 한 것): `probe-codexlogin` 가지의 probe.yml 을 `gh workflow run probe.yml --ref probe-codexlogin` 으로 돌린다 →
+  주소·코드가 세션이 만든 공개키로 잠겨 `probe-login` 가지에 올라온다(세션의 개인키로 풀어 회원님께 드림, 15분 안) → 회원님이
+  https://auth.openai.com/codex/device 에 코드 입력 → 로그인이 `probe-out/codex_auth.enc` 로 → main 에서 codex_refresh.yml 을 돌리면
+  그 파일을 캐시보다 먼저 쓰고 저장한 뒤 probe-out 에서 지운다. 세션이 바뀌면 키를 새로 만들어 `.github/login_pub.pem` 을 바꾼다.
+- 12/17: 로그인은 됐는데 코덱스 호출이 "Your workspace is out of credits" — 로그인한 챗GPT 작업공간에 코덱스 사용량이 없음.
 - Railway 는 따로(Railway 변수의 CODEX_AUTH_JSON). 같은 로그인을 나눠 쓰면 서로 갱신 토큰을 죽이니 섞지 않는다.
 - 다시 죽으면: probe.yml 의 기기 코드 로그인을 가지에서 돌려 회원님께 주소·코드를 드리고, codex_refresh.yml 의 「처음 한 번」 단계처럼 캐시에 넣는다(캐시가 비면 probe-out 의 codex_auth.enc 를 받는다 — 넣은 뒤엔 probe-out 에서 지운다).

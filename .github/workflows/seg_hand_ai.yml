@@ -31,6 +31,10 @@ jobs:
     timeout-minutes: 30
     env:
       CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
+      EDINETDB_KEY: ${{ secrets.EDINETDB_KEY }}     # 잠근 코덱스 로그인을 여는 열쇠(codex_auth.sh)
+      # 코덱스가 막히면(크레딧·한도·로그인) 클로드 1번 → 2번으로 넘어간다(ai_seg._switch, 회원님 12/17 "토큰 없으면 클로드로")
+      TOK1: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      TOK2: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN_2 }}
       AI_ENGINE: codex
       CODEX_EFFORT: low
     steps:
@@ -54,8 +58,9 @@ jobs:
         run: |
           mkdir -p ~/.codex && bash "$GITHUB_WORKSPACE/.github/scripts/codex_auth.sh" > ~/.codex/auth.json && chmod 600 ~/.codex/auth.json
           npm install -g @openai/codex >/dev/null 2>&1 && codex --version
+          npm install -g @anthropic-ai/claude-code >/dev/null 2>&1 && claude --version || true   # 넘어갈 때 바로 쓰게
       - name: 🤖 손값 사업부 이어 채우기
-        if: env.CODEX_AUTH_JSON != ''
+        if: env.CODEX_AUTH_JSON != '' || env.TOK1 != ''
         continue-on-error: true
         timeout-minutes: 18
         env:
@@ -69,7 +74,7 @@ jobs:
           else (cd /tmp && python "$W/ai_seg_hand.py" $ONLY) | tee ai.log; fi       # 저장소 밖에서 — CLAUDE.md 가 프롬프트에 붙지 않게
           { echo '### 손값 사업부 이어 채우기'; echo '```'; tail -40 ai.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: 저장소에 반영
-        if: env.CODEX_AUTH_JSON != '' && github.event.inputs.replay == ''
+        if: (env.CODEX_AUTH_JSON != '' || env.TOK1 != '') && github.event.inputs.replay == ''
         run: |
           set -u
           git config user.name  "github-actions[bot]"
