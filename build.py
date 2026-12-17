@@ -3761,19 +3761,37 @@ def dedupe_moved(rows):
     for r in rows:
         by.setdefault((r[1], r[3]), []).append(r)
     drop = set()
+    stale = 0
     for (code, fy), rs in by.items():
         if len(rs) < 2 or not fy:
             continue
         rs = sorted(rs, key=lambda r: r[0])
+        per = _nq_period(fy)
+        done = {x.get("period") for x in ((FIN.get("us:" + str(code)) or {}).get("eps") or {}).get("done") or []}
         for a_, b_ in zip(rs, rs[1:]):
             if (date.fromisoformat(b_[0]) - date.fromisoformat(a_[0])).days > 20:
+                # **이미 낸 분기를 나스닥이 몇 주 뒤에 또 세운 줄**(12/17 회원님 "왜 자꾸 날짜를 틀리냐" 점검: 트립닷컴 11/16·12/01,
+                # 캐네디언솔라 11/12·12/03, 브루어 11/16·12/08 …). 나스닥 EPS 이력에 그 분기 실제치가 이미 있으면 뒷줄을 뺀다.
+                # 실제치가 없으면 둔다 — 10-Q 를 미룬 회사(허브그룹 NT 10-Q)는 정말 늦게 발표한다.
+                if per and per in done:
+                    drop.add(id(b_))
+                    stale += 1
                 continue
             ka, kb = (a_[14] == 1), (b_[14] == 1)
             loser = a_ if (kb and not ka) or (ka == kb) else b_
             drop.add(id(loser))
     if drop:
-        print(f"  us: 날짜를 옮긴 회사의 옛 줄 {len(drop):,}건 뺌")
+        print(f"  us: 날짜를 옮긴 회사의 옛 줄 {len(drop) - stale:,}건 · 이미 낸 분기를 다시 세운 줄 {stale:,}건 뺌")
     return [r for r in rows if id(r) not in drop]
+
+
+_NQ_MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+
+
+def _nq_period(fy):
+    """'2026년 9월 분기' -> 'Sep 2026'(나스닥 EPS 이력의 period 꼴). 못 읽으면 ''."""
+    m = re.match(r"(\d{4})년 (\d{1,2})월", fy or "")
+    return f"{_NQ_MON[int(m.group(2)) - 1]} {m.group(1)}" if m else ""
 
 
 def write_seg_holes(screen=None):
@@ -13196,6 +13214,13 @@ function rtApply(ev) {
   // 예정일보다 이르거나, 장후 회사인데 그날 장 마감(15:55 ET) 전 기사면 발표가 아니다. 이미 실제 시각(8-K)으로 굳은 줄도 안 옮긴다.
   const news = /뉴스/.test(ev.src || '');
   if (r && news && (r[14] === 1 || ev.date < r[0] || (ev.date === r[0] && r[10] === '장후' && (ev.time || '') < '15:55'))) return false;
+  // 캘린더 예정일(±4일)에 없는 공시·기사는 **새 분기 숫자가 있을 때만** 발표로 싣는다(회원님 12/17: "앱러빈 오늘 실적발표 아니잖아").
+  // 12/16 앱러빈은 6주 지난 3분기 기사, 스틸다이내믹스는 분기 중간 가이던스 — 둘 다 이미 가진 3Q26 숫자였는데 새 줄(✓)을 만들었다.
+  if (!r) {
+    const lab = ev.point && ev.point[0];
+    const have = lab && ((D.fin[key] || {}).points || []).some(p => p[0] === lab && p[1] != null);
+    if (have || /이미 발표된 분기|실적 아님/.test(ev.tgWhy || '') || (m === 'us' && !lab)) return false;
+  }
   if (r && lateFile) {}                                   // 다음 날 아침 서류 — 날짜도 안 옮기고 줄도 새로 만들지 않는다
   else if (r) { r[0] = ev.date; r[12] = ev.kstDate; r[13] = ev.kstTime; r[14] = 1; }
   else {
