@@ -737,6 +737,21 @@ HK_WEAK_KEEP = {"hk:01970", "hk:01666", "hk:01830"}
 HK_BEAUTY = _re.compile(r"미용|뷰티|화장품|코스메틱|성형|에스테틱|피부 관리|피부관리|스킨케어|향수|색조|(?i:beauty|cosmetic|skincare|skin care|aesthetic)")
 
 
+# 홍콩·미국에 같이 상장한 **같은 회사**(회원님 12/18 비원 메디슨 6160: 홍콩 쪽은 4Q21 부터·제품별 3분기뿐인데 미국 ONC 는 SEC 원문 1Q17 부터).
+# 짝이 맞는 것만 손으로 적는다 — 영문 이름 자동 짝짓기는 틀린다(홍콩 FIRST SERVICE ≠ 캐나다 FirstService, 홍콩 PROGRESSIVE P ≠ 미국 프로그레시브).
+# build.py 의 dual_fill 이 이력이 긴 쪽으로 짧은 쪽을 메운다(겹치는 분기 매출이 맞을 때만 — 통화가 다르면 비율이 일정할 때만).
+HK_US_DUAL = {
+    "hk:06160": "us:ONC",  "hk:09987": "us:YUMC", "hk:09688": "us:ZLAB", "hk:00013": "us:HCM",
+    "hk:09988": "us:BABA", "hk:09618": "us:JD",   "hk:09999": "us:NTES", "hk:09888": "us:BIDU",
+    "hk:09626": "us:BILI", "hk:09961": "us:TCOM", "hk:09868": "us:XPEV", "hk:02015": "us:LI",
+    "hk:09866": "us:NIO",  "hk:09898": "us:WB",   "hk:01698": "us:TME",  "hk:02423": "us:BEKE",
+    "hk:02026": "us:PONY", "hk:09901": "us:EDU",  "hk:02057": "us:ZTO",  "hk:09896": "us:MNSO",
+    "hk:02518": "us:ATHM", "hk:01179": "us:HTHT", "hk:03896": "us:KC",   "hk:02391": "us:TUYA",
+    "hk:02390": "us:ZH",   "hk:09991": "us:BZUN", "hk:02525": "us:HSAI", "hk:00800": "us:WRD",
+    "hk:06623": "us:LU",   "hk:03660": "us:QFIN", "hk:06686": "us:NOAH",
+}
+
+
 def blocked(mkt, code):
     """회원님이 영원히 빼라고 한 회사인가(data/blocked.json)."""
     return f"{mkt}:{code}" in blocked_set()

@@ -32,7 +32,7 @@ from descriptions import DESC_KO
 from markets import (CAP_STEPS, HK_TYPICAL, HKT, HOLIDAYS, JP_TYPICAL, KST, ETF_TITLE,
                      MARKET_KO, MARKET_ORDER, MARKETS, SECTOR_KO, SEG_KO_CJK,
                      SEG_KO_EN, SEG_KO_FULL, TIMING_KO, US_AMC, US_BMO, US_EDT,
-                     US_EST, US_SECTOR_KO, USD_KRW, holiday_ko, excluded, us_listed_only, JP_NOCAP_KEEP, JP_NOCAP_DROP, US_LISTED_KEEP, blocked, blocked_set, hk_too_small, too_small, MIN_KRW_BY_MKT, SMALL_KEEP, HK_WEAK_KEEP, HK_BEAUTY)
+                     US_EST, US_SECTOR_KO, USD_KRW, holiday_ko, excluded, us_listed_only, JP_NOCAP_KEEP, JP_NOCAP_DROP, US_LISTED_KEEP, blocked, blocked_set, hk_too_small, too_small, MIN_KRW_BY_MKT, SMALL_KEEP, HK_WEAK_KEEP, HK_BEAUTY, HK_US_DUAL)
 from translit import to_korean
 
 HERE = Path(__file__).parent
@@ -357,9 +357,12 @@ def merge_jp_past(raw: dict):
     # 「アサヒグループホールディングス」로 뜬다(3,284건 중 1,391건이 그랬다).
     # 같은 회사의 닛케이 줄에 있으면 그쪽 값을 옮겨 적는다. 지어내는 것이 아니라
     # 같은 회사의 같은 값이다. 닛케이에 없으면(646건) TDnet 줄임말을 그대로 둔다.
+    # **가장 새 줄**의 이름을 쓴다 — 첫 줄을 쓰면 이름을 바꾼 회사가 옛 이름으로 남았다
+    # (12/18 7606 ユナイテッドアローズ → ＴＡＢＡＹＡホールディングス 가 11월 발표에도 옛 이름).
     side = {}
     for r in raw["rows"]:
-        side.setdefault(r["code"], r)
+        if r["code"] not in side or (r.get("date") or "") >= (side[r["code"]].get("date") or ""):
+            side[r["code"]] = r
     for r in rows:
         ref = side.get(r["code"])
         if not ref:
@@ -6453,14 +6456,60 @@ def _names_ai():
 
 NAMES_AI = _names_ai()
 
+# 이름이 바뀐 회사(name_moves.py — 회원님 12/18 「베이진이 비원 메디슨으로 바뀌어 못 찾았다. 이름이 바뀌면 알아서, 한동안은 (구 옛 이름)도」)
+import name_moves                                             # noqa: E402
+NAME_MOVES = name_moves.load().get("moves", {})
+NAME_MOVES_ON = name_moves.active()
+
+
+def hand_ko(mkt, code, ko):
+    """사람 사전(NOTABLE·NAMES) 이름이 **바뀌기 전 이름 그대로**면 버린다 — 사전을 고치기 전까지 옛 이름이 뜨면 안 된다."""
+    m = NAME_MOVES.get(mkt + ":" + code)
+    if ko and m and name_moves.base(ko) == m.get("old"):
+        return ""
+    return ko
+
+
+def ai_ko(mkt, code, src):
+    """AI 한글 이름 — 이름이 바뀐 회사는 새 원문에 대해 받은 것만 쓴다."""
+    a = NAMES_AI.get(mkt + ":" + code)
+    if not a:
+        return ""
+    m = NAME_MOVES.get(mkt + ":" + code)
+    if m and a[1] and src and a[1] != src:
+        return ""
+    return a[0]
+
+
+def tag_old_names(rows):
+    """잡은 날부터 180일은 「새 이름(구 옛 이름)」. 검색도 옛 이름으로 찾힌다(이름 칸이 찾는 말에 들어간다)."""
+    n = set()
+    newest = {}
+    for p in rows:                                     # 옛 이름으로 낸 지난 발표 줄도 새 이름으로 맞춘다(한 회사 두 이름 X)
+        k = p[9] + ":" + p[1]
+        if k in NAME_MOVES and (k not in newest or (p[0] or "9999") >= (newest[k][0] or "9999")):
+            newest[k] = p
+    for p in rows:
+        k = p[9] + ":" + p[1]
+        if k in newest and newest[k] is not p:
+            p[2], p[7], p[8] = newest[k][2], newest[k][7], newest[k][8]
+        m = NAME_MOVES_ON.get(k)
+        old = (m or {}).get("old") or ""
+        if not old or old in p[2] or name_moves.norm(old) == name_moves.norm(p[2]):
+            continue
+        p[2] = f"{p[2]}(구 {old})"
+        n.add(k)
+    return n
+
 
 def pack_jp(r):
     """일본만 기계 변환을 거친다. 원본이 일본어라 그대로는 훑어보기가 안 된다."""
-    ko, lvl = to_korean(r["name"], companies.NOTABLE.get(r["code"], ("",))[0])
-    ai = NAMES_AI.get("jp:" + r["code"])
-    if ai and r["code"] not in companies.NOTABLE and (lvl == 0 or not re.search(r"[가-힣]", ko)
-                                                      or re.search(r"[぀-ヿ㐀-鿿]", ko)):
-        ko, lvl = ai[0], 1                                  # 기계 변환(한자 한국음)보다 그 회사를 아는 쪽이 낫다
+    hand = hand_ko("jp", r["code"], companies.NOTABLE.get(r["code"], ("",))[0])
+    ko, lvl = to_korean(r["name"], hand)
+    ai = ai_ko("jp", r["code"], r["name"])
+    if ai and not hand and (lvl == 0 or not re.search(r"[가-힣]", ko)
+                            or re.search(r"[぀-ヿ㐀-鿿]", ko)):
+        ko, lvl = ai, 1                                  # 기계 변환(한자 한국음)보다 그 회사를 아는 쪽이 낫다
     return [r["date"], r["code"], ko,
             r.get("fy", "").replace("月期", "월 결산"),
             KIND_MAP.get(r.get("kind", ""), r.get("kind", "")),
@@ -6536,10 +6585,10 @@ def pack_en(r, mkt):
     cur = DICTS[mkt].NOTABLE.get(r["code"])
     # NOTABLE 은 ★까지 붙는 목록이라 이름만 고치고 싶을 때 쓸 수가 없다.
     # 그래서 시장마다 '이름만 바꾸는' NAMES 를 따로 둔다(없는 시장도 있다).
-    ko = cur[0] if cur else getattr(DICTS[mkt], "NAMES", {}).get(r["code"], "")
+    ko = hand_ko(mkt, r["code"], cur[0] if cur else getattr(DICTS[mkt], "NAMES", {}).get(r["code"], ""))
     name = r.get("name", "")
-    if not ko and (mkt + ":" + r["code"]) in NAMES_AI:
-        ko = NAMES_AI[mkt + ":" + r["code"]][0]             # 사전에 없는 영문 이름 → 한국에서 부르는 이름(AI)
+    if not ko:
+        ko = ai_ko(mkt, r["code"], name)                    # 사전에 없는 영문 이름 → 한국에서 부르는 이름(AI)
     # 미국의 time 은 장전/장후 구분, 홍콩의 time 은 실제 시각(HH:MM)이다.
     raw_time = r.get("time", "")
     timing = TIMING_KO.get(raw_time, "") if mkt == "us" else ""
@@ -6903,6 +6952,86 @@ def ann_kr(ann, packed):
     return ann
 
 
+_FX_Q = {}
+
+
+def dual_fill(seg, geo, seg_now):
+    """홍콩·미국에 같이 상장한 같은 회사(markets.HK_US_DUAL) — 이력이 긴 쪽으로 짧은 쪽을 메운다(회원님 12/18 비원 메디슨 6160).
+    홍콩 쪽은 stockanalysis(위안으로 바꾼 값)라 4Q21 부터였고, 미국 ONC 는 SEC 원문(10-Q·달러) 1Q17 부터였다 — 같은 회사가 홍콩 탭에서만 짧았다.
+      · 같은 통화: 겹치는 분기 매출이 2% 안에서 80% 이상 맞으면 짧은 쪽에 **없는 분기만** 더한다.
+      · 다른 통화(한쪽이 환산 값): 겹치는 분기가 넷 이상이고 매출 비율이 모두 중앙값의 4% 안(환율 말고는 같은 숫자)일 때만
+        긴 쪽 기록을 **통째로** 쓴다 — 한 차트에 두 통화를 섞지 않는다. 사업부·지역 그림도 같이 옮긴다(통화가 맞게).
+    사업부·지역은 통화가 같아진 뒤, 긴 쪽 그림이 칸이 더 많으면 그것으로 바꾼다."""
+    global _FX_Q
+    try:
+        _FX_Q = json.loads((HERE / "data" / "fx_q.json").read_text(encoding="utf-8")).get("rates") or {}
+    except (OSError, ValueError):
+        _FX_Q = {}
+    n_fin, n_seg, done = 0, 0, []
+    for a, b in HK_US_DUAL.items():
+        A, B = FIN_PK.get(a), FIN_PK.get(b)
+        if not A or not B or not A.get("points") or not B.get("points"):
+            continue
+        if A.get("freq") != B.get("freq"):
+            continue
+        first = lambda R: min(lab_key(p[0]) for p in R["points"] if p[1])
+        long_, short_ = (b, a) if first(B) < first(A) else (a, b)
+        L, S = FIN_PK[long_], FIN_PK[short_]
+        if first(L) >= first(S):
+            continue
+        lv = {p[0]: p[1] for p in L["points"] if p[1]}
+        pairs = [(p[1], lv[p[0]]) for p in S["points"] if p[1] and lv.get(p[0])]
+        if len(pairs) < 4:
+            continue
+        same = (L.get("cur") or "") == (S.get("cur") or "")
+        if same:
+            ok = sum(1 for x, y in pairs if abs(x / y - 1) <= 0.02) / len(pairs) >= 0.8
+        else:
+            # 환산 값끼리는 그 분기 환율로 맞춰 본다(data/fx_q.json — 달러당 몇). 홍콩 쪽(stockanalysis)은 환산이 들쭉날쭉해
+            # 같은 회사도 분기 환율과 ±7% 어긋났다(6160: 3Q23 6.74 · 실제 7.2). 모든 분기 12% 안 · 가운데 값 4% 안.
+            fxr = (_FX_Q or {})
+            def implied(lab):
+                m = re.match(r"^([1-4])Q(\d\d)$", lab or "")
+                if not m:
+                    return None
+                ym = f"20{m.group(2)}-{int(m.group(1)) * 3:02d}"
+                u = lambda c: 1.0 if c == "USD" else (fxr.get(c) or {}).get(ym)
+                a_, b_ = u(S.get("cur")), u(L.get("cur"))
+                return a_ / b_ if a_ and b_ else None
+            dev = []
+            for p in S["points"]:
+                if p[1] and lv.get(p[0]):
+                    im = implied(p[0])
+                    if im:
+                        dev.append(p[1] / lv[p[0]] / im)
+            dev.sort()
+            ok = len(dev) >= 4 and abs(dev[len(dev) // 2] - 1) <= 0.04 and all(abs(d - 1) <= 0.12 for d in dev)
+        if not ok:
+            print(f"    같은 회사 짝 {a}·{b}: 겹치는 분기 매출이 안 맞아 안 메움")
+            continue
+        if same:
+            have = {p[0] for p in S["points"]}
+            add = [p for p in L["points"] if p[0] not in have]
+            if not add:
+                continue
+            FIN_PK[short_] = dict(S, points=sorted(S["points"] + add, key=lambda p: lab_key(p[0])))
+        else:
+            FIN_PK[short_] = {k: v for k, v in L.items() if k not in ("eps",)}
+        FIN_PK[short_]["dual"] = long_.split(":")[1]
+        n_fin += 1
+        done.append(f"{short_}←{long_}")
+        for G in (seg, geo):
+            gl, gs = G.get(long_), G.get(short_)
+            if gl and (not same or not gs or len(gl.get("pts") or []) > len(gs.get("pts") or [])):
+                G[short_] = gl
+                n_seg += 1
+            elif not same and gs:
+                del G[short_]                       # 통화가 바뀐 실적에 옛 통화 그림을 남기지 않는다
+        if not same and short_ in seg_now:
+            del seg_now[short_]
+    print(f"  홍콩·미국 동시 상장 같은 회사: 실적 {n_fin}곳 · 사업부·지역 그림 {n_seg}개 메움 — {' '.join(done)}")
+
+
 def ann_siblings(ann, packed):
     """종류주(HEI.A·PBR.A·LEN.B)는 소스에 표가 없다 — 같은 회사의 다른 주식(HEI·PBR·LEN) 표를 같이 쓴다(회원님 12/12 "컨센 빈칸 다 채워").
     회사 숫자(매출·이익·시총)는 같은 회사라 그대로다. 형제가 둘 다 없으면(버크셔 A·B) 비워 둔다."""
@@ -7208,7 +7337,7 @@ def build():
         if not cur and c not in US_LISTED_KEEP and not has_history("us:" + c):
             nodate_skip.append(c)
             continue
-        ko = cur[0] if cur else getattr(DICTS["us"], "NAMES", {}).get(c, "") or (NAMES_AI.get("us:" + c) or [""])[0]
+        ko = hand_ko("us", c, cur[0] if cur else getattr(DICTS["us"], "NAMES", {}).get(c, "")) or ai_ko("us", c, r["name"])
         sec = r["sector"] or SECTORS.get("us:" + c, "")
         nodate.append(["", c, ko or r["name"], "", "", US_SECTOR_KO.get(sec, sec), "", r["name"], 2, "us", "", r["cap"], "", "", 0])
     # 한국 — 발표 줄이 아직 없는 회사도 검색·상세창·비교 탭에는 나온다(위 미국 nodate 와 같은 길). 목록은 earnings_kr.json companies.
@@ -7689,6 +7818,10 @@ def build():
     # 실적 브리핑 재료 둘. 회사가 공시한 통기 예상(일본 결산단신의 예상란)과
     # 공시 원문에서 옮긴 한국어 코멘트(briefs.py). 코멘트는 (종목, 분기) 열쇠라
     # 다음 분기가 오면 자동으로 내려간다 — 낡은 말이 새 분기에 붙는 것을 막는다.
+    try:
+        dual_fill(seg, geo_out, seg_now)
+    except Exception as e:                        # noqa: BLE001
+        print(f"  ! 홍콩·미국 동시 상장 메우기 실패: {e!r}")
     fcst = {k: v for k, v in load_fcst().items() if k in on_screen}
     briefs = {k: v for k, v in BRIEFS.items() if k in on_screen}
     if fcst:
@@ -7696,6 +7829,10 @@ def build():
     if briefs:
         print(f"  실적 코멘트(한국어) {len(briefs):,}종목")
 
+    _moved = tag_old_names(packed) | tag_old_names(nodate)
+    if NAME_MOVES:
+        print(f"  이름 바뀐 회사: 장부 {len(NAME_MOVES)}곳 · 화면에 (구 옛 이름) {len(_moved)}곳"
+              + (" — " + " ".join(sorted(_moved)[:12]) if _moved else ""))
     payload = {
         "rows": packed,
         "nodate": nodate,
@@ -12715,7 +12852,10 @@ const FIND = (() => {
              // 찾는 말: 코드 · 한글명 · 원문 · 주목종목 영문명
              hay: (r[1] + ' ' + r[2] + ' ' + (r[7] || '') + ' ' + (nt ? nt[1] : ''))
                     .toLowerCase(),
-             code: r[1].toLowerCase(), name: (r[2] || '').toLowerCase() };
+             code: r[1].toLowerCase(), name: (r[2] || '').toLowerCase(),
+             // 띄어쓰기를 뺀 것 — '비원메디슨' 으로 쳐도 '비원 메디슨' 이 나와야 한다(회원님 12/18)
+             hayNs: (r[1] + r[2] + (r[7] || '') + (nt ? nt[1] : '')).toLowerCase().replace(/\s+/g, ''),
+             nameNs: (r[2] || '').toLowerCase().replace(/\s+/g, '') };
   });
 })();
 
@@ -12896,7 +13036,11 @@ function fqRank(x, q) {
   if (x.code === q) return 0;
   if (x.code.startsWith(q)) return 1;
   if (x.name.startsWith(q)) return 2;
-  return x.hay.includes(q) ? 3 : -1;
+  if (x.hay.includes(q)) return 3;
+  const qn = q.replace(/\s+/g, '');
+  if (!qn) return -1;
+  if (x.nameNs.startsWith(qn)) return 2;
+  return x.hayNs.includes(qn) ? 3 : -1;
 }
 function fqSearch(q) {
   q = q.trim().toLowerCase();
