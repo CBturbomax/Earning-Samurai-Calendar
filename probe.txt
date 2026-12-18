@@ -1,0 +1,11 @@
+== prefix type=I 6150
+callback({"more":"1","stockInfo":[{"stockId":17951,"code":"06150","name":"工行法興八零五A"},{"stockId":13210,"code":"06150","name":"中行高盛七零六沽"},{"stockId":113902,"code":"61500","name":"海油瑞銀五七牛A"},{"stockId":102002,"code":"61500","name":"恒指瑞信四八熊Q"},{"stockId":137621,"code":"61500","name":"長實東亞七甲牛A"},{"stockId":73753,"code":"61500","name":"恒指法巴二七熊Z"},{"stockId":126997,"code":"61500","name":"恒指瑞銀六三牛H"},{"stockId":90165,"code":"61500","name":"恒指法興三十熊H"},{"stockId":30568,"code":"61500","name":"
+== prefix type=A 6150
+callback({"more":"1","stockInfo":[{"stockId":1000318288,"code":"61500","name":"恒指法巴九六熊N"},{"stockId":1000318316,"code":"61502","name":"恒指花旗八乙熊W"},{"stockId":1000293026,"code":"61505","name":"恒指摩通八乙熊S"},{"stockId":1000318287,"code":"61509","name":"恒指中銀九四熊K"}]});
+
+== securities list
+-rw-r--r-- 1 runner runner 1344550 Dec 18 01:56 /tmp/l.xlsx
+== new listing MB
+-1 
+== em search
+{"QuotationCodeTable":{"Data":[{"Code":"106150","Name":"广西1728","PinYin":"GX1728","ID":"1061502","JYS":"8","Classify":"Bond","MarketType":"2","SecurityTypeName":"债券","SecurityType":"16","MktNum":"0","TypeUS":"8","QuoteID":"0.106150","UnifiedCode":"106150","InnerCode":"11509129047430"},{"Code":"006150","Name":"招商添利两年债券","PinYin":"ZSTLLNZQ","ID":"0061506","JYS":"OTCFUND","Classify":"OTCFUND","MarketType":"6","SecurityTypeName":"基金","SecurityType":"17","MktNum":"150","TypeUS":"3","QuoteID":"150.006150","UnifiedCode":"006150","InnerCode":"37052575326689"}],"Status":0,"Message":"成功","TotalCount":2,"BizCode":"","BizMsg":""}}
