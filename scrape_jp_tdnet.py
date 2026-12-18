@@ -238,6 +238,30 @@ def listing(day: str, page: int):
     return out
 
 
+# 회사 이름 바꿈(商号変更) 공시 — 이름 장부(name_moves.py)가 일본 회사 이름이 '진짜로' 바뀌었는지 가를 때 쓴다(12/18).
+# 일본은 원천이 약칭(ＭＶ東海)과 정식 이름(マックスバリュ東海)을 오가서 글자만으로는 못 가린다. 자회사 이름 바꿈·정정은 뺀다.
+SHOGO_RE = re.compile(r"商号")
+SHOGO_SKIP = re.compile(r"子会社|孫会社|関係会社|資産運用会社|旧商号|英文商号")
+SHOGO_KEEP = re.compile(r"当社|定款")
+SHOGO_OUT = OUT.parent / "jp_shogo.json"
+SHOGO_HITS = {}
+
+
+def save_shogo():
+    try:
+        d = json.loads(SHOGO_OUT.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        d = {}
+    rows = d.get("rows", {})
+    for c, v in SHOGO_HITS.items():
+        if c not in rows or rows[c][0] < v[0]:
+            rows[c] = v
+    cut = (date.today() - timedelta(days=800)).isoformat()
+    rows = {c: v for c, v in rows.items() if v[0] >= cut}
+    SHOGO_OUT.write_text(json.dumps({"source": "TDnet 적시공시 — 商号変更", "rows": rows},
+                                    ensure_ascii=False, sort_keys=True), encoding="utf-8")
+
+
 def fetch_day(day: str, probe: bool = False):
     """그날 목록을 한 번 훑어 **결산단신**과 **월매출**를 함께 건진다.
 
@@ -260,6 +284,9 @@ def fetch_day(day: str, probe: bool = False):
         if not rows:
             break
         for r in rows:
+            if r["code"] and SHOGO_RE.search(r["title"]) and "訂正" not in r["title"] and \
+                    (SHOGO_KEEP.search(r["title"]) or not SHOGO_SKIP.search(r["title"])):
+                SHOGO_HITS[r["code"]] = [day, r["title"][:80]]
             # 월매출은 결산단신과 **다른 줄**이라 같은 반복문에서 따로 담는다.
             if r["code"] and is_monthly(r["title"]) and r["code"] not in mon_seen:
                 mon_seen.add(r["code"])
@@ -471,6 +498,9 @@ def main(back_days: int, probe: bool = False):
 
     n, days = save(by_day, gone)
     mn, mc = save_monthly(mon_day, mon_seen_days)
+    if SHOGO_HITS or not SHOGO_OUT.exists():
+        save_shogo()
+        print(f"회사 이름 바꿈 공시 {len(SHOGO_HITS)}건 -> {SHOGO_OUT}")
     print(f"\n총 {n}건 / {days}일 -> {OUT}")
     print(f"월매출 {mn}건 / {mc}개사 -> {MONTH_OUT}")
     if expired:
