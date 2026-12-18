@@ -17,17 +17,23 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: 🔎 주주·임원 지분 자료를 CI 에서 받을 수 있나(12/14)
+      - name: 🔎 6150 HK 정체(12/18)
         continue-on-error: true
-        env:
-          K: ${{ secrets.EDINETDB_KEY }}
         run: |
           U="Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0"
-          { echo "== status"; curl -sS -H "X-API-Key: $K" "https://edinetdb.jp/v1/status" | head -c 600; echo
-            echo "== text-blocks"; curl -sS -H "X-API-Key: $K" "https://edinetdb.jp/v1/companies/E07801/text-blocks" | python3 -c "import sys,json;d=json.load(sys.stdin);print(json.dumps(d,ensure_ascii=False)[:2500])"
-            echo "== shareholders full"; curl -sS -H "X-API-Key: $K" "https://edinetdb.jp/v1/companies/E07801/shareholders" | python3 -c "import sys,json;d=json.load(sys.stdin);print(len(d.get('data',[])), json.dumps(d['data'][:3],ensure_ascii=False)[:2000]); print({k:v for k,v in d.items() if k!='data'})"
-            echo "== major full"; curl -sS -H "X-API-Key: $K" "https://edinetdb.jp/v1/companies/E07801/major-shareholders" | python3 -c "import sys,json;d=json.load(sys.stdin);print(len(d.get('data',[])), [ (r.get('fiscal_year'),r.get('holder_name'),r.get('ratio_pct')) for r in d['data'][:12]]); print({k:v for k,v in d.items() if k!='data'})"
-            echo "== edinet v2 body"; curl -sS "https://api.edinet-fsa.go.jp/api/v2/documents.json?date=2026-12-10&type=2" | head -c 300; echo
+          H="https://www1.hkexnews.hk"
+          { echo "== prefix"; curl -sS -A "$U" "$H/search/prefix.do?callback=cb&lang=EN&type=A&name=06150&market=SEHK" | head -c 800; echo
+            echo "== partial"; curl -sS -A "$U" "$H/search/partial.do?callback=cb&lang=EN&type=A&name=06150&market=SEHK" | head -c 800; echo
+            SID=$(curl -sS -A "$U" "$H/search/prefix.do?callback=cb&lang=EN&type=A&name=06150&market=SEHK" | grep -o '"stockId":[0-9]*' | head -1 | cut -d: -f2)
+            echo "== sid=$SID"
+            curl -sS -A "$U" -H "X-Requested-With: XMLHttpRequest" -H "Referer: $H/search/titlesearch.xhtml?lang=en" "$H/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=$SID&documentType=-1&fromDate=20250101&toDate=20261218&title=&searchType=0&t1code=-2&t2Gcode=-2&t2code=-2&rowRange=200&lang=EN" | python3 -c "
+          import sys,json
+          b=json.load(sys.stdin); r=json.loads(b.get('result') or '[]')
+          print(len(r))
+          for x in r[:80]: print(x.get('DATE_TIME'),'|',x.get('STOCK_NAME'),'|',x.get('TITLE','')[:150].replace(chr(10),' '),'|',x.get('FILE_LINK'))
+          "
+            echo "== em"; curl -sS -A "$U" "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_HKF10_FN_MAININDICATOR&columns=ALL&filter=(SECUCODE%3D%2206150.HK%22)&pageSize=40" | head -c 1500; echo
+            echo "== em info"; curl -sS -A "$U" "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_HKF10_INFO_ORGPROFILE&columns=ALL&filter=(SECUCODE%3D%2206150.HK%22)" | head -c 2500; echo
           } > /tmp/probe.txt 2>&1
       - name: 결과를 probe-out 가지에
         if: always()
