@@ -17,23 +17,28 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: 🔎 6150 HK 정체(12/18)
+      - name: 🔎 6150 HK 정체 2(12/18)
         continue-on-error: true
         run: |
           U="Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0"
           H="https://www1.hkexnews.hk"
-          { echo "== prefix"; curl -sS -A "$U" "$H/search/prefix.do?callback=cb&lang=EN&type=A&name=06150&market=SEHK" | head -c 800; echo
-            echo "== partial"; curl -sS -A "$U" "$H/search/partial.do?callback=cb&lang=EN&type=A&name=06150&market=SEHK" | head -c 800; echo
-            SID=$(curl -sS -A "$U" "$H/search/prefix.do?callback=cb&lang=EN&type=A&name=06150&market=SEHK" | grep -o '"stockId":[0-9]*' | head -1 | cut -d: -f2)
-            echo "== sid=$SID"
-            curl -sS -A "$U" -H "X-Requested-With: XMLHttpRequest" -H "Referer: $H/search/titlesearch.xhtml?lang=en" "$H/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=$SID&documentType=-1&fromDate=20250101&toDate=20261218&title=&searchType=0&t1code=-2&t2Gcode=-2&t2code=-2&rowRange=200&lang=EN" | python3 -c "
-          import sys,json
-          b=json.load(sys.stdin); r=json.loads(b.get('result') or '[]')
-          print(len(r))
-          for x in r[:80]: print(x.get('DATE_TIME'),'|',x.get('STOCK_NAME'),'|',x.get('TITLE','')[:150].replace(chr(10),' '),'|',x.get('FILE_LINK'))
-          "
-            echo "== em"; curl -sS -A "$U" "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_HKF10_FN_MAININDICATOR&columns=ALL&filter=(SECUCODE%3D%2206150.HK%22)&pageSize=40" | head -c 1500; echo
-            echo "== em info"; curl -sS -A "$U" "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_HKF10_INFO_ORGPROFILE&columns=ALL&filter=(SECUCODE%3D%2206150.HK%22)" | head -c 2500; echo
+          { for T in I A; do echo "== prefix type=$T 6150"; curl -sS -A "$U" "$H/search/prefix.do?callback=cb&lang=ZH&type=$T&name=6150&market=SEHK" | head -c 600; echo; done
+            echo "== securities list"; curl -sS -A "$U" -o /tmp/l.xlsx "https://www.hkex.com.hk/eng/services/trading/securities/securitieslists/ListOfSecurities.xlsx"; ls -la /tmp/l.xlsx
+            python3 - <<'P'
+          import zipfile,re
+          z=zipfile.ZipFile('/tmp/l.xlsx'); ss=re.findall(r'<t[^>]*>([^<]*)</t>',z.read('xl/sharedStrings.xml').decode())
+          for i,x in enumerate(ss):
+              if x in ('06150','6150'): print('shared',i,ss[i:i+4])
+          sh=z.read('xl/worksheets/sheet1.xml').decode()
+          for row in re.findall(r'<row[^>]*>(.*?)</row>',sh)[:3]: print(row[:300])
+          import itertools
+          hits=[r for r in re.findall(r'<row[^>]*>(.*?)</row>',sh) if '>6150<' in r or '>06150<' in r]
+          for h in hits:
+              vals=re.findall(r'<c r="([A-Z]+)\d+"[^>]*?(t="s")?[^>]*><v>([^<]*)</v>',h)
+              print([ss[int(v)] if t else v for c,t,v in vals])
+          P
+            echo "== new listing MB"; curl -sS -A "$U" "https://www2.hkexnews.hk/New-Listings/New-Listing-Information/Main-Board?sc_lang=en" | python3 -c "import sys,re,html;t=sys.stdin.read();i=t.find('6150');print(i, re.sub(r'<[^>]+>',' ',t[max(0,i-1500):i+800]) if i>=0 else '')" | tr -s ' \n' ' ' | head -c 2500; echo
+            echo "== em search"; curl -sS -A "$U" "https://searchapi.eastmoney.com/api/suggest/get?input=06150&type=14&token=D43BF722C8E33BDC906FB84D85E326E8&count=10" | head -c 1200; echo
           } > /tmp/probe.txt 2>&1
       - name: 결과를 probe-out 가지에
         if: always()
