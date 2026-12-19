@@ -42,7 +42,9 @@ python3 /tmp/brief_tools/es_chart.py AVGO CIEN ADBE 6723 --out /tmp/es [--since 
 
 ## 회사 카드 (12/19 — 회원님 "그 회사 비즈니스랑 시총이랑 … 어닝사무라이에 있는 거 같이")
 - 같은 명령이 회사마다 **카드**도 만든다: 사업 한 줄(빨간 왼쪽 띠) + 시가총액 상자 + 연간 표
-  (직전년도·당해·차기·차차기 × 매출·영업이익·순이익·PER·PBR·PSR, 억 원 환산). 사이트 상세창의 bizLine·fcstTable 을 그대로 돌린다 → 사이트와 같은 숫자·모양.
+  (직전년도·당해·차기·차차기 × 매출·영업이익·순이익·PER·PBR·PSR, 억 원 환산) + 그 옆 주요 주주 표(자료 있는 회사만).
+  사이트 상세창의 bizLine·fcstTable·holdersBox 를 그대로 돌린다 → 사이트와 같은 숫자·모양.
+- PC: 연간 표는 사이트 크기 그대로(가로로 늘이지 않음), 옆 남는 칸에 주주 표(최대 430px). 폰(600px 이하): 표 → 주주 위아래(12/19 회원님).
 - 결과: `us_TICKER.html` = 카드 + 차트(이 파일 하나를 그대로 붙이면 머리띠 아래 카드 → 차트 순서),
   따로 쓰려면 `us_TICKER_card.html` · `us_TICKER_chart.html`. `es_charts.json` 의 `card` 에도 있다. 카드 CSS 는 `es_style.css` 안(`.es-card`).
 - 넣는 자리: 회사 머리띠(`.head`) 바로 아래, `<div class="chart">` 바로 위.

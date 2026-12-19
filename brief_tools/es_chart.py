@@ -301,13 +301,13 @@ const keyOf = r => r[9] + ':' + r[1];
 const rowOfKey = k => ROWS.find(x => keyOf(x) === k) || NODATE.find(x => keyOf(x) === k);
 let fns;
 try { fns = new Function('D', 'LQ', 'ROWS', 'NODATE', 'keyOf', 'rowOfKey',
-  lib + '\nreturn [bizLine, fcstTable];')(D, LQ, ROWS, NODATE, keyOf, rowOfKey); }
+  lib + '\nreturn [bizLine, fcstTable, holdersBox];')(D, LQ, ROWS, NODATE, keyOf, rowOfKey); }
 catch (e) { console.log(JSON.stringify({err: String(e)})); process.exit(0); }
-const [bizLine, fcstTable] = fns;
+const [bizLine, fcstTable, holdersBox] = fns;
 const out = {};
 for (const k of job.keys) {
   const i = k.indexOf(':'), m = k.slice(0, i), code = k.slice(i + 1);
-  try { out[k] = {biz: bizLine(m, code), tab: fcstTable(m, code)}; }
+  try { out[k] = {biz: bizLine(m, code), tab: fcstTable(m, code), hb: holdersBox(k)}; }
   catch (e) { console.log(JSON.stringify({err: String(e), key: k})); process.exit(0); }
 }
 console.log(JSON.stringify({out}));
@@ -318,16 +318,17 @@ console.log(JSON.stringify({out}));
 CARD_CSS = """
 .es-card{margin:0 0 18px;line-height:1.5}
 .es-card .biz{margin:0 0 12px}
-.es-card .fcbox{display:block;max-width:none}
-.es-card .fccap{margin:0 0 10px}
-.es-card .fcwrap{display:block;overflow:hidden;margin:0}
-.es-card .fctab{width:100%;margin:0}
-.es-card .fctab th,.es-card .fctab td{font-size:17px}
-.es-card .fctab thead th{font-size:13px}
-.es-card .fctab thead th b{font-size:16px}
-.es-card .fctab thead th:first-child{font-size:12px}
+.es-card .fcwrap{margin:0}
+.es-card .fctab,.es-card .hdtab{margin:0}
+.es-card .fcrow>.hdbox{flex:1 1 0;max-width:430px;margin-bottom:0}
+.es-card .fcbox .fcwrap{margin:0}
 @media (max-width:600px){
  .es-card .biz{font-size:17px;padding:10px 12px}
+ .es-card .fcrow{flex-direction:column;gap:12px 0}
+ .es-card .fcrow>.fcbox,.es-card .fcrow>.hdbox{flex:none;width:100%;max-width:none}
+ .es-card .fcrow:has(.fccap)>.hdbox{margin-top:0}
+ .es-card .fcbox,.es-card .fcwrap{display:block}
+ .es-card .fctab,.es-card .hdtab{width:100%}
  .es-card .fccap .capbox{font-size:13px;padding:5px 12px}
  .es-card .fccap b{font-size:20px}
  .es-card .fctab th,.es-card .fctab td{font-size:14px;padding:6px 4px}
@@ -335,15 +336,31 @@ CARD_CSS = """
  .es-card .fctab thead th b{font-size:13px}
  .es-card .fctab thead th:first-child{font-size:10px;white-space:normal;min-width:56px}
  .es-card .fctab tbody th{padding-left:8px}
+ .es-card .hdtab th,.es-card .hdtab td{font-size:14px;padding:6px 6px}
+ .es-card .fcrow .hdtab col.c2{width:130px}.es-card .fcrow .hdtab col.c3{width:64px}
+ .es-card .hdbar{width:48px}
 }
 """
 
 CARD_FIT = r"""
 (function(){
 function fit(){document.querySelectorAll('.es-card .fcwrap').forEach(function(b){var t=b.firstElementChild;if(!t)return;
- t.style.zoom='';var need=t.scrollWidth,have=b.clientWidth;if(need>have&&have>0)t.style.zoom=(have/need).toFixed(3);});}
+ t.style.zoom='';var need=t.scrollWidth,have=b.parentElement.clientWidth;if(need>have&&have>0)t.style.zoom=(have/need).toFixed(3);});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fit);else fit();
 window.addEventListener('resize',fit);
+// 주주 묶음 말풍선 — 사이트 상세창 것 그대로(창업주 일가 등 구성원·지분율)
+var tip=null;function e(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function pf(p){return p>=9.95?Math.round(p)+'%':p.toFixed(1)+'%';}
+function show(th){if(!tip){tip=document.createElement('div');tip.className='hdtip';document.body.appendChild(tip);}
+ var m=th.getAttribute('data-m');
+ tip.innerHTML='<b>'+e(th.textContent)+'</b>'+(m[0]==='['?'<table>'+JSON.parse(m).map(function(x){return '<tr><td>'+e(x.n)+'</td><td>'+(x.lt1?'1% 미만':x.p==null?'':x.p>0&&x.p<0.05?'&lt;0.1%':pf(x.p))+'</td></tr>';}).join('')+'</table>'
+  :m.split(' · ').map(function(x){return '<div>'+e(x)+'</div>';}).join(''));
+ var b=th.getBoundingClientRect();tip.style.display='block';var w=tip.offsetWidth;
+ tip.style.left=Math.max(8,Math.min(b.left,innerWidth-w-8))+'px';tip.style.top=(b.bottom+6)+'px';}
+function hide(){if(tip)tip.style.display='none';}
+document.addEventListener('mouseover',function(ev){var th=ev.target.closest&&ev.target.closest('.es-card th.hdm');th?show(th):hide();});
+document.addEventListener('click',function(ev){var th=ev.target.closest&&ev.target.closest('.es-card th.hdm');if(th)show(th);});
+document.addEventListener('scroll',hide,true);
 })();
 """
 
@@ -419,11 +436,23 @@ def live_quotes(D, keys):
 def get_card_css(s):
     """회사 카드(사업 한 줄 · 시가총액 상자 · 연간 표)에 쓰는 사이트 CSS 를 .es-card 아래로 옮긴다."""
     st = s[:s.find("</style>")]
+    while True:                        # @media 안의 규칙은 빼고(폰 규칙은 CARD_CSS 가 따로 준다)
+        m = re.search(r"@media[^{]*\{", st)
+        if not m:
+            break
+        i, d = m.end(), 1
+        while d and i < len(st):
+            d += (st[i] == "{") - (st[i] == "}")
+            i += 1
+        st = st[:m.start()] + st[i:]
     root = re.search(r":root\s*\{([^}]*)\}", st)
     out = [".es-card{" + (root.group(1).strip() if root else "") + "color:var(--fg,#fff)}"]
     for m in re.finditer(r"([^{}]+)\{([^{}]*)\}", st):
         sel = re.sub(r"/\*.*?\*/", "", m.group(1), flags=re.S).strip()
-        if not re.match(r"^\.(biz|fc(wrap|tab|box|cap))\b", sel):
+        if re.match(r"^\.hdtip\b", sel):    # 주주 말풍선은 body 에 붙는다
+            out.append(sel + "{" + m.group(2).strip() + "}")
+            continue
+        if not re.match(r"^\.(biz|fc(wrap|tab|box|cap|row)|hd(box|wrap|tab|b|bar|d|note))\b", sel):
             continue
         sels = ", ".join(".es-card " + x.strip() for x in sel.split(","))
         out.append(sels + "{" + m.group(2).strip() + "}")
@@ -501,13 +530,15 @@ def main():
         sub = {"usdKrw": D.get("usdKrw"),
                "rows": [r for r in D.get("rows") or [] if f"{r[9]}:{r[1]}" in ckeys],
                "nodate": [r for r in D.get("nodate") or [] if f"{r[9]}:{r[1]}" in ckeys]}
-        for f in ("ann", "descKo", "desc", "fcst"):
+        for f in ("ann", "descKo", "desc", "fcst", "holders"):
             sub[f] = {k: (D.get(f) or {})[k] for k in ckeys if k in (D.get(f) or {})}
-        out_c, _ = render(s, {"D": sub, "LQ": LQ, "keys": ckeys}, ["bizLine", "fcstTable"], NODE_CARD,
+        out_c, _ = render(s, {"D": sub, "LQ": LQ, "keys": ckeys}, ["bizLine", "fcstTable", "holdersBox"], NODE_CARD,
                           {"D", "LQ", "ROWS", "NODATE", "keyOf", "rowOfKey"})
         for k, v in out_c.items():
             if v["biz"] or v["tab"]:
-                cards[k] = f'<div class="es-card">{v["biz"]}{v["tab"]}</div>'
+                # 사이트 상세창처럼: 연간 표 옆에 주요 주주 표(자료 있는 회사만), 폰에선 아래로
+                body = f'<div class="fcrow">{v["tab"]}{v["hb"]}</div>' if v["hb"] and v["tab"] else v["tab"] + v["hb"]
+                cards[k] = f'<div class="es-card">{v["biz"]}{body}</div>'
     css = get_css(s) + ("\n" + get_card_css(s) if card else "")
     os.makedirs(out, exist_ok=True)
     open(os.path.join(out, "es_style.css"), "w").write(css)
