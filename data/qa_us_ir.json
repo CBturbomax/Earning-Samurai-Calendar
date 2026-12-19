@@ -424,6 +424,57 @@
 "url": "https://s205.q4cdn.com/270741342/files/content_files/Modine_-TRX-Q2-FY27.pdf"
 }
 ],
+"NFLX": [
+{
+"date": "2026-12-07",
+"fq": "",
+"kind": "pdf",
+"src": "ir",
+"url": "https://s22.q4cdn.com/959853165/files/doc_events/2026/Dec/07/Netflix-Inc-_Company-Conference-Presentation_2026-12-07_English-1.pdf"
+},
+{
+"date": "2026-10-20",
+"fq": "Q3 2026",
+"kind": "pdf",
+"src": "ir",
+"url": "https://s22.q4cdn.com/959853165/files/content_files/Netflix-Inc-_Earnings-Call_2026-10-20_English.pdf"
+},
+{
+"date": "2026-07-16",
+"fq": "Q2 2026",
+"kind": "pdf",
+"src": "ir",
+"url": "https://s22.q4cdn.com/959853165/files/doc_financials/2026/q2/Netflix-Inc-_Earnings-Call_2026-07-16T00_00_00_English-1.pdf"
+},
+{
+"date": "2026-04-16",
+"fq": "Q1 2026",
+"kind": "pdf",
+"src": "ir",
+"url": "https://s22.q4cdn.com/959853165/files/doc_financials/2026/q1/Netflix-Inc-_Earnings-Call_2026-04-16T00_00_00_English-1.pdf"
+},
+{
+"date": "2026-03-04",
+"fq": "",
+"kind": "pdf",
+"src": "ir",
+"url": "https://s22.q4cdn.com/959853165/files/doc_events/2026/Mar/04/Netflix-Inc-_Company-Conference-Presentation_2026-03-04_English.pdf"
+},
+{
+"date": "2026-01-20",
+"fq": "Q4 2025",
+"kind": "pdf",
+"src": "ir",
+"url": "https://s22.q4cdn.com/959853165/files/doc_financials/2025/q4/Netflix-Inc-_Earnings-Call_2026-01-20_English-1.pdf"
+},
+{
+"date": "2025-12-05",
+"fq": "",
+"kind": "pdf",
+"src": "ir",
+"url": "https://s22.q4cdn.com/959853165/files/doc_events/2025/Dec/05/Netflix-to-Acquire-Warner-Bros-Investor-Call-Transcript-docx.pdf"
+}
+],
 "NKE": [
 {
 "date": "2026-10-01",
@@ -627,6 +678,7 @@
 "APG": "https://www.apigroupinc.com",
 "APP": "https://www.applovin.com",
 "ASR": "https://www.asur.com.mx",
+"BABA": "https://www.alibabagroup.com",
 "BATRA": "https://www.bravesholdings.com",
 "BATRK": "https://www.bravesholdings.com",
 "BBWI": "https://bbwinc.com",
@@ -698,6 +750,7 @@
 "JMKE": "https://www.jerseymikes.com",
 "KFY": "https://www.kornferry.com",
 "KMX": "https://www.carmax.com",
+"KO": "https://www.coca-colacompany.com",
 "KOF": "https://www.coca-colafemsa.com",
 "KR": "https://www.thekrogerco.com",
 "KVUE": "https://www.kenvue.com",
@@ -725,6 +778,7 @@
 "MTN": "https://www.vailresorts.com",
 "MUSA": "https://www.murphyusa.com",
 "NCLH": "https://www.nclhltd.com",
+"NFLX": "https://www.netflix.com",
 "NKE": "https://www.nike.com",
 "NTES": "https://ir.netease.com",
 "NU": "https://nubank.com.br",
@@ -798,7 +852,7 @@
 "APG": "2026-12-18",
 "APP": "2026-12-12",
 "ASR": "2026-12-18",
-"BABA": "2026-12-12",
+"BABA": "2026-12-19",
 "BATRA": "2026-12-18",
 "BATRK": "2026-12-18",
 "BBWI": "2026-12-18",
@@ -870,7 +924,7 @@
 "JMKE": "2026-12-18",
 "KFY": "2026-12-12",
 "KMX": "2026-12-12",
-"KO": "2026-12-12",
+"KO": "2026-12-19",
 "KOF": "2026-12-18",
 "KR": "2026-12-18",
 "KVUE": "2026-12-18",
@@ -899,7 +953,7 @@
 "MTN": "2026-12-18",
 "MUSA": "2026-12-18",
 "NCLH": "2026-12-18",
-"NFLX": "2026-12-12",
+"NFLX": "2026-12-19",
 "NKE": "2026-12-12",
 "NTES": "2026-12-18",
 "NU": "2026-12-18",
@@ -961,5 +1015,5 @@
 "ZG": "2026-12-18",
 "ZGN": "2026-12-18"
 },
-"ts": "2026-12-18T17:54+00:00"
+"ts": "2026-12-19T05:45+00:00"
 }
