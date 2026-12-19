@@ -1,6 +1,6 @@
 {
  "source": "stockanalysis.com 개요 페이지의 다음 발표일 (scrape_eu.py)",
- "ts": "2026-12-18T21:19",
+ "ts": "2026-12-19T11:00",
  "companies": {
   "OR": {
    "name": "로레알",
@@ -14,7 +14,7 @@
    "en": "Beiersdorf",
    "sector": "화장품·미용",
    "cur": "EUR",
-   "cap": 16787229748.0
+   "cap": 16787229749.0
   },
   "GALD": {
    "name": "갈더마",
@@ -42,7 +42,7 @@
    "en": "LVMH",
    "sector": "명품·의류",
    "cur": "EUR",
-   "cap": 181485170498.0
+   "cap": 181485170497.0
   },
   "RMS": {
    "name": "에르메스",
@@ -70,7 +70,7 @@
    "en": "Inditex",
    "sector": "명품·의류",
    "cur": "EUR",
-   "cap": 184283944863.0
+   "cap": 184283944864.0
   },
   "HM.B": {
    "name": "H&M",
@@ -196,7 +196,7 @@
    "en": "Sartorius",
    "sector": "바이오",
    "cur": "EUR",
-   "cap": 18537367775.0
+   "cap": 18540122919.0
   },
   "BANB": {
    "name": "바켐",
@@ -319,6 +319,14 @@
   },
   {
    "date": "2027-02-12",
+   "code": "NKT",
+   "name": "NKT",
+   "sector": "전력기기·전선",
+   "upcoming": true,
+   "est": false
+  },
+  {
+   "date": "2027-02-12",
    "code": "RMS",
    "name": "Hermès",
    "sector": "명품·의류",
@@ -382,14 +390,6 @@
    "est": false
   },
   {
-   "date": "2027-02-24",
-   "code": "PUM",
-   "name": "Puma",
-   "sector": "명품·의류",
-   "upcoming": true,
-   "est": false
-  },
-  {
    "date": "2027-02-25",
    "code": "BESI",
    "name": "BE Semiconductor",
@@ -442,6 +442,14 @@
    "code": "PRY",
    "name": "Prysmian",
    "sector": "전력기기·전선",
+   "upcoming": true,
+   "est": false
+  },
+  {
+   "date": "2027-03-11",
+   "code": "PUM",
+   "name": "Puma",
+   "sector": "명품·의류",
    "upcoming": true,
    "est": false
   }
