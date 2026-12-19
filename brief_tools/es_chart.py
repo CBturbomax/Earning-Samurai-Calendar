@@ -154,7 +154,7 @@ def key_of(t, fin):
 
 # 반응형(회원님 12/15 — "어닝사무라이랑 다르고 반응형이 아니다"): 가로 스크롤 없이 폭에 맞추고,
 # 마우스를 올리면 그 분기 막대·점이 노랗게 + 값 상자(매출·영업이익률·YoY 같이), 범례를 누르면 켜고 끄기,
-# 차트 바로 아래 양쪽 손잡이로 기간 조절. 사용법 문구는 넣지 않는다.
+# 기간 조절은 사이트처럼 차트 밑 분기 글씨 줄을 끌어서(12/19). 사용법 문구는 넣지 않는다.
 EXTRA_CSS = """
 .es-fin{position:relative}
 .es-fin .finbox{overflow:hidden!important}
@@ -166,22 +166,12 @@ EXTRA_CSS = """
 .es-fin.off-yoy .fl.yoy,.es-fin.off-yoy .dot.yoy,.es-fin.off-yoy .vn.yoy,.es-fin.off-yoy .yoy-e{display:none}
 .es-fin .es-tip{position:absolute;z-index:5;pointer-events:none;background:#1b232c;border:1px solid #FFCB05;padding:8px 12px;font-size:16px;font-weight:700;line-height:1.5;white-space:nowrap;color:#fff}
 .es-fin .es-tip b{color:#FFCB05}
-.es-fin .es-rg{position:relative;height:34px;margin:10px 62px 4px}
-.es-fin .es-rg .tr{position:absolute;left:0;right:0;top:15px;height:4px;background:#2a3540}
-.es-fin .es-rg .sel{position:absolute;top:15px;height:4px;background:#FFCB05}
-.es-fin .es-rg input{position:absolute;left:0;top:0;width:100%;height:34px;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none}
-.es-fin .es-rg input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:18px;height:28px;background:#FFCB05;border:2px solid #0f1419;cursor:ew-resize}
-.es-fin .es-rg input::-moz-range-thumb{pointer-events:auto;width:16px;height:26px;background:#FFCB05;border:2px solid #0f1419;border-radius:0;cursor:ew-resize}
-.es-fin .es-rg input::-webkit-slider-runnable-track{background:none}
-.es-fin .es-rg input::-moz-range-track{background:none}
-.es-fin .es-rgl{display:flex;justify-content:space-between;margin:0 62px;font-size:15px;font-weight:800;color:#FFCB05}
 @media (max-width:600px){
  .es-fin .finhead{font-size:20px}.es-fin .finhead .dim{font-size:15px}
  .es-fin .finlegend{font-size:16px;gap:12px}.es-fin .finlegend .src{font-size:12px}
  .es-fin .finsvg .vn{font-size:20px!important}
  .es-fin .finsvg .fx{font-size:24px!important}
- .es-fin .es-rg,.es-fin .es-rgl{margin-left:6px;margin-right:6px}
- .es-fin .es-tip{font-size:14px}
+  .es-fin .es-tip{font-size:14px}
 }
 """
 
@@ -246,22 +236,35 @@ function draw(w){var f=w.__f,h;
  w.querySelector('.es-body').innerHTML=h;mark(w);w.__hi=-1;}
 function setup(w){
  var d=w.querySelector('script.es-data');if(!d)return;try{w.__f=JSON.parse(d.textContent);}catch(e){return;}
- var s=w.getAttribute('data-since');w.__rg=s?[cmpQi(s),1e9]:null;draw(w);
- var svg=w.querySelector('svg.finsvg'),g=svg&&geo(svg);if(!g)return;
- var labs=g.labs.filter(function(l){return !/E$/.test(l);});if(labs.length<3)return;
- var n=labs.length-1,box=document.createElement('div');box.className='es-rg';
- box.innerHTML='<div class="tr"></div><div class="sel"></div><input type="range" min="0" max="'+n+'" value="0"><input type="range" min="0" max="'+n+'" value="'+n+'">';
- var lb=document.createElement('div');lb.className='es-rgl';
- var first=w.querySelector('.finlegend');first.parentNode.insertBefore(box,first.nextSibling);box.parentNode.insertBefore(lb,box.nextSibling);
- var ins=box.querySelectorAll('input'),sel=box.querySelector('.sel');
- function paint(){var a=+ins[0].value,b=+ins[1].value;sel.style.left=(a/n*100)+'%';sel.style.width=((b-a)/n*100)+'%';
-  lb.innerHTML='<span>'+labs[a]+'</span><span>'+labs[b]+'</span>';}
- function go(){var a=+ins[0].value,b=+ins[1].value;if(b-a<1){if(this===ins[0])ins[0].value=a=b-1;else ins[1].value=b=a+1;}
-  paint();w.__rg=(a===0&&b===n)?null:[qi(labs[a]),qi(labs[b])];
-  var keepRg=w.querySelector('.es-rg'),keepLb=w.querySelector('.es-rgl');draw(w);
-  var lg=w.querySelector('.finlegend');lg.parentNode.insertBefore(keepRg,lg.nextSibling);keepRg.parentNode.insertBefore(keepLb,keepRg.nextSibling);}
- ins[0].addEventListener('input',go);ins[1].addEventListener('input',go);paint();
+ var s=w.getAttribute('data-since');w.__rg=s?[cmpQi(s),1e9]:null;w.__hist=[];draw(w);
 }
+/* 기간 조절은 어닝사무라이 상세창 그대로(회원님 12/19 "노란 바 못생김"): 차트 밑 분기 글씨 줄(axhit)을
+   왼→오로 끌면 그 기간으로 확대, 오→왼으로 끌면 한 단계 전으로, 두 번 누르면 전체. 끄는 동안 옅은 띠. */
+var AX=null;
+function axIdx(ev){var b=AX.r.getBoundingClientRect(),n=AX.labs.length;return Math.max(0,Math.min(n-1,Math.floor((ev.clientX-b.left)/b.width*n)));}
+function axPaint(){var st=AX.wd/AX.labs.length,a=Math.min(AX.i0,AX.i1),b=Math.max(AX.i0,AX.i1);
+ AX.hl.style.fill=AX.i1<AX.i0?'rgba(255,120,120,.10)':'rgba(255,255,255,.08)';
+ AX.hl.setAttribute('x',(AX.x+st*a).toFixed(1));AX.hl.setAttribute('width',(st*(b-a+1)).toFixed(1));}
+function axOk(l){return l&&!/E$/.test(l)&&cmpQi(l)!=null;}
+document.addEventListener('pointerdown',function(e){var r=e.target.closest&&e.target.closest('.es-fin rect.axhit');if(!r)return;
+ var w=r.closest('.es-fin'),svg=r.ownerSVGElement,hl=document.createElementNS(NS,'rect');
+ AX={w:w,r:r,labs:r.getAttribute('data-labs').split(','),x:+r.getAttribute('x'),wd:+r.getAttribute('width'),hl:hl};
+ AX.i0=AX.i1=axIdx(e);
+ hl.setAttribute('y',0);hl.setAttribute('height',+r.getAttribute('y')+(+r.getAttribute('height')));
+ hl.setAttribute('style','pointer-events:none');svg.insertBefore(hl,r);
+ try{r.setPointerCapture(e.pointerId);}catch(_){}
+ axPaint();});
+document.addEventListener('pointermove',function(e){if(!AX)return;AX.i1=axIdx(e);axPaint();});
+document.addEventListener('pointerup',function(){if(!AX)return;var o=AX;AX=null;o.hl.remove();var w=o.w;
+ if(o.i1<o.i0){w.__rg=w.__hist.length?w.__hist.pop():null;draw(w);return;}
+ var a=Math.min(o.i0,o.i1),b=Math.max(o.i0,o.i1);
+ while(a<=b&&!axOk(o.labs[a]))a++;while(b>=a&&!axOk(o.labs[b]))b--;
+ if(b-a<1)return;
+ w.__hist.push(w.__rg);if(w.__hist.length>20)w.__hist.shift();
+ w.__rg=[qi(o.labs[a]),qi(o.labs[b])];draw(w);});
+document.addEventListener('pointercancel',function(){if(AX){AX.hl.remove();AX=null;}});
+document.addEventListener('dblclick',function(e){var r=e.target.closest&&e.target.closest('.es-fin rect.axhit');if(!r)return;
+ var w=r.closest('.es-fin');w.__hist=[];w.__rg=null;draw(w);});
 function init(){document.querySelectorAll('.es-fin').forEach(setup);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
