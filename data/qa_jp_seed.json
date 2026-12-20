@@ -478,7 +478,7 @@
 },
 "2587": {
 "pages": [
-"https://www.suntory.co.jp/softdrink/ir/"
+"https://www.suntory.com/softdrink/ir/index.html"
 ],
 "pres": [],
 "qa": []
@@ -681,7 +681,9 @@
 },
 "3048": {
 "pages": [
-"https://www.biccamera.co.jp/ir/"
+"https://www.biccamera.co.jp/ir/library/materials/",
+"https://www.biccamera.co.jp/ir/library/results/",
+"https://www.biccamera.co.jp/ir/library/"
 ],
 "pres": [],
 "qa": []
@@ -916,6 +918,13 @@
 "url": "https://www.usmh.co.jp/wp-content/themes/usmh/files/20261012/Ust_20261012_1525.pdf"
 }
 ]
+},
+"3349": {
+"pages": [
+"https://www.cosmospc.co.jp/ir/ir_financial/"
+],
+"pres": [],
+"qa": []
 },
 "3391": {
 "pages": [
@@ -1154,7 +1163,15 @@
 },
 "4666": {
 "pages": [
-"https://www.park24.co.jp/ir/data/explanation.html"
+"https://www.park24.co.jp/ir/data/explanation.html",
+"https://www.park24.co.jp/ir/calendar.html"
+],
+"pres": [
+{
+"date": "2026-01-29",
+"label": "2025年10月期 経営近況報告会資料",
+"url": "https://park24.co.jp/files/mu2026.pdf"
+}
 ],
 "qa": []
 },
@@ -1196,9 +1213,8 @@
 },
 "4686": {
 "pages": [
-"https://www.justsystems.com/jp/ir/",
 "https://www.justsystems.com/jp/ir/financial-results.html",
-"https://www.justsystems.com/jp/ir/finance/index.html"
+"https://www.justsystems.com/jp/ir/"
 ],
 "pres": [],
 "qa": []
@@ -1339,15 +1355,15 @@
 },
 "6752": {
 "pages": [
-"https://holdings.panasonic/jp/corporate/investors/release.html",
-"https://holdings.panasonic/jp/corporate/investors/news.html"
+"https://holdings.panasonic/jp/corporate/investors/presentation.html"
 ],
 "pres": [],
 "qa": []
 },
 "6758": {
 "pages": [
-"https://www.sony.com/ja/SonyInfo/IR/library/er/archive.html"
+"https://www.sony.com/ja/SonyInfo/IR/library/presen/er/archive.html",
+"https://www.sony.com/ja/SonyInfo/IR/library/er/"
 ],
 "pres": [],
 "qa": []
@@ -1642,11 +1658,31 @@
 ],
 "qa": []
 },
-"7649": {
+"7630": {
 "pages": [
-"https://www.sugi-hd.co.jp/ir/"
+"https://www.ichibanya.jp/ir/library/explanation/",
+"https://www.ichibanya.jp/ir/library/",
+"https://www.ichibanya.jp/ir/finance/"
 ],
 "pres": [],
+"qa": []
+},
+"7649": {
+"pages": [
+"https://www.sugi-hd.co.jp/ir/library/briefing.html"
+],
+"pres": [
+{
+"date": "",
+"label": "2026年2月期 中間期決算 IR資料",
+"url": "https://www.sugi-hd.co.jp/pdf/ir/briefing/202602_Q2.pdf"
+},
+{
+"date": "",
+"label": "中期経営計画（2027年2月期〜2031年2月期）",
+"url": "https://www.sugi-hd.co.jp/pdf/ir/briefing/medium_term_management_plan.pdf"
+}
+],
 "qa": []
 },
 "7780": {
@@ -2229,7 +2265,7 @@
 },
 "9831": {
 "pages": [
-"https://www.yamada-holdings.jp/ir/presentation.html"
+"https://www.yamada-holdings.jp/ir/"
 ],
 "pres": [],
 "qa": []
@@ -2304,7 +2340,18 @@
 "https://www.sundrug.co.jp/ir/irdata",
 "https://www.sundrug.co.jp/ir/irdata/appendix"
 ],
-"pres": [],
+"pres": [
+{
+"date": "2025-11-14",
+"label": "2026年3月期 中間期 決算説明資料",
+"url": "https://contents.xj-storage.jp/xcontents/99890/6efeaa39/50d1/4edb/99d6/3bb97ecb14ea/20251114153531776s.pdf"
+},
+{
+"date": "2025-11-14",
+"label": "2026年3月期中間期 決算補足資料",
+"url": "https://contents.xj-storage.jp/xcontents/99890/a0fcac4c/c43b/4c5e/a730/0e0d7b2f0e39/20251114153409541s.pdf"
+}
+],
 "qa": []
 }
 },
@@ -2323,18 +2370,18 @@
 "2502": "2026-12-12",
 "2503": "2026-12-12",
 "2579": "2026-12-12|2",
-"2587": "2026-12-13|3",
+"2587": "2026-12-20|3",
 "2602": "2026-12-12",
-"2659": "2026-12-13|3",
+"2659": "2026-12-20|3",
 "2702": "2026-12-12|2",
 "2726": "2026-12-12|2",
-"2730": "2026-12-13|3",
+"2730": "2026-12-20|3",
 "2782": "2026-12-12",
 "2802": "2026-12-12",
 "2811": "2026-12-12",
 "2914": "2026-12-12",
 "3046": "2026-12-12|2",
-"3048": "2026-12-13|3",
+"3048": "2026-12-20|3",
 "3050": "2026-12-12|2",
 "3087": "2026-12-12|2",
 "3088": "2026-12-12|2",
@@ -2344,7 +2391,7 @@
 "3191": "2026-12-12|2",
 "3197": "2026-12-12",
 "3222": "2026-12-12",
-"3349": "2026-12-13|3",
+"3349": "2026-12-20|3",
 "3391": "2026-12-12",
 "3397": "2026-12-12|2",
 "3543": "2026-12-12|2",
@@ -2354,30 +2401,30 @@
 "417A": "2026-12-12",
 "4385": "2026-12-12",
 "456A": "2026-12-12",
-"4661": "2026-12-13|3",
-"4666": "2026-12-13|3",
+"4661": "2026-12-20|3",
+"4666": "2026-12-20|3",
 "4676": "2026-12-12",
 "4680": "2026-12-12",
-"4686": "2026-12-13|3",
+"4686": "2026-12-20|3",
 "4751": "2026-12-12|2",
 "4922": "2026-12-12",
 "4927": "2026-12-12",
 "581A": "2026-12-12",
 "6750": "2026-12-12",
-"6752": "2026-12-13|3",
-"6758": "2026-12-13|3",
+"6752": "2026-12-20|3",
+"6758": "2026-12-20|3",
 "6952": "2026-12-12",
 "7201": "2026-12-12",
 "7261": "2026-12-12",
 "7272": "2026-12-12",
-"7453": "2026-12-13|3",
+"7453": "2026-12-20|3",
 "7532": "2026-12-12",
 "7550": "2026-12-12|2",
 "7581": "2026-12-13|3",
 "7611": "2026-12-12|2",
 "7616": "2026-12-12|2",
-"7630": "2026-12-13|3",
-"7649": "2026-12-13|3",
+"7630": "2026-12-20|3",
+"7649": "2026-12-20|3",
 "7780": "2026-12-12|2",
 "7806": "2026-12-12|2",
 "7846": "2026-12-12|2",
@@ -2402,10 +2449,10 @@
 "9684": "2026-12-12",
 "9697": "2026-12-12",
 "9766": "2026-12-12|2",
-"9831": "2026-12-13|3",
+"9831": "2026-12-20|3",
 "9861": "2026-12-12|2",
 "9936": "2026-12-12",
 "9974": "2026-12-12",
-"9989": "2026-12-13|3"
+"9989": "2026-12-20|3"
 }
 }
