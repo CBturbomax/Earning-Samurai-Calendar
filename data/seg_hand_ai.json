@@ -4290,6 +4290,42 @@
    "names": [],
    "cur": "CNY",
    "name": "YANKUANG ENERGY"
+  },
+  "hk:06951": {
+   "periods": [],
+   "names": [],
+   "cur": "CNY",
+   "name": "CCTC"
+  },
+  "hk:02476": {
+   "periods": [],
+   "names": [],
+   "cur": "CNY",
+   "name": "VGT"
+  },
+  "hk:02600": {
+   "periods": [
+    {
+     "end": "2024-06-30",
+     "months": 6,
+     "v": {
+      "알루미나": 10290.781,
+      "일차 알루미늄": 40536.246,
+      "에너지": 4462.662,
+      "마케팅": 55128.199
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    }
+   ],
+   "names": [
+    "알루미나",
+    "일차 알루미늄",
+    "에너지",
+    "마케팅"
+   ],
+   "cur": "CNY",
+   "name": "CHALCO"
   }
  },
  "asked": {
@@ -4546,7 +4582,7 @@
    "n": 2
   }
  },
- "ts": "2026-12-21T06:33",
+ "ts": "2026-12-21T06:45",
  "back": {
   "hk:02359": {
    "names": [
@@ -14744,16 +14780,472 @@
    "names": [],
    "reads": {},
    "tried": {
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0819/2026081900740.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0225/2026022500561.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0819/2025081900744.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0220/2025022000357.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0819/2024081900853.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0223/2024022300792.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0825/2023082501055.pdf": 1
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0819/2026081900740.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0225/2026022500561.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0819/2025081900744.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0220/2025022000357.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0819/2024081900853.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0223/2024022300792.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0825/2023082501055.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0227/2023022700553.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0817/2022081700679.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0228/2022022800996.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0819/2021081901036.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0226/2021022600828.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0819/2020081900446.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0228/2020022800687.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0821/ltn20190821299.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0225/ltn20190225842.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0815/ltn20180815859.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0301/ltn20180301043.pdf": 1
    },
    "pv": 2,
    "cad": 6,
+   "why": {}
+  },
+  "hk:06951": {
+   "names": [
+    "전자부품",
+    "전자 및 세라믹 소재",
+    "통신부품",
+    "장비 부품",
+    "기타",
+    "기타 사업",
+    "전자 및 통신부품과 소재",
+    "전자부품 및 소재",
+    "압축기 부품",
+    "반도체 부품",
+    "전자부품 소재",
+    "연료전지 부품"
+   ],
+   "reads": {
+    "http://static.cninfo.com.cn/finalpage/2026-03-28/1225041594.PDF": {
+     "end": "2025-12-31",
+     "L": 12,
+     "cur": {
+      "전자부품": 3308.08958622,
+      "전자 및 세라믹 소재": 1959.37801692,
+      "통신부품": 2594.30989231,
+      "장비 부품": 601.75340961,
+      "기타": 404.99637328,
+      "기타 사업": 138.62661577
+     },
+     "pri": {
+      "전자부품": 2298.15903408,
+      "전자 및 세라믹 소재": 1677.23278051,
+      "통신부품": 2305.98465576,
+      "장비 부품": 536.8247295,
+      "기타": 447.93146725,
+      "기타 사업": 108.8581541
+     },
+     "tc": 9007.15389411,
+     "tp": 7374.9908212,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2026-03-28/1225041594.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2025-04-24/1223237532.PDF": {
+     "end": "2024-12-31",
+     "L": 12,
+     "cur": {
+      "전자 및 통신부품과 소재": 6196.89467228,
+      "기타": 1178.09614892
+     },
+     "pri": {
+      "전자 및 통신부품과 소재": 4630.00116199,
+      "기타": 1096.68738491
+     },
+     "tc": 7374.9908212,
+     "tp": 5726.6885469,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2025-04-24/1223237532.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2024-04-27/1219873579.PDF": {
+     "end": "2023-12-31",
+     "L": 12,
+     "cur": {
+      "전자부품 및 소재": 2196.39913421,
+      "통신부품": 1987.04875028,
+      "압축기 부품": 109.10189594,
+      "기타": 1434.13876647
+     },
+     "pri": {
+      "전자부품 및 소재": 1461.15356385,
+      "통신부품": 2458.60466314,
+      "압축기 부품": 113.5039991,
+      "기타": 1116.12471019
+     },
+     "tc": 5726.6885469,
+     "tp": 5149.38693628,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2024-04-27/1219873579.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2023-04-24/1216527030.PDF": {
+     "end": "2022-12-31",
+     "L": 12,
+     "cur": {
+      "전자부품 및 소재": 1461.15356385,
+      "통신부품": 1478.57977004,
+      "반도체 부품": 980.0248931,
+      "압축기 부품": 113.5039991,
+      "기타": 1116.12471019
+     },
+     "pri": {
+      "전자부품 및 소재": 2103.05496916,
+      "통신부품": 1759.9850378,
+      "반도체 부품": 1170.40995379,
+      "압축기 부품": 111.36948351,
+      "기타": 1073.22256252
+     },
+     "tc": 5149.38693628,
+     "tp": 6218.04200678,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2023-04-24/1216527030.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2022-04-25/1213052540.PDF": {
+     "end": "2021-12-31",
+     "L": 12,
+     "cur": {
+      "전자부품 및 소재": 2103.05496916,
+      "통신부품": 1759.9850378,
+      "반도체 부품": 1170.40995379,
+      "압축기 부품": 111.36948351,
+      "기타": 1073.22256252
+     },
+     "pri": {
+      "전자부품 및 소재": 1318.14186966,
+      "통신부품": 1336.36759181,
+      "반도체 부품": 664.15518645,
+      "압축기 부품": 117.2717651,
+      "기타": 558.03822826
+     },
+     "tc": 6218.04200678,
+     "tp": 3993.97464128,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2022-04-25/1213052540.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2021-04-27/1209817523.PDF": {
+     "end": "2020-12-31",
+     "L": 12,
+     "cur": {
+      "통신부품": 1336.36759181,
+      "전자부품 및 소재": 1318.14186966,
+      "반도체 부품": 664.15518645,
+      "압축기 부품": 117.2717651,
+      "기타": 558.03822826
+     },
+     "pri": {
+      "통신부품": 933.43795789,
+      "전자부품 및 소재": 840.26097814,
+      "반도체 부품": 479.7512979,
+      "압축기 부품": 119.3406241,
+      "기타": 353.66086111
+     },
+     "tc": 3993.97464128,
+     "tp": 2726.45171914,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2021-04-27/1209817523.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2020-03-24/1207394238.PDF": {
+     "end": "2019-12-31",
+     "L": 12,
+     "cur": {
+      "통신부품": 933.43795789,
+      "전자부품 및 소재": 840.26097814,
+      "반도체 부품": 479.7512979,
+      "압축기 부품": 119.3406241,
+      "기타": 353.66086111
+     },
+     "pri": {
+      "통신부품": 1355.51126365,
+      "전자부품 및 소재": 1364.59720383,
+      "반도체 부품": 580.69353685,
+      "압축기 부품": 122.70528063,
+      "기타": 326.56557768
+     },
+     "tc": 2726.45171914,
+     "tp": 3750.07286264,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2020-03-24/1207394238.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2019-04-20/1206061371.PDF": {
+     "end": "2018-12-31",
+     "L": 12,
+     "cur": {
+      "전자부품 및 소재": 1364.59720383,
+      "통신부품": 1355.51126365,
+      "반도체 부품": 580.69353685,
+      "압축기 부품": 122.70528063,
+      "기타": 326.56557768
+     },
+     "pri": {
+      "전자부품 및 소재": 699.02498547,
+      "통신부품": 1301.38846164,
+      "반도체 부품": 735.83119677,
+      "압축기 부품": 149.79773088,
+      "기타": 243.75924543
+     },
+     "tc": 3750.07286264,
+     "tp": 3129.80162019,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2019-04-20/1206061371.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2018-04-20/1204664616.PDF": {
+     "end": "2017-12-31",
+     "L": 12,
+     "cur": {
+      "통신부품": 1301.38846164,
+      "반도체 부품": 735.83119677,
+      "전자부품 소재": 427.26823129,
+      "전자부품": 271.75675418,
+      "압축기 부품": 149.79773088,
+      "연료전지 부품": 94.363792,
+      "기타": 149.39545343
+     },
+     "pri": {
+      "통신부품": 1358.94558882,
+      "반도체 부품": 605.11747363,
+      "전자부품 소재": 347.28535933,
+      "전자부품": 181.82541748,
+      "압축기 부품": 112.29573527,
+      "연료전지 부품": 215.13487125,
+      "기타": 66.90347521
+     },
+     "tc": 3129.80162019,
+     "tp": 2887.50792099,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2018-04-20/1204664616.PDF"
+    }
+   },
+   "tried": {
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0827/2026082700478.pdf": 1,
+    "http://static.cninfo.com.cn/finalpage/2025-08-29/1224606967.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2024-08-30/1221049492.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2023-08-30/1217692914.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2022-08-30/1214446513.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2021-08-18/1210770442.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2020-08-28/1208279332.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2019-08-30/1206728051.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2018-08-29/1205350171.PDF": 1
+   },
+   "pv": 2,
+   "cad": 6,
+   "ccy": "CNY",
+   "why": {
+    "2024-12-31/12": "두 번 읽은 값이 다름",
+    "2025-12-31/12": "다음 해 공고 없음 + 전년 칸이 이어지지 않음"
+   }
+  },
+  "hk:02476": {
+   "names": [
+    "인쇄회로기판 제조",
+    "기타"
+   ],
+   "reads": {
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0827/2026082701943.pdf": {
+     "end": "2026-06-30",
+     "L": 6,
+     "cur": {
+      "인쇄회로기판 제조": 10839.2,
+      "기타": 790.2
+     },
+     "pri": {
+      "인쇄회로기판 제조": 8560.0,
+      "기타": 470.9
+     },
+     "tc": 11629.4,
+     "tp": 9030.9,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0827/2026082701943.pdf"
+    },
+    "http://static.cninfo.com.cn/finalpage/2025-03-29/1222949182.PDF": {
+     "end": "2024-12-31",
+     "L": 12,
+     "cur": {
+      "인쇄회로기판 제조": 10050.76197153,
+      "기타": 680.70751835
+     },
+     "pri": {
+      "인쇄회로기판 제조": 7458.58081555,
+      "기타": 472.66679147
+     },
+     "tc": 10731.46948988,
+     "tp": 7931.24760702,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2025-03-29/1222949182.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2024-04-19/1219672549.PDF": {
+     "end": "2023-12-31",
+     "L": 12,
+     "cur": {
+      "인쇄회로기판 제조": 7458.58081555,
+      "기타": 472.66679147
+     },
+     "pri": {
+      "인쇄회로기판 제조": 7491.36609705,
+      "기타": 393.78850075
+     },
+     "tc": 7931.24760702,
+     "tp": 7885.1545978,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2024-04-19/1219672549.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2023-04-20/1216478659.PDF": {
+     "end": "2022-12-31",
+     "L": 12,
+     "cur": {
+      "인쇄회로기판 제조": 7491.36609705,
+      "기타": 393.78850075
+     },
+     "pri": {
+      "인쇄회로기판 제조": 6954.5261394,
+      "기타": 477.48844548
+     },
+     "tc": 7885.1545978,
+     "tp": 7432.01458488,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2023-04-20/1216478659.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2022-04-29/1213221909.PDF": {
+     "end": "2021-12-31",
+     "L": 12,
+     "cur": {
+      "인쇄회로기판 제조": 6954.5261394,
+      "기타": 477.48844548
+     },
+     "pri": {
+      "인쇄회로기판 제조": 5326.18416502,
+      "기타": 273.42292143
+     },
+     "tc": 7432.01458488,
+     "tp": 5599.60708645,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2022-04-29/1213221909.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2021-05-31/1210131577.PDF": {
+     "end": "2020-12-31",
+     "L": 12,
+     "cur": {
+      "인쇄회로기판 제조": 5326.18416502,
+      "기타": 273.42292143
+     },
+     "pri": {
+      "인쇄회로기판 제조": 3655.7969329,
+      "기타": 228.82197291
+     },
+     "tc": 5599.60708645,
+     "tp": 3884.61890581,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2021-05-31/1210131577.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2020-04-24/1207587421.PDF": {
+     "end": "2019-12-31",
+     "L": 12,
+     "cur": {
+      "인쇄회로기판 제조": 3655.7969329,
+      "기타": 228.82197291
+     },
+     "pri": {
+      "인쇄회로기판 제조": 3139.72664688,
+      "기타": 164.22266963
+     },
+     "tc": 3884.61890581,
+     "tp": 3303.94931651,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2020-04-24/1207587421.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2019-03-29/1205957353.PDF": {
+     "end": "2018-12-31",
+     "L": 12,
+     "cur": {
+      "인쇄회로기판 제조": 3139.72664688,
+      "기타": 164.22266963
+     },
+     "pri": {
+      "인쇄회로기판 제조": 2356.02169467,
+      "기타": 86.12299519
+     },
+     "tc": 3303.94931651,
+     "tp": 2442.14468986,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2019-03-29/1205957353.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2018-02-09/1204407284.PDF": {
+     "end": "2017-12-31",
+     "L": 12,
+     "cur": {
+      "인쇄회로기판 제조": 2356.02169467,
+      "기타": 86.12299519
+     },
+     "pri": {
+      "인쇄회로기판 제조": 1766.13844062,
+      "기타": 51.5565562
+     },
+     "tc": 2442.14468986,
+     "tp": 1817.69499682,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2018-02-09/1204407284.PDF"
+    }
+   },
+   "tried": {
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042804129.pdf": 1,
+    "http://static.cninfo.com.cn/finalpage/2025-08-27/1224583516.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2024-08-17/1220895936.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2023-08-25/1217638198.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2022-08-23/1214370857.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2021-08-27/1210876803.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2020-08-19/1208196517.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2019-08-29/1206660121.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2018-08-21/1205308819.PDF": 1
+   },
+   "pv": 2,
+   "cad": 6,
+   "ccy": "CNY",
+   "why": {
+    "2026-06-30/6": "다음 해 공고 없음 + 전년 칸이 이어지지 않음"
+   }
+  },
+  "hk:02600": {
+   "names": [
+    "알루미나",
+    "일차 알루미늄",
+    "에너지",
+    "마케팅",
+    "본사 및 기타"
+   ],
+   "reads": {
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0828/2024082801590.pdf": {
+     "end": "2024-06-30",
+     "L": 6,
+     "cur": {
+      "알루미나": 10290.781,
+      "일차 알루미늄": 40536.246,
+      "에너지": 4462.662,
+      "마케팅": 55128.199,
+      "본사 및 기타": 299.858
+     },
+     "pri": {
+      "알루미나": null,
+      "일차 알루미늄": null,
+      "에너지": null,
+      "마케팅": null,
+      "본사 및 기타": null
+     },
+     "tc": 110717.746,
+     "tp": 134062.61,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0828/2024082801590.pdf"
+    }
+   },
+   "tried": {
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0827/2026082701969.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032704308.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0827/2025082701467.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0326/2025032602324.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0327/2024032703551.pdf": 1
+   },
+   "pv": 2,
+   "cad": 6,
+   "ccy": "CNY",
    "why": {}
   }
  }
