@@ -84,7 +84,7 @@ SINCE = "2017-01-01"                                  # 1Q18 부터(회원님 10
 #   7 -> 8  1Q18 부터 받는다(SINCE 2018-10 -> 2017-01). 회원님: "1Q18부터 좀 더 장기로."
 #   8 -> 9  대부분 맞는 옛 태그로 빈 분기를 메운다(mostly). 3M 등 929종목의 3Q21~1Q23 구멍.
 #   9 -> 10 앞 두 매출 태그를 늘 같이 보고, 꾸준히 1.5배 넘게 작은 쪽(매출의 일부)은 뼈대에서 뺀다(휴매나·SoFi·Greif).
-FIN_VER = 10
+FIN_VER = 11   # 11: 매출총이익(gp)을 같이 받는다(회원님 12/21 — 실적 차트 GPM 선)
 
 BACKOFF = (0, 5, 20, 60)   # SEC 가 막으면 쉬었다 다시. 없는 태그(404)는 재시도 않는다.
 GIVE_UP_AFTER = 5          # 연속 이만큼 막히면 이번 실행은 접는다
@@ -536,6 +536,19 @@ def series(cik, budget=None):
             for k, v in a2.items():
                 ta.setdefault(k, v)
 
+    # 매출총이익(GP) — 실적 차트의 GPM 선(회원님 12/21). GrossProfit 을 다는 회사가 많지만
+    # 안 다는 회사는 매출 − 매출원가로 구한다. 같은 종료일이 둘 다 있을 때만. 없는 분기를 지어내지 않는다.
+    gp_q, _, _ = one(cik, "us-gaap", "GrossProfit")
+    if len(gp_q) < len(rev_q) // 2:
+        for tag in ("CostOfRevenue", "CostOfGoodsAndServicesSold"):
+            cq, _, _ = one(cik, "us-gaap", tag)
+            got_gp = {e: (rev_q[e][0] - cq[e][0],) + tuple(rev_q[e][1:])
+                      for e in rev_q if e in cq and cq[e][0] is not None and rev_q[e][0]}
+            if len(got_gp) > len(gp_q):
+                gp_q = got_gp
+            if len(gp_q) >= len(rev_q) // 2:
+                break
+
     # 분기가 있으면 분기로, 없으면(20-F 만 내는 외국 기업) 연간으로 낸다.
     # 다만 분기가 어쩌다 두어 개 섞여 있는 회사가 있다 — 그걸 붙잡으면 8년치
     # 연간을 버리고 막대 두 개짜리 그림을 그리게 된다. 분기는 여섯 개는 돼야 쓴다.
@@ -561,8 +574,16 @@ def series(cik, budget=None):
             "rev": rev[e][0],
             "opi": (opi.get(e) or (None,))[0],
             "ni": (ni.get(e) or (None,))[0],
+            "gp": _gp_ok((gp_q.get(e) or (None,))[0], rev[e][0]) if use_q else None,
         } for e in ends],
     }
+
+
+def _gp_ok(gp, rev):
+    """매출총이익이 매출보다 크거나 매출만큼 적자면 다른 줄을 잘못 잡은 것 — 틀린 값보다 빈칸."""
+    if gp is None or not rev or rev <= 0:
+        return None
+    return gp if -rev <= gp <= rev * 1.0001 else None
 
 
 def reported(sym):

@@ -193,3 +193,5 @@ EPS 만 있다. **없는 값을 다른 항목으로 대신 채우지 말 것** �
   홍콩에선 반기만 내는 회사는 안 섞는다. 겹치는 기간이 stockanalysis 와 맞아야 쓰는 검사는 그대로. 빌드 로그 「본토(A주) 해를 보탬」.
 - 시험(로컬, CATL): 4Q23~ → 1Q18~ 로 이어짐.
 - 본토 **1·3분기 보고서엔 사업부 표가 없다**(우시앱텍 2019 3분기 보고서 확인). 사업부는 반기·연간 보고서뿐 — `ai_seg_back.py` 의 A_SHARE 가 홍콩 상장 전 해를 그걸로 읽는다.
+
+**매출총이익(GP) — 실적 차트 GPM 선(12/21).** `scrape_fin.py` 가 SEC `GrossProfit` 을 받고, 없으면(분기의 절반 미만) 매출 − `CostOfRevenue`/`CostOfGoodsAndServicesSold`(같은 종료일만)로 구한다. 매출보다 크거나 −매출보다 작으면 버린다. `FIN_VER` 11. `scrape_fin_intl.write_gp` 가 financials.json 의 SEC GP 를 `gp_q.json` 에 합친다(겹치면 SEC, SEC 뒤 최근 분기만 stockanalysis). stockanalysis GP 는 4Q21 부터라 일본·홍콩은 그 전이 빈다.
