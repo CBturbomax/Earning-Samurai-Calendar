@@ -7,7 +7,8 @@ financialData.financialCurrency(추정치 통화). 쿠키 + crumb 이 있어야 
 fcst.yml 의 stockanalysis 는 **연간**만 무료라 분기 E칸에는 못 쓴다(실측 12/12).
 
 대상: caps.json 의 미국·일본·홍콩 중 시총 CONS_MIN_CAP(십억 달러, 기본 2) 이상 — 큰 회사부터, CONS_SECS 초 안에서.
-결과: data/nq_cons_auto.json {"asof", "stocks": {key: {"cur", "src": "yahoo", "ts", "q": [{"end", "rev", "n"}, ...]}}}
+결과: data/nq_cons_auto.json {"asof", "stocks": {key: {"cur", "src": "yahoo", "ts", "q": [{"end", "rev", "n"}, ...],
+                                                        "y": [{"end", "rev", "eps", "ago", "n"}, ...]}}}  ← y 는 연간 0y·+1y(12/21)
       이 파일의 주인은 cons.yml 하나다. 손으로 모은 스냅샷(data/nq_cons.json — 한국 FnGuide 포함)은 건드리지 않는다.
 쓰는 곳: build.py attach_nq — 회사 가이던스가 없고, 우리 최신 분기 바로 다음 분기이고, 통화가 같고,
         직전 분기의 0.6~1.7배일 때만 붙인다. 애널리스트 2명 미만은 여기서 버린다.
@@ -86,16 +87,35 @@ def fetch(sym):
             raise
     res = ((body.get("quoteSummary") or {}).get("result") or [None])[0] or {}
     cur = ((res.get("financialData") or {}).get("financialCurrency")) or ""
-    q = []
+    q, y = [], []
     for t in (res.get("earningsTrend") or {}).get("trend") or []:
-        if t.get("period") not in ("0q", "+1q") or not t.get("endDate"):
+        if t.get("period") not in ("0q", "+1q", "0y", "+1y") or not t.get("endDate"):
             continue
         re_ = t.get("revenueEstimate") or {}
         avg = (re_.get("avg") or {}).get("raw")
         n = (re_.get("numberOfAnalysts") or {}).get("raw")
+        if t["period"].endswith("q"):
+            if avg and avg > 0 and (n or 0) >= MIN_N:
+                q.append({"end": t["endDate"], "rev": avg, "n": n})
+            continue
+        # 연간(올해 0y · 내년 +1y) — 상세창 연간 표의 당해·차기(stockanalysis 컨센서스가 없는 홍콩·일본 회사, 회원님 12/21 우시앱텍).
+        # EPS 는 주식 수·통화를 몰라도 되게 '작년 EPS(ago) 대비 비율'로 쓴다(build.py ann_yahoo: 순이익 = 직전년도 순이익 × eps/ago).
+        ee = t.get("earningsEstimate") or {}
+        eps = (ee.get("avg") or {}).get("raw")
+        ago = (ee.get("yearAgoEps") or {}).get("raw")
+        ne = (ee.get("numberOfAnalysts") or {}).get("raw")
+        row = {"end": t["endDate"], "n": max(n or 0, ne or 0)}
         if avg and avg > 0 and (n or 0) >= MIN_N:
-            q.append({"end": t["endDate"], "rev": avg, "n": n})
-    return (cur, q) if q and cur else None
+            row["rev"] = avg
+        if eps is not None and (ne or 0) >= MIN_N:
+            row["eps"] = eps
+            if ago is not None:
+                row["ago"] = ago
+        if "rev" in row or "eps" in row:
+            y.append(row)
+    if not cur or not (q or y):
+        return None
+    return cur, q, y
 
 
 def main():
@@ -121,8 +141,9 @@ def main():
     except (OSError, ValueError):
         old = {}
     now = datetime.now(timezone.utc)
-    # 오래 안 받은 것부터 — 한 번에 다 못 돌면 다음 실행이 이어 받는다
-    keys.sort(key=lambda k: (old.get(k) or {}).get("ts", ""))
+    # 오래 안 받은 것부터 — 한 번에 다 못 돌면 다음 실행이 이어 받는다.
+    # 연간 추정(y)을 아직 안 받은 종목이 먼저(12/21 연간을 더 받기 시작) — 그 안에선 시총 큰 순.
+    keys.sort(key=lambda k: (1, 0, (old.get(k) or {}).get("ts", "")) if "y" in (old.get(k) or {}) else (0, -(caps[k] or 0), ""))
     print(f"대상 {len(keys):,}종목(시총 {MIN_CAP:g}십억 달러 이상) · {SECS}초", flush=True)
     boot()
     t0, asked, got, none, err = time.time(), 0, 0, 0, 0
@@ -145,8 +166,8 @@ def main():
             time.sleep(PAUSE * 4)
             continue
         if r:
-            cur, q = r
-            out[k] = {"cur": cur, "src": "yahoo", "ts": now.strftime("%Y-%m-%dT%H:%M"), "q": q}
+            cur, q, y = r
+            out[k] = {"cur": cur, "src": "yahoo", "ts": now.strftime("%Y-%m-%dT%H:%M"), "q": q, "y": y}
             got += 1
         else:
             none += 1

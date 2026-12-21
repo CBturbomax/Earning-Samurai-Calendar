@@ -7120,14 +7120,28 @@ def ann_fallback(ann, packed, fcst):
     print(f"  연간 표: 실적만 있던 일본 종목에 회사 예상을 당해 칸으로 {n_add:,}곳")
     # 회사 예상도 컨센서스도 없는 회사(재팬 티슈엔지니어링 7774 등) — 직전 결산기 실적만으로라도 표를 세운다.
     # 결산 달은 캘린더 줄의 결산기 표기(「3월 결산」)에서. 회원님(10/30): "왜 저 표는 안 그려주는 거야?"
-    fy_mon = {}
+    fy_mon, hk_rank = {}, {}
     for r in packed:
         # 한국 줄의 결산기 칸은 '2025년 9월 분기 · 잠정실적'(분기 끝 달)이다 — 결산 달은 사업보고서 줄에서만 읽는다
         if r[9] == "kr" and "사업보고서" not in (r[3] or ""):
             continue
+        k = r[9] + ":" + r[1]
         m = re.search(r"(\d{1,2})\s*월", r[3] or "")
-        if m:
-            fy_mon[r[9] + ":" + r[1]] = int(m.group(1))
+        # 홍콩 줄의 기간 칸은 그 공시의 기간 끝 달이다(「2026년 6월 반기」·「2025년 12월 연간」) — 결산 달은 연간 줄에서 읽는다.
+        # 예전엔 줄마다 덮어써 마지막 줄(반기)의 6월이 결산 달이 됐다 → 우시앱텍·CATL 등 12월 결산 수백 곳이 「26.06」 결산(실은 최근 네 분기 합)으로 떴다(회원님 12/21).
+        # 연간 줄이 없으면 반기 끝 달 + 6, 9개월 누계 끝 달 + 3. 달 없이 「2025년 연간·반기」면 달력 해(12월). 1분기·3분기 같은 분기 줄은 안 쓴다.
+        if r[9] == "hk":
+            t = r[3] or ""
+            for rank, word, add in ((0, "연간", 0), (1, "반기", 6), (2, "9개월", 3)):
+                if word in t:
+                    v = (int(m.group(1)) + add - 1) % 12 + 1 if m else 12
+                    if rank <= hk_rank.get(k, 9):
+                        fy_mon[k], hk_rank[k] = v, rank
+                    break
+            continue
+        if not m:
+            continue
+        fy_mon[k] = int(m.group(1))
     n2 = 0
     for k, mo in fy_mon.items():
         if k in ann or not cap.get(k) or k.startswith("us:"):
@@ -7155,13 +7169,71 @@ def ann_fallback(ann, packed, fcst):
             continue
         rev = sum(pts[l][1] for l in labs)
         opi = sum(pts[l][2] for l in labs) if all(pts[l][2] is not None for l in labs) else None
-        ann[k] = {"y": [[f"{y}-{mo:02d}-28", rev, opi, None, None, 0]],
+        # 순이익도 네 분기 합(넷 다 있을 때만) — 없으면 PER 이 늘 빈칸이었다(회원님 12/21 우시앱텍)
+        raw_ni = {p.get("label"): p.get("ni") for p in rec.get("points") or []}
+        ni = sum(raw_ni[l] for l in labs) if all(raw_ni.get(l) is not None for l in labs) else None
+        ann[k] = {"y": [[f"{y}-{mo:02d}-28", rev, opi, ni, None, 0]],
                   "n": [None, None], "m": cap[k] * 1e9 * rate, "e": None, "p": None, "q": [], "b": [],
                   "k": KRW_NOW / rate, "ts": "", "own": 1}
         n2 += 1
     print(f"  연간 표: 소스 {len(ann) - n - n2:,} + 우리 자료(예상 있음) {n:,} + 실적만 {n2:,}")
     return ann
 
+
+
+def ann_yahoo(ann):
+    """stockanalysis 컨센서스도 BI 추정도 없는 홍콩·일본·유럽 회사의 당해·차기 칸 — 야후 연간 추정(0y·+1y).
+
+    회원님 12/21 우시앱텍: "이거 왜이래" — 직전년도만 있고 당해·차기·순이익·PER 이 다 비어 있었다.
+    data/nq_cons_auto.json 의 "y"(scrape_cons_q.py, cons.yml). 매출은 그대로, 순이익은 **직전년도 순이익 × 추정 EPS ÷ 작년 EPS**
+    (주식 수·EPS 통화를 몰라도 된다 — 비율이라). 영업이익 추정은 야후에 없어 비운다(지어내지 않는다).
+    붙이는 조건: 재무 통화가 같고, 결산 달이 맞고(±1달), 직전년도 실적 바로 다음 해(당해)·그다음 해(차기)이고,
+    당해 매출이 직전년도의 0.5~2.5배일 때만."""
+    try:
+        Y = json.loads((HERE / "data" / "nq_cons_auto.json").read_text(encoding="utf-8")).get("stocks", {})
+    except (OSError, ValueError):
+        return ann
+    mo = lambda d: int(d[:4]) * 12 + int(d[5:7])
+    n = 0
+    for k, A in ann.items():
+        c = Y.get(k)
+        if not c or not c.get("y") or k.split(":")[0] not in ("hk", "jp", "eu") or A.get("b"):
+            continue
+        rec = FIN.get(k)
+        cur = (rec or {}).get("cur") or {"jp": "JPY", "hk": "HKD"}.get(k.split(":")[0])
+        if not cur or c.get("cur") != cur:
+            continue
+        ys = A.get("y") or []
+        act = [r for r in ys if not r[5]]
+        if not act or any(r[5] for r in ys):
+            continue
+        a = act[-1]
+        got = []
+        base = None                                    # 당해 0y 의 작년 EPS(= 직전년도 EPS)
+        for x in sorted(c["y"], key=lambda x: x["end"]):
+            off = mo(x["end"]) - mo(a[0])
+            if 11 <= off <= 13:
+                if x.get("rev") and a[1] and not (0.5 <= x["rev"] / a[1] <= 2.5):
+                    break                              # 크기가 안 맞는다 — 다른 기준·다른 회사
+                base = x.get("ago")
+                got.append((1, x))
+            elif 23 <= off <= 25 and got:
+                got.append((2, x))
+        if not got:
+            continue
+        def ni_of(x):
+            if x.get("eps") is None or not base or base <= 0 or not a[3] or a[3] <= 0:
+                return None
+            return a[3] * x["eps"] / base
+        for off, x in got:
+            if off == 1:
+                ys.append([x["end"], x.get("rev"), None, ni_of(x), None, 1])
+            else:
+                A["b"] = [[int(x["end"][:4]), x.get("rev"), None, ni_of(x)]]
+        A["y"], A["yh"] = ys, 1
+        n += 1
+    print(f"  연간 표: 야후 연간 추정으로 당해·차기를 채움 {n:,}곳")
+    return ann
 
 
 def apply_jp_times(packed):
@@ -7886,7 +7958,7 @@ def build():
         # 화면에서 안 쓰므로 빼고, 자료 파일에는 그대로 남겨 둔다.
         # 상세창 연간 표. 위의 "fcst"(회사 통기 예상)와 이름이 겹쳐 그걸 덮어쓰고
         # 있었다 — 따로 "ann" 으로 싣는다.
-        "ann": ann_siblings(ann_kr(ann_fallback(pack_fcst(packed + nodate), packed + nodate, fcst), packed + nodate), packed + nodate),
+        "ann": ann_siblings(ann_kr(ann_yahoo(ann_fallback(pack_fcst(packed + nodate), packed + nodate, fcst)), packed + nodate), packed + nodate),
         # 실적 8-K 가 잡힌 미국 종목 — 나스닥 EPS 를 기다리지 않고 ✓ 를 단다.
         "live": {s: [v["date"], v.get("url", "")] for s, v in LIVE.items() if v.get("acc")},
         # 실시간 서버(Railway) 주소 — realtime/URL. 있으면 화면이 거기서 새 실적을 직접 받는다.
