@@ -1055,6 +1055,9 @@ def load_fpi_pr(out):
         print(f"  외국 기업 6-K 보도자료: 옛 분기 총매출 {n_fin:,}칸({n_co:,}곳) · 사업부를 읽은 회사 {len(FPI_SEG):,}")
 
 
+CN_A_ADDED = {}
+
+
 def hk_long_fin(out):
     """홍콩 옛 분기·반기(2017~) — 동방재부 F10 누계(scrape_fin_hk_em.py). 회원님(11/01): "홍콩 회사들이 너무
     엉망 — 분기 회사는 1Q18 부터, 아니면 반기로라도." stockanalysis 는 20기간뿐이라 반기 회사는 2021년부터였다.
@@ -1071,6 +1074,36 @@ def hk_long_fin(out):
     except (OSError, ValueError):
         return
     em, fx = emf.get("stocks", {}), emf.get("fx", {})
+    # 본토(A주) 손익계산서(scrape_fin_cn_a.py) — 홍콩 상장이 늦어 홍콩 F10 이 짧은 A+H 회사(CATL·헝루이·싼화 4Q23~)의 옛 해.
+    # **홍콩 F10 에 그 해 누계가 하나도 없는 해만** 넣는다(한 해 안에서 IFRS·중국 회계기준 누계를 섞어 빼지 않게).
+    # 아래 검사(겹치는 기간 매출이 stockanalysis 와 2% 안 · 80% 이상)를 그대로 거친다(회원님 12/21 "중국 상장 쪽도 체크 중이지?").
+    try:
+        cna = json.loads((HERE / "data" / "financials_cn_a.json").read_text(encoding="utf-8")).get("stocks", {})
+    except (OSError, ValueError):
+        cna = {}
+    CN_A_ADDED.clear()
+    for key, ra in cna.items():
+        if not ra.get("cum"):
+            continue
+        rec = em.setdefault(key, {})
+        cum = dict(rec.get("cum") or {})
+        # 홍콩에선 반기만 내는 회사(본토는 분기)는 안 섞는다 — 한 줄이 분기로 바뀌면 옛 반기 해가 다 빠진다.
+        mon = lambda k: (int(k[-10:-6]) - int(k[:4])) * 12 + int(k[-5:-3]) - int(k[5:7]) + 1
+        if cum and not any(mon(k) in (3, 9) for k in cum):
+            continue
+        yr = lambda d, y: [k for k in d if k.split("/")[1][:4] == y]
+        add = {}
+        for y in sorted({k.split("/")[1][:4] for k in ra["cum"]}):
+            # 홍콩 F10 이 그 해를 빠짐없이(누계 넷, 반기 회사면 둘) 가졌으면 그대로. 모자라면 그 해를 통째로 본토 값으로.
+            if len(yr(cum, y)) >= len(yr(ra["cum"], y)):
+                continue
+            for k in yr(cum, y):
+                cum.pop(k)
+            add.update({k: ra["cum"][k] for k in yr(ra["cum"], y)})
+        if add:
+            cum.update(add)
+            em[key] = dict(rec, cum=cum)
+            CN_A_ADDED[key] = sorted(k.split("/")[1] for k in add)
 
     def mlist(st, en):
         y, m = int(en[:4]), int(en[5:7])
@@ -1197,6 +1230,9 @@ def hk_long_fin(out):
                     base[i] = dict(q, opi=ep[e]["opi"])
         out[key] = dict(sa, points=sorted(add + base, key=lambda p: p.get("end", "")), src="em")
         used += 1
+    _cn_used = [k for k, ends in CN_A_ADDED.items()
+                if any(p.get("end") in ends for p in (out.get(k) or {}).get("points") or [])]
+    print(f"  홍콩 긴 이력에 본토(A주) 해를 보탬: {len(_cn_used):,}종목 {' '.join(_cn_used[:15])}")
     print(f"  홍콩 긴 이력(동방재부): {used:,}종목 앞 기간을 채움 · 값이 안 맞아 뺀 {skip:,}종목 · 본업 영업이익 {core:,}종목 · 다시 쓴 기준으로 맞춤 {len(rst):,}종목 {' '.join(rst[:12])}")
 
 

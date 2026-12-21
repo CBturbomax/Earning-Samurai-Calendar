@@ -42,6 +42,18 @@ WANT = re.compile(r"results|quarterly report|interim report|annual report", re.I
 
 # 홍콩·본토 동시 상장 — 홍콩 상장 전 숫자는 본토 정기보고서(쥐차오 cninfo)에만 있다(12/17 회원님 "본토 공시로라도")
 A_SHARE = {"hk:02359": "603259", "hk:03759": "300759", "hk:03347": "300347", "hk:06821": "002821", "hk:06127": "603127"}
+# A+H 전부(data/ah_pairs.json — scrape_fin_cn_a.py 가 갱신, 211곳). 홍콩 공고에 없는 기간(홍콩 상장 전)을 본토 반기·연간 보고서로(12/21 회원님
+# "중국에 상장돼 있으니 거기에도 breakdown 이 있을 텐데 다 체크 중이지?"). 본토 1·3분기 보고서엔 사업부 표가 없다(우시앱텍 2019 3Q 확인).
+try:
+    A_SHARE.update(json.loads((HERE / "data" / "ah_pairs.json").read_text(encoding="utf-8")).get("pairs") or {})
+except (OSError, ValueError):
+    pass
+# 사업부 그림이 아예 없거나 2019년 뒤부터인 A+H 회사(금융 빼고 시총 100억 달러↑, 큰 순 — 12/21 index 기준). 이미 읽은 공고는 건너뛴다.
+AH_QUEUE = ["hk:00941", "hk:03750", "hk:00883", "hk:01088", "hk:00300", "hk:02899", "hk:03308", "hk:01211", "hk:00981",
+            "hk:00728", "hk:02475", "hk:01276", "hk:03993", "hk:02714", "hk:06809", "hk:06690", "hk:03986", "hk:02338",
+            "hk:03288", "hk:01816", "hk:02384", "hk:01347", "hk:03606", "hk:01898", "hk:06031", "hk:06869", "hk:01171",
+            "hk:06951", "hk:02476", "hk:02600", "hk:02050", "hk:00763", "hk:00902", "hk:00914", "hk:01880", "hk:03296",
+            "hk:01138", "hk:00501"]
 CN = "http://www.cninfo.com.cn"
 
 
@@ -694,7 +706,7 @@ def run(keys, list_only=False):
 if __name__ == "__main__":
     a = sys.argv[1:]
     lo = "--list" in a
-    keys = [x for x in a if ":" in x] or DEFAULT
+    keys = [x for x in a if ":" in x] or (DEFAULT + [k for k in AH_QUEUE if k not in DEFAULT])
     more = run(keys, lo)
     if os.environ.get("GITHUB_OUTPUT") and more:
         open(os.environ["GITHUB_OUTPUT"], "a").write("more=1\n")
