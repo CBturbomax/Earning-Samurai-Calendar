@@ -2734,10 +2734,119 @@
    "name": "CMOC"
   },
   "hk:02714": {
+   "periods": [
+    {
+     "end": "2018-12-31",
+     "months": 6,
+     "v": {
+      "양돈": 7781.698,
+      "무역": 98.991
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2019-06-30",
+     "months": 6,
+     "v": {
+      "양돈": 6804.941,
+      "무역": 334.392
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2019-12-31",
+     "months": 6,
+     "v": {
+      "양돈": 12822.096,
+      "무역": 233.458
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2020-06-30",
+     "months": 6,
+     "v": {
+      "양돈": 20750.265,
+      "무역": 271.167
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2021-06-30",
+     "months": 6,
+     "v": {
+      "양돈": 39730.891,
+      "무역": 2108.388,
+      "도축 및 육가공": 2294.045
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2022-06-30",
+     "months": 6,
+     "v": {
+      "양돈": 42622.492,
+      "도축 및 육가공": 5074.891,
+      "무역": 1949.053
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2023-06-30",
+     "months": 6,
+     "v": {
+      "양돈": 50682.711,
+      "도축 및 육가공": 8674.216,
+      "무역": 1574.305
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2024-06-30",
+     "months": 6,
+     "v": {
+      "양돈": 56018.095,
+      "도축 및 육가공": 9980.581,
+      "무역": 486.395
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2025-06-30",
+     "months": 6,
+     "v": {
+      "양돈": 75445.788,
+      "도축 및 육가공": 19345.459,
+      "무역": 1249.307
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    }
+   ],
+   "names": [
+    "양돈",
+    "도축 및 육가공",
+    "무역"
+   ],
+   "cur": "CNY",
+   "name": "MUYUAN"
+  },
+  "hk:06809": {
+   "periods": []
+  },
+  "hk:06690": {
    "periods": [],
    "names": [],
    "cur": "CNY",
-   "name": "MUYUAN"
+   "name": "HAIER SMARTHOME"
   }
  },
  "asked": {
@@ -2970,10 +3079,10 @@
    "at": "2026-12-21",
    "ok": false,
    "why": "전년 합 안 맞음 (우리 124,503.2 · AI 0.0)",
-   "n": 1
+   "n": 2
   }
  },
- "ts": "2026-12-21T05:22",
+ "ts": "2026-12-21T05:33",
  "back": {
   "hk:02359": {
    "names": [
@@ -9122,14 +9231,14 @@
     }
    },
    "tried": {
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0326/2026032600021.pdf": 1,
-    "http://static.cninfo.com.cn/finalpage/2025-03-31/1222961962.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2024-08-22/1220938296.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2023-08-19/1217575761.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2022-08-20/1214342466.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2021-08-20/1210792838.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2019-08-30/1206731908.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2018-08-10/1205272781.PDF": 1
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0326/2026032600021.pdf": 2,
+    "http://static.cninfo.com.cn/finalpage/2025-03-31/1222961962.PDF": 2,
+    "http://static.cninfo.com.cn/finalpage/2024-08-22/1220938296.PDF": 2,
+    "http://static.cninfo.com.cn/finalpage/2023-08-19/1217575761.PDF": 2,
+    "http://static.cninfo.com.cn/finalpage/2022-08-20/1214342466.PDF": 2,
+    "http://static.cninfo.com.cn/finalpage/2021-08-20/1210792838.PDF": 2,
+    "http://static.cninfo.com.cn/finalpage/2019-08-30/1206731908.PDF": 2,
+    "http://static.cninfo.com.cn/finalpage/2018-08-10/1205272781.PDF": 2
    },
    "pv": 2,
    "cad": 6,
@@ -9142,24 +9251,24 @@
    "names": [],
    "reads": {},
    "tried": {
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0813/2026081301254.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032001374.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0815/2025081501770.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0319/2025031901000.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0823/2024082301646.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0318/2024031801898.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0822/2023082201150.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0317/2023031701855.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0821/2022082100091.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0320/2022032000167.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0822/2021082200119.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0322/2021032201226.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0830/2020083000193.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0329/2020032900665.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0827/ltn20190827757.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0329/ltn20190329131.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0827/ltn201808271130.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0329/ltn201803292655.pdf": 1
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0813/2026081301254.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032001374.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0815/2025081501770.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0319/2025031901000.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0823/2024082301646.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0318/2024031801898.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0822/2023082201150.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0317/2023031701855.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0821/2022082100091.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0320/2022032000167.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0822/2021082200119.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0322/2021032201226.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0830/2020083000193.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0329/2020032900665.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0827/ltn20190827757.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0329/ltn20190329131.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0827/ltn201808271130.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0329/ltn201803292655.pdf": 2
    },
    "pv": 2,
    "cad": 6,
@@ -9171,7 +9280,10 @@
     "도축 및 육가공",
     "무역",
     "기타 사업",
-    "부문 간 매출 상계"
+    "부문 간 매출 상계",
+    "사료 가공",
+    "돼지 분뇨",
+    "원곡"
    ],
    "reads": {
     "http://static.cninfo.com.cn/finalpage/2025-08-21/1224525611.PDF": {
@@ -9217,18 +9329,470 @@
      "tp": 110860.7277144,
      "ccy": "CNY",
      "url": "http://static.cninfo.com.cn/finalpage/2025-03-20/1222845025.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2024-08-03/1220788951.PDF": {
+     "end": "2024-06-30",
+     "L": 6,
+     "cur": {
+      "양돈": 56018.09479884,
+      "도축 및 육가공": 9980.58124006,
+      "무역": 486.39512696,
+      "기타 사업": 172.03933526,
+      "부문 간 매출 상계": -9791.00041129
+     },
+     "pri": {
+      "양돈": 50682.71119329,
+      "도축 및 육가공": 8674.21576918,
+      "무역": 1574.30533282,
+      "기타 사업": 252.99346248,
+      "부문 간 매출 상계": -9315.25129168
+     },
+     "tc": 56866.11008983,
+     "tp": 51868.97446609,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2024-08-03/1220788951.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2024-04-27/1219861302.PDF": {
+     "end": "2023-12-31",
+     "L": 12,
+     "cur": {
+      "양돈": 108224.32167398,
+      "도축 및 육가공": 21862.32929288,
+      "무역": 3023.11679004,
+      "기타 사업": 543.93578881,
+      "부문 간 매출 상계": -22792.97583131
+     },
+     "pri": {
+      "양돈": 119744.01893343,
+      "도축 및 육가공": 14718.14308945,
+      "무역": 5509.1683714,
+      "기타 사업": 489.04931289,
+      "부문 간 매출 상계": -15634.16752943
+     },
+     "tc": 110860.7277144,
+     "tp": 124826.21217774,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2024-04-27/1219861302.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2023-08-18/1217563343.PDF": {
+     "end": "2023-06-30",
+     "L": 6,
+     "cur": {
+      "양돈": 50682.71119329,
+      "도축 및 육가공": 8674.21576918,
+      "무역": 1574.30533282,
+      "기타 사업": 252.99346248,
+      "부문 간 매출 상계": -9315.25129168
+     },
+     "pri": {
+      "양돈": 42622.49195689,
+      "도축 및 육가공": 5074.89064525,
+      "무역": 1949.05250656,
+      "기타 사업": 177.48647594,
+      "부문 간 매출 상계": -5556.2728466
+     },
+     "tc": 51868.97446609,
+     "tp": 44267.64873804,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2023-08-18/1217563343.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2023-04-28/1216647248.PDF": {
+     "end": "2022-12-31",
+     "L": 12,
+     "cur": {
+      "양돈": 119744.01893343,
+      "무역": 5509.1683714,
+      "도축 및 육가공": 14718.14308945,
+      "기타 사업": 489.04931289,
+      "부문 간 매출 상계": -15634.16752943
+     },
+     "pri": {
+      "양돈": 75076.11495515,
+      "무역": 4048.39986735,
+      "도축 및 육가공": 5417.92197653,
+      "기타 사업": 119.0193385,
+      "부문 간 매출 상계": -5771.58557113
+     },
+     "tc": 124826.21217774,
+     "tp": 78889.8705664,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2023-04-28/1216647248.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2022-08-31/1214469634.PDF": {
+     "end": "2022-06-30",
+     "L": 6,
+     "cur": {
+      "양돈": 42622.49195689,
+      "도축 및 육가공": 5074.89064525,
+      "무역": 1949.05250656,
+      "기타 사업": 177.48647594,
+      "부문 간 매출 상계": -5556.2728466
+     },
+     "pri": {
+      "양돈": 39730.89055111,
+      "도축 및 육가공": 2294.04517978,
+      "무역": 2108.38775823,
+      "기타 사업": 33.89381749,
+      "부문 간 매출 상계": -2629.25179523
+     },
+     "tc": 44267.64873804,
+     "tp": 41537.96551138,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2022-08-31/1214469634.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2022-04-30/1213254727.PDF": {
+     "end": "2021-12-31",
+     "L": 12,
+     "cur": {
+      "양돈": 75076.11495515,
+      "무역": 4048.39986735,
+      "도축 및 육가공": 5417.92197653,
+      "기타 사업": 119.0193385,
+      "부문 간 매출 상계": -5771.58557113
+     },
+     "pri": {
+      "양돈": 55105.00107185,
+      "무역": 1324.23535424,
+      "도축 및 육가공": 621.36012274,
+      "기타 사업": 19.0868738,
+      "부문 간 매출 상계": -792.61781478
+     },
+     "tc": 78889.8705664,
+     "tp": 56277.06560785,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2022-04-30/1213254727.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2021-08-27/1210874453.PDF": {
+     "end": "2021-06-30",
+     "L": 6,
+     "cur": {
+      "양돈": 39730.89055111,
+      "무역": 2108.38775823,
+      "도축 및 육가공": 2294.04517978,
+      "기타 사업": 33.89381749,
+      "부문 간 매출 상계": -2629.25179523
+     },
+     "pri": {
+      "양돈": 20750.26494482,
+      "무역": 271.16669813,
+      "도축 및 육가공": null,
+      "기타 사업": 11.42298196,
+      "부문 간 매출 상계": null
+     },
+     "tc": 41537.96551138,
+     "tp": 21032.85462491,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2021-08-27/1210874453.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2021-04-30/1209868216.PDF": {
+     "end": "2020-12-31",
+     "L": 12,
+     "cur": {
+      "양돈": 55105.00107185,
+      "무역": 1324.23535424,
+      "도축 및 육가공": 621.36012274,
+      "기타 사업": 19.0868738,
+      "부문 간 매출 상계": -792.61781478
+     },
+     "pri": {
+      "양돈": 19627.03686266,
+      "무역": 567.84982049,
+      "도축 및 육가공": null,
+      "기타 사업": 26.44584249,
+      "부문 간 매출 상계": null
+     },
+     "tc": 56277.06560785,
+     "tp": 20221.33252564,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2021-04-30/1209868216.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2020-07-18/1208044798.PDF": {
+     "end": "2020-06-30",
+     "L": 6,
+     "cur": {
+      "양돈": 20750.26494482,
+      "무역": 271.16669813,
+      "사료 가공": 5.06751937,
+      "기타 사업": 6.35546259
+     },
+     "pri": {
+      "양돈": 6804.94078532,
+      "무역": 336.31100076,
+      "사료 가공": 7.13562386,
+      "기타 사업": 11.47731702
+     },
+     "tc": 21032.85462491,
+     "tp": 7159.86472696,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2020-07-18/1208044798.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2020-02-27/1207325910.PDF": {
+     "end": "2019-12-31",
+     "L": 12,
+     "cur": {
+      "양돈": 19627.03686266,
+      "무역": 567.84982049,
+      "사료 가공": 11.58771136,
+      "기타 사업": 14.85813113
+     },
+     "pri": {
+      "양돈": 13261.60154591,
+      "무역": 98.93765232,
+      "사료 가공": 20.348328,
+      "기타 사업": 7.27015971
+     },
+     "tc": 20221.33252564,
+     "tp": 13388.15768594,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2020-02-27/1207325910.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2019-08-27/1206577377.PDF": {
+     "end": "2019-06-30",
+     "L": 6,
+     "cur": {
+      "양돈": 6804.94078532,
+      "사료 가공": 7.13860386,
+      "무역": 334.39219202,
+      "기타 사업": 13.39314576
+     },
+     "pri": {
+      "양돈": 5479.9039752,
+      "사료 가공": 6.6317034,
+      "무역": 23.43535189,
+      "기타 사업": 2.98375292
+     },
+     "tc": 7159.86472696,
+     "tp": 5512.95478341,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2019-08-27/1206577377.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2019-03-27/1205942697.PDF": {
+     "end": "2018-12-31",
+     "L": 12,
+     "cur": {
+      "양돈": 13261.60154591,
+      "사료 가공": 20.348328,
+      "무역": 98.99053932,
+      "기타 사업": 7.21727271
+     },
+     "pri": {
+      "양돈": 9959.84841673,
+      "사료 가공": 1.5922046,
+      "무역": 78.35349956,
+      "기타 사업": 2.62181037
+     },
+     "tc": 13388.15768594,
+     "tp": 10042.41593126,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2019-03-27/1205942697.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2018-08-15/1205287566.PDF": {
+     "end": "2018-06-30",
+     "L": 6,
+     "cur": {
+      "양돈": 5479.9039752,
+      "기타 사업": 33.05080821
+     },
+     "pri": {
+      "양돈": 4229.26418828,
+      "기타 사업": 1.39149126
+     },
+     "tc": 5512.95478341,
+     "tp": 4230.65567954,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2018-08-15/1205287566.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2018-02-10/1204411631.PDF": {
+     "end": "2017-12-31",
+     "L": 12,
+     "cur": {
+      "양돈": 9959.84841673,
+      "돼지 분뇨": 2.1552655,
+      "원곡": 77.02835287,
+      "사료 가공": 1.5922046,
+      "기타 사업": 1.79169156
+     },
+     "pri": {
+      "양돈": 5603.57555611,
+      "돼지 분뇨": 1.0467218,
+      "원곡": 0.83687666,
+      "사료 가공": 0.44784852,
+      "기타 사업": 0.0
+     },
+     "tc": 10042.41593126,
+     "tp": 5605.90700309,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2018-02-10/1204411631.PDF"
     }
    },
    "tried": {
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0820/2026082000922.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032704298.pdf": 1
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0820/2026082000922.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032704298.pdf": 2
    },
    "pv": 2,
    "cad": 6,
    "ccy": "CNY",
+   "why": {}
+  },
+  "hk:06809": {
+   "names": [
+    "기타"
+   ],
+   "reads": {
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082802138.pdf": {
+     "end": "2026-06-30",
+     "L": 6,
+     "cur": {
+      "인터커넥트 칩": 3111.292,
+      "진다이 서버 플랫폼": 220.014,
+      "기타": 4.192
+     },
+     "pri": {
+      "인터커넥트 칩": 2460.653,
+      "진다이 서버 플랫폼": 167.708,
+      "기타": 5.095
+     },
+     "tc": 3335.498,
+     "tp": 2633.456,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082802138.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033004300.pdf": {
+     "end": "2025-12-31",
+     "L": 12,
+     "cur": {
+      "인터커넥트 칩": 5138.526,
+      "진다이 서버 플랫폼": 308.233,
+      "기타": 9.558
+     },
+     "pri": {
+      "인터커넥트 칩": 3349.185,
+      "진다이 서버 플랫폼": 279.585,
+      "기타": 10.141
+     },
+     "tc": 5456.317,
+     "tp": 3638.911,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033004300.pdf"
+    },
+    "http://static.cninfo.com.cn/finalpage/2023-04-28/1216669836.PDF": {
+     "end": "2022-12-31",
+     "L": 12,
+     "cur": {
+      "인터커넥트 칩": 2734.6517,
+      "진다이 서버 플랫폼": 936.5612
+     },
+     "pri": {
+      "인터커넥트 칩": null,
+      "진다이 서버 플랫폼": null
+     },
+     "tc": 3671.2129,
+     "tp": null,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2023-04-28/1216669836.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2022-04-29/1213226085.PDF": {
+     "end": "2021-12-31",
+     "L": 12,
+     "cur": {
+      "인터커넥트 칩": 1716.7167,
+      "진다이 서버 플랫폼": 845.3008
+     },
+     "pri": {
+      "인터커넥트 칩": null,
+      "진다이 서버 플랫폼": null
+     },
+     "tc": 2562.0175,
+     "tp": null,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2022-04-29/1213226085.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2021-04-30/1209877403.PDF": {
+     "end": "2020-12-31",
+     "L": 12,
+     "cur": {
+      "인터커넥트 칩": 1794.0155,
+      "진다이 서버 플랫폼": 29.6501
+     },
+     "pri": {
+      "인터커넥트 칩": null,
+      "진다이 서버 플랫폼": null
+     },
+     "tc": 1823.6656,
+     "tp": null,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2021-04-30/1209877403.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2020-04-25/1207604200.PDF": {
+     "end": "2019-12-31",
+     "L": 12,
+     "cur": {
+      "인터커넥트 칩": 1721.4585,
+      "진다이 서버 플랫폼": 16.2762
+     },
+     "pri": {
+      "인터커넥트 칩": null,
+      "진다이 서버 플랫폼": null
+     },
+     "tc": 1737.7347,
+     "tp": null,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2020-04-25/1207604200.PDF"
+    }
+   },
+   "tried": {
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1029/2026102901404.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0427/2026042703524.pdf": 1,
+    "http://static.cninfo.com.cn/finalpage/2025-08-30/1224627769.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2025-04-11/1223058389.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2024-08-27/1220985565.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2024-04-10/1219553327.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2023-08-24/1217620067.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2022-08-10/1214261340.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2021-08-28/1210903384.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2020-08-15/1208178563.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2019-08-30/1206730703.PDF": 1
+   },
+   "pv": 2,
+   "cad": 3,
+   "ccy": "CNY",
    "why": {
-    "2024-12-31/12": "다음 해 공고 없음 + 전년 칸이 이어지지 않음",
-    "2025-06-30/6": "다음 해 공고 없음 + 전년 칸이 이어지지 않음"
+    "2025-12-31/12": "다음 해 공고 없음 + 전년 칸이 이어지지 않음",
+    "2026-06-30/6": "다음 해 공고 없음 + 전년 칸이 이어지지 않음"
+   }
+  },
+  "hk:06690": {
+   "names": [
+    "스마트 가전",
+    "스마트 냉난방 공조 솔루션",
+    "기타 사업"
+   ],
+   "reads": {
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0827/2026082702357.pdf": {
+     "end": "2026-06-30",
+     "L": 6,
+     "cur": {
+      "스마트 가전": 89356.0,
+      "스마트 냉난방 공조 솔루션": 45028.0,
+      "기타 사업": 17725.0
+     },
+     "pri": {
+      "스마트 가전": 95302.0,
+      "스마트 냉난방 공조 솔루션": 42547.0,
+      "기타 사업": 18620.0
+     },
+     "tc": 152109.0,
+     "tp": 156469.0,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0827/2026082702357.pdf"
+    }
+   },
+   "tried": {},
+   "pv": 2,
+   "cad": 6,
+   "ccy": "CNY",
+   "why": {
+    "2026-06-30/6": "다음 해 공고 없음 + 전년 칸이 이어지지 않음"
    }
   }
  }
