@@ -45,6 +45,7 @@ jobs:
       EDINETDB_KEY: ${{ secrets.EDINETDB_KEY }}
       TOK1: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       TOK2: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN_2 }}
+      AI_MODEL: opus
       AI_ENGINE: claude              # 12/13 회원님 "이제 클로드를 써 — 아스트라 6.3 쓰지 말고". 한도가 차면 2번 토큰 → Codex 로 넘어간다(ai_seg._switch)
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       QA_SHARD: ${{ matrix.shard }}/12

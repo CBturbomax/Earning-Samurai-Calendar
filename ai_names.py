@@ -52,7 +52,11 @@ def ok(v, orig):
     v = (v or "").strip()
     if not v or len(v) > 30 or KJ.search(v) or '"' in v or "“" in v:
         return False
-    return bool(HG.search(v)) or v.replace(" ", "") == re.sub(r"[^A-Za-z0-9&]", "", orig or "")
+    if HG.search(v):
+        return True
+    # 약어 이름은 법인 꼬리(Inc.·Corp.)를 뗀 앞부분이면 된다 — 통째로 맞댔더니 KKR·GSK 같은 61곳이 늘 떨어져 끝없이 다시 물었다(12/22)
+    a, b = (re.sub(r"[^A-Za-z0-9&]", "", x or "") for x in (v, orig))
+    return bool(a) and ((a == a.upper() and b.startswith(a)) or a == b)
 
 
 def targets():
@@ -135,6 +139,8 @@ def main():
                 db["ko"][k] = v
                 db["src"][k] = want[k][0]
                 got += 1
+            elif k in res:             # 답은 왔는데 검사에 떨어졌다 — 원문이 바뀔 때까지 다시 묻지 않는다
+                db["skip"][k] = want[k][0]
         OUT.write_text(json.dumps(db, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"회사 이름: 물어본 {calls}번 · 새로 {got}곳 · 이 파일 {len(db['ko']):,}곳")
 

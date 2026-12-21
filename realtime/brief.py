@@ -39,7 +39,7 @@ if CODEX_AUTH:
     except OSError:
         pass
 _LIMIT = re.compile(r"limit|429|529|rate|quota|exceeded|usage", re.I)
-CC_MODEL = os.environ.get("CLAUDE_MODEL", "haiku")      # Max 안에서 — 빠른 것. sonnet 으로 바꿔도 된다
+CC_MODEL = os.environ.get("CLAUDE_MODEL", "opus")       # 12/22 실측(나이키 보도자료 세 번씩): 하이쿠 23~29초 · 이것 8초
 OR_MODEL = os.environ.get("LLM_MODEL", "google/gemini-3-flash-preview")
 AN_MODEL = os.environ.get("LLM_MODEL_ANTHROPIC", "claude-haiku-5-5")
 LOG = print
