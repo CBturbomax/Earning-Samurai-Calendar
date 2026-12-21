@@ -1496,6 +1496,86 @@
   "hk:00883": {
    "periods": [
     {
+     "end": "2018-06-30",
+     "months": 6,
+     "v": {
+      "석유·가스 탐사 및 생산": 84496.0,
+      "트레이딩": 21011.0
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2018-12-31",
+     "months": 6,
+     "v": {
+      "석유·가스 탐사 및 생산": 89427.0,
+      "트레이딩": 31599.0
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2019-06-30",
+     "months": 6,
+     "v": {
+      "석유·가스 탐사 및 생산": 86871.0,
+      "트레이딩": 21786.0
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2019-12-31",
+     "months": 6,
+     "v": {
+      "석유·가스 탐사 및 생산": 92783.0,
+      "트레이딩": 31307.0
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2020-06-30",
+     "months": 6,
+     "v": {
+      "석유·가스 탐사 및 생산": 61176.0,
+      "트레이딩": 13258.0
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2020-12-31",
+     "months": 6,
+     "v": {
+      "석유·가스 탐사 및 생산": 67671.0,
+      "트레이딩": 13104.0
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2021-06-30",
+     "months": 6,
+     "v": {
+      "석유·가스 탐사 및 생산": 57485.0,
+      "트레이딩": 52264.0
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2021-12-31",
+     "months": 6,
+     "v": {
+      "석유·가스 탐사 및 생산": 38700.0,
+      "트레이딩": 97126.0
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
      "end": "2022-06-30",
      "months": 6,
      "v": {
@@ -1586,6 +1666,216 @@
      "back": 1
     }
    ]
+  },
+  "hk:01088": {
+   "periods": [
+    {
+     "end": "2018-06-30",
+     "months": 6,
+     "v": {
+      "석탄": 79369.0,
+      "발전": 40614.0,
+      "철도 운송": 2802.0,
+      "석탄화학": 3032.0
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2018-12-31",
+     "months": 6,
+     "v": {
+      "석탄": 81476.0,
+      "발전": 47562.0,
+      "철도 운송": 3075.0,
+      "석탄화학": 2808.0
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2019-06-30",
+     "months": 6,
+     "v": {
+      "석탄": 81996.0,
+      "발전": 26178.0,
+      "철도 운송": 3317.0,
+      "석탄화학": 3084.0
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2019-12-31",
+     "months": 6,
+     "v": {
+      "석탄": 91475.0,
+      "발전": 26306.0,
+      "철도 운송": 3147.0,
+      "석탄화학": 2243.0
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2020-06-30",
+     "months": 6,
+     "v": {
+      "석탄": 75288.0,
+      "발전": 22568.0,
+      "철도 운송": 2736.0,
+      "석탄화학": 2409.0
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2020-12-31",
+     "months": 6,
+     "v": {
+      "석탄": 93909.0,
+      "발전": 26780.0,
+      "철도 운송": 3068.0,
+      "석탄화학": 2756.0
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2021-06-30",
+     "months": 6,
+     "v": {
+      "석탄": 109882.0,
+      "발전": 27148.0,
+      "철도 운송": 2649.0,
+      "석탄화학": 3260.0
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2021-12-31",
+     "months": 6,
+     "v": {
+      "석탄": 146359.0,
+      "발전": 36811.0,
+      "철도 운송": 4189.0,
+      "석탄화학": 2591.0
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2022-06-30",
+     "months": 6,
+     "v": {
+      "석탄": 116528.0,
+      "발전": 37075.0,
+      "철도 운송": 6945.0,
+      "석탄화학": 3425.0
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2022-12-31",
+     "months": 6,
+     "v": {
+      "석탄": 119777.0,
+      "발전": 47266.0,
+      "철도 운송": 6478.0,
+      "석탄화학": 2954.0
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2023-06-30",
+     "months": 6,
+     "v": {
+      "석탄": 113659.0,
+      "발전": 44081.0,
+      "철도 운송": 6899.0,
+      "석탄화학": 3002.0
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2023-12-31",
+     "months": 6,
+     "v": {
+      "석탄": 114490.0,
+      "발전": 48121.0,
+      "철도 운송": 6113.0,
+      "석탄화학": 3096.0
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2024-06-30",
+     "months": 6,
+     "v": {
+      "석탄": 113559.0,
+      "발전": 44247.0,
+      "철도 운송": 5889.0,
+      "석탄화학": 2538.0
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2024-12-31",
+     "months": 6,
+     "v": {
+      "석탄": 110194.0,
+      "발전": 49765.0,
+      "철도 운송": 5231.0,
+      "석탄화학": 3095.0
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2025-06-30",
+     "months": 6,
+     "v": {
+      "석탄": 86722.0,
+      "발전": 40451.0,
+      "철도 운송": 5702.0,
+      "석탄화학": 2919.0
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2025-12-31",
+     "months": 6,
+     "v": {
+      "석탄": 96152.0,
+      "발전": 48463.0,
+      "철도 운송": 6707.0,
+      "석탄화학": 2803.0
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    }
+   ],
+   "names": [
+    "석탄",
+    "발전",
+    "철도 운송",
+    "석탄화학"
+   ],
+   "cur": "CNY",
+   "name": "CHINA SHENHUA"
+  },
+  "hk:00300": {
+   "periods": [],
+   "names": [],
+   "cur": "CNY",
+   "name": "MIDEA GROUP"
   }
  },
  "asked": {
@@ -1749,9 +2039,30 @@
    "ok": true,
    "why": "",
    "n": 1
+  },
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0730/2025073001316.pdf": {
+   "key": "hk:03750",
+   "at": "2026-12-21",
+   "ok": false,
+   "why": "전년 합 안 맞음 (우리 166,766.8 · AI 129,610.6)",
+   "n": 1
+  },
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0310/2026031000039.pdf": {
+   "key": "hk:03750",
+   "at": "2026-12-21",
+   "ok": false,
+   "why": "공고에 그 기간 없음: 제공된 공시문에는 2025년 및 2024년 연간 매출액과 사업부문별 매출액을 나타내는 표가 없습니다.",
+   "n": 1
+  },
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0726/2026072600011.pdf": {
+   "key": "hk:03750",
+   "at": "2026-12-21",
+   "ok": false,
+   "why": "공고에 그 기간 없음: The supplied announcement text does not include a revenue br",
+   "n": 1
   }
  },
- "ts": "2026-12-21T04:22",
+ "ts": "2026-12-21T04:31",
  "back": {
   "hk:02359": {
    "names": [
@@ -4651,10 +4962,10 @@
     }
    },
    "tried": {
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0422/2025042200973.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0420/2023042000831.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0319/2020031900497.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0321/ltn20190321137.pdf": 1
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0422/2025042200973.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0420/2023042000831.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0319/2020031900497.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0321/ltn20190321137.pdf": 2
    },
    "cad": 3,
    "ccy": "CNY",
@@ -4895,12 +5206,12 @@
     }
    },
    "tried": {
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0726/2026072600011.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0310/2026031000039.pdf": 1,
-    "http://static.cninfo.com.cn/finalpage/2022-08-24/1214372189.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2021-08-26/1210861690.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2020-08-27/1208263650.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2019-08-24/1206570876.PDF": 1
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0726/2026072600011.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0310/2026031000039.pdf": 2,
+    "http://static.cninfo.com.cn/finalpage/2022-08-24/1214372189.PDF": 2,
+    "http://static.cninfo.com.cn/finalpage/2021-08-26/1210861690.PDF": 2,
+    "http://static.cninfo.com.cn/finalpage/2020-08-27/1208263650.PDF": 2,
+    "http://static.cninfo.com.cn/finalpage/2019-08-24/1206570876.PDF": 2
    },
    "cad": 6,
    "ccy": "CNY",
@@ -5094,23 +5405,705 @@
      "tp": 155372.0,
      "ccy": "CNY",
      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0330/2022033001004.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0819/2021081900456.pdf": {
+     "end": "2021-06-30",
+     "L": 6,
+     "cur": {
+      "석유·가스 탐사 및 생산": 57485.0,
+      "트레이딩": 52264.0,
+      "본사": 484.0
+     },
+     "pri": {
+      "석유·가스 탐사 및 생산": 61176.0,
+      "트레이딩": 13258.0,
+      "본사": 126.0
+     },
+     "tc": 110233.0,
+     "tp": 74560.0,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0819/2021081900456.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0325/2021032500549.pdf": {
+     "end": "2020-12-31",
+     "L": 12,
+     "cur": {
+      "석유·가스 탐사 및 생산": 128847.0,
+      "트레이딩": 26362.0,
+      "본사": 163.0
+     },
+     "pri": {
+      "석유·가스 탐사 및 생산": 179654.0,
+      "트레이딩": 53093.0,
+      "본사": 452.0
+     },
+     "tc": 155372.0,
+     "tp": 233199.0,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0325/2021032500549.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0819/2020081900271.pdf": {
+     "end": "2020-06-30",
+     "L": 6,
+     "cur": {
+      "석유·가스 탐사 및 생산": 61176.0,
+      "트레이딩": 13258.0,
+      "본사": 126.0
+     },
+     "pri": {
+      "석유·가스 탐사 및 생산": 87298.0,
+      "트레이딩": 21786.0,
+      "본사": 223.0
+     },
+     "tc": 74560.0,
+     "tp": 109307.0,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0819/2020081900271.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0325/2020032500562.pdf": {
+     "end": "2019-12-31",
+     "L": 12,
+     "cur": {
+      "석유·가스 탐사 및 생산": 179654.0,
+      "트레이딩": 53093.0,
+      "본사": 452.0
+     },
+     "pri": {
+      "석유·가스 탐사 및 생산": 174671.0,
+      "트레이딩": 52610.0,
+      "본사": 430.0
+     },
+     "tc": 233199.0,
+     "tp": 227711.0,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0325/2020032500562.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0829/ltn20190829275.pdf": {
+     "end": "2019-06-30",
+     "L": 6,
+     "cur": {
+      "석유·가스 탐사 및 생산": 86871.0,
+      "트레이딩": 21786.0,
+      "본사": 223.0
+     },
+     "pri": {
+      "석유·가스 탐사 및 생산": 84496.0,
+      "트레이딩": 21011.0,
+      "본사": 142.0
+     },
+     "tc": 108880.0,
+     "tp": 105649.0,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0829/ltn20190829275.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0321/ltn20190321297.pdf": {
+     "end": "2018-12-31",
+     "L": 12,
+     "cur": {
+      "석유·가스 탐사 및 생산": 173923.0,
+      "트레이딩": 52610.0,
+      "본사": 430.0
+     },
+     "pri": {
+      "석유·가스 탐사 및 생산": 142429.0,
+      "트레이딩": 43618.0,
+      "본사": 343.0
+     },
+     "tc": 226963.0,
+     "tp": 186390.0,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0321/ltn20190321297.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0823/ltn20180823268.pdf": {
+     "end": "2018-06-30",
+     "L": 6,
+     "cur": {
+      "석유·가스 탐사 및 생산": 84496.0,
+      "트레이딩": 21011.0,
+      "본사": 142.0
+     },
+     "pri": {
+      "석유·가스 탐사 및 생산": 70390.0,
+      "트레이딩": 21787.0,
+      "본사": 185.0
+     },
+     "tc": 105649.0,
+     "tp": 92362.0,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0823/ltn20180823268.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0329/ltn20180329649.pdf": {
+     "end": "2017-12-31",
+     "L": 12,
+     "cur": {
+      "석유·가스 탐사 및 생산": 142429.0,
+      "트레이딩": 43618.0,
+      "본사": 343.0
+     },
+     "pri": {
+      "석유·가스 탐사 및 생산": 114935.0,
+      "트레이딩": 30986.0,
+      "본사": 569.0
+     },
+     "tc": 186390.0,
+     "tp": 146490.0,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0329/ltn20180329649.pdf"
     }
    },
    "tried": {
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103000586.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042800570.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1030/2025103000439.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0429/2025042900709.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1028/2024102800275.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0425/2024042500468.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1024/2023102400325.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0427/2023042700819.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/1027/2022102700309.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0428/2022042800906.pdf": 1
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103000586.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042800570.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1030/2025103000439.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0429/2025042900709.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1028/2024102800275.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0425/2024042500468.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1024/2023102400325.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0427/2023042700819.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/1027/2022102700309.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0428/2022042800906.pdf": 2
    },
    "cad": 3,
    "ccy": "CNY",
    "why": {}
+  },
+  "hk:01088": {
+   "names": [
+    "석탄",
+    "발전",
+    "철도 운송",
+    "항만",
+    "해운",
+    "석탄화학",
+    "기타"
+   ],
+   "reads": {
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003712.pdf": {
+     "end": "2025-12-31",
+     "L": 12,
+     "cur": {
+      "석탄": 182874.0,
+      "발전": 88914.0,
+      "철도 운송": 12409.0,
+      "항만": 2385.0,
+      "해운": 2612.0,
+      "석탄화학": 5722.0
+     },
+     "pri": {
+      "석탄": 223409.0,
+      "발전": 95769.0,
+      "철도 운송": 11120.0,
+      "항만": 1796.0,
+      "해운": 2061.0,
+      "석탄화학": 5633.0
+     },
+     "tc": 294916.0,
+     "tp": 339788.0,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003712.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0829/2025082903210.pdf": {
+     "end": "2025-06-30",
+     "L": 6,
+     "cur": {
+      "석탄": 86722.0,
+      "발전": 40451.0,
+      "철도 운송": 5702.0,
+      "항만": 1087.0,
+      "해운": 1228.0,
+      "석탄화학": 2919.0
+     },
+     "pri": {
+      "석탄": 113787.0,
+      "발전": 45062.0,
+      "철도 운송": 5889.0,
+      "항만": 870.0,
+      "해운": 975.0,
+      "석탄화학": 2538.0
+     },
+     "tc": 138109.0,
+     "tp": 169121.0,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0829/2025082903210.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0321/2025032101839.pdf": {
+     "end": "2024-12-31",
+     "L": 12,
+     "cur": {
+      "석탄": 223753.0,
+      "발전": 94012.0,
+      "철도 운송": 11120.0,
+      "항만": 1796.0,
+      "해운": 2061.0,
+      "석탄화학": 5633.0
+     },
+     "pri": {
+      "석탄": 228149.0,
+      "발전": 92202.0,
+      "철도 운송": 13012.0,
+      "항만": 2017.0,
+      "해운": 1596.0,
+      "석탄화학": 6098.0
+     },
+     "tc": 338375.0,
+     "tp": 343074.0,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0321/2025032101839.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0830/2024083002742.pdf": {
+     "end": "2024-06-30",
+     "L": 6,
+     "cur": {
+      "석탄": 113559.0,
+      "발전": 44247.0,
+      "철도 운송": 5889.0,
+      "항만": 870.0,
+      "해운": 975.0,
+      "석탄화학": 2538.0
+     },
+     "pri": {
+      "석탄": 113659.0,
+      "발전": 44081.0,
+      "철도 운송": 6899.0,
+      "항만": 980.0,
+      "해운": 821.0,
+      "석탄화학": 3002.0
+     },
+     "tc": 168078.0,
+     "tp": 169442.0,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0830/2024083002742.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0322/2024032201569.pdf": {
+     "end": "2023-12-31",
+     "L": 12,
+     "cur": {
+      "석탄": 228149.0,
+      "발전": 92202.0,
+      "철도 운송": 13012.0,
+      "항만": 2017.0,
+      "해운": 1596.0,
+      "석탄화학": 6098.0
+     },
+     "pri": {
+      "석탄": 236305.0,
+      "발전": 84341.0,
+      "철도 운송": 13423.0,
+      "항만": 1959.0,
+      "해운": 2126.0,
+      "석탄화학": 6379.0
+     },
+     "tc": 343074.0,
+     "tp": 344533.0,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0322/2024032201569.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0825/2023082502131.pdf": {
+     "end": "2023-06-30",
+     "L": 6,
+     "cur": {
+      "석탄": 113659.0,
+      "발전": 44081.0,
+      "철도 운송": 6899.0,
+      "항만": 980.0,
+      "해운": 821.0,
+      "석탄화학": 3002.0
+     },
+     "pri": {
+      "석탄": 116528.0,
+      "발전": 37075.0,
+      "철도 운송": 6945.0,
+      "항만": 983.0,
+      "해운": 623.0,
+      "석탄화학": 3425.0
+     },
+     "tc": 169442.0,
+     "tp": 165579.0,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0825/2023082502131.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0324/2023032401939.pdf": {
+     "end": "2022-12-31",
+     "L": 12,
+     "cur": {
+      "석탄": 236305.0,
+      "발전": 84341.0,
+      "철도 운송": 13423.0,
+      "항만": 1959.0,
+      "해운": 2126.0,
+      "석탄화학": 6379.0,
+      "기타": 0.0
+     },
+     "pri": {
+      "석탄": 256241.0,
+      "발전": 64383.0,
+      "철도 운송": 6838.0,
+      "항만": 982.0,
+      "해운": 1321.0,
+      "석탄화학": 5851.0,
+      "기타": 24.0
+     },
+     "tc": 344533.0,
+     "tp": 335640.0,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0324/2023032401939.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0826/2022082601899.pdf": {
+     "end": "2022-06-30",
+     "L": 6,
+     "cur": {
+      "석탄": 116528.0,
+      "발전": 37075.0,
+      "철도 운송": 6945.0,
+      "항만": 983.0,
+      "해운": 623.0,
+      "석탄화학": 3425.0,
+      "기타": 0.0
+     },
+     "pri": {
+      "석탄": 109882.0,
+      "발전": 27148.0,
+      "철도 운송": 2649.0,
+      "항만": 399.0,
+      "해운": 617.0,
+      "석탄화학": 3260.0,
+      "기타": 24.0
+     },
+     "tc": 165579.0,
+     "tp": 143979.0,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0826/2022082601899.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0325/2022032502428.pdf": {
+     "end": "2021-12-31",
+     "L": 12,
+     "cur": {
+      "석탄": 256241.0,
+      "발전": 63959.0,
+      "철도 운송": 6838.0,
+      "항만": 982.0,
+      "해운": 1321.0,
+      "석탄화학": 5851.0,
+      "기타": 24.0
+     },
+     "pri": {
+      "석탄": 169197.0,
+      "발전": 49348.0,
+      "철도 운송": 5804.0,
+      "항만": 974.0,
+      "해운": 1747.0,
+      "석탄화학": 5165.0,
+      "기타": 1028.0
+     },
+     "tc": 335216.0,
+     "tp": 233263.0,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0325/2022032502428.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0827/2021082702656.pdf": {
+     "end": "2021-06-30",
+     "L": 6,
+     "cur": {
+      "석탄": 109882.0,
+      "발전": 27148.0,
+      "철도 운송": 2649.0,
+      "항만": 399.0,
+      "해운": 617.0,
+      "석탄화학": 3260.0,
+      "기타": 24.0
+     },
+     "pri": {
+      "석탄": 75288.0,
+      "발전": 22568.0,
+      "철도 운송": 2736.0,
+      "항만": 468.0,
+      "해운": 783.0,
+      "석탄화학": 2409.0,
+      "기타": 764.0
+     },
+     "tc": 143979.0,
+     "tp": 105016.0,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0827/2021082702656.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0328/2021032800231.pdf": {
+     "end": "2020-12-31",
+     "L": 12,
+     "cur": {
+      "석탄": 169197.0,
+      "발전": 49348.0,
+      "철도 운송": 5804.0,
+      "항만": 974.0,
+      "해운": 1747.0,
+      "석탄화학": 5165.0,
+      "기타": 1028.0
+     },
+     "pri": {
+      "석탄": 173471.0,
+      "발전": 52484.0,
+      "철도 운송": 6464.0,
+      "항만": 652.0,
+      "해운": 1813.0,
+      "석탄화학": 5327.0,
+      "기타": 1660.0
+     },
+     "tc": 233263.0,
+     "tp": 241871.0,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0328/2021032800231.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0828/2020082802543.pdf": {
+     "end": "2020-06-30",
+     "L": 6,
+     "cur": {
+      "석탄": 75288.0,
+      "발전": 22568.0,
+      "철도 운송": 2736.0,
+      "항만": 468.0,
+      "해운": 783.0,
+      "석탄화학": 2409.0,
+      "기타": 764.0
+     },
+     "pri": {
+      "석탄": 81996.0,
+      "발전": 26178.0,
+      "철도 운송": 3317.0,
+      "항만": 309.0,
+      "해운": 835.0,
+      "석탄화학": 3084.0,
+      "기타": 646.0
+     },
+     "tc": 105016.0,
+     "tp": 116365.0,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0828/2020082802543.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0327/2020032702875.pdf": {
+     "end": "2019-12-31",
+     "L": 12,
+     "cur": {
+      "석탄": 173471.0,
+      "발전": 52484.0,
+      "철도 운송": 6464.0,
+      "항만": 652.0,
+      "해운": 1813.0,
+      "석탄화학": 5327.0,
+      "기타": 1660.0
+     },
+     "pri": {
+      "석탄": 160845.0,
+      "발전": 88176.0,
+      "철도 운송": 5877.0,
+      "항만": 733.0,
+      "해운": 837.0,
+      "석탄화학": 5840.0,
+      "기타": 1793.0
+     },
+     "tc": 241871.0,
+     "tp": 264101.0,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0327/2020032702875.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0823/ltn20190823941.pdf": {
+     "end": "2019-06-30",
+     "L": 6,
+     "cur": {
+      "석탄": 81996.0,
+      "발전": 26178.0,
+      "철도 운송": 3317.0,
+      "항만": 309.0,
+      "해운": 835.0,
+      "석탄화학": 3084.0,
+      "기타": 646.0
+     },
+     "pri": {
+      "석탄": 79369.0,
+      "발전": 40614.0,
+      "철도 운송": 2802.0,
+      "항만": 366.0,
+      "해운": 438.0,
+      "석탄화학": 3032.0,
+      "기타": 759.0
+     },
+     "tc": 116365.0,
+     "tp": 127380.0,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0823/ltn20190823941.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0322/ltn201903221179.pdf": {
+     "end": "2018-12-31",
+     "L": 12,
+     "cur": {
+      "석탄": 160845.0,
+      "발전": 88176.0,
+      "철도 운송": 5877.0,
+      "항만": 733.0,
+      "해운": 837.0,
+      "석탄화학": 5840.0,
+      "기타": 1793.0
+     },
+     "pri": {
+      "석탄": 155370.0,
+      "발전": 79246.0,
+      "철도 운송": 5615.0,
+      "항만": 788.0,
+      "해운": 698.0,
+      "석탄화학": 5681.0,
+      "기타": 1348.0
+     },
+     "tc": 264101.0,
+     "tp": 248746.0,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0322/ltn201903221179.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0824/ltn201808241149.pdf": {
+     "end": "2018-06-30",
+     "L": 6,
+     "cur": {
+      "석탄": 79369.0,
+      "발전": 40614.0,
+      "철도 운송": 2802.0,
+      "항만": 366.0,
+      "해운": 438.0,
+      "석탄화학": 3032.0,
+      "기타": 759.0
+     },
+     "pri": {
+      "석탄": 77272.0,
+      "발전": 36220.0,
+      "철도 운송": 2679.0,
+      "항만": 372.0,
+      "해운": 289.0,
+      "석탄화학": 2996.0,
+      "기타": 690.0
+     },
+     "tc": 127380.0,
+     "tp": 120518.0,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0824/ltn201808241149.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0323/ltn201803232003.pdf": {
+     "end": "2017-12-31",
+     "L": 12,
+     "cur": {
+      "석탄": 155370.0,
+      "발전": 79246.0,
+      "철도 운송": 5615.0,
+      "항만": 788.0,
+      "해운": 698.0,
+      "석탄화학": 5681.0
+     },
+     "pri": {
+      "석탄": 102283.0,
+      "발전": 69613.0,
+      "철도 운송": 4174.0,
+      "항만": 575.0,
+      "해운": 380.0,
+      "석탄화학": 4831.0
+     },
+     "tc": 247398.0,
+     "tp": 181856.0,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0323/ltn201803232003.pdf"
+    }
+   },
+   "tried": {
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082802610.pdf": 1
+   },
+   "cad": 6,
+   "ccy": "CNY",
+   "why": {}
+  },
+  "hk:00300": {
+   "names": [
+    "스마트홈 솔루션",
+    "빌딩 기술",
+    "로봇 및 자동화",
+    "산업 기술",
+    "기타 사업"
+   ],
+   "reads": {
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082802074.pdf": {
+     "end": "2026-06-30",
+     "L": 6,
+     "cur": {
+      "스마트홈 솔루션": 174340.606,
+      "빌딩 기술": 21625.109,
+      "로봇 및 자동화": 16620.817,
+      "산업 기술": 13137.739,
+      "기타 사업": 15282.454
+     },
+     "pri": {
+      "스마트홈 솔루션": null,
+      "빌딩 기술": null,
+      "로봇 및 자동화": null,
+      "산업 기술": null,
+      "기타 사업": null
+     },
+     "tc": null,
+     "tp": null,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082802074.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033001928.pdf": {
+     "end": "2025-12-31",
+     "L": 12,
+     "cur": {
+      "스마트홈 솔루션": 326084.667,
+      "빌딩 기술": 36755.772,
+      "산업 기술": 33420.45,
+      "기타 사업": 62241.518
+     },
+     "pri": {
+      "스마트홈 솔루션": 295231.074,
+      "빌딩 기술": 28835.174,
+      "산업 기술": 31228.903,
+      "기타 사업": 53789.115
+     },
+     "tc": 458502.407,
+     "tp": 409084.266,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033001928.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0328/2025032802780.pdf": {
+     "end": "2024-12-31",
+     "L": 12,
+     "cur": {
+      "스마트홈 솔루션": 295231.074,
+      "빌딩 기술": 28835.174,
+      "산업 기술": 40274.192,
+      "기타 사업": 44743.826
+     },
+     "pri": {
+      "스마트홈 솔루션": 266977.34,
+      "빌딩 기술": 26351.93,
+      "산업 기술": 33840.582,
+      "기타 사업": 46539.952
+     },
+     "tc": 409084.266,
+     "tp": 373709.804,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0328/2025032802780.pdf"
+    }
+   },
+   "tried": {
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0829/2025082902374.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0923/2024092300492.pdf": 1,
+    "http://static.cninfo.com.cn/finalpage/2024-03-28/1219429374.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2023-08-31/1217718574.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2023-04-29/1216695045.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2022-08-31/1214472467.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2022-04-30/1213264815.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2021-08-31/1210925570.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2021-04-30/1209870336.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2020-08-31/1208324538.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2020-04-30/1207684829.PDF": 1
+   },
+   "cad": 6,
+   "ccy": "CNY",
+   "why": {
+    "2026-06-30/6": "다음 해 공고 없음 + 전년 칸이 이어지지 않음"
+   }
   }
  }
 }
