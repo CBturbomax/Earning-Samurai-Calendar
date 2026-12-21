@@ -49,8 +49,10 @@ OUT = HERE / "data" / "financials_intl.json"
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36")
 
-SA_INTL = "https://stockanalysis.com/quote/{ex}/{code}/financials/__data.json?p=quarterly"
-SA_US = "https://stockanalysis.com/stocks/{sym}/financials/__data.json?p=quarterly"
+# **손익 표는 /financials/income-statement/ 에 있다**(12/22). 12/9 무렵 소스가 /financials/ 를 요약 페이지로 바꿔서
+# 응답은 200 인데 표가 없어 일본·홍콩·유럽이 열흘 넘게 조용히 0건이었다. 또 바뀌면 main() 의 0건 경보가 잡는다.
+SA_INTL = "https://stockanalysis.com/quote/{ex}/{code}/financials/income-statement/__data.json?p=quarterly"
+SA_US = "https://stockanalysis.com/stocks/{sym}/financials/income-statement/__data.json?p=quarterly"
 EXCH = {"jp": "tyo", "hk": "hkg"}
 
 PER_RUN = int(os.environ.get("INTL_PER_RUN", "600"))     # 한 실행에 받을 종목 수
@@ -68,6 +70,7 @@ PAUSE = float(os.environ.get("INTL_PAUSE", "0.6"))       # 요청 사이 쉬는 
 INTL_VER = 2
 
 BACKOFF = (0, 5, 20, 60)
+BLIND_AFTER = 60       # 이만큼 두드려 하나도 못 받으면 소스가 바뀐 것으로 본다
 GIVE_UP_AFTER = 6      # 연속 이만큼 막히면 이번 실행은 접는다
 
 
@@ -140,6 +143,9 @@ def find_currency(o, depth=0):
     if depth > 6:
         return ""
     if isinstance(o, dict):
+        c = o.get("curr")                     # 손익 페이지는 {"main": 거래 통화, "financial": 재무 통화} 로 준다(12/22)
+        if isinstance(c, dict) and re.fullmatch(r"[A-Z]{3}", str(c.get("financial") or "")):
+            return c["financial"]
         for k, v in o.items():
             if k.lower() in ("currency", "reportedcurrency", "curr") and isinstance(v, str):
                 s = v.strip().upper()
@@ -535,6 +541,21 @@ def missing_announced(rec, last_ann):
     return last < want
 
 
+# 소스 주소가 바뀌어 헛걸음한 기간 — 이때 찍힌 '자료 없음' 표시는 믿지 않는다. 표시를 그대로 두면 새로 상장한 회사는
+# 60일 동안 다시 두드리지 않고, 방금 발표한 회사는 옛 분기에 멈춘다.
+BLIND = ("2026-12-09", "2026-12-22T01:30")
+
+
+def forget_blind(old):
+    """헛걸음 기간에 '없음'으로 찍힌 기록의 시각을 지워 다시 받게 한다. 값(points)은 건드리지 않는다."""
+    n = 0
+    for rec in old.values():
+        if rec.get("none") and BLIND[0] <= (rec.get("ts") or "") < BLIND[1]:
+            rec["ts"] = ""
+            n += 1
+    return n
+
+
 def queue(old, cand, ann):
     """받을 순서.
 
@@ -644,6 +665,9 @@ def main():
         except (ValueError, OSError):
             pass
 
+    n_blind = forget_blind(old)
+    if n_blind:
+        print(f"  소스 주소가 바뀐 동안 '없음'으로 찍힌 {n_blind:,}종목을 다시 받는다")
     cand = targets()
     ann = announcements()
     pending = queue(old, cand, ann)
@@ -653,7 +677,7 @@ def main():
 
     today = date.today().isoformat()
     stocks = dict(old)
-    got, streak = 0, 0
+    got, streak, tried = 0, 0, 0
     for i, k in enumerate(todo):
         market, code = k.split(":", 1)
         u = url_for(market, code)
@@ -670,6 +694,7 @@ def main():
                           file=sys.stderr, flush=True)
                     break
                 continue              # 막힌 종목은 기록을 건드리지 않는다
+        tried += 1
         if rec:
             got += 1
         else:
@@ -684,7 +709,14 @@ def main():
             OUT.write_text(json.dumps({"stocks": stocks}, ensure_ascii=False),
                            encoding="utf-8")
         time.sleep(PAUSE)
+        if tried >= BLIND_AFTER and got == 0:
+            break
 
+    # **두드린 종목이 전부 '없음'이면 회사가 아니라 우리 눈이 먼 것이다**(12/22 — 주소가 바뀌어 열흘 넘게 0건인데
+    # 아무도 몰랐다). '없음' 표시를 남기지 않고 지난 기록 그대로 두고, 단계를 빨갛게 끝낸다.
+    blind = tried >= BLIND_AFTER and got == 0
+    if blind:
+        stocks = dict(old)
     have = {k: v for k, v in stocks.items() if v.get("points")}
     payload = {
         "source": "stockanalysis.com (분기 실적)",
@@ -698,6 +730,8 @@ def main():
     tmp.replace(OUT)
 
     write_gp(have)
+    if blind:
+        print(f"::error::stockanalysis — {tried}종목을 두드려 하나도 못 받았다. 페이지 주소나 모양이 바뀐 것 같다(SA_INTL·find_tables).")
 
     def cnt(m):
         return sum(1 for k in have if k.startswith(m))
@@ -708,6 +742,8 @@ def main():
         deep.sort()
         print(f"  분기 개수 중앙값 {deep[len(deep)//2]}개 "
               f"(가장 짧은 것 {deep[0]}개 · 가장 긴 것 {deep[-1]}개)")
+    if blind:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

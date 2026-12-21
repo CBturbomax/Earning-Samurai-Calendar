@@ -1,5 +1,5 @@
 # 유럽 피어 회사(companies_eu.py, 회원님 12/9) — 분기(반기) 실적 · 다음 발표일 · 시총을 stockanalysis 에서 받는다.
-# 26곳 × 요청 둘이라 1분 남짓. 하루 두 번이면 발표 다음 날 안에 숫자가 들어온다.
+# 31곳 × 요청 둘이라 1분 남짓. 하루 두 번이면 발표 다음 날 안에 숫자가 들어온다.
 # 쓰는 파일: data/financials_eu.json · data/earnings_eu.json (이 워크플로가 주인). 페이지는 다른 루프가 다시 만들 때 함께 실린다.
 
 name: 유럽 실적
@@ -31,6 +31,7 @@ jobs:
       - name: 🇪🇺 유럽 실적·발표일 (stockanalysis)
         run: python scrape_eu.py
       - name: 저장소에 반영
+        if: always()        # 실적을 못 받아 앞 단계가 빨갛게 끝나도 발표일·시총은 저장한다(12/22)
         shell: bash
         run: |
           set +e
