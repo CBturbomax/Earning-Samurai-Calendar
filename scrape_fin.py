@@ -84,7 +84,7 @@ SINCE = "2017-01-01"                                  # 1Q18 부터(회원님 10
 #   7 -> 8  1Q18 부터 받는다(SINCE 2018-10 -> 2017-01). 회원님: "1Q18부터 좀 더 장기로."
 #   8 -> 9  대부분 맞는 옛 태그로 빈 분기를 메운다(mostly). 3M 등 929종목의 3Q21~1Q23 구멍.
 #   9 -> 10 앞 두 매출 태그를 늘 같이 보고, 꾸준히 1.5배 넘게 작은 쪽(매출의 일부)은 뼈대에서 뺀다(휴매나·SoFi·Greif).
-FIN_VER = 11   # 11: 매출총이익(gp)을 같이 받는다(회원님 12/21 — 실적 차트 GPM 선)
+FIN_VER = 12   # 11: 매출총이익(gp)을 같이 받는다(회원님 12/21 — 실적 차트 GPM 선). 12: 원가 태그 넷으로 빈 분기 채움(12/21)
 
 BACKOFF = (0, 5, 20, 60)   # SEC 가 막으면 쉬었다 다시. 없는 태그(404)는 재시도 않는다.
 GIVE_UP_AFTER = 5          # 연속 이만큼 막히면 이번 실행은 접는다
@@ -538,16 +538,30 @@ def series(cik, budget=None):
 
     # 매출총이익(GP) — 실적 차트의 GPM 선(회원님 12/21). GrossProfit 을 다는 회사가 많지만
     # 안 다는 회사는 매출 − 매출원가로 구한다. 같은 종료일이 둘 다 있을 때만. 없는 분기를 지어내지 않는다.
+    # (12/21 v12) 예전엔 원가 태그 하나만 골라 GrossProfit 이 절반만 있으면 멈췄다 → 홈디포(GP 26분기·매출 56)가 비었다.
+    # 이제 빈 분기마다 아래 순서로 채운다. 우버·도어대시·린데·하우멧은 「감가상각 뺀 원가」 태그를 쓴다.
+    # 피앤지·화이자처럼 2018년에 원가 태그를 갈아탄 회사는 옛 태그(CostOfGoodsSold)로 앞을 채운다.
+    # 디즈니·UPS·버라이즌·철도·전력처럼 원가 줄을 따로 안 내는 회사는 그대로 빈칸이다(지어내지 않는다).
     gp_q, _, _ = one(cik, "us-gaap", "GrossProfit")
-    if len(gp_q) < len(rev_q) // 2:
-        for tag in ("CostOfRevenue", "CostOfGoodsAndServicesSold"):
-            cq, _, _ = one(cik, "us-gaap", tag)
-            got_gp = {e: (rev_q[e][0] - cq[e][0],) + tuple(rev_q[e][1:])
-                      for e in rev_q if e in cq and cq[e][0] is not None and rev_q[e][0]}
-            if len(got_gp) > len(gp_q):
-                gp_q = got_gp
-            if len(gp_q) >= len(rev_q) // 2:
+    gp_q = {e: v for e, v in gp_q.items() if e in rev_q}
+    if len(gp_q) < len(rev_q):
+        def fill(cost):
+            for e in rev_q:
+                if e in gp_q or e not in cost or cost[e][0] is None or not rev_q[e][0]:
+                    continue
+                gp_q[e] = (rev_q[e][0] - cost[e][0],) + tuple(rev_q[e][1:])
+        for tag in ("CostOfRevenue", "CostOfGoodsAndServicesSold",
+                    "CostOfGoodsAndServiceExcludingDepreciationDepletionAndAmortization", "CostOfGoodsSold"):
+            if len(gp_q) >= len(rev_q):
                 break
+            cq, _, _ = one(cik, "us-gaap", tag)
+            if tag == "CostOfGoodsSold" and cq:
+                # 옛 공시는 제품 원가(CostOfGoodsSold)와 용역 원가(CostOfServices)를 따로 냈다(GE·노스롭·T모바일).
+                # 둘 다 있는 분기는 더한 것이 매출원가다.
+                sq, _, _ = one(cik, "us-gaap", "CostOfServices")
+                cq = {e: ((v[0] + sq[e][0],) + tuple(v[1:]) if e in sq and v[0] is not None and sq[e][0] is not None else v)
+                      for e, v in cq.items()}
+            fill(cq)
 
     # 분기가 있으면 분기로, 없으면(20-F 만 내는 외국 기업) 연간으로 낸다.
     # 다만 분기가 어쩌다 두어 개 섞여 있는 회사가 있다 — 그걸 붙잡으면 8년치
