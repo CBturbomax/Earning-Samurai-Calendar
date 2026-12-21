@@ -17,41 +17,28 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: 🔎 GPM 빈 회사 원가 태그 2(12/21)
-        continue-on-error: true
+      - name: 🔎 유럽 실적 페이지 떠보기
         run: |
-          python3 - > /tmp/probe.txt 2>&1 <<'PY'
-          import json, os, re, time, urllib.request
-          UA = {"User-Agent": os.environ["SEC_UA"]}
-          def get(u):
-              time.sleep(0.15)
-              return json.loads(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read())
-          tick = {v["ticker"]: v["cik_str"] for v in get("https://www.sec.gov/files/company_tickers.json").values()}
-          pat = re.compile(r"Cost|Gross", re.I); no = re.compile(r"Amortized|Lease|Treasury|Debt|Benefit|Restructur|Capitaliz|Severance|Pension|Acquisition|Investment|Issuance|Integration|Inventory|Contract", re.I)
-          for s in "SYY KVUE WDAY CDNS QRVO CARR CMG ALC NOMD PYPL TECH HUM CHTR ROKU FOX".split():
-              cik = tick.get(s)
-              if not cik:
-                  print(s, "no cik"); continue
+          python3 - <<'PY'
+          import json, urllib.request, urllib.error, time, sys
+          sys.path.insert(0, ".")
+          import scrape_fin_intl as S
+          def raw(u):
               try:
-                  facts = get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json")["facts"]
-              except Exception as e:
-                  print(s, "fail", e); continue
-              rows = []
-              for ns, f in facts.items():
-                  for name, node in f.items():
-                      if not pat.search(name) or no.search(name):
-                          continue
-                      for u, usd in (node.get("units") or {}).items():
-                          q = [x for x in usd if "Q" in (x.get("frame") or "")]
-                          if len(q) >= 4:
-                              yrs = sorted({x["frame"][2:6] for x in q})
-                              rows.append((len(q), f"{ns}:{name}[{u}]", yrs[0] + "-" + yrs[-1]))
-              rows.sort(reverse=True)
-              print(s, " | ".join(f"{n}:{c}({y})" for c, n, y in rows[:10]))
+                  r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": S.UA, "Accept": "application/json, text/plain, */*"}), timeout=30)
+                  return r.status, r.geturl(), r.read().decode("utf-8", "replace")
+              except urllib.error.HTTPError as e:
+                  return e.code, u, e.read().decode("utf-8", "replace")[:300]
+          for u in ("quote/swx/LONN", "quote/tyo/7203", "stocks/tsm", "quote/hkg/2269", "quote/epa/OR"):
+              c, g, t = raw(f"https://stockanalysis.com/{u}/financials/income-statement/__data.json?p=quarterly")
+              for n in json.loads(t)["nodes"]:
+                  if isinstance(n, dict) and isinstance(n.get("data"), list):
+                      tr = S.unflatten(n["data"])
+                      if not isinstance(tr, dict): continue
+                      def sk(o, d=0):
+                          if isinstance(o, dict): return {k: sk(v, d+1) for k, v in list(o.items())[:40]} if d < 3 else "{..}"
+                          if isinstance(o, list): return [sk(x, d+1) for x in o[:1]] + [len(o)]
+                          return o if not isinstance(o, str) else o[:60]
+                      print("==", u, json.dumps(sk(tr), ensure_ascii=False)[:2500])
+              time.sleep(1)
           PY
-      - name: 결과를 probe-out 가지에
-        if: always()
-        run: |
-          cd /tmp && rm -rf po && mkdir po && cd po && git init -q
-          cp /tmp/probe.txt . ; git add . && git -c user.name=bot -c user.email=b@b commit -qm probe
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/probe-out
