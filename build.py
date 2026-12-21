@@ -9152,6 +9152,9 @@ body:not(.ph) .md .finsvg.endlab { max-width:calc(900px * var(--k)); min-width:0
 .finsvg .vn.gpm { fill:#A9B3BD; }
 .finsvg .fx.gpm { fill:#A9B3BD; }
 .finsvg .fend { font-size:17px; font-weight:800; paint-order:stroke; stroke:#0f1419; stroke-width:3px; }   /* 선 끝 이름표 */
+.finsvg .fend { cursor:pointer; }
+.finlegend .fintg { cursor:pointer; user-select:none; }
+.finlegend .fintg.off { opacity:.35; text-decoration:line-through; }
 .finsvg .fend.rev { fill:#7fb5e6; } .finsvg .fend.gpm { fill:#A9B3BD; } .finsvg .fend.opm { fill:#ED7D31; }
 .finsvg .fl.yoy { stroke:#5B9BD5; }
 .finsvg .dot { stroke:#0f1419; stroke-width:1.2; }
@@ -10829,6 +10832,7 @@ function openModal(k, dt) {
   const a1 = document.getElementById('mdLink1'), a2 = document.getElementById('mdLink2');
   a1.textContent = L[0]; a1.href = L[1];
   a2.textContent = L[2]; a2.href = L[3];
+  if (!MD_FIN || MD_FIN[0] !== m || MD_FIN[1] !== code) FIN_OFF = new Set();
   MD_FIN = [m, code];
   document.getElementById('mdFin').innerHTML =
     finBlock(m, code) + (m === 'jp' ? monthlyBlock(code) : '');
@@ -12203,9 +12207,10 @@ function segRender(id) {
   const has = j => pts.some(r => r[j + 1] != null);
   const vis = j => has(j) && !off.has(j);
   const allV = pts.flatMap(r => r.slice(1).filter(v => v != null));
-  const usdBig = sg.usd && Math.max(...pts.map(r => r.slice(1).reduce((x, v) => x + (v > 0 ? v : 0), 0)), 0) >= 1e10;   // 분기 합 100억 달러↑ 는 bil(실적 그림과 같은 기준)
+  const usdLike = sg.usd || cur === 'USD';   // 미국 회사(달러 그대로)도 같은 기준 — 12/21
+  const usdBig = usdLike && Math.max(...pts.map(r => r.slice(1).reduce((x, v) => x + (v > 0 ? v : 0), 0)), 0) >= 1e9;   // 분기 합 10억 달러↑ 는 bil(실적 그림과 같은 기준, 12/21)
   const U = sg.kpi ? { div: 1, ko: sg.unit || '' } :
-    sg.usd ? (usdBig ? { div: 1e9, ko: 'bil USD' } : { div: 1e6, ko: 'mil USD' }) : unitFor(Math.max(...allV.filter((v, k) => true), 1), cur);
+    usdLike ? (usdBig ? { div: 1e9, ko: 'bil USD' } : { div: 1e6, ko: 'mil USD' }) : unitFor(Math.max(...allV.filter((v, k) => true), 1), cur);
   // sg.ci: 이름마다 색 번호(때가 안 겹치는 옛·새 이름은 같은 색을 나눠 쓴다 — 실리콘투 15개 지역) · sg.marks: 기준 바뀐 자리 점선
   const colors = sg.ci ? sg.ci.map(k => SEG_COLORS[k % SEG_COLORS.length]) : null, marks = sg.marks || null;
   // 큰 부문 하나가 축을 다 먹어 작은 부문 셋 넘게가 바닥에 깔리면(우시앱텍: 화학 14,000 · 나머지 1,500 밑 — 숫자가 뭉개졌다, 회원님 12/17)
@@ -12282,6 +12287,14 @@ function segHl(e, on) {
   w.classList.add('hl');
   w.querySelectorAll('.sl[data-j="' + t.dataset.j + '"]').forEach(x => x.classList.add('on'));
 }
+document.addEventListener('click', e => {
+  const t = e.target.closest && e.target.closest('[data-fin]');
+  if (!t || !MD_FIN) return;
+  const k = t.dataset.fin;
+  FIN_OFF.has(k) ? FIN_OFF.delete(k) : FIN_OFF.add(k);
+  if (['rev', 'gpm', 'opm'].every(x => FIN_OFF.has(x))) FIN_OFF.delete(k);   // 다 끄면 빈 그림 — 마지막 하나는 안 꺼진다
+  finRgSet(FINRG);
+});
 document.addEventListener('mouseover', e => segHl(e, true));
 document.addEventListener('mouseout', e => segHl(e, false));
 document.addEventListener('click', e => {
@@ -12365,6 +12378,8 @@ function yoyRange(vals, recent) {
 
 /* 상세창 기간 막대 — 고른 기간은 모든 회사에 같이 쓴다(이 브라우저에 남는다). w: '최근 n분기' 단추 */
 var FINRG_UI = null, MD_FIN = null, FINRG = { full: 1 };
+// 분기 실적 그림에서 끈 것(매출·GPM·OPM — 범례나 선 끝 이름을 누르면 끄고 켠다, 회원님 12/21). 다른 회사를 열면 다 켠다.
+var FIN_OFF = new Set();
 try { FINRG = JSON.parse(localStorage.getItem('es.finrg') || 'null') || FINRG; } catch (e) {}
 /* 보기 단추 둘(회원님 12/12) — ① mil USD: 실적·사업부·지역·수주를 **그 분기 평균 환율**(D.fx — 실적 비교 칸과 같은 것)로 달러로 바꿔
    YoY 도 달러 기준이 된다. 사이트 원칙(통화 환산 안 함)은 기본값으로 지키고, 단추를 눌렀을 때만. 환율이 없는 분기는 빈칸(지어 넣지 않는다).
@@ -12641,7 +12656,8 @@ function finChart(f, rg) {
   const rmaxRaw = Math.max(...pts.map(p => p[1]), 1);
   // 막대 숫자는 두~네 자리로 — 5자리(25,908 mil JPY)면 칸이 좁아 겹친다. 10 이상이 되는 가장 큰 단위(25.9 bil JPY).
   const hitU = SCALES.find(([d]) => rmaxRaw / d >= 10) || SCALES[SCALES.length - 1];
-  const U = f.usd ? (rmaxRaw >= 1e10 ? { div: 1e9, ko: 'bil USD' } : { div: 1e6, ko: 'mil USD' }) : f.cur === 'KRW' ? (rmaxRaw >= 1e12 ? { div: 1e12, ko: '조 원' } : { div: 1e8, ko: '억 원' })  // 한국은 억 원(회원님 12/9) — 분기 1조 넘는 회사는 조 원(7자리 숫자가 겹쳐서)
+  // 분기 매출 10억 달러↑ 는 bil USD — 어도비 6,760 처럼 4자리 mil 숫자가 옆 막대와 붙었다(회원님 12/21 「큰 회사만 bil」)
+  const U = (f.usd || (f.cur || 'USD') === 'USD') ? (rmaxRaw >= 1e9 ? { div: 1e9, ko: 'bil USD' } : { div: 1e6, ko: 'mil USD' }) : f.cur === 'KRW' ? (rmaxRaw >= 1e12 ? { div: 1e12, ko: '조 원' } : { div: 1e8, ko: '억 원' })  // 한국은 억 원(회원님 12/9) — 분기 1조 넘는 회사는 조 원(7자리 숫자가 겹쳐서)
     : { div: hitU[0], ko: (hitU[1] ? hitU[1] + ' ' : '') + (f.cur || 'USD') };
   const sc = v => v / U.div;
 
@@ -12674,9 +12690,11 @@ function finChart(f, rg) {
   const H1 = 420, T1 = 46, BASE1 = H1 - B;
   const rmax = niceMax(sc(rmaxRaw));
   const OF = f.opmFix || {};      // 영업이익 숫자는 없고 이익률만 원문에서 아는 분기(앱러빈 옛 분기 — 앱 포함 전사 기준)
-  const opm = pts.map((p, i) => (p[2] != null && p[1]) ? [i, p[2] / p[1]] : (OF[p[0]] != null ? [i, OF[p[0]]] : null)).filter(Boolean);
+  const opm0 = pts.map((p, i) => (p[2] != null && p[1]) ? [i, p[2] / p[1]] : (OF[p[0]] != null ? [i, OF[p[0]]] : null)).filter(Boolean);
+  const opm = FIN_OFF.has('opm') ? [] : opm0, revOn = !FIN_OFF.has('rev');   // 끈 것은 축 계산에서도 뺀다
   // GPM(회원님 12/21) — 가이던스 E칸은 빼고. 회색 선.
-  const GP = GPM_AT ? pts.map((p, i) => i !== iE && GPM_AT[p[0]] != null ? [i, GPM_AT[p[0]]] : null).filter(Boolean) : [];
+  const GP0 = GPM_AT ? pts.map((p, i) => i !== iE && GPM_AT[p[0]] != null ? [i, GPM_AT[p[0]]] : null).filter(Boolean) : [];
+  const GP = FIN_OFF.has('gpm') ? [] : GP0;
   const gv = GP.map(o => o[1]), ov = opm.map(o => o[1]);
   // GPM 최저가 OPM 최고보다 한참 위면(두 선 폭 합의 절반보다, 5%p 보다 더) 가운데 % 를 잘라
   // GPM 은 위 띠, OPM 은 아래 띠에 각자 축으로 그린다(회원님 12/21 로블록스·코스트코). 막대는 키 62% 까지만 — GPM 숫자와 안 부딪히게.
@@ -12732,7 +12750,7 @@ function finChart(f, rg) {
     PL.push(lbx(x, best, t, fs));
     return best;
   };
-  if (GP.length) pts.forEach((p, i) => PL.push(lbx(cx(i), ry(sc(p[1])) - 6, fmtN(sc(p[1])), 14)));
+  if (GP.length && revOn) pts.forEach((p, i) => PL.push(lbx(cx(i), ry(sc(p[1])) - 6, fmtN(sc(p[1])), 14)));
   const gpTy = {};
   if (gy) GP.forEach(o => { const y = gy(o[1]); gpTy[o[0]] = lpick(cx(o[0]), pcN(o[1]), 16, [y - 10, y - 29, y + 22, y - 48]); });
   const opmAt = {};
@@ -12747,7 +12765,7 @@ function finChart(f, rg) {
   });
 
   let bars = '';
-  pts.forEach((p, i) => {
+  if (revOn) pts.forEach((p, i) => {
     const v = sc(p[1]), h = Math.max(BASE1 - ry(v), 1), x = cx(i) - step * 0.34;
     // 이익률 선이 막대 꼭대기를 지나가는 자리에서는 숫자끼리 겹친다. 막대 안에
     // 넣어 보려 했더니 막대가 글자보다 좁아 잘렸다. 글자에 바탕색 테두리를 둘러
@@ -12768,7 +12786,7 @@ function finChart(f, rg) {
       '<text class="vn rev" x="' + cx(i).toFixed(1) +
       '" y="' + ty.toFixed(1) + '" text-anchor="middle" style="font-size:14px;font-weight:800;letter-spacing:-0.3px">' + fmtN(v) + '</text>';
   });
-  const rAxis = [0, rmax / 2, rmax].map(v =>
+  const rAxis = !revOn ? '' : [0, rmax / 2, rmax].map(v =>
     '<line class="fz" x1="' + L + '" y1="' + ry(v).toFixed(1) + '" x2="' + (W - R) +
     '" y2="' + ry(v).toFixed(1) + '"/>' +
     '<text class="fx" x="' + (L - 8) + '" y="' + (ry(v) + 5).toFixed(1) +
@@ -12797,7 +12815,7 @@ function finChart(f, rg) {
     opmSvg = oy.cut.map(v => '<line x1="' + L + '" y1="' + oy(v).toFixed(1) + '" x2="' + (W - R) + '" y2="' + oy(v).toFixed(1) +
       '" style="stroke:rgba(255,140,66,.45);stroke-dasharray:4 4"/>').join('') + opmSvg;
     opmAxis = tk.map(v =>
-      '<text class="fx' + (GP.length && !BRK ? '' : ' opm') + '" x="' + (W - R + 8) + '" y="' + (oy(v) + 5).toFixed(1) + '" style="font-size:15px">' +
+      '<text class="fx' + (GP.length && !BRK ? (opm.length ? '' : ' gpm') : ' opm') + '" x="' + (W - R + 8) + '" y="' + (oy(v) + 5).toFixed(1) + '" style="font-size:15px">' +
       pcN(v) + '</text>').join('');
   }
   // GPM 선(회색) — 잘랐으면 위 띠에 제 축(최저·최고), 안 잘랐으면 OPM 과 같은 축
@@ -12813,13 +12831,13 @@ function finChart(f, rg) {
   // 선 끝 이름표(회원님 12/21 — 사업부 Breakdown 처럼): 오른쪽 축 눈금 바깥(EX 자리)에 매출 / GPM / OPM. 서로 붙으면 위아래로 민다.
   const EX = Math.floor(W * 0.055);
   const nowI2 = iE >= 0 ? iE - 1 : n - 1;
-  const endL = [[ry(sc(pts[nowI2][1])) + 12, '매출', 'rev']];
+  const endL = revOn ? [[ry(sc(pts[nowI2][1])) + 12, '매출', 'rev']] : [];
   if (gy && GP.length >= 2) endL.push([gy(GP[GP.length - 1][1]) + 5, 'GPM', 'gpm']);
   const oLast = opm.filter(o => o[0] !== iE).pop();
   if (oy && oLast) endL.push([oy(oLast[1]) + 5, 'OPM', 'opm']);
   endL.sort((a, b) => a[0] - b[0]);
   for (let k = 1; k < endL.length; k++) endL[k][0] = Math.max(endL[k][0], endL[k - 1][0] + 20);
-  const endSvg = endL.map(e => '<text class="fend ' + e[2] + '" x="' + (W + 2) + '" y="' + Math.min(e[0], BASE1 - 2).toFixed(1) + '">' + e[1] + '</text>').join('');
+  const endSvg = endL.map(e => '<text class="fend ' + e[2] + '" data-fin="' + e[2] + '" x="' + (W + 2) + '" y="' + Math.min(e[0], BASE1 - 2).toFixed(1) + '">' + e[1] + '</text>').join('');
   const svgOpen = H => '<svg viewBox="0 0 ' + (W + EX) + ' ' + H + '" class="finsvg endlab" style="--k:' + ((W + EX) / W).toFixed(4) + '"';
 
   /* ── (2) 매출 성장률 (YoY) ───────────────────────────────── */
@@ -12870,8 +12888,8 @@ function finChart(f, rg) {
     (notes.length ? '<span class="warn">' + notes.join(' · ') + '</span>' : '') + '</div>' +
     '<div class="finbox">' + svgOpen(H1) + qAttr(pts.map(p => p[0]), L, step) + '>' +
     qBand(BASE1) + band(BASE1, T1) + rAxis + bars + gpmSvg + opmSvg + opmAxis + endSvg + xlab(H1) + axHit(pts.map(p => p[0]), L, step, H1 - B, B) + '</svg></div>' +
-    '<div class="finlegend"><span class="lg rev">매출</span>' + (gpmSvg ? '<span class="lg gpm">GPM</span>' : '') +
-    '<span class="lg opm">OPM</span></div>' +
+    '<div class="finlegend">' + [['rev', '매출', 1], ['gpm', 'GPM', GP0.length >= 2], ['opm', 'OPM', opm0.length >= 1]].map(([k, t, on]) => !on ? '' :
+      '<span class="lg fintg ' + k + (FIN_OFF.has(k) ? ' off' : '') + '" data-fin="' + k + '">' + t + '</span>').join('') + '</div>' +
     yoySvg +
     '<div class="finlegend"><span class="lg yoy">매출 성장률 (YoY)</span>' +
     '<span class="src">' + (f.opmNote ? esc(f.opmNote) + ' · ' : '') + '출처 ' + (SRC_KO[f.src || 'sec'] || '회사 공시') + '</span></div></div>';
