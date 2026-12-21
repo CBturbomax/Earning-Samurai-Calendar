@@ -8,7 +8,7 @@ fcst.yml 의 stockanalysis 는 **연간**만 무료라 분기 E칸에는 못 쓴
 
 대상: caps.json 의 미국·일본·홍콩 중 시총 CONS_MIN_CAP(십억 달러, 기본 2) 이상 — 큰 회사부터, CONS_SECS 초 안에서.
 결과: data/nq_cons_auto.json {"asof", "stocks": {key: {"cur", "src": "yahoo", "ts", "q": [{"end", "rev", "n"}, ...],
-                                                        "y": [{"end", "rev", "eps", "ago", "n"}, ...]}}}  ← y 는 연간 0y·+1y(12/21)
+                                                        "y": [{"end", "rev", "eps", "ago", "n"}, ...], "px", "pcur"}}}  ← y 는 연간 0y·+1y, px 는 주가(12/21)
       이 파일의 주인은 cons.yml 하나다. 손으로 모은 스냅샷(data/nq_cons.json — 한국 FnGuide 포함)은 건드리지 않는다.
 쓰는 곳: build.py attach_nq — 회사 가이던스가 없고, 우리 최신 분기 바로 다음 분기이고, 통화가 같고,
         직전 분기의 0.6~1.7배일 때만 붙인다. 애널리스트 2명 미만은 여기서 버린다.
@@ -31,7 +31,7 @@ OUT = HERE / "data" / "nq_cons_auto.json"
 CAPS = HERE / "data" / "caps.json"
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36")
-URL = "https://query1.finance.yahoo.com/v10/finance/quoteSummary/{sym}?modules=earningsTrend,financialData&crumb={crumb}"
+URL = "https://query1.finance.yahoo.com/v10/finance/quoteSummary/{sym}?modules=earningsTrend,financialData,price&crumb={crumb}"
 MIN_CAP = float(os.environ.get("CONS_MIN_CAP", "0"))     # 회원님 12/12: 중소형까지 다 — 20억 달러 문턱에 미국 1,400·일본 2,000곳이 빠졌다
 SECS = int(os.environ.get("CONS_SECS", "1200"))
 PAUSE = float(os.environ.get("CONS_PAUSE", "0.35"))
@@ -115,7 +115,11 @@ def fetch(sym):
             y.append(row)
     if not cur or not (q or y):
         return None
-    return cur, q, y
+    # 주가·주가 통화 — 연간 표에서 '추정 EPS × 주식 수'의 주식 수(= 시총 ÷ 주가)를 내려고(12/21).
+    px = ((res.get("price") or {}).get("regularMarketPrice") or {}).get("raw") \
+        or ((res.get("financialData") or {}).get("currentPrice") or {}).get("raw")
+    pcur = (res.get("price") or {}).get("currency") or ""
+    return cur, q, y, ({"px": px, "pcur": pcur} if px and pcur else {})
 
 
 def main():
@@ -142,8 +146,8 @@ def main():
         old = {}
     now = datetime.now(timezone.utc)
     # 오래 안 받은 것부터 — 한 번에 다 못 돌면 다음 실행이 이어 받는다.
-    # 연간 추정(y)을 아직 안 받은 종목이 먼저(12/21 연간을 더 받기 시작) — 그 안에선 시총 큰 순.
-    keys.sort(key=lambda k: (1, 0, (old.get(k) or {}).get("ts", "")) if "y" in (old.get(k) or {}) else (0, -(caps[k] or 0), ""))
+    # 연간 추정(y)·주가(px)를 아직 안 받은 종목이 먼저(12/21 더 받기 시작) — 그 안에선 시총 큰 순.
+    keys.sort(key=lambda k: (1, 0, (old.get(k) or {}).get("ts", "")) if "pcur" in (old.get(k) or {}) else (0, -(caps[k] or 0), ""))
     print(f"대상 {len(keys):,}종목(시총 {MIN_CAP:g}십억 달러 이상) · {SECS}초", flush=True)
     boot()
     t0, asked, got, none, err = time.time(), 0, 0, 0, 0
@@ -166,8 +170,8 @@ def main():
             time.sleep(PAUSE * 4)
             continue
         if r:
-            cur, q, y = r
-            out[k] = {"cur": cur, "src": "yahoo", "ts": now.strftime("%Y-%m-%dT%H:%M"), "q": q, "y": y}
+            cur, q, y, px = r
+            out[k] = {"cur": cur, "src": "yahoo", "ts": now.strftime("%Y-%m-%dT%H:%M"), "q": q, "y": y, **px}
             got += 1
         else:
             none += 1

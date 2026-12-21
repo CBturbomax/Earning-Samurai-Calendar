@@ -7181,12 +7181,12 @@ def ann_fallback(ann, packed, fcst):
 
 
 
-def ann_yahoo(ann):
+def ann_yahoo(ann, packed):
     """stockanalysis 컨센서스도 BI 추정도 없는 홍콩·일본·유럽 회사의 당해·차기 칸 — 야후 연간 추정(0y·+1y).
 
     회원님 12/21 우시앱텍: "이거 왜이래" — 직전년도만 있고 당해·차기·순이익·PER 이 다 비어 있었다.
-    data/nq_cons_auto.json 의 "y"(scrape_cons_q.py, cons.yml). 매출은 그대로, 순이익은 **직전년도 순이익 × 추정 EPS ÷ 작년 EPS**
-    (주식 수·EPS 통화를 몰라도 된다 — 비율이라). 영업이익 추정은 야후에 없어 비운다(지어내지 않는다).
+    data/nq_cons_auto.json 의 "y"(scrape_cons_q.py, cons.yml). 매출은 그대로. 영업이익 추정은 야후에 없어 비운다(지어내지 않는다).
+    (순이익 = 추정 EPS × 주식 수 — 아래 shares 참고.)
     붙이는 조건: 재무 통화가 같고, 결산 달이 맞고(±1달), 직전년도 실적 바로 다음 해(당해)·그다음 해(차기)이고,
     당해 매출이 직전년도의 0.5~2.5배일 때만."""
     try:
@@ -7194,6 +7194,10 @@ def ann_yahoo(ann):
     except (OSError, ValueError):
         return ann
     mo = lambda d: int(d[:4]) * 12 + int(d[5:7])
+    CAP_USD = {}
+    for r in packed:
+        kk = r[9] + ":" + r[1]
+        CAP_USD[kk] = max(CAP_USD.get(kk, 0), r[11] or 0)
     n = 0
     for k, A in ann.items():
         c = Y.get(k)
@@ -7221,10 +7225,19 @@ def ann_yahoo(ann):
                 got.append((2, x))
         if not got:
             continue
+        # 순이익 = 추정 EPS × 주식 수(시총 ÷ 주가 — 우시앱텍처럼 A·H 둘 다 상장이면 시총이 전체 주식이다).
+        # 처음엔 '직전년도 순이익 × EPS 비율'로 했는데, 직전년도 순이익에 매각 이익이 들고 야후 EPS 는 그걸 뺀 기준이라
+        # 우시앱텍 26년 순이익이 310억 위안(컨센 약 250억)으로 부풀었다(12/21). 작년 EPS × 주식 수가 우리 직전년도 순이익의
+        # 0.5~2배 밖이면(주식 수·통화가 어긋난 것) 순이익을 비운다.
+        shares = None
+        cap_usd = CAP_USD.get(k)
+        if cap_usd and c.get("px") and RATES_NOW.get(c.get("pcur")):
+            shares = cap_usd * 1e9 * RATES_NOW[c["pcur"]] / c["px"]
+            if not (base and a[3] and 0.5 <= base * shares / a[3] <= 2):
+                shares = None
+
         def ni_of(x):
-            if x.get("eps") is None or not base or base <= 0 or not a[3] or a[3] <= 0:
-                return None
-            return a[3] * x["eps"] / base
+            return x["eps"] * shares if shares and x.get("eps") is not None else None
         for off, x in got:
             if off == 1:
                 ys.append([x["end"], x.get("rev"), None, ni_of(x), None, 1])
@@ -7958,7 +7971,7 @@ def build():
         # 화면에서 안 쓰므로 빼고, 자료 파일에는 그대로 남겨 둔다.
         # 상세창 연간 표. 위의 "fcst"(회사 통기 예상)와 이름이 겹쳐 그걸 덮어쓰고
         # 있었다 — 따로 "ann" 으로 싣는다.
-        "ann": ann_siblings(ann_kr(ann_yahoo(ann_fallback(pack_fcst(packed + nodate), packed + nodate, fcst)), packed + nodate), packed + nodate),
+        "ann": ann_siblings(ann_kr(ann_yahoo(ann_fallback(pack_fcst(packed + nodate), packed + nodate, fcst), packed + nodate), packed + nodate), packed + nodate),
         # 실적 8-K 가 잡힌 미국 종목 — 나스닥 EPS 를 기다리지 않고 ✓ 를 단다.
         "live": {s: [v["date"], v.get("url", "")] for s, v in LIVE.items() if v.get("acc")},
         # 실시간 서버(Railway) 주소 — realtime/URL. 있으면 화면이 거기서 새 실적을 직접 받는다.
