@@ -700,7 +700,7 @@ def blocked_set():
 # 홍콩 시총 하한 — 이 밑은 사이트·알림 둘 다에서 뺀다(회원님 12/3: "1,000억 언더는 다 지우고 시작해 보자").
 # 시총을 모르는 회사(0)는 빼지 않는다 — 못 받은 큰 회사일 수 있다. HK_SMALL_KEEP 은 작아도 남긴다(예스아시아 2209 — 회원님 지정).
 HK_MIN_KRW = 1e11
-HK_SMALL_KEEP = {"hk:02209", "hk:03830"}   # 03830 키디랜드(홍콩 장난감 제조) — 회원님 12/21 "얘도 넣어바"(시총 약 360억 원)
+HK_SMALL_KEEP = {"hk:02209"}
 
 
 def hk_too_small(key, cap_usd_bn, krw_per_usd):
@@ -733,7 +733,7 @@ def too_small(key, cap_usd_bn, krw_per_usd):
 
 # 홍콩 '짜치는 회사' 거름의 예외 — 회원님 12/3: IMAX차이나·퉁런탕은 남기고, 퍼펙트메디컬도 · "산업이 미용이면 다 빼(남겨) — 산업 순풍이 좋다".
 # 미용 여부는 build.py 의 hk_weak 가 한국어 사업 설명(미용·뷰티·화장품·성형·에스테틱)으로 본다.
-HK_WEAK_KEEP = {"hk:01970", "hk:01666", "hk:01830", "hk:03830"}   # 03830 키디랜드 — 적자여도 남김(회원님 12/21)
+HK_WEAK_KEEP = {"hk:01970", "hk:01666", "hk:01830"}
 HK_BEAUTY = _re.compile(r"미용|뷰티|화장품|코스메틱|성형|에스테틱|피부 관리|피부관리|스킨케어|향수|색조|(?i:beauty|cosmetic|skincare|skin care|aesthetic)")
 
 
