@@ -25,18 +25,18 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {shard: 0, want: codex}
+          - {shard: 0, want: claude1}
           - {shard: 1, want: claude1}
           - {shard: 2, want: claude2}
-          - {shard: 3, want: codex}
+          - {shard: 3, want: claude2}
           - {shard: 4, want: claude1}
-          - {shard: 5, want: codex}
+          - {shard: 5, want: claude2}
     env:
       TOK1: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       TOK2: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN_2 }}
       CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
       EDINETDB_KEY: ${{ secrets.EDINETDB_KEY }}
-      AI_MODEL: sonnet
+      AI_MODEL: opus
       CODEX_EFFORT: low
       AINAME_OUT: 'names_ko_ai_s${{ matrix.shard }}.json'
       AINAME_BATCH: '80'
@@ -62,7 +62,7 @@ jobs:
           echo "AINAME_SHARD=$(( (${{ matrix.shard }} + ${{ github.run_number }}) % 6 ))/6" >> "$GITHUB_ENV"
           has() { case $1 in claude1) [ -n "$TOK1" ];; claude2) [ -n "$TOK2" ];; codex) [ -n "$CODEX_AUTH_JSON" ];; esac; }
           pick=""
-          for e in ${{ matrix.want }} codex claude1 claude2; do has $e && { pick=$e; break; }; done
+          for e in ${{ matrix.want }} claude1 claude2 codex; do has $e && { pick=$e; break; }; done
           echo "엔진: ${pick:-없음}"
           case $pick in
             claude1) echo "CLAUDE_CODE_OAUTH_TOKEN=$TOK1" >> "$GITHUB_ENV"; echo "AI_ENGINE=claude" >> "$GITHUB_ENV";;
@@ -115,14 +115,4 @@ jobs:
       - name: 저장소에 반영
         run: bash .github/scripts/save_owned.sh "이름 바뀐 회사 장부 $(date -u +%F' '%H:%M) [skip ci]" data/name_moves.json
 
-  relay:
-    needs: desc
-    if: always() && github.ref_name == 'main'
-    runs-on: ubuntu-latest
-    steps:
-      - name: 다음 실행(이어달리기 — 밀린 것이 다 차면 떼어 낸다)
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          sleep 20
-          gh workflow run ai_names.yml --repo "${{ github.repository }}" --ref main || true
+  # 이어달리기는 뗐다(12/22) — 남은 61곳이 검사에 늘 떨어져 1분 30초마다 헛돌았다. 새 회사는 30분 크론이 줍는다.

@@ -33,7 +33,7 @@ on:
         required: false
         default: ''
       model:
-        description: '모델(기본 haiku · co 시험판은 sonnet 권장)'
+        description: '모델(기본 opus)'
         required: false
         default: ''
 
@@ -54,7 +54,7 @@ jobs:
       CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
       EDINETDB_KEY: ${{ secrets.EDINETDB_KEY }}
       TOK2: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN_2 }}
-      AI_MODEL: "${{ github.event.inputs.model || 'haiku' }}"   # 표 읽기 — 검산(합계·연간 합)이 틀린 답을 거른다
+      AI_MODEL: "${{ github.event.inputs.model || 'opus' }}"   # 표 읽기 — 검산(합계·연간 합)이 틀린 답을 거른다
       CODEX_EFFORT: low
       FPI_TOKENS: "${{ github.event.inputs.tokens || '300000' }}"
       FPI_MAX: '80'

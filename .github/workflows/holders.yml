@@ -39,6 +39,7 @@ jobs:
       TOK1: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       TOK2: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN_2 }}
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      AI_MODEL: opus
       AI_ENGINE: claude              # 한도면 2번 토큰 → Codex(ai_seg._switch)
     steps:
       - uses: actions/cache/restore@v4      # 코덱스 로그인(잠근 auth.json) — 주인은 codex_refresh.yml(12/12). 클로드가 다 막혔을 때만 쓴다

@@ -33,7 +33,7 @@ jobs:
       TOK2: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN_2 }}
       CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
       EDINETDB_KEY: ${{ secrets.EDINETDB_KEY }}
-      AI_MODEL: haiku
+      AI_MODEL: opus
       CODEX_EFFORT: low
       AIMON_SHARD: '${{ matrix.shard }}/3'
       AIMON_BATCH: '6'
@@ -60,7 +60,7 @@ jobs:
         run: |
           has() { case $1 in claude1) [ -n "$TOK1" ];; claude2) [ -n "$TOK2" ];; codex) [ -n "$CODEX_AUTH_JSON" ];; esac; }
           pick=""
-          for e in ${{ matrix.want }} codex claude1 claude2; do has $e && { pick=$e; break; }; done
+          for e in ${{ matrix.want }} claude1 claude2 codex; do has $e && { pick=$e; break; }; done
           echo "엔진: ${pick:-없음}"
           case $pick in
             claude1) echo "CLAUDE_CODE_OAUTH_TOKEN=$TOK1" >> "$GITHUB_ENV"; echo "AI_ENGINE=claude" >> "$GITHUB_ENV";;
