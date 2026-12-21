@@ -2105,6 +2105,60 @@
   "hk:01211": {
    "periods": [
     {
+     "end": "2018-06-30",
+     "months": 6,
+     "v": {
+      "이차전지 및 태양광 제품": 4160.882,
+      "전자 및 기타 제품": 19975.591,
+      "자동차 및 관련 제품과 기타 제품": 28026.394
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2019-06-30",
+     "months": 6,
+     "v": {
+      "이차전지 및 태양광 제품": 3975.293,
+      "전자 및 기타 제품": 23001.793,
+      "자동차 및 관련 제품과 기타 제품": 32237.89
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2020-06-30",
+     "months": 6,
+     "v": {
+      "이차전지 및 태양광 제품": 4618.842,
+      "전자 및 기타 제품": 22991.299,
+      "자동차 및 관련 제품과 기타 제품": 30417.9
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2021-06-30",
+     "months": 6,
+     "v": {
+      "이차전지 및 태양광 제품": 7873.895,
+      "전자 및 기타 제품": 42822.452,
+      "자동차 및 관련 제품과 기타 제품": 38146.246
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2022-06-30",
+     "months": 6,
+     "v": {
+      "전자 및 기타 제품": 41069.65,
+      "자동차 및 관련 제품과 기타 제품": 109267.418
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
      "end": "2023-06-30",
      "months": 6,
      "v": {
@@ -2147,10 +2201,17 @@
    ],
    "names": [
     "전자 및 기타 제품",
-    "자동차 및 관련 제품과 기타 제품"
+    "자동차 및 관련 제품과 기타 제품",
+    "이차전지 및 태양광 제품"
    ],
    "cur": "CNY",
    "name": "BYD COMPANY"
+  },
+  "hk:00981": {
+   "periods": [],
+   "names": [],
+   "cur": "CNY",
+   "name": "SMIC"
   }
  },
  "asked": {
@@ -2341,10 +2402,45 @@
    "at": "2026-12-21",
    "ok": false,
    "why": "전년 합 안 맞음 (우리 135,794.0 · AI 210,611.0)",
+   "n": 2
+  },
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0829/2025082902374.pdf": {
+   "key": "hk:00300",
+   "at": "2026-12-21",
+   "ok": false,
+   "why": "공고에 그 기간 없음: The supplied announcement text does not include the six-mont",
+   "n": 1
+  },
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033001928.pdf": {
+   "key": "hk:00300",
+   "at": "2026-12-21",
+   "ok": false,
+   "why": "전년 같은 기간 손값 없음 (2024-12-31)",
+   "n": 1
+  },
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082802074.pdf": {
+   "key": "hk:00300",
+   "at": "2026-12-21",
+   "ok": false,
+   "why": "전년 같은 기간 손값 없음 (2025-06-30)",
+   "n": 1
+  },
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0816/2026081600107.pdf": {
+   "key": "hk:02899",
+   "at": "2026-12-21",
+   "ok": false,
+   "why": "전년 합 안 맞음 (우리 167,710.9 · AI 1,996.0)",
+   "n": 1
+  },
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0823/2026082300141.pdf": {
+   "key": "hk:02899",
+   "at": "2026-12-21",
+   "ok": false,
+   "why": "전년 합 안 맞음 (우리 167,710.9 · AI 0.0)",
    "n": 1
   }
  },
- "ts": "2026-12-21T04:43",
+ "ts": "2026-12-21T04:53",
  "back": {
   "hk:02359": {
    "names": [
@@ -2994,15 +3090,16 @@
     }
    },
    "tried": {
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0429/2021042902921.pdf": 2,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/1029/2020102901191.pdf": 2,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0429/2020042901448.pdf": 2,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/1030/ltn20191030241.pdf": 2,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0430/ltn20190430045.pdf": 2
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0429/2021042902921.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/1029/2020102901191.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0429/2020042901448.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/1030/ltn20191030241.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0430/ltn20190430045.pdf": 1
    },
    "cad": 3,
    "ccy": "CNY",
-   "why": {}
+   "why": {},
+   "pv": 2
   },
   "hk:02269": {
    "names": [
@@ -3279,14 +3376,15 @@
     }
    },
    "tried": {
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0318/ltn201903181229.pdf": 2,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0820/ltn20180820746.pdf": 2,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0319/ltn20180319327.pdf": 2,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1107/2023110700057.pdf": 2
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0318/ltn201903181229.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0820/ltn20180820746.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0319/ltn20180319327.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1107/2023110700057.pdf": 1
    },
    "cad": 6,
    "ccy": "CNY",
-   "why": {}
+   "why": {},
+   "pv": 2
   },
   "hk:02268": {
    "names": [],
@@ -3470,7 +3568,8 @@
    "tried": {},
    "cad": 6,
    "ccy": "CNY",
-   "why": {}
+   "why": {},
+   "pv": 2
   },
   "hk:02228": {
    "names": [
@@ -3609,7 +3708,8 @@
    "tried": {},
    "cad": 6,
    "ccy": "CNY",
-   "why": {}
+   "why": {},
+   "pv": 2
   },
   "hk:03759": {
    "names": [
@@ -3958,12 +4058,11 @@
      "url": "http://static.cninfo.com.cn/finalpage/2019-08-16/1206533701.PDF"
     }
    },
-   "tried": {
-    "http://static.cninfo.com.cn/finalpage/2019-08-16/1206533701.PDF": 1
-   },
+   "tried": {},
    "cad": 6,
    "ccy": "CNY",
-   "why": {}
+   "why": {},
+   "pv": 2
   },
   "hk:03347": {
    "names": [
@@ -4267,13 +4366,11 @@
      "url": "http://static.cninfo.com.cn/finalpage/2018-08-28/1205342345.PDF"
     }
    },
-   "tried": {
-    "http://static.cninfo.com.cn/finalpage/2019-08-23/1206556254.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2018-08-28/1205342345.PDF": 1
-   },
+   "tried": {},
    "cad": 6,
    "ccy": "CNY",
-   "why": {}
+   "why": {},
+   "pv": 2
   },
   "hk:06821": {
    "names": [
@@ -4642,7 +4739,8 @@
    "tried": {},
    "cad": 6,
    "ccy": "CNY",
-   "why": {}
+   "why": {},
+   "pv": 2
   },
   "hk:06127": {
    "names": [
@@ -4924,16 +5022,14 @@
     }
    },
    "tried": {
-    "http://static.cninfo.com.cn/finalpage/2020-08-31/1208345623.PDF": 2,
-    "http://static.cninfo.com.cn/finalpage/2020-04-13/1207488162.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2019-08-13/1206516306.PDF": 2,
-    "http://static.cninfo.com.cn/finalpage/2019-03-02/1205870954.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2018-08-30/1205358045.PDF": 2,
-    "http://static.cninfo.com.cn/finalpage/2018-02-28/1204436018.PDF": 1
+    "http://static.cninfo.com.cn/finalpage/2020-08-31/1208345623.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2019-08-13/1206516306.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2018-08-30/1205358045.PDF": 1
    },
    "cad": 6,
    "ccy": "CNY",
-   "why": {}
+   "why": {},
+   "pv": 2
   },
   "hk:00941": {
    "names": [],
@@ -5244,10 +5340,10 @@
     }
    },
    "tried": {
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0422/2025042200973.pdf": 2,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0420/2023042000831.pdf": 2,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0319/2020031900497.pdf": 2,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0321/ltn20190321137.pdf": 2
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0422/2025042200973.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0420/2023042000831.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0319/2020031900497.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0321/ltn20190321137.pdf": 1
    },
    "cad": 3,
    "ccy": "CNY",
@@ -5256,7 +5352,8 @@
     "2022-03-31/3": "다음 해 공고 없음 + 전년 칸이 이어지지 않음",
     "2024-03-31/3": "다음 해 공고 없음 + 전년 칸이 이어지지 않음",
     "2026-03-31/3": "다음 해 공고 없음 + 전년 칸이 이어지지 않음"
-   }
+   },
+   "pv": 2
   },
   "hk:03750": {
    "names": [
@@ -5488,18 +5585,19 @@
     }
    },
    "tried": {
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0726/2026072600011.pdf": 2,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0310/2026031000039.pdf": 2,
-    "http://static.cninfo.com.cn/finalpage/2022-08-24/1214372189.PDF": 2,
-    "http://static.cninfo.com.cn/finalpage/2021-08-26/1210861690.PDF": 2,
-    "http://static.cninfo.com.cn/finalpage/2020-08-27/1208263650.PDF": 2,
-    "http://static.cninfo.com.cn/finalpage/2019-08-24/1206570876.PDF": 2
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0726/2026072600011.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0310/2026031000039.pdf": 1,
+    "http://static.cninfo.com.cn/finalpage/2022-08-24/1214372189.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2021-08-26/1210861690.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2020-08-27/1208263650.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2019-08-24/1206570876.PDF": 1
    },
    "cad": 6,
    "ccy": "CNY",
    "why": {
     "2025-06-30/6": "다음 해 공고 없음 + 전년 칸이 이어지지 않음"
-   }
+   },
+   "pv": 2
   },
   "hk:00883": {
    "names": [
@@ -5834,20 +5932,21 @@
     }
    },
    "tried": {
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103000586.pdf": 2,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042800570.pdf": 2,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1030/2025103000439.pdf": 2,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0429/2025042900709.pdf": 2,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1028/2024102800275.pdf": 2,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0425/2024042500468.pdf": 2,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1024/2023102400325.pdf": 2,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0427/2023042700819.pdf": 2,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/1027/2022102700309.pdf": 2,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0428/2022042800906.pdf": 2
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103000586.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042800570.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1030/2025103000439.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0429/2025042900709.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1028/2024102800275.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0425/2024042500468.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1024/2023102400325.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0427/2023042700819.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/1027/2022102700309.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0428/2022042800906.pdf": 1
    },
    "cad": 3,
    "ccy": "CNY",
-   "why": {}
+   "why": {},
+   "pv": 2
   },
   "hk:01088": {
    "names": [
@@ -6290,11 +6389,12 @@
     }
    },
    "tried": {
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082802610.pdf": 2
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082802610.pdf": 1
    },
    "cad": 6,
    "ccy": "CNY",
-   "why": {}
+   "why": {},
+   "pv": 2
   },
   "hk:00300": {
    "names": [
@@ -6407,25 +6507,16 @@
     }
    },
    "tried": {
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0829/2025082902374.pdf": 2,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0923/2024092300492.pdf": 2,
-    "http://static.cninfo.com.cn/finalpage/2024-03-28/1219429374.PDF": 2,
-    "http://static.cninfo.com.cn/finalpage/2023-08-31/1217718574.PDF": 2,
-    "http://static.cninfo.com.cn/finalpage/2023-04-29/1216695045.PDF": 2,
-    "http://static.cninfo.com.cn/finalpage/2022-08-31/1214472467.PDF": 2,
-    "http://static.cninfo.com.cn/finalpage/2022-04-30/1213264815.PDF": 2,
-    "http://static.cninfo.com.cn/finalpage/2021-08-31/1210925570.PDF": 2,
-    "http://static.cninfo.com.cn/finalpage/2021-04-30/1209870336.PDF": 2,
-    "http://static.cninfo.com.cn/finalpage/2020-08-31/1208324538.PDF": 2,
-    "http://static.cninfo.com.cn/finalpage/2020-04-30/1207684829.PDF": 2,
-    "http://static.cninfo.com.cn/finalpage/2019-04-20/1206062041.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2018-03-31/1204557296.PDF": 1
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0829/2025082902374.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0923/2024092300492.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0909/2024090900005.pdf": 1
    },
    "cad": 6,
    "ccy": "CNY",
    "why": {
     "2026-06-30/6": "다음 해 공고 없음 + 전년 칸이 이어지지 않음"
-   }
+   },
+   "pv": 2
   },
   "hk:02899": {
    "names": [
@@ -6923,7 +7014,8 @@
    "ccy": "USD",
    "why": {
     "2026-06-30/6": "다음 해 공고 없음 + 전년 칸이 이어지지 않음"
-   }
+   },
+   "pv": 2
   },
   "hk:03308": {
    "names": [
@@ -7123,13 +7215,17 @@
    "ccy": "CNY",
    "why": {
     "2026-06-30/6": "다음 해 공고 없음 + 전년 칸이 이어지지 않음"
-   }
+   },
+   "pv": 2
   },
   "hk:01211": {
    "names": [
     "전자 및 기타 제품",
     "자동차 및 관련 제품과 기타 제품",
-    "조정 및 상계"
+    "조정 및 상계",
+    "이차전지 및 태양광 제품",
+    "본사 및 기타",
+    "휴대폰 부품 및 조립 서비스"
    ],
    "reads": {
     "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801633.pdf": {
@@ -7203,16 +7299,130 @@
      "tp": 150607.252,
      "ccy": "CNY",
      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0828/2023082801173.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0829/2022082901334.pdf": {
+     "end": "2022-06-30",
+     "L": 6,
+     "cur": {
+      "전자 및 기타 제품": 41069.65,
+      "자동차 및 관련 제품과 기타 제품": 109267.418,
+      "조정 및 상계": 270.184
+     },
+     "pri": {
+      "전자 및 기타 제품": 43132.455,
+      "자동차 및 관련 제품과 기타 제품": 47443.742,
+      "조정 및 상계": 309.203
+     },
+     "tc": 150607.252,
+     "tp": 90885.4,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0829/2022082901334.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0827/2021082701942.pdf": {
+     "end": "2021-06-30",
+     "L": 6,
+     "cur": {
+      "이차전지 및 태양광 제품": 7873.895,
+      "전자 및 기타 제품": 42822.452,
+      "자동차 및 관련 제품과 기타 제품": 38146.246,
+      "본사 및 기타": 288.162
+     },
+     "pri": {
+      "이차전지 및 태양광 제품": 4618.842,
+      "전자 및 기타 제품": 22991.299,
+      "자동차 및 관련 제품과 기타 제품": 30417.9,
+      "본사 및 기타": 0.0
+     },
+     "tc": 89130.755,
+     "tp": 58028.041,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0827/2021082701942.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0828/2020082803011.pdf": {
+     "end": "2020-06-30",
+     "L": 6,
+     "cur": {
+      "이차전지 및 태양광 제품": 4618.842,
+      "전자 및 기타 제품": 22991.299,
+      "자동차 및 관련 제품과 기타 제품": 30417.9,
+      "본사 및 기타": 0.0
+     },
+     "pri": {
+      "이차전지 및 태양광 제품": 3975.293,
+      "전자 및 기타 제품": 23001.793,
+      "자동차 및 관련 제품과 기타 제품": 32237.89,
+      "본사 및 기타": 0.0
+     },
+     "tc": 58028.041,
+     "tp": 59214.976,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0828/2020082803011.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0821/ltn20190821597.pdf": {
+     "end": "2019-06-30",
+     "L": 6,
+     "cur": {
+      "이차전지 및 태양광 제품": 3975.293,
+      "전자 및 기타 제품": 23001.793,
+      "자동차 및 관련 제품과 기타 제품": 32237.89,
+      "본사 및 기타": 0.0
+     },
+     "pri": {
+      "이차전지 및 태양광 제품": 4160.882,
+      "전자 및 기타 제품": 19975.591,
+      "자동차 및 관련 제품과 기타 제품": 27777.579,
+      "본사 및 기타": 0.0
+     },
+     "tc": 59214.976,
+     "tp": 51914.052,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0821/ltn20190821597.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0829/ltn201808291156.pdf": {
+     "end": "2018-06-30",
+     "L": 6,
+     "cur": {
+      "이차전지 및 태양광 제품": 4160.882,
+      "휴대폰 부품 및 조립 서비스": 19975.591,
+      "자동차 및 관련 제품과 기타 제품": 28026.394,
+      "본사 및 기타": 0.0
+     },
+     "pri": {
+      "이차전지 및 태양광 제품": 3421.311,
+      "휴대폰 부품 및 조립 서비스": 17962.601,
+      "자동차 및 관련 제품과 기타 제품": 22433.108,
+      "본사 및 기타": 0.0
+     },
+     "tc": 52162.867,
+     "tp": 43817.02,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0829/ltn201808291156.pdf"
     }
    },
    "tried": {
     "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032702644.pdf": 1,
     "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0324/2025032401228.pdf": 1,
     "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0326/2024032602559.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0328/2023032802287.pdf": 1
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0328/2023032802287.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0329/2022032902620.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0329/2021032902792.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0331/2020033102794.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0327/ltn201903271884.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0327/ltn201803271455.pdf": 1
    },
    "cad": 6,
    "ccy": "CNY",
+   "why": {},
+   "pv": 2
+  },
+  "hk:00981": {
+   "names": [],
+   "reads": {},
+   "tried": {
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0819/2026081901067.pdf": 1
+   },
+   "pv": 2,
+   "cad": 6,
    "why": {}
   }
  }
