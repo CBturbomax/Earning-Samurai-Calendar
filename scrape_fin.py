@@ -32,6 +32,7 @@ from pathlib import Path
 HERE = Path(__file__).parent
 OUT = HERE / "data" / "financials.json"
 # 한꺼번에 다시 받을 때(backfill_us.yml) 갈래마다 따로 쓴다 — 읽기는 늘 OUT 에서.
+BACKFILL = HERE / "data" / "financials_backfill.json"   # backfill_us.yml 의 제 파일(12/21)
 OUT_W = Path(os.environ["FIN_OUT"]) if os.environ.get("FIN_OUT") else OUT
 
 # SEC 는 연락처가 담긴 User-Agent 를 요구한다(그쪽 이용약관).
@@ -800,6 +801,21 @@ def main():
             old = json.loads(OUT.read_text(encoding="utf-8")).get("stocks", {})
         except (ValueError, OSError):
             pass
+    # 한꺼번에 다시 받기(backfill_us.yml) 결과는 제 파일(financials_backfill.json)에 둔다 — financials.json 의 주인은
+    # numbers.yml 하나라, 12/21 backfill 이 financials.json 에 2,043곳을 넣자 4분 뒤 numbers 가 옛 판으로 덮었다.
+    # 여기서 받아들인다: 같은 판(FIN_VER)이고 우리 것보다 새것일 때만.
+    if BACKFILL.exists():
+        try:
+            bf = json.loads(BACKFILL.read_text(encoding="utf-8")).get("stocks", {})
+        except (ValueError, OSError):
+            bf = {}
+        took = 0
+        for k, v in bf.items():
+            o = old.get(k)
+            if v.get("v") == FIN_VER and (not o or o.get("v") != FIN_VER or (v.get("ts") or "") > (o.get("ts") or "")):
+                old[k] = v
+                took += 1
+        print(f"  한꺼번에 받은 것 {took:,}종목 받아들임")
 
     print("  티커→CIK 목록 받는 중")
     cikmap = {}
