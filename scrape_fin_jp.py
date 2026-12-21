@@ -283,7 +283,7 @@ def read_summary(blob):
 
 
 GP_NAMES = ("GrossProfit", "GrossProfitIFRS", "GrossProfitOrLossIFRS", "GrossProfitUS")
-GP_CTX = re.compile(r"^(Current|Prior1)(YTD|Year|AccumulatedQ[1-4])Duration$")
+GP_CTX = re.compile(r"^(Current|Prior1)(YTD|Year|Interim|AccumulatedQ[1-4])Duration$")
 
 
 def read_gp(blob):
