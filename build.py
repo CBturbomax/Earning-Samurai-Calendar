@@ -12176,7 +12176,7 @@ function segRender(id) {
   // sg.ci: 이름마다 색 번호(때가 안 겹치는 옛·새 이름은 같은 색을 나눠 쓴다 — 실리콘투 15개 지역) · sg.marks: 기준 바뀐 자리 점선
   const colors = sg.ci ? sg.ci.map(k => SEG_COLORS[k % SEG_COLORS.length]) : null, marks = sg.marks || null;
   // 큰 부문 하나가 축을 다 먹어 작은 부문 셋 넘게가 바닥에 깔리면(우시앱텍: 화학 14,000 · 나머지 1,500 밑 — 숫자가 뭉개졌다, 회원님 12/17)
-  // 위 그림엔 작은 부문 숫자를 숨기고(선·점은 그대로, 마우스 올리면 숫자), 바로 밑에 작은 부문만 제 축으로 한 번 더 그려 숫자를 다 적는다.
+  // 위 그림엔 작은 부문 숫자를 숨긴다(선·점은 그대로, 마우스 올리면 숫자). 따로 「작은 부문만」 그림은 안 그린다(12/21).
   const stk = SEGSTK && sg.ax !== '수주' && !sg.kpi;
   let small = null;
   if (!stk && !sg.pctv && !sg.kpi) {
@@ -12188,18 +12188,9 @@ function segRender(id) {
   const top = segLines(names, pts, vis, { vals: vTop, fmt: sg.pctv ? pcN : fmtN, pct: !!sg.pctv, mg: !!sg.pctv, endLab: true, colors, marks,
     label: small ? new Set(names.map((_, j) => j).filter(j => !small.has(j))) : null,
     stack: stk });   // 수주·수주잔고는 더하면 뜻이 없다 — 선 그대로
-  // 작은 그림 안에서도 또 한 줄이 축을 먹으면(우시앱텍: 테스트 1,700 · 세포치료·기타 300 밑) 한 번 더 나눈다 — 숫자를 다 보이게.
-  let zoom = '', rest = small, gone = names.map((_, j) => j).filter(j => vis(j) && !(small && small.has(j)));
-  const nmOf = js => js.map(j => names[j].replace(/\s*\(.*\)\s*$/, '')).join('·');
-  while (rest) {
-    const rj = [...rest], mxj = j => Math.max(...pts.map(r => r[j + 1] || 0)), big2 = Math.max(0, ...rj.map(mxj));
-    const sm2 = rj.filter(j => mxj(j) < big2 * 0.25), nxt = (sm2.length >= 2 && sm2.length < rj.length) ? new Set(sm2) : null;
-    zoom += '<div class="finhead sub">' + esc((sg.ax || '사업부') + '별 매출 — ' + (gone.length > 3 ? '작은 ' + (sg.ax === '지역' ? '지역' : '부문') + '만' : nmOf(gone) + ' 뺀 나머지')) + '</div>' +
-      segLines(names, pts, j => vis(j) && rest.has(j), { vals: vTop, fmt: fmtN, endLab: true, colors, marks, H: 400,
-        label: nxt ? new Set(rj.filter(j => !nxt.has(j))) : null });
-    if (nxt) gone = gone.concat(rj.filter(j => !nxt.has(j)));
-    rest = nxt;
-  }
+  // 예전엔 바로 밑에 「OO 뺀 나머지」·「작은 부문만」 그림을 한 번 더 그렸다(12/17). 회원님 12/21: "작은 부분만 이런 건 굳이 안 보여줘도 돼 —
+  // 원하면 범례 눌러 가면서 알아서 볼 거니까". 이제 그림은 하나만. 큰 줄을 범례로 끄면 축이 다시 잡혀 작은 줄 숫자도 다 보인다.
+  const zoom = '';
   // 전년 같은 기간과 견준 성장률 — 분기 회사는 4칸, 반기 회사는 2칸 전. 앞 기간이 없거나 0 이하면 비운다.
   // 전년 같은 분기·반기를 **이름으로** 찾는다(3Q26 -> 3Q25). 칸 수로 세면 빈 분기가 있는 회사에서 엉뚱한 칸과 견준다.
   // 그림은 1Q18 부터지만 2017년 값(sg.pts 전체)으로 1Q18 의 YoY 도 낸다.
