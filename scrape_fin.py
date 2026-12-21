@@ -563,6 +563,17 @@ def series(cik, budget=None):
                 cq = {e: ((v[0] + sq[e][0],) + tuple(v[1:]) if e in sq and v[0] is not None and sq[e][0] is not None else v)
                       for e, v in cq.items()}
             fill(cq)
+    if used_ifrs and len(gp_q) < len(rev_q):
+        # IFRS 로 내는 외국 회사(알콘·노마드푸드)는 ifrs-full 에 GrossProfit·CostOfSales 가 있다(12/21).
+        g2, _, _ = one(cik, "ifrs-full", "GrossProfit")
+        for e, v in g2.items():
+            if e in rev_q and e not in gp_q:
+                gp_q[e] = v
+        if len(gp_q) < len(rev_q):
+            c2, _, _ = one(cik, "ifrs-full", "CostOfSales")
+            for e in rev_q:
+                if e not in gp_q and e in c2 and c2[e][0] is not None and rev_q[e][0]:
+                    gp_q[e] = (rev_q[e][0] - abs(c2[e][0]),) + tuple(rev_q[e][1:])   # IFRS 는 원가를 음수로 다는 회사가 있다
 
     # 앞뒤 분기와 30%p 넘게 동떨어진 GPM 은 버린다 — 하우멧 1Q19 가 −61%(앞뒤 18~19%)로 나왔다.
     # 분할·재작성으로 누적값 빼기가 어긋난 칸이다. 틀린 값보다 빈칸.
