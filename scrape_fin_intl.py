@@ -284,6 +284,42 @@ def write_gp(have):
         out[k] = [rec.get("cur") or "", a,
                   [cells.get(i, (None, None))[0] for i in range(a, b + 1)],
                   [cells.get(i, (None, None))[1] for i in range(a, b + 1)]]
+    # 미국 SEC 종목(financials.json — scrape_fin.py)의 GP 도 싣는다(회원님 12/21 실적 차트 GPM 선).
+    # SEC 는 1Q18 부터라 깊다 — 겹치는 분기는 SEC 를 남기고, SEC 에 없는 최근 분기만 stockanalysis 로 메운다.
+    # 분기 이름은 SEC 기록의 이름(label)을 쓰되 뒤로 갈수록 커야 한다(코스트코처럼 두 분기가 한 이름이면 다음으로 민다).
+    try:
+        sec = json.loads((HERE / "data" / "financials.json").read_text(encoding="utf-8")).get("stocks") or {}
+    except (OSError, ValueError):
+        sec = {}
+    n_sec = 0
+    for t, rec in sec.items():
+        if rec.get("freq") != "Q" or (rec.get("cur") or "USD") != "USD":
+            continue
+        cells, prev = {}, None
+        for p in rec.get("points") or []:
+            lab = p.get("label") or ""
+            if not re.fullmatch(r"[1-4]Q\d\d", lab):
+                continue
+            i = (2000 + int(lab[2:])) * 4 + int(lab[0]) - 1
+            if prev is not None and i <= prev:
+                i = prev + 1
+            prev = i
+            if p.get("gp") is not None and p.get("rev"):
+                cells[i] = (mil(p["gp"]), mil(p["rev"]))
+        if not cells:
+            continue
+        k = "us:" + t
+        old = out.get(k)
+        if old and (old[0] or "USD") == "USD":
+            for n, (g, r) in enumerate(zip(old[2], old[3])):
+                if g is not None and r and (old[1] + n) not in cells and (old[1] + n) > max(cells):
+                    cells[old[1] + n] = (g, r)
+        a, b = min(cells), max(cells)
+        out[k] = ["USD", a, [cells.get(i, (None, None))[0] for i in range(a, b + 1)],
+                  [cells.get(i, (None, None))[1] for i in range(a, b + 1)]]
+        n_sec += 1
+    if n_sec:
+        print(f"  매출총이익(SEC) {n_sec:,}종목 합침")
     tmp = GP_OUT.with_suffix(".tmp")
     tmp.write_text(json.dumps({"source": "stockanalysis.com 분기 매출총이익(gp)·매출", "q": out},
                               ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

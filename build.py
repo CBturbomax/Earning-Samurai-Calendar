@@ -9059,6 +9059,12 @@ body:not(.ph) .md .finsvg.endlab { max-width:calc(900px * var(--k)); min-width:0
 .finsvg .fb { fill:#5B9BD5; }
 .finsvg .fl { fill:none; stroke-width:2.2; }
 .finsvg .fl.opm { stroke:#ED7D31; }
+.finsvg .fl.gpm { stroke:#A9B3BD; }   /* GPM — 회색(회원님 12/21: 노랑은 마우스 올림·가이던스·최신값에 이미 쓴다) */
+.finsvg .dot.gpm { fill:#A9B3BD; }
+.finsvg .vn.gpm { fill:#A9B3BD; }
+.finsvg .fx.gpm { fill:#A9B3BD; }
+.finsvg .fend { font-size:17px; font-weight:800; paint-order:stroke; stroke:#0f1419; stroke-width:3px; }   /* 선 끝 이름표 */
+.finsvg .fend.rev { fill:#7fb5e6; } .finsvg .fend.gpm { fill:#A9B3BD; } .finsvg .fend.opm { fill:#ED7D31; }
 .finsvg .fl.yoy { stroke:#5B9BD5; }
 .finsvg .dot { stroke:#0f1419; stroke-width:1.2; }
 /* 한 줄 강조(회원님 12/11): 범례나 선에 올리면(폰은 누르면) 그 줄만 진하게, 나머지는 흐리게 */
@@ -9103,6 +9109,7 @@ body:not(.ph) .md .finsvg.endlab { max-width:calc(900px * var(--k)); min-width:0
 .finlegend .lg::before { content:'■'; margin-right:4px; color:var(--c, inherit); }
 .finlegend .rev::before { color:#5B9BD5; }
 .finlegend .opm::before { color:#ED7D31; }
+.finlegend .gpm::before { color:#A9B3BD; }
 .finlegend .yoy::before { color:#5B9BD5; }
 .finlegend .src { margin-left:auto; font-size:14px; font-weight:400; color:var(--mute); }
 .finlegend .seglg { cursor:pointer; user-select:none; }
@@ -11280,6 +11287,7 @@ function finBlock(m, code) {
   const MKT_CUR0 = { jp: 'JPY', hk: 'HKD', kr: 'KRW', eu: 'EUR' };
   const cur0 = (f0 && f0.cur) || MKT_CUR0[m] || 'USD';
   const f = usdFin(f0), sg = usdSeg(D.seg[key], cur0);
+  GPM_AT = finGpm(key, f0);                 // 실적 차트 GPM 선(회원님 12/21) — GP 파일은 상세창을 열 때 받는다
   const hb = holdersBox(key), ft = fcstTable(m, code);
   const biz = bizLine(m, code) + (hb ? '<div class="fcrow">' + ft + hb + '</div>' : ft) + pxSlot(key);
   const tools = finTools(cur0, !!(D.seg[key] || (D.geo && D.geo[key])));
@@ -11332,7 +11340,7 @@ function finBlock(m, code) {
   if (pts.length >= 2) html += finChart(f, rg) + mgChart(f0);
   // 반기에만 이익을 내는 유럽 회사 — 위는 분기 매출, 아래에 반기 매출·영업이익률을 따로(회원님 12/9 '분기 매출 + 반기 이익')
   if (f.half && (f.half.points || []).length >= 2)
-    html += '<h4 class="finh">반기 매출 · 영업이익률 <span class="dim">(이익은 반기에만 발표)</span></h4>' + finChart(f.half);
+    html += '<h4 class="finh">반기 매출 · 영업이익률 <span class="dim">(이익은 반기에만 발표)</span></h4>' + (GPM_AT = null, finChart(f.half));
   if (pts.length >= 2) {}
   else if (f.freq === 'A')
     html += '<p class="finnote">이 종목은 <b>분기 실적을 못 구했습니다.</b> ' +
@@ -12500,6 +12508,30 @@ function finRgSet(o) {
   });
 })();
 
+/* 실적 차트의 GPM(회원님 12/21) — data/gp_q.json 의 GP÷매출. 분기 번호가 회계력 때문에 한 칸 어긋날 수 있어
+   **매출이 같은 칸**(5% 안)을 그 분기로 본다. 못 맞추면 그 분기는 비운다(지어 넣지 않는다). */
+let GPM_AT = null;
+function finGpm(key, f0) {
+  if (!f0 || f0.freq !== 'Q' || !(f0.points || []).length) return null;
+  if (!GPQ) { if (!GPQ_ST) cmpLoadGP(); return null; }
+  const g = GPQ[key];
+  if (!g || (g[0] && f0.cur && g[0] !== f0.cur)) return null;
+  const out = {};
+  let n = 0;
+  f0.points.forEach(p => {
+    const q = cmpQi(p[0]);
+    if (q == null || !p[1]) return;
+    for (const d of [0, -1, 1]) {
+      const j = q + d - g[1], gv = g[2][j], gr = g[3][j];
+      if (gv == null || !gr || Math.abs(gr * 1e6 / p[1] - 1) > 0.05) continue;
+      const r = gv / gr;
+      if (r > -1 && r <= 1) { out[p[0]] = r; n++; }
+      break;
+    }
+  });
+  return n >= 2 ? out : null;
+}
+function finGpRedraw() { if (MD_FIN && document.getElementById('mdFin')) finRgSet(FINRG); }
 function finChart(f, rg) {
   /* 그림 둘.
        (1) 매출 막대(왼쪽 축) + 영업이익률 선(오른쪽 축)  — 한 그래프에 겹쳐 그린다
@@ -12566,17 +12598,29 @@ function finChart(f, rg) {
   // 숫자가 칸보다 넓으면 한 칸 걸러 한 줄 위로 — 옆 숫자와 붙지 않게
   const wide = txt => String(txt).length * 16 * 0.6 > step * 0.96;
 
-  /* ── (1) 매출 + 영업이익률 ───────────────────────────────── */
+  /* ── (1) 분기 실적: 매출 막대 + GPM·OPM 선 ─────────────────── */
   const H1 = 420, T1 = 46, BASE1 = H1 - B;
   const rmax = niceMax(sc(rmaxRaw));
-  const ry = v => BASE1 - (BASE1 - T1) * v / rmax;
-
-  // 영업이익률 축을 먼저 정해 둔다 — 매출 숫자를 막대 위에 쓸지 안에 쓸지
-  // 정하려면 선이 어디를 지나는지 알아야 한다.
   const OF = f.opmFix || {};      // 영업이익 숫자는 없고 이익률만 원문에서 아는 분기(앱러빈 옛 분기 — 앱 포함 전사 기준)
   const opm = pts.map((p, i) => (p[2] != null && p[1]) ? [i, p[2] / p[1]] : (OF[p[0]] != null ? [i, OF[p[0]]] : null)).filter(Boolean);
-  let oy = null;
-  if (opm.length >= 2) {
+  // GPM(회원님 12/21) — 가이던스 E칸은 빼고. 회색 선.
+  const GP = GPM_AT ? pts.map((p, i) => i !== iE && GPM_AT[p[0]] != null ? [i, GPM_AT[p[0]]] : null).filter(Boolean) : [];
+  const gv = GP.map(o => o[1]), ov = opm.map(o => o[1]);
+  // GPM 최저가 OPM 최고보다 한참 위면(두 선 폭 합의 절반보다, 5%p 보다 더) 가운데 % 를 잘라
+  // GPM 은 위 띠, OPM 은 아래 띠에 각자 축으로 그린다(회원님 12/21 로블록스·코스트코). 막대는 키 62% 까지만 — GPM 숫자와 안 부딪히게.
+  const spn = a => Math.max(...a) - Math.min(...a);
+  const BRK = GP.length >= 2 && ov.length >= 2 && (Math.min(...gv) - Math.max(...ov)) > Math.max(0.05, 0.5 * (spn(gv) + spn(ov)));
+  const BARH = BRK ? 0.62 : 1;
+  const ry = v => BASE1 - (BASE1 - T1) * BARH * v / rmax;
+  const mBand = (vals, b0, b1) => {
+    const mn = Math.max(-1, Math.min(...vals)), mx = Math.min(1, Math.max(...vals)), sp = (mx - mn) || 0.02, lo = mn - sp * 0.15, hi = mx + sp * 0.15;
+    const fn = v => BASE1 - (BASE1 - T1) * (b0 + (b1 - b0) * (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo));
+    fn.mn = mn; fn.mx = mx; fn.cut = []; fn.low = null; return fn;
+  };
+  let oy = null, gy = null;
+  const allM = ov.concat(gv);
+  if (BRK) { gy = mBand(gv, 0.74, 0.90); oy = mBand(ov, 0.12, 0.36); }
+  else if (allM.length >= 2) {
     // 적자 회사는 이익률이 한 분기만 -989% 로 튀기도 한다. 그걸 축에 그대로
     // 반영하면 나머지 스무 분기가 한 줄로 눌려 아무것도 안 보인다. 축은
     // -100%~100% 안쪽 값들로만 잡고, 벗어난 점은 가장자리에 붙이되 **숫자는
@@ -12584,15 +12628,16 @@ function finChart(f, rg) {
     // 회원님 12/10: 이익률은 -10% 밑은 큰 의미가 없고 100% 위는 오류 같은 값 — 축은 -10%~100% 안에서만 잡고
     // 그 밖의 점은 가장자리(점선)에 붙인다. 숫자는 실제 값을 적는다.
     const OPM_LO = -0.10, OPM_HI = 1.0;
-    const all = opm.map(o => o[1]);
+    const all = allM;
     const mn = Math.max(OPM_LO, Math.min(...all));
     // 모든 분기가 -10% 밑(적자 바이오 — 프로티나 12/21)이면 mx 가 mn 보다 작아져 축이 뒤집혔다 — 둘을 같게 둔다
     const mx = Math.max(mn, Math.min(OPM_HI, Math.max(...all)));
     const span = (mx - mn) || 0.04;
     // 이익률 선은 아래쪽 절반쯤을 지나게 — 막대 꼭대기의 매출 숫자와 부딪히지 않게(회원님 10/31 가독성)
+    // GPM 이 같이 있으면 두 선을 다 담느라 위를 덜 비운다.
     // -10% 밑 점은 YoY 처럼 아래 띠(25%)에 눌러 담는다(-100% 까지) — 한 줄로 납작해지지 않고 오르내림은 보이게.
     const low = Math.max(-1, Math.min(...all)), hasLow = low < OPM_LO;
-    const lo = hasLow ? OPM_LO : mn - span * 0.25, hi = mx + span * 1.15, BAND = hasLow ? 0.25 : 0;
+    const lo = hasLow ? OPM_LO : mn - span * 0.25, hi = mx + span * (GP.length ? 0.45 : 1.15), BAND = hasLow ? 0.25 : 0;
     const pos = v => {
       v = Math.min(OPM_HI, v);
       if (v >= lo) return BAND + (1 - BAND) * (Math.min(hi, v) - lo) / (hi - lo);
@@ -12601,12 +12646,29 @@ function finChart(f, rg) {
     oy = v => BASE1 - (BASE1 - T1) * pos(v);
     oy.lo = lo; oy.hi = hi; oy.mn = mn; oy.mx = mx; oy.low = hasLow ? low : null;
     oy.cut = [hasLow ? OPM_LO : null, all.some(v => v > OPM_HI) ? OPM_HI : null].filter(v => v != null);
+    if (GP.length >= 2) gy = oy;
   }
+  if (opm.length < 2 && !GP.length) oy = null;     // 이익률 점이 하나뿐이면 축을 안 만든다
+  // 숫자 자리(GPM 이 있을 때) — 막대 숫자·다른 선 숫자와 안 겹치는 첫 자리. 분기 이름 줄로는 내려가지 않는다. 숫자는 빼지 않는다.
+  const PL = [];
+  const lbx = (x, y, t, fs) => { const w = String(t).length * fs * 0.58; return [x - w / 2, y - fs * 0.8, x + w / 2, y + fs * 0.2]; };
+  const lhit = (a, b) => Math.min(a[2], b[2]) - Math.max(a[0], b[0]) > 1 && Math.min(a[3], b[3]) - Math.max(a[1], b[1]) > 1;
+  const lpick = (x, t, fs, cands) => {
+    const ok = cands.filter(y => y > T1 - 30 && y < BASE1 - 6), cs = ok.length ? ok : [cands[0]];
+    let best = cs[0], bs = 1e9;
+    cs.forEach((y, k) => { const b = lbx(x, y, t, fs), sc = PL.filter(p => lhit(b, p)).length * 100 + k; if (sc < bs) { bs = sc; best = y; } });
+    PL.push(lbx(x, best, t, fs));
+    return best;
+  };
+  if (GP.length) pts.forEach((p, i) => PL.push(lbx(cx(i), ry(sc(p[1])) - 6, fmtN(sc(p[1])), 14)));
+  const gpTy = {};
+  if (gy) GP.forEach(o => { const y = gy(o[1]); gpTy[o[0]] = lpick(cx(o[0]), pcN(o[1]), 16, [y - 10, y - 29, y + 22, y - 48]); });
   const opmAt = {};
   // 이익률 점이 하나뿐이면 축(oy)을 안 만든다 — 그때 부르면 화면이 통째로 멈춘다.
   if (oy) opm.forEach(o => { opmAt[o[0]] = oy(o[1]); });
   const opmTy = {};
-  if (oy) opm.forEach(o => {
+  if (oy && GP.length) opm.forEach(o => { const y = oy(o[1]); opmTy[o[0]] = lpick(cx(o[0]), pcN(o[1]), 16, [y + 22, y - 10, y + 41, y - 29, y + 60]); });
+  else if (oy) opm.forEach(o => {
     const y = oy(o[1]), a = o[0] % 2 ? [y + 21, y - 10] : [y - 10, y + 21];
     // 바닥(분기 이름 줄)에 붙은 점은 숫자를 아래로 내리면 분기 이름과 겹친다 — 위로 엇갈려 올린다(프로티나 12/21)
     opmTy[o[0]] = a[0] > BASE1 - 4 ? (o[0] % 2 ? y - 30 : y - 10) : a[0];
@@ -12663,9 +12725,30 @@ function finChart(f, rg) {
     opmSvg = oy.cut.map(v => '<line x1="' + L + '" y1="' + oy(v).toFixed(1) + '" x2="' + (W - R) + '" y2="' + oy(v).toFixed(1) +
       '" style="stroke:rgba(255,140,66,.45);stroke-dasharray:4 4"/>').join('') + opmSvg;
     opmAxis = tk.map(v =>
-      '<text class="fx opm" x="' + (W - R + 8) + '" y="' + (oy(v) + 5).toFixed(1) + '" style="font-size:15px">' +
+      '<text class="fx' + (GP.length && !BRK ? '' : ' opm') + '" x="' + (W - R + 8) + '" y="' + (oy(v) + 5).toFixed(1) + '" style="font-size:15px">' +
       pcN(v) + '</text>').join('');
   }
+  // GPM 선(회색) — 잘랐으면 위 띠에 제 축(최저·최고), 안 잘랐으면 OPM 과 같은 축
+  let gpmSvg = '';
+  if (gy && GP.length >= 2) {
+    gpmSvg = '<path class="fl gpm" d="' + GP.map((o, j) => (j ? 'L' : 'M') + cx(o[0]).toFixed(1) + ',' + gy(o[1]).toFixed(1)).join(' ') + '"/>' +
+      GP.map(o => '<circle class="dot gpm" data-q="' + esc(pts[o[0]][0]) + '" cx="' + cx(o[0]).toFixed(1) + '" cy="' + gy(o[1]).toFixed(1) + '" r="3.5"/>' +
+        '<text class="vn gpm" x="' + cx(o[0]).toFixed(1) + '" y="' + gpTy[o[0]].toFixed(1) +
+        '" text-anchor="middle" style="font-size:16px;font-weight:800">' + pcN(o[1]) + '</text>').join('');
+    if (BRK) opmAxis += (gy.mx > gy.mn ? [gy.mn, gy.mx] : [gy.mn]).map(v =>
+      '<text class="fx gpm" x="' + (W - R + 8) + '" y="' + (gy(v) + 5).toFixed(1) + '" style="font-size:15px">' + pcN(v) + '</text>').join('');
+  }
+  // 선 끝 이름표(회원님 12/21 — 사업부 Breakdown 처럼): 오른쪽 축 눈금 바깥(EX 자리)에 매출 / GPM / OPM. 서로 붙으면 위아래로 민다.
+  const EX = Math.floor(W * 0.055);
+  const nowI2 = iE >= 0 ? iE - 1 : n - 1;
+  const endL = [[ry(sc(pts[nowI2][1])) + 12, '매출', 'rev']];
+  if (gy && GP.length >= 2) endL.push([gy(GP[GP.length - 1][1]) + 5, 'GPM', 'gpm']);
+  const oLast = opm.filter(o => o[0] !== iE).pop();
+  if (oy && oLast) endL.push([oy(oLast[1]) + 5, 'OPM', 'opm']);
+  endL.sort((a, b) => a[0] - b[0]);
+  for (let k = 1; k < endL.length; k++) endL[k][0] = Math.max(endL[k][0], endL[k - 1][0] + 20);
+  const endSvg = endL.map(e => '<text class="fend ' + e[2] + '" x="' + (W + 2) + '" y="' + Math.min(e[0], BASE1 - 2).toFixed(1) + '">' + e[1] + '</text>').join('');
+  const svgOpen = H => '<svg viewBox="0 0 ' + (W + EX) + ' ' + H + '" class="finsvg endlab" style="--k:' + ((W + EX) / W).toFixed(4) + '"';
 
   /* ── (2) 매출 성장률 (YoY) ───────────────────────────────── */
   const have = yoy.map((v, i) => v == null ? null : [i, v]).filter(Boolean);
@@ -12692,7 +12775,7 @@ function finChart(f, rg) {
       '<text class="vn yoy" x="' + cx(iE).toFixed(1) + '" y="' + yTy(hE).toFixed(1) +
       '" text-anchor="middle" style="font-size:16px;font-weight:800;fill:#FFCB05">' + pcN(hE[1]) + '</text>';
     yoySvg = '<div class="finhead sub">매출 성장률 <span class="dim">(YoY)</span></div>' +
-      '<div class="finbox"><svg viewBox="0 0 ' + W + ' ' + H2 + '" class="finsvg"' + qAttr(pts.map(p => p[0]), L, step) + '>' + qBand(BASE2) + band(BASE2, T2) + axis +
+      '<div class="finbox">' + svgOpen(H2) + qAttr(pts.map(p => p[0]), L, step) + '>' + qBand(BASE2) + band(BASE2, T2) + axis +
       '<path class="fl yoy" d="' +
       act.map((o, j) => (j ? 'L' : 'M') + cx(o[0]).toFixed(1) + ',' + gy(o[1]).toFixed(1)).join(' ') +
       '" style="stroke-width:2.6"/>' + act.map(o =>
@@ -12710,13 +12793,13 @@ function finChart(f, rg) {
   // E칸 설명 글씨는 두지 않는다(회원님 12/11 — 범례·노트는 전처럼)
 
   return '<div class="finwrap">' +
-    '<div class="finhead">' + per + ' 매출 · 영업이익률' +
+    '<div class="finhead">' + per + ' 실적' +
     '<span class="dim">(단위: ' + esc(U.ko) + ')</span>' +
     (notes.length ? '<span class="warn">' + notes.join(' · ') + '</span>' : '') + '</div>' +
-    '<div class="finbox"><svg viewBox="0 0 ' + W + ' ' + H1 + '" class="finsvg"' + qAttr(pts.map(p => p[0]), L, step) + '>' +
-    qBand(BASE1) + band(BASE1, T1) + rAxis + bars + opmSvg + opmAxis + xlab(H1) + axHit(pts.map(p => p[0]), L, step, H1 - B, B) + '</svg></div>' +
-    '<div class="finlegend"><span class="lg rev">매출 (왼쪽)</span>' +
-    '<span class="lg opm">영업이익률 (오른쪽)</span></div>' +
+    '<div class="finbox">' + svgOpen(H1) + qAttr(pts.map(p => p[0]), L, step) + '>' +
+    qBand(BASE1) + band(BASE1, T1) + rAxis + bars + gpmSvg + opmSvg + opmAxis + endSvg + xlab(H1) + axHit(pts.map(p => p[0]), L, step, H1 - B, B) + '</svg></div>' +
+    '<div class="finlegend"><span class="lg rev">매출</span>' + (gpmSvg ? '<span class="lg gpm">GPM</span>' : '') +
+    '<span class="lg opm">OPM</span></div>' +
     yoySvg +
     '<div class="finlegend"><span class="lg yoy">매출 성장률 (YoY)</span>' +
     '<span class="src">' + (f.opmNote ? esc(f.opmNote) + ' · ' : '') + '출처 ' + (SRC_KO[f.src || 'sec'] || '회사 공시') + '</span></div></div>';
@@ -13275,8 +13358,8 @@ function cmpLoadGP() {
   if (GPQ || GPQ_ST) return;
   GPQ_ST = 'loading';
   fetch('./data/gp_q.json?t=' + Math.floor(Date.now() / 36e5)).then(r => r.ok ? r.json() : Promise.reject(r.status))
-    .then(j => { GPQ = Object.assign({}, j.q || {}, D.gpKr || {}); GPQ_ST = ''; cmpDraw(); })    // 한국 GP 는 페이지에 실려 온다(D.gpKr)
-    .catch(() => { if (D.gpKr && Object.keys(D.gpKr).length) { GPQ = Object.assign({}, D.gpKr); GPQ_ST = ''; } else GPQ_ST = 'fail'; cmpDraw(); });
+    .then(j => { GPQ = Object.assign({}, j.q || {}, D.gpKr || {}); GPQ_ST = ''; cmpDraw(); finGpRedraw(); })    // 한국 GP 는 페이지에 실려 온다(D.gpKr)
+    .catch(() => { if (D.gpKr && Object.keys(D.gpKr).length) { GPQ = Object.assign({}, D.gpKr); GPQ_ST = ''; } else GPQ_ST = 'fail'; cmpDraw(); finGpRedraw(); });
 }
 
 /* 선 하나의 분기 값 — Map(분기 번호 → {rev, op, gp, gpr, tot, h, sig}) mil USD. 못 그리면 이유 문자열. */
