@@ -29,23 +29,16 @@ jobs:
                   return r.status, r.geturl(), r.read().decode("utf-8", "replace")
               except urllib.error.HTTPError as e:
                   return e.code, u, e.read().decode("utf-8", "replace")[:300]
-          for sa in ("swx/LONN", "epa/OR", "tyo/7203", "hkg/2269"):
-              for q in ("financials/income-statement/__data.json?p=quarterly", "financials/income-statement/__data.json", "financials/?p=quarterly"):
-                  c, g, t = raw(f"https://stockanalysis.com/quote/{sa}/{q}")
-                  try:
-                      got, cur = S.parse(t)
-                  except Exception as e:
-                      got, cur = {}, repr(e)[:80]
-                  ks = sorted(got)
-                  print("==", sa, q, c, g[-60:], len(t), "점", len(got), cur, ks[:2], ks[-2:])
-                  if not got:
-                      import re
-                      print("   LINKS", sorted(set(re.findall(r'/financials/[a-z\-]+/?', t)))[:20])
-                  else:
-                      print("   LAST", got[ks[-1]], got[ks[0]])
-                  time.sleep(1)
-          for q in ("financials/__data.json?p=quarterly", "financials/income-statement/__data.json?p=quarterly"):
-              c, g, t = raw("https://stockanalysis.com/stocks/tmo/" + q)
-              got, cur = S.parse(t) if c == 200 else ({}, "")
-              print("== US", q, c, len(got), cur, sorted(got)[-1:])
+          for u in ("quote/swx/LONN", "quote/tyo/7203", "stocks/tsm", "quote/hkg/2269", "quote/epa/OR"):
+              c, g, t = raw(f"https://stockanalysis.com/{u}/financials/income-statement/__data.json?p=quarterly")
+              for n in json.loads(t)["nodes"]:
+                  if isinstance(n, dict) and isinstance(n.get("data"), list):
+                      tr = S.unflatten(n["data"])
+                      if not isinstance(tr, dict): continue
+                      def sk(o, d=0):
+                          if isinstance(o, dict): return {k: sk(v, d+1) for k, v in list(o.items())[:40]} if d < 3 else "{..}"
+                          if isinstance(o, list): return [sk(x, d+1) for x in o[:1]] + [len(o)]
+                          return o if not isinstance(o, str) else o[:60]
+                      print("==", u, json.dumps(sk(tr), ensure_ascii=False)[:2500])
+              time.sleep(1)
           PY
