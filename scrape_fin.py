@@ -563,6 +563,19 @@ def series(cik, budget=None):
                       for e, v in cq.items()}
             fill(cq)
 
+    # 앞뒤 분기와 30%p 넘게 동떨어진 GPM 은 버린다 — 하우멧 1Q19 가 −61%(앞뒤 18~19%)로 나왔다.
+    # 분할·재작성으로 누적값 빼기가 어긋난 칸이다. 틀린 값보다 빈칸.
+    if len(gp_q) >= 5:
+        es = sorted(gp_q)
+        m = {e: gp_q[e][0] / rev_q[e][0] for e in es if rev_q[e][0]}
+        bad = set()
+        for i, e in enumerate(es):
+            nb = sorted(m[x] for x in es[max(0, i - 2):i] + es[i + 1:i + 3] if x in m)
+            if e in m and len(nb) >= 2 and abs(m[e] - nb[len(nb) // 2]) > 0.30:
+                bad.add(e)
+        for e in bad:
+            gp_q.pop(e, None)
+
     # 분기가 있으면 분기로, 없으면(20-F 만 내는 외국 기업) 연간으로 낸다.
     # 다만 분기가 어쩌다 두어 개 섞여 있는 회사가 있다 — 그걸 붙잡으면 8년치
     # 연간을 버리고 막대 두 개짜리 그림을 그리게 된다. 분기는 여섯 개는 돼야 쓴다.
