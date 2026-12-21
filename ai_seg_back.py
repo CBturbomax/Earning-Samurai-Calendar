@@ -189,6 +189,7 @@ def ytd_period(title):
     return date(y, mon, calendar.monthrange(y, mon)[1]), L
 
 
+PROMPT_VER = 2                                          # 12/21 본토 보고서 营业收入构成 안내를 더함
 PROMPT = """You are reading a Hong Kong-listed company's results announcement / report (PDF text below, table columns separated by " | ").
 
 Company: {name} ({code}).
@@ -587,6 +588,8 @@ def run(keys, list_only=False):
             except Exception as e:
                 print(f"  {key} 본토 공시 목록 못 받음: {e}")
         b = back.setdefault(key, {"names": [], "reads": {}, "tried": {}})
+        if b.get("pv", 1) < PROMPT_VER:                # 프롬프트를 고치면 못 읽은 공고를 한 번 더 읽힌다
+            b["tried"], b["pv"] = {}, PROMPT_VER
         rec, hnames, per = hand.get(key, ({}, [], {}))
         # '손값' = 손값 파일 + 앞으로 이은 AI 기간. 앞서 이 파일이 만든 옛 기간·이름은 빼고 다시 계산한다(매번 같은 결과)
         fwd = [r for r in (stocks.get(key) or {}).get("periods") or [] if not r.get("back")]
