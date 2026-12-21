@@ -119,7 +119,8 @@ def fetch(sym):
     px = ((res.get("price") or {}).get("regularMarketPrice") or {}).get("raw") \
         or ((res.get("financialData") or {}).get("currentPrice") or {}).get("raw")
     pcur = (res.get("price") or {}).get("currency") or ""
-    return cur, q, y, ({"px": px, "pcur": pcur} if px and pcur else {})
+    mc = ((res.get("price") or {}).get("marketCap") or {}).get("raw")     # 같은 순간의 시총(주가 통화) — 주식 수 = mc ÷ px
+    return cur, q, y, ({"px": px, "pcur": pcur, **({"mc": mc} if mc else {})} if px and pcur else {})
 
 
 def main():

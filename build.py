@@ -7231,7 +7231,9 @@ def ann_yahoo(ann, packed):
         # 0.5~2배 밖이면(주식 수·통화가 어긋난 것) 순이익을 비운다.
         shares = None
         cap_usd = CAP_USD.get(k)
-        if cap_usd and c.get("px") and RATES_NOW.get(c.get("pcur")):
+        if c.get("mc") and c.get("px"):              # 야후 한 응답 안의 시총 ÷ 주가(같은 순간) — 먼저
+            shares = c["mc"] / c["px"]
+        elif cap_usd and c.get("px") and RATES_NOW.get(c.get("pcur")):
             shares = cap_usd * 1e9 * RATES_NOW[c["pcur"]] / c["px"]
             if not (base and a[3] and 0.5 <= base * shares / a[3] <= 2):
                 shares = None
