@@ -202,3 +202,7 @@ EPS 만 있다. **없는 값을 다른 항목으로 대신 채우지 말 것** �
   ② 원가 태그를 하나만 골랐고 GrossProfit 이 절반만 있으면 멈췄다. 이제 빈 분기마다 GrossProfit → CostOfRevenue → CostOfGoodsAndServicesSold →
   CostOfGoodsAndServiceExcludingDepreciationDepletionAndAmortization(우버·도어대시·린데·하우멧) → CostOfGoodsSold(+CostOfServices, 2018년 전) 순으로 채운다.
   앞뒤 분기와 30%p 넘게 다른 칸은 버린다(하우멧 1Q19 −61%). 디즈니·UPS·버라이즌·철도·전력·호텔은 원가 줄을 안 내서 빈칸이 맞다.
+- (회원님 12/21) **GPM 진척은 태생적으로 GPM 이 없는 회사를 빼고 센다** — 은행·보험·증권·자산운용·리츠·부동산·전력·가스·수도·철도·
+  트럭·항공화물·해운·호텔·크루즈·병원·건강보험·방송·케이블·극장·놀이시설(caps.json industries). 이들은 차트에 GPM 범례도 안 뜬다(GP0 2개 미만).
+  남은 빈칸: 매출 전 바이오, 회사 고유 태그로 원가를 다는 곳(워크데이·케이던스·캐리어 — stockanalysis GP 가 다시 받히면 build 가 채운다).
+- (12/21) IFRS 외국 회사는 ifrs-full GrossProfit·CostOfSales(알콘·노마드푸드).
