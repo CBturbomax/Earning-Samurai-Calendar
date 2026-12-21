@@ -2408,39 +2408,39 @@
    "key": "hk:00300",
    "at": "2026-12-21",
    "ok": false,
-   "why": "공고에 그 기간 없음: The supplied announcement text does not include the six-mont",
-   "n": 1
+   "why": "공고에 그 기간 없음: The supplied announcement text contains no six-month revenue",
+   "n": 2
   },
   "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033001928.pdf": {
    "key": "hk:00300",
    "at": "2026-12-21",
    "ok": false,
    "why": "전년 같은 기간 손값 없음 (2024-12-31)",
-   "n": 1
+   "n": 2
   },
   "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082802074.pdf": {
    "key": "hk:00300",
    "at": "2026-12-21",
    "ok": false,
    "why": "전년 같은 기간 손값 없음 (2025-06-30)",
-   "n": 1
+   "n": 2
   },
   "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0816/2026081600107.pdf": {
    "key": "hk:02899",
    "at": "2026-12-21",
    "ok": false,
    "why": "전년 합 안 맞음 (우리 167,710.9 · AI 1,996.0)",
-   "n": 1
+   "n": 2
   },
   "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0823/2026082300141.pdf": {
    "key": "hk:02899",
    "at": "2026-12-21",
    "ok": false,
    "why": "전년 합 안 맞음 (우리 167,710.9 · AI 0.0)",
-   "n": 1
+   "n": 2
   }
  },
- "ts": "2026-12-21T04:53",
+ "ts": "2026-12-21T05:03",
  "back": {
   "hk:02359": {
    "names": [
@@ -3090,11 +3090,11 @@
     }
    },
    "tried": {
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0429/2021042902921.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/1029/2020102901191.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0429/2020042901448.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/1030/ltn20191030241.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0430/ltn20190430045.pdf": 1
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0429/2021042902921.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/1029/2020102901191.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0429/2020042901448.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/1030/ltn20191030241.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0430/ltn20190430045.pdf": 2
    },
    "cad": 3,
    "ccy": "CNY",
@@ -3376,10 +3376,10 @@
     }
    },
    "tried": {
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0318/ltn201903181229.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0820/ltn20180820746.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0319/ltn20180319327.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1107/2023110700057.pdf": 1
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0318/ltn201903181229.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0820/ltn20180820746.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0319/ltn20180319327.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1107/2023110700057.pdf": 2
    },
    "cad": 6,
    "ccy": "CNY",
@@ -5022,9 +5022,9 @@
     }
    },
    "tried": {
-    "http://static.cninfo.com.cn/finalpage/2020-08-31/1208345623.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2019-08-13/1206516306.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2018-08-30/1205358045.PDF": 1
+    "http://static.cninfo.com.cn/finalpage/2020-08-31/1208345623.PDF": 2,
+    "http://static.cninfo.com.cn/finalpage/2019-08-13/1206516306.PDF": 2,
+    "http://static.cninfo.com.cn/finalpage/2018-08-30/1205358045.PDF": 2
    },
    "cad": 6,
    "ccy": "CNY",
@@ -5340,10 +5340,10 @@
     }
    },
    "tried": {
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0422/2025042200973.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0420/2023042000831.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0319/2020031900497.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0321/ltn20190321137.pdf": 1
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0422/2025042200973.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0420/2023042000831.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0319/2020031900497.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0321/ltn20190321137.pdf": 2
    },
    "cad": 3,
    "ccy": "CNY",
@@ -5585,12 +5585,12 @@
     }
    },
    "tried": {
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0726/2026072600011.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0310/2026031000039.pdf": 1,
-    "http://static.cninfo.com.cn/finalpage/2022-08-24/1214372189.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2021-08-26/1210861690.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2020-08-27/1208263650.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2019-08-24/1206570876.PDF": 1
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0726/2026072600011.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0310/2026031000039.pdf": 2,
+    "http://static.cninfo.com.cn/finalpage/2022-08-24/1214372189.PDF": 2,
+    "http://static.cninfo.com.cn/finalpage/2021-08-26/1210861690.PDF": 2,
+    "http://static.cninfo.com.cn/finalpage/2020-08-27/1208263650.PDF": 2,
+    "http://static.cninfo.com.cn/finalpage/2019-08-24/1206570876.PDF": 2
    },
    "cad": 6,
    "ccy": "CNY",
@@ -5932,16 +5932,16 @@
     }
    },
    "tried": {
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103000586.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042800570.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1030/2025103000439.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0429/2025042900709.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1028/2024102800275.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0425/2024042500468.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1024/2023102400325.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0427/2023042700819.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/1027/2022102700309.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0428/2022042800906.pdf": 1
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103000586.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042800570.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1030/2025103000439.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0429/2025042900709.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1028/2024102800275.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0425/2024042500468.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1024/2023102400325.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0427/2023042700819.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/1027/2022102700309.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0428/2022042800906.pdf": 2
    },
    "cad": 3,
    "ccy": "CNY",
@@ -6389,7 +6389,7 @@
     }
    },
    "tried": {
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082802610.pdf": 1
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082802610.pdf": 2
    },
    "cad": 6,
    "ccy": "CNY",
@@ -6507,9 +6507,20 @@
     }
    },
    "tried": {
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0829/2025082902374.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0923/2024092300492.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0909/2024090900005.pdf": 1
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0829/2025082902374.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0923/2024092300492.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0909/2024090900005.pdf": 1,
+    "http://static.cninfo.com.cn/finalpage/2024-03-28/1219429374.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2023-08-31/1217718574.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2023-04-29/1216695045.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2022-08-31/1214472467.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2022-04-30/1213264815.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2021-08-31/1210925570.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2021-04-30/1209870336.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2020-08-31/1208324538.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2020-04-30/1207684829.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2019-04-20/1206062041.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2018-03-31/1204557296.PDF": 1
    },
    "cad": 6,
    "ccy": "CNY",
@@ -7008,7 +7019,7 @@
     }
    },
    "tried": {
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0720/ltn20180720772.pdf": 1
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0720/ltn20180720772.pdf": 2
    },
    "cad": 6,
    "ccy": "USD",
@@ -7202,14 +7213,14 @@
     }
    },
    "tried": {
-    "http://static.cninfo.com.cn/finalpage/2025-08-27/1224585964.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2024-08-26/1220965278.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2023-08-28/1217655323.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2022-08-26/1214407833.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2021-08-26/1210860106.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2020-08-27/1208263174.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2019-08-24/1206570105.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2018-08-08/1205265684.PDF": 1
+    "http://static.cninfo.com.cn/finalpage/2025-08-27/1224585964.PDF": 2,
+    "http://static.cninfo.com.cn/finalpage/2024-08-26/1220965278.PDF": 2,
+    "http://static.cninfo.com.cn/finalpage/2023-08-28/1217655323.PDF": 2,
+    "http://static.cninfo.com.cn/finalpage/2022-08-26/1214407833.PDF": 2,
+    "http://static.cninfo.com.cn/finalpage/2021-08-26/1210860106.PDF": 2,
+    "http://static.cninfo.com.cn/finalpage/2020-08-27/1208263174.PDF": 2,
+    "http://static.cninfo.com.cn/finalpage/2019-08-24/1206570105.PDF": 2,
+    "http://static.cninfo.com.cn/finalpage/2018-08-08/1205265684.PDF": 2
    },
    "cad": 6,
    "ccy": "CNY",
@@ -7400,11 +7411,11 @@
     }
    },
    "tried": {
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032702644.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0324/2025032401228.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0326/2024032602559.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0328/2023032802287.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0329/2022032902620.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032702644.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0324/2025032401228.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0326/2024032602559.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0328/2023032802287.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0329/2022032902620.pdf": 2,
     "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0329/2021032902792.pdf": 1,
     "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0331/2020033102794.pdf": 1,
     "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0327/ltn201903271884.pdf": 1,

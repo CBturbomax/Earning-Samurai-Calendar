@@ -136,6 +136,11 @@ def parse_forecast(txt):
             return num(arr[i]) if i < len(arr) else None
         row = {"end": d, "rev": col("revenue"), "opi": col("operatingIncome"),
                "ni": col("netIncome"), "eps": col("eps")}
+        # 12/14 무렵 stockanalysis 가 연간 표의 eps 를 adjustedEps(조정 EPS)로 바꿨다 — 그 뒤 받은 종목은
+        # EPS 가 통째로 비어 스크리닝사무라이 PER 이 사라졌다(미국 0곳). eps 가 없으면 조정 EPS 를 쓰고
+        # 'ea' 로 표시한다(추정치는 원래 조정 기준 컨센서스라 같고, 지난 해 실적은 GAAP 와 조금 다를 수 있다).
+        if row["eps"] is None and col("adjustedEps") is not None:
+            row["eps"], row["ea"] = col("adjustedEps"), 1
         if all(row[k] is None for k in ("rev", "opi", "ni", "eps")):
             continue                         # [PRO] 로 가려진 해
         row["est"] = 0 if (last and d <= last) else 1
@@ -412,6 +417,9 @@ def queue(old, cand):
         ts = (rec or {}).get("ts", "")
         if not rec or rec.get("v") != FCST_VER:
             pri = 0
+        elif not rec.get("e2") and not rec.get("none") and ts[:10] < today and not any(
+                y.get("eps") is not None for y in rec.get("years") or []):
+            pri = 1                                  # 조정 EPS 를 못 읽던 때 받아 EPS 가 빈 기록 — 큰 회사부터 다시
         elif gap <= NEAR_DAYS and ts[:10] < today:
             pri = 1
         elif ts[:10] < stale:
@@ -439,6 +447,7 @@ def fetch_one(k, old, names):
     if not (f and f["years"]):
         return dict(o, ts=rec["ts"]) if o.get("years") else dict(rec, none=1)
     rec.update(f)
+    rec["e2"] = 1                                    # adjustedEps 까지 읽는 파서로 받은 기록
     s = get(u.replace("/forecast/", "/statistics/"))
     time.sleep(PAUSE)
     if s:
