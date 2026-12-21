@@ -189,6 +189,7 @@ def ytd_period(title):
     return date(y, mon, calendar.monthrange(y, mon)[1]), L
 
 
+PROMPT_VER = 2                                          # 12/21 본토 보고서 营业收入构成 안내를 더함
 PROMPT = """You are reading a Hong Kong-listed company's results announcement / report (PDF text below, table columns separated by " | ").
 
 Company: {name} ({code}).
@@ -202,6 +203,9 @@ For a segment matching none of these, make a short Korean name (Korean only), e.
 Take numbers from the TABLE (exact figures), never rounded figures in the narrative. Convert to MILLIONS of the reporting
 currency. Never estimate or compute anything that is not printed. Rows must be the parts that add up to total revenue
 (no "of which" sub-lines, no inter-segment eliminations unless they are a printed line of the same table).
+Mainland China (A-share) reports (12/21): use the "营业收入构成" table (分行业 / 分产品 / 分地区 rows with 合计 = total revenue);
+if 分行业 has only one line, use 分产品 (by product, e.g. 动力电池系统 / 储能电池系统 / 电池材料及回收 / 其他). Never use the
+"占公司营业收入10%以上" table alone, because it omits the small lines and does not add up to total revenue.
 If the table prints only the CURRENT period (no comparative column — common in mainland China reports' "主营业务" tables),
 give the current values and set every "prior" to null. If the document has no segment / business-line revenue table for
 exactly that {L}-month cumulative period, answer {{"none": "why"}}.
@@ -584,6 +588,8 @@ def run(keys, list_only=False):
             except Exception as e:
                 print(f"  {key} 본토 공시 목록 못 받음: {e}")
         b = back.setdefault(key, {"names": [], "reads": {}, "tried": {}})
+        if b.get("pv", 1) < PROMPT_VER:                # 프롬프트를 고치면 못 읽은 공고를 한 번 더 읽힌다
+            b["tried"], b["pv"] = {}, PROMPT_VER
         rec, hnames, per = hand.get(key, ({}, [], {}))
         # '손값' = 손값 파일 + 앞으로 이은 AI 기간. 앞서 이 파일이 만든 옛 기간·이름은 빼고 다시 계산한다(매번 같은 결과)
         fwd = [r for r in (stocks.get(key) or {}).get("periods") or [] if not r.get("back")]
