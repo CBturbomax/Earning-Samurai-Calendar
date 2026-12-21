@@ -2936,6 +2936,48 @@ except (OSError, ValueError):
     _SEG_HAND_AI = {}
 
 
+def _seg_ai_join_renamed(stocks):
+    """AI 가 공고마다 이름을 조금 달리 지어 같은 사업부가 두 줄로 갈린 것을 한 줄로(12/21 점검 — 타이거메드 '임상시험 관련 서비스 및
+    실험실 서비스'(~2H19) ↔ '임상 관련 및 실험실 서비스'(1H20~)).
+    잇는 조건(셋 다): 두 이름이 같은 기간에 함께 나온 적이 없고 · 하나가 끝난 바로 다음 기간에 다른 하나가 시작하고 ·
+    이름 글자 둘씩 묶음이 절반 넘게 겹치고 · 이어지는 자리 값이 0.7~1.43배. 옛 이름을 새 이름으로 바꾼다."""
+    def bg(n):
+        t = re.sub(r"[\s·()（）/]", "", n)
+        return {t[i:i + 2] for i in range(len(t) - 1)} or {t}
+    n_join = 0
+    for k, st in stocks.items():
+        ps = sorted(st.get("periods") or [], key=lambda r: (r.get("months") or 0, r.get("end") or ""))
+        for cad in {r.get("months") for r in ps}:
+            seq = [r for r in ps if r.get("months") == cad]
+            names = list(dict.fromkeys(n for r in seq for n in (r.get("v") or {})))
+            idx = {n: [i for i, r in enumerate(seq) if (r.get("v") or {}).get(n) is not None] for n in names}
+            for a in names:
+                for b in names:
+                    ia, ib = idx.get(a), idx.get(b)
+                    if a == b or not ia or not ib or set(ia) & set(ib) or ia[-1] + 1 != ib[0]:
+                        continue
+                    # 그 자리에서 다른 줄도 같이 끝나면 사업부 기준이 통째로 바뀐 것(아심켐 2H23 상업화·임상 → 1H24 소분자 CDMO) — 화면의 기준 바뀜 처리에 맡긴다
+                    if any(n != a and idx.get(n) and idx[n][-1] == ia[-1] and ia[-1] + 1 < len(seq) for n in names):
+                        continue
+                    x, y = bg(a), bg(b)
+                    if len(x & y) / min(len(x), len(y)) < 0.5:
+                        continue
+                    va, vb = seq[ia[-1]]["v"][a], seq[ib[0]]["v"][b]
+                    if not (va and vb and va > 0 and 0.7 <= vb / va <= 1.43):
+                        continue
+                    for i in ia:
+                        seq[i]["v"][b] = seq[i]["v"].pop(a)
+                    idx[b], idx[a] = sorted(ia + ib), []
+                    if a in (st.get("names") or []):
+                        st["names"] = [n for n in st["names"] if n != a]
+                    n_join += 1
+    if n_join:
+        print(f"  AI 사업부: 이름만 바뀐 같은 줄을 이음 {n_join}곳")
+
+
+_seg_ai_join_renamed(_SEG_HAND_AI)
+
+
 def eu_seg_hand(sub="eu_seg", prefix="eu:"):
     """data/eu_seg/<코드>.json → {eu:코드: {seg:{names,pts}, geo:{names,pts}}} — 한국 segments_kr.json 과 같은 모양.
     값은 백만 단위로 적혀 있어 1e6 을 곱한다. 분기(months 3)로 그리고, 분기가 없는 축만 반기(1H·2H)로 — 둘을 섞지 않는다."""
