@@ -1092,8 +1092,21 @@ def hk_long_fin(out):
         if cum and not any(mon(k) in (3, 9) for k in cum):
             continue
         yr = lambda d, y: [k for k in d if k.split("/")[1][:4] == y]
+        # 한 해 안에서 분기 매출이 2.5배 넘게 튀면(2억 위안 넘는 칸) 그 해는 안 쓴다 — 본토 쪽 누계가 기간마다 다른 기준일 때
+        # (윌세미 2018: 9개월 누계만 옴니비전 합병 뒤 기준 → 3Q18 이 2Q18 의 4.5배. CATL 2017 상장 전 숫자도 1Q 15억 → 2Q 48억).
+        def jumpy(y):
+            c = {mon(k): ra["cum"][k].get("营业额") for k in yr(ra["cum"], y)}
+            q = [c.get(3)] + [(c[m] - c[m - 3]) if c.get(m) is not None and c.get(m - 3) is not None else None for m in (6, 9, 12)]
+            for a_, b_ in zip(q, q[1:]):
+                if a_ and b_ and max(a_, b_) >= 2e8 and (a_ <= 0 or b_ <= 0 or not 0.4 <= b_ / a_ <= 2.5):
+                    return True
+            return False
         add = {}
-        for y in sorted({k.split("/")[1][:4] for k in ra["cum"]}):
+        ys_a = sorted({k.split("/")[1][:4] for k in ra["cum"]})
+        cut = max((y for y in ys_a if jumpy(y)), default="")    # 튄 해와 그 앞 해들은 기준이 다를 수 있어 통째로 안 쓴다
+        for y in ys_a:
+            if y <= cut:
+                continue
             # 홍콩 F10 이 그 해를 빠짐없이(누계 넷, 반기 회사면 둘) 가졌으면 그대로. 모자라면 그 해를 통째로 본토 값으로.
             if len(yr(cum, y)) >= len(yr(ra["cum"], y)):
                 continue
