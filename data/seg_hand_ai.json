@@ -5558,7 +5558,7 @@
    "n": 2
   }
  },
- "ts": "2026-12-21T07:27",
+ "ts": "2026-12-21T07:41",
  "back": {
   "hk:02359": {
    "names": [
@@ -17735,23 +17735,39 @@
      "tp": null,
      "ccy": "CNY",
      "url": "http://static.cninfo.com.cn/finalpage/2018-04-28/1204823070.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2020-04-23/1207554992.PDF": {
+     "end": "2019-12-31",
+     "L": 12,
+     "cur": {
+      "여행 소매": 46967.19068275,
+      "여행 서비스": 599.14630304
+     },
+     "pri": {
+      "여행 소매": null,
+      "여행 서비스": null
+     },
+     "tc": 47566.33698579,
+     "tp": null,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2020-04-23/1207554992.PDF"
     }
    },
    "tried": {
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0714/2026071401094.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032000900.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0116/2025011600237.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0712/2024071200305.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0108/2024010800460.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0707/2023070700829.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0203/2023020301330.pdf": 1,
-    "http://static.cninfo.com.cn/finalpage/2022-08-31/1214471956.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2022-04-23/1213052580.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2021-08-28/1210895040.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2021-04-22/1209757599.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2020-08-29/1208321052.PDF": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0714/2026071401094.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032000900.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0116/2025011600237.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0712/2024071200305.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0108/2024010800460.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0707/2023070700829.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0203/2023020301330.pdf": 2,
+    "http://static.cninfo.com.cn/finalpage/2022-08-31/1214471956.PDF": 2,
+    "http://static.cninfo.com.cn/finalpage/2022-04-23/1213052580.PDF": 2,
+    "http://static.cninfo.com.cn/finalpage/2021-08-28/1210895040.PDF": 2,
+    "http://static.cninfo.com.cn/finalpage/2021-04-22/1209757599.PDF": 2,
+    "http://static.cninfo.com.cn/finalpage/2020-08-29/1208321052.PDF": 2,
     "http://static.cninfo.com.cn/finalpage/2020-04-23/1207554992.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2019-08-31/1206866898.PDF": 1
+    "http://static.cninfo.com.cn/finalpage/2019-08-31/1206866898.PDF": 2
    },
    "pv": 2,
    "cad": 6,
@@ -17814,11 +17830,11 @@
     }
    },
    "tried": {
-    "http://static.cninfo.com.cn/finalpage/2025-08-28/1224592196.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2025-04-24/1223242323.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2024-08-27/1220983680.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2024-04-25/1219794475.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2023-08-31/1217714474.PDF": 1
+    "http://static.cninfo.com.cn/finalpage/2025-08-28/1224592196.PDF": 2,
+    "http://static.cninfo.com.cn/finalpage/2025-04-24/1223242323.PDF": 2,
+    "http://static.cninfo.com.cn/finalpage/2024-08-27/1220983680.PDF": 2,
+    "http://static.cninfo.com.cn/finalpage/2024-04-25/1219794475.PDF": 2,
+    "http://static.cninfo.com.cn/finalpage/2023-08-31/1217714474.PDF": 2
    },
    "pv": 2,
    "cad": 6,
@@ -18179,13 +18195,133 @@
      "tp": null,
      "ccy": "CNY",
      "url": "http://static.cninfo.com.cn/finalpage/2025-04-16/1223104428.pdf"
+    },
+    "http://static.cninfo.com.cn/finalpage/2024-04-27/1219880364.PDF": {
+     "end": "2023-12-31",
+     "L": 12,
+     "cur": {
+      "반도체 설계 및 판매": 17940.3236117,
+      "반도체 설계 기술 서비스": 56.0569584,
+      "반도체 대리 판매": 2970.08426864
+     },
+     "pri": {
+      "반도체 설계 및 판매": null,
+      "반도체 설계 기술 서비스": null,
+      "반도체 대리 판매": null
+     },
+     "tc": 20966.46483874,
+     "tp": null,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2024-04-27/1219880364.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2023-04-08/1216355943.PDF": {
+     "end": "2022-12-31",
+     "L": 12,
+     "cur": {
+      "반도체 설계 및 판매": 16407.48523087,
+      "반도체 대리 판매": 3564.80961231
+     },
+     "pri": {
+      "반도체 설계 및 판매": null,
+      "반도체 대리 판매": null
+     },
+     "tc": 19972.29484318,
+     "tp": null,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2023-04-08/1216355943.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2022-04-19/1212960545.PDF": {
+     "end": "2021-12-31",
+     "L": 12,
+     "cur": {
+      "반도체 설계 및 판매": 20379.51784153,
+      "반도체 대리 판매": 3660.12213119
+     },
+     "pri": {
+      "반도체 설계 및 판매": null,
+      "반도체 대리 판매": null
+     },
+     "tc": 24039.63997272,
+     "tp": null,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2022-04-19/1212960545.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2021-04-16/1209699974.PDF": {
+     "end": "2020-12-31",
+     "L": 12,
+     "cur": {
+      "반도체 설계 및 판매": 17267.47090252,
+      "반도체 대리 판매": 2485.18853369
+     },
+     "pri": {
+      "반도체 설계 및 판매": null,
+      "반도체 대리 판매": null
+     },
+     "tc": 19752.65943621,
+     "tp": null,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2021-04-16/1209699974.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2020-04-10/1207475051.PDF": {
+     "end": "2019-12-31",
+     "L": 12,
+     "cur": {
+      "반도체 설계 및 판매": 11358.89935486,
+      "반도체 대리 판매": 2234.95714477
+     },
+     "pri": {
+      "반도체 설계 및 판매": null,
+      "반도체 대리 판매": null
+     },
+     "tc": 13593.85649963,
+     "tp": null,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2020-04-10/1207475051.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2019-03-28/1205947662.PDF": {
+     "end": "2018-12-31",
+     "L": 12,
+     "cur": {
+      "반도체 설계 및 판매": 830.90143633,
+      "반도체 대리 판매": 3127.72636377
+     },
+     "pri": {
+      "반도체 설계 및 판매": null,
+      "반도체 대리 판매": null
+     },
+     "tc": 3958.6278001,
+     "tp": null,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2019-03-28/1205947662.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2018-04-10/1204597274.PDF": {
+     "end": "2017-12-31",
+     "L": 12,
+     "cur": {
+      "반도체 설계 및 판매": 721.33187114,
+      "반도체 대리 판매": 1674.9791944
+     },
+     "pri": {
+      "반도체 설계 및 판매": null,
+      "반도체 대리 판매": null
+     },
+     "tc": 2396.31106554,
+     "tp": null,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2018-04-10/1204597274.PDF"
     }
    },
    "tried": {
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0824/2026082401267.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003076.pdf": 1,
-    "http://static.cninfo.com.cn/finalpage/2025-08-30/1224628800.pdf": 1,
-    "http://static.cninfo.com.cn/finalpage/2024-08-20/1220909303.PDF": 1
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0824/2026082401267.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003076.pdf": 2,
+    "http://static.cninfo.com.cn/finalpage/2025-08-30/1224628800.pdf": 2,
+    "http://static.cninfo.com.cn/finalpage/2024-08-20/1220909303.PDF": 2,
+    "http://static.cninfo.com.cn/finalpage/2023-08-15/1217530811.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2022-08-12/1214275941.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2021-08-27/1210875511.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2020-08-21/1208213610.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2019-08-30/1206732311.PDF": 1,
+    "http://static.cninfo.com.cn/finalpage/2018-07-31/1205239390.PDF": 1
    },
    "pv": 2,
    "cad": 6,
