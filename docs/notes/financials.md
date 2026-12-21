@@ -198,3 +198,7 @@ EPS 만 있다. **없는 값을 다른 항목으로 대신 채우지 말 것** �
 - (12/21) 실적 차트 GPM 은 종목 데이터의 `gpm`(첫 분기 + 한 글자 = 0.5%p, '.' 빈칸)으로 싣는다 — gp_q.json(비교 탭)과 따로.
   홍콩은 동방재부 누계 毛利로 1Q18부터(매출이 맞는 회사만), 일본은 옛 결산단신 첨부 손익계산서(`read_gp`, 서버 `jphistgp`)로,
   미국은 SEC GrossProfit(없으면 매출−원가). 첫날 1Q18부터 있는 곳: 홍콩 330 · 일본 6(서버 다시 읽는 중) · 미국 39.
+- (12/21 v12) 미국이 3,116곳 중 712곳만 GPM 이 있었다. 까닭 둘: ① v11 로 다시 받은 회사가 225곳뿐(numbers.yml 한 번에 80곳) → backfill_us.yml 로 한꺼번에.
+  ② 원가 태그를 하나만 골랐고 GrossProfit 이 절반만 있으면 멈췄다. 이제 빈 분기마다 GrossProfit → CostOfRevenue → CostOfGoodsAndServicesSold →
+  CostOfGoodsAndServiceExcludingDepreciationDepletionAndAmortization(우버·도어대시·린데·하우멧) → CostOfGoodsSold(+CostOfServices, 2018년 전) 순으로 채운다.
+  앞뒤 분기와 30%p 넘게 다른 칸은 버린다(하우멧 1Q19 −61%). 디즈니·UPS·버라이즌·철도·전력·호텔은 원가 줄을 안 내서 빈칸이 맞다.
