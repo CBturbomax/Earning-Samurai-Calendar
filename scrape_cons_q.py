@@ -119,7 +119,8 @@ def fetch(sym):
     px = ((res.get("price") or {}).get("regularMarketPrice") or {}).get("raw") \
         or ((res.get("financialData") or {}).get("currentPrice") or {}).get("raw")
     pcur = (res.get("price") or {}).get("currency") or ""
-    return cur, q, y, ({"px": px, "pcur": pcur} if px and pcur else {})
+    mc = ((res.get("price") or {}).get("marketCap") or {}).get("raw")     # 같은 순간의 시총(주가 통화) — 주식 수 = mc ÷ px
+    return cur, q, y, ({"px": px, "pcur": pcur, **({"mc": mc} if mc else {})} if px and pcur else {})
 
 
 def main():
@@ -147,7 +148,7 @@ def main():
     now = datetime.now(timezone.utc)
     # 오래 안 받은 것부터 — 한 번에 다 못 돌면 다음 실행이 이어 받는다.
     # 연간 추정(y)·주가(px)를 아직 안 받은 종목이 먼저(12/21 더 받기 시작) — 그 안에선 시총 큰 순.
-    keys.sort(key=lambda k: (1, 0, (old.get(k) or {}).get("ts", "")) if "pcur" in (old.get(k) or {}) else (0, -(caps[k] or 0), ""))
+    keys.sort(key=lambda k: (1, 0, (old.get(k) or {}).get("ts", "")) if "mc" in (old.get(k) or {}) else (0, -(caps[k] or 0), ""))
     print(f"대상 {len(keys):,}종목(시총 {MIN_CAP:g}십억 달러 이상) · {SECS}초", flush=True)
     boot()
     t0, asked, got, none, err = time.time(), 0, 0, 0, 0
