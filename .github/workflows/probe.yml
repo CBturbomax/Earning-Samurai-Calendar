@@ -17,38 +17,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: 🔎 미국 GPM 빈 회사들이 쓰는 원가·매출총이익 태그(12/21)
+      - name: 🔎 scrape_fin v12 GP 채우기 시험(12/21)
         continue-on-error: true
         run: |
           python3 - > /tmp/probe.txt 2>&1 <<'PY'
-          import json, os, re, time, urllib.request
+          import json, os, time, urllib.request, scrape_fin as sf
           UA = {"User-Agent": os.environ["SEC_UA"]}
-          def get(u):
-              time.sleep(0.15)
-              return json.loads(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read())
-          tick = {v["ticker"]: v["cik_str"] for v in get("https://www.sec.gov/files/company_tickers.json").values()}
-          syms = "HD LOW VLO LIN DIS UBER HWM CEG DASH MAR UPS REGN HLT WBD VZ TMUS UNP CSX CMCSA CDNS HCA NOC NSC DLR SPG AEP D NEE COST WMT TGT MCD SBUX KO PEP PG JNJ PFE MRK ABBV AMGN GILD CAT DE HON GE RTX LMT BA F GM XOM CVX COP".split()
-          pat = re.compile(r"Cost|GrossProfit|Revenue", re.I)
-          for s in syms:
-              cik = tick.get(s.replace(".", "-"))
-              if not cik:
-                  print(s, "no cik"); continue
-              try:
-                  f = get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json")["facts"].get("us-gaap", {})
-              except Exception as e:
-                  print(s, "fail", e); continue
-              rows = []
-              for name, node in f.items():
-                  if not pat.search(name):
-                      continue
-                  usd = node.get("units", {}).get("USD") or []
-                  q = [x for x in usd if x.get("fp") in ("Q1", "Q2", "Q3") and x.get("form") == "10-Q" and x.get("frame", "").startswith("CY") and "Q" in x.get("frame", "")]
-                  if len(q) < 4:
-                      continue
-                  yrs = sorted({x["frame"][2:6] for x in q})
-                  rows.append((len(q), name, yrs[0] + "-" + yrs[-1]))
-              rows.sort(reverse=True)
-              print(s, " | ".join(f"{n}:{c}({y})" for c, n, y in rows[:14]))
+          tick = {v["ticker"]: v["cik_str"] for v in json.loads(urllib.request.urlopen(urllib.request.Request("https://www.sec.gov/files/company_tickers.json", headers=UA), timeout=60).read()).values()}
+          for s in "HD UBER DASH LIN HWM PG PFE TMUS NOC GE AAPL KO WMT COST VLO DIS UPS".split():
+              r = sf.series(tick[s])
+              pts = [p for p in (r or {}).get("points", []) if p["end"] >= "2017-10-01"]
+              g = [p for p in pts if p.get("gp") is not None]
+              f = lambda p: f"{p['label']}:{round(100 * p['gp'] / p['rev'])}"
+              print(s, f"{len(g)}/{len(pts)}", " ".join(f(p) for p in g[:3]), "...", " ".join(f(p) for p in g[-3:]))
           PY
       - name: 결과를 probe-out 가지에
         if: always()
