@@ -11578,11 +11578,7 @@ function segChart(sg, cur) {
         const oneWay = A.length && A.join() === B.join() && (rs.every(x => x >= 0.7) || rs.every(x => x <= 1.43));
         const season = !big.some(j => { const b = pts[i][j + 1], y = i >= 4 ? pts[i - 4][j + 1] : null;
                                        return jump(pts[i - 1][j + 1], b) && (y == null || !(y > 0) || jump(y, b)); });
-        // 한 기간만 튄 것(일회성 계약금 — 엑스탈파이 1H25 신약 발굴 435, 앞뒤 43·103, 회원님 12/21 "같은 매출인데 왜 구분")은
-        // 기준 바뀜이 아니다: 부문 이름이 앞뒤로 같고, 튄 부문마다 두 기간 전과 견주면 4배 안쪽이면 자르지 않는다.
-        const spike = i >= 2 && A.length && A.join() === B.join() &&
-          big.every(j => !jump(pts[i - 1][j + 1], pts[i][j + 1]) || (pts[i - 2][j + 1] > 0 && !jump(pts[i - 2][j + 1], pts[i][j + 1])));
-        if (!oneWay && !season && !spike && pts.length - i >= 2) cut = i;
+        if (!oneWay && !season && pts.length - i >= 2) cut = i;
         break;                                        // 가장 최근 자리만 본다 — 가짜면 안 자를 뿐 더 앞을 찾지 않는다(찾으면 옛 분기를 더 잃었다, 시험 116종목)
       }
     }
@@ -12462,7 +12458,9 @@ function finChart(f, rg) {
     // 그 밖의 점은 가장자리(점선)에 붙인다. 숫자는 실제 값을 적는다.
     const OPM_LO = -0.10, OPM_HI = 1.0;
     const all = opm.map(o => o[1]);
-    const mn = Math.max(OPM_LO, Math.min(...all)), mx = Math.min(OPM_HI, Math.max(...all));
+    const mn = Math.max(OPM_LO, Math.min(...all));
+    // 모든 분기가 -10% 밑(적자 바이오 — 프로티나 12/21)이면 mx 가 mn 보다 작아져 축이 뒤집혔다 — 둘을 같게 둔다
+    const mx = Math.max(mn, Math.min(OPM_HI, Math.max(...all)));
     const span = (mx - mn) || 0.04;
     // 이익률 선은 아래쪽 절반쯤을 지나게 — 막대 꼭대기의 매출 숫자와 부딪히지 않게(회원님 10/31 가독성)
     // -10% 밑 점은 YoY 처럼 아래 띠(25%)에 눌러 담는다(-100% 까지) — 한 줄로 납작해지지 않고 오르내림은 보이게.
@@ -12483,7 +12481,8 @@ function finChart(f, rg) {
   const opmTy = {};
   if (oy) opm.forEach(o => {
     const y = oy(o[1]), a = o[0] % 2 ? [y + 21, y - 10] : [y - 10, y + 21];
-    opmTy[o[0]] = a[0];
+    // 바닥(분기 이름 줄)에 붙은 점은 숫자를 아래로 내리면 분기 이름과 겹친다 — 위로 엇갈려 올린다(프로티나 12/21)
+    opmTy[o[0]] = a[0] > BASE1 - 4 ? (o[0] % 2 ? y - 30 : y - 10) : a[0];
   });
 
   let bars = '';
@@ -12531,7 +12530,7 @@ function finChart(f, rg) {
         '<circle cx="' + cx(iE).toFixed(1) + '" cy="' + oy(oE[1]).toFixed(1) + '" r="4.2" style="fill:#FFCB05;stroke:#0f1419;stroke-width:1.2"/>' +
         '<text class="vn" x="' + cx(iE).toFixed(1) + '" y="' + opmTy[iE].toFixed(1) +
         '" text-anchor="middle" style="font-size:16px;font-weight:800;fill:#FFCB05;paint-order:stroke;stroke:#0f1419;stroke-width:3px">' + pcN(oE[1]) + '</text>');
-    const tk = [oy.mn, oy.mx];
+    const tk = oy.mx > oy.mn ? [oy.mn, oy.mx] : [oy.mn];   // 둘이 같으면 눈금 하나만(겹쳐 찍히던 것)
     if (oy.mn < 0 && oy.mx > 0 && Math.abs(oy(0) - oy(oy.mn)) > 18 && Math.abs(oy(0) - oy(oy.mx)) > 18) tk.splice(1, 0, 0);
     if (oy.low != null && Math.abs(oy(oy.low) - oy(oy.mn)) > 18) tk.unshift(oy.low);   // 눈금끼리 겹치면 뺀다
     opmSvg = oy.cut.map(v => '<line x1="' + L + '" y1="' + oy(v).toFixed(1) + '" x2="' + (W - R) + '" y2="' + oy(v).toFixed(1) +
