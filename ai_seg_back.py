@@ -202,6 +202,9 @@ For a segment matching none of these, make a short Korean name (Korean only), e.
 Take numbers from the TABLE (exact figures), never rounded figures in the narrative. Convert to MILLIONS of the reporting
 currency. Never estimate or compute anything that is not printed. Rows must be the parts that add up to total revenue
 (no "of which" sub-lines, no inter-segment eliminations unless they are a printed line of the same table).
+Mainland China (A-share) reports (12/21): use the "营业收入构成" table (分行业 / 分产品 / 分地区 rows with 合计 = total revenue);
+if 分行业 has only one line, use 分产品 (by product, e.g. 动力电池系统 / 储能电池系统 / 电池材料及回收 / 其他). Never use the
+"占公司营业收入10%以上" table alone, because it omits the small lines and does not add up to total revenue.
 If the table prints only the CURRENT period (no comparative column — common in mainland China reports' "主营业务" tables),
 give the current values and set every "prior" to null. If the document has no segment / business-line revenue table for
 exactly that {L}-month cumulative period, answer {{"none": "why"}}.
