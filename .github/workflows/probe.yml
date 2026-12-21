@@ -17,28 +17,22 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: 🔎 유럽 실적 페이지 떠보기
+      - name: 유럽 전체를 새 주소로(저장 안 함)
         run: |
-          python3 - <<'PY'
-          import json, urllib.request, urllib.error, time, sys
-          sys.path.insert(0, ".")
-          import scrape_fin_intl as S
-          def raw(u):
-              try:
-                  r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": S.UA, "Accept": "application/json, text/plain, */*"}), timeout=30)
-                  return r.status, r.geturl(), r.read().decode("utf-8", "replace")
-              except urllib.error.HTTPError as e:
-                  return e.code, u, e.read().decode("utf-8", "replace")[:300]
-          for u in ("quote/swx/LONN", "quote/tyo/7203", "stocks/tsm", "quote/hkg/2269", "quote/epa/OR"):
-              c, g, t = raw(f"https://stockanalysis.com/{u}/financials/income-statement/__data.json?p=quarterly")
-              for n in json.loads(t)["nodes"]:
-                  if isinstance(n, dict) and isinstance(n.get("data"), list):
-                      tr = S.unflatten(n["data"])
-                      if not isinstance(tr, dict): continue
-                      def sk(o, d=0):
-                          if isinstance(o, dict): return {k: sk(v, d+1) for k, v in list(o.items())[:40]} if d < 3 else "{..}"
-                          if isinstance(o, list): return [sk(x, d+1) for x in o[:1]] + [len(o)]
-                          return o if not isinstance(o, str) else o[:60]
-                      print("==", u, json.dumps(sk(tr), ensure_ascii=False)[:2500])
-              time.sleep(1)
+          python scrape_eu.py || true
+          echo "EUB64 $(gzip -9c data/financials_eu.json | base64 -w0)"
+      - name: 일본·홍콩 80종목만(저장 안 함)
+        env:
+          INTL_PER_RUN: '80'
+        run: |
+          cp data/financials_intl.json /tmp/o.json
+          python scrape_fin_intl.py
+          python - <<'PY'
+          import json
+          o = json.load(open("/tmp/o.json"))["stocks"]; n = json.load(open("data/financials_intl.json"))["stocks"]
+          for k, v in n.items():
+              w = o.get(k) or {}
+              if v.get("points") and not v.get("none") and v.get("ts") != w.get("ts"):
+                  a, b = (w.get("points") or [{}])[-1], v["points"][-1]
+                  print("CH", k, w.get("cur"), "->", v.get("cur"), len(w.get("points") or []), len(v["points"]), a.get("end"), b["end"], a.get("rev"), b["rev"])
           PY
