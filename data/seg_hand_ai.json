@@ -4306,6 +4306,42 @@
   "hk:02600": {
    "periods": [
     {
+     "end": "2020-06-30",
+     "months": 6,
+     "v": {
+      "알루미나": 7214.995,
+      "일차 알루미늄": 16852.156,
+      "마케팅": 56626.411,
+      "에너지": 3257.007
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2021-06-30",
+     "months": 6,
+     "v": {
+      "알루미나": 7955.217,
+      "일차 알루미늄": 27545.923,
+      "마케팅": 81993.047,
+      "에너지": 3068.76
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2022-06-30",
+     "months": 6,
+     "v": {
+      "알루미나": 7978.691,
+      "일차 알루미늄": 36973.899,
+      "마케팅": 95573.893,
+      "에너지": 4654.256
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
      "end": "2024-06-30",
      "months": 6,
      "v": {
@@ -4326,6 +4362,146 @@
    ],
    "cur": "CNY",
    "name": "CHALCO"
+  },
+  "hk:02050": {
+   "periods": [
+    {
+     "end": "2020-06-30",
+     "months": 6,
+     "v": {
+      "냉동 및 공조 부품": 4367.942,
+      "자동차 부품": 950.236
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2020-12-31",
+     "months": 6,
+     "v": {
+      "냉동 및 공조 부품": 5272.705,
+      "자동차 부품": 1518.95
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2021-06-30",
+     "months": 6,
+     "v": {
+      "냉동 및 공조 부품": 5563.261,
+      "자동차 부품": 2110.821
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2021-12-31",
+     "months": 6,
+     "v": {
+      "냉동 및 공조 부품": 5655.06,
+      "자동차 부품": 2691.668
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2022-06-30",
+     "months": 6,
+     "v": {
+      "냉동 및 공조 부품": 6961.386,
+      "자동차 부품": 3198.567
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2022-12-31",
+     "months": 6,
+     "v": {
+      "냉동 및 공조 부품": 6872.4,
+      "자동차 부품": 4315.197
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2023-06-30",
+     "months": 6,
+     "v": {
+      "냉동 및 공조 부품": 7706.021,
+      "자동차 부품": 4822.9
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2023-12-31",
+     "months": 6,
+     "v": {
+      "냉동 및 공조 부품": 6938.114,
+      "자동차 부품": 5090.767
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2024-06-30",
+     "months": 6,
+     "v": {
+      "냉동 및 공조 부품": 8278.7,
+      "자동차 부품": 5397.372
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2024-12-31",
+     "months": 6,
+     "v": {
+      "냉동 및 공조 부품": 8281.905,
+      "자동차 부품": 5989.187
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2025-06-30",
+     "months": 6,
+     "v": {
+      "냉동 및 공조 부품": 10388.693,
+      "자동차 부품": 5874.094
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2025-12-31",
+     "months": 6,
+     "v": {
+      "냉동 및 공조 부품": 8196.051,
+      "자동차 부품": 6552.907
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    },
+    {
+     "end": "2026-06-30",
+     "months": 6,
+     "v": {
+      "냉동 및 공조 부품": 10444.845,
+      "자동차 부품": 6455.128
+     },
+     "src": "AI 판독(옛 공고 두 번 읽어 맞춤)",
+     "back": 1
+    }
+   ],
+   "names": [
+    "냉동 및 공조 부품",
+    "자동차 부품"
+   ],
+   "cur": "CNY",
+   "name": "SANHUA"
   }
  },
  "asked": {
@@ -4582,7 +4758,7 @@
    "n": 2
   }
  },
- "ts": "2026-12-21T06:45",
+ "ts": "2026-12-21T06:59",
  "back": {
   "hk:02359": {
    "names": [
@@ -14787,17 +14963,17 @@
     "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0819/2024081900853.pdf": 2,
     "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0223/2024022300792.pdf": 2,
     "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0825/2023082501055.pdf": 2,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0227/2023022700553.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0817/2022081700679.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0228/2022022800996.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0819/2021081901036.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0226/2021022600828.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0819/2020081900446.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0228/2020022800687.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0821/ltn20190821299.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0225/ltn20190225842.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0815/ltn20180815859.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0301/ltn20180301043.pdf": 1
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0227/2023022700553.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0817/2022081700679.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0228/2022022800996.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0819/2021081901036.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0226/2021022600828.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0819/2020081900446.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0228/2020022800687.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0821/ltn20190821299.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0225/ltn20190225842.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0815/ltn20180815859.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0301/ltn20180301043.pdf": 2
    },
    "pv": 2,
    "cad": 6,
@@ -15017,15 +15193,15 @@
     }
    },
    "tried": {
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0827/2026082700478.pdf": 1,
-    "http://static.cninfo.com.cn/finalpage/2025-08-29/1224606967.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2024-08-30/1221049492.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2023-08-30/1217692914.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2022-08-30/1214446513.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2021-08-18/1210770442.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2020-08-28/1208279332.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2019-08-30/1206728051.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2018-08-29/1205350171.PDF": 1
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0827/2026082700478.pdf": 2,
+    "http://static.cninfo.com.cn/finalpage/2025-08-29/1224606967.PDF": 2,
+    "http://static.cninfo.com.cn/finalpage/2024-08-30/1221049492.PDF": 2,
+    "http://static.cninfo.com.cn/finalpage/2023-08-30/1217692914.PDF": 2,
+    "http://static.cninfo.com.cn/finalpage/2022-08-30/1214446513.PDF": 2,
+    "http://static.cninfo.com.cn/finalpage/2021-08-18/1210770442.PDF": 2,
+    "http://static.cninfo.com.cn/finalpage/2020-08-28/1208279332.PDF": 2,
+    "http://static.cninfo.com.cn/finalpage/2019-08-30/1206728051.PDF": 2,
+    "http://static.cninfo.com.cn/finalpage/2018-08-29/1205350171.PDF": 2
    },
    "pv": 2,
    "cad": 6,
@@ -15187,15 +15363,15 @@
     }
    },
    "tried": {
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042804129.pdf": 1,
-    "http://static.cninfo.com.cn/finalpage/2025-08-27/1224583516.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2024-08-17/1220895936.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2023-08-25/1217638198.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2022-08-23/1214370857.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2021-08-27/1210876803.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2020-08-19/1208196517.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2019-08-29/1206660121.PDF": 1,
-    "http://static.cninfo.com.cn/finalpage/2018-08-21/1205308819.PDF": 1
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042804129.pdf": 2,
+    "http://static.cninfo.com.cn/finalpage/2025-08-27/1224583516.PDF": 2,
+    "http://static.cninfo.com.cn/finalpage/2024-08-17/1220895936.PDF": 2,
+    "http://static.cninfo.com.cn/finalpage/2023-08-25/1217638198.PDF": 2,
+    "http://static.cninfo.com.cn/finalpage/2022-08-23/1214370857.PDF": 2,
+    "http://static.cninfo.com.cn/finalpage/2021-08-27/1210876803.PDF": 2,
+    "http://static.cninfo.com.cn/finalpage/2020-08-19/1208196517.PDF": 2,
+    "http://static.cninfo.com.cn/finalpage/2019-08-29/1206660121.PDF": 2,
+    "http://static.cninfo.com.cn/finalpage/2018-08-21/1205308819.PDF": 2
    },
    "pv": 2,
    "cad": 6,
@@ -15234,15 +15410,372 @@
      "tp": 134062.61,
      "ccy": "CNY",
      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0828/2024082801590.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0822/2023082201496.pdf": {
+     "end": "2023-06-30",
+     "L": 6,
+     "cur": {
+      "알루미나": 5936.733,
+      "일차 알루미늄": 36603.682,
+      "마케팅": 86398.289,
+      "에너지": 4780.217,
+      "본사 및 기타": 343.689
+     },
+     "pri": {
+      "알루미나": 6883.913,
+      "일차 알루미늄": 43956.822,
+      "마케팅": 103072.117,
+      "에너지": 4654.256,
+      "본사 및 기타": 392.853
+     },
+     "tc": 134062.61,
+     "tp": 158959.961,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0822/2023082201496.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0823/2022082301149.pdf": {
+     "end": "2022-06-30",
+     "L": 6,
+     "cur": {
+      "알루미나": 7978.691,
+      "일차 알루미늄": 36973.899,
+      "마케팅": 95573.893,
+      "에너지": 4654.256,
+      "본사 및 기타": 222.25
+     },
+     "pri": {
+      "알루미나": null,
+      "일차 알루미늄": null,
+      "마케팅": null,
+      "에너지": null,
+      "본사 및 기타": null
+     },
+     "tc": 145402.989,
+     "tp": 120816.623,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0823/2022082301149.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0824/2021082401404.pdf": {
+     "end": "2021-06-30",
+     "L": 6,
+     "cur": {
+      "알루미나": 7955.217,
+      "일차 알루미늄": 27545.923,
+      "마케팅": 81993.047,
+      "에너지": 3068.76,
+      "본사 및 기타": 172.82
+     },
+     "pri": {
+      "알루미나": 7214.995,
+      "일차 알루미늄": 16852.156,
+      "마케팅": 56626.411,
+      "에너지": 3257.007,
+      "본사 및 기타": 158.183
+     },
+     "tc": 120735.767,
+     "tp": 84108.752,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0824/2021082401404.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0827/2020082701750.pdf": {
+     "end": "2020-06-30",
+     "L": 6,
+     "cur": {
+      "알루미나": 7214.995,
+      "일차 알루미늄": 16852.156,
+      "마케팅": 56626.411,
+      "에너지": 3257.007,
+      "본사 및 기타": 158.183
+     },
+     "pri": {
+      "알루미나": 7510.523,
+      "일차 알루미늄": 18544.189,
+      "마케팅": 65511.436,
+      "에너지": 3284.366,
+      "본사 및 기타": 170.167
+     },
+     "tc": 84108.752,
+     "tp": 95020.681,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0827/2020082701750.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0815/ltn201808151414.pdf": {
+     "end": "2018-06-30",
+     "L": 6,
+     "cur": {
+      "알루미나": 7380.776,
+      "일차 알루미늄": 19827.852,
+      "마케팅": 51158.903,
+      "에너지": 3405.203,
+      "본사 및 기타": 283.379
+     },
+     "pri": {
+      "알루미나": 5938.238,
+      "일차 알루미늄": 15762.908,
+      "마케팅": 66910.239,
+      "에너지": 2560.612,
+      "본사 및 기타": 249.064
+     },
+     "tc": 82056.113,
+     "tp": 91421.061,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0815/ltn201808151414.pdf"
     }
    },
    "tried": {
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0827/2026082701969.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032704308.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0827/2025082701467.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0326/2025032602324.pdf": 1,
-    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0327/2024032703551.pdf": 1
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0827/2026082701969.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032704308.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0827/2025082701467.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0326/2025032602324.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0327/2024032703551.pdf": 2,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0321/2023032101529.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0323/2022032300117.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0323/2021032301679.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0326/2020032601927.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0827/ltn20190827763.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0328/ltn201903281941.pdf": 1,
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0322/ltn201803221293.pdf": 1
    },
+   "pv": 2,
+   "cad": 6,
+   "ccy": "CNY",
+   "why": {
+    "2018-06-30/6": "다음 해 공고 없음 + 전년 칸이 이어지지 않음",
+    "2023-06-30/6": "두 번 읽은 값이 다름"
+   }
+  },
+  "hk:02050": {
+   "names": [
+    "냉동 및 공조 부품",
+    "자동차 부품"
+   ],
+   "reads": {
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082601555.pdf": {
+     "end": "2026-06-30",
+     "L": 6,
+     "cur": {
+      "냉동 및 공조 부품": 10444.845,
+      "자동차 부품": 6455.128
+     },
+     "pri": {
+      "냉동 및 공조 부품": 10388.693,
+      "자동차 부품": 5874.094
+     },
+     "tc": 16899.973,
+     "tp": 16262.787,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082601555.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0323/2026032301582.pdf": {
+     "end": "2025-12-31",
+     "L": 12,
+     "cur": {
+      "냉동 및 공조 부품": 18584.744,
+      "자동차 부품": 12427.001
+     },
+     "pri": {
+      "냉동 및 공조 부품": 16560.605,
+      "자동차 부품": 11386.56
+     },
+     "tc": 31011.745,
+     "tp": 27947.165,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0323/2026032301582.pdf"
+    },
+    "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0828/2025082803324.pdf": {
+     "end": "2025-06-30",
+     "L": 6,
+     "cur": {
+      "냉동 및 공조 부품": 10388.693,
+      "자동차 부품": 5874.094
+     },
+     "pri": {
+      "냉동 및 공조 부품": 8278.7,
+      "자동차 부품": 5397.372
+     },
+     "tc": 16262.787,
+     "tp": 13676.072,
+     "ccy": "CNY",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0828/2025082803324.pdf"
+    },
+    "http://static.cninfo.com.cn/finalpage/2025-03-27/1222913178.PDF": {
+     "end": "2024-12-31",
+     "L": 12,
+     "cur": {
+      "냉동 및 공조 부품": 16560.6053883,
+      "자동차 부품": 11386.55912763
+     },
+     "pri": {
+      "냉동 및 공조 부품": 14644.13516657,
+      "자동차 부품": 9913.66690002
+     },
+     "tc": 27947.16451593,
+     "tp": 24557.80206659,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2025-03-27/1222913178.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2024-08-30/1221055932.PDF": {
+     "end": "2024-06-30",
+     "L": 6,
+     "cur": {
+      "냉동 및 공조 부품": 8278.70030427,
+      "자동차 부품": 5397.37185681
+     },
+     "pri": {
+      "냉동 및 공조 부품": 7706.02110432,
+      "자동차 부품": 4822.89952127
+     },
+     "tc": 13676.07216108,
+     "tp": 12528.92062559,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2024-08-30/1221055932.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2024-04-30/1219912907.PDF": {
+     "end": "2023-12-31",
+     "L": 12,
+     "cur": {
+      "냉동 및 공조 부품": 14644.13516657,
+      "자동차 부품": 9913.66690002
+     },
+     "pri": {
+      "냉동 및 공조 부품": 13833.78607986,
+      "자동차 부품": 7513.76366114
+     },
+     "tc": 24557.80206659,
+     "tp": 21347.549741,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2024-04-30/1219912907.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2023-08-23/1217605227.PDF": {
+     "end": "2023-06-30",
+     "L": 6,
+     "cur": {
+      "냉동 및 공조 부품": 7706.02110432,
+      "자동차 부품": 4822.89952127
+     },
+     "pri": {
+      "냉동 및 공조 부품": 6961.38606552,
+      "자동차 부품": 3198.56693
+     },
+     "tc": 12528.92062559,
+     "tp": 10159.95299552,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2023-08-23/1217605227.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2023-04-29/1216687189.PDF": {
+     "end": "2022-12-31",
+     "L": 12,
+     "cur": {
+      "냉동 및 공조 부품": 13833.78607986,
+      "자동차 부품": 7513.76366114
+     },
+     "pri": {
+      "냉동 및 공조 부품": 11218.32092479,
+      "자동차 부품": 4802.48888073
+     },
+     "tc": 21347.549741,
+     "tp": 16020.80980552,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2023-04-29/1216687189.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2022-08-13/1214285907.PDF": {
+     "end": "2022-06-30",
+     "L": 6,
+     "cur": {
+      "냉동 및 공조 부품": 6961.38606552,
+      "자동차 부품": 3198.56693
+     },
+     "pri": {
+      "냉동 및 공조 부품": 5563.26079657,
+      "자동차 부품": 2110.82096512
+     },
+     "tc": 10159.95299552,
+     "tp": 7674.08176169,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2022-08-13/1214285907.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2022-03-25/1212667588.PDF": {
+     "end": "2021-12-31",
+     "L": 12,
+     "cur": {
+      "냉동 및 공조 부품": 11218.32092479,
+      "자동차 부품": 4802.48888073
+     },
+     "pri": {
+      "냉동 및 공조 부품": 9640.64719331,
+      "자동차 부품": 2469.18617513
+     },
+     "tc": 16020.80980552,
+     "tp": 12109.83336844,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2022-03-25/1212667588.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2021-08-12/1210725201.PDF": {
+     "end": "2021-06-30",
+     "L": 6,
+     "cur": {
+      "냉동 및 공조 부품": 5563.26079657,
+      "자동차 부품": 2110.82096512
+     },
+     "pri": {
+      "냉동 및 공조 부품": 4367.94243164,
+      "자동차 부품": 950.23619513
+     },
+     "tc": 7674.08176169,
+     "tp": 5318.17862677,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2021-08-12/1210725201.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2021-03-27/1209462148.PDF": {
+     "end": "2020-12-31",
+     "L": 12,
+     "cur": {
+      "냉동 및 공조 부품": 9640.64719331,
+      "자동차 부품": 2469.18617513
+     },
+     "pri": {
+      "냉동 및 공조 부품": 9636.58870635,
+      "자동차 부품": 1650.90073588
+     },
+     "tc": 12109.83336844,
+     "tp": 11287.48944223,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2021-03-27/1209462148.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2020-08-13/1208158510.PDF": {
+     "end": "2020-06-30",
+     "L": 6,
+     "cur": {
+      "냉동 및 공조 부품": 4367.94243164,
+      "자동차 부품": 950.23619513
+     },
+     "pri": {
+      "냉동 및 공조 부품": 5066.90601845,
+      "자동차 부품": 764.20100963
+     },
+     "tc": 5318.17862677,
+     "tp": 5831.10702808,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2020-08-13/1208158510.PDF"
+    },
+    "http://static.cninfo.com.cn/finalpage/2020-04-29/1207656472.PDF": {
+     "end": "2019-12-31",
+     "L": 12,
+     "cur": {
+      "냉동 및 공조 부품": 9636.58870635,
+      "자동차 부품": 1650.90073588
+     },
+     "pri": {
+      "냉동 및 공조 부품": 9403.75881021,
+      "자동차 부품": 1432.2318673
+     },
+     "tc": 11287.48944223,
+     "tp": 10835.99067751,
+     "ccy": "CNY",
+     "url": "http://static.cninfo.com.cn/finalpage/2020-04-29/1207656472.PDF"
+    }
+   },
+   "tried": {},
    "pv": 2,
    "cad": 6,
    "ccy": "CNY",
