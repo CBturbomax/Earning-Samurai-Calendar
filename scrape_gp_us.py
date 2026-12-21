@@ -94,10 +94,21 @@ def parse_r(h):
     return rows
 
 
+def grab(url):
+    """SEC 가 가끔 502 를 준다 — 세 번까지."""
+    for k in range(4):
+        try:
+            return sh.paced(se.get, url, 60, False)
+        except ss.Blocked:
+            if k == 3:
+                raise
+            time.sleep(3 + 5 * k)
+
+
 def statement(cik, acc):
     """그 서류의 손익계산서 줄. 못 찾으면 []."""
     base = se.FOLDER.format(cik=cik, acc=acc.replace("-", ""))
-    x = sh.paced(se.get, base + "/FilingSummary.xml", 60, False)
+    x = grab(base + "/FilingSummary.xml")
     if not x:
         return []
     cand = []
@@ -108,7 +119,7 @@ def statement(cik, acc):
         if f and "Statement" in n and STMT.search(n.split(" - ", 2)[-1]) and not NOT.search(n):
             cand.append((bool(re.search("comprehensive", n, re.I)), int(f.group(1)[1:-4]), f.group(1)))
     for _, _, f in sorted(cand)[:3]:
-        rows = parse_r(sh.paced(se.get, base + "/" + f, 60, False) or "")
+        rows = parse_r(grab(base + "/" + f) or "")
         if len(rows) >= 6 and any(re.search(r"Revenue|Sales", r[0]) for r in rows):
             return rows
     return []
@@ -134,5 +145,13 @@ def raw(out):
 
 
 if __name__ == "__main__":
-    if sys.argv[1:2] == ["raw"]:
+    if sys.argv[1:2] == ["again"]:          # 갈래 결과를 합치고 끊긴 회사만 다시
+        allr = {}
+        for f in sys.argv[3:]:
+            allr.update(json.loads(Path(f).read_text()))
+        (HERE / "data" / "gp_us_want.json").write_text(json.dumps([k for k, v in allr.items() if isinstance(v, str) and v != "no cik"]))
+        raw(sys.argv[2])
+        allr.update(json.loads(Path(sys.argv[2]).read_text()))
+        Path(sys.argv[2]).write_text(json.dumps(allr, separators=(",", ":")))
+    elif sys.argv[1:2] == ["raw"]:
         raw(sys.argv[2])
