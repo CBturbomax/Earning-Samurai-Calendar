@@ -11578,7 +11578,11 @@ function segChart(sg, cur) {
         const oneWay = A.length && A.join() === B.join() && (rs.every(x => x >= 0.7) || rs.every(x => x <= 1.43));
         const season = !big.some(j => { const b = pts[i][j + 1], y = i >= 4 ? pts[i - 4][j + 1] : null;
                                        return jump(pts[i - 1][j + 1], b) && (y == null || !(y > 0) || jump(y, b)); });
-        if (!oneWay && !season && pts.length - i >= 2) cut = i;
+        // 한 기간만 튄 것(일회성 계약금 — 엑스탈파이 1H25 신약 발굴 435, 앞뒤 43·103, 회원님 12/21 "같은 매출인데 왜 구분")은
+        // 기준 바뀜이 아니다: 부문 이름이 앞뒤로 같고, 튄 부문마다 두 기간 전과 견주면 4배 안쪽이면 자르지 않는다.
+        const spike = i >= 2 && A.length && A.join() === B.join() &&
+          big.every(j => !jump(pts[i - 1][j + 1], pts[i][j + 1]) || (pts[i - 2][j + 1] > 0 && !jump(pts[i - 2][j + 1], pts[i][j + 1])));
+        if (!oneWay && !season && !spike && pts.length - i >= 2) cut = i;
         break;                                        // 가장 최근 자리만 본다 — 가짜면 안 자를 뿐 더 앞을 찾지 않는다(찾으면 옛 분기를 더 잃었다, 시험 116종목)
       }
     }
