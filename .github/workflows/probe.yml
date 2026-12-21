@@ -30,7 +30,7 @@ jobs:
               except urllib.error.HTTPError as e:
                   return e.code, u, e.read().decode("utf-8", "replace")[:300]
           for sa in ("swx/LONN", "epa/OR", "tyo/7203", "hkg/2269"):
-              for q in ("financials/__data.json?p=quarterly", "financials/__data.json?p=semi-annual", "financials/__data.json", "financials/ratios/__data.json?p=quarterly"):
+              for q in ("financials/income-statement/__data.json?p=quarterly", "financials/income-statement/__data.json", "financials/?p=quarterly"):
                   c, g, t = raw(f"https://stockanalysis.com/quote/{sa}/{q}")
                   try:
                       got, cur = S.parse(t)
@@ -39,6 +39,13 @@ jobs:
                   ks = sorted(got)
                   print("==", sa, q, c, g[-60:], len(t), "점", len(got), cur, ks[:2], ks[-2:])
                   if not got:
-                      print("   ", t[:500].replace("\n", " "))
+                      import re
+                      print("   LINKS", sorted(set(re.findall(r'/financials/[a-z\-]+/?', t)))[:20])
+                  else:
+                      print("   LAST", got[ks[-1]], got[ks[0]])
                   time.sleep(1)
+          for q in ("financials/__data.json?p=quarterly", "financials/income-statement/__data.json?p=quarterly"):
+              c, g, t = raw("https://stockanalysis.com/stocks/tmo/" + q)
+              got, cur = S.parse(t) if c == 200 else ({}, "")
+              print("== US", q, c, len(got), cur, sorted(got)[-1:])
           PY
