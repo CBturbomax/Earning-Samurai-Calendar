@@ -740,7 +740,21 @@ def pack_fin(rec, key=""):
             UNSTACK_OFF[0] += 1
         out["points"] = [[lab, p["rev"], p.get("opi")]
                          for lab, p in zip(labs, pts)]
-        out["_e2l"] = {p["end"]: lab for lab, p in zip(labs, pts) if p.get("end")}   # 종료일 → 분기 이름(attach_mg 가 쓰고 지운다)
+        out["_e2l"] = {p["end"]: lab for lab, p in zip(labs, pts) if p.get("end")}
+        # GPM(회원님 12/21 실적 차트) — [첫 분기 이름, 글자열]. 분기 하나에 글자 하나: chr(0x400 + 0.5%p 단위 GPM), 빈 분기는 '.'.
+        # 점마다 숫자를 실으면 페이지가 수 MB 늘어 이렇게 줄였다(종목당 수십 바이트). 화면 finGpm 이 되돌린다.
+        gq = {}
+        for lab, p in zip(labs, pts):
+            r = p.get("gpr")
+            if r is None and p.get("gp") is not None and p.get("rev"):
+                r = p["gp"] / p["rev"]
+            pi = per_index(lab)
+            if r is not None and pi is not None and -1 <= r <= 1:
+                gq[pi] = r
+        if len(gq) >= 2:
+            a, b = min(gq), max(gq)
+            out["gpm"] = [labs[[per_index(x) for x in labs].index(a)],
+                          "".join(chr(0x400 + round(gq[i] * 200)) if i in gq else "." for i in range(a, b + 1))]   # 종료일 → 분기 이름(attach_mg 가 쓰고 지운다)
         # 가장 최근 분기의 **종료일**. 점마다 날짜를 실으면 파일이 1MB 늘어나므로
         # 종목당 한 칸만 담는다. 화면은 이걸로 '방금 발표한 분기를 우리가 갖고
         # 있나'를 가린다 — ✓ 를 진하게 달지 말지가 여기서 갈린다.
@@ -1152,6 +1166,7 @@ def hk_long_fin(out):
                 opc = (v["毛利"] - v["行政开支"] - (v.get("销售及分销费用") or 0) - (v.get("研发费用") or 0)) * r \
                     if v.get("毛利") is not None and v.get("行政开支") is not None else None
                 c[(st, en)] = (n, {"rev": v[item] * r,
+                                   "gp": v["毛利"] * r if v.get("毛利") is not None else None,   # 실적 차트 GPM(12/21)
                                    "opi": v["经营溢利"] * r if v.get("经营溢利") is not None else None,
                                    "opc": opc,
                                    "ni": v["股东应占溢利"] * r if v.get("股东应占溢利") is not None else None})
@@ -1225,6 +1240,13 @@ def hk_long_fin(out):
         if not add:
             continue
         base = list(sa["points"])
+        # GPM(12/21): stockanalysis 칸에 매출총이익이 없으면 같은 기간 동방재부 GP÷매출(위안끼리)로
+        epg = {p["end"]: p for p in pts if p.get("gp") is not None and p.get("rev")}
+        for i, q in enumerate(base):
+            if q.get("gp") is None and q.get("gpr") is None and q.get("end") and epg:
+                e = min(epg, key=lambda x: abs((date.fromisoformat(x) - date.fromisoformat(q["end"])).days))
+                if abs((date.fromisoformat(e) - date.fromisoformat(q["end"])).days) <= 10:
+                    base[i] = dict(q, gpr=epg[e]["gp"] / epg[e]["rev"])
         if restated:
             rst.append(key)
             # 다시 쓴 기준으로 한 줄을 맞춘다 — 야후의 처음 값(매각 사업 포함)을 동방재부의 다시 쓴 값으로 바꾼다(전년비가 안 부풀게).
@@ -1289,7 +1311,7 @@ def jp_old_fin():
                     q[en] = dict(row)
                 elif prev and months(st, prev[0]) == m - 3:
                     q[en] = {k: (row.get(k) - prev[1][k]) if row.get(k) is not None and prev[1].get(k) is not None else None
-                             for k in ("rev", "opi", "ni")}
+                             for k in ("rev", "opi", "ni", "gp")}
                 prev = (en, row)
         pts = []
         for en in sorted(q):
@@ -1299,7 +1321,8 @@ def jp_old_fin():
             mo = int(en[5:7])
             pts.append({"label": f"{(mo + 2) // 3}Q{en[2:4]}", "end": en,
                         "mid": (_d.fromisoformat(en) - _td(days=45)).isoformat(),
-                        "rev": r["rev"], "opi": r.get("opi"), "ni": r.get("ni")})
+                        "rev": r["rev"], "opi": r.get("opi"), "ni": r.get("ni"),
+                        "gp": r.get("gp")})     # 매출총이익(결산단신 첨부 손익계산서 — 실적 차트 GPM, 회원님 12/21)
         if len(pts) >= 2:
             out[key] = {"v": 1, "freq": "Q", "cur": "JPY", "src": "tdold", "points": pts}
     print(f"  일본 옛 분기(JPX 보관소): {len(out):,}종목 · {sum(len(v['points']) for v in out.values()):,}분기")
@@ -1430,6 +1453,16 @@ def merge_fin(a, b):
         if near and abs((date.fromisoformat(near["end"]) - e).days) <= 10:
             pts[i] = dict(p, opi=near["opi"])
             filled += 1
+    # 매출총이익도 같은 식으로(12/21 실적 차트 GPM) — 이긴 쪽 칸에 GP 가 없으면 진 쪽의 GP÷매출(같은 소스끼리 나눈 비율)을 gpr 로.
+    lose_gp = [p for p in lose.get("points") or [] if p.get("end") and p.get("rev") and (p.get("gp") is not None or p.get("gpr") is not None)]
+    if lose_gp:
+        for i, p in enumerate(pts):
+            if p.get("gp") is not None or p.get("gpr") is not None or not p.get("end"):
+                continue
+            e = date.fromisoformat(p["end"])
+            near = min(lose_gp, key=lambda q: abs((date.fromisoformat(q["end"]) - e).days))
+            if abs((date.fromisoformat(near["end"]) - e).days) <= 10:
+                pts[i] = dict(p, gpr=near["gpr"] if near.get("gpr") is not None else near["gp"] / near["rev"])
     mixed = len(pts) > len(base.get("points") or []) or filled > 0
     out = dict(base)
     out["points"] = pts
@@ -12563,30 +12596,23 @@ function finRgSet(o) {
   });
 })();
 
-/* 실적 차트의 GPM(회원님 12/21) — data/gp_q.json 의 GP÷매출. 분기 번호가 회계력 때문에 한 칸 어긋날 수 있어
-   **매출이 같은 칸**(5% 안)을 그 분기로 본다. 못 맞추면 그 분기는 비운다(지어 넣지 않는다). */
+/* 실적 차트의 GPM(회원님 12/21) — 빌드가 같은 소스의 GP÷매출로 셈해 f.gpm = [첫 분기 이름, 글자열] 로 싣는다
+   (분기 하나에 글자 하나: chr(0x400 + 0.5%p 단위), 빈 분기 '.'). 분기 이름은 화면 실적 차트와 같은 것이라 칸이 어긋나지 않는다. */
 let GPM_AT = null;
 function finGpm(key, f0) {
-  if (!f0 || f0.freq !== 'Q' || !(f0.points || []).length) return null;
-  if (!GPQ) { if (!GPQ_ST) cmpLoadGP(); return null; }
-  const g = GPQ[key];
-  if (!g || (g[0] && f0.cur && g[0] !== f0.cur)) return null;
+  const g = f0 && f0.gpm;
+  if (!g || f0.freq !== 'Q') return null;
+  const q0 = cmpQi(g[0]);
+  if (q0 == null) return null;
   const out = {};
   let n = 0;
-  f0.points.forEach(p => {
-    const q = cmpQi(p[0]);
-    if (q == null || !p[1]) return;
-    for (const d of [0, -1, 1]) {
-      const j = q + d - g[1], gv = g[2][j], gr = g[3][j];
-      if (gv == null || !gr || Math.abs(gr * 1e6 / p[1] - 1) > 0.05) continue;
-      const r = gv / gr;
-      if (r > -1 && r <= 1) { out[p[0]] = r; n++; }
-      break;
-    }
+  (f0.points || []).forEach(p => {
+    const q = cmpQi(p[0]), ch = q == null ? '.' : g[1].charAt(q - q0);
+    if (!ch || ch === '.') return;
+    out[p[0]] = (ch.charCodeAt(0) - 0x400) / 200; n++;
   });
   return n >= 2 ? out : null;
 }
-function finGpRedraw() { if (MD_FIN && document.getElementById('mdFin')) finRgSet(FINRG); }
 function finChart(f, rg) {
   /* 그림 둘.
        (1) 매출 막대(왼쪽 축) + 영업이익률 선(오른쪽 축)  — 한 그래프에 겹쳐 그린다
@@ -13413,8 +13439,8 @@ function cmpLoadGP() {
   if (GPQ || GPQ_ST) return;
   GPQ_ST = 'loading';
   fetch('./data/gp_q.json?t=' + Math.floor(Date.now() / 36e5)).then(r => r.ok ? r.json() : Promise.reject(r.status))
-    .then(j => { GPQ = Object.assign({}, j.q || {}, D.gpKr || {}); GPQ_ST = ''; cmpDraw(); finGpRedraw(); })    // 한국 GP 는 페이지에 실려 온다(D.gpKr)
-    .catch(() => { if (D.gpKr && Object.keys(D.gpKr).length) { GPQ = Object.assign({}, D.gpKr); GPQ_ST = ''; } else GPQ_ST = 'fail'; cmpDraw(); finGpRedraw(); });
+    .then(j => { GPQ = Object.assign({}, j.q || {}, D.gpKr || {}); GPQ_ST = ''; cmpDraw(); })    // 한국 GP 는 페이지에 실려 온다(D.gpKr)
+    .catch(() => { if (D.gpKr && Object.keys(D.gpKr).length) { GPQ = Object.assign({}, D.gpKr); GPQ_ST = ''; } else GPQ_ST = 'fail'; cmpDraw(); });
 }
 
 /* 선 하나의 분기 값 — Map(분기 번호 → {rev, op, gp, gpr, tot, h, sig}) mil USD. 못 그리면 이유 문자열. */
