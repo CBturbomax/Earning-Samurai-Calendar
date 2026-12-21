@@ -94,6 +94,27 @@ jobs:
           bash .github/scripts/save_owned.sh "회사 이름 갈래 ${{ matrix.shard }} $(date -u +%F' '%H:%M) [skip ci]" "$F"
 
 
+  # 이름 바뀐 회사 장부(name_moves.py — AI 안 씀, 회원님 12/18 "이름 바뀌면 앞으로 잘 바꿔줘. (구 뭐시기) 잠깐 써주기도")
+  # 최신 index.html 의 회사 이름(원문)을 지난번 본 것과 맞대 바뀐 회사를 data/name_moves.json 에 적는다 → 다음 빌드가
+  # 화면 이름을 새 이름으로 바꾸고 180일 동안 '(구 옛 이름)'을 붙인다. 이 파일의 주인은 이 일 하나다.
+  moves:
+    runs-on: ubuntu-latest
+    if: github.ref_name == 'main'
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: 최신 main 으로 맞춘다
+        run: |
+          git fetch --depth=1 origin main
+          git reset --hard FETCH_HEAD
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 이름 장부
+        run: python name_moves.py
+      - name: 저장소에 반영
+        run: bash .github/scripts/save_owned.sh "이름 바뀐 회사 장부 $(date -u +%F' '%H:%M) [skip ci]" data/name_moves.json
+
   relay:
     needs: desc
     if: always() && github.ref_name == 'main'

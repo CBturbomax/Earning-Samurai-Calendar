@@ -63,13 +63,18 @@ def targets():
     D = json.loads(re.search(r'<script[^>]*id="payload"[^>]*>(.*?)</script>', h, re.S).group(1))
     hand = {"jp": companies.NOTABLE, "us": companies_us.NOTABLE,
             "hk": {**companies_hk.NOTABLE, **getattr(companies_hk, "NAMES", {})}}
+    import name_moves
+    moves = name_moves.load().get("moves", {})
     out, cap = {}, {}
     for r in D["rows"] + (D.get("nodate") or []):         # nodate = 실적 발표일이 아직 없는 상장 회사
         k = r[9] + ":" + r[1]
         cap[k] = max(cap.get(k, 0), r[11] or 0)
-        if k in out or r[1] in hand.get(r[9], {}):
+        h = hand.get(r[9], {}).get(r[1])
+        # 사람 사전 이름이 이름이 바뀌기 전 것(12/18 베이진 → 비원 메디슨)이면 새 원문으로 다시 묻는다
+        stale = bool(h and k in moves and name_moves.base(h[0] if isinstance(h, tuple) else h) == moves[k].get("old"))
+        if k in out or (h and not stale):
             continue
-        ko, orig, lvl = r[2], r[7] or r[2], r[8]
+        ko, orig, lvl = name_moves.base(r[2]), r[7] or r[2], r[8]
         if r[9] == "jp":
             need = KJ.search(ko) or lvl == 0 or (not HG.search(ko) and re.search(r"[a-z]{3}", ko))
         else:

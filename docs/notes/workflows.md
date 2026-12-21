@@ -30,6 +30,7 @@
 | `qa_us.yml` | 하루 두 번(09:41·21:41 KST) + 이어달리기 | `data/qa_us.json` · `data/qa_us_ir.json`(회사 IR 대본) · `data/qa_ai_us.json` · `data/qa/us_*.json` (미국 컨콜 — 모틀리풀 원문, GPT 정리) |
 | `codex_refresh.yml` | 하루 한 번(06:17 KST) | Actions 캐시 `codex-auth-*` (코덱스 로그인 — 잠가 둔 auth.json, 공개 저장소라 커밋하지 않는다. 매일 일부러 갱신해 새 토큰 저장, 다른 코덱스 워크플로는 `.github/scripts/codex_auth.sh` 로 읽기만) |
 | `ai_fpi.yml` | **손으로만**(자동 꺼 둠) | `data/fpi_pr.json` (외국 기업 6-K 보도자료 — 분기 총매출·사업부) |
+| `cf.yml` | 두 시간마다 + 이어달리기(처음 한 번) | `data/cashflow.json` (미국 현금흐름 — 조정 EBITDA·FCF·FCF−SBC 마진 차트 재료, SEC companyfacts. 12/17) |
 | `ai_fill.yml` | 이어달리기 + 30분 | `data/ai_fill_s{0..3}.json` (AI 빈칸 메우기 1Q18~ — **네 갈래 동시**, 갈래마다 제 파일. 옛 `ai_fill.json` 은 읽기만) |
 | **(워크플로 없음 — 손으로)** | 세션에서 | `data/earnings_kr.json` · `data/financials_kr.json` · `data/kr_raw/` (한국 — 세션에서 MCP 로 받아 `kr_pack.py` 로 묶는다. 워크플로가 쓰지 않는다. 12/9) |
 | `eu.yml`(유럽 실적, 하루 두 번 05:41·17:41 UTC) | stockanalysis | `data/financials_eu.json` · `data/earnings_eu.json` (유럽 피어 26곳 — `scrape_eu.py`, 목록은 `companies_eu.py`. 12/9) |

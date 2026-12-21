@@ -2173,7 +2173,7 @@ def price_history(key):
     return out
 
 
-def jphist(n, since="2017-01-01", only_rev=False):
+def jphist(n, since="2017-01-01", only_rev=False, gp_only=False):
     """일본 옛 결산단신을 통째로 — 가이던스 변천(연간 예상)과 부문 누계(2024년부터 비던 3·4분기)를 같이 채운다.
     목록은 yanoshin TDnet API(2009년치부터, 문서번호·XBRL 이름), 파일은 JPX 공시 보관소(약 5~6년,
     www2.jpx.co.jp/disc/{코드}0/{파일}). TDnet 은 한 달만 남기고 InvestingWiki 는 하루 8천 건 한도라 직접 받는다."""
@@ -2183,8 +2183,10 @@ def jphist(n, since="2017-01-01", only_rev=False):
     for k, rs in rows.items():
         if k.startswith("jp:") and rs:
             caps[k[3:]] = max((r[11] or 0) for r in rs)
-    done = set(JH.get("done_rev" if only_rev else "done") or [])
-    JH["want_rev" if only_rev else "want"] = max(JH.get("want_rev" if only_rev else "want") or 0, min(n, len(caps)))
+    # gp_only(12/21): 이미 다 읽은 옛 결산단신을 매출총이익(첨부 손익계산서)만 보태러 다시 읽는다 — 가이던스·부문은 안 건드린다
+    dk, wk = ("done_gp", "want_gp") if gp_only else ("done_rev", "want_rev") if only_rev else ("done", "want")
+    done = set(JH.get(dk) or [])
+    JH[wk] = max(JH.get(wk) or 0, min(n, len(caps)))
     todo = [c for c, _ in sorted(caps.items(), key=lambda x: -x[1]) if c not in done][:n]
     log("일본 옛 결산단신 시작", len(todo), "종목")
     got = [0, 0, "9999"]                                         # 종목 · 문서 · 받은 가장 옛 공시일
@@ -2209,7 +2211,7 @@ def jphist(n, since="2017-01-01", only_rev=False):
         items = sorted((it for it in items if (it.get("pubdate") or "")[:10] >= since and it.get("url_xbrl")
                         and ok(it.get("title") or "") and (not only_rev or REV_TITLE.search(it.get("title") or ""))),
                        key=lambda it: it["pubdate"])
-        seg, fin = {}, {}
+        seg, fin, gps = {}, {}, {}
         for it in items:
             fn = it["url_xbrl"].rsplit("/", 1)[-1]
             try:
@@ -2218,6 +2220,13 @@ def jphist(n, since="2017-01-01", only_rev=False):
                 continue                                         # 보관소에 없는 옛 파일(404)
             try:
                 vals = fj.read_summary(blob)
+                for span, g in fj.read_gp(blob).items():         # 매출총이익(첨부 손익계산서) — 실적 차트 GPM(회원님 12/21)
+                    gps.setdefault(span, g)
+                if gp_only:
+                    for span, row in jp_fin_spans(vals or {}).items():
+                        fin.setdefault(span, row)
+                    got[1] += 1
+                    continue
                 if vals and REV_TITLE.search(it.get("title") or ""):      # 업적예상 수정 — 결산단신 사이의 가이던스 변화
                     fc = [r for r in fj.forecasts_from(vals) if r["kind"] == "FY" and r.get("cons") and not r.get("base")]
                     if fc:
@@ -2235,12 +2244,16 @@ def jphist(n, since="2017-01-01", only_rev=False):
                 got[2] = min(got[2], it["pubdate"][:10])
             except Exception:                                    # noqa: BLE001
                 continue
+        for span, g in gps.items():
+            if span in fin:
+                fin[span] = dict(fin[span], gp=g)
         with JH_LOCK:
             if seg:
                 jh_merge("seg", "jp:" + code, seg)
             if fin:
-                jh_merge("fin", "jp:" + code, fin)
-            JH.setdefault("done_rev" if only_rev else "done", []).append(code)
+                old = JH["fin"].get("jp:" + code) or {}
+                jh_merge("fin", "jp:" + code, {sp: dict(old.get(sp) or {}, **row) for sp, row in fin.items()})
+            JH.setdefault(dk, []).append(code)
             got[0] += 1
             if got[0] % 10 == 0:
                 JH_PATH.write_text(jh_dump())
@@ -3951,6 +3964,9 @@ def replay_run(lines):
             threading.Thread(target=safe, args=(irhist,), daemon=True, name="irhist").start()
         if ln.strip() == "jphistrev":                   # 업적예상 수정 공시만 2017년치부터(가이던스 변천의 '수정' 막대)
             threading.Thread(target=safe, args=(jphist, 4000, "2017-01-01", True), daemon=True, name="jphistrev").start()
+            continue
+        if ln.strip() == "jphistgp":                    # 옛 결산단신에서 매출총이익만 다시(실적 차트 GPM, 12/21) — 2시간 루프와 무관하게 끝까지
+            threading.Thread(target=safe, args=(jphist, 4000, "2017-01-01", False, True), daemon=True, name="jphistgp").start()
             continue
         if ln.strip() == "jphistagain":                 # 판독 규칙을 고쳤다 — 옛 결산단신을 처음부터 다시(가이던스 빈칸)
             with JH_LOCK:

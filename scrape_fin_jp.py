@@ -282,6 +282,62 @@ def read_summary(blob):
     return vals or None
 
 
+GP_NAMES = ("GrossProfit", "GrossProfitIFRS", "GrossProfitOrLossIFRS", "GrossProfitUS")
+GP_CTX = re.compile(r"^(Current|Prior1)(YTD|Year|Interim|AccumulatedQ[1-4])Duration$")
+
+
+def read_gp(blob):
+    """결산단신 zip -> {'시작/종료': 매출총이익} (첨부 손익계산서 — 요약에는 없다). 실적 차트 GPM(회원님 12/21).
+
+    연결 우선 — 문맥은 회원사 축(…Member)이 없는 것만 본다(개별 재무제표는 NonConsolidatedMember 가 붙는다).
+    이번 기간과 전년 같은 기간(Prior1…)이 함께 실린다. 예상은 안 쓴다."""
+    try:
+        z = zipfile.ZipFile(io.BytesIO(blob))
+    except zipfile.BadZipFile:
+        return {}
+    docs = {}
+    for n in z.namelist():
+        if n.lower().endswith(("ixbrl.htm", ".xbrl")) and "Attachment" in n:
+            try:
+                docs[n] = z.read(n).decode("utf-8", "replace")
+            except (KeyError, OSError):
+                pass
+    periods = {}
+    for txt in docs.values():
+        for cid, body in CTX_RE.findall(txt):
+            st = en = ""
+            for kind, val in DATE_TAG.findall(body):
+                if kind.lower() == "startdate":
+                    st = val
+                elif kind.lower() == "enddate":
+                    en = val
+            if st and en:
+                periods.setdefault(cid, (st, en))
+    out, rank = {}, {}
+    for txt in docs.values():
+        for attrs, inner in IX_FACT.findall(IX_EMPTY.sub('', txt)):
+            a = dict(IX_ATTR.findall(attrs))
+            name = (a.get("name") or "").rsplit(":", 1)[-1]
+            cid = a.get("contextRef") or ""
+            if name not in GP_NAMES or a.get("xsi:nil") == "true" or not GP_CTX.match(cid) or cid not in periods:
+                continue
+            digits = re.sub(r"[^\d.-]", "", TAGS.sub("", inner))
+            if not re.fullmatch(r"-?\d+(\.\d+)?", digits or ""):
+                continue
+            v = float(digits)
+            try:
+                v *= 10 ** int(a.get("scale") or 0)
+            except ValueError:
+                pass
+            if a.get("sign") == "-":
+                v = -v
+            st, en = periods[cid]
+            k, r = f"{st}/{en}", GP_NAMES.index(name)
+            if k not in out or r < rank[k]:
+                out[k], rank[k] = v, r
+    return out
+
+
 # ── 부문별 매출 ──────────────────────────────────────────────────────────
 #
 # 미국은 SEC 벌크에 부문 축이 그대로 있어 zip 하나로 전 종목을 받았다. 일본에는

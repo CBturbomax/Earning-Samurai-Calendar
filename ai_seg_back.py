@@ -40,6 +40,75 @@ NOT_RES = re.compile(r"poll|general\s+meeting|presentation|convening|holding of|
 WANT = re.compile(r"results|quarterly report|interim report|annual report", re.I)
 
 
+# 홍콩·본토 동시 상장 — 홍콩 상장 전 숫자는 본토 정기보고서(쥐차오 cninfo)에만 있다(12/17 회원님 "본토 공시로라도")
+A_SHARE = {"hk:02359": "603259", "hk:03759": "300759", "hk:03347": "300347", "hk:06821": "002821", "hk:06127": "603127"}
+# A+H 전부(data/ah_pairs.json — scrape_fin_cn_a.py 가 갱신, 211곳). 홍콩 공고에 없는 기간(홍콩 상장 전)을 본토 반기·연간 보고서로(12/21 회원님
+# "중국에 상장돼 있으니 거기에도 breakdown 이 있을 텐데 다 체크 중이지?"). 본토 1·3분기 보고서엔 사업부 표가 없다(우시앱텍 2019 3Q 확인).
+try:
+    A_SHARE.update(json.loads((HERE / "data" / "ah_pairs.json").read_text(encoding="utf-8")).get("pairs") or {})
+except (OSError, ValueError):
+    pass
+# 사업부 그림이 아예 없거나 2019년 뒤부터인 A+H 회사(금융 빼고 시총 100억 달러↑, 큰 순 — 12/21 index 기준). 이미 읽은 공고는 건너뛴다.
+AH_QUEUE = ["hk:00941", "hk:03750", "hk:00883", "hk:01088", "hk:00300", "hk:02899", "hk:03308", "hk:01211", "hk:00981",
+            "hk:00728", "hk:02475", "hk:01276", "hk:03993", "hk:02714", "hk:06809", "hk:06690", "hk:03986", "hk:02338",
+            "hk:03288", "hk:01816", "hk:02384", "hk:01347", "hk:03606", "hk:01898", "hk:06031", "hk:06869", "hk:01171",
+            "hk:06951", "hk:02476", "hk:02600", "hk:02050", "hk:00763", "hk:00902", "hk:00914", "hk:01880", "hk:03296",
+            "hk:01138", "hk:00501"]
+CN = "http://www.cninfo.com.cn"
+
+
+def _cn_post(path, data):
+    req = urllib.request.Request(CN + path, data=urllib.parse.urlencode(data).encode(), headers={
+        "User-Agent": hk.UA, "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+        "Accept": "application/json, text/javascript, */*; q=0.01", "X-Requested-With": "XMLHttpRequest",
+        "Referer": CN + "/new/disclosure"})
+    for w in (0, 5, 20):
+        time.sleep(w)
+        try:
+            with urllib.request.urlopen(req, timeout=40) as r:
+                return json.loads(r.read().decode("utf-8", "replace"))
+        except Exception as e:
+            err = e
+    raise RuntimeError(f"cninfo {path}: {err}")
+
+
+def cn_listing(acode):
+    """본토 정기보고서(연간·반기) — [(종료일, 누적 개월, 제목, 주소, 공고일)]. 요약본·영문판·취소된 것은 뺀다."""
+    j = _cn_post("/new/information/topSearch/query", {"keyWord": acode, "maxNum": 10})
+    org = next((x.get("orgId") for x in j or [] if x.get("code") == acode), None)
+    if not org:
+        raise RuntimeError(f"{acode} orgId 못 찾음")
+    col = "szse" if acode[0] in "03" else "sse"
+    out = {}
+    for page in range(1, 6):
+        j = _cn_post("/new/hisAnnouncement/query", {
+            "pageNum": page, "pageSize": 30, "column": col, "tabName": "fulltext", "plate": "",
+            "stock": f"{acode},{org}", "searchkey": "", "secid": "", "category": "category_ndbg_szsh;category_bndbg_szsh;",
+            "trade": "", "seDate": f"{FROM[:4]}-{FROM[4:6]}-{FROM[6:]}~{date.today().isoformat()}",
+            "sortName": "", "sortType": "", "isHLtitle": "true"})
+        rows = j.get("announcements") or []
+        for r in rows:
+            t = re.sub(r"<[^>]+>", "", r.get("announcementTitle") or "")
+            if re.search(r"摘要|英文|取消|更正前|已取消", t):
+                continue
+            m = re.search(r"(20\d\d)\s*年(半年度|年度)报告", t)
+            if not m:
+                continue
+            y, L = int(m.group(1)), (6 if m.group(2) == "半年度" else 12)
+            end = date(y, L, 30 if L == 6 else 31)
+            d = time.strftime("%Y-%m-%d", time.gmtime((r.get("announcementTime") or 0) / 1000))
+            u = "http://static.cninfo.com.cn/" + (r.get("adjunctUrl") or "")
+            k = (end, L)
+            if k not in out or "修订" in t:            # 고친 판이 있으면 그것
+                out[k] = (end, L, "본토 " + t, u, d)
+        if not j.get("hasMore"):
+            break
+    return sorted(out.values(), key=lambda x: (x[0], x[1]), reverse=True)
+
+
+PROSPECTUS = re.compile(r"global\s+offering|prospectus|listing\s+document", re.I)
+
+
 def stock_id(code):
     t = hk.get("https://www1.hkexnews.hk/search/prefix.do?" + urllib.parse.urlencode(
         {"callback": "callback", "lang": "EN", "type": "A", "name": code, "market": "SEHK", "_": int(time.time() * 1000)}))
@@ -64,6 +133,11 @@ def listing(code):
     for r in raw:
         title = re.sub(r"\s+", " ", __import__("html").unescape(r.get("TITLE") or "")).strip()
         link = r.get("FILE_LINK") or ""
+        if link.lower().endswith(".pdf") and PROSPECTUS.search(title) and not re.search(r"supplement|allotment|results of|"
+                                                                                           r"stabili|over-?allotment|lapse", title, re.I):
+            d, _t = hk.norm_dt(r.get("DATE_TIME", ""))
+            got.setdefault(("prospectus", d), (False, d, title, "https://www1.hkexnews.hk" + link))
+            continue
         if not link.lower().endswith(".pdf") or not WANT.search(title) or NOT_RES.search(title):
             continue
         end, L = ytd_period(title)
@@ -78,8 +152,14 @@ def listing(code):
         cand = (rep, d, title, "https://www1.hkexnews.hk" + link)
         if k not in got or cand < got[k]:
             got[k] = cand
-    rows = [(e, L, c[2], c[3], c[1]) for (e, L), c in got.items()]
-    return sorted(rows, key=lambda x: (x[0], x[1]), reverse=True), name
+    rows = [(e, L, c[2], c[3], c[1]) for (e, L), c in got.items() if e != "prospectus"]
+    rows = sorted(rows, key=lambda x: (x[0], x[1]), reverse=True)
+    # 투자설명서(상장 서류)는 상장 전 3년치를 담는다 — 맨 뒤에(가장 옛 자료로). 큰 회사(우시앱텍 등)는 이미 본토 공시로 채우니 첫 서류 하나만
+    pro = sorted((c for (e, L), c in got.items() if e == "prospectus"), key=lambda c: c[1])
+    if pro:
+        c = pro[0]
+        rows.append((None, None, c[2], c[3], c[1]))
+    return rows, name
 
 
 def ytd_period(title):
@@ -109,6 +189,7 @@ def ytd_period(title):
     return date(y, mon, calendar.monthrange(y, mon)[1]), L
 
 
+PROMPT_VER = 2                                          # 12/21 본토 보고서 营业收入构成 안내를 더함
 PROMPT = """You are reading a Hong Kong-listed company's results announcement / report (PDF text below, table columns separated by " | ").
 
 Company: {name} ({code}).
@@ -122,8 +203,12 @@ For a segment matching none of these, make a short Korean name (Korean only), e.
 Take numbers from the TABLE (exact figures), never rounded figures in the narrative. Convert to MILLIONS of the reporting
 currency. Never estimate or compute anything that is not printed. Rows must be the parts that add up to total revenue
 (no "of which" sub-lines, no inter-segment eliminations unless they are a printed line of the same table).
-If this document does not print a segment / business-line revenue table for exactly that {L}-month cumulative period,
-answer {{"none": "why"}}.
+Mainland China (A-share) reports (12/21): use the "营业收入构成" table (分行业 / 分产品 / 分地区 rows with 合计 = total revenue);
+if 分行业 has only one line, use 分产品 (by product, e.g. 动力电池系统 / 储能电池系统 / 电池材料及回收 / 其他). Never use the
+"占公司营业收入10%以上" table alone, because it omits the small lines and does not add up to total revenue.
+If the table prints only the CURRENT period (no comparative column — common in mainland China reports' "主营业务" tables),
+give the current values and set every "prior" to null. If the document has no segment / business-line revenue table for
+exactly that {L}-month cumulative period, answer {{"none": "why"}}.
 
 Answer with ONLY a JSON object:
 {{"currency": "CNY", "period_end": "YYYY-MM-DD", "months": {L}, "total_current": 0, "total_prior": 0,
@@ -131,6 +216,61 @@ Answer with ONLY a JSON object:
 
 DOCUMENT TEXT:
 {text}"""
+
+
+PROMPT_MULTI = """You are reading a Hong Kong listing document (prospectus) of {name} ({code}). Its financial information
+section prints several historical periods side by side (e.g. three financial years and a recent stub period).
+Give the revenue breakdown by OPERATING SEGMENT (or, for a single-segment company, the business-line revenue breakdown used
+in the financial information / business section) for EVERY period printed in that table.
+Row names: reuse EXACTLY these known Korean names when the meaning is the same: {names}
+Otherwise make a short Korean name (Korean only). Exact table figures in MILLIONS of the reporting currency, never rounded
+narrative figures, never estimates. Rows must add up to total revenue.
+Answer with ONLY a JSON object:
+{{"currency": "CNY", "periods": [{{"period_end": "YYYY-MM-DD", "months": 12, "total": 0, "rows": [{{"name": "...", "value": 0}}]}}]}}
+If no such table, answer {{"none": "why"}}.
+
+DOCUMENT TEXT:
+{text}"""
+
+
+def ask_multi(key, name, names, url):
+    lines = H.fetch_text(url)
+    if not lines:
+        return None, "PDF 글자 없음"
+    ans = ai_seg.claude(PROMPT_MULTI.format(name=name, code=key, names=json.dumps(names, ensure_ascii=False),
+                                            text=H.focus(lines, 90000)))
+    m = re.search(r"\{.*\}", ans or "", re.S)
+    try:
+        j = json.loads(m.group(0)) if m else {}
+    except ValueError:
+        return None, "JSON 깨짐"
+    if not j or j.get("none"):
+        return None, f"표 없음: {str(j.get('none'))[:70]}"
+    out = []
+    per = {}
+    for p in j.get("periods") or []:
+        try:
+            e = date.fromisoformat(str(p.get("period_end"))[:10])
+        except ValueError:
+            continue
+        L = int(p.get("months") or 0)
+        if L not in (3, 6, 9, 12):
+            continue
+        v = {(r.get("name") or "").strip(): H._num(r.get("value")) for r in p.get("rows") or []}
+        v.pop("", None)
+        tot = H._num(p.get("total"))
+        sm = sum(x for x in v.values() if x)
+        if len([x for x in v.values() if x]) < 2 or (tot and sm and abs(sm / tot - 1) > 0.03):
+            continue
+        per[(e, L)] = (v, tot)
+    for (e, L), (v, tot) in per.items():
+        pe = (H._shift(e, -12), L)
+        pv, pt = per.get(pe, ({}, None))
+        out.append({"end": e.isoformat(), "L": L, "cur": v, "pri": pv, "tc": tot, "tp": pt, "ccy": j.get("currency"),
+                    "url": url, "multi": 1})
+    if not out:
+        return None, "쓸 기간 없음"
+    return out, None
 
 
 def ask_back(key, name, names, url, end, L):
@@ -162,6 +302,8 @@ def ask_back(key, name, names, url, end, L):
         return None, "줄이 둘 미만"
     for vals, tot, lab in ((cur, tc, "이번"), (pri, tp, "전년")):
         s = sum(v for v in vals.values() if v)
+        if not s:
+            continue                                   # 전년 칸이 없는 표(본토 보고서) — 이번 칸만. 다음 해 공고 전년 칸으로 검산된다
         if tot and s and abs(s / tot - 1) > 0.03:
             return None, f"{lab} 줄 합 {s:,.0f} ≠ 총매출 {tot:,.0f}"
     big = [v for v in cur.values() if v and abs(v) >= 1000]
@@ -220,14 +362,59 @@ def _same(a, b):
     return _agree(a, b) or _agree_basis(a, b) or _restated(a, b)
 
 
+def _norm(n):
+    return re.sub(r"[\s·・]", "", ko_name(n))
+
+
+def canon(reads):
+    """같은 부문이 읽을 때마다 조금 다른 이름(실험실서비스(Laboratory services) / 실험실 서비스)으로 온다 — 하나로 묶는다.
+    ① 띄어쓰기·영어 괄호를 뗀 이름이 같으면 같은 줄. ② 같은 기간을 두 번 읽었는데 이름만 다르고 값이 0.5% 안으로 딱 맞는
+    줄이 한 쌍뿐이면 같은 줄(CMC 서비스 = CMC(저분자 CDMO)서비스). 새 공고 쪽 이름으로 통일한다."""
+    rs = sorted(reads, key=lambda r: r["end"], reverse=True)
+    alias = {}
+
+    def name(n):
+        k = _norm(n)
+        return alias.setdefault(k, n)
+
+    for r in rs:
+        for part in ("cur", "pri"):
+            r[part] = {name(n): v for n, v in r[part].items()}
+    by_pri = {}
+    for r in rs:
+        if r.get("multi"):
+            continue
+        by_pri[(H._shift(date.fromisoformat(r["end"]), -12).isoformat(), r["L"])] = r
+    for r in rs:                                     # 새 공고(전년 칸)의 이름 ← 옛 공고(이번 칸)의 이름
+        nxt = by_pri.get((r["end"], r["L"]))
+        if not nxt:
+            continue
+        a, b = r["cur"], nxt["pri"]
+        oa = [n for n in a if n not in b and a[n]]
+        ob = [n for n in b if n not in a and b[n]]
+        for n in oa:
+            hit = [m for m in ob if abs(a[n] - b[m]) <= 0.005 * max(abs(a[n]), abs(b[m]))]
+            if len(hit) == 1:
+                alias[_norm(n)] = hit[0]
+    for r in rs:                                     # 붙인 별칭으로 다시
+        for part in ("cur", "pri"):
+            r[part] = {alias.get(_norm(n), n): v for n, v in r[part].items()}
+    return rs
+
+
 def accept(reads):
     """읽은 것들 -> {(종료일, 누적 개월): 값}. 아래 둘 중 하나면 싣는다.
     ① 그 기간을 두 번 읽은 값(그 해 공고 이번 칸 · 다음 해 공고 전년 칸)이 맞음
     ② 그 공고의 전년 칸이 이미 실린 1년 전 값과 맞음 — 같은 표·같은 칸 방향을 맞게 읽었다는 뜻(최신 기간, 다시 쓴 해)
     '맞음' = 줄마다 0.5% 안 · 다시 쓴 해는 맞는 줄이 절반 이상 / 큰 줄 둘 이상 딱 맞음 / 총합 같고 큰 줄 하나 딱 맞음."""
-    by_cur = {(r["end"], r["L"]): r for r in reads}
+    # 같은 기간을 정기 공고와 투자설명서가 둘 다 담으면 정기 공고 쪽을 '이번 칸'으로
+    by_cur = {}
+    for r in sorted(reads, key=lambda r: bool(r.get("multi")), reverse=True):
+        by_cur[(r["end"], r["L"])] = r
     by_pri = {}
     for r in reads:
+        if r.get("multi"):
+            continue                                   # 투자설명서의 '전년'은 같은 서류 안이라 독립된 두 번째 읽기가 아니다
         pe = H._shift(date.fromisoformat(r["end"]), -12).isoformat()
         by_pri[(pe, r["L"])] = r
     ok, why = {}, {}
@@ -239,9 +426,33 @@ def accept(reads):
             ok[k] = r["cur"]
         else:
             why[k] = "두 번 읽은 값이 다름" if nxt else "다음 해 공고 없음 + 전년 칸이 이어지지 않음"
+    # ③ 전년 칸이 없는 본토 표(이번 칸만 — 칸을 헷갈릴 일이 없다)는 줄 합이 그 서류 총매출과 2% 안이면 싣는다
+    #    (본토 반기·연간 '主营业务' 표는 전년 칸이 없어 ①·②로 못 잇던 것 — 타이거메드 1H18·1H19 · 파마론 2018, 12/17)
+    for k in sorted(by_cur):
+        r = by_cur[k]
+        if k in ok or r.get("multi") or any(v for v in r["pri"].values()):
+            continue
+        sm = sum(v for v in r["cur"].values() if v)
+        if r.get("tc") and sm and abs(sm / r["tc"] - 1) <= 0.02:
+            ok[k] = r["cur"]
+            why.pop(k, None)
+    # 투자설명서: 그 서류의 한 기간이라도 정기 공고(다른 서류)와 맞았으면 그 서류를 믿고 나머지 기간도 싣는다(합=총매출 3% 안은 이미 봤다)
+    trusted = {r["url"] for r in reads if r.get("multi") and (r["end"], r["L"]) in ok and by_cur.get((r["end"], r["L"])) is r}
+    for r in reads:
+        if r.get("multi"):
+            k = (r["end"], r["L"])
+            nxt = by_pri.get(k)
+            if nxt and nxt["url"] != r["url"] and _same(r["cur"], nxt["pri"]):
+                trusted.add(r["url"])
+    for r in reads:
+        k = (r["end"], r["L"])
+        if r.get("multi") and r["url"] in trusted and k not in ok and by_cur.get(k) is r:
+            ok[k] = r["cur"]
+            why.pop(k, None)
     # 기준이 바뀐 해: 새 기준 첫해 공고의 전년 칸은 회사가 '새 기준으로 다시 쓴' 1년 전 숫자다(아심켐 2025: 상업화·임상 CDMO
     # → 소분자 CDMO). 옛 기준 값과 총합이 같고 큰 줄 하나가 딱 맞으면(_restated) 그 1년 전 칸을 새 기준 값으로 바꿔 끼운다 —
     # 그래야 새 기준 줄이 한 해 더 길어진다. 바꾸는 건 새 기준 이름이 옛 값에 거의 없을 때만.
+    cands = {}
     for k in sorted(ok, reverse=True):
         r = by_cur.get(k)
         if not r:
@@ -251,8 +462,20 @@ def accept(reads):
         if not old or set(old) == set(new):
             continue
         tot = sum(v for v in new.values() if v) or 1
-        if sum(v for n, v in new.items() if v and n in old) < 0.5 * tot and _restated(old, new):
-            ok[pe] = {n: v for n, v in new.items() if v is not None}
+        so = sum(v for v in old.values() if v) or 1
+        disjoint = not (_bigset(old) & _bigset(new))
+        if sum(v for n, v in new.items() if v and n in old) < 0.5 * tot and (
+                _restated(old, new) or (disjoint and abs(so / tot - 1) <= 0.005)):
+            # 이름이 하나도 안 겹치는 개편(우시앱텍 2021: 지역별 실험실 → 화학·테스트·생물학)은 총합이 같으면 회사가 다시 쓴 숫자로
+            cands[pe] = {n: v for n, v in new.items() if v is not None}
+    # 한 해 안의 누적(반기·연간)을 다 바꿀 수 있을 때만 바꾼다 — 반만 바꾸면 '새 기준 연간 − 옛 기준 반기'가 돼 하반기가 빈다(타이거메드 2019)
+    for y in {k[0][:4] for k in cands}:
+        yk = [k for k in ok if k[0][:4] == y]
+        newn = {n for k in yk if k in cands for n in cands[k]}
+        if all(k in cands or _bigset(ok[k]) <= newn for k in yk):
+            for k in yk:
+                if k in cands:
+                    ok[k] = cands[k]
     # 다시 쓴 1년 전 누적(다음 해 공고 전년 칸) — 같은 해 안에서 기준이 바뀐 회사(우시앱텍: 3분기 보고서는 옛 기준, 연간은 매각
     # 사업을 뺀 새 기준)의 4분기를 '새 기준 연간 − 새 기준 9개월'로 빼려고 둔다. 이미 실린 값과 맞는(_same) 것만.
     alt = {}
@@ -323,24 +546,8 @@ def same_basis(got, per, cad):
     """뒤 기간과 같은 기준으로 이어지는 옛 기간만 남긴다(12/17 우시바이오: 손값은 'CRDMO/상품', 옛 공고는 '임상 단계별'이라
     이름이 하나도 안 겹친다 — 섞으면 그림이 엉킨다). 최신부터 거꾸로 가며, 큰 줄(5%+) 값의 절반 이상이 바로 뒤 기간의 이름과
     겹쳐야 잇는다. 한 번 끊기면 그 앞은 버린다."""
-    allp = {}
-    for (e, m), v in per.items():
-        if m == cad:
-            allp[e] = (v, "hand")
-    for (e, m), v in got.items():
-        allp.setdefault(e, (v, "ai"))
-    keep, nxt = {}, None
-    for e in sorted(allp, reverse=True):
-        v, src = allp[e]
-        if nxt is not None:
-            tot = sum(x for x in v.values() if x) or 1
-            big = {n: x for n, x in v.items() if x and x > 0.05 * tot}
-            if sum(x for n, x in big.items() if n in nxt) < 0.5 * sum(big.values()):
-                break
-        if src == "ai":
-            keep[(e, cad)] = v
-        nxt = {n for n, x in v.items() if x}
-    return keep
+    # 12/17 회원님 "1H18 부터 채우라니까" — 기준이 바뀌어도 버리지 않는다. 화면이 바뀐 자리에 점선을 긋는다(build.py marks).
+    return {k: v for k, v in got.items() if k not in per}
 
 
 def ko_name(n):
@@ -372,7 +579,17 @@ def run(keys, list_only=False):
         except Exception as e:
             print(f"  {key} 공고 목록 못 받음: {e}")
             continue
+        if key in A_SHARE and not list_only or (list_only and key in A_SHARE):
+            try:
+                have_k = {(e, L) for e, L, *_ in rows if e}
+                cn = [r_ for r_ in cn_listing(A_SHARE[key]) if (r_[0], r_[1]) not in have_k]
+                rows = [r_ for r_ in rows if r_[0]] + cn + [r_ for r_ in rows if not r_[0]]
+                print(f"  {key} 본토 정기보고서 {len(cn)}건 더함")
+            except Exception as e:
+                print(f"  {key} 본토 공시 목록 못 받음: {e}")
         b = back.setdefault(key, {"names": [], "reads": {}, "tried": {}})
+        if b.get("pv", 1) < PROMPT_VER:                # 프롬프트를 고치면 못 읽은 공고를 한 번 더 읽힌다
+            b["tried"], b["pv"] = {}, PROMPT_VER
         rec, hnames, per = hand.get(key, ({}, [], {}))
         # '손값' = 손값 파일 + 앞으로 이은 AI 기간. 앞서 이 파일이 만든 옛 기간·이름은 빼고 다시 계산한다(매번 같은 결과)
         fwd = [r for r in (stocks.get(key) or {}).get("periods") or [] if not r.get("back")]
@@ -388,10 +605,34 @@ def run(keys, list_only=False):
         print(f"{key} {name}: 공고 {len(rows)}건 · 칸 {cad}개월 · 손값 {len(per)}칸")
         if list_only:
             for e, L, t, u, d in rows:
-                print(f"   {e} {L:>2}개월 {d} {t[:80]}")
+                print(f"   {e} {L}개월 {d} {t[:80]}")
             continue
         for e, L, t, u, d in rows:                     # 최신부터 — 이름이 새 공고에서 옛 공고로 이어지게
             if u in b["reads"] or b["tried"].get(u, 0) >= 2:
+                continue
+            if e is None:                              # 투자설명서 — 상장 전 몇 해치를 한 번에
+                if any(x.startswith(u) for x in b["reads"]) or b["tried"].get(u, 0) >= 2 or A_SHARE.get(key):
+                    continue
+                if time.time() - t0 > SECS or calls >= MAX_CALLS:
+                    break
+                calls += 1
+                try:
+                    got, why = ask_multi(key, name, names, u)
+                except ai_seg.Limited as ex:
+                    print(f"  ! 한도 — 멈춤: {str(ex)[:150]}")
+                    calls = MAX_CALLS
+                    break
+                except Exception as ex:
+                    got, why = None, f"오류 {type(ex).__name__}: {str(ex)[:100]}"
+                print(f"   투자설명서 {t[:50]} → {why or '읽음 ' + ', '.join(sorted({g['end'] + '/' + str(g['L']) for g in got}))}")
+                if got:
+                    for i, g in enumerate(got):
+                        b["reads"][u + f"#{i}"] = g
+                        for n in g["cur"]:
+                            if n not in names:
+                                names.append(n)
+                else:
+                    b["tried"][u] = b["tried"].get(u, 0) + 1
                 continue
             if e.year < 2018 and L != 12:
                 continue
@@ -419,8 +660,15 @@ def run(keys, list_only=False):
             else:
                 b["tried"][u] = b["tried"].get(u, 0) + 1
         b["names"] = [n for n in names if n not in hnames]
-        ok, why = accept(list(b["reads"].values()))
+        ok, why = accept(canon([json.loads(json.dumps(r)) for r in b["reads"].values()]))
         got = derive(ok, cad, getattr(accept, "alt", {}))
+        if cad == 3:
+            # 분기 회사라도 옛 해는 분기 사업부가 없다(우시앱텍 2018~21: 분기 보고서에 사업부 표 없음) — 반기로도 만들어 둔다.
+            # 화면은 분기 그림 밑에 '반기 사업부' 긴 그림(1H18~)을 따로 그린다(build.py seg.h).
+            q_years = {e[:4] for (e, m) in got}
+            for (e, m), v in derive(ok, 6, getattr(accept, "alt", {})).items():
+                if e[:4] not in q_years:
+                    got[(e, 6)] = v
         b["why"] = {f"{k[0]}/{k[1]}": w for k, w in why.items()}
         lst = [r for r in (stocks.get(key) or {}).get("periods") or [] if not r.get("back")]
         hp = ((rec.get("seg") or {}).get("periods") or []) if rec.get("seg") else []
@@ -464,7 +712,7 @@ def run(keys, list_only=False):
 if __name__ == "__main__":
     a = sys.argv[1:]
     lo = "--list" in a
-    keys = [x for x in a if ":" in x] or DEFAULT
+    keys = [x for x in a if ":" in x] or (DEFAULT + [k for k in AH_QUEUE if k not in DEFAULT])
     more = run(keys, lo)
     if os.environ.get("GITHUB_OUTPUT") and more:
         open(os.environ["GITHUB_OUTPUT"], "a").write("more=1\n")

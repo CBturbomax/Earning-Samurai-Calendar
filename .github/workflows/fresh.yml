@@ -11,6 +11,7 @@
 #
 # **여기가 이 파일들의 주인이다** (numbers.yml·collect.yml 에서 옮겨 왔다):
 #   data/earnings_jp_past.json · data/monthly_jp.json · data/monthly_nums_fresh_jp.json
+#   data/jp_shogo.json(TDnet 商号変更 — 이름 바뀐 회사 장부가 일본은 이것으로 확인한다, 12/18)
 #   data/financials_jp.json · data/segments_jp.json
 #   data/briefs_jp.json · data/briefs_us.json · data/live_us.json
 # 다른 워크플로는 읽기만 한다. 두 워크플로가 같은 파일에 쓰면 한쪽 수집분이

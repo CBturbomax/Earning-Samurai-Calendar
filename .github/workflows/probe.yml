@@ -17,18 +17,33 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: 🔎 주주·임원 지분 자료를 CI 에서 받을 수 있나(12/14)
+      - name: 🔎 결산단신 첨부의 매출총이익을 읽나(12/21 GPM)
         continue-on-error: true
-        env:
-          K: ${{ secrets.EDINETDB_KEY }}
         run: |
-          U="Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0"
-          { echo "== status"; curl -sS -H "X-API-Key: $K" "https://edinetdb.jp/v1/status" | head -c 600; echo
-            echo "== text-blocks"; curl -sS -H "X-API-Key: $K" "https://edinetdb.jp/v1/companies/E07801/text-blocks" | python3 -c "import sys,json;d=json.load(sys.stdin);print(json.dumps(d,ensure_ascii=False)[:2500])"
-            echo "== shareholders full"; curl -sS -H "X-API-Key: $K" "https://edinetdb.jp/v1/companies/E07801/shareholders" | python3 -c "import sys,json;d=json.load(sys.stdin);print(len(d.get('data',[])), json.dumps(d['data'][:3],ensure_ascii=False)[:2000]); print({k:v for k,v in d.items() if k!='data'})"
-            echo "== major full"; curl -sS -H "X-API-Key: $K" "https://edinetdb.jp/v1/companies/E07801/major-shareholders" | python3 -c "import sys,json;d=json.load(sys.stdin);print(len(d.get('data',[])), [ (r.get('fiscal_year'),r.get('holder_name'),r.get('ratio_pct')) for r in d['data'][:12]]); print({k:v for k,v in d.items() if k!='data'})"
-            echo "== edinet v2 body"; curl -sS "https://api.edinet-fsa.go.jp/api/v2/documents.json?date=2026-12-10&type=2" | head -c 300; echo
-          } > /tmp/probe.txt 2>&1
+          python3 - > /tmp/probe.txt 2>&1 <<'PY'
+          import json, urllib.request, scrape_fin_jp as fj
+          UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/124.0"}
+          def get(u, b=False):
+              return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=40).read()
+          for code in ("7974", "9983", "4911"):
+              try:
+                  j = json.loads(get(f"https://webapi.yanoshin.jp/webapi/tdnet/list/{code}.json?limit=300&hasXBRL=1"))
+              except Exception as e:
+                  print(code, "list fail", e); continue
+              items = [it.get("Tdnet", it) for it in j.get("items") or []]
+              items = [it for it in items if it.get("url_xbrl") and fj.TANSHIN.search(it.get("title") or "") and not fj.NOT_TANSHIN.search(it.get("title") or "")]
+              print(code, "tanshin", len(items), "oldest", min((it["pubdate"] for it in items), default=""))
+              for it in items[::max(1, len(items) // 4)][:5]:
+                  fn = it["url_xbrl"].rsplit("/", 1)[-1]
+                  try:
+                      blob = get(f"https://www2.jpx.co.jp/disc/{code}0/{fn}")
+                  except Exception as e:
+                      print("  ", it["pubdate"][:10], "zip fail", e); continue
+                  g = fj.read_gp(blob)
+                  v = fj.read_summary(blob) or {}
+                  rev = {k: x for k, x in __import__("json").loads(json.dumps({})).items()}
+                  print("  ", it["pubdate"][:10], it["title"][:40], "gp", sorted(g.items())[:4])
+          PY
       - name: 결과를 probe-out 가지에
         if: always()
         run: |

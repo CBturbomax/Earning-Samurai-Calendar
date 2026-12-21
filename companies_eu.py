@@ -7,7 +7,7 @@
 yh 는 야후 시세 기호(시총 scrape_caps 용). 회사를 더하고 빼려면 여기만 고치면 된다 — scrape_eu.py 가 다음 실행에 받는다.
 """
 
-GROUP_ORDER = ["화장품·미용", "명품·의류", "반도체", "전력기기·전선", "기타"]
+GROUP_ORDER = ["화장품·미용", "명품·의류", "반도체", "전력기기·전선", "바이오", "기타"]
 
 # 코드: (한글 이름, 영문 이름, stockanalysis 거래소/코드, 야후 기호, 업종 묶음)
 LIST = {
@@ -41,6 +41,12 @@ LIST = {
     "NEX":   ("넥상스", "Nexans", "epa/NEX", "NEX.PA", "전력기기·전선"),
     "NKT":   ("NKT", "NKT", "cph/NKT", "NKT.CO", "전력기기·전선"),
     "SIE":   ("지멘스", "Siemens", "etr/SIE", "SIE.DE", "전력기기·전선"),
+    # 바이오 — 회원님 12/17("여기 나오는 바이오 회사들 다 넣어") · CDMO·공장 소모품·제약
+    "LONN":  ("론자", "Lonza", "swx/LONN", "LONN.SW", "바이오"),
+    "SRT3":  ("사토리우스", "Sartorius", "etr/SRT3", "SRT3.DE", "바이오"),
+    "BANB":  ("바켐", "Bachem", "swx/BANB", "BANB.SW", "바이오"),
+    "MRK":   ("머크 KGaA", "Merck KGaA", "etr/MRK", "MRK.DE", "바이오"),
+    "ROG":   ("로슈", "Roche", "swx/ROG", "ROG.SW", "바이오"),
 }
 
 COMPANIES = {c: {"name": v[0], "en": v[1], "sa": v[2], "yh": v[3], "sector": v[4]} for c, v in LIST.items()}

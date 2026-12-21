@@ -110,7 +110,7 @@ NOTABLE = {
     "WDC": ("웨스턴디지털", "Western Digital", "하드웨어·네트워크"),
     "STX": ("씨게이트", "Seagate Technology", "하드웨어·네트워크"),
     "NTAP": ("넷앱", "NetApp", "하드웨어·네트워크"),
-    "PSTG": ("퓨어스토리지", "Pure Storage", "하드웨어·네트워크"),
+    "P": ("에버퓨어", "Everpure (옛 Pure Storage · 옛 코드 PSTG)", "하드웨어·네트워크"),
     "JBL": ("자빌", "Jabil", "하드웨어·네트워크"),
     "FLEX": ("플렉스", "Flex", "하드웨어·네트워크"),
 
