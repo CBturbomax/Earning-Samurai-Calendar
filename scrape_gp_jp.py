@@ -35,6 +35,9 @@ COST = {"cost": ("CostOfSales", "CostOfSalesIFRS", "OperatingCost", "CostOfSales
         "rwy": ("OperatingExpensesAndCostOfSalesOfTransportationRWY", "OperatingExpensesAndCostOfSalesOfTransportationOpeCFRWY")}
 # 비용을 성질별로만 내는 회사(호야·DMG모리) — 원가 = 원재료비 + 재고 증감(비용 쪽 부호). 옛 소스는 -29%와 65%를 오갔다
 MAT = {"7741", "6141"}
+# 영업수익(임대·수수료 포함)과 매출액을 따로 적는 소매 — 소스가 3Q24 부터 둘을 섞어 매출이 틀어졌다(세븐앤아이 2,618 → 4,134 → 2,373).
+# 매출 = 영업수익, 총이익 = 영업총이익으로 한 줄로 맞춘다(rec['v'] = 분기 영업수익).
+OPR = {"3382", "8233", "8273"}
 WAYS = ("gp", "ogp", "cns", "cost", "rwy")
 # 원가 줄이 아예 없는데 다른 소스가 영업이익률이나 엉뚱한 값(163%·-28%)을 GPM 으로 준 회사 — 비운다(12/22 원문 대조)
 NONE = {"4755", "2371", "9436", "547A", "7199", "471A", "7383", "5139", "9432", "4432", "5136", "4380", "6037"}
@@ -75,6 +78,12 @@ def gross(d, way):
     def first(ns):
         return next((d[n] for n in ns if n in d), None)
     rev = first(REV)
+    if way == "opr":
+        rev, g, c = d.get("OperatingRevenue1"), d.get("OperatingGrossProfit"), d.get("CostOfSales")
+        if rev is None and d.get("NetSales") and d.get("OperatingRevenue2"):
+            rev = d["NetSales"] + d["OperatingRevenue2"]
+        g = g if g is not None else rev - c if rev and c else None
+        return (rev, g) if rev and g is not None else None
     if way == "mat":
         c = d.get("RawMaterialsAndConsumablesUsedIFRS")
         g = next((v for k, v in d.items() if k.startswith("ChangesIn") and ("WorkInProgress" in k or "WorkInProces" in k)), 0)
@@ -117,7 +126,7 @@ def add(rec, rows, code=""):
     old = rec.get("w") or ""
     if old and old[0] != side:                    # 연결을 새로 내거나 그만둔 회사 — 두 기준의 누계를 서로 빼지 않는다
         rec["c"] = {}
-    ways = ["mat"] if code in MAT else [old[1:], *WAYS] if old else WAYS
+    ways = ["mat"] if code in MAT else ["opr"] if code in OPR else [old[1:], *WAYS] if old else WAYS
     for w in ways:
         got = {k[:-2]: g for k, d in rows.items() if k[-1] == side and (g := gross(d, w))}
         if got:
@@ -131,10 +140,21 @@ def add(rec, rows, code=""):
     top = max(k[-10:] for k in c)
     rec["c"] = {k: v for k, v in sorted(c.items()) if k[-10:] >= f"{int(top[:4]) - 2}{top[4:]}"}
     rec["q"] = dict(sorted({**quarters(rec["c"]), **rec.get("q", {})}.items()))
+    if code in OPR:
+        rec["v"] = dict(sorted({**revs(rec["c"]), **rec.get("v", {})}.items()))
     return True
 
 
-def put(points, code, q):
+def revs(cum):
+    """누계 → {분기 종료일: 매출}."""
+    by = {}
+    for k, v in cum.items():
+        a, b = k.split("/")
+        by.setdefault(a, {})[months(a, b)] = (b, v[0])
+    return {b: v - (m[n - 3][1] if n > 3 else 0) for m in by.values() for n, (b, v) in m.items() if n == 3 or n - 3 in m}
+
+
+def put(points, code, q, rev=None):
     """build.load_fin 이 부른다 — 빈 분기를 채우고, 원문과 크게 다른 칸은 원문으로 바꾼다.
     바꾸는 조건: 다른 분기는 두 값이 같은 회사(가운데 차이 1%p 안)인데 이 칸만 3%p 넘게 다르고, 앞뒤 1년 원문 값과도 더 멀 때."""
     from scrape_gp_us import fill
@@ -144,6 +164,13 @@ def put(points, code, q):
             p.pop("gpr", None)
     if code in NONE:
         return 0
+    if code in OPR:                               # 매출부터 바로잡고, 원문이 있는 분기의 GPM 은 원문으로
+        for p in points:
+            p.pop("gp", None)
+            p.pop("gpr", None)
+            v = next((v for e, v in (rev or {}).items() if p.get("end") and abs((date.fromisoformat(e) - date.fromisoformat(p["end"])).days) <= 10), None)
+            if v and p.get("rev") and abs(p["rev"] / v - 1) > .02:
+                p["rev"] = v
     day = {e: date.fromisoformat(e) for e in q}
     both = []
     for p in points:
