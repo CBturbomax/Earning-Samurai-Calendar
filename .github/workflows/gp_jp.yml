@@ -1,0 +1,26 @@
+# 일본 GPM — 결산단신 첨부 손익계산서의 매출총이익(12/22, scrape_gp_jp.py 머리말). 새 결산단신만 읽는다.
+name: 일본 GPM
+on:
+  schedule:
+    - cron: '26 4,7,10,14 * * *'   # 일본 시간 13·16·19·23시대 — 발표가 몰리는 15시 뒤와 장 뒤
+  workflow_dispatch:
+    inputs:
+      days: {description: '며칠 앞까지(TDnet 은 한 달 남짓만 남는다)', required: false, default: '4'}
+permissions:
+  contents: write
+concurrency:
+  group: gp-jp
+jobs:
+  run:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GP_DAYS: ${{ inputs.days || '4' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scrape_gp_jp.py
+      - run: bash .github/scripts/save_owned.sh "일본 GPM $(date -u +%F' '%H:%M) [skip ci]" data/gp_jp.json
