@@ -26,12 +26,12 @@ CTX = re.compile(r"^(Current|Prior1|)(YTD|Year|Interim|AccumulatedQ[1-4])Duratio
 CASH = re.compile(r"(qccf|accf|accs|cf\d\d|qncf|ancf|[a-z]cf)\d*-")
 REV = ("NetSales", "OperatingRevenue1", "OperatingRevenue2", "OperatingRevenues", "RevenueIFRS", "Revenue2IFRS", "NetSalesIFRS", "OperatingRevenueIFRS",
        "OperatingRevenuesIFRS", "Revenue", "SalesRevenueIFRS", "NetSalesOfCompletedConstructionContractsCNS", "TotalNetRevenuesIFRS", "RevenuesUS",
-       "NetSalesUS", "OperatingRevenueRWY", "GrossOperatingRevenue", "OperatingRevenueCMD", "OperatingRevenueELE", "OperatingRevenueGAS", "OperatingRevenueWAT")
+       "NetSalesUS", "OperatingRevenueRWY", "GrossOperatingRevenue", "OperatingRevenueCMD", "OperatingRevenueELE", "OperatingRevenueGAS", "OperatingRevenueWAT", "BusinessRevenues", "RevenueFromExternalCustomersIFRS")
 GROSS = {"gp": ("GrossProfit", "GrossProfitIFRS", "GrossProfitOrLossIFRS", "GrossProfitUS", "GrossProfitNet"),
          "ogp": ("OperatingGrossProfit", "OperatingGrossProfitIFRS", "OperatingGrossProfitNetGP"),
          "cns": ("GrossProfitOnCompletedConstructionContractsCNS",)}
 COST = {"cost": ("CostOfSales", "CostOfSalesIFRS", "OperatingCost", "CostOfSalesUS", "CostOfRevenueIFRS", "CostOfSalesOfCompletedConstructionContractsCNS",
-                 "OperatingCosts", "OperatingCostIFRS", "CostOfServicesIFRS", "CostOfRevenue"),
+                 "OperatingCosts", "OperatingCostIFRS", "CostOfServicesIFRS", "CostOfRevenue", "CostOfRawMaterialsCOS"),
         "rwy": ("OperatingExpensesAndCostOfSalesOfTransportationRWY", "OperatingExpensesAndCostOfSalesOfTransportationOpeCFRWY")}
 WAYS = ("gp", "ogp", "cns", "cost", "rwy")
 
@@ -105,8 +105,11 @@ def quarters(cum):
 
 def add(rec, rows):
     """새 결산단신 한 장을 그 회사 기록에 더한다. rec = {q: 분기 GPM, c: 최근 누계, w: 방법('Cgp' 따위)}."""
-    side = rec["w"][0] if rec.get("w") else "C" if any(k.endswith("|C") and any(n in d for n in REV) for k, d in rows.items()) else "N"
-    ways = [rec["w"][1:]] if rec.get("w") else WAYS
+    side = "C" if any(k.endswith("|C") and any(n in d for n in REV) for k, d in rows.items()) else "N"
+    old = rec.get("w") or ""
+    if old and old[0] != side:                    # 연결을 새로 내거나 그만둔 회사 — 두 기준의 누계를 서로 빼지 않는다
+        rec["c"] = {}
+    ways = [old[1:], *WAYS] if old else WAYS
     for w in ways:
         got = {k[:-2]: g for k, d in rows.items() if k[-1] == side and (g := gross(d, w))}
         if got:
