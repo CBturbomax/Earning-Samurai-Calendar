@@ -233,7 +233,7 @@ def fpi(shard, out):
                                     continue
                                 for q in list(need):
                                     for sc in (1, 1e3, 1e6, 1e9, 1e8):
-                                        m = [(a, k, v) for a, vs in rows for k, v in enumerate(vs) if abs(v) > 20 and abs(v * sc / need[q] - 1) < 0.003]
+                                        m = [(a, k, v) for a, vs in rows if re.search(r'revenue|sales|turnover|income from|total', a, re.I) for k, v in enumerate(vs) if abs(v) > 20 and abs(v * sc / need[q] - 1) < 0.003]
                                         if m:
                                             rec.setdefault(q.isoformat(), []).append([fd, x["name"], sc, [y[:2] for y in m][:4],
                                                                                       [[a[:80], vs[:8]] for a, vs in rows if vs][:45]])
