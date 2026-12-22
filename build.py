@@ -12253,7 +12253,9 @@ function segRender(id) {
   const visY = j => has(j) && !offY.has(j);
   const visJ = names.map((_, j) => j).filter(visY);
   let label = null;
-  if (visJ.length > 4) {
+  // 기준이 바뀌어 옛·새 이름이 이어지는 그림은 이름 수가 아니라 **한 기간에 같이 그려지는 선 수**로 센다(론자: 이름 10개, 동시에는 4개 이하 — 12/22)
+  const conc = marks ? Math.max(0, ...pts.map((r, i) => visJ.filter(j => yoy(i, j) != null).length)) : visJ.length;
+  if (conc > 4) {
     const recent = j => pts.slice(-4).reduce((a, r) => a + (r[j + 1] || 0), 0);
     // 개수는 정하지 않는다 — 큰 순으로 담다가 합이 매출의 70% 를 넘으면 멈춘다(한 부문이 70% 면 하나, 고르게 나뉘면 셋까지).
     // 그래도 매출의 20% 넘는 부문은 빠뜨리지 않는다.
@@ -12349,8 +12351,9 @@ const pcN = v => { const r = Math.round(v * 100); return (r === 0 ? 0 : r) + '%'
 function yoyMap(vals, recent) {
   const [lo, hi] = yoyRange(vals, recent);
   const vmax = Math.max(hi, ...vals), vmin = Math.min(lo, ...vals);
-  const top = vmax > hi ? 0.2 : 0, bot = vmin < lo ? 0.15 : 0, core = 1 - top - bot;
-  const pos = v => v > hi ? bot + core + top * (v - hi) / (vmax - hi)
+  // 끝값이 눈금과 1%p 도 안 떨어지면 띠를 안 만든다 — 눈금에 -20% 가 두 번 찍혔다(론자 사업부 -20.4%, 12/22)
+  const top = vmax > hi + 0.01 ? 0.2 : 0, bot = vmin < lo - 0.01 ? 0.15 : 0, core = 1 - top - bot;
+  const pos = v => v > hi && !top ? 1 : v < lo && !bot ? 0 : v > hi ? bot + core + top * (v - hi) / (vmax - hi)
                  : v < lo ? bot * (v - vmin) / (lo - vmin)
                  : bot + core * (v - lo) / (hi - lo);
   const ticks = [lo, 0, hi].filter((v, k) => k === 1 || v !== 0);
@@ -12654,6 +12657,7 @@ function finChart(f, rg) {
   let keep = all.map((p, i) => i).filter(i => labFrom18(all[i][0])).slice(-N);
   if (rg) keep = keep.filter(i => { const q = cmpQi(all[i][0]); return q != null && q >= rg[0] && q <= rg[1]; });   // 기간 막대(12/10)
   const pts = keep.map(i => all[i]), yoy = keep.map(i => yoyAll[i]);
+  if (!pts.length) return '';                  // 1Q18 뒤 숫자가 없는 회사(옛 분기만 남은 일본 9636·1997) — 상세창이 통째로 멈췄다(12/22)
   const latest = pts.length ? pts[pts.length - 1][0] : '';
   // 다음 분기 가이던스 E칸(회원님 12/11) — 맨 오른쪽에 노란 띠 + 점선 막대. 최신 실적 바로 다음 분기일 때만
   // (실시간 서버가 새 분기를 얹었으면 그 전망은 지난 것이라 뺀다). 기간 막대로 끝을 잘랐을 때도 뺀다.
@@ -12875,7 +12879,7 @@ function finChart(f, rg) {
     const M = yoyMap(vs, vs.slice(-12)), lo = M.lo, hi = Infinity;
     const gy = v => BASE2 - (BASE2 - T2) * M.pos(v);
     const yTy = o => { const y = gy(o[1]), dn = (o[1] < 0 && o[1] >= lo) || o[1] > hi;
-      return dn ? y + 21 : y - 10; };
+      return dn && y + 21 < BASE2 - 4 ? y + 21 : y - 10; };   // 바닥 가까운 음수는 위로 — 아래로 내리면 분기 이름과 겹쳤다(론자 2H24 -3%, 12/22)
     const ticks = M.ticks;
     const axis = M.breaks.map(v => '<line x1="' + L + '" y1="' + gy(v).toFixed(1) + '" x2="' + (W - R) + '" y2="' + gy(v).toFixed(1) +
       '" style="stroke:rgba(255,255,255,.35);stroke-dasharray:4 4"/>').join('') + ticks.map(v =>
@@ -13569,7 +13573,7 @@ function cmpCard(c, ci, colorOf) {
       (pct != null ? '<span class="bar"><i style="width:' + Math.max(2, Math.round(pct * 100)) + '%"></i></span>' : '') + '</button>';
   };
   const last = (f => f && f.points && f.points.length ? f.points[f.points.length - 1] : null)(D.fin && D.fin[k]);
-  const usd = (v, lab) => { const i = cmpQi(lab), fx = i != null ? cmpFx(cur, i) : null; return v != null && fx ? fmtN(v / fx / 1e6) : '—'; };
+  const usd = (v, lab) => { const fx = usdRate(cur, lab); return v != null && fx ? fmtN(v / fx / 1e6) : '—'; };   // 반기는 두 분기 평균 환율 — 그림과 같은 값(12/22)
   let h = '<div class="cmpcard"><div class="cmphd">' + FL(k.split(':')[0]) + ' <b>' + esc(r ? r[2] : k) + '</b>' +
     '<span class="dim">' + esc(k.split(':')[1]) + '</span>' +
     '<button type="button" class="cmpx" data-cmpdel="' + ci + '" title="이 회사를 빼기">✕</button></div>';
@@ -13632,8 +13636,9 @@ function cmpDraw() {
   // 반기만 내는 회사(론자·우시바이오)와 분기 회사(삼성바이오)를 한 그림에 두면 반기 값이 두 배로 보인다 — 하나라도 반기 회사면
   // 분기 회사의 두 분기를 더해 반기로 맞춘다(12/22 CDMO 비교). 「반기로 맞춤」 단추로 끄고 켠다.
   const anyH = [...data, ...cdata].some(d => typeof d !== 'string' && [...d.values()].some(x => x.h));
-  const HV = anyH && CS.hv !== 0;
-  if (anyH) ctl.insertAdjacentHTML('beforeend', ' <button type="button" class="cmpb' + (HV ? ' on' : '') + '" data-cmphv="' + (HV ? 0 : 1) + '">반기로 맞춤</button>');
+  const anyQ = [...data, ...cdata].some(d => typeof d !== 'string' && [...d.values()].some(x => !x.h));   // 다 반기 회사면 맞출 것이 없다
+  const HV = anyH && anyQ && CS.hv !== 0;
+  if (anyH && anyQ) ctl.insertAdjacentHTML('beforeend', ' <button type="button" class="cmpb' + (HV ? ' on' : '') + '" data-cmphv="' + (HV ? 0 : 1) + '">반기로 맞춤</button>');
   if (HV) [data, cdata].forEach(A => A.forEach((d, j) => { if (typeof d !== 'string') A[j] = cmpHalf(d); }));
   let lo = Infinity, hi = -Infinity;
   [...data, ...cdata].forEach((d, j) => {
