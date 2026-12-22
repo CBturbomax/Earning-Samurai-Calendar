@@ -710,7 +710,8 @@ def pack_fin(rec, key=""):
     라벨은 받아둔 값을 쓰지 않고 여기서 다시 매긴다 — 종료일만 있으면 되므로
     표기 규칙을 고칠 때 4천 종목을 다시 받지 않아도 된다.
     """
-    out = {k: rec[k] for k in ("freq", "eps", "cur", "src", "prLast") if rec.get(k)}
+    # marks·yoyo: 사업을 팔아 회사가 기준을 바꾼 자리(점선)와 같은 기준끼리 견준 전년비(data/eu_hand 의 론자, 12/22)
+    out = {k: rec[k] for k in ("freq", "eps", "cur", "src", "prLast", "marks", "yoyo") if rec.get(k)}
     if rec.get("freq") in ("Q", "H"):
         pts = dedup_points(rec.get("points") or [])
         if key.startswith("hk:"):   # 일본·미국의 같은 값 두 분기는 다른 탈(분기 하나가 겹쳐 들어옴)이다 — 반기 회사가 아니다
@@ -3111,6 +3112,8 @@ def eu_seg_hand(sub="eu_seg", prefix="eu:"):
                     one[ax]["one"] = 1
                 if g.get("marks"):       # 공시 기준 바뀐 자리 점선(진스크립트 1H24 레전드 연결 제외, 12/17) — 둘로 안 나누고 한 그림에
                     one[ax]["marks"] = g["marks"]
+                if g.get("ci"):          # 이름마다 색 번호 — 때가 안 겹치는 옛·새 사업부가 같은 색을 나눠 쓴다(론자 12/22)
+                    one[ax]["ci"] = [g["ci"][j] for j in keep]
                 if g.get("yoyo"):        # 회사가 같은 기준으로 다시 낸 전년비 {이름: {분기: 비율|null}} — 기준이 바뀐 해(우시앱텍 테스트 2025, 12/17)
                     one[ax]["yoyo"] = g["yoyo"]
                 if hlong:
@@ -7640,6 +7643,8 @@ def build():
                 seg[k_]["marks"] = v_["seg"]["marks"]
             if v_["seg"].get("yoyo"):
                 seg[k_]["yoyo"] = v_["seg"]["yoyo"]
+            if v_["seg"].get("ci"):
+                seg[k_]["ci"] = v_["seg"]["ci"]
             if v_["seg"].get("h"):                   # 반기 긴 그림(분기 그림보다 옛 해 — 우시앱텍 1H18~, 12/17)
                 seg[k_]["h"] = v_["seg"]["h"]
     # 수집기가 틀리게 잡은 칸을 IR 원문 숫자로 갈아끼운다(data/seg_hand_cells.json — 리크루트 4Q24, 12/9)
@@ -12237,7 +12242,7 @@ function segRender(id) {
   (sg.names === names ? (sg.pts || []) : []).concat(pts).forEach(r => { byLab[r[0]] = r; });
   const prevLab = l => { const m = /^(\d)([QH])(\d\d)$/.exec(l); return m ? m[1] + m[2] + String(+m[3] - 1).padStart(2, '0') : null; };
   // sg.yoyo: 기준을 바꿔 다시 쓴 해는 회사가 같은 기준으로 낸 전년비를 그대로(없으면 null — 다른 기준끼리 나누지 않는다, 우시앱텍 테스트 2025)
-  const yoy = (i, j) => { const o = sg.yoyo && !sg.usd && sg.yoyo[names[j]];
+  const yoy = (i, j) => { const o = sg.yoyo && sg.yoyo[names[j]];
     if (o && pts[i][0] in o) return o[pts[i][0]];
     const a = pts[i][j + 1], pr = byLab[prevLab(pts[i][0])], b = pr ? pr[j + 1] : null;
     return (a != null && b != null && b > 0) ? a / b - 1 : null; };
@@ -12398,14 +12403,23 @@ const usdPts = (pts, cur) => (pts || []).map(p => {
   return [p[0]].concat(p.slice(1).map(v => v == null ? null : r ? v / r : null));
 });
 const usdOk = cur => !cur || cur === 'USD' || !!(D.fx || {})[cur];
+// 현지 통화 전년비를 달러 기준으로 — 두 기간 환율만큼만 옮긴다(12/22)
+const usdYo = (yo, cur) => { const o = {};
+  Object.keys(yo).forEach(l => { const a = usdRate(cur, l), b = usdRate(cur, l.slice(0, 2) + String(+l.slice(2) - 1).padStart(2, '0'));
+    o[l] = yo[l] == null || !a || !b ? null : (1 + yo[l]) * b / a - 1; });
+  return o; };
 function usdFin(f) {
   if (!FINUSD || !f || !usdOk(f.cur)) return f;
   const cur = f.cur || 'USD', o = Object.assign({}, f, { cur: 'USD', usd: 1, points: usdPts(f.points, cur) });
   if (f.nq) { const r = usdRate(cur, f.nq[0]); o.nq = r ? f.nq.map((v, k) => (k === 1 || k === 3) && v != null ? v / r : v) : null; }
+  if (f.yoyo) o.yoyo = usdYo(f.yoyo, cur);
   if (f.half) o.half = Object.assign({}, f.half, { cur: 'USD', usd: 1, points: usdPts(f.half.points, f.half.cur || cur) });
   return o;
 }
-const usdSeg = (sg, cur) => !sg || !FINUSD || !usdOk(cur) ? sg : Object.assign({}, sg, { usd: 1, pts: usdPts(sg.pts, cur) });
+const usdSeg = (sg, cur) => { if (!sg || !FINUSD || !usdOk(cur)) return sg;
+  const o = Object.assign({}, sg, { usd: 1, pts: usdPts(sg.pts, cur) });
+  if (sg.yoyo) { o.yoyo = {}; Object.keys(sg.yoyo).forEach(nm => { o.yoyo[nm] = usdYo(sg.yoyo[nm], cur); }); }
+  return o; };
 function finTools(cur, hasSeg) {
   return '<div class="fintools">' +
     (usdOk(cur) ? '<button type="button" class="cmpb' + (FINUSD ? ' on' : '') + '" data-ft="usd" title="그 분기 평균 환율로 달러 환산 — YoY 도 달러 기준">mil USD' + (FINUSD ? ' ✓' : '') + '</button>' : '') +
@@ -12607,13 +12621,13 @@ function finRgSet(o) {
 let GPM_AT = null;
 function finGpm(key, f0) {
   const g = f0 && f0.gpm;
-  if (!g || f0.freq !== 'Q') return null;
-  const q0 = cmpQi(g[0]);
+  if (!g || (f0.freq !== 'Q' && f0.freq !== 'H')) return null;
+  const q0 = cmpQi(g[0]), st = f0.freq === 'H' ? 2 : 1;   // 반기 회사(론자·우시바이오)는 반기 하나에 글자 하나(12/22)
   if (q0 == null) return null;
   const out = {};
   let n = 0;
   (f0.points || []).forEach(p => {
-    const q = cmpQi(p[0]), ch = q == null ? '.' : g[1].charAt(q - q0);
+    const q = cmpQi(p[0]), ch = q == null ? '.' : g[1].charAt((q - q0) / st);
     if (!ch || ch === '.') return;
     out[p[0]] = (ch.charCodeAt(0) - 0x400) / 200; n++;
   });
@@ -12631,6 +12645,7 @@ function finChart(f, rg) {
   const back = f.freq === 'H' ? 2 : 4;
   // 성장률은 자르기 전에 계산한다 — 자른 뒤 계산하면 앞 네 분기가 빈다.
   const yoyAll = all.map((p, i) => {
+    if (f.yoyo && p[0] in f.yoyo) return f.yoyo[p[0]];      // 기준이 바뀐 해 — 같은 기준끼리 견준 값(론자 12/22)
     const prev = all[i - back];
     return (prev && prev[1]) ? p[1] / prev[1] - 1 : null;
   });
@@ -12685,6 +12700,17 @@ function finChart(f, rg) {
   }).join('');
   // 숫자가 칸보다 넓으면 한 칸 걸러 한 줄 위로 — 옆 숫자와 붙지 않게
   const wide = txt => String(txt).length * 16 * 0.6 > step * 0.96;
+
+  // 회사가 기준을 바꾼 자리(f.marks: [[기간, 사건 이름]]) — 사업부 그림(segLines 의 marks)과 같은 점선 + 이름(론자 12/22)
+  const mkSvg = (H, T, nm) => (f.marks || []).map(([lab, t]) => {
+    const i = pts.findIndex(p => p[0] === lab);
+    if (i <= 0) return '';
+    const xn = cx(i) - step / 2, tw = [...t].reduce((a, ch) => a + (ch.charCodeAt(0) > 0x2e80 ? 15 : 9), 0), left = xn + 6 + tw > W - R;
+    return '<line x1="' + xn.toFixed(1) + '" y1="' + (T - 18) + '" x2="' + xn.toFixed(1) + '" y2="' + (H - B) +
+      '" style="stroke:rgba(255,255,255,.55);stroke-width:1.5;stroke-dasharray:5 4;pointer-events:none"/>' + (!nm ? '' :
+      '<text x="' + (left ? xn - 6 : xn + 6).toFixed(1) + '" y="' + (T - 22) + '" text-anchor="' + (left ? 'end' : 'start') +
+      '" style="font-size:15px;font-weight:700;fill:#cfd8e3;paint-order:stroke;stroke:#0b0f14;stroke-width:4px">' + esc(t) + '</text>');
+  }).join('');
 
   /* ── (1) 분기 실적: 매출 막대 + GPM·OPM 선 ─────────────────── */
   const H1 = 420, T1 = 46, BASE1 = H1 - B;
@@ -12872,7 +12898,7 @@ function finChart(f, rg) {
         '<circle class="dot yoy" data-q="' + esc(pts[o[0]][0]) + '" cx="' + cx(o[0]).toFixed(1) + '" cy="' + gy(o[1]).toFixed(1) + '" r="3.8"/>' +
         '<text class="vn yoy" x="' + cx(o[0]).toFixed(1) + '" y="' + yTy(o).toFixed(1) +
         '" text-anchor="middle" style="font-size:16px;font-weight:800' + (o[1] < 0 ? ';fill:#5fb3ff' : '') + '">' + pcN(o[1]) + '</text>').join('') +
-      eSvg + xlab(H2) + axHit(pts.map(p => p[0]), L, step, H2 - B, B) + '</svg></div>';
+      eSvg + mkSvg(H2, T2) + xlab(H2) + axHit(pts.map(p => p[0]), L, step, H2 - B, B) + '</svg></div>';
   }
 
   const per = f.freq === 'H' ? '반기' : '분기';
@@ -12887,7 +12913,7 @@ function finChart(f, rg) {
     '<span class="dim">(단위: ' + esc(U.ko) + ')</span>' +
     (notes.length ? '<span class="warn">' + notes.join(' · ') + '</span>' : '') + '</div>' +
     '<div class="finbox">' + svgOpen(H1) + qAttr(pts.map(p => p[0]), L, step) + '>' +
-    qBand(BASE1) + band(BASE1, T1) + rAxis + bars + gpmSvg + opmSvg + opmAxis + endSvg + xlab(H1) + axHit(pts.map(p => p[0]), L, step, H1 - B, B) + '</svg></div>' +
+    qBand(BASE1) + band(BASE1, T1) + rAxis + bars + mkSvg(H1, T1, 1) + gpmSvg + opmSvg + opmAxis + endSvg + xlab(H1) + axHit(pts.map(p => p[0]), L, step, H1 - B, B) + '</svg></div>' +
     '<div class="finlegend">' + [['rev', '매출', 1], ['gpm', 'GPM', GP0.length >= 2], ['opm', 'OPM', opm0.length >= 1]].map(([k, t, on]) => !on ? '' :
       '<span class="lg fintg ' + k + (FIN_OFF.has(k) ? ' off' : '') + '" data-fin="' + k + '">' + t + '</span>').join('') + '</div>' +
     yoySvg +
@@ -13463,15 +13489,20 @@ function cmpSeries(k, it) {
     const half = /H/.test(lab), a = cmpFx(cur, i), b = half ? cmpFx(cur, i - 1) : a;
     if (!a || !b) return;
     const r = (half ? (a + b) / 2 : a) * 1e6, x = { h: half };
-    Object.keys(o).forEach(q => { x[q] = o[q] == null ? null : (q === 'brk' ? o[q] : o[q] / r); });
+    Object.keys(o).forEach(q => { x[q] = o[q] == null ? null : (q === 'brk' || q === 'yo' || q === 'yoS' ? o[q] : o[q] / r); });
     out.set(i, x);
   };
   if (it === 'tot') {
     const f = D.fin && D.fin[k];
     if (!f || !f.points) return '실적 없음';
     if (f.freq === 'A') return '연간만 있음';
-    f.points.forEach(p => put(p[0], { rev: p[1], op: p[2] }));
+    const yu = f.yoyo && cur !== 'USD' ? usdYo(f.yoyo, cur) : f.yoyo || {}, mk = new Set((f.marks || []).map(m => m[0]));
+    f.points.forEach(p => put(p[0], { rev: p[1], op: p[2], brk: mk.has(p[0]) ? 1 : 0, yo: yu[p[0]], yoS: p[0] in yu ? 1 : 0 }));
     const g = GPQ && GPQ[k];
+    if (!g) {                                                // gp_q.json 에 없는 회사(유럽 손값) — 상세창 GPM 줄을 그대로
+      const at = finGpm(k, f) || {};
+      Object.keys(at).forEach(l => { const x = out.get(cmpQi(l)); if (x) { x.gp = at[l]; x.gpr = 1; } });
+    }
     if (g && (g[0] || cur) === cur) {                       // GP 는 같은 소스의 매출과 짝지어 GPM 을 낸다
       g[2].forEach((v, n) => {
         const i = g[1] + n, x = out.get(i), fx = cmpFx(cur, i);
@@ -13490,6 +13521,7 @@ function cmpSeries(k, it) {
     //   ① 생기거나 사라진 옆 줄이 회사 매출의 10% 넘게 크고(무라타 모듈 23% → 디바이스·모듈)
     //   ② 그 분기에 이 줄의 전 분기 대비 변화가 회사 전체 변화와 10%p 넘게 어긋날 때(무라타 컴포넌트 -24% vs 전체 +1%).
     const sum = v => v.reduce((s, x) => s + (x != null && x > 0 ? x : 0), 0);
+    const y0 = (S.yoyo || {})[it.slice(2)] || {}, yS = cur !== 'USD' ? usdYo(y0, cur) : y0;   // 회사가 같은 기준으로 낸 전년비
     S.pts.forEach((p, n) => {
       const v = p.slice(1), tot = sum(v);
       let brk = false;
@@ -13508,10 +13540,22 @@ function cmpSeries(k, it) {
         const sold = !bornAny && goneV > 0 && v[j] - q[j] < goneV * 0.5;
         brk = churn && !sold && qt > 0 && Math.abs(v[j] / q[j] - tot / qt) > 0.10;
       }
-      put(p[0], { rev: p[j + 1], tot: tot || null, brk: brk ? 1 : 0 });
+      put(p[0], { rev: p[j + 1], tot: tot || null, brk: brk ? 1 : 0, yo: yS[p[0]], yoS: p[0] in yS ? 1 : 0 });
     });
   }
   return out.size ? out : '분기 값 없음';
+}
+
+/* 분기 선 → 반기 선. 두 분기가 다 있을 때만 더한다(반쪽을 반기라고 하지 않는다). 반기 회사 점은 그대로. */
+function cmpHalf(d) {
+  const out = new Map(), add = (x, y) => x == null || y == null ? null : x + y;
+  d.forEach((x, i) => {
+    if (x.h) { out.set(i, x); return; }
+    const p = d.get(i - 1);
+    if (i % 2 !== 1 || !p || p.h) return;
+    out.set(i, { h: true, rev: add(p.rev, x.rev), op: add(p.op, x.op), gp: add(p.gp, x.gp), gpr: add(p.gpr, x.gpr), tot: add(p.tot, x.tot), brk: p.brk || x.brk ? 1 : 0 });
+  });
+  return out;
 }
 
 /* 카드 — 회사 하나. 단추마다 최근 분기 매출(mil USD)과 비중을 적어 무엇이 큰 사업인지 바로 보이게 한다. */
@@ -13585,6 +13629,12 @@ function cmpDraw() {
   const cos = [];
   lines.forEach((l, j) => { if (!cos.some(c => c.k === l.k)) cos.push({ k: l.k, col: CMP_COLORS[j % CMP_COLORS.length] }); });
   const cdata = totOn ? cos.map(c => cmpSeries(c.k, 'tot')) : [];
+  // 반기만 내는 회사(론자·우시바이오)와 분기 회사(삼성바이오)를 한 그림에 두면 반기 값이 두 배로 보인다 — 하나라도 반기 회사면
+  // 분기 회사의 두 분기를 더해 반기로 맞춘다(12/22 CDMO 비교). 「반기로 맞춤」 단추로 끄고 켠다.
+  const anyH = [...data, ...cdata].some(d => typeof d !== 'string' && [...d.values()].some(x => x.h));
+  const HV = anyH && CS.hv !== 0;
+  if (anyH) ctl.insertAdjacentHTML('beforeend', ' <button type="button" class="cmpb' + (HV ? ' on' : '') + '" data-cmphv="' + (HV ? 0 : 1) + '">반기로 맞춤</button>');
+  if (HV) [data, cdata].forEach(A => A.forEach((d, j) => { if (typeof d !== 'string') A[j] = cmpHalf(d); }));
   let lo = Infinity, hi = -Infinity;
   [...data, ...cdata].forEach((d, j) => {
     if (typeof d === 'string') { if (j < lines.length) bad.push(cmpLineName(lines[j].k, lines[j].it) + ' — ' + d); return; }
@@ -13597,8 +13647,9 @@ function cmpDraw() {
   }
   const [a, b] = cmpRange(lo, hi);
   cmpRangeUI(lo, hi, a, b);
-  const n = b - a + 1, labs = [];
-  for (let i = 0; i < n; i++) labs.push([cmpLab(a + i)]);
+  const ix = [], labs = [];                                   // 칸마다의 분기 번호 — 반기로 맞추면 2·4분기 칸만(1H·2H)
+  for (let i = a; i <= b; i++) if (!HV || i % 2) { ix.push(i); labs.push([HV ? (i % 4 === 1 ? '1H' : '2H') + cmpLab(i).slice(2) : cmpLab(i)]); }
+  const n = ix.length;
   const metV = {
     rev: x => x.rev, op: x => x.op,
     gpm: x => x.gp != null && x.gpr > 0 ? x.gp / x.gpr : null,
@@ -13613,7 +13664,7 @@ function cmpDraw() {
     const colors = m.tot ? cos.map(c => c.col) : lines.map((l, j) => CMP_COLORS[j % CMP_COLORS.length]);
     const ok = j => typeof src[j] !== 'string' && (!m.part || lines[j].it !== 'tot');
     const at = (j, i) => ok(j) ? src[j].get(i) || null : null;
-    const val = (i, j) => { const x = at(j, a + i); return x ? metV[m.id](x) : null; };
+    const val = (i, j) => { const x = at(j, ix[i]); return x ? metV[m.id](x) : null; };
     if (!names.some((_, j) => ok(j) && labs.some((_, i) => val(i, j) != null))) {
       skipped.push(m.t + (m.part ? ' — 사업부·지역 줄을 켜야 나옵니다'
         : m.id === 'gpm' ? (GPQ_ST === 'loading' ? ' — 받는 중' : ' — GP 자료가 아직 없습니다') : ' — 값 없음'));
@@ -13631,9 +13682,10 @@ function cmpDraw() {
         (logOn ? '로그 축 ✓' : '로그 축') + '</button>' : '') + '</div>' + segLines(names, labs, ok, opt) + '</div>' : '';
     if (CS.m.includes(m.id + '_y')) {
       const yv = (i, j) => {
-        const c = at(j, a + i), o = at(j, a + i - 4);
+        const c = at(j, ix[i]), o = at(j, ix[i] - 4);
+        if (c && c.yoS && m.id === 'rev') return c.yo;       // 회사가 기준을 바꾼 해 — 같은 기준끼리 견준 값(환율만 옮김)
         if (!c || !o) return null;
-        for (let t = a + i - 3; t <= a + i; t++) if ((at(j, t) || {}).brk) return null;   // 그 사이에 이 줄이 다시 짜였으면 안 그린다
+        for (let t = ix[i] - 3; t <= ix[i]; t++) if ((at(j, t) || {}).brk) return null;   // 그 사이에 이 줄이 다시 짜였으면 안 그린다
         const p = metV[m.id](c), q = metV[m.id](o);
         if (p == null || q == null) return null;
         return pct ? p - q : (q > 0 ? p / q - 1 : null);
@@ -13715,6 +13767,7 @@ function cmpAddCo(k, it) {
     }
     if (t.dataset.cmpdel != null) { CS.cos.splice(+t.dataset.cmpdel, 1); cmpSave(); cmpDraw(); return; }
     if (t.dataset.cmpclear) { CS.cos = []; cmpSave(); cmpDraw(); return; }
+    if (t.dataset.cmphv) { CS.hv = +t.dataset.cmphv; cmpSave(); cmpDraw(); return; }   // 반기로 맞춤 켜고 끄기
     if (t.dataset.cmpax) { CS.ax = t.dataset.cmpax; cmpSave(); cmpDraw(); return; }   // 로그 축 켜고 끄기
     if (t.dataset.met) {
       const n = CS.m.indexOf(t.dataset.met);
