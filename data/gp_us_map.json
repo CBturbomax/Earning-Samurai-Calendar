@@ -1,0 +1,406 @@
+{
+"note": "매출원가 줄 — 회사마다 [[항목, …], …]. 앞 벌부터 보고 그 벌의 항목이 다 있으면 더한다. 빈 목록이면 표준 항목(GrossProfit·CostOfRevenue 따위, 제품·용역 칸 합). 석유·가스 생산, 보험, 케이블처럼 원가 줄이 없는 업종은 넣지 않는다.",
+"stocks": {
+"ACCV": [],
+"ADCT": [
+[
+"CostOfRevenueNet"
+]
+],
+"ADT": [
+[
+"CostofRevenueExcl.*"
+]
+],
+"AGL": [
+[
+"PolicyholderBenefitsAndClaimsIncurredHealthCare",
+"OtherMedicalExpenses?"
+]
+],
+"AIAI": [],
+"AMRO": [],
+"AREN": [],
+"ARKO": [
+[
+"FuelCosts1",
+"MerchandiseCosts"
+]
+],
+"ATNI": [],
+"AUR": [],
+"BBBY": [],
+"BCC": [],
+"BDL": [
+[
+"FoodAndBeveragesCostOfSales",
+"PackageGoods"
+]
+],
+"BDSX": [
+[
+"DirectCostsAndExpenses"
+]
+],
+"BKSY": [],
+"BLCO": [],
+"BV": [],
+"BWMN": [],
+"CAI": [],
+"CARR": [],
+"CBZ": [],
+"CCLD": [
+[
+"DirectOperatingCosts?|OperatingCosts|OperatingCostsAndExpenses"
+]
+],
+"CDNS": [
+[
+"CostOfProductAndMaintenance",
+"TechnologyServicesCosts"
+]
+],
+"CLB": [],
+"CLMT": [],
+"CMG": [
+[
+"CostDirectMaterial|FoodAndBeverageCostOfSales|CostOfGoodsSoldDirectMaterials",
+"CostDirectLabor|CostOfGoodsSoldDirectLabor",
+"OccupancyNet",
+"OtherCostAndExpenseOperating"
+]
+],
+"CNVS": [
+[
+"DirectOperatingCosts|DirectOperatingExpenses|OtherCostAndExpenseOperating"
+]
+],
+"COCH": [],
+"CPAY": [
+[
+"ProcessingExpenses"
+]
+],
+"CPIX": [],
+"CTRI": [],
+"CVCO": [],
+"CYPH": [],
+"DK": [],
+"DNUT": [
+[
+"ProductionAndDistributionCosts"
+]
+],
+"DOMO": [],
+"DSGR": [],
+"DTI": [],
+"DV": [],
+"DVA": [
+[
+"PatientCareCosts"
+]
+],
+"DWSN": [],
+"ECG": [],
+"EE": [
+[
+"CostOfLNGGasAndPower|DirectCostOfGasSales|CostOfRevenueAndVesselOperatingExpenses|OtherCostAndExpenseOperating"
+]
+],
+"FA": [
+[
+"CostOfServicesExcluding.*"
+]
+],
+"FBDT": [],
+"FET": [],
+"FLYW": [
+[
+"PaymentProcessingServicesCosts"
+]
+],
+"FND": [],
+"FRD": [
+[
+"CostDirectMaterial",
+"CostOfGoodsAndServicesSoldOverhead",
+"CostDelivery"
+]
+],
+"FWRG": [
+[
+"CostDirectMaterial",
+"CostDirectLabor",
+"OtherCostOfOperatingRevenue",
+"CostOfGoodsAndServicesSoldOverhead"
+]
+],
+"GBTG": [],
+"GEL": [],
+"GEO": [
+[
+"OperatingCostsAndExpenses"
+]
+],
+"GERN": [
+[
+"OperatingCostsAndExpenses"
+]
+],
+"GETY": [],
+"GFF": [],
+"GLP": [],
+"GRAL": [],
+"GXO": [
+[
+"DirectOperatingCosts"
+]
+],
+"HLIO": [],
+"HUMA": [],
+"HZO": [],
+"IMXI": [
+[
+"ServiceChargesFromAgentsAndBanks"
+]
+],
+"INDV": [],
+"ISSC": [],
+"ITGR": [],
+"IVVD": [
+[
+"CostsOfRevenue"
+]
+],
+"KALU": [],
+"KOP": [],
+"KRUS": [
+[
+"CostOfGoodsAndServicesSold",
+"OtherCostAndExpenseOperating"
+]
+],
+"KRYS": [
+[
+"CostOfGoodsAndServicesSoldOperating"
+]
+],
+"KVUE": [],
+"LEGH": [],
+"LFMD": [],
+"LFST": [
+[
+"CostOfGoodsAndServiceExcluding.*"
+],
+[
+"OtherGeneralExpense"
+]
+],
+"LGCY": [
+[
+"EducationalServiceExpenses"
+]
+],
+"LGL": [
+[
+"ManufacturingCosts"
+]
+],
+"LGND": [
+[
+"CostDirectMaterial"
+]
+],
+"LMB": [],
+"LOCO": [
+[
+"CompanyRestaurantExpenses"
+]
+],
+"LOPE": [
+[
+"TechnologyAndAcademicServices",
+"CounselingServicesAndSupport"
+],
+[
+"InstructionalCostsAndServices"
+]
+],
+"LPX": [],
+"LUCD": [],
+"LXFR": [],
+"MBGL": [],
+"MBOT": [],
+"MDGL": [
+[
+"OperatingCostsAndExpenses"
+]
+],
+"MEDP": [
+[
+"DirectOperatingCosts",
+"CostOfReimbursableExpense"
+],
+[
+"DirectOperatingCosts"
+]
+],
+"MGPI": [],
+"MGTX": [],
+"MIRM": [
+[
+"CostOfSales1?"
+]
+],
+"MIST": [],
+"MOVE": [],
+"MPTI": [
+[
+"ManufacturingCosts"
+]
+],
+"NATL": [],
+"NCSM": [],
+"NDLS": [
+[
+"CostOfGoodsAndServiceExcluding.*|CostOfGoodsAndServicesSold",
+"OtherCostOfOperatingRevenue|OtherCostAndExpenseOperating"
+]
+],
+"NE": [],
+"NINE": [],
+"NOV": [],
+"NPO": [],
+"NRC": [
+[
+"DirectOperatingCosts"
+]
+],
+"NRDY": [],
+"OABI": [],
+"OESX": [],
+"ONDS": [],
+"OPCH": [],
+"OPLN": [],
+"PAYO": [
+[
+"TransactionCosts"
+]
+],
+"PCRX": [],
+"PLCE": [],
+"PLSE": [],
+"PRDO": [
+[
+"EducationalServicesAndFacilitiesExpense"
+]
+],
+"PRLB": [],
+"PRVA": [
+[
+"PhysicianAndPracticeExpense|LiabilityForFuturePolicyBenefitsPeriodExpense|ProviderExpense"
+]
+],
+"PSNL": [],
+"PTEN": [],
+"PTGX": [],
+"PTHS": [],
+"PUMP": [],
+"PXED": [
+[
+"OperatingCostsAndExpenses"
+]
+],
+"PYPL": [
+[
+"TransactionExpense",
+"TransactionAndLoanLosses|TransactionAndCreditLosses"
+]
+],
+"RELY": [],
+"RFIL": [],
+"RIGL": [],
+"RNGR": [],
+"ROKU": [],
+"RRGB": [
+[
+"CostDirectMaterial|CostOfGoodsSoldDirectMaterials|CostOfGoodsAndServicesSold",
+"CostDirectLabor|CostOfGoodsSoldDirectLabor|LaborAndRelatedExpense",
+"OtherCostAndExpenseOperating",
+"OperatingLeaseExpense|LeaseAndRentalExpense"
+]
+],
+"RVMD": [],
+"SDRL": [],
+"SEB": [],
+"SERA": [
+[
+"CostOfRevenueExcluding.*"
+]
+],
+"SHAK": [
+[
+"CostOfGoodsSoldDirectMaterials|CostDirectMaterial|OperatingMaterialsExpense",
+"CostOfGoodsSoldDirectLabor|CostDirectLabor|LaborAndRelatedExpense",
+"OtherCostAndExpenseOperating",
+"OccupancyNet"
+]
+],
+"SKY": [],
+"SLVM": [],
+"SMG": [],
+"SNDX": [
+[
+"CostOfProductSales"
+]
+],
+"SPRY": [
+[
+"CostOfGoodsSoldOperatingExpense"
+]
+],
+"SRRK": [],
+"SSTI": [],
+"STLN": [],
+"STRA": [
+[
+"OperatingCostsAndExpenses|CostOfServices"
+]
+],
+"SXC": [
+[
+"CostOfGoodsSoldAndOperatingExpenses"
+]
+],
+"TECH": [],
+"TEM": [],
+"TG": [],
+"TWI": [],
+"UTI": [
+[
+"EducationalServicesAndFacilities"
+]
+],
+"UTZ": [],
+"VRRM": [],
+"WDAY": [
+[
+"CostOfRevenueSubscriptionAndSupport",
+"TechnologyServicesCosts"
+]
+],
+"WFRD": [],
+"WS": [],
+"YOU": [
+[
+"CostOfRevenueRevenueShareFee",
+"CostDirectLabor"
+]
+],
+"YSWY": [
+[
+"CostOfGoodsAndServiceExcluding.*"
+]
+]
+}
+}
