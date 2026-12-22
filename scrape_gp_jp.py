@@ -79,7 +79,7 @@ def gross(d, way):
 
 
 def months(a, b):
-    return (int(b[:4]) - int(a[:4])) * 12 + int(b[5:7]) - int(a[5:7]) + 1
+    return round((date.fromisoformat(b) - date.fromisoformat(a)).days / 30.4)      # 20일 마감 회사(2/21~5/20)도 석 달로
 
 
 def quarters(cum):

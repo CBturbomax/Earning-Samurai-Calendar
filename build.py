@@ -950,6 +950,14 @@ def load_fin():
                 fill(out["jp:" + code]["points"], r["q"])
     except Exception as e:                        # noqa: BLE001
         print(f"  ! 일본 GPM 붙이기 실패: {e!r}")
+    try:                                          # 한 번 채운 옛 분기(두 시장 상장·외국 회사 공시, 12/22)
+        from scrape_gp_us import fill
+        for k, q in json.loads((HERE / "data" / "gp_fill.json").read_text(encoding="utf-8"))["stocks"].items():
+            if out.get(k, {}).get("freq") == "Q":
+                out[k]["points"] = [dict(p) for p in out[k]["points"]]
+                fill(out[k]["points"], q)
+    except Exception as e:                        # noqa: BLE001
+        print(f"  ! GPM 옛 분기 붙이기 실패: {e!r}")
     return out
 
 
