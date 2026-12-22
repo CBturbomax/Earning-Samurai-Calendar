@@ -297,12 +297,22 @@ def write_gp(have):
         sec = json.loads((HERE / "data" / "financials.json").read_text(encoding="utf-8")).get("stocks") or {}
     except (OSError, ValueError):
         sec = {}
+    try:                                       # 원가를 회사 고유 항목으로 내는 곳(12/22, scrape_gp_us.py)
+        own = json.loads((HERE / "data" / "gp_us.json").read_text(encoding="utf-8"))["stocks"]
+    except (OSError, ValueError, KeyError):
+        own = {}
     n_sec = 0
     for t, rec in sec.items():
         if rec.get("freq") != "Q" or (rec.get("cur") or "USD") != "USD":
             continue
         cells, prev = {}, None
-        for p in rec.get("points") or []:
+        pts = [dict(p) for p in rec.get("points") or []]
+        if t in own:
+            from scrape_gp_us import fill
+            fill(pts, own[t]["q"])
+        for p in pts:
+            if p.get("gpr") is not None and p.get("rev"):
+                p["gp"] = p["gpr"] * p["rev"]
             lab = p.get("label") or ""
             if not re.fullmatch(r"[1-4]Q\d\d", lab):
                 continue

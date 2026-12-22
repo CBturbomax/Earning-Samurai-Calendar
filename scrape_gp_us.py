@@ -4,7 +4,7 @@ companyfacts(scrape_fin.py)에는 회사 고유 태그도, 제품/용역으로 �
 손익계산서 화면(R4.htm 따위)을 읽는다 — 태그·이름·축·기간·숫자가 한 표에 다 있다. 어느 줄이 원가인지는 회사마다
 data/gp_us_map.json 에 적어 두고(지어내지 않는다) 매출 − 그 줄들의 합으로 구한다.
 
-    python scrape_gp_us.py raw OUT.json     # 후보 회사의 손익계산서 줄을 통째로(원가 줄을 고를 때만). GP_SHARD="0/12"
+    python scrape_gp_us.py raw OUT.json WDAY …   # 그 회사의 손익계산서 줄을 통째로(원가 줄을 고를 때만)
     python scrape_gp_us.py                  # gp_us_map.json 의 회사 — 새 서류만 읽어 data/gp_us.json 에 쌓는다
 """
 import html
@@ -117,20 +117,203 @@ def statement(cik, acc):
         n = re.search(r"<LongName>(.*?)</", r, re.S)
         n = html.unescape(n.group(1)) if n else ""
         if f and "Statement" in n and STMT.search(n.split(" - ", 2)[-1]) and not NOT.search(n):
-            cand.append((bool(re.search("comprehensive", n, re.I)), int(f.group(1)[1:-4]), f.group(1)))
-    for _, _, f in sorted(cand)[:3]:
+            cand.append((bool(re.search("discontinued|details?\\b", n, re.I)), bool(re.search("comprehensive", n, re.I)), int(f.group(1)[1:-4]), f.group(1)))
+    for *_, f in sorted(cand)[:3]:
         rows = parse_r(grab(base + "/" + f) or "")
         if len(rows) >= 6 and any(re.search(r"Revenue|Sales", r[0]) for r in rows):
             return rows
     return []
 
 
-def raw(out):
-    want = json.loads((HERE / "data" / "gp_us_want.json").read_text())
-    i, n = map(int, os.environ.get("GP_SHARD", "0/1").split("/"))
+STD = ("CostOfRevenue", "CostOfGoodsAndServicesSold", "CostOfGoodsAndServiceExcludingDepreciationDepletionAndAmortization",
+       r"CostOf(GoodsAndServices?|Services|Revenues?|Sales)\w*(Excluding|Exclusive)\w*")
+REV = re.compile(r"^(RevenueFrom.*|Revenues|SalesRevenue\w*Net|SalesRevenueNet|RevenuesNetOf.*|HealthCareOrganizationRevenue.*|GrossSales|TotalRevenues\w*)$")
+
+
+def total(rs, rx):
+    """그 항목의 값 — 합계 줄이 있으면 그것, 없으면 제품·용역으로 나뉜 칸의 합. 비용을 음수로 다는 회사(캐리어)가 있어 절댓값."""
+    hit = [r for r in rs if re.fullmatch(rx, r[0])]
+    if not any("Nonrelated" in r[1] for r in hit):       # 「그중 특수관계인 몫」(NCR 아틀레오스)은 이미 들어 있는 금액이다
+        hit = [r for r in hit if "RelatedParty" not in r[1]]
+    top = [r for r in hit if not r[1]]
+    if top:
+        return sum(abs(v) for v in {r[0]: r[2] for r in top}.values())
+    by = {}
+    for n, a, v in hit:
+        d = by.setdefault(n, {})          # 같은 칸이 두 번이면 큰 쪽(작은 쪽은 「그중 …몫」)
+        d[a] = v if a not in d or abs(v) > abs(d[a]) else d[a]
+    return sum(abs(v) for d in by.values() for v in d.values()) if hit else None
+
+
+def cost_of(rs, alts, rev):
+    """매출원가. alts = 회사가 정한 [[항목, 항목…], …] — 한 벌의 항목이 **다 있을 때만** 더한다. 없으면 표준 항목."""
+    for parts in alts:
+        got = [total(rs, rx) for rx in parts]
+        if got and None not in got:
+            return sum(got)
+    gp = [r[2] for r in rs if r[0] == "GrossProfit" and not r[1]]
+    if gp and rev:
+        return rev - gp[0]
+    for t in STD:
+        v = total(rs, t)
+        if v:
+            return v
+    a = total(rs, "CostOfGoodsSold")
+    return a + (total(rs, "CostOfServices") or 0) if a else None
+
+
+def periods(rows, alts, known, rd=""):
+    """한 서류 → {"개월|종료일": [매출, 원가, 그 기간을 처음 낸 서류인가]}. known(종료일, 개월) = 우리가 가진 매출 — 매출 줄이 여럿이면 그것과 맞는 줄."""
+    out = {}
+    for p in {p for r in rows for p in r[3]}:
+        rs = [(r[0].partition("_")[2], r[2], r[3][p]) for r in rows if p in r[3]]
+        cand = [v for n, a, v in rs if not a and REV.match(n) and v > 0]
+        if not cand:
+            continue
+        mo, end = p.split("|")
+        k = known(end, int(mo))
+        rev = min(cand, key=lambda v: abs(v - k)) if k else max(cand)
+        if k and abs(rev - k) > 0.03 * k:
+            rev = max(cand)                   # 화면의 매출이 총매출의 일부인 회사(페이오니아 — 이자 수입을 뺀 값)는 그 표의 총매출로 나눈다
+            if not 0.7 * k <= rev <= 1.45 * k:
+                continue                      # 그보다 다르면 다른 줄이거나 다른 회사다 — 쓰지 않는다
+        c = cost_of(rs, alts, rev)
+        if c is not None:
+            out[p] = [rev, c, int(end == rd)]
+    return out
+
+
+def ratios(P, known=lambda e, m: None):
+    """기간 값들 → {분기 종료일: GPM}. 4분기는 연간 − 3분기 누계(둘 다 있을 때만)."""
+    D = [(int(k.split("|")[0]), datetime.strptime(k.split("|")[1], "%Y-%m-%d").date(), v) for k, v in P.items()]
+    q, sub = {}, set()                    # sub: 빼서 구한 4분기
+    for mo, e, (r, c, o) in D:
+        if mo in (2, 3, 4) and r > 0:
+            q[e] = 1 - c / r
+    for mo, e, (r, c, o) in D:
+        if mo not in (12, 9, 10, 6) or any(abs((e - x).days) <= 10 for x in q):
+            continue
+        for m2, e2, (r2, c2, o2) in D:
+            if 2 <= mo - m2 <= 4 and 75 <= (e - e2).days <= 125 and r - r2 > 0.05 * r:
+                k = known(e.isoformat(), 3)
+                if not (o and o2) and k and abs(r - r2 - k) > 0.03 * k:      # 둘 다 처음 낸 값이면 같은 기준이다. 아니면 연간과 누계가 다른 기준(사업 매각 뒤 다시 쓴 값) — 캐리어 4Q22 가 4% 로 나왔다
+                    continue
+                q[e] = 1 - (c - c2) / (r - r2)
+                sub.add(e)
+                break
+    # 매출보다 큰 원가의 두 배·음수 원가처럼 말이 안 되는 칸, 앞뒤와 30%p 넘게 동떨어진 칸은 버린다(scrape_fin.py 와 같은 규칙)
+    q = {e: v for e, v in q.items() if -1 <= v <= 1}
+    es = sorted(q)
+    bad = set()
+    for i, e in enumerate(es):
+        nb = sorted(q[x] for x in es[max(0, i - 2):i] + es[i + 1:i + 3])
+        if len(nb) >= 2 and abs(q[e] - nb[len(nb) // 2]) > 0.30:
+            bad.add(e)
+        # 빼서 구한 4분기가 앞뒤 분기 둘 다보다 10%p 넘게 같은 쪽으로 튀면 연말에 분류를 바꾼 것이다(트레데가 4Q18 35%, 앞뒤 15·21%)
+        d = [q[e] - q[x] for x in es[max(0, i - 1):i] + es[i + 1:i + 2]]
+        if e in sub and len(d) == 2 and min(map(abs, d)) > 0.10 and d[0] * d[1] > 0:
+            bad.add(e)
+    return {e.isoformat(): round(q[e], 4) for e in es if e not in bad}
+
+
+def known_rev(sym, fin, intl):
+    """(종료일, 개월) → 우리가 가진 그 기간 매출(없으면 None)."""
+    pts = {}
+    for d in (intl.get("us:" + sym), fin.get(sym)):
+        for p in (d or {}).get("points") or []:
+            if p.get("end") and p.get("rev") and d.get("freq") == "Q":
+                pts[datetime.strptime(p["end"], "%Y-%m-%d").date()] = p["rev"]
+
+    def f(end, mo):
+        e = datetime.strptime(end, "%Y-%m-%d").date()
+        n, tot = {2: 1, 3: 1, 4: 1, 6: 2, 7: 2, 9: 3, 10: 3, 12: 4}.get(mo, 0), 0
+        for i in range(n):
+            hit = [v for x, v in pts.items() if abs((e - x).days - 91 * i) <= 17]
+            if len(hit) != 1:
+                return None
+            tot += hit[0]
+        return tot or None
+    return f
+
+
+def load_fin():
+    out = []
+    for n in ("financials.json", "financials_intl.json"):
+        out.append(json.loads((HERE / "data" / n).read_text(encoding="utf-8")).get("stocks", {}))
+    return out
+
+
+# 상장폐지·합병으로 SEC 티커 목록에서 빠진 회사(12/22) — 매출이 우리 것과 맞아야만 쓰므로 번호가 틀리면 그냥 빈칸이 된다
+CIK = {"ROKU": 1428439, "KVUE": 1944048, "TECH": 842023, "DSGR": 703604, "CBZ": 944148, "MGPI": 835011, "HZO": 1057060,
+       "UTZ": 1739566, "ITGR": 1114483, "PCRX": 1396814, "DV": 1819928, "GETY": 1898496, "DOMO": 1505952, "BWMN": 1847590,
+       "PLCE": 1041859, "PSNL": 1527753, "LXFR": 1096056, "NCSM": 1692427, "BBBY": 1130713, "GBTG": 1820872, "AREN": 894871,
+       "INDV": 1625297, "ISSC": 836690, "SSTI": 1351636}
+
+
+def main():
+    m = json.loads(MAP.read_text(encoding="utf-8"))["stocks"]
+    try:
+        db = json.loads(OUT.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        db = {}
+    if sys.argv[1:]:                          # 몇 종목만: python scrape_gp_us.py WDAY CDNS
+        m = {k: v for k, v in m.items() if k in sys.argv[1:]}
+    st, cikmap = db.setdefault("stocks", {}), ss.cik_map()
+    fin, intl = load_fin()
+    n = 0
+    for sym, alts in m.items():
+        if time.time() - T0 > SECS:
+            print("시간이 다 됐다 — 다음에 이어서")
+            break
+        cik = ss.cik_of(cikmap, sym) or CIK.get(sym)
+        if not cik:
+            continue
+        rec = st.get(sym) or {"q": {}, "p": {}, "last": ""}
+        try:
+            new = [f for f in sh.filings(cik) if f[3] > rec["last"]]
+            known = known_rev(sym, fin, intl)
+            for rd, form, acc, filed in new:
+                for a, b in periods(statement(cik, acc), alts, known, rd).items():
+                    rec["p"].setdefault(a, b)     # 처음 낸 값 — 나중 서류가 다시 쓴 연간과 옛 누계를 섞지 않는다
+                rec["last"] = filed
+        except Exception as e:                    # noqa: BLE001 — 한 회사가 막혀도 나머지는 간다(읽은 데까지는 남는다)
+            print(f"  ! {sym}: {e}")
+        if not new:
+            continue
+        finish(rec, known)
+        st[sym] = rec
+        n += len(new)
+        print(f"  {sym}: 새 서류 {len(new)}장 · 분기 {len(rec['q'])}", flush=True)
+    db["note"] = "scrape_gp_us.py — q: 분기 종료일별 GPM, p: 최근 기간의 [매출, 원가](4분기 셈용), last: 읽은 마지막 접수일"
+    OUT.write_text(json.dumps(db, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"미국 GPM(고유 항목): 새 서류 {n}장 · {len(st)}곳")
+
+
+def fill(points, q):
+    """실적 점들(end·rev·gp·gpr)에 이 파일의 GPM 을 gpr 로 — **비어 있는 분기만**(build.py · scrape_fin_intl.write_gp 공용)."""
+    days = [(datetime.strptime(e, "%Y-%m-%d"), v) for e, v in q.items()]
+    for p in points:
+        if p.get("gp") is not None or p.get("gpr") is not None or not p.get("end") or not days:
+            continue
+        e = datetime.strptime(p["end"], "%Y-%m-%d")
+        x, v = min(days, key=lambda t: abs((t[0] - e).days))
+        if abs((x - e).days) <= 10:
+            p["gpr"] = v
+
+
+def finish(rec, known):
+    """새 분기 비율을 더하고 기간 값은 최근 두 해만 남긴다."""
+    rec["q"] = dict(sorted({**rec["q"], **ratios(rec["p"], known)}.items()))
+    ends = sorted(k.split("|")[1] for k in rec["p"])
+    if ends:
+        cut = f"{int(ends[-1][:4]) - 2}{ends[-1][4:]}"
+        rec["p"] = {k: v for k, v in rec["p"].items() if k.split("|")[1] >= cut}
+
+
+def raw(out, syms):
     cikmap, got = ss.cik_map(), {}
-    for sym in want[i::n]:
-        cik = ss.cik_of(cikmap, sym)
+    for sym in syms:
+        cik = ss.cik_of(cikmap, sym) or CIK.get(sym)
         if not cik:
             got[sym] = "no cik"
             continue
@@ -145,13 +328,7 @@ def raw(out):
 
 
 if __name__ == "__main__":
-    if sys.argv[1:2] == ["again"]:          # 갈래 결과를 합치고 끊긴 회사만 다시
-        allr = {}
-        for f in sys.argv[3:]:
-            allr.update(json.loads(Path(f).read_text()))
-        (HERE / "data" / "gp_us_want.json").write_text(json.dumps([k for k, v in allr.items() if isinstance(v, str) and v != "no cik"]))
-        raw(sys.argv[2])
-        allr.update(json.loads(Path(sys.argv[2]).read_text()))
-        Path(sys.argv[2]).write_text(json.dumps(allr, separators=(",", ":")))
-    elif sys.argv[1:2] == ["raw"]:
-        raw(sys.argv[2])
+    if sys.argv[1:2] == ["raw"]:
+        raw(sys.argv[2], sys.argv[3:])
+    else:
+        main()
