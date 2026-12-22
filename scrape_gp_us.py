@@ -16,6 +16,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 
+import gp_rules
 import scrape_seg_edgar as se
 import scrape_seg_hist_us as sh
 import scrape_seg_sec as ss
@@ -130,7 +131,7 @@ def statement(cik, acc):
 
 STD = ("CostOfRevenue", "CostOfGoodsAndServicesSold", "CostOfGoodsAndServiceExcludingDepreciationDepletionAndAmortization",
        r"CostOf(GoodsAndServices?|Services|Revenues?|Sales)\w*(Excluding|Exclusive)\w*")
-REV = re.compile(r"^(RevenueFrom.*|Revenues|SalesRevenue\w*Net|SalesRevenueNet|RevenuesNetOf.*|HealthCareOrganizationRevenue.*|GrossSales|TotalRevenues\w*)$")
+REV = re.compile(r"^(RevenueFrom.*|Revenues|SalesRevenue\w*Net|SalesRevenueNet|RevenuesNetOf.*|HealthCareOrganizationRevenue.*|GrossSales|RegulatedAndUnregulatedOperatingRevenue|TotalRevenues\w*)$")
 
 
 def total(rs, rx):
@@ -165,11 +166,12 @@ def cost_of(rs, alts, rev):
     return a + (total(rs, "CostOfServices") or 0) if a else None
 
 
-def periods(rows, alts, known, rd=""):
+def periods(rows, alts, known, rd="", sym=""):
     """한 서류 → {"개월|종료일": [매출, 원가, 그 기간을 처음 낸 서류인가]}. known(종료일, 개월) = 우리가 가진 매출 — 매출 줄이 여럿이면 그것과 맞는 줄."""
     out = {}
     for p in {p for r in rows for p in r[3]}:
-        rs = [(r[0].partition("_")[2], r[2], r[3][p]) for r in rows if p in r[3]]
+        here = [r for r in rows if p in r[3]]
+        rs = [(r[0].partition("_")[2], r[2], r[3][p]) for r in here]
         cand = [v for n, a, v in rs if not a and REV.match(n) and v > 0]
         if not cand:
             continue
@@ -180,14 +182,17 @@ def periods(rows, alts, known, rd=""):
             rev = max(cand)                   # 화면의 매출이 총매출의 일부인 회사(페이오니아 — 이자 수입을 뺀 값)는 그 표의 총매출로 나눈다
             if not 0.7 * k <= rev <= 1.45 * k:
                 continue                      # 그보다 다르면 다른 줄이거나 다른 회사다 — 쓰지 않는다
-        c = cost_of(rs, alts, rev)
-        if c is not None:
+        if isinstance(alts, dict):            # 원가라는 줄이 없는 업종(철도·석유가스·병원…) — gp_rules.py
+            c = gp_rules.cost(sym, alts["r"], [(r[0].partition("_")[2], r[1], r[2], r[3][p]) for r in here], REV)
+        else:
+            c = cost_of(rs, alts, rev)
+        if c is not None and c >= 0:
             out[p] = [rev, c, int(end == rd)]
     return out
 
 
-def ratios(P, known=lambda e, m: None):
-    """기간 값들 → {분기 종료일: GPM}. 4분기는 연간 − 3분기 누계(둘 다 있을 때만)."""
+def ratios(P, known=lambda e, m: None, trust=False):
+    """기간 값들 → {분기 종료일: GPM}. 4분기는 연간 − 3분기 누계(둘 다 있을 때만). trust = 원가 줄이 이미 검산된 회사 — 서류에 그대로 적힌 석 달치는 튀어도 진짜다(코로나 때 유람선·메모리 바닥)."""
     D = [(int(k.split("|")[0]), datetime.strptime(k.split("|")[1], "%Y-%m-%d").date(), v) for k, v in P.items()]
     q, sub = {}, set()                    # sub: 빼서 구한 4분기
     for mo, e, (r, c, o) in D:
@@ -208,13 +213,16 @@ def ratios(P, known=lambda e, m: None):
     q = {e: v for e, v in q.items() if -1 <= v <= 1}
     es = sorted(q)
     bad = set()
+
+    def season(e):                        # 계절 장사(농구단·가스)는 이웃 분기가 아니라 한 해 앞뒤 같은 분기와 견준다
+        return any(abs(abs((e - x).days) - 364) <= 12 and abs(q[x] - q[e]) <= 0.12 for x in es)
     for i, e in enumerate(es):
         nb = sorted(q[x] for x in es[max(0, i - 2):i] + es[i + 1:i + 3])
-        if len(nb) >= 2 and abs(q[e] - nb[len(nb) // 2]) > 0.30:
+        if len(nb) >= 2 and abs(q[e] - nb[len(nb) // 2]) > 0.30 and not season(e) and not (trust and e not in sub):
             bad.add(e)
         # 빼서 구한 4분기가 앞뒤 분기 둘 다보다 10%p 넘게 같은 쪽으로 튀면 연말에 분류를 바꾼 것이다(트레데가 4Q18 35%, 앞뒤 15·21%)
         d = [q[e] - q[x] for x in es[max(0, i - 1):i] + es[i + 1:i + 2]]
-        if e in sub and len(d) == 2 and min(map(abs, d)) > 0.10 and d[0] * d[1] > 0:
+        if e in sub and len(d) == 2 and min(map(abs, d)) > 0.10 and d[0] * d[1] > 0 and not season(e):
             bad.add(e)
     return {e.isoformat(): round(q[e], 4) for e in es if e not in bad}
 
@@ -276,7 +284,7 @@ def main():
             new = [f for f in sh.filings(cik) if f[3] > rec["last"]]
             known = known_rev(sym, fin, intl)
             for rd, form, acc, filed in new:
-                for a, b in periods(statement(cik, acc), alts, known, rd).items():
+                for a, b in periods(statement(cik, acc), alts, known, rd, sym).items():
                     rec["p"].setdefault(a, b)     # 처음 낸 값 — 나중 서류가 다시 쓴 연간과 옛 누계를 섞지 않는다
                 rec["last"] = filed
         except Exception as e:                    # noqa: BLE001 — 한 회사가 막혀도 나머지는 간다(읽은 데까지는 남는다)
@@ -292,9 +300,14 @@ def main():
     print(f"미국 GPM(고유 항목): 새 서류 {n}장 · {len(st)}곳")
 
 
-def fill(points, q):
-    """실적 점들(end·rev·gp·gpr)에 이 파일의 GPM 을 gpr 로 — **비어 있는 분기만**(build.py · scrape_fin_intl.write_gp 공용)."""
+def fill(points, q, over=False):
+    """실적 점들(end·rev·gp·gpr)에 이 파일의 GPM 을 gpr 로 — **비어 있는 분기만**(build.py · scrape_fin_intl.write_gp 공용).
+    over: 다른 소스의 값이 틀렸거나 기준이 달라(맥도날드 91% = 가맹점 임차비만 원가) 이 파일의 값으로 갈아 끼우는 회사."""
     days = [(datetime.strptime(e, "%Y-%m-%d"), v) for e, v in q.items()]
+    if over:
+        for p in points:
+            p.pop("gp", None)
+            p.pop("gpr", None)
     for p in points:
         if p.get("gp") is not None or p.get("gpr") is not None or not p.get("end") or not days:
             continue
