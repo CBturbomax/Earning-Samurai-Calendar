@@ -309,7 +309,7 @@ def write_gp(have):
         pts = [dict(p) for p in rec.get("points") or []]
         if t in own:
             from scrape_gp_us import fill
-            fill(pts, own[t]["q"])
+            fill(pts, own[t]["q"], own[t].get("over"))
         for p in pts:
             if p.get("gpr") is not None and p.get("rev"):
                 p["gp"] = p["gpr"] * p["rev"]

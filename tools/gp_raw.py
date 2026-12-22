@@ -208,14 +208,15 @@ def fpi(shard, out):
             print(s, "목록 실패", repr(e)[:80])
             continue
         fl = sorted({(b["filingDate"][x], b["accessionNumber"][x], b["form"][x]) for b in bl for x in range(len(b.get("form") or []))
-                     if b["form"][x] in ("6-K", "8-K", "6-K/A", "F-1", "424B4") and b["filingDate"][x] >= "2018-04-01"})
+                     if b["form"][x] in ("6-K", "8-K", "6-K/A", "F-1", "F-1/A", "424B4", "424B1", "S-1", "S-1/A", "10-12B/A", "10-12B", "F-4", "S-4/A") and b["filingDate"][x] >= "2018-04-01"})
         need = {date.fromisoformat(e): r for e, r in WANT["fpi"][s].items()}
         left, seen, nd = set(need), {}, 0
         for e in sorted(need):
             if e not in left:
                 continue
-            for off in (0, 365):                                   # 그 분기 발표 → 한 해 뒤 발표의 전년 칸
-                near = [f for f in fl if 10 <= (date.fromisoformat(f[0]) - e).days - off <= 125][:30]
+            for off in (0, 365, 730):                                   # 그 분기 발표 → 한 해 뒤 발표의 전년 칸 → 상장 서류의 분기 표
+                near = [f for f in fl if 10 <= (date.fromisoformat(f[0]) - e).days - off <= 125]
+                near = [f for f in near if f[2] in ("6-K", "8-K", "6-K/A")][:30] + [f for f in near if f[2] not in ("6-K", "8-K", "6-K/A")][-2:]
                 for fd, acc, form in near:
                     if e not in left or acc in seen:
                         continue

@@ -939,7 +939,7 @@ def load_fin():
         for sym, r in json.loads((HERE / "data" / "gp_us.json").read_text(encoding="utf-8"))["stocks"].items():
             if out.get("us:" + sym, {}).get("freq") == "Q":
                 out["us:" + sym]["points"] = [dict(p) for p in out["us:" + sym]["points"]]
-                fill(out["us:" + sym]["points"], r["q"])
+                fill(out["us:" + sym]["points"], r["q"], r.get("over"))
     except Exception as e:                        # noqa: BLE001
         print(f"  ! 미국 GPM(고유 항목) 붙이기 실패: {e!r}")
     return out
