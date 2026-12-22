@@ -94,7 +94,10 @@ def quarters(cum):
                 if n - 3 not in m or b in q:
                     continue
                 p = m[n - 3][1]
-                rv, g = rv - p[0], g - p[1]
+                d = rv - p[0]
+                if d <= 0 or d < .65 * p[0] / ((n - 3) / 3) and abs((g - p[1]) / d - g / rv) > .2:
+                    continue                      # 사업을 떼어 내고 누계를 다시 쓴 해(레조낙 3Q26: 64%) — 뺄셈이 안 맞는다
+                rv, g = d, g - p[1]
             if rv > 0 and -1 <= g / rv <= 1:
                 q[b] = round(g / rv, 4)
     return q
