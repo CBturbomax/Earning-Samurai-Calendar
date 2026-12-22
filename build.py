@@ -961,7 +961,7 @@ def load_fin():
         for code, r in {**{c: {"q": {}} for c in scrape_gp_jp.NONE}, **gj}.items():
             if out.get("jp:" + code, {}).get("freq") == "Q":
                 out["jp:" + code]["points"] = [dict(p) for p in out["jp:" + code]["points"]]
-                fixed += scrape_gp_jp.put(out["jp:" + code]["points"], code, r["q"])
+                fixed += scrape_gp_jp.put(out["jp:" + code]["points"], code, r["q"], r.get("v"))
         print(f"  일본 GPM: 원문으로 바꾼 칸 {fixed}")
     except Exception as e:                        # noqa: BLE001
         print(f"  ! 일본 GPM 붙이기 실패: {e!r}")

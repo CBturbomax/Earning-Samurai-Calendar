@@ -292,7 +292,7 @@ def write_gp(have):
         gp_clean.clean(pts, k[:2] != "us")
         c = k[3:]
         if k[:2] == "jp" and (c in jp or c in scrape_gp_jp.NONE):
-            scrape_gp_jp.put(pts, c, (jp.get(c) or {}).get("q") or {})
+            scrape_gp_jp.put(pts, c, (jp.get(c) or {}).get("q") or {}, (jp.get(c) or {}).get("v"))
         if k in gf:
             fill(pts, gf[k])
         if k[:2] == "hk" and (em.get(k) or {}).get("cum"):
