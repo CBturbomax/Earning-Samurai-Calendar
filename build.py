@@ -13644,13 +13644,8 @@ function cmpDraw() {
   // 반기만 내는 회사(론자·우시바이오)와 분기 회사(삼성바이오)를 한 그림에 두면 반기 값이 두 배로 보인다 — 하나라도 반기 회사면
   // 분기 회사의 두 분기를 더해 반기로 맞춘다(12/22 CDMO 비교). 「반기로 맞춤」 단추로 끄고 켠다.
   const anyH = [...data, ...cdata].some(d => typeof d !== 'string' && [...d.values()].some(x => x.h));
-<<<<<<< HEAD
   const anyQ = [...data, ...cdata].some(d => typeof d !== 'string' && [...d.values()].some(x => !x.h));
   const HV = anyH && (!anyQ || CS.hv !== 0);          // 다 반기면 단추 없이 반기 칸으로
-=======
-  const anyQ = [...data, ...cdata].some(d => typeof d !== 'string' && [...d.values()].some(x => !x.h));   // 다 반기 회사면 맞출 것이 없다
-  const HV = anyH && anyQ && CS.hv !== 0;
->>>>>>> origin/main
   if (anyH && anyQ) ctl.insertAdjacentHTML('beforeend', ' <button type="button" class="cmpb' + (HV ? ' on' : '') + '" data-cmphv="' + (HV ? 0 : 1) + '">반기로 맞춤</button>');
   if (HV) [data, cdata].forEach(A => A.forEach((d, j) => { if (typeof d !== 'string') A[j] = cmpHalf(d); }));
   let lo = Infinity, hi = -Infinity;
