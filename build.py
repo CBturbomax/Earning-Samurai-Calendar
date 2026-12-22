@@ -950,6 +950,25 @@ def load_fin():
                 fill(out["jp:" + code]["points"], r["q"])
     except Exception as e:                        # noqa: BLE001
         print(f"  ! 일본 GPM 붙이기 실패: {e!r}")
+    try:                                          # 한 번 채운 옛 분기(두 시장 상장·외국 회사 공시, 12/22)
+        from scrape_gp_us import fill
+        for k, q in json.loads((HERE / "data" / "gp_fill.json").read_text(encoding="utf-8"))["stocks"].items():
+            if out.get(k, {}).get("freq") == "Q":
+                out[k]["points"] = [dict(p) for p in out[k]["points"]]
+                fill(out[k]["points"], q)
+    except Exception as e:                        # noqa: BLE001
+        print(f"  ! GPM 옛 분기 붙이기 실패: {e!r}")
+    try:                                          # 홍콩 빈 GPM — 받아 둔 동방재부 毛利 누계(12/22, gp_hk.py)
+        import gp_hk
+        n = 0
+        for k, r in json.loads((HERE / "data" / "financials_hk_em.json").read_text(encoding="utf-8"))["stocks"].items():
+            pts = (out.get(k) or {}).get("points")
+            if pts and r.get("cum") and any(p.get("rev") and p.get("gp") is None and p.get("gpr") is None for p in pts):
+                out[k]["points"] = [dict(p) for p in pts]
+                n += gp_hk.fill(out[k]["points"], r["cum"])
+        print(f"  홍콩 빈 GPM: {n:,}칸")
+    except Exception as e:                        # noqa: BLE001
+        print(f"  ! 홍콩 GPM 붙이기 실패: {e!r}")
     return out
 
 
