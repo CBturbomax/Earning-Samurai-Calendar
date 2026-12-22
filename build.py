@@ -8244,6 +8244,23 @@ TEMPLATE = r"""<!DOCTYPE html>
 /* 「폰 화면에 맞추기」 버튼은 걷어냈다(11/19 회원님: "눌렀더니 PC 화면으로 복구가 안 돼").
    예전에 눌러 둔 기기에 남은 선택을 지워 PC 화면으로 되돌린다. */
 try { localStorage.removeItem('esFit'); } catch (e) {}
+/* 새로고침하면 처음 상태로(회원님 12/22: "계속 새로고침 해도 전에 봤던 게 남아있더라"). 비교하던 회사·기간·로그·달러·누적 막대를
+   브라우저에 남기지 않고, 예전에 남긴 것(localStorage)도 지운다. 단 새 빌드를 받으려고 **페이지가 스스로** 다시 열 때는 보던 것이
+   사라지면 안 되므로 esStash 가 sessionStorage 에 잠깐 맡기고, 다음 화면이 한 번 꺼내 쓰고 지운다. */
+const ES_KEEP = (() => {
+  let k = null;
+  try {
+    ['es.cmp.v1', 'es.cmp.v2', 'es.pxlog', 'es.finrg', 'es.finusd', 'es.segstk'].forEach(x => localStorage.removeItem(x));
+    k = JSON.parse(sessionStorage.getItem('esKeep') || 'null');
+    sessionStorage.removeItem('esKeep');
+    const nav = performance.getEntriesByType('navigation')[0];
+    if (nav && nav.type === 'reload') k = null;              // 사람이 누른 새로고침 — 맡긴 것이 있어도 버린다
+  } catch (e) {}
+  return k || {};
+})();
+function esStash() {
+  try { sessionStorage.setItem('esKeep', JSON.stringify(typeof esState === 'function' ? esState() : ES_KEEP)); } catch (e) {}
+}
 </script>
 <!-- GitHub Pages는 같은 URL에 새 파일을 덮어쓴다. 캐시가 남으면 지난주 일정을
      이번주로 착각하게 되므로 매번 새로 받도록 강제한다. -->
@@ -8263,6 +8280,7 @@ setTimeout(() => {
       const u = new URL(location.href);
       u.searchParams.set('_v', v);
       u.hash = '';                         // 「#mnMeta」 꼬리를 들고 다시 열면 월매출로 내려간다(11/19)
+      esStash();
       location.replace(u.toString());
     }).catch(() => {});
 }, 800);
@@ -8710,17 +8728,6 @@ input[type=search]:focus { outline:2px solid var(--a1); border-color:var(--a1); 
 .cmpchip.on .bar i { background:var(--c); }
 .cmppair { display:inline-flex; gap:3px; margin-right:8px; }
 .cmppair .cmpb + .cmpb { font-size:15px; }
-.cmprlab { font-size:17px; margin-left:6px; }
-.cmpruler { position:relative; flex:1 1 100%; max-width:1000px; margin-top:6px; border:1px solid var(--line); border-radius:6px;
-            background:var(--bg); user-select:none; touch-action:none; cursor:cell; font-size:12px; color:var(--mute); }
-.cmpruler .yr, .cmpruler .qs { display:flex; }
-.cmpruler .yr span { text-align:center; border-left:1px solid var(--line); padding:3px 0; color:var(--fg); }
-.cmpruler .qs span { flex:1; text-align:center; padding:3px 0; border-top:1px solid var(--line); }
-.cmpruler .qs span.y0 { border-left:1px solid var(--line); }
-.cmpruler .yr span:first-child, .cmpruler .qs span:first-child { border-left:none; }
-.cmpruler .box { position:absolute; top:-2px; bottom:-2px; border:2px solid var(--a1); background:rgba(240,67,90,.14); border-radius:4px; cursor:grab; }
-.cmpruler .box .e { position:absolute; top:-2px; bottom:-2px; width:10px; cursor:ew-resize; }
-.cmpruler .box .l { left:-6px; } .cmpruler .box .r { right:-6px; }
 .cmpgrid { display:grid; grid-template-columns:1fr; gap:2px; max-width:1000px; }
 .cmpcell .finsvg .fx { fill:#d7dde4; font-weight:600; }
 .cmpcell .finsvg .fx.now { fill:#fff; }
@@ -9424,11 +9431,11 @@ body.ph .md .ms { font-size:15px; }
   <button class="btn" id="wNext">다음 주 →</button>
   <span class="spacer"></span>
   <button class="btn" id="wToday">이번 주</button>
-  <select id="wPick"></select>
+  <select id="wPick" autocomplete="off"></select>
   <span class="mpick" id="calMkts" title="나라를 켜고 끕니다. 맨 위 탭과 같이 움직입니다."></span>
-  <select id="fCap" title="시가총액으로 거릅니다. 캘린더와 표에 함께 적용됩니다."></select>
-  <label class="chk"><input type="checkbox" id="kstToggle" checked>한국 시간</label>
-  <label class="chk"><input type="checkbox" id="jpToggle">원문 보기</label>
+  <select id="fCap" autocomplete="off" title="시가총액으로 거릅니다. 캘린더와 표에 함께 적용됩니다."></select>
+  <label class="chk"><input type="checkbox" id="kstToggle" autocomplete="off" checked>한국 시간</label>
+  <label class="chk"><input type="checkbox" id="jpToggle" autocomplete="off">원문 보기</label>
 </div>
 <div class="cal" id="cal"></div>
 <div class="tools">
@@ -9442,26 +9449,25 @@ body.ph .md .ms { font-size:15px; }
 </div>
 <div class="cmpcards" id="cmpCards"></div>
 <div class="cmpsel" id="cmpCtl"></div>
-<div class="cmpsel" id="cmpRange"></div>
 <div id="cmpOut"></div>
 </section>
 
 <h2><span class="n">3</span>🇯🇵 일본 월매출 <span class="meta" id="mnMeta"></span></h2>
 <div class="tools">
   <input type="search" id="mnQ" placeholder="회사·코드 검색 — 뷰셀 / 7685 / 라운드원" autocomplete="off">
-  <select id="mnCap">
+  <select id="mnCap" autocomplete="off">
     <option value="0" selected>시총 가리지 않기</option>
     <option value="0.5">시총 5,000억원 이상</option>
     <option value="1">1조원 이상</option>
     <option value="3">3조원 이상</option>
   </select>
-  <label class="chk"><input type="checkbox" id="mnNum" checked>수치 있는 종목만</label>
+  <label class="chk"><input type="checkbox" id="mnNum" autocomplete="off" checked>수치 있는 종목만</label>
   <span class="count" id="mnCnt"></span>
 </div>
 <div class="mnbar" role="tablist" aria-label="월매출 보기">
   <button type="button" role="tab" data-mnview="compare" aria-selected="true">월매출 비교</button>
   <button type="button" role="tab" data-mnview="audit" aria-selected="false">수집 점검</button>
-  <select id="mnSort" aria-label="월매출 정렬"><option value="cap">시총 큰 순</option><option value="cap-asc">시총 작은 순</option><option value="month" disabled>월 제목을 눌러 정렬</option><option value="name">기업명 순</option><option value="coverage">수집 개월 순</option></select>
+  <select id="mnSort" autocomplete="off" aria-label="월매출 정렬"><option value="cap">시총 큰 순</option><option value="cap-asc">시총 작은 순</option><option value="month" disabled>월 제목을 눌러 정렬</option><option value="name">기업명 순</option><option value="coverage">수집 개월 순</option></select>
 </div>
 <div id="mnList"></div>
 
@@ -9471,14 +9477,14 @@ body.ph .md .ms { font-size:15px; }
 <h2><span class="n">5</span>📈 실적 스크리너 <span class="meta" id="scrMeta"></span></h2>
 <div class="tools scrtools">
   <span class="scrpre" id="scrPre"></span>
-  <select id="scrMkt"><option value="">전체 시장</option><option value="us">미국</option><option value="jp">일본</option><option value="hk">홍콩</option><option value="kr">한국</option><option value="eu">유럽</option></select>
-  <select id="scrCap">
+  <select id="scrMkt" autocomplete="off"><option value="">전체 시장</option><option value="us">미국</option><option value="jp">일본</option><option value="hk">홍콩</option><option value="kr">한국</option><option value="eu">유럽</option></select>
+  <select id="scrCap" autocomplete="off">
     <option value="0">시총 가리지 않기</option><option value="0.5" selected>5,000억원 이상</option>
     <option value="1">1조원 이상</option><option value="3">3조원 이상</option><option value="10">10조원 이상</option>
   </select>
-  <label class="chk"><input type="checkbox" id="scrSec">업종별로 묶기</label>
-  <label class="chk" title="전년 기저가 낮아 성장률이 부풀려진 종목을 뺍니다"><input type="checkbox" id="scrBase">YoY +200%↑ 제외</label>
-  <label class="chk" title="최근 1년 안에 큰 인수로 매출이 뛴 회사(미국, SEC 확인)를 뺍니다"><input type="checkbox" id="scrAcq">인수 효과 빼기</label>
+  <label class="chk"><input type="checkbox" id="scrSec" autocomplete="off">업종별로 묶기</label>
+  <label class="chk" title="전년 기저가 낮아 성장률이 부풀려진 종목을 뺍니다"><input type="checkbox" id="scrBase" autocomplete="off">YoY +200%↑ 제외</label>
+  <label class="chk" title="최근 1년 안에 큰 인수로 매출이 뛴 회사(미국, SEC 확인)를 뺍니다"><input type="checkbox" id="scrAcq" autocomplete="off">인수 효과 빼기</label>
   <details class="scrsecs" id="scrSecs"><summary id="scrSecSum">업종 고르기</summary><div id="scrSecList"></div></details>
 </div>
 <div class="scrwrap" id="scr"></div>
@@ -11204,8 +11210,7 @@ function holdersBox(key) {
 // 기간 버튼(YTD~10년) · 실적 발표일 점선과 「실적 발표 후 주가 반응」 · 끌면 그 구간 수익률.
 // 반응 셈: 장후 = 발표일 종가→다음 거래일 종가, 장전 = 전날→발표일, 장중 = 전날→다음 거래일(이틀).
 const PX = {};
-let PXLOG = false;
-try { PXLOG = localStorage.getItem('es.pxlog') === '1'; } catch (e) {}
+let PXLOG = !!ES_KEEP.pxlog;
 function pxSlot(key) {
   if (!RT) return '';
   setTimeout(() => pxFill(key), 0);
@@ -11359,7 +11364,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('.pxb');
   if (!b) return;
   const S = PX[b.dataset.pxk]; if (!S) return;
-  if (b.dataset.r === 'log') { PXLOG = !PXLOG; try { localStorage.setItem('es.pxlog', PXLOG ? '1' : ''); } catch (er) {} }
+  if (b.dataset.r === 'log') PXLOG = !PXLOG;
   else { S.range = b.dataset.r; S.sel = null; }
   const el = document.querySelector('.pxslot[data-key="' + b.dataset.pxk + '"]'); if (el) el.innerHTML = pxRender(b.dataset.pxk);
 });
@@ -11963,6 +11968,67 @@ function segDraw(sg, names, pts, cur, tag) {
 let SEG_UVSET = null;
 const uvS = l => SEG_UVSET && SEG_UVSET.has(l) ? ';fill:#f0a030' : '';
 const uvQ = l => SEG_UVSET && SEG_UVSET.has(l) ? '?' : '';
+/* 여러 선 그림의 점 숫자 자리(실적 비교, 12/22). 칸(분기)마다 숫자를 점과 같은 위아래 순서로 세우고, 그 안에서
+   제 점에 가깝고 · 다른 숫자와 안 겹치고 · 선과 점을 덜 가리는 자리를 고른다. 옆 칸 숫자와도 안 겹치게 몇 번 되풀이한다.
+   그래도 겹치면(칸이 아주 많을 때) 옛 분기 숫자부터 t = null — 숨겨 두고 마우스를 올리면 보인다. */
+function fitLabs(its, o) {
+  const FS = o.FS, UP = FS * 0.74, DN = FS * 0.04, GAP = FS * 0.96, ST = 2;
+  const cw = ch => ch === '%' ? 0.9 : ch === ',' || ch === '.' ? 0.3 : ch === '-' ? 0.45 : 0.6;
+  its.forEach(q => { q.w = [...o.fmt(q.v)].reduce((a, ch) => a + cw(ch), 0) * FS; });
+  const T0 = Math.ceil(FS * 0.8), N = Math.max(1, Math.floor((o.BASE - 4 - T0) / ST) + 1);
+  const cols = {}, by = {};
+  its.forEach(q => { (cols[q.i] = cols[q.i] || []).push(q); (by[q.j] = by[q.j] || {})[q.i] = q; });
+  const lineY = (j, x) => {                                  // 선 j 의 x 자리 높이(선이 없는 자리는 null)
+    const L = lines[j];
+    for (const [a, b] of L) if (x >= a.x && x <= b.x) return a.yy + (b.yy - a.yy) * (x - a.x) / (b.x - a.x || 1);
+    return null;
+  };
+  const lines = {};
+  Object.keys(by).forEach(j => { lines[j] = Object.keys(by[j]).filter(i => by[j][+i + 1]).map(i => [by[j][i], by[j][+i + 1]]); });
+  its.forEach(q => {                                         // 자리마다의 값 — 숫자끼리의 겹침은 아래에서 더한다
+    const xs = [-0.5, -0.33, -0.17, 0, 0.17, 0.33, 0.5].map(k => q.x + k * q.w), hits = [];
+    Object.keys(lines).forEach(j => xs.forEach(x => { const v = lineY(j, x); if (v != null) hits.push(v); }));
+    const dots = its.filter(p => p !== q && Math.abs(p.x - q.x) < q.w / 2 + 3);
+    q.cost = [];
+    for (let g = 0; g < N; g++) {
+      const t = T0 + g * ST, top = t - UP, bot = t + DN, gap = bot < q.yy ? q.yy - bot : top > q.yy ? top - q.yy : -10;
+      let c = gap < 8 ? (8 - gap) * 7 : Math.max(0, gap - 13) * 1.1;
+      if ((top > q.yy) !== !!(o.pct && q.v < 0)) c += 3;      // 비기면 점 위(음수는 점 아래)
+      hits.forEach(v => { if (v > top - 2 && v < bot + 2) c += 7; });
+      dots.forEach(p => { if (p.yy > top - 5 && p.yy < bot + 5) c += 40; });
+      q.cost.push(c);
+    }
+  });
+  const ks = Object.keys(cols).map(Number).sort((a, b) => b - a), sp = Math.ceil(GAP / ST);
+  ks.forEach(i => cols[i].sort((p, q) => p.yy - q.yy));
+  for (let pass = 0; pass < 5; pass++) ks.forEach(i => {
+    const C = cols[i], near = its.filter(p => p.i !== i && p.t != null), F = [];
+    C.forEach((q, k) => {
+      const nb = near.filter(p => Math.abs(p.x - q.x) < (p.w + q.w) / 2 + 1), row = [], from = [];
+      let best = Infinity, bg = -1;
+      for (let g = 0; g < N; g++) {
+        const t = T0 + g * ST;
+        let c = q.cost[g];
+        nb.forEach(p => { const d = Math.abs(p.t - t); if (d < GAP) c += 150 + 300 * (1 - d / GAP); });
+        if (k) { const h = g - sp; if (h >= 0 && F[k - 1].row[h] < best) { best = F[k - 1].row[h]; bg = h; } c += best; }
+        row.push(c); from.push(bg);
+      }
+      F.push({ row, from });
+    });
+    let g = -1;
+    for (let k = C.length - 1; k >= 0; k--) {
+      const R = F[k].row, top = g < 0 ? N - 1 : g;
+      if (g < 0) { g = 0; for (let x = 1; x <= top; x++) if (R[x] < R[g]) g = x; }
+      C[k].t = isFinite(R[g]) ? T0 + g * ST : null;
+      g = k ? F[k].from[g] : g;
+      if (g < 0) { for (let m = k - 1; m >= 0; m--) C[m].t = null; break; }
+    }
+  });
+  its.slice().sort((p, q) => q.i - p.i).forEach((q, n, A) => {
+    if (q.t != null && A.slice(0, n).some(p => p.t != null && Math.abs(p.x - q.x) < (p.w + q.w) / 2 && Math.abs(p.t - q.t) < FS * 0.8)) q.t = null;
+  });
+  return its;
+}
 function segLines(names, pts, vis, opt) {
   // 선 그림 하나 — opt: { vals(i,j) -> 값|null, fmt, pct, H }
   // 생김새는 finChart 와 똑같이(회원님 11/02): 칸 30px · 좁으면 분기 이름을 세워 쓰고 · 글씨 13px 굵게 · 해마다 칸막이.
@@ -11973,7 +12039,7 @@ function segLines(names, pts, vis, opt) {
   // **분기 줄은 위 실적 그림과 딱 맞춘다**(회원님 12/11): 그림 칸을 좁혔더니 3Q26 이 위 그림과 어긋났다. 그래서 그림 칸(W·L·R)은
   // finChart 와 똑같이 두고, 이름표 자리(EX)만 오른쪽에 덧붙인다. SVG 를 그만큼 넓게 그려 배율을 위 그림과 같게(CSS --k).
   // 이름표가 그 자리를 넘으면 글씨를 조금 줄이고, 그래도 길면 두 줄로(아래 fit).
-  const W = opt.W || Math.max(820, n * 28), L = opt.endLab ? 62 : 58, R = opt.endLab ? 56 : 52, T = opt.pct ? 36 : (opt.marks && opt.marks.length > 1 ? 64 : 46), H = opt.H || 420;   // 점선 이름이 둘 넘으면 두 줄 자리   // opt.W: 실적 비교의 작은 그림(폭 고정)
+  const W = opt.W || Math.max(820, n * 28), L = opt.L || (opt.endLab ? 62 : 58), R = opt.endLab ? 56 : 52, T = opt.pct ? 36 : (opt.marks && opt.marks.length > 1 ? 64 : 46), H = opt.H || 420;   // 점선 이름이 둘 넘으면 두 줄 자리   // opt.W: 실적 비교의 작은 그림(폭 고정)
   // 이름표 자리 — 상세창 칸(950px)이 그림(900px)보다 50px 넓은 만큼만. 더 넓히면 칸에 막혀 배율이 어긋난다(플래닛랩스 8px).
   const EX = opt.endLab ? Math.floor(W * 0.055) : 0;
   const step = (W - L - R) / n, rot = step < 40, B = rot ? 58 : 44, BASE = H - B;
@@ -12081,7 +12147,7 @@ function segLines(names, pts, vis, opt) {
       'paint-order:stroke;stroke:#0b0f14;stroke-width:4px;stroke-linejoin:round;fill:' +   // 모든 선 그림 숫자에 어두운 테두리(12/9 가독성)
       (opt.pct && !multi && v < 0 ? '#5fb3ff' : c) + '">' + txt + '</text>';
   };
-  const later = [], hid = [];   // hid: 규칙대로 안 적은 점 숫자 — 숨겨 두고 그 분기에 마우스를 올리면 보인다(회원님 12/15)
+  const later = [], hid = [], fitL = [];   // hid: 규칙대로 안 적은 점 숫자 — 숨겨 두고 그 분기에 마우스를 올리면 보인다(회원님 12/15)
   if (!opt.stack) names.forEach((nm, j) => {
     if (!vis(j)) return;
     const c = (opt.colors && opt.colors[j]) || SEG_COLORS[j % SEG_COLORS.length];
@@ -12095,7 +12161,7 @@ function segLines(names, pts, vis, opt) {
     // 단 기준이 바뀌어 옛 이름이 끝난 그림(opt.marks)에서는 두 분기 넘게 앞서 끝난 선에 끝 이름표를 안 단다(오른쪽 끝에 옛 나라 이름이 쌓인다 — 범례에 있다)
     if (opt.endLab && !(opt.marks && lastP[0] < n - 3)) ends.push({ y: y(lastP[1]), c, j, nm, v: lastP[1] });
     // 바닥에 깔린 작은 부문(축 높이의 4% 밑)은 숫자를 안 적는다 — 아래 분기 이름과 겹쳐 둘 다 안 읽혔다(에스티로더 '기타').
-    const tiny = !opt.pct && !opt.log && multi && Math.max(...ps.map(q => Math.abs(q[1]))) < (hi - lo) * 0.04;
+    const tiny = !opt.fit && !opt.pct && !opt.log && multi && Math.max(...ps.map(q => Math.abs(q[1]))) < (hi - lo) * 0.04;
     ps.forEach(([i, v]) => {
       const yy = y(v), x = cx(i);
       body += '<circle class="dot" data-q="' + esc(pts[i][0]) + '" cx="' + x.toFixed(1) + '" cy="' + yy.toFixed(1) + '" r="3.8" fill="' + c + '"><title>' +
@@ -12103,6 +12169,7 @@ function segLines(names, pts, vis, opt) {
       if (tiny || (opt.label && !opt.label.has(j)) || (opt.lastOnly && i !== ps[ps.length - 1][0])) { hid.push({ j, i, v, x, yy, c }); return; }
       // lastOnly: 칸이 많으면 끝 숫자만   // 부문이 많으면 핵심 부문만 숫자를 적는다(선·점은 다 그린다)
       // 선이 많은 기준 바뀜 그림(opt.marks)은 숫자를 나중에 한꺼번에 — 맨 끝 분기 숫자부터 자리를 잡는다(실리콘투: 3Q26 '기타 국가' 1,361 이 빠졌다)
+      if (opt.fit) { fitL.push({ j, i, v, x, yy, c }); return; }
       if (opt.marks) { later.push({ j, i, v, x, yy, c }); return; }
       const t = putLab(x, yy, v, c, pts[i][0]);
       if (t) body += t; else hid.push({ j, i, v, x, yy, c });
@@ -12113,6 +12180,16 @@ function segLines(names, pts, vis, opt) {
     const lastI = Math.max(...later.map(q => q.i));
     later.filter(q => q.i === lastI).sort((p, q) => q.v - p.v).concat(later.filter(q => q.i !== lastI))
       .forEach(q => { const t = putLab(q.x, q.yy, q.v, q.c, pts[q.i][0]); if (t) body += '<g class="sl" data-j="' + q.j + '">' + t + '</g>'; else hid.push(q); });
+  }
+  // 실적 비교(opt.fit) — 숫자를 선을 다 그린 뒤 맨 위에, 다른 숫자·선·점을 피한 자리에 적는다(회원님 12/22 캡처: 선이 숫자를 덮었다)
+  if (fitL.length) {
+    fitLabs(fitL, { FS, BASE, pct: opt.pct, fmt: opt.fmt }).forEach(q => {
+      if (q.t == null) { hid.push(q); return; }
+      placed.push([q.x, q.t, q.w]);
+      body += '<g class="sl" data-j="' + q.j + '"><text class="vn" data-q="' + esc(pts[q.i][0]) + '" x="' + q.x.toFixed(1) + '" y="' + q.t.toFixed(1) +
+        '" text-anchor="middle" style="font-size:' + FS + 'px;font-weight:800;paint-order:stroke;stroke:#0b0f14;stroke-width:4px;stroke-linejoin:round;fill:' +
+        q.c + '">' + opt.fmt(q.v) + '</text></g>';
+    });
   }
   // 숨긴 숫자의 자리 — 보이는 숫자와 같은 칸의 다른 숨긴 숫자를 피해서. 자리가 없으면 점 바로 위(그 분기만 잠깐 보이니 괜찮다).
   if (hid.length) {
@@ -12195,7 +12272,7 @@ function segLines(names, pts, vis, opt) {
     ticks = [];
     for (let e = lo; e <= hi * 1.0001; e *= 10) [1, 2, 5].forEach(m => { if (e * m <= hi * 1.0001) ticks.push(e * m); });
     if (ticks.length > 7) ticks = ticks.filter(v => Math.abs(Math.log10(v) % 1) < 1e-9);
-    if (!ticks.includes(hi)) ticks.push(hi);
+    if (!ticks.includes(hi)) { ticks = ticks.filter(v => y(v) - y(hi) > AX + 2); ticks.push(hi); }   // 100,000 과 120,000 이 겹쳐 찍혔다(12/22)
   }
   const axis = ticks.map(v =>
     '<line class="' + (v === 0 && (lo < 0 || opt.pct) ? 'fzero' : 'fz') + '" x1="' + L + '" y1="' + y(v).toFixed(1) + '" x2="' + (W - R) +
@@ -12392,16 +12469,14 @@ function yoyRange(vals, recent) {
 }
 
 
-/* 상세창 기간 막대 — 고른 기간은 모든 회사에 같이 쓴다(이 브라우저에 남는다). w: '최근 n분기' 단추 */
-var FINRG_UI = null, MD_FIN = null, FINRG = { full: 1 };
+/* 상세창 기간 — 고른 기간은 모든 회사에 같이 쓴다(새로고침하면 전체로). */
+var FINRG_UI = null, MD_FIN = null, FINRG = ES_KEEP.finrg || { full: 1 };
 // 분기 실적 그림에서 끈 것(매출·GPM·OPM — 범례나 선 끝 이름을 누르면 끄고 켠다, 회원님 12/21). 다른 회사를 열면 다 켠다.
 var FIN_OFF = new Set();
-try { FINRG = JSON.parse(localStorage.getItem('es.finrg') || 'null') || FINRG; } catch (e) {}
 /* 보기 단추 둘(회원님 12/12) — ① mil USD: 실적·사업부·지역·수주를 **그 분기 평균 환율**(D.fx — 실적 비교 칸과 같은 것)로 달러로 바꿔
    YoY 도 달러 기준이 된다. 사이트 원칙(통화 환산 안 함)은 기본값으로 지키고, 단추를 눌렀을 때만. 환율이 없는 분기는 빈칸(지어 넣지 않는다).
-   ② 누적 막대: 사업부·지역 매출 그림(위 그림만)을 선 대신 쌓은 막대로. 둘 다 이 브라우저에 남는다. */
-var FINUSD = false, SEGSTK = false;
-try { FINUSD = localStorage.getItem('es.finusd') === '1'; SEGSTK = localStorage.getItem('es.segstk') === '1'; } catch (e) {}
+   ② 누적 막대: 사업부·지역 매출 그림(위 그림만)을 선 대신 쌓은 막대로. 둘 다 새로고침하면 꺼진다(12/22). */
+var FINUSD = !!ES_KEEP.finusd, SEGSTK = !!ES_KEEP.segstk;
 function usdRate(cur, lab) {
   if (!cur || cur === 'USD') return 1;
   const i = cmpQi(String(lab).replace(/E$/, ''));
@@ -12441,26 +12516,11 @@ document.addEventListener('click', e => {
   const t = e.target.closest && e.target.closest('.fintools [data-ft]');
   if (!t) return;
   if (t.dataset.ft === 'usd') FINUSD = !FINUSD; else SEGSTK = !SEGSTK;
-  try { localStorage.setItem('es.finusd', FINUSD ? '1' : '0'); localStorage.setItem('es.segstk', SEGSTK ? '1' : '0'); } catch (e2) {}
   finRgSet(FINRG);
 });
-function finRangeUI(lo, hi, a, b) {
-  const N = hi - lo + 1;
-  let yr = '', qs = '';
-  for (let i = lo; i <= hi; i++) {
-    if (i === lo || i % 4 === 0) {
-      const span = Math.min(hi + 1, (Math.floor(i / 4) + 1) * 4) - i;
-      yr += '<span style="flex:' + span + '">' + (span >= 2 ? Math.floor(i / 4) : "'" + String(Math.floor(i / 4) % 100)) + '</span>';
-    }
-    qs += '<span class="' + (i % 4 === 0 ? 'y0' : '') + '">' + (i % 4 + 1) + 'Q</span>';
-  }
-  return '<div class="cmpsel finRange" data-lo="' + lo + '" data-hi="' + hi + '" data-a="' + a + '" data-b="' + b + '">' +
-    '<div class="cmpruler"><div class="yr">' + yr + '</div><div class="qs">' + qs + '</div>' +
-    '<div class="box" style="left:' + ((a - lo) / N * 100) + '%;width:' + ((b - a + 1) / N * 100) + '%"><i class="e l"></i><i class="e r"></i></div></div></div>';
-}
 /* 차트 밑 분기 글씨 줄을 끌어서 기간 고르기(회원님 12/12: "밑에 1Q18 글씨를 건드려서 기간 조정 — 그 글씨는 그대로").
-   글씨 위에 안 보이는 칸(axhit)만 얹는다 — 모양은 하나도 안 바뀐다. 끌면 옅은 띠로 고른 칸을 보여 주고, 놓으면 위 기간 막대와
-   같은 기간(FINRG)이 된다. 두 번 누르면 전체 기간. 상세창(#mdFin) 안의 차트에서만 — 실적 비교 화면은 제 막대를 쓴다.
+   글씨 위에 안 보이는 칸(axhit)만 얹는다 — 모양은 하나도 안 바뀐다. 끌면 옅은 띠로 고른 칸을 보여 주고, 놓으면
+   그 기간이 된다. 두 번 누르면 전체 기간. 상세창(#mdFin)은 FINRG, 실적 비교(#cmpOut, 12/22)는 CS.from·to 를 바꾼다(cmpAx).
    차트 프로그램처럼(회원님 12/12): **왼→오로 긁으면 확대, 오→왼으로 긁으면 한 단계 전으로**(확대 이력 AX_HIST, 없으면 전체). */
 /* 분기 짚기(회원님 12/15): 그림 위에 마우스를 올리면(폰은 누르면) 그 분기 칸에 옅은 띠, 점을 키우고 막대를 노랗게,
    규칙대로 숨겨 둔 숫자(.vh)도 그 분기 것은 보인다. 같은 묶음(사업부 그림 = .segwrap, 실적 그림 = .finwrap)의
@@ -12539,9 +12599,9 @@ function axHit(labs, L, step, y0, h) {
     return Math.max(0, Math.min(n - 1, Math.floor((ev.clientX - b.left) / b.width * n))); };
   const ok = l => l && !/E$/.test(l) && cmpQi(l) != null;
   document.addEventListener('pointerdown', e => {
-    const r = e.target.closest && e.target.closest('#mdFin rect.axhit'); if (!r) return;
+    const r = e.target.closest && e.target.closest('#mdFin rect.axhit, #cmpOut rect.axhit'); if (!r) return;
     const labs = r.dataset.labs.split(',');
-    d = { r, labs, i0: 0, i1: 0, x: +r.getAttribute('x'), w: +r.getAttribute('width') };
+    d = { r, labs, cmp: !!r.closest('#cmpOut'), i0: 0, i1: 0, x: +r.getAttribute('x'), w: +r.getAttribute('width') };
     d.i0 = d.i1 = idx(e, r);
     const svg = r.ownerSVGElement, hl = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
     hl.setAttribute('y', 0); hl.setAttribute('height', +r.getAttribute('y') + +r.getAttribute('height'));
@@ -12556,77 +12616,31 @@ function axHit(labs, L, step, y0, h) {
   document.addEventListener('pointermove', e => { if (!d) return; d.i1 = idx(e, d.r); paint(); });
   document.addEventListener('pointerup', () => {
     if (!d) return;
-    const { labs, i0, i1, hl } = d; d = null; hl.remove();
+    const { labs, i0, i1, hl, cmp } = d; d = null; hl.remove();
+    if (i1 < i0 && cmp) { cmpAx('back'); return; }
     if (i1 < i0) { finRgSet(AX_HIST.pop() || { full: 1 }); return; }     // 오→왼 = 전 단계로
     let a = Math.min(i0, i1), b = Math.max(i0, i1);
     while (a <= b && !ok(labs[a])) a++;
     while (b >= a && !ok(labs[b])) b--;
     if (b - a < 1) return;                      // 한 칸만 누른 것은 고르기가 아니다
+    if (cmp) { cmpAx({ a: labs[a], b: labs[b] }); return; }
     AX_HIST.push(FINRG); if (AX_HIST.length > 20) AX_HIST.shift();
     finRgSet({ a: labs[a], b: labs[b] });
   });
+  document.addEventListener('pointercancel', () => { if (d) { d.hl.remove(); d = null; } });   // 폰에서 위아래로 밀면 고르기를 그만둔다
   document.addEventListener('dblclick', e => {
+    if (e.target.closest && e.target.closest('#cmpOut rect.axhit')) { cmpAx('full'); return; }
     if (e.target.closest && e.target.closest('#mdFin rect.axhit')) { AX_HIST = []; finRgSet({ full: 1 }); }
   });
 })();
 function finRgSet(o) {
   FINRG = o;
-  try { localStorage.setItem('es.finrg', JSON.stringify(o)); } catch (e) {}
   if (!MD_FIN) return;
   const el = document.getElementById('mdFin'), keep = [];
   for (let p = el; p; p = p.parentElement) if (p.scrollTop) keep.push([p, p.scrollTop]);
   el.innerHTML = finBlock(MD_FIN[0], MD_FIN[1]) + (MD_FIN[0] === 'jp' ? monthlyBlock(MD_FIN[1]) : '');
   keep.forEach(([p, t]) => { p.scrollTop = t; });
 }
-(function finRgInit() {
-  let drag = null, cur = null;
-  const rgEl = () => cur;
-  const qAt = (rg, ev) => {
-    const r = rg.querySelector('.cmpruler').getBoundingClientRect(), lo = +rg.dataset.lo, hi = +rg.dataset.hi;
-    return lo + Math.max(0, Math.min(hi - lo, Math.floor((ev.clientX - r.left) / r.width * (hi - lo + 1))));
-  };
-  const paint = (rg, x, y) => {
-    const lo = +rg.dataset.lo, N = +rg.dataset.hi - lo + 1, bx = rg.querySelector('.box');
-    bx.style.left = (x - lo) / N * 100 + '%'; bx.style.width = (y - x + 1) / N * 100 + '%';
-  };
-  document.addEventListener('click', e => {
-    const t = e.target.closest && e.target.closest('.finRange [data-frw]');
-    if (!t) return;
-    const w = +t.dataset.frw;
-    finRgSet(w === 999 ? { full: 1 } : { w });
-  });
-  document.addEventListener('pointerdown', e => {
-    const ru = e.target.closest && e.target.closest('.finRange .cmpruler'); if (!ru) return;
-    const rg = cur = ru.closest('.finRange'); e.preventDefault();
-    const a = +rg.dataset.a, b = +rg.dataset.b, i = qAt(rg, e);
-    const kind = e.target.classList.contains('l') ? 'l' : e.target.classList.contains('r') ? 'r'
-      : (i >= a && i <= b && e.target.closest('.box')) ? 'm' : 'new';
-    drag = { kind, a, b, i0: i, x: kind === 'new' ? i : a, y: kind === 'new' ? i : b };
-    ru.setPointerCapture(e.pointerId);
-    paint(rg, drag.x, drag.y);
-  });
-  document.addEventListener('pointermove', e => {
-    if (!drag) return;
-    const rg = rgEl(); if (!rg) return;
-    const lo = +rg.dataset.lo, hi = +rg.dataset.hi, i = qAt(rg, e);
-    let x = drag.a, y = drag.b;
-    if (drag.kind === 'l') x = Math.min(i, y - 1);
-    else if (drag.kind === 'r') y = Math.max(i, x + 1);
-    else if (drag.kind === 'm') { const d = Math.max(lo - drag.a, Math.min(hi - drag.b, i - drag.i0)); x = drag.a + d; y = drag.b + d; }
-    else { x = Math.min(drag.i0, i); y = Math.max(drag.i0, i); }
-    drag.x = x; drag.y = y; paint(rg, x, y);
-  });
-  document.addEventListener('pointerup', () => {
-    if (!drag) return;
-    const rg = rgEl();
-    let { x, y } = drag; drag = null;
-    if (!rg) return;
-    const lo = +rg.dataset.lo, hi = +rg.dataset.hi;
-    if (y - x < 1) { if (y < hi) y = x + 1; else x = y - 1; }
-    finRgSet(x === lo && y === hi ? { full: 1 } : { a: cmpLab(x), b: cmpLab(y) });
-  });
-})();
-
 /* 실적 차트의 GPM(회원님 12/21) — 빌드가 같은 소스의 GP÷매출로 셈해 f.gpm = [첫 분기 이름, 글자열] 로 싣는다
    (분기 하나에 글자 하나: chr(0x400 + 0.5%p 단위), 빈 분기 '.'). 분기 이름은 화면 실적 차트와 같은 것이라 칸이 어긋나지 않는다. */
 let GPM_AT = null;
@@ -13429,10 +13443,10 @@ function fqOpen(i) { openHit(fqHits[i]); }
    그림은 사업부 그림과 같은 함수(segLines) — 색·글씨·축이 상세창과 같다. 고른 것은 이 브라우저에 남는다. */
 /* ── 실적 비교(회원님 12/8) ─────────────────────────────────────────────
    회사를 검색해 카드로 더하고, 카드 안의 단추(회사 전체 · 사업부 · 지역)를 눌러 선을 켜고 끈다 — 한 번 더 누르면 빠진다.
-   위 단추로 지표(매출 · GP · GPM · OP · OPM · 매출 비중)와 YoY 를 고르고, 기간 막대로 보는 분기를 늘리고 줄인다.
+   위 단추로 지표(매출 · GP · GPM · OP · OPM · 매출 비중)와 YoY 를 고르고, 그림 밑 분기 줄을 끌어 기간을 고른다(axHit).
    숫자는 모두 mil USD — 그 분기 평균 환율(D.fx). 사이트의 '통화 환산 안 함' 원칙은 이 칸에서만 예외다.
    GP 는 페이지에 없다(33MB 가 더 커진다) — data/gp_q.json 을 필요할 때만 받는다(scrape_fin_intl.py 가 만든다). */
-const CMP_KEY = 'es.cmp.v2', CMP_MAX_LINES = 10;
+const CMP_MAX_LINES = 10;
 const CMP_COLORS = ['#4DA6FF', '#FF8C42', '#FF5C7A', '#3FD9A0', '#B98CFF', '#FFD34D', '#5CE1E6', '#FF9ECF', '#A3E635', '#F5F5F5'];   // 비교 칸 전용 — 사이트 색보다 밝게(회원님 12/9 '색깔 확실하게')
 const CMP_MET = [
   { id: 'rev', t: '매출', u: 'mil USD', kind: 'abs' },
@@ -13441,24 +13455,15 @@ const CMP_MET = [
   { id: 'opm', t: 'OPM', kind: 'pct', tot: 1 },
   { id: 'mix', t: '매출 비중', u: '사업부·지역이 회사 매출에서 차지하는 몫', kind: 'pct', part: 1 },
 ];
-let CS = { cos: [], m: ['rev', 'opm'], yoy: false, from: '', to: '' };
-try {
-  const v2 = JSON.parse(localStorage.getItem(CMP_KEY) || 'null');
-  if (v2 && Array.isArray(v2.cos)) CS = Object.assign(CS, v2);
-  else {                                                      // 예전(v1) 목록 — 줄 하나하나를 회사 카드로 묶는다
-    (JSON.parse(localStorage.getItem('es.cmp.v1') || '[]') || []).forEach(s => {
-      if (!s || !s.k) return;
-      let c = CS.cos.find(x => x.k === s.k);
-      if (!c) CS.cos.push(c = { k: s.k, on: [] });
-      c.on.push(s.t === 'tot' ? 'tot' : (s.t === 'seg' ? 's:' : 'g:') + s.n);
-    });
-  }
-} catch (e) {}
-CS.cos = CS.cos.filter(c => c && c.k && Array.isArray(c.on));
-// YoY 는 지표마다 따로 고른다 — 'rev_y' 처럼(회원님 12/9: '+YoY' 는 무엇의 YoY 인지 모호). 예전 '+YoY' 켜 둔 상태는 고른 지표마다 YoY 로 옮긴다
-if (CS.yoy) { CS.m = CS.m.concat((CS.m || []).map(id => id + '_y')); delete CS.yoy; }
+// 새로고침하면 빈 칸으로 연다 — 페이지가 스스로 새 빌드를 받을 때만 ES_KEEP 으로 이어진다(회원님 12/22)
+const CS = Object.assign({ cos: [], m: ['rev', 'opm'], from: '', to: '' }, ES_KEEP.cmp || {});
+let CMP_HIST = ES_KEEP.cmpHist || [];                        // 기간 확대 이력 — 오→왼으로 끌면 한 단계 전으로
+function esState() {                                         // esStash 가 맡기는 것 — 지금 보고 있는 상태
+  return { cmp: CS, cmpHist: CMP_HIST, finrg: FINRG, finusd: FINUSD, segstk: SEGSTK, pxlog: PXLOG };
+}
+CS.cos = (CS.cos || []).filter(c => c && c.k && Array.isArray(c.on));
+// YoY 는 지표마다 따로 고른다 — 'rev_y' 처럼(회원님 12/9: '+YoY' 는 무엇의 YoY 인지 모호)
 CS.m = (CS.m || []).filter((id, n, A) => A.indexOf(id) === n && CMP_MET.some(m => m.id === id.replace(/_y$/, '')));
-const cmpSave = () => { try { localStorage.setItem(CMP_KEY, JSON.stringify(CS)); } catch (e) {} };
 const cmpQi = l => {
   let m = /^([1-4])Q(\d\d)$/.exec(l || '');
   if (m) return (2000 + +m[2]) * 4 + (+m[1] - 1);
@@ -13608,11 +13613,20 @@ function cmpCard(c, ci, colorOf) {
 
 function cmpRange(lo, hi) {
   let a = cmpQi(CS.from), b = cmpQi(CS.to);
-  if (CS.full) { a = lo; b = hi; }
-  if (a == null || a < lo || a > hi) a = Math.max(lo, hi - 19);          // 처음엔 최근 5년
-  if (b == null || b > hi || b < lo) b = hi;
-  if (a > b) [a, b] = [b, a];
-  return [a, b];
+  if (CS.full) return [lo, hi];
+  if (a == null || b == null || a > hi || b < lo) return [Math.max(lo, hi - 19), hi];          // 처음엔 최근 5년
+  return [Math.max(lo, a), Math.min(hi, b)];
+}
+/* 그림 밑 분기 줄을 끌었을 때(axHit) — {a,b}: 그 기간으로 확대 · 'back': 한 단계 전(없으면 전체) · 'full': 전체. 모든 비교 그림이 같이 바뀐다. */
+function cmpAx(o) {
+  const st = (f, t, full) => { CS.from = f; CS.to = t; CS.full = full; };
+  if (o === 'full') { CMP_HIST = []; st('', '', 1); }
+  else if (o === 'back') { const p = CMP_HIST.pop() || ['', '', 1]; st(...p); }
+  else {
+    CMP_HIST.push([CS.from, CS.to, CS.full || 0]); if (CMP_HIST.length > 20) CMP_HIST.shift();
+    st(cmpLab(cmpQi(o.a) - (/H/.test(o.a) ? 1 : 0)), cmpLab(cmpQi(o.b)), 0);       // 반기 칸은 그 반기의 첫 분기부터
+  }
+  cmpDraw();
 }
 
 function cmpDraw() {
@@ -13630,7 +13644,6 @@ function cmpDraw() {
     (CS.cos.length ? ' <button type="button" class="cmpb" data-cmpclear="1">모두 비우기</button>' : '');
   if (!lines.length) {
     out.innerHTML = '';
-    document.getElementById('cmpRange').innerHTML = '';
     return;
   }
   const has = id => CS.m.includes(id) || CS.m.includes(id + '_y');
@@ -13659,7 +13672,6 @@ function cmpDraw() {
     return;
   }
   const [a, b] = cmpRange(lo, hi);
-  cmpRangeUI(lo, hi, a, b);
   const ix = [], labs = [];                                   // 칸마다의 분기 번호 — 반기로 맞추면 2·4분기 칸만(1H·2H)
   for (let i = a; i <= b; i++) if (!HV || i % 2) { ix.push(i); labs.push([HV ? (i % 4 === 1 ? '1H' : '2H') + cmpLab(i).slice(2) : cmpLab(i)]); }
   const n = ix.length;
@@ -13670,6 +13682,7 @@ function cmpDraw() {
     mix: x => x.tot && x.rev != null ? x.rev / x.tot : null,
   };
   const cells = [], skipped = [];
+  const axL = niceMax(Math.max(1, ...[...data, ...cdata].flatMap(d => typeof d === 'string' ? [] : ix.map(i => (d.get(i) || {}).rev || 0)))) >= 1e5 ? 74 : 58;   // 100,000 이 왼쪽으로 잘렸다
   CMP_MET.filter(m => has(m.id)).forEach(m => {
     // 이 지표가 쓰는 줄 — 전사 지표면 회사 줄, 아니면 켠 줄(비중은 사업부·지역만)
     const src = m.tot ? cdata : data;
@@ -13689,10 +13702,15 @@ function cmpDraw() {
       const mx = names.map((_, j) => Math.max(0, ...labs.map((_, i) => val(i, j) || 0))).filter(v => v > 0);
       logOn = CS.ax === 'log' || (CS.ax !== 'lin' && mx.length > 1 && Math.max(...mx) / Math.min(...mx) > 5);
     }
-    const opt = { log: logOn, vals: val, fmt, pct, H: 340, W: Math.max(1000, n * 34), colors, fs: 20, ax: 16, sw: 3.4, halo: 1 };   // 화면 폭 1000 안 · 글씨 크고 진하게(12/9)   // 점마다 숫자를 다 적는다(회원님 12/9) — 칸이 많으면 그림을 넓혀 숫자 자리를 낸다
-    let cell = CS.m.includes(m.id) ? '<div class="cmpcell"><div class="finhead sub">' + m.t +
-      (m.id === 'rev' ? ' <button type="button" class="cmpb' + (logOn ? ' on' : '') + '" data-cmpax="' + (logOn ? 'lin' : 'log') + '" title="로그 축: 매출 차이가 큰 회사끼리도 선 모양(성장)이 같은 눈으로 보인다">' +
-        (logOn ? '로그 축 ✓' : '로그 축') + '</button>' : '') + '</div>' + segLines(names, labs, ok, opt) + '</div>' : '';
+    // 넷 넘게 켜면 숫자가 많다 — 그림을 조금 높이고, 칸까지 많으면 글씨를 줄여 숫자가 제 점 가까이 앉게(12/22). 축 자리(L)는 모든 그림이 같게.
+    const opt = { log: logOn, vals: val, fmt, pct, H: 340 + 60 * Math.min(4, Math.max(0, lines.length - 3)), W: Math.max(1000, n * 34), L: axL, colors,
+      fs: n <= 14 ? 20 : lines.length > 3 ? 16 : n < 30 ? 17 : 20,   // 30칸부터는 W 가 넓어져 화면에선 저절로 줄어 보인다
+      ax: 16, sw: 3.4, fit: 1 };   // 화면 폭 1000 안 · 글씨 크고 진하게(12/9)   // 점마다 숫자를 다 적는다(회원님 12/9) — 칸이 많으면 그림을 넓혀 숫자 자리를 낸다
+    // 로그 축 단추는 위 지표 줄에 — 제목 옆에 두면 그림을 캡처할 때 같이 찍힌다(회원님 12/22). 그림 안에는 단추를 두지 않는다.
+    if (m.id === 'rev' && CS.m.includes('rev'))
+      ctl.insertAdjacentHTML('beforeend', ' <button type="button" class="cmpb' + (logOn ? ' on' : '') + '" data-cmpax="' + (logOn ? 'lin' : 'log') +
+        '" title="매출 그림을 로그 축으로 — 매출 차이가 큰 회사끼리도 선 모양(성장)이 같은 눈으로 보인다">로그 축</button>');
+    let cell = CS.m.includes(m.id) ? '<div class="cmpcell"><div class="finhead sub">' + m.t + '</div>' + segLines(names, labs, ok, opt) + '</div>' : '';
     if (CS.m.includes(m.id + '_y')) {
       const yv = (i, j) => {
         const c = at(j, ix[i]), o = at(j, ix[i] - 4);
@@ -13705,7 +13723,7 @@ function cmpDraw() {
       };
       cell += '<div class="cmpcell"><div class="finhead sub">' + m.t + (pct ? ' YoY(%p)' : ' YoY') + '</div>' +
         segLines(names, labs, ok, Object.assign({}, opt, { vals: yv, pct: true, log: false,
-          fmt: pct ? (v => (v >= 0 ? '+' : '') + (v * 100).toFixed(1) + 'p') : pcN })) + '</div>';
+          fmt: pct ? (v => { const r = Math.round(v * 100) || 0; return (r > 0 ? '+' : '') + r + 'p'; }) : pcN })) + '</div>';
     }
     cells.push(cell);
   });
@@ -13717,34 +13735,11 @@ function cmpDraw() {
   out.innerHTML = cells.length ? '<div class="finwrap">' + h + '</div>' : '';
 }
 
-/* 기간 — 엑셀처럼(회원님 12/9). 분기 눈금(연도 줄 + 1Q·2Q·3Q·4Q 줄)에 고른 구간이 테두리 상자로 보인다.
-   상자 양 끝을 끌면 늘리고 줄이고, 상자 가운데를 끌면 옮기고, 상자 밖을 누른 채 끌면 그 구간을 새로 고른다. */
-function cmpRangeUI(lo, hi, a, b) {
-  const el = document.getElementById('cmpRange');
-  const N = hi - lo + 1;
-  let yr = '', qs = '';
-  for (let i = lo; i <= hi; i++) {
-    if (i === lo || i % 4 === 0) {
-      const span = Math.min(hi + 1, (Math.floor(i / 4) + 1) * 4) - i;
-      yr += '<span style="flex:' + span + '">' + (span >= 2 ? Math.floor(i / 4) : "'" + String(Math.floor(i / 4) % 100)) + '</span>';
-    }
-    qs += '<span class="' + (i % 4 === 0 ? 'y0' : '') + '">' + (i % 4 + 1) + 'Q</span>';
-  }
-  el.innerHTML = '<span class="lbl">기간</span>' +
-    [['2년', 7], ['3년', 11], ['5년', 19], ['전체', 999]].map(([t, w]) =>
-      '<button type="button" class="cmpb' + (b === hi && (w === 999 ? a === lo : a === Math.max(lo, hi - w)) ? ' on' : '') + '" data-rgw="' + w + '">' + t + '</button>').join('') +
-    '<b class="cmprlab">' + cmpLab(a) + ' ~ ' + cmpLab(b) + '</b>' +
-    '<div style="flex-basis:100%;height:0"></div>' +
-    '<div class="cmpruler"><div class="yr">' + yr + '</div><div class="qs">' + qs + '</div>' +
-    '<div class="box" style="left:' + ((a - lo) / N * 100) + '%;width:' + ((b - a + 1) / N * 100) + '%"><i class="e l"></i><i class="e r"></i></div></div>';
-  el.dataset.lo = lo; el.dataset.hi = hi; el.dataset.a = a; el.dataset.b = b;
-}
-
 function cmpAddCo(k, it) {
   let c = CS.cos.find(x => x.k === k);
   if (!c) { CS.cos.push(c = { k, on: [] }); if (CS.cos.length > 8) CS.cos.shift(); }
   if (it && !c.on.includes(it)) c.on.push(it);
-  cmpSave(); cmpDraw();
+  cmpDraw();
 }
 
 (function cmpInit() {
@@ -13776,58 +13771,17 @@ function cmpAddCo(k, it) {
       const n = c.on.indexOf(it);
       if (n >= 0) c.on.splice(n, 1);
       else if (CS.cos.reduce((s, x) => s + x.on.length, 0) < CMP_MAX_LINES) c.on.push(it);
-      cmpSave(); cmpDraw(); return;
+      cmpDraw(); return;
     }
-    if (t.dataset.cmpdel != null) { CS.cos.splice(+t.dataset.cmpdel, 1); cmpSave(); cmpDraw(); return; }
-    if (t.dataset.cmpclear) { CS.cos = []; cmpSave(); cmpDraw(); return; }
-    if (t.dataset.cmphv) { CS.hv = +t.dataset.cmphv; cmpSave(); cmpDraw(); return; }   // 반기로 맞춤 켜고 끄기
-    if (t.dataset.cmpax) { CS.ax = t.dataset.cmpax; cmpSave(); cmpDraw(); return; }   // 로그 축 켜고 끄기
+    if (t.dataset.cmpdel != null) { CS.cos.splice(+t.dataset.cmpdel, 1); cmpDraw(); return; }
+    if (t.dataset.cmpclear) { CS.cos = []; CMP_HIST = []; CS.from = CS.to = ''; CS.full = 0; delete CS.ax; cmpDraw(); return; }
+    if (t.dataset.cmphv) { CS.hv = +t.dataset.cmphv; cmpDraw(); return; }   // 반기로 맞춤 켜고 끄기
+    if (t.dataset.cmpax) { CS.ax = t.dataset.cmpax; cmpDraw(); return; }   // 로그 축 켜고 끄기
     if (t.dataset.met) {
       const n = CS.m.indexOf(t.dataset.met);
       if (n >= 0) CS.m.splice(n, 1); else CS.m.push(t.dataset.met);
-      cmpSave(); cmpDraw(); return;
+      cmpDraw(); return;
     }
-    if (t.dataset.rgw) {
-      const el = document.getElementById('cmpRange'), lo = +el.dataset.lo, hi = +el.dataset.hi, w = +t.dataset.rgw;
-      CS.from = cmpLab(Math.max(lo, hi - w)); CS.to = cmpLab(hi); CS.full = w === 999 ? 1 : 0; cmpSave(); cmpDraw();
-    }
-  });
-  const rg = document.getElementById('cmpRange');
-  let drag = null;
-  const qAt = ev => {
-    const r = rg.querySelector('.cmpruler').getBoundingClientRect(), lo = +rg.dataset.lo, hi = +rg.dataset.hi;
-    return lo + Math.max(0, Math.min(hi - lo, Math.floor((ev.clientX - r.left) / r.width * (hi - lo + 1))));
-  };
-  const paint = (x, y) => {
-    const lo = +rg.dataset.lo, N = +rg.dataset.hi - lo + 1, bx = rg.querySelector('.box');
-    bx.style.left = (x - lo) / N * 100 + '%'; bx.style.width = (y - x + 1) / N * 100 + '%';
-    rg.querySelector('.cmprlab').textContent = cmpLab(x) + ' ~ ' + cmpLab(y);
-  };
-  rg.addEventListener('pointerdown', e => {
-    const ru = e.target.closest('.cmpruler'); if (!ru) return;
-    e.preventDefault();
-    const a = +rg.dataset.a, b = +rg.dataset.b, i = qAt(e);
-    const kind = e.target.classList.contains('l') ? 'l' : e.target.classList.contains('r') ? 'r'
-      : (i >= a && i <= b && e.target.closest('.box')) ? 'm' : 'new';
-    drag = { kind, a, b, i0: i, x: kind === 'new' ? i : a, y: kind === 'new' ? i : b };
-    ru.setPointerCapture(e.pointerId);
-    paint(drag.x, drag.y);
-  });
-  rg.addEventListener('pointermove', e => {
-    if (!drag) return;
-    const lo = +rg.dataset.lo, hi = +rg.dataset.hi, i = qAt(e);
-    let x = drag.a, y = drag.b;
-    if (drag.kind === 'l') x = Math.min(i, y - 1);
-    else if (drag.kind === 'r') y = Math.max(i, x + 1);
-    else if (drag.kind === 'm') { const d = Math.max(lo - drag.a, Math.min(hi - drag.b, i - drag.i0)); x = drag.a + d; y = drag.b + d; }
-    else { x = Math.min(drag.i0, i); y = Math.max(drag.i0, i); }
-    drag.x = x; drag.y = y; paint(x, y);
-  });
-  rg.addEventListener('pointerup', () => {
-    if (!drag) return;
-    let { x, y } = drag; drag = null;
-    if (y - x < 1) { if (y < +rg.dataset.hi) y = x + 1; else x = y - 1; }   // 적어도 두 분기
-    CS.from = cmpLab(x); CS.to = cmpLab(y); CS.full = 0; cmpSave(); cmpDraw();
   });
   document.addEventListener('click', e => {                     // 상세창의 「📊 비교에 더하기」
     const m = e.target.closest && e.target.closest('.cmpadd');
@@ -14028,6 +13982,7 @@ setInterval(() => {
       u.searchParams.set('_v', v);
       u.hash = '';
       try { sessionStorage.setItem('esY', String(Math.round(scrollY))); } catch (_) {}   // 보던 자리로 돌아온다
+      esStash();                                            // 보던 비교·기간도 그대로
       location.replace(u.toString());
     }).catch(() => {});
 }, 120e3);
