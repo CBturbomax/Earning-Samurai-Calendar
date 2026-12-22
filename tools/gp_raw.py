@@ -72,7 +72,7 @@ def us(q, out):
     print(q, "서류", len(subs), "회사", len(res))
 
 
-CTX = re.compile(r"^(Current|Prior1)(YTD|Year|Interim|AccumulatedQ[1-4])Duration(_NonConsolidatedMember|_ConsolidatedMember)?$")
+CTX = re.compile(r"^(Current|Prior1|)(YTD|Year|Interim|AccumulatedQ[1-4])Duration(_NonConsolidatedMember|_ConsolidatedMember)?$")
 
 
 def pl_rows(blob):
