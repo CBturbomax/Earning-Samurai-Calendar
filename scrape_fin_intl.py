@@ -553,7 +553,7 @@ def missing_announced(rec, last_ann):
 
 # 소스 주소가 바뀌어 헛걸음한 기간 — 이때 찍힌 '자료 없음' 표시는 믿지 않는다. 표시를 그대로 두면 새로 상장한 회사는
 # 60일 동안 다시 두드리지 않고, 방금 발표한 회사는 옛 분기에 멈춘다.
-BLIND = ("2026-12-09", "2026-12-22T01:30")
+BLIND = ("2026-12-09", "2026-12-22T00:22")     # 끝 = 고친 코드로 처음 돈 시각. 더 늦게 잡으면 새로 확인한 '없음'까지 지워 되풀이한다
 
 
 def forget_blind(old):
@@ -564,6 +564,18 @@ def forget_blind(old):
             rec["ts"] = ""
             n += 1
     return n
+
+
+def source_alive():
+    """자료가 늘 있는 회사(애플·마이크로소프트)로 소스가 살아 있는지 본다. 대기줄 앞에 원래 자료 없는 회사만 몰리면
+    60곳이 다 0건이라 눈이 먼 것으로 잘못 보고, '없음'도 안 남겨 다음 실행이 같은 60곳에서 또 멈췄다(12/22)."""
+    for code in ("AAPL", "MSFT"):
+        try:
+            if series(url_for("us", code)):
+                return True
+        except Throttled:
+            pass
+    return False
 
 
 def queue(old, cand, ann):
@@ -687,7 +699,7 @@ def main():
 
     today = date.today().isoformat()
     stocks = dict(old)
-    got, streak, tried = 0, 0, 0
+    got, streak, tried, blind = 0, 0, 0, False
     for i, k in enumerate(todo):
         market, code = k.split(":", 1)
         u = url_for(market, code)
@@ -719,12 +731,13 @@ def main():
             OUT.write_text(json.dumps({"stocks": stocks}, ensure_ascii=False),
                            encoding="utf-8")
         time.sleep(PAUSE)
-        if tried >= BLIND_AFTER and got == 0:
-            break
+        if tried == BLIND_AFTER and got == 0:
+            blind = not source_alive()
+            if blind:
+                break
 
     # **두드린 종목이 전부 '없음'이면 회사가 아니라 우리 눈이 먼 것이다**(12/22 — 주소가 바뀌어 열흘 넘게 0건인데
     # 아무도 몰랐다). '없음' 표시를 남기지 않고 지난 기록 그대로 두고, 단계를 빨갛게 끝낸다.
-    blind = tried >= BLIND_AFTER and got == 0
     if blind:
         stocks = dict(old)
     have = {k: v for k, v in stocks.items() if v.get("points")}
