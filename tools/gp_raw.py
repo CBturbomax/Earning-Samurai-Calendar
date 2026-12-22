@@ -54,7 +54,7 @@ def us(q, out):
         if a not in lines or r["tag"] not in lines[a] or r["coreg"] or r["qtrs"] not in ("1", "2", "3", "4") or not r["value"]:
             continue
         s = subs[a]
-        if s["form"].startswith("10-") and r["ddate"] != s["period"]:
+        if s["form"].startswith("10-") and r["ddate"] < s["period"][:4] + "0101" and r["ddate"][4:6] not in (s["period"][4:6], f"{int(s['period'][4:6]) % 12 + 1:02d}", f"{(int(s['period'][4:6]) - 2) % 12 + 1:02d}"):
             continue
         seg = r.get("segments") or ""
         if seg.count("=") > 1:
