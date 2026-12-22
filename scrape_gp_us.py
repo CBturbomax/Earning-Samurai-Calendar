@@ -244,7 +244,7 @@ def load_fin():
 
 
 # 상장폐지·합병으로 SEC 티커 목록에서 빠진 회사(12/22) — 매출이 우리 것과 맞아야만 쓰므로 번호가 틀리면 그냥 빈칸이 된다
-CIK = {"VAL": 314808, "ROKU": 1428439, "KVUE": 1944048, "TECH": 842023, "DSGR": 703604, "CBZ": 944148, "MGPI": 835011, "HZO": 1057060,
+CIK = {"VAL": 314808, "SYY": 96021, "ROKU": 1428439, "KVUE": 1944048, "TECH": 842023, "DSGR": 703604, "CBZ": 944148, "MGPI": 835011, "HZO": 1057060,
        "UTZ": 1739566, "ITGR": 1114483, "PCRX": 1396814, "DV": 1819928, "GETY": 1898496, "DOMO": 1505952, "BWMN": 1847590,
        "PLCE": 1041859, "PSNL": 1527753, "LXFR": 1096056, "NCSM": 1692427, "BBBY": 1130713, "GBTG": 1820872, "AREN": 894871,
        "INDV": 1625297, "ISSC": 836690, "SSTI": 1351636}
@@ -265,7 +265,7 @@ def main():
         if time.time() - T0 > SECS:
             print("시간이 다 됐다 — 다음에 이어서")
             break
-        cik = ss.cik_of(cikmap, sym) or CIK.get(sym)
+        cik = CIK.get(sym) or ss.cik_of(cikmap, sym)
         if not cik:
             continue
         rec = st.get(sym) or {"q": {}, "p": {}, "last": ""}
@@ -313,7 +313,7 @@ def finish(rec, known):
 def raw(out, syms):
     cikmap, got = ss.cik_map(), {}
     for sym in syms:
-        cik = ss.cik_of(cikmap, sym) or CIK.get(sym)
+        cik = CIK.get(sym) or ss.cik_of(cikmap, sym)
         if not cik:
             got[sym] = "no cik"
             continue
