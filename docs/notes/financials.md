@@ -206,3 +206,15 @@ EPS 만 있다. **없는 값을 다른 항목으로 대신 채우지 말 것** �
   트럭·항공화물·해운·호텔·크루즈·병원·건강보험·방송·케이블·극장·놀이시설(caps.json industries). 이들은 차트에 GPM 범례도 안 뜬다(GP0 2개 미만).
   남은 빈칸: 매출 전 바이오, 회사 고유 태그로 원가를 다는 곳(워크데이·케이던스·캐리어 — stockanalysis GP 가 다시 받히면 build 가 채운다).
 - (12/21) IFRS 외국 회사는 ifrs-full GrossProfit·CostOfSales(알콘·노마드푸드).
+
+## stockanalysis 손익 표 주소가 바뀌었다 (12/22 — 론자를 넣다가 찾음)
+- 12/9 무렵 `/financials/` 가 요약 페이지로 바뀌고 손익 표는 `/financials/income-statement/` 로 옮겨 갔다. 응답은 200 이라 막힘으로도 안 잡혀
+  유럽 31곳·일본·홍콩·미국 보충이 열흘 넘게 **조용히 0건**(numbers.yml 650곳 중 0, eu.yml 0/31)이었다. 옛 값은 남아 있어 화면으로는 티가 안 났고, 새로 넣은 회사(론자 등 바이오 5곳)만 비어 보였다.
+- 고침: `SA_INTL`·`SA_US`·`SA_Q` 주소, 통화는 `curr.financial` 에서(거래 통화 `main` 이 아니다 — 우시바이오 HKD 거래·CNY 보고).
+- 헛걸음 동안 '없음(none)'으로 찍힌 5,379곳은 `forget_blind` 가 시각을 지워 다시 받는다. 60곳을 두드려 0건이면 이제 '없음'을 안 찍고 단계를 빨갛게 끝낸다(eu.yml 도 절반 못 받으면 빨강).
+- 로슈는 거래소 코드가 ROG → ROP 로 바뀌어 빈 페이지였다(companies_eu.py).
+
+## 론자 — 기준이 셋인 반기 회사 (12/22)
+- `data/eu_hand/LONN.json` 의 `"win": true` = 손값이 stockanalysis 를 이긴다. 사업을 팔 때마다 회사가 한 해 전만 다시 내서 기준이 셋(특수화학 포함 ~2H19 / 캡슐 포함 ~2H24 / CDMO 만 1H25~).
+  stockanalysis 는 이걸 섞고 다시 낸 반기(2H24·2H25)를 비운다. 손값 마지막 반기 뒤는 stockanalysis 로 저절로 이어진다.
+- `marks`(점선)·`yoyo`(같은 기준끼리 견준 전년비)를 실적 차트도 받는다. 다른 기준끼리 나눈 YoY 는 그리지 않는다. 근거는 파일의 `yoyo_src`.
