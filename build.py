@@ -934,6 +934,19 @@ def load_fin():
         load_fpi_pr(out)
     except Exception as e:                        # noqa: BLE001
         print(f"  ! 외국 기업 보도자료 수치 붙이기 실패: {e!r}")
+    def tidy_gp():                                # 말이 안 되는 GPM 비우기(12/22, gp_clean.py) — 채우기 앞뒤로
+        import gp_clean
+        n = 0
+        for k, r in out.items():
+            if r.get("points") and any((g := gp_clean.ratio(p)) is not None and (g > .9995 or g < -1) for p in r["points"]):
+                r["points"] = [dict(p) for p in r["points"]]
+                n += gp_clean.clean(r["points"], k[:2] != "us")
+        return n
+    try:
+        n0 = tidy_gp()
+    except Exception as e:                        # noqa: BLE001
+        n0 = 0
+        print(f"  ! GPM 다듬기 실패: {e!r}")
     try:                                          # 원가를 회사 고유 항목으로 내는 미국 회사의 GPM(12/22, scrape_gp_us.py) — 빈 분기만
         from scrape_gp_us import fill
         for sym, r in json.loads((HERE / "data" / "gp_us.json").read_text(encoding="utf-8"))["stocks"].items():
@@ -942,12 +955,14 @@ def load_fin():
                 fill(out["us:" + sym]["points"], r["q"], r.get("over"))
     except Exception as e:                        # noqa: BLE001
         print(f"  ! 미국 GPM(고유 항목) 붙이기 실패: {e!r}")
-    try:                                          # 일본 결산단신 첨부 손익계산서의 GPM(12/22, scrape_gp_jp.py) — 빈 분기만
-        from scrape_gp_us import fill
-        for code, r in json.loads((HERE / "data" / "gp_jp.json").read_text(encoding="utf-8"))["stocks"].items():
+    try:                                          # 일본 결산단신 첨부 손익계산서의 GPM(12/22, scrape_gp_jp.py) — 빈 분기와 원문과 다른 칸
+        import scrape_gp_jp
+        gj, fixed = json.loads((HERE / "data" / "gp_jp.json").read_text(encoding="utf-8"))["stocks"], 0
+        for code, r in {**{c: {"q": {}} for c in scrape_gp_jp.NONE}, **gj}.items():
             if out.get("jp:" + code, {}).get("freq") == "Q":
                 out["jp:" + code]["points"] = [dict(p) for p in out["jp:" + code]["points"]]
-                fill(out["jp:" + code]["points"], r["q"])
+                fixed += scrape_gp_jp.put(out["jp:" + code]["points"], code, r["q"])
+        print(f"  일본 GPM: 원문으로 바꾼 칸 {fixed}")
     except Exception as e:                        # noqa: BLE001
         print(f"  ! 일본 GPM 붙이기 실패: {e!r}")
     try:                                          # 한 번 채운 옛 분기(두 시장 상장·외국 회사 공시, 12/22)
@@ -966,9 +981,19 @@ def load_fin():
             if pts and r.get("cum") and any(p.get("rev") and p.get("gp") is None and p.get("gpr") is None for p in pts):
                 out[k]["points"] = [dict(p) for p in pts]
                 n += gp_hk.fill(out[k]["points"], r["cum"])
-        print(f"  홍콩 빈 GPM: {n:,}칸")
+        import gp_clean
+        mx = 0
+        for k, r in json.loads((HERE / "data" / "financials_hk_em.json").read_text(encoding="utf-8"))["stocks"].items():
+            if r.get("cum") and (out.get(k) or {}).get("points"):
+                out[k]["points"] = [dict(p) for p in out[k]["points"]]
+                mx += gp_clean.mixed(out[k]["points"], r["cum"])
+        print(f"  홍콩 빈 GPM: {n:,}칸 · 보고 기준이 섞여 비운 칸 {mx:,}")
     except Exception as e:                        # noqa: BLE001
         print(f"  ! 홍콩 GPM 붙이기 실패: {e!r}")
+    try:
+        print(f"  말이 안 되는 GPM 비움: 채우기 전 {n0:,}칸 · 뒤 {tidy_gp():,}칸")
+    except Exception as e:                        # noqa: BLE001
+        print(f"  ! GPM 다듬기 실패: {e!r}")
     return out
 
 
