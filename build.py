@@ -12590,7 +12590,7 @@ function qBand(base) { return '<rect class="qband" x="0" y="0" width="0" height=
 })();
 var AX_HIST = [];
 function axHit(labs, L, step, y0, h) {
-  return '<rect class="axhit" x="' + L + '" y="' + y0 + '" width="' + (step * labs.length).toFixed(1) + '" height="' + h +
+  return '<rect class="axhit" role="slider" aria-label="기간" x="' + L + '" y="' + y0 + '" width="' + (step * labs.length).toFixed(1) + '" height="' + h +
     '" data-labs="' + labs.map(esc).join(',') + '" style="fill:transparent;cursor:ew-resize;touch-action:pan-y"/>';
 }
 (function axHitInit() {
