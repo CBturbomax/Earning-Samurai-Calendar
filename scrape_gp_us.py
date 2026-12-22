@@ -105,6 +105,9 @@ def grab(url):
             time.sleep(3 + 5 * k)
 
 
+grab_text = grab
+
+
 def statement(cik, acc):
     """그 서류의 손익계산서 줄. 못 찾으면 []."""
     base = se.FOLDER.format(cik=cik, acc=acc.replace("-", ""))

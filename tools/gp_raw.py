@@ -181,6 +181,73 @@ def jp(shard, out):
     Path(out).write_text(json.dumps(res, ensure_ascii=False, separators=(",", ":")))
 
 
+def fpi(shard, out):
+    """외국 회사(6-K 보도자료) — 표 안에 **우리가 가진 그 분기 매출과 같은 칸**이 있고 원가·총이익 줄이 있는 표만 통째로 담는다."""
+    from datetime import timedelta
+    import pr_table as T
+    import scrape_gp_us as g
+    import scrape_seg_edgar as se
+    import scrape_seg_hist_us as sh
+    import scrape_seg_sec as ss
+    i, n = map(int, shard.split("/"))
+    cm, res, t0 = ss.cik_map(), {}, time.time()
+    for s in sorted(WANT["fpi"])[i::n]:
+        if time.time() - t0 > 19000:
+            print("시간 끝")
+            break
+        c = g.CIK.get(s) or ss.cik_of(cm, s)
+        rec = res.setdefault(s, {})
+        if not c:
+            print(s, "번호 없음")
+            continue
+        try:
+            j = json.loads(g.grab_text(sh.SUBS.format(cik=c)) or "{}")
+            bl = [j["filings"]["recent"]] + [json.loads(g.grab_text(sh.SUBS_OLD.format(name=f["name"])) or "{}")
+                                              for f in j["filings"].get("files") or [] if f["filingTo"] >= "2018-04-01"]
+        except Exception as e:                                     # noqa: BLE001
+            print(s, "목록 실패", repr(e)[:80])
+            continue
+        fl = sorted({(b["filingDate"][x], b["accessionNumber"][x], b["form"][x]) for b in bl for x in range(len(b.get("form") or []))
+                     if b["form"][x] in ("6-K", "8-K", "6-K/A", "F-1", "424B4") and b["filingDate"][x] >= "2018-04-01"})
+        need = {date.fromisoformat(e): r for e, r in WANT["fpi"][s].items()}
+        left, seen, nd = set(need), {}, 0
+        for e in sorted(need):
+            if e not in left:
+                continue
+            for off in (0, 365):                                   # 그 분기 발표 → 한 해 뒤 발표의 전년 칸
+                near = [f for f in fl if 10 <= (date.fromisoformat(f[0]) - e).days - off <= 125][:30]
+                for fd, acc, form in near:
+                    if e not in left or acc in seen:
+                        continue
+                    seen[acc] = 1
+                    base = se.FOLDER.format(cik=c, acc=acc.replace("-", ""))
+                    try:
+                        it = json.loads(g.grab_text(base + "/index.json") or "{}").get("directory", {}).get("item", [])
+                        docs = sorted((x for x in it if re.search(r"\.html?$", x["name"], re.I) and "index" not in x["name"] and int(x.get("size") or 0) > 25000),
+                                      key=lambda x: -int(x["size"]))[:3]
+                        for x in docs:
+                            nd += 1
+                            for tb in T.tables(g.grab_text(base + "/" + x["name"]) or ""):
+                                rows = [T.row_split(r) for r in tb]
+                                if len(rows) < 5 or not any(re.search(r"cost|gross|expense", a, re.I) for a, _ in rows):
+                                    continue
+                                for q in list(need):
+                                    for sc in (1, 1e3, 1e6, 1e9, 1e8):
+                                        m = [(a, k, v) for a, vs in rows for k, v in enumerate(vs) if abs(v) > 20 and abs(v * sc / need[q] - 1) < 0.003]
+                                        if m:
+                                            rec.setdefault(q.isoformat(), []).append([fd, x["name"], sc, [y[:2] for y in m][:4],
+                                                                                      [[a[:80], vs[:8]] for a, vs in rows if vs][:45]])
+                                            if any(re.search(r"cost of|gross (profit|margin|income)", a, re.I) for a, _ in rows):
+                                                left.discard(q)
+                                            break
+                    except Exception as ex:                        # noqa: BLE001
+                        print("  !", s, acc, repr(ex)[:80])
+        for q in rec:
+            rec[q] = rec[q][:4]
+        print(s, "분기", len(need), "찾음", len(rec), "문서", nd, flush=True)
+    Path(out).write_text(json.dumps(res, ensure_ascii=False, separators=(",", ":")))
+
+
 def get(G, url):
     try:
         return G.get(url, timeout=60)
@@ -201,4 +268,4 @@ def listing(G, c):
 
 
 if __name__ == "__main__":
-    {"us": us, "jp": jp}[sys.argv[1]](*sys.argv[2:4])
+    {"us": us, "jp": jp, "fpi": fpi}[sys.argv[1]](*sys.argv[2:4])
