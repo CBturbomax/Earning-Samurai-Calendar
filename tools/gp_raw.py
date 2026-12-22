@@ -72,38 +72,7 @@ def us(q, out):
     print(q, "서류", len(subs), "회사", len(res))
 
 
-CTX = re.compile(r"^(Current|Prior1|)(YTD|Year|Interim|AccumulatedQ[1-4])Duration(_NonConsolidatedMember|_ConsolidatedMember)?$")
-
-
-def pl_rows(blob):
-    """결산단신 zip → {'시작/종료|C 또는 N': {항목: 값}} — 첨부의 기간 값 중 회원사·부문 축이 없는 것 전부(현금흐름 장은 뺀다)."""
-    import scrape_fin_jp as F
-    z = zipfile.ZipFile(io.BytesIO(blob))
-    docs = {n: z.read(n).decode("utf-8", "replace") for n in z.namelist()
-            if n.lower().endswith(("ixbrl.htm", ".xbrl")) and "Attachment" in n}
-    per = {}
-    for t in docs.values():
-        for cid, body in F.CTX_RE.findall(t):
-            d = {k.lower(): v for k, v in F.DATE_TAG.findall(body)}
-            if d.get("startdate") and d.get("enddate"):
-                per.setdefault(cid, d["startdate"] + "/" + d["enddate"])
-    out = {}
-    for n, t in docs.items():
-        if re.search(r"(qccf|accf|accs|cf\d\d|qncf|ancf|[a-z]cf)\d*-", n.rsplit("/", 1)[-1]):
-            continue
-        for attrs, inner in F.IX_FACT.findall(F.IX_EMPTY.sub("", t)):
-            a = dict(F.IX_ATTR.findall(attrs))
-            cid = a.get("contextRef") or ""
-            m = CTX.match(cid)
-            if not m or cid not in per or a.get("xsi:nil") == "true" or "ecimal" in (a.get("unitRef") or "") or "Shares" in (a.get("unitRef") or ""):
-                continue
-            dg = re.sub(r"[^\d.-]", "", F.TAGS.sub("", inner))
-            if not re.fullmatch(r"-?\d+(\.\d+)?", dg or ""):
-                continue
-            v = float(dg) * 10 ** int(a.get("scale") or 0) * (-1 if a.get("sign") == "-" else 1)
-            name = (a.get("name") or "").rsplit(":", 1)[-1]
-            out.setdefault(per[cid] + ("|N" if m.group(3) == "_NonConsolidatedMember" else "|C"), {}).setdefault(name, v)
-    return out
+from scrape_gp_jp import pl_rows   # noqa: E402
 
 
 MONEY = r"[△▲\-－(（]?\s?\d[\d,]*[)）]?"
