@@ -33,7 +33,11 @@ GROSS = {"gp": ("GrossProfit", "GrossProfitIFRS", "GrossProfitOrLossIFRS", "Gros
 COST = {"cost": ("CostOfSales", "CostOfSalesIFRS", "OperatingCost", "CostOfSalesUS", "CostOfRevenueIFRS", "CostOfSalesOfCompletedConstructionContractsCNS",
                  "OperatingCosts", "OperatingCostIFRS", "CostOfServicesIFRS", "CostOfRevenue", "CostOfRawMaterialsCOS"),
         "rwy": ("OperatingExpensesAndCostOfSalesOfTransportationRWY", "OperatingExpensesAndCostOfSalesOfTransportationOpeCFRWY")}
+# 비용을 성질별로만 내는 회사(호야·DMG모리) — 원가 = 원재료비 + 재고 증감(비용 쪽 부호). 옛 소스는 -29%와 65%를 오갔다
+MAT = {"7741", "6141"}
 WAYS = ("gp", "ogp", "cns", "cost", "rwy")
+# 원가 줄이 아예 없는데 다른 소스가 영업이익률이나 엉뚱한 값(163%·-28%)을 GPM 으로 준 회사 — 비운다(12/22 원문 대조)
+NONE = {"4755", "2371", "9436", "547A", "7199", "471A", "7383", "5139", "9432", "4432", "5136", "4380", "6037"}
 
 
 def pl_rows(blob):
@@ -71,6 +75,10 @@ def gross(d, way):
     def first(ns):
         return next((d[n] for n in ns if n in d), None)
     rev = first(REV)
+    if way == "mat":
+        c = d.get("RawMaterialsAndConsumablesUsedIFRS")
+        g = next((v for k, v in d.items() if k.startswith("ChangesIn") and ("WorkInProgress" in k or "WorkInProces" in k)), 0)
+        return (rev, rev - c - g) if c and rev else None
     if way in GROSS:
         g = first(GROSS[way])
         return (rev, g) if g is not None and rev else None
@@ -103,13 +111,13 @@ def quarters(cum):
     return q
 
 
-def add(rec, rows):
+def add(rec, rows, code=""):
     """새 결산단신 한 장을 그 회사 기록에 더한다. rec = {q: 분기 GPM, c: 최근 누계, w: 방법('Cgp' 따위)}."""
     side = "C" if any(k.endswith("|C") and any(n in d for n in REV) for k, d in rows.items()) else "N"
     old = rec.get("w") or ""
     if old and old[0] != side:                    # 연결을 새로 내거나 그만둔 회사 — 두 기준의 누계를 서로 빼지 않는다
         rec["c"] = {}
-    ways = [old[1:], *WAYS] if old else WAYS
+    ways = ["mat"] if code in MAT else [old[1:], *WAYS] if old else WAYS
     for w in ways:
         got = {k[:-2]: g for k, d in rows.items() if k[-1] == side and (g := gross(d, w))}
         if got:
@@ -124,6 +132,36 @@ def add(rec, rows):
     rec["c"] = {k: v for k, v in sorted(c.items()) if k[-10:] >= f"{int(top[:4]) - 2}{top[4:]}"}
     rec["q"] = dict(sorted({**quarters(rec["c"]), **rec.get("q", {})}.items()))
     return True
+
+
+def put(points, code, q):
+    """build.load_fin 이 부른다 — 빈 분기를 채우고, 원문과 크게 다른 칸은 원문으로 바꾼다.
+    바꾸는 조건: 다른 분기는 두 값이 같은 회사(가운데 차이 1%p 안)인데 이 칸만 3%p 넘게 다르고, 앞뒤 1년 원문 값과도 더 멀 때."""
+    from scrape_gp_us import fill
+    if code in NONE or code in MAT:
+        for p in points:
+            p.pop("gp", None)
+            p.pop("gpr", None)
+    if code in NONE:
+        return 0
+    day = {e: date.fromisoformat(e) for e in q}
+    both = []
+    for p in points:
+        g = p.get("gpr") if p.get("gpr") is not None else p["gp"] / p["rev"] if p.get("gp") is not None and p.get("rev") else None
+        e = min(day, key=lambda e: abs((day[e] - date.fromisoformat(p["end"])).days)) if g is not None and p.get("end") and day else None
+        if e and abs((day[e] - date.fromisoformat(p["end"])).days) <= 10:
+            both.append((p, g, e))
+    n, dif = 0, sorted(abs(g - q[e]) for _, g, e in both)
+    if len(dif) >= 5 and dif[len(dif) // 2] < .01:
+        for p, g, e in both:
+            near = sorted(v for k, v in q.items() if k != e and abs((day[k] - day[e]).days) < 400)
+            mid = near[len(near) // 2] if near else q[e]
+            if abs(g - q[e]) > .03 and abs(g - mid) > abs(q[e] - mid):
+                p.pop("gp", None)
+                p["gpr"] = q[e]
+                n += 1
+    fill(points, q)
+    return n
 
 
 def main():
@@ -154,7 +192,7 @@ def main():
             continue
         db["docs"].append(r["zip"])
         rec = st.get(r["code"]) or {"q": {}}
-        if rows and add(rec, rows):
+        if rows and add(rec, rows, r["code"]):
             st[r["code"]] = rec
             n += 1
         time.sleep(F.PAUSE)
