@@ -8356,7 +8356,7 @@ setTimeout(() => {
 <link rel="icon apple-touch-icon" href="__ICON__">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@300..800&family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&display=swap"
+<link href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@300..800&display=swap"
       rel="stylesheet">
 <style>
 :root {
@@ -9449,8 +9449,8 @@ body.ph .md .ms { font-size:15px; }
 .samurai-nav a:hover, .samurai-nav a:focus-visible { color:var(--fg); background:var(--panel); }
 .samurai-nav a[aria-current="page"] { color:#FFCB05; border-bottom-color:#FFCB05; }
 /* ══ 단말기 마감(회원님 12/23) — 까닭은 docs/notes/screen.md 「단말기 마감」 ══
-   각진 표 한 장, 강조는 금색(--a3), 숫자·코드는 폭 좁은 글꼴(--num). 차트는 건드리지 않는다. */
-:root { --ln:#2d3a45; --sub:#c3ced7; --num:'IBM Plex Sans Condensed','42dot Sans','Noto Sans JP','Malgun Gothic',sans-serif; }
+   각진 표 한 장, 강조는 금색(--a3), 글꼴은 전부 42dot Sans. 차트는 건드리지 않는다. */
+:root { --ln:#2d3a45; --sub:#c3ced7; }
 .btn, select, .mnbar select, input[type=search], .tools, .cmpb, .cmpcard, .cmpchip, .cmpx, .fqlist,
 .mtab, .weeknav, .day, .chip, .feed, .fdnew, .more, .mpick .mp, .cal .fl, .hero .fl, .weeknav .fl { border-radius:0; }
 input[type=search] { background:#0a0e12; border-color:var(--ln); }
@@ -9473,7 +9473,7 @@ select { appearance:none; -webkit-appearance:none; border-color:var(--ln); paddi
 .find input[type=search] { font-size:19px; padding-top:12px; padding-bottom:12px; }
 .mtabs { gap:0; margin-top:14px; }
 .mtab { background:none; border:1px solid var(--ln); margin-right:-1px; padding:0 16px; height:44px; font-size:18px; }
-.mtab .n { font-family:var(--num); font-size:18px; font-weight:500; color:var(--sub); }
+.mtab .n { font-size:18px; font-weight:500; color:var(--sub); }
 .mtab.on { background:var(--a3); border-color:var(--a3); color:#0f1419; }
 .mtab.on .n { color:#0f1419; font-weight:600; }
 .mtab.on .mchk:checked { border-color:#0f1419; }
@@ -9481,7 +9481,7 @@ select { appearance:none; -webkit-appearance:none; border-color:var(--ln); paddi
 .fdhead { background:#18212a; border-color:var(--ln); color:var(--a3); }
 .fddot { display:none; }
 .fd { border-left:0; padding-left:14px; }
-.fd .ft, .fd .fn small { font-family:var(--num); }
+.fd .ft, .fd .fn small { }
 .fd .ft b { font-size:18px; }
 .fd .ft small, .fd .fn small { font-size:14px; color:var(--sub); }
 /* 주 이동 줄 — 칸 높이가 모두 50px 이라 몇 줄로 꺾여도 배경의 가로줄이 칸 밑에 맞는다. */
@@ -9492,9 +9492,9 @@ select { appearance:none; -webkit-appearance:none; border-color:var(--ln); paddi
 .weeknav > div { gap:12px; }
 .weeknav .btn { background:none; font-size:17px; font-weight:600; }
 .weeknav .btn:hover { background:var(--a3); color:#0f1419; }
-.weeknav .wlabel { font-family:var(--num); font-size:23px; font-weight:600; letter-spacing:0; color:var(--a3); }
+.weeknav .wlabel { font-size:23px; font-weight:600; letter-spacing:0; color:var(--a3); }
 .weeknav .wsum { font-size:16px; color:var(--sub); }
-.weeknav select { background-color:transparent; font-family:var(--num); font-size:17px; padding-right:34px; }
+.weeknav select { background-color:transparent; font-size:16px; letter-spacing:-.02em; padding-right:34px; }
 .weeknav select:focus { outline-offset:-2px; }
 .weeknav select option { background:#0f1419; }
 #wPick { width:278px; max-width:none; }
@@ -9509,10 +9509,10 @@ select { appearance:none; -webkit-appearance:none; border-color:var(--ln); paddi
 .day:last-child { border-right:0; }
 .day.today { background:#141b22; }
 .dh { height:46px; padding:0 12px; gap:9px; align-items:center; background:#18212a; border-color:var(--ln); }
-.dh .dnum { order:-1; font-family:var(--num); font-size:25px; font-weight:600; }
+.dh .dnum { order:-1; font-size:25px; font-weight:600; }
 .dh .dow { font-size:17px; color:var(--sub); }
 .dh .dcnt { font-size:16px; color:var(--sub); }
-.dh .dcnt b { font-family:var(--num); font-size:19px; font-weight:600; }
+.dh .dcnt b { font-size:19px; font-weight:600; }
 .dh .todaytag { background:none; padding:0; margin:0; font-size:16px; }
 .day.today .dh { background:var(--a3); border-color:var(--a3); }
 .day.today .dh .dnum, .day.today .dh .dow, .day.today .dh .dcnt, .day.today .dh .dcnt b, .day.today .dh .todaytag { color:#0f1419; }
@@ -9522,12 +9522,12 @@ select { appearance:none; -webkit-appearance:none; border-color:var(--ln); paddi
   box-shadow:none; font-size:16px; font-weight:600; letter-spacing:-.02em; }
 .chip:hover { background:#1c2731; }
 .chip .fl { font-size:12px; margin-right:1px; }
-.chip .cd { font-family:var(--num); font-size:15px; font-weight:600; letter-spacing:0; min-width:41px; }
+.chip .cd { font-size:14px; font-weight:600; letter-spacing:-.03em; min-width:42px; }
 .chip .we { order:1; border:0; padding:0; font-weight:600; color:var(--a3); }
 .chip .cn { order:0; line-height:1.3; position:relative; top:1px; }
-.chip .tm { order:2; font-family:var(--num); font-size:15px; font-weight:500; letter-spacing:0; padding:0; border:0; background:none; color:var(--sub); opacity:1; }
+.chip .tm { order:2; font-size:14px; font-weight:500; letter-spacing:-.03em; font-variant-numeric:tabular-nums; padding:0; border:0; background:none; color:var(--sub); opacity:1; }
 .chip .tm.ok { color:var(--ok); font-weight:600; }
-.chip .cc { order:3; min-width:32px; text-align:right; font-family:var(--num); font-size:15px; font-weight:500; letter-spacing:0; color:var(--sub); }
+.chip .cc { order:3; min-width:32px; text-align:right; font-size:14px; font-weight:500; letter-spacing:-.03em; font-variant-numeric:tabular-nums; color:var(--sub); }
 .dsec.gap { margin:0; padding:10px 12px; border:0; color:var(--mute); font-size:15px; font-weight:500; word-break:keep-all; }
 .dsec.gap:not(:last-child) { border-bottom:1px solid #212c35; }
 .more { height:42px; margin:0; padding:0; border:0; color:var(--a3); font-weight:600; }
