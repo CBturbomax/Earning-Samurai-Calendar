@@ -12435,8 +12435,8 @@ function segRender(id) {
     '<span class="lg seglg' + (o.has(j) ? ' off' : '') + '" data-sid="' + id + '" data-k="' + k + '" data-j="' + j + '" style="--c:' +
     (colors ? colors[j] : SEG_COLORS[j % SEG_COLORS.length]) + '">' + esc(nm) + '</span>').join('') + '</div>';
   return '<div class="finhead sub">' + ttl + (tag ? ' <span class="now">' + esc(tag) + '</span>' : '') +
-    '<span class="dim">(단위: ' + esc(U.ko) + (sg.unitNote ? ' · ' + esc(sg.unitNote) : '') +
-    (sg.cov ? ' · 총매출의 ' + sg.cov + '%' + (sg.cov > 105 ? ' — 부문끼리 주고받은 것 포함' : '') : '') + ')</span></div>' +
+    (sg.noUnit ? '</div>' : '<span class="dim">(단위: ' + esc(U.ko) + (sg.unitNote ? ' · ' + esc(sg.unitNote) : '') +
+    (sg.cov ? ' · 총매출의 ' + sg.cov + '%' + (sg.cov > 105 ? ' — 부문끼리 주고받은 것 포함' : '') : '') + ')</span></div>') +   // noUnit: 제목에 YoY 라고 적힌 그림(메타 광고, 12/23)
     top + leg(off, '') + zoom +
     (bot ? '<div class="finhead sub">' + ttlY + '</div>' + bot : '') +
     (bot ? leg(offY, 'y').slice(0, -6) : '<div class="finlegend">') +
