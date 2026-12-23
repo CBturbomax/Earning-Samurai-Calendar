@@ -8194,6 +8194,8 @@ def build():
         # 자동 수집이 없는 시장(한국) — 푸터가 '회사가 발표하면 그날 채워진다'고 말하지 않게
         "noAuto": [m for m in MARKET_ORDER if MARKETS[m].get("auto") is False],
         "euSa": {c: v["sa"] for c, v in companies_eu.COMPANIES.items()},
+        # 회사 IR 이 따로 낸 자세한 지역(휴젤 톡신·필러 — 공시 지역은 국내·국외뿐, 회원님 12/23) — 지역별 그림 밑에 하나 더 그린다
+        "geo2": {k: v["geo2"] for k, v in KR_SEG.items() if k in on_screen and v.get("geo2")},
         "ord": ord_out,
         # 운영 지표(매장 수·회원 수 등) — 회사 공시에서 손으로 옮긴 것(data/kpi_hand.json · 회원님 12/15 핏이지). 매출이 아니라 따로 그린다.
         "kpi": {k: v for k, v in _read_stocks("kpi_hand.json").get("stocks", {}).items() if k in on_screen},
@@ -11533,6 +11535,8 @@ function finBlock(m, code) {
   // 지역별 매출 · 수주 — 사업부 그림과 같은 꼴(숫자 + YoY, 범례로 끄고 켬). 회원님 11/02.
   const gg = usdSeg(D.geo && D.geo[key], cur0), og = usdSeg(D.ord && D.ord[key], cur0);
   if (gg) html += segChart(gg, f.cur || 'USD');
+  const g2 = usdSeg(D.geo2 && D.geo2[key], cur0);   // 회사 IR 의 자세한 지역(휴젤 톡신·필러, 12/23)
+  if (g2) html += segChart(g2, f.cur || 'USD');
   if (og) html += segChart(og, f.cur || 'USD');
   // 운영 지표(매장 수·회원 수 — 회원님 12/15 핏이지) — 지표마다 그림 하나. 단위가 돈이 아니라 환산하지 않는다.
   ((D.kpi && D.kpi[key]) || []).forEach(k => { html += segChart(Object.assign({ kpi: 1 }, k), ''); });
@@ -12103,7 +12107,7 @@ function segLines(names, pts, vis, opt) {
   if (opt.pct) {
     const rec = [];                                          // 최근 12칸의 값으로 가운데 띠를 잡는다(yoyMap)
     names.forEach((nm, j) => { if (vis(j)) for (let i = Math.max(0, n - 12); i < n; i++) { const v = opt.vals(i, j); if (v != null) rec.push(v); } });
-    var M = opt.mg ? mgMap(all) : yoyMap(all, rec); lo = M.lo; hi = M.hi;
+    var M = opt.mg ? mgMap(all) : yoyMap(all, opt.ycap ? rec.map(v => Math.min(v, opt.ycap * 0.93)) : rec); lo = M.lo; hi = M.hi;
   } else if (opt.log) {
     // 로그 축(실적 비교 · 회원님 12/10): 매출 차이가 큰 회사끼리 견줘도 작은 회사 선이 바닥에 깔리지 않게
     const pos = all.filter(v => v > 0);
@@ -12365,7 +12369,7 @@ function segRender(id) {
     if (sm.length >= 3 && sm.length < vj.length) small = new Set(sm);
   }
   const vTop = (i, j) => pts[i][j + 1] == null ? null : pts[i][j + 1] / U.div;
-  const top = segLines(names, pts, vis, { vals: vTop, fmt: sg.pctv ? pcN : fmtN, pct: !!sg.pctv, mg: !!sg.pctv, endLab: true, colors, marks,
+  const top = segLines(names, pts, vis, { vals: vTop, fmt: sg.pctv ? pcN : fmtN, pct: !!sg.pctv, mg: !!sg.pctv, endLab: true, colors, marks, fit: !!sg.fit && !stk,   // sg.fit: 숫자를 겹치지 않는 자리에 다 적는다(휴젤 지역, 12/23)
     label: small ? new Set(names.map((_, j) => j).filter(j => !small.has(j))) : null,
     stack: stk });   // 수주·수주잔고는 더하면 뜻이 없다 — 선 그대로
   // 예전엔 바로 밑에 「OO 뺀 나머지」·「작은 부문만」 그림을 한 번 더 그렸다(12/17). 회원님 12/21: "작은 부분만 이런 건 굳이 안 보여줘도 돼 —
@@ -12404,7 +12408,7 @@ function segRender(id) {
       if ((acc < 0.7 && label.size < 3) || sh >= 0.2) { label.add(j); acc += sh; }
     }
   }
-  const bot = sg.noYoY ? '' : segLines(names, pts, visY, { vals: yoy, fmt: pcS, pct: true, H: 300, label, endLab: true, colors, marks });   // noYoY: 값이 이미 증가율인 지표(12/15)
+  const bot = sg.noYoY ? '' : segLines(names, pts, visY, { vals: yoy, fmt: pcS, pct: true, H: 300, label, endLab: true, colors, marks, fit: !!sg.fit, ycap: sg.ycap });   // sg.ycap: 가운데 띠의 위 끝(밑이 작아 +300% 가 잦은 줄이 있을 때) · noYoY: 값이 이미 증가율인 지표(12/15)
   const ax = esc(sg.ax || '사업부');
   // 수주 지표(수주고·수주잔고·RPO)는 '…별 매출'이 아니다 — 제목을 따로 단다.
   const ttl = sg.kpi ? esc(sg.ttl || '운영 지표') : sg.ax === '수주' ? '수주 · 수주잔고' : ax + '별 매출';
