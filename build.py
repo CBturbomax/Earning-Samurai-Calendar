@@ -9484,27 +9484,39 @@ select { appearance:none; -webkit-appearance:none; border-color:var(--ln); paddi
 .fd .ft, .fd .fn small { }
 .fd .ft b { font-size:18px; }
 .fd .ft small, .fd .fn small { font-size:14px; color:var(--sub); }
-/* 주 이동 줄 — 칸 높이가 모두 50px 이라 몇 줄로 꺾여도 배경의 가로줄이 칸 밑에 맞는다. */
-.weeknav { gap:0; padding:0; margin-bottom:0; border:1px solid var(--ln); border-bottom:0;
-  background:repeating-linear-gradient(to bottom, transparent 0 49px, var(--ln) 49px 50px); }
-.weeknav > * { display:flex; align-items:center; height:50px; padding:0 16px; border:0; border-right:1px solid var(--ln); }
-.weeknav > .spacer { flex:1; margin:0; padding:0; }
-.weeknav > div { gap:12px; }
-.weeknav .btn { background:none; font-size:17px; font-weight:600; }
-.weeknav .btn:hover { background:var(--a3); color:#0f1419; }
-.weeknav .wlabel { font-size:23px; font-weight:600; letter-spacing:0; color:var(--a3); }
-.weeknav .wsum { font-size:16px; color:var(--sub); }
-.weeknav select { background-color:transparent; font-size:16px; letter-spacing:-.02em; padding-right:34px; }
-.weeknav select:focus { outline-offset:-2px; }
-.weeknav select option { background:#0f1419; }
-#wPick { width:278px; max-width:none; }
-.weeknav .chk { font-size:16px; }
-.weeknav .mpick { padding:0; gap:0; flex-wrap:nowrap; margin-right:-1px; }
-.mpick .mp { background:none; color:var(--sub); border:0; border-right:1px solid var(--ln); height:50px; font-size:16px; padding:0 12px; opacity:.5; }
+/* 주 이동 줄 — 왼쪽에 큰 날짜(누르면 주 고르기), 오른쪽에 나라·시총. 표와 떨어져 있다. */
+.weeknav { gap:10px; padding:0; margin:14px 0 16px; border:0; background:none; }
+.weeknav .wtitle { position:relative; display:flex; align-items:center; gap:14px; height:48px; margin-right:10px; white-space:nowrap; }
+.weeknav .wlabel { font-size:34px; font-weight:800; letter-spacing:-.02em; color:#fff; line-height:1; }
+.weeknav .wlabel::after { content:''; display:inline-block; vertical-align:5px; margin-left:12px;
+  border:7px solid transparent; border-top:9px solid var(--a3); border-bottom:0; }
+.weeknav .wtitle:hover .wlabel { color:var(--a3); }
+.weeknav .wtitle:focus-within { outline:2px solid var(--a3); outline-offset:3px; }
+.weeknav .wsum { font-size:19px; font-weight:600; color:var(--a3); }
+/* 고르는 칸은 투명하게 날짜 위에 덮는다 — 날짜를 두 번 쓰지 않으려고. */
+#wPick { position:absolute; inset:0; width:100%; height:100%; max-width:none; opacity:0; cursor:pointer; font-size:17px; }
+.weeknav .wmove { display:flex; }
+.weeknav .btn { display:flex; align-items:center; justify-content:center; height:48px; padding:0 18px; margin:0;
+  background:none; border:1px solid #3a4a57; font-size:18px; font-weight:700; white-space:nowrap; }
+.weeknav .btn + .btn { border-left:0; }
+.weeknav .btn.ar { width:50px; padding:0; }
+.weeknav .btn.ar::before { content:''; width:11px; height:11px; border:solid currentColor; border-width:0 0 2.5px 2.5px;
+  transform:translateX(3px) rotate(45deg); }
+.weeknav #wNext::before { transform:translateX(-3px) rotate(225deg); }
+.weeknav .btn:hover:not(:disabled) { background:var(--a3); color:#0f1419; }
+.weeknav .mpick { gap:0; flex-wrap:nowrap; border:1px solid #3a4a57; }
+.weeknav .mpick:empty { display:none; }
+.mpick .mp { height:46px; padding:0 13px; background:none; border:0; border-right:1px solid var(--ln);
+  font-size:18px; font-weight:700; color:#8296a5; white-space:nowrap; }
 .mpick .mp:last-child { border-right:0; }
-.mpick .mp.on { background:none; border-color:var(--ln); color:#fff; opacity:1; box-shadow:inset 0 -3px 0 var(--a3); }
+.mpick .mp .fl { font-size:19px; margin-right:3px; }
+.mpick .mp:not(.on) .fl { opacity:.35; }
+.mpick .mp.on { background:#22303c; border-color:var(--ln); color:#fff; }
+.weeknav select { font-size:17px; font-weight:600; letter-spacing:-.02em; }
+.weeknav #fCap { height:48px; background-color:transparent; border:1px solid #3a4a57; padding:0 34px 0 16px; }
+.weeknav select option { background:#0f1419; }
 /* 주간 표 */
-.cal { gap:0; align-items:stretch; border:1px solid var(--ln); border-top:0; }
+.cal { gap:0; align-items:stretch; border:1px solid var(--ln); }
 .day, .day.today { background:none; border:0; border-right:1px solid var(--ln); box-shadow:none; }
 .day:last-child { border-right:0; }
 .day.today { background:#141b22; }
@@ -9659,15 +9671,17 @@ button, select, input { font-family:inherit; }   /* 폰 「닫기」·주가 기
 
 <h2><span class="n">1</span>주간 캘린더 <span class="meta" id="calMeta"></span></h2>
 <div class="weeknav">
-  <button class="btn" id="wPrev">← 이전 주</button>
-  <div>
+  <div class="wtitle">
     <div class="wlabel" id="wLabel">—</div>
     <div class="wsum" id="wSum"></div>
+    <select id="wPick" autocomplete="off" aria-label="주 고르기"></select>
   </div>
-  <button class="btn" id="wNext">다음 주 →</button>
+  <div class="wmove">
+    <button class="btn ar" id="wPrev" aria-label="이전 주" title="이전 주"></button>
+    <button class="btn ar" id="wNext" aria-label="다음 주" title="다음 주"></button>
+    <button class="btn" id="wToday">이번 주</button>
+  </div>
   <span class="spacer"></span>
-  <button class="btn" id="wToday">이번 주</button>
-  <select id="wPick" autocomplete="off"></select>
   <span class="mpick" id="calMkts" title="나라를 켜고 끕니다. 맨 위 탭과 같이 움직입니다."></span>
   <select id="fCap" autocomplete="off" title="시가총액으로 거릅니다. 캘린더와 표에 함께 적용됩니다."></select>
 </div>
@@ -9935,6 +9949,8 @@ function weekDays(w) {
 function countWeek(w) {
   return weekDays(w).reduce((s, d) => s + (byDate.get(d) || []).length, 0);
 }
+/* 큰 날짜에는 올해면 연도를 뺀다. 고르는 목록에는 연도가 늘 있다. */
+const wkTitle = w => fmtWeek(w).replace(' (' + D.today.slice(0, 4) + ')', '');
 function fmtWeek(w) {
   const a = parse(w), b = parse(addDays(w, 4));
   return (a.getMonth()+1) + '/' + a.getDate() + ' ~ ' + (b.getMonth()+1) + '/' + b.getDate()
@@ -10148,7 +10164,7 @@ function renderCal() {
       ' 일정은 아직 수집하지 않았습니다.' +
       '<span>저장소에서 <b>python ' + esc(MKT[mkt].scraper) + '</b> 을 돌린 뒤 ' +
       '<b>python build.py</b> 로 다시 만들면 이 자리에 채워집니다.</span></div>';
-    document.getElementById('wLabel').textContent = fmtWeek(week);
+    document.getElementById('wLabel').textContent = wkTitle(week);
     document.getElementById('wSum').textContent = '미수집';
     wPick.value = D.weeks.includes(week) ? week : '';
     document.getElementById('wPrev').disabled = false;
@@ -10214,9 +10230,9 @@ function renderCal() {
       '<div class="dbody">' + body + '</div></div>';
   }).join('');
 
-  document.getElementById('wLabel').textContent = fmtWeek(week);
+  document.getElementById('wLabel').textContent = wkTitle(week);
   document.getElementById('wSum').textContent =
-    total.toLocaleString() + '건' + ' · 한국 시간';
+    total.toLocaleString() + '건';
   wPick.value = D.weeks.includes(week) ? week : '';
 
   const wi = D.weeks.indexOf(week);
