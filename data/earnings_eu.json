@@ -1,160 +1,160 @@
 {
  "source": "stockanalysis.com 개요 페이지의 다음 발표일 (scrape_eu.py)",
- "ts": "2026-12-23T12:42",
+ "ts": "2026-12-23T22:11",
  "companies": {
   "OR": {
    "name": "로레알",
    "en": "L'Oréal",
    "sector": "화장품·미용",
    "cur": "EUR",
-   "cap": 242924969291.0
+   "cap": 241991668091.0
   },
   "BEI": {
    "name": "바이어스도르프",
    "en": "Beiersdorf",
    "sector": "화장품·미용",
    "cur": "EUR",
-   "cap": 16721807965.0
+   "cap": 16582241492.0
   },
   "GALD": {
    "name": "갈더마",
    "en": "Galderma",
    "sector": "화장품·미용",
    "cur": "USD",
-   "cap": 42988380536.0
+   "cap": 43058334885.0
   },
   "ITP": {
    "name": "인터파퓸",
    "en": "Interparfums",
    "sector": "화장품·미용",
    "cur": "EUR",
-   "cap": 3018532061.0
+   "cap": 3004484210.0
   },
   "PUIG": {
    "name": "푸이그",
    "en": "Puig Brands",
    "sector": "화장품·미용",
    "cur": "EUR",
-   "cap": 12155843842.0
+   "cap": 12200907211.0
   },
   "MC": {
    "name": "LVMH",
    "en": "LVMH",
    "sector": "명품·의류",
    "cur": "EUR",
-   "cap": 183630152135.0
+   "cap": 183580842213.0
   },
   "RMS": {
    "name": "에르메스",
    "en": "Hermès",
    "sector": "명품·의류",
    "cur": "EUR",
-   "cap": 125166600375.0
+   "cap": 125009487487.0
   },
   "KER": {
    "name": "케링",
    "en": "Kering",
    "sector": "명품·의류",
    "cur": "EUR",
-   "cap": 18419728687.0
+   "cap": 18392752650.0
   },
   "MONC": {
    "name": "몽클레르",
    "en": "Moncler",
    "sector": "명품·의류",
    "cur": "EUR",
-   "cap": 9761709507.0
+   "cap": 9764429404.0
   },
   "ITX": {
    "name": "인디텍스",
    "en": "Inditex",
    "sector": "명품·의류",
    "cur": "EUR",
-   "cap": 185716849101.0
+   "cap": 185156147443.0
   },
   "HM.B": {
    "name": "H&M",
    "en": "H&M",
    "sector": "명품·의류",
    "cur": "SEK",
-   "cap": 278407451723.0
+   "cap": 278088177123.0
   },
   "ADS": {
    "name": "아디다스",
    "en": "adidas",
    "sector": "명품·의류",
    "cur": "EUR",
-   "cap": 28171912702.0
+   "cap": 28042604649.0
   },
   "PUM": {
    "name": "퓨마",
    "en": "Puma",
    "sector": "명품·의류",
    "cur": "EUR",
-   "cap": 2736613544.0
+   "cap": 2714532208.0
   },
   "ASML": {
    "name": "ASML",
    "en": "ASML",
    "sector": "반도체",
    "cur": "EUR",
-   "cap": 479250945470.0
+   "cap": 480774553626.0
   },
   "ASM": {
    "name": "ASMI",
    "en": "ASM International",
    "sector": "반도체",
    "cur": "EUR",
-   "cap": 30246859312.0
+   "cap": 30119977688.0
   },
   "BESI": {
    "name": "BE세미컨덕터",
    "en": "BE Semiconductor",
    "sector": "반도체",
    "cur": "EUR",
-   "cap": 11099209949.0
+   "cap": 11147607667.0
   },
   "IFX": {
    "name": "인피니언",
    "en": "Infineon",
    "sector": "반도체",
    "cur": "EUR",
-   "cap": 63992245335.0
+   "cap": 64018258443.0
   },
   "STMPA": {
    "name": "ST마이크로",
    "en": "STMicroelectronics",
    "sector": "반도체",
    "cur": "USD",
-   "cap": 37484927328.0
+   "cap": 37493871476.0
   },
   "ATS": {
    "name": "AT&S",
    "en": "AT&S",
    "sector": "반도체",
    "cur": "EUR",
-   "cap": 3885000000.0
+   "cap": 3931620000.0
   },
   "ENR": {
    "name": "지멘스에너지",
    "en": "Siemens Energy",
    "sector": "전력기기·전선",
    "cur": "EUR",
-   "cap": 114678218655.0
+   "cap": 114963864035.0
   },
   "SU": {
    "name": "슈나이더",
    "en": "Schneider Electric",
    "sector": "전력기기·전선",
    "cur": "EUR",
-   "cap": 138145369930.0
+   "cap": 138643546789.0
   },
   "ABBN": {
    "name": "ABB",
    "en": "ABB",
    "sector": "전력기기·전선",
    "cur": "USD",
-   "cap": 126173947348.0
+   "cap": 126317684111.0
   },
   "PRY": {
    "name": "프리즈미안",
@@ -168,56 +168,56 @@
    "en": "Nexans",
    "sector": "전력기기·전선",
    "cur": "EUR",
-   "cap": 4474527879.0
+   "cap": 4444029636.0
   },
   "NKT": {
    "name": "NKT",
    "en": "NKT",
    "sector": "전력기기·전선",
    "cur": "EUR",
-   "cap": 41584450878.0
+   "cap": 41851703133.0
   },
   "SIE": {
    "name": "지멘스",
    "en": "Siemens",
    "sector": "전력기기·전선",
    "cur": "EUR",
-   "cap": 202534250013.0
+   "cap": 202074206270.0
   },
   "LONN": {
    "name": "론자",
    "en": "Lonza",
    "sector": "바이오",
    "cur": "CHF",
-   "cap": 50148156422.0
+   "cap": 49938623735.0
   },
   "SRT3": {
    "name": "사토리우스",
    "en": "Sartorius",
    "sector": "바이오",
    "cur": "EUR",
-   "cap": 18927825190.0
+   "cap": 18865005878.0
   },
   "BANB": {
    "name": "바켐",
    "en": "Bachem",
    "sector": "바이오",
    "cur": "CHF",
-   "cap": 4908277870.0
+   "cap": 4844582661.0
   },
   "MRK": {
    "name": "머크 KGaA",
    "en": "Merck KGaA",
    "sector": "바이오",
    "cur": "EUR",
-   "cap": 66999598000.0
+   "cap": 67064815000.0
   },
   "ROP": {
    "name": "로슈",
    "en": "Roche",
    "sector": "바이오",
    "cur": "CHF",
-   "cap": 326609649791.0
+   "cap": 328128756446.0
   }
  },
  "rows": [
