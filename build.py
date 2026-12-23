@@ -9534,6 +9534,9 @@ select { appearance:none; -webkit-appearance:none; border-color:var(--ln); paddi
 .more:hover { background:#1c2731; }
 @media (max-width:1400px) { .day { border-bottom:1px solid var(--ln); } }
 @media (max-width:1330px) { .hero .samurai-nav { margin-right:0; } }
+/* 상세창 — 둥근 모서리만 각지게, 색·배치는 그대로(회원님 12/23 "지금이 좋은거같아 … 둥근부분들 네모낳게"). 국기(.fl)와 차트 그림은 제외 */
+.md,.md :not(svg):not(svg *):not(.fl),.hdtip { border-radius:0 !important; }
+.phx { font-family:inherit; }   /* 폰 「닫기」만 Arial 로 떴다 */
 </style>
 </head>
 <body>
