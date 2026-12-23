@@ -14,7 +14,7 @@
 
 | 워크플로 | 주기 | 쓰는 파일 |
 |---|---|---|
-| `fresh.yml` | **3분 루프** | `data/earnings_jp_past.json` · `data/monthly_jp.json` · `data/financials_jp.json` · `data/segments_jp.json` · `data/briefs_jp.json` · `data/briefs_us.json` · `data/live_us.json` · `data/earnings_us_fpi.json`(scrape_live_us 끝에서 남은 시간만큼) |
+| `fresh.yml` | **3분 루프** | `data/earnings_jp_past.json` · `data/monthly_jp.json` · `data/financials_jp.json` · `data/segments_jp.json` · `data/briefs_jp.json` · `data/briefs_us.json` · `data/adpq_us.json` · `data/live_us.json` · `data/earnings_us_fpi.json`(scrape_live_us 끝에서 남은 시간만큼) |
 | `gp_us.yml` · `gp_jp.yml` | 하루 1번 · 4번 | `data/gp_us.json` · `data/gp_jp.json`(GPM) |
 | `collect.yml` | **5분**(크론 하한) | `data/earnings.json` · `data/earnings_jp_sched.json` · `data/earnings_us.json` · `data/earnings_hk.json` · `data/caps.json` · `data/fx_q.json`(하루 한 번) |
 | `numbers.yml` | **5분**(크론 하한) | `data/financials.json` · `data/financials_intl.json` · `data/gp_q.json`(비교 탭 GP) · `data/segments.json` · `data/segments_hk.json` · `data/desc.json` |
