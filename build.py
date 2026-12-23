@@ -2289,7 +2289,7 @@ def jp_hist_quarters(rows, annual):
             # 결산 분기 = 연간 − 3분기 누계. 연간 쪽 이름은 **이 부문에 속한
             # 이름 중 하나여야** 한다 — 닮은 이름으로 아무거나 집으면 엉뚱한
             # 부문의 연간값이 들어와 그 칸만 열 배로 솟는다(아식스 4Q23).
-            mine = members.get((fy, nm), {nm})
+            mine = sorted(members.get((fy, nm), {nm}), key=lambda x: (x != nm, x))   # 집합 차례로 돌면 빌드마다 값이 바뀐다
             # seg_key 는 가나·한자를 통째로 지운다 — 빈 열쇠로 맞추면 일본어 부문이 전부
             # 첫 연간 줄과 짝이 되어 4분기가 통째로 버려졌다(도쿄전력 9501, 10/29).
             keys = {seg_key(x) for x in mine} - {""}
@@ -2316,7 +2316,7 @@ def jp_hist_quarters(rows, annual):
         done4 = out.get((fy, 4), {})
         used = set()
         for nm, d in cum.items():
-            mine = members.get((fy, nm), {nm})
+            mine = sorted(members.get((fy, nm), {nm}), key=lambda x: (x != nm, x))   # 집합 차례로 돌면 빌드마다 값이 바뀐다
             used |= {x for x in ann_y if x in mine or (seg_key(x) and seg_key(x) in {seg_key(m) for m in mine})}
         left = {k: v for k, v in ann_y.items() if k not in used}
         miss = {link.get((fy, nm), nm): d[3] for nm, d in cum.items()
@@ -3224,6 +3224,32 @@ def _lab_key(lab):
 # ② 일본: 같은 사업부가 분기마다 다른 한글로 옮겨져 줄이 쪼개진 것(조명기기↔조명)을 잇는다.
 #    이름이 닮고(포함 관계·글자쌍 60%+) 값이 앞뒤 분기 ±50% 안일 때만. 값만 보고 잇기는 시험에서 틀린 게 많아 뺐다(화장품→피혁).
 import math
+def _seg_unswap(g):
+    """한 분기에서 두 줄의 값이 통째로 맞바뀐 칸을 되돌린다. [(분기, 이름, 이름)] 을 돌려준다.
+    **회사가 XBRL 이름표를 뒤바꿔 단다**(12/24): 테슬라 1Q23 10-Q 는 자동차 매출에 에너지 이름표를, AMD 2023년 10-Q 셋은 데이터센터에
+    클라이언트 이름표를 달았다. 본문 표는 멀쩡하다. 다음 해 비교치까지 틀리고 합은 매출과 맞아 검산에 안 걸린다.
+    틀린 값이 빈 값보다 나쁘므로 아주 좁게 건다 — 다른 분기의 3/4 이상(여섯 칸 이상)에서 한쪽이 늘 4배 넘게 큰데 이 칸만 거꾸로 4배 넘고,
+    맞바꾸면 바로 앞이나 뒤 칸과 둘 다 35% 안으로 이어질 때만. 그보다 애매한 것은 공시를 보고 seg_hand_cells.json 에 적는다."""
+    done, pts, names = [], g["pts"], g["names"]
+    near = lambda x, y: x and y and x > 0 and y > 0 and 1 / 1.35 <= x / y <= 1.35
+    for a in range(1, len(names) + 1):
+        for b in range(1, len(names) + 1):
+            if a == b:
+                continue
+            both = [r for r in pts if r[a] and r[b] and r[a] > 0 and r[b] > 0]
+            big = [r for r in both if r[a] >= 4 * r[b]]
+            if len(big) < 6 or len(big) < 0.75 * (len(both) - 1):
+                continue
+            for i, r in enumerate(pts):
+                if not (r[a] and r[b] and r[a] > 0 and r[b] >= 4 * r[a]):
+                    continue
+                if any(near(r[b], n[a]) and near(r[a], n[b]) and n[a] >= 4 * n[b]
+                       for n in pts[max(0, i - 1):i] + pts[i + 1:i + 2] if n[a] and n[b]):
+                    r[a], r[b] = r[b], r[a]
+                    done.append((r[0], names[a - 1], names[b - 1]))
+    return done
+
+
 def _seg_fix_dup_rows(g, rev):
     """서로 다른 두 분기의 값이 (값 둘 이상) 완전히 같으면 하나는 복사된 것. 매출과 덜 맞는 쪽을 비운다."""
     pts=g["pts"]; n=0
@@ -3473,6 +3499,50 @@ def _as_rec(qs, axis):
 GEO_EN = re.compile(r"Japan|America|Europe|Asia|China|Oceania|Overseas|Domestic|EMEA|Region|Area", re.I)
 
 
+GEO_PICK = []
+
+
+def _geo_pick_span(k, geo):
+    """**석 달치 표와 '누계 − 앞 누계'가 어긋나면 그 회사의 다른 분기와 닮은 쪽을 쓴다**(12/24 니덱 6594).
+    결산단신에는 지역 표가 여럿이다 — 니덱은 석 달치로는 「所在地別」(파는 회사 소재지)만, 누계로는 「地域別」(고객 지역)을 실어
+    2·3·4분기 칸만 기준이 다른 값이 앉아 일본·기타 아시아가 뒤바뀐 듯 튀었다. 둘 다 회사가 낸 값이고 합도 매출과 맞아 검산으로는 못 가른다.
+    잣대는 회계 1분기 칸(누계의 첫 칸이라 늘 누계 표와 같은 기준)의 지역 비중이다. 견줄 1분기가 없으면 손대지 않는다."""
+    by, iso = {}, date.fromisoformat
+    for sp, row in geo.items():
+        st, _, en = sp.partition("/")
+        if st and en and isinstance(row, dict):
+            by.setdefault(st, {})[en] = row
+    first = {min(e): e[min(e)] for e in by.values() if len(e) > 1}      # 누계 묶음의 첫 칸
+    first = {en: r for en, r in first.items()
+             if any(en in e and (iso(en) - iso(st)).days <= 125 for st, e in by.items())}
+    drop = set()
+    for st, ends in by.items():
+        order = sorted(ends)
+        for a, b in zip(order, order[1:]):
+            if not 60 <= (iso(b) - iso(a)).days <= 125 or set(ends[a]) != set(ends[b]):
+                continue
+            cum = {n: ends[b][n] - ends[a][n] for n in ends[b]}
+            if min(cum.values()) <= 0:
+                continue
+            for st2, e2 in by.items():
+                one = e2.get(b)
+                if st2 == st or one is None or (iso(b) - iso(st2)).days > 125 or set(one) != set(cum) or min(one.values()) <= 0:
+                    continue
+                if sum(abs(one[n] - cum[n]) > 0.03 * max(one[n], cum[n]) for n in cum) < 2:
+                    continue
+                refs = [r for en, r in first.items() if abs((iso(en) - iso(b)).days) <= 200 and set(r) == set(cum) and min(r.values()) > 0]
+                if not refs:
+                    continue
+
+                def far(row):
+                    t = sum(row.values())
+                    return sum(abs(math.log(row[n] / t * sum(r.values()) / r[n])) for r in refs for n in row)
+                if far(cum) < 0.7 * far(one):
+                    drop.add(f"{st2}/{b}")
+                    GEO_PICK.append((k, b))
+    return {sp: row for sp, row in geo.items() if sp not in drop}
+
+
 def load_geo_jp():
     """일본 지역별 매출 — data/geo_jp.json(scrape_geo_jp.py) 의 누계를 분기로.
 
@@ -3487,9 +3557,11 @@ def load_geo_jp():
         nm = sg.get("names") or []
         if nm and sum(1 for n in nm if GEO_EN.search(n)) >= max(2, len(nm) * 0.6):
             continue
-        rec = _as_rec(_decum(_jp_spans(v["geo"])), "지역")
+        rec = _as_rec(_decum(_jp_spans(_geo_pick_span(k, v["geo"]))), "지역")
         if rec:
             out[k] = rec
+    if GEO_PICK:
+        print(f"  일본 지역: 석 달치 표가 누계와 기준이 달라 누계 뺄셈을 쓴 칸 {len(GEO_PICK):,} · {len({k for k, _ in GEO_PICK}):,}곳")
     return out
 
 
@@ -7921,6 +7993,8 @@ def build():
             for nm_, val_ in cells_.items():
                 if nm_ in g_["names"]:
                     row_[g_["names"].index(nm_) + 1] = val_
+    swp_ = [(k_, *x_) for G_ in (seg, geo_out) for k_, g_ in G_.items() if k_ not in SEG_HAND_KEYS for x_ in _seg_unswap(g_)]
+    print(f"  두 사업부 이름표가 통째로 맞바뀐 칸을 바로잡음: {len(swp_):,}칸" + (" — " + " · ".join(" ".join(x_) for x_ in swp_[:12]) if swp_ else ""))
     fixd_ = [0, 0]
     for G_ in (seg, geo_out):
         for k_, g_ in G_.items():
