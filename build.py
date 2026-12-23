@@ -2289,7 +2289,7 @@ def jp_hist_quarters(rows, annual):
             # 결산 분기 = 연간 − 3분기 누계. 연간 쪽 이름은 **이 부문에 속한
             # 이름 중 하나여야** 한다 — 닮은 이름으로 아무거나 집으면 엉뚱한
             # 부문의 연간값이 들어와 그 칸만 열 배로 솟는다(아식스 4Q23).
-            mine = members.get((fy, nm), {nm})
+            mine = sorted(members.get((fy, nm), {nm}), key=lambda x: (x != nm, x))   # 집합 차례로 돌면 빌드마다 값이 바뀐다
             # seg_key 는 가나·한자를 통째로 지운다 — 빈 열쇠로 맞추면 일본어 부문이 전부
             # 첫 연간 줄과 짝이 되어 4분기가 통째로 버려졌다(도쿄전력 9501, 10/29).
             keys = {seg_key(x) for x in mine} - {""}
@@ -2316,7 +2316,7 @@ def jp_hist_quarters(rows, annual):
         done4 = out.get((fy, 4), {})
         used = set()
         for nm, d in cum.items():
-            mine = members.get((fy, nm), {nm})
+            mine = sorted(members.get((fy, nm), {nm}), key=lambda x: (x != nm, x))   # 집합 차례로 돌면 빌드마다 값이 바뀐다
             used |= {x for x in ann_y if x in mine or (seg_key(x) and seg_key(x) in {seg_key(m) for m in mine})}
         left = {k: v for k, v in ann_y.items() if k not in used}
         miss = {link.get((fy, nm), nm): d[3] for nm, d in cum.items()
@@ -3224,6 +3224,32 @@ def _lab_key(lab):
 # ② 일본: 같은 사업부가 분기마다 다른 한글로 옮겨져 줄이 쪼개진 것(조명기기↔조명)을 잇는다.
 #    이름이 닮고(포함 관계·글자쌍 60%+) 값이 앞뒤 분기 ±50% 안일 때만. 값만 보고 잇기는 시험에서 틀린 게 많아 뺐다(화장품→피혁).
 import math
+def _seg_unswap(g):
+    """한 분기에서 두 줄의 값이 통째로 맞바뀐 칸을 되돌린다. [(분기, 이름, 이름)] 을 돌려준다.
+    **회사가 XBRL 이름표를 뒤바꿔 단다**(12/24): 테슬라 1Q23 10-Q 는 자동차 매출에 에너지 이름표를, AMD 2023년 10-Q 셋은 데이터센터에
+    클라이언트 이름표를 달았다. 본문 표는 멀쩡하다. 다음 해 비교치까지 틀리고 합은 매출과 맞아 검산에 안 걸린다.
+    틀린 값이 빈 값보다 나쁘므로 아주 좁게 건다 — 다른 분기의 3/4 이상(여섯 칸 이상)에서 한쪽이 늘 4배 넘게 큰데 이 칸만 거꾸로 4배 넘고,
+    맞바꾸면 바로 앞이나 뒤 칸과 둘 다 35% 안으로 이어질 때만. 그보다 애매한 것은 공시를 보고 seg_hand_cells.json 에 적는다."""
+    done, pts, names = [], g["pts"], g["names"]
+    near = lambda x, y: x and y and x > 0 and y > 0 and 1 / 1.35 <= x / y <= 1.35
+    for a in range(1, len(names) + 1):
+        for b in range(1, len(names) + 1):
+            if a == b:
+                continue
+            both = [r for r in pts if r[a] and r[b] and r[a] > 0 and r[b] > 0]
+            big = [r for r in both if r[a] >= 4 * r[b]]
+            if len(big) < 6 or len(big) < 0.75 * (len(both) - 1):
+                continue
+            for i, r in enumerate(pts):
+                if not (r[a] and r[b] and r[a] > 0 and r[b] >= 4 * r[a]):
+                    continue
+                if any(near(r[b], n[a]) and near(r[a], n[b]) and n[a] >= 4 * n[b]
+                       for n in pts[max(0, i - 1):i] + pts[i + 1:i + 2] if n[a] and n[b]):
+                    r[a], r[b] = r[b], r[a]
+                    done.append((r[0], names[a - 1], names[b - 1]))
+    return done
+
+
 def _seg_fix_dup_rows(g, rev):
     """서로 다른 두 분기의 값이 (값 둘 이상) 완전히 같으면 하나는 복사된 것. 매출과 덜 맞는 쪽을 비운다."""
     pts=g["pts"]; n=0
@@ -3473,6 +3499,50 @@ def _as_rec(qs, axis):
 GEO_EN = re.compile(r"Japan|America|Europe|Asia|China|Oceania|Overseas|Domestic|EMEA|Region|Area", re.I)
 
 
+GEO_PICK = []
+
+
+def _geo_pick_span(k, geo):
+    """**석 달치 표와 '누계 − 앞 누계'가 어긋나면 그 회사의 다른 분기와 닮은 쪽을 쓴다**(12/24 니덱 6594).
+    결산단신에는 지역 표가 여럿이다 — 니덱은 석 달치로는 「所在地別」(파는 회사 소재지)만, 누계로는 「地域別」(고객 지역)을 실어
+    2·3·4분기 칸만 기준이 다른 값이 앉아 일본·기타 아시아가 뒤바뀐 듯 튀었다. 둘 다 회사가 낸 값이고 합도 매출과 맞아 검산으로는 못 가른다.
+    잣대는 회계 1분기 칸(누계의 첫 칸이라 늘 누계 표와 같은 기준)의 지역 비중이다. 견줄 1분기가 없으면 손대지 않는다."""
+    by, iso = {}, date.fromisoformat
+    for sp, row in geo.items():
+        st, _, en = sp.partition("/")
+        if st and en and isinstance(row, dict):
+            by.setdefault(st, {})[en] = row
+    first = {min(e): e[min(e)] for e in by.values() if len(e) > 1}      # 누계 묶음의 첫 칸
+    first = {en: r for en, r in first.items()
+             if any(en in e and (iso(en) - iso(st)).days <= 125 for st, e in by.items())}
+    drop = set()
+    for st, ends in by.items():
+        order = sorted(ends)
+        for a, b in zip(order, order[1:]):
+            if not 60 <= (iso(b) - iso(a)).days <= 125 or set(ends[a]) != set(ends[b]):
+                continue
+            cum = {n: ends[b][n] - ends[a][n] for n in ends[b]}
+            if min(cum.values()) <= 0:
+                continue
+            for st2, e2 in by.items():
+                one = e2.get(b)
+                if st2 == st or one is None or (iso(b) - iso(st2)).days > 125 or set(one) != set(cum) or min(one.values()) <= 0:
+                    continue
+                if sum(abs(one[n] - cum[n]) > 0.03 * max(one[n], cum[n]) for n in cum) < 2:
+                    continue
+                refs = [r for en, r in first.items() if abs((iso(en) - iso(b)).days) <= 200 and set(r) == set(cum) and min(r.values()) > 0]
+                if not refs:
+                    continue
+
+                def far(row):
+                    t = sum(row.values())
+                    return sum(abs(math.log(row[n] / t * sum(r.values()) / r[n])) for r in refs for n in row)
+                if far(cum) < 0.7 * far(one):
+                    drop.add(f"{st2}/{b}")
+                    GEO_PICK.append((k, b))
+    return {sp: row for sp, row in geo.items() if sp not in drop}
+
+
 def load_geo_jp():
     """일본 지역별 매출 — data/geo_jp.json(scrape_geo_jp.py) 의 누계를 분기로.
 
@@ -3487,9 +3557,11 @@ def load_geo_jp():
         nm = sg.get("names") or []
         if nm and sum(1 for n in nm if GEO_EN.search(n)) >= max(2, len(nm) * 0.6):
             continue
-        rec = _as_rec(_decum(_jp_spans(v["geo"])), "지역")
+        rec = _as_rec(_decum(_jp_spans(_geo_pick_span(k, v["geo"]))), "지역")
         if rec:
             out[k] = rec
+    if GEO_PICK:
+        print(f"  일본 지역: 석 달치 표가 누계와 기준이 달라 누계 뺄셈을 쓴 칸 {len(GEO_PICK):,} · {len({k for k, _ in GEO_PICK}):,}곳")
     return out
 
 
@@ -7921,6 +7993,8 @@ def build():
             for nm_, val_ in cells_.items():
                 if nm_ in g_["names"]:
                     row_[g_["names"].index(nm_) + 1] = val_
+    swp_ = [(k_, *x_) for G_ in (seg, geo_out) for k_, g_ in G_.items() if k_ not in SEG_HAND_KEYS for x_ in _seg_unswap(g_)]
+    print(f"  두 사업부 이름표가 통째로 맞바뀐 칸을 바로잡음: {len(swp_):,}칸" + (" — " + " · ".join(" ".join(x_) for x_ in swp_[:12]) if swp_ else ""))
     fixd_ = [0, 0]
     for G_ in (seg, geo_out):
         for k_, g_ in G_.items():
@@ -9484,27 +9558,39 @@ select { appearance:none; -webkit-appearance:none; border-color:var(--ln); paddi
 .fd .ft, .fd .fn small { }
 .fd .ft b { font-size:18px; }
 .fd .ft small, .fd .fn small { font-size:14px; color:var(--sub); }
-/* 주 이동 줄 — 칸 높이가 모두 50px 이라 몇 줄로 꺾여도 배경의 가로줄이 칸 밑에 맞는다. */
-.weeknav { gap:0; padding:0; margin-bottom:0; border:1px solid var(--ln); border-bottom:0;
-  background:repeating-linear-gradient(to bottom, transparent 0 49px, var(--ln) 49px 50px); }
-.weeknav > * { display:flex; align-items:center; height:50px; padding:0 16px; border:0; border-right:1px solid var(--ln); }
-.weeknav > .spacer { flex:1; margin:0; padding:0; }
-.weeknav > div { gap:12px; }
-.weeknav .btn { background:none; font-size:17px; font-weight:600; }
-.weeknav .btn:hover { background:var(--a3); color:#0f1419; }
-.weeknav .wlabel { font-size:23px; font-weight:600; letter-spacing:0; color:var(--a3); }
-.weeknav .wsum { font-size:16px; color:var(--sub); }
-.weeknav select { background-color:transparent; font-size:16px; letter-spacing:-.02em; padding-right:34px; }
-.weeknav select:focus { outline-offset:-2px; }
-.weeknav select option { background:#0f1419; }
-#wPick { width:278px; max-width:none; }
-.weeknav .chk { font-size:16px; }
-.weeknav .mpick { padding:0; gap:0; flex-wrap:nowrap; margin-right:-1px; }
-.mpick .mp { background:none; color:var(--sub); border:0; border-right:1px solid var(--ln); height:50px; font-size:16px; padding:0 12px; opacity:.5; }
+/* 주 이동 줄 — 왼쪽에 큰 날짜(누르면 주 고르기), 오른쪽에 나라·시총. 표와 떨어져 있다. */
+.weeknav { gap:10px; padding:0; margin:14px 0 16px; border:0; background:none; }
+.weeknav .wtitle { position:relative; display:flex; align-items:center; gap:14px; height:48px; margin-right:10px; white-space:nowrap; }
+.weeknav .wlabel { font-size:34px; font-weight:800; letter-spacing:-.02em; color:#fff; line-height:1; }
+.weeknav .wlabel::after { content:''; display:inline-block; vertical-align:5px; margin-left:12px;
+  border:7px solid transparent; border-top:9px solid var(--a3); border-bottom:0; }
+.weeknav .wtitle:hover .wlabel { color:var(--a3); }
+.weeknav .wtitle:focus-within { outline:2px solid var(--a3); outline-offset:3px; }
+.weeknav .wsum { font-size:19px; font-weight:600; color:var(--a3); }
+/* 고르는 칸은 투명하게 날짜 위에 덮는다 — 날짜를 두 번 쓰지 않으려고. */
+#wPick { position:absolute; inset:0; width:100%; height:100%; max-width:none; opacity:0; cursor:pointer; font-size:17px; }
+.weeknav .wmove { display:flex; }
+.weeknav .btn { display:flex; align-items:center; justify-content:center; height:48px; padding:0 18px; margin:0;
+  background:none; border:1px solid #3a4a57; font-size:18px; font-weight:700; white-space:nowrap; }
+.weeknav .btn + .btn { border-left:0; }
+.weeknav .btn.ar { width:50px; padding:0; }
+.weeknav .btn.ar::before { content:''; width:11px; height:11px; border:solid currentColor; border-width:0 0 2.5px 2.5px;
+  transform:translateX(3px) rotate(45deg); }
+.weeknav #wNext::before { transform:translateX(-3px) rotate(225deg); }
+.weeknav .btn:hover:not(:disabled) { background:var(--a3); color:#0f1419; }
+.weeknav .mpick { gap:0; flex-wrap:nowrap; border:1px solid #3a4a57; }
+.weeknav .mpick:empty { display:none; }
+.mpick .mp { height:46px; padding:0 13px; background:none; border:0; border-right:1px solid var(--ln);
+  font-size:18px; font-weight:700; color:#8296a5; white-space:nowrap; }
 .mpick .mp:last-child { border-right:0; }
-.mpick .mp.on { background:none; border-color:var(--ln); color:#fff; opacity:1; box-shadow:inset 0 -3px 0 var(--a3); }
+.mpick .mp .fl { font-size:19px; margin-right:3px; }
+.mpick .mp:not(.on) .fl { opacity:.35; }
+.mpick .mp.on { background:#22303c; border-color:var(--ln); color:#fff; }
+.weeknav select { font-size:17px; font-weight:600; letter-spacing:-.02em; }
+.weeknav #fCap { height:48px; background-color:transparent; border:1px solid #3a4a57; padding:0 34px 0 16px; }
+.weeknav select option { background:#0f1419; }
 /* 주간 표 */
-.cal { gap:0; align-items:stretch; border:1px solid var(--ln); border-top:0; }
+.cal { gap:0; align-items:stretch; border:1px solid var(--ln); }
 .day, .day.today { background:none; border:0; border-right:1px solid var(--ln); box-shadow:none; }
 .day:last-child { border-right:0; }
 .day.today { background:#141b22; }
@@ -9536,6 +9622,15 @@ select { appearance:none; -webkit-appearance:none; border-color:var(--ln); paddi
 @media (max-width:1330px) { .hero .samurai-nav { margin-right:0; } }
 /* 상세창 — 둥근 모서리만 각지게, 색·배치는 그대로(회원님 12/23 "지금이 좋은거같아 … 둥근부분들 네모낳게"). 국기(.fl)와 차트 그림은 제외 */
 .md,.md :not(svg):not(svg *):not(.fl),.hdtip { border-radius:0 !important; }
+/* 상세창 바탕을 첫 화면(#0f1419)과 같게 — 12/23 회원님. 안쪽 칸도 한 단계씩 같이 내린다. */
+.md { --panel:#0f1419; border-color:var(--ln); }
+.md .biz, .md .brief { background:#141b22; }
+.md .fctab tbody tr { background:#0f1419 !important; }
+.md .hdtab tbody td { background:#0f1419; }
+.md .fctab tbody th, .md .hdtab tbody th { background:#141c24 !important; }
+.md .fctab thead th, .md .hdtab thead th { background:#182a3c !important; }
+.md .fctab thead th.cur { background:#214766 !important; }
+.md .hdtab tr.hdf > * { background:#1f1e16 !important; }
 button, select, input { font-family:inherit; }   /* 폰 「닫기」·주가 기간 버튼이 Arial 로 떴다 */
 .pxb { font-family:inherit; }
 /* 아래쪽 구역까지 같은 각진 표로(회원님 12/23) */
@@ -9659,19 +9754,19 @@ button, select, input { font-family:inherit; }   /* 폰 「닫기」·주가 기
 
 <h2><span class="n">1</span>주간 캘린더 <span class="meta" id="calMeta"></span></h2>
 <div class="weeknav">
-  <button class="btn" id="wPrev">← 이전 주</button>
-  <div>
+  <div class="wtitle">
     <div class="wlabel" id="wLabel">—</div>
     <div class="wsum" id="wSum"></div>
+    <select id="wPick" autocomplete="off" aria-label="주 고르기"></select>
   </div>
-  <button class="btn" id="wNext">다음 주 →</button>
+  <div class="wmove">
+    <button class="btn ar" id="wPrev" aria-label="이전 주" title="이전 주"></button>
+    <button class="btn ar" id="wNext" aria-label="다음 주" title="다음 주"></button>
+    <button class="btn" id="wToday">이번 주</button>
+  </div>
   <span class="spacer"></span>
-  <button class="btn" id="wToday">이번 주</button>
-  <select id="wPick" autocomplete="off"></select>
   <span class="mpick" id="calMkts" title="나라를 켜고 끕니다. 맨 위 탭과 같이 움직입니다."></span>
   <select id="fCap" autocomplete="off" title="시가총액으로 거릅니다. 캘린더와 표에 함께 적용됩니다."></select>
-  <label class="chk"><input type="checkbox" id="kstToggle" autocomplete="off" checked>한국 시간</label>
-  <label class="chk"><input type="checkbox" id="jpToggle" autocomplete="off">원문 보기</label>
 </div>
 <div class="cal" id="cal"></div>
 
@@ -9794,10 +9889,9 @@ const noteOf = r => NOTE[keyOf(r)];
    r[0]=현지 날짜, r[12]=한국 날짜, r[13]='HH:MM', r[14]=1이면 원본의 실제 시각.
    현지 날짜로 칸을 나누면 한국에서 볼 때 어긋난다 — 미국 장후 발표는
    한국 시각으로 다음 날 새벽이라, 현지 기준 '오늘'이 실제로는 내일이다.
-   그래서 기본을 한국 시간으로 두고, 현지 시간으로 되돌리는 토글을 준다. */
-let useKst = true;
-const dateOf = r => (useKst && r[12]) ? r[12] : r[0];
-const timeOf = r => (useKst && r[13]) ? r[13] + (r[14] ? '' : '경') : '';
+   그래서 늘 한국 시간으로 보여준다(현지 시간 토글은 12/23 회원님이 빼심). */
+const dateOf = r => r[12] ? r[12] : r[0];
+const timeOf = r => r[13] ? r[13] + (r[14] ? '' : '경') : '';
 
 /* 캘린더에서 이 발표가 놓일 칸.
    주말은 칸을 내주지 않는다 — 한 주에 열네 건 남짓 있을 뿐인데 칸 두 개가
@@ -9898,10 +9992,9 @@ const esc = s => String(s).replace(/[&<>"]/g, c =>
   ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* r[2]=한글명, r[7]=원문, r[8]=변환등급(2 사전·1 단어사전·0 기계).
-   '원문 보기'를 켜면 원문을 그대로 보여준다. 미국처럼 원문이 곧 한글명인
-   (= 사전에 없어 영문을 그대로 쓴) 종목은 둘이 같으므로 한 번만 보인다. */
-let showJp = false;
-const nameOf = r => (showJp && r[7]) ? r[7] : r[2];
+   미국처럼 원문이 곧 한글명인(= 사전에 없어 영문을 그대로 쓴) 종목은
+   둘이 같으므로 한 번만 보인다. */
+const nameOf = r => r[2];
 const bothOf = r => r[2] === r[7] ? r[2] : r[2] + ' · ' + r[7];
 
 /* **오늘은 화면을 열 때 정한다.** 만들 때 박아 넣으면 날이 바뀌어도 다음 빌드가
@@ -9939,6 +10032,8 @@ function weekDays(w) {
 function countWeek(w) {
   return weekDays(w).reduce((s, d) => s + (byDate.get(d) || []).length, 0);
 }
+/* 큰 날짜에는 올해면 연도를 뺀다. 고르는 목록에는 연도가 늘 있다. */
+const wkTitle = w => fmtWeek(w).replace(' (' + D.today.slice(0, 4) + ')', '');
 function fmtWeek(w) {
   const a = parse(w), b = parse(addDays(w, 4));
   return (a.getMonth()+1) + '/' + a.getDate() + ' ~ ' + (b.getMonth()+1) + '/' + b.getDate()
@@ -10152,7 +10247,7 @@ function renderCal() {
       ' 일정은 아직 수집하지 않았습니다.' +
       '<span>저장소에서 <b>python ' + esc(MKT[mkt].scraper) + '</b> 을 돌린 뒤 ' +
       '<b>python build.py</b> 로 다시 만들면 이 자리에 채워집니다.</span></div>';
-    document.getElementById('wLabel').textContent = fmtWeek(week);
+    document.getElementById('wLabel').textContent = wkTitle(week);
     document.getElementById('wSum').textContent = '미수집';
     wPick.value = D.weeks.includes(week) ? week : '';
     document.getElementById('wPrev').disabled = false;
@@ -10218,9 +10313,9 @@ function renderCal() {
       '<div class="dbody">' + body + '</div></div>';
   }).join('');
 
-  document.getElementById('wLabel').textContent = fmtWeek(week);
+  document.getElementById('wLabel').textContent = wkTitle(week);
   document.getElementById('wSum').textContent =
-    total.toLocaleString() + '건' + (useKst ? ' · 한국 시간' : ' · 현지 시간');
+    total.toLocaleString() + '건';
   wPick.value = D.weeks.includes(week) ? week : '';
 
   const wi = D.weeks.indexOf(week);
@@ -13324,12 +13419,6 @@ function capReport() {
 function renderCapNote() {}
 if (document.getElementById('q')) document.getElementById('q').oninput = renderTable;
 for (const id of ['tBig','tFuture']) if (document.getElementById(id)) document.getElementById(id).onchange = renderTable;
-/* 한국 시간으로 보면 미국 장후 발표가 다음 날 칸으로 옮겨간다.
-   날짜 묶음 자체가 달라지므로 다시 자른 뒤 전부 그린다. */
-document.getElementById('kstToggle').onchange = e => {
-  useKst = e.target.checked; expanded.clear(); reslice(); fillWeeks(); renderAll();
-};
-document.getElementById('jpToggle').onchange = e => { showJp = e.target.checked; renderCal(); };
 for (const id of ['mnQ', 'mnCap', 'mnNum', 'mnSort']) {
   const el = document.getElementById(id);
   if (el) el.addEventListener(id === 'mnQ' ? 'input' : 'change', renderMonthly);
