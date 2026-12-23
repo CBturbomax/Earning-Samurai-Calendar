@@ -3019,6 +3019,15 @@ def splice(base, fresh):
 SEG = load_seg()
 
 
+def load_kpi(on_screen):
+    """운영 지표 — 손으로 옮긴 것(kpi_hand.json) + 메타 광고 노출량·단가(adpq_us.json, 보도자료가 나오면 저절로 이어진다)."""
+    out = {k: list(v) for k, v in _read_stocks("kpi_hand.json").get("stocks", {}).items() if k in on_screen}
+    for t, rec in (_read_stocks("adpq_us.json").get("stocks") or {}).items():
+        if "us:" + t in on_screen and rec.get("pts"):
+            out.setdefault("us:" + t, []).append({k: v for k, v in rec.items() if k not in ("seen", "bad", "ts")})
+    return out
+
+
 # ── 지역별 매출 · 수주(수주고·수주잔고·RPO) ─────────────────────────────
 # 회원님(11/02): "품목별 매출 Breakdown 처럼 지역별 매출, 그리고 수주·수주잔고·RPO 같은
 # 지표도 — 숫자와 YoY 차트 둘 다." 사업부 그림과 **같은 그림·같은 규칙**을 쓴다
@@ -8198,7 +8207,7 @@ def build():
         "geo2": {k: v["geo2"] for k, v in KR_SEG.items() if k in on_screen and v.get("geo2")},
         "ord": ord_out,
         # 운영 지표(매장 수·회원 수 등) — 회사 공시에서 손으로 옮긴 것(data/kpi_hand.json · 회원님 12/15 핏이지). 매출이 아니라 따로 그린다.
-        "kpi": {k: v for k, v in _read_stocks("kpi_hand.json").get("stocks", {}).items() if k in on_screen},
+        "kpi": load_kpi(on_screen),
         # 일본 월매출(月次). [날짜, 시각, 코드, 한글명, 원문명, 대상월, 달정확도,
         #                  제목, 첨부, 시총, 업종] — 여기는 '무엇을 언제 냈나'고
         # 숫자는 monthlyNum 에 따로 있다(못 읽은 종목은 거기 없다).
@@ -11539,7 +11548,9 @@ function finBlock(m, code) {
   if (g2) html += segChart(g2, f.cur || 'USD');
   if (og) html += segChart(og, f.cur || 'USD');
   // 운영 지표(매장 수·회원 수 — 회원님 12/15 핏이지) — 지표마다 그림 하나. 단위가 돈이 아니라 환산하지 않는다.
-  ((D.kpi && D.kpi[key]) || []).forEach(k => { html += segChart(Object.assign({ kpi: 1 }, k), ''); });
+  // 값이 증가율인 지표(pctv — 메타 광고 Q·P, 12/23)는 매출용 규칙(4배 뛰면 기준 바뀜 등)을 안 거치고 바로 그린다
+  ((D.kpi && D.kpi[key]) || []).forEach(k => { const g = Object.assign({ kpi: 1 }, k);
+    html += k.pctv ? segDraw(g, k.names, onAxis(k.pts, k.names.length), '', '') : segChart(g, ''); });
   // 사업부·지역 그림 밑에도 같은 기간 막대 — 맨 위까지 올라가지 않고 고치게(회원님 12/10)
   // 사업부·지역 밑 기간 막대도 뺐다(12/12) — 각 차트의 분기 글씨 줄로 고른다
   html += rtSegBlock(key);

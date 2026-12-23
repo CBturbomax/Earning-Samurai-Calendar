@@ -594,3 +594,4 @@
   다음 분기 컨센 막대(`data/nq_cons.json`)까지 한 번에. 공시에 없는 숫자(예: 네오팜 브랜드 매출)는 증권사 리포트 실적 칸에서 찾는다.
 - 2026-12-13 상세창 「주요 주주」 표(연간 표 오른쪽) — 일본·미국 시총 1조↑ 소비재·플랫폼·AI 1,280곳 대상, 세션에서 MCP 로 떠 `data/holders.json` 에 싣는다(`tools/ai/holders_merge.py`). 화면·규칙은 `docs/notes/screen.md` 끝.
 - 2026-12-17 상세창 영업이익률 밑에 조정 EBITDA·FCF·FCF−SBC 마진(최근 4분기 합) — 영업적자 또는 주식보상 5%↑ 미국 회사. `scrape_cf.py`·`cf.yml`·`attach_mg`·`mgChart`, 설명 `docs/notes/financials.md` 끝.
+- 2026-12-23 메타 상세창 맨 아래 「광고 노출량(Q) · 단가(P) 증가율」 — `adpq_us.py`, 새 실적 보도자료가 나오면 저절로 이어진다. 설명 `docs/notes/segments.md` 끝.
