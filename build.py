@@ -9548,6 +9548,15 @@ select { appearance:none; -webkit-appearance:none; border-color:var(--ln); paddi
 @media (max-width:1330px) { .hero .samurai-nav { margin-right:0; } }
 /* 상세창 — 둥근 모서리만 각지게, 색·배치는 그대로(회원님 12/23 "지금이 좋은거같아 … 둥근부분들 네모낳게"). 국기(.fl)와 차트 그림은 제외 */
 .md,.md :not(svg):not(svg *):not(.fl),.hdtip { border-radius:0 !important; }
+/* 상세창 바탕을 첫 화면(#0f1419)과 같게 — 12/23 회원님. 안쪽 칸도 한 단계씩 같이 내린다. */
+.md { --panel:#0f1419; border-color:var(--ln); }
+.md .biz, .md .brief { background:#141b22; }
+.md .fctab tbody tr { background:#0f1419 !important; }
+.md .hdtab tbody td { background:#0f1419; }
+.md .fctab tbody th, .md .hdtab tbody th { background:#141c24 !important; }
+.md .fctab thead th, .md .hdtab thead th { background:#182a3c !important; }
+.md .fctab thead th.cur { background:#214766 !important; }
+.md .hdtab tr.hdf > * { background:#1f1e16 !important; }
 button, select, input { font-family:inherit; }   /* 폰 「닫기」·주가 기간 버튼이 Arial 로 떴다 */
 .pxb { font-family:inherit; }
 /* 아래쪽 구역까지 같은 각진 표로(회원님 12/23) */
