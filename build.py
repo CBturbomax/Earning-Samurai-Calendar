@@ -3862,6 +3862,29 @@ try:
     SEG_KO_FILE = json.loads((HERE / "data" / "seg_ko.json").read_text(encoding="utf-8"))
 except (OSError, ValueError):
     SEG_KO_FILE = {}
+# payload 뒤쪽에 싣는 것(상세창·스크리너 자료). 화면은 이 앞까지만 오면 먼저 뜬다 — docs/notes/screen.md 「빨리 열기」
+LATE_KEYS = ("fin", "seg", "geo", "ann", "sur", "holders", "desc", "descKo", "ord", "briefs", "fcst", "px", "board",
+             "qa", "acq", "segNone", "geo2", "kpi", "gpKr")
+
+
+def split_payload(p):
+    """차례만 바꾼다: 캘린더·검색에 쓰는 것 → "split":1 → LATE_KEYS. 내용은 그대로라 서버(realtime)·es_chart 는 예전처럼 읽는다.
+    fin0 = 오늘 앞뒤 2주 회사의 「발표됨」 표시(doneInfo·haveNumbers)에 쓰는 두 칸만."""
+    day = datetime.strptime(p["today"], "%Y-%m-%d")
+    lo, hi = ((day + timedelta(days=n)).strftime("%Y-%m-%d") for n in (-14, 14))
+    fin0 = {}
+    for r in p["rows"]:
+        f = p["fin"].get(f"{r[9]}:{r[1]}")
+        if f and lo <= r[0] <= hi:
+            x = {"last": f["last"]} if f.get("last") else {}
+            if (f.get("eps") or {}).get("done"):
+                x["eps"] = {"done": f["eps"]["done"]}
+            if x:
+                fin0[f"{r[9]}:{r[1]}"] = x
+    out = {k: v for k, v in p.items() if k not in LATE_KEYS}
+    return {**out, "fin0": fin0, "split": 1, **{k: p[k] for k in LATE_KEYS if k in p}}
+
+
 def write_guide_site():
     """상세창 「가이던스 변천」 자료 — data/guide_site.json (상세창을 열 때만 받는다, 페이지를 무겁게 안 하려고).
     일본: data/guidance_hist_jp.json(결산단신 이력 스냅샷) + 서버가 결산단신마다 쌓은 것.
@@ -8339,7 +8362,7 @@ def build():
                    .replace("__TLNOTE__", tl_note) \
                    .replace("__MKTCSS__", mkt_css) \
                    .replace("__BUILDVER__", build_ver) \
-                   .replace("__DATA__", json.dumps(payload, ensure_ascii=False,
+                   .replace("__DATA__", json.dumps(split_payload(payload), ensure_ascii=False,
                                                    separators=(",", ":")))
     write_guide_site()
     OUT.write_text(html, encoding="utf-8")
@@ -8406,21 +8429,23 @@ function esStash() {
 <meta http-equiv="Expires" content="0">
 <script>
 /* GitHub Pages/CDN 이 예전 index.html 을 잡고 있어도, 한 번 최신판을 받은 뒤부터는
-   version.txt 를 no-store 로 확인해 새 빌드가 있으면 query string 을 바꿔 강제 갱신한다. */
+   version.txt 를 no-store 로 확인해 새 빌드가 있으면 query string 을 바꿔 강제 갱신한다.
+   **본문을 받기 전에 먼저 묻는다** — 다 받은 뒤에 물으면 옛 판을 그리고 나서 처음부터 또 받는다(12/24). */
 const ES_BUILD = "__BUILDVER__";
-setTimeout(() => {
+(() => {
   fetch('./version.txt?t=' + Date.now(), {cache:'no-store'})
     .then(r => r.ok ? r.text() : '')
     .then(v => {
       v = (v || '').trim();
       if (!v || v === ES_BUILD) return;
       const u = new URL(location.href);
+      if (u.searchParams.get('_v') === v) return;       // 이미 그 판을 달라고 했는데 아직 안 왔다 — 되풀이하지 않는다
       u.searchParams.set('_v', v);
       u.hash = '';                         // 「#mnMeta」 꼬리를 들고 다시 열면 월매출로 내려간다(11/19)
       esStash();
       location.replace(u.toString());
     }).catch(() => {});
-}, 800);
+})();
 </script>
 <title>Earning Samurai</title>
 <!-- 대표 아이콘. 그림 파일을 따로 두지 않고 SVG 를 그대로 심는다.
@@ -8483,16 +8508,6 @@ h2 .n { color:var(--a3); margin-right:10px; }
 /* ── 시장 탭 ───────────────────────────────────────────────── */
 /* --mk 는 시장 강조색. markets.py 가 유일한 출처고 여기로 흘러온다. */
 __MKTCSS__
-.mtabs { display:flex; flex-wrap:wrap; gap:10px; margin:20px 0 4px; }
-.mtab {
-  display:flex; align-items:center; gap:9px; background:var(--panel);
-  border:1px solid var(--line); border-bottom:3px solid transparent;
-  border-radius:10px; padding:10px 18px; cursor:pointer;
-  font-family:inherit; color:var(--fg); font-size:19px; font-weight:700;
-  line-height:1.2;
-}
-.mtab:hover { border-color:#31414f; }
-.mtab .mchk { width:17px; height:17px; accent-color:var(--mk,var(--a2)); cursor:pointer; margin:0; }
 /* 국기. 이모지가 아니라 그림이다 — 윈도우는 국기 이모지를 못 그린다. */
 .fl {
   display:inline-block; width:1.42em; height:1em; vertical-align:-.14em;
@@ -8500,19 +8515,7 @@ __MKTCSS__
   box-shadow:0 0 0 1px rgba(255,255,255,.14) inset;
 }
 __FLAGCSS__
-.mtab .fl { width:1.5em; height:1.06em; }
 .gl { font-size:20px; line-height:1; }
-.mtab .n {
-  color:var(--mute); font-weight:600; font-size:17px;
-  font-variant-numeric:tabular-nums;
-}
-.mtab.m-all { --mk:#93a4b1; }
-.mtab.on { background:#1b2530; border-bottom-color:var(--mk,var(--a2)); }
-.mtab.on .n { color:var(--fg); }
-/* 아직 수집하지 않은 시장. 눌러서 사유를 볼 수 있게 죽이지는 않는다. */
-.mtab.empty { opacity:.55; }
-.mtab.empty .n { color:#6b7b88; font-weight:400; }
-
 .note {
   background:#1a2129; border:1px solid var(--line); border-left:5px solid var(--a3);
   border-radius:8px; padding:14px 20px; margin:14px 0; color:#c9d6e0; font-size:19px;
@@ -9479,85 +9482,73 @@ body.ph .md .ms { font-size:15px; }
    실제 공시 시각이 있는 줄(시각정확도 1: 미국 8-K 접수 · 일본 TDnet · 홍콩
    HKEXnews)만 싣는다 — 「경」으로 어림한 시각을 '방금'이라 부르면 거짓말이다.
    나라는 칩과 같은 규칙(--mk 왼쪽 띠·국기)으로 가른다. */
-.hero { position:relative; }
-.feed { position:absolute; top:0; right:0; bottom:6px; z-index:2;
-        width:clamp(340px, calc(100% - 1030px), 560px);
-        display:flex; flex-direction:column; overflow:hidden;
-        background:var(--panel); border:1px solid var(--line); border-radius:12px; }
-.fdhead { display:flex; align-items:center; gap:9px; padding:11px 16px;
-          font-size:17px; font-weight:800; background:#1b2530; border-bottom:1px solid var(--line); }
-.fddot { width:9px; height:9px; border-radius:50%; background:var(--a1);
-         box-shadow:0 0 0 0 rgba(240,67,90,.7); animation:fdpulse 1.8s infinite; }
-@keyframes fdpulse { 70% { box-shadow:0 0 0 8px rgba(240,67,90,0); } 100% { box-shadow:0 0 0 0 rgba(240,67,90,0); } }
-.fdmeta { margin-left:auto; color:var(--mute); font-size:13px; font-weight:500; }
-.fdlist { flex:1; overflow-y:auto; scrollbar-width:thin; scrollbar-color:#2f4252 transparent; }
-.fd { display:grid; grid-template-columns:62px minmax(0,1fr) auto; align-items:center; gap:12px;
-      padding:9px 14px 9px 11px; border-left:3px solid var(--mk); border-bottom:1px solid #1f2a33;
-      cursor:pointer; }
-.fd:hover { background:#1b2530; }
-.fd .ft { font-variant-numeric:tabular-nums; line-height:1.2; }
-.fd .ft b { display:block; font-size:16px; color:var(--fg); }
-.fd .ft small { font-size:12px; color:var(--mute); }
-.fd .fn { min-width:0; line-height:1.3; }
-.fd .fn b { display:block; font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.fd .fn small { display:block; font-size:13px; color:var(--mute); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.fd .fn .fc { color:var(--mk); font-weight:700; }
-.fd .fl { font-size:14px; }
-.fd.new { background:rgba(240,67,90,.07); }
-.fd.new .ft b { color:var(--a1); }
-.fdnew { font-size:11px; font-weight:800; color:#fff; background:var(--a1); border-radius:4px;
-         padding:1px 5px; letter-spacing:.3px; }
-.fdnone { color:var(--mute); font-size:15px; padding:18px 16px; }
-/* 시장 탭이 오른쪽 피드 밑으로 들어가 잘렸다(회원님 12/10 — 유럽 탭). 피드 폭만큼 비워 두고 줄바꿈한다. */
-.hero .mtabs { margin-right:calc(clamp(340px, calc(100% - 1030px), 560px) + 14px); }
-@media (max-width:1330px) {
-  .feed { position:static; width:auto; height:300px; margin:14px 0 6px; }
-  .hero .mtabs { margin-right:0; }
-}
-
 .foot { color:var(--mute); font-size:17px; margin-top:56px; line-height:1.7;
         border-top:1px solid var(--line); padding-top:18px; }
 .foot a { color:var(--a2); }
-.samurai-nav { display:flex; flex-wrap:wrap; gap:8px; margin:24px 0; border-bottom:1px solid var(--line); }
-.samurai-nav a { display:block; padding:14px 20px; color:var(--mute); font-size:20px; font-weight:700; text-decoration:none; border-bottom:3px solid transparent; }
+.samurai-nav { display:flex; flex-wrap:wrap; }
+.samurai-nav a { text-decoration:none; }
 .samurai-nav a:hover, .samurai-nav a:focus-visible { color:var(--fg); background:var(--panel); }
-.samurai-nav a[aria-current="page"] { color:#FFCB05; border-bottom-color:#FFCB05; }
 /* ══ 단말기 마감(회원님 12/23) — 까닭은 docs/notes/screen.md 「단말기 마감」 ══
    각진 표 한 장, 강조는 금색(--a3), 글꼴은 전부 42dot Sans. 차트는 건드리지 않는다. */
 :root { --ln:#2d3a45; --sub:#c3ced7; }
 .btn, select, .mnbar select, input[type=search], .tools, .cmpb, .cmpcard, .cmpchip, .cmpx, .fqlist,
-.mtab, .weeknav, .day, .chip, .feed, .fdnew, .more, .mpick .mp, .cal .fl, .hero .fl, .weeknav .fl { border-radius:0; }
+.weeknav, .day, .chip, .fdnew, .more, .mpick .mp, .cal .fl, .feed .fl, .weeknav .fl { border-radius:0; }
 input[type=search] { background:#0a0e12; border-color:var(--ln); }
 input[type=search]:focus { outline:1px solid var(--a3); border-color:var(--a3); }
 select { appearance:none; -webkit-appearance:none; border-color:var(--ln); padding-right:34px !important; background-color:#0a0e12;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none'%3E%3Cpath d='M1 3h8L5 8z' fill='%23FFB020'/%3E%3C/svg%3E") !important; background-position:right 13px center !important; background-size:9px !important; background-repeat:no-repeat !important; }
-.chk input, .mtab .mchk { appearance:none; -webkit-appearance:none; flex:none; width:16px; height:16px; margin:0;
+.chk input { appearance:none; -webkit-appearance:none; flex:none; width:16px; height:16px; margin:0;
   border:1.5px solid #6b7d8b; background:none; }
-.chk input:checked, .mtab .mchk:checked { border-color:var(--a3); background:var(--a3) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3 8.2l3.4 3.4L13 4.6' stroke='%230f1419' stroke-width='2.2'/%3E%3C/svg%3E") center/100% no-repeat; }
-.chk input:focus-visible, .mtab .mchk:focus-visible { outline:2px solid #fff; outline-offset:1px; }
+.chk input:checked { border-color:var(--a3); background:var(--a3) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3 8.2l3.4 3.4L13 4.6' stroke='%230f1419' stroke-width='2.2'/%3E%3C/svg%3E") center/100% no-repeat; }
+.chk input:focus-visible { outline:2px solid #fff; outline-offset:1px; }
 .btn:hover { border-color:var(--a3); color:var(--a3); }
 .tools { background:none; border-color:var(--ln); }
 .cmpb { background:none; border-color:var(--ln); font-family:inherit; }
 .cmpb:hover, .cmpx:hover, .cmpchip:hover { border-color:var(--a3); }
 .cmpb.on { background:var(--a3); border-color:var(--a3); color:#0f1419; }
-/* 맨 위 */
-.hero .samurai-nav { gap:0; margin-right:calc(clamp(340px, calc(100% - 1030px), 560px) + 14px); }
-.samurai-nav a { padding:14px 13px; font-size:18px; white-space:nowrap; }
 .find .mag { width:18px; height:18px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none'%3E%3Ccircle cx='7.5' cy='7.5' r='5.5' stroke='%23FFB020' stroke-width='1.7'/%3E%3Cpath d='M11.6 11.6L17 17' stroke='%23FFB020' stroke-width='1.7'/%3E%3C/svg%3E") center/100% no-repeat; }
-.find input[type=search] { font-size:19px; padding-top:12px; padding-bottom:12px; }
-.mtabs { gap:0; margin-top:14px; }
-.mtab { background:none; border:1px solid var(--ln); margin-right:-1px; padding:0 16px; height:44px; font-size:18px; }
-.mtab .n { font-size:18px; font-weight:500; color:var(--sub); }
-.mtab.on { background:var(--a3); border-color:var(--a3); color:#0f1419; }
-.mtab.on .n { color:#0f1419; font-weight:600; }
-.mtab.on .mchk:checked { border-color:#0f1419; }
-.feed { background:none; border-color:var(--ln); }
-.fdhead { background:#18212a; border-color:var(--ln); color:var(--a3); }
-.fddot { display:none; }
-.fd { border-left:0; padding-left:14px; }
-.fd .ft, .fd .fn small { }
-.fd .ft b { font-size:18px; }
-.fd .ft small, .fd .fn small { font-size:14px; color:var(--sub); }
+/* 맨 위(회원님 12/24 시안 「가2」) — 로고 + 큰 검색칸 한 줄은 내려도 따라온다("회사 검색을 엄청 자주 쓰고 저게 생명"). 메뉴는 그 아랫줄. */
+html { scroll-padding-top:112px; }
+body { padding-top:0; }
+.topbar { position:sticky; top:0; z-index:44; margin:0 -28px; padding:0 28px; background:var(--bg); border-bottom:1px solid var(--ln); }
+body.ph .topbar { position:relative; }
+.topbar .in { max-width:1680px; margin:0 auto; height:92px; display:flex; align-items:center; gap:44px; }
+.topbar h1 { font-size:27px; letter-spacing:-.02em; margin:0; gap:7px; flex-wrap:nowrap; white-space:nowrap; }
+.topbar h1 .mark { margin-right:5px; }
+.topbar h1 .byline { font-size:16px; font-weight:500; }
+.topbar .find { flex:1; max-width:none; margin:0; }
+.topbar .find input[type=search] { width:100%; height:60px; box-sizing:border-box; padding:0 22px 0 62px; font-size:22px; font-weight:600;
+  color:#fff; border:2px solid var(--a3); }
+.topbar .find input::placeholder { color:var(--mute); font-weight:500; }
+.topbar .find .mag { left:22px; width:25px; height:25px; }
+.topbar .fqi { font-size:20px; padding:13px 22px; }
+.samurai-nav { gap:0; margin:0 -28px 32px; padding:0 max(28px, calc((100% - 1680px) / 2)); border-bottom:1px solid var(--ln); }
+.samurai-nav a { display:flex; align-items:center; height:56px; box-sizing:border-box; padding:0 20px; font-size:18px; font-weight:600; color:var(--sub);
+  border:0; white-space:nowrap; }
+.samurai-nav a:first-child { margin-left:-20px; }
+.samurai-nav a[aria-current="page"] { color:var(--a3); font-weight:800; border:0; box-shadow:inset 0 -4px 0 var(--a3); }
+.lab { font-size:18px; font-weight:700; color:var(--a3); margin:0 0 6px; }
+/* 방금 발표 — 가로 다섯 칸. 오른쪽 글을 누르면 72시간치가 다 펼쳐진다. */
+.feed { margin:0 0 40px; }
+.fdhead { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:11px; font-size:18px; font-weight:700; color:var(--a3); }
+.fdmeta { background:none; border:0; padding:4px 0; font:inherit; font-size:16px; font-weight:500; color:var(--mute); cursor:pointer; }
+.fdmeta:hover { color:var(--a3); }
+.fdmeta.can::after { content:''; display:inline-block; width:7px; height:7px; margin:0 3px 3px 10px; border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(45deg); }
+.feed.all .fdmeta.can::after { margin-bottom:-1px; transform:rotate(225deg); }
+.fdlist { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; }
+.feed:not(.all) .fd:nth-child(n+6) { display:none; }
+.feed.all .fdlist { max-height:460px; overflow-y:auto; scrollbar-width:thin; scrollbar-color:#2f4252 transparent; }
+.fd { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:7px 10px; align-items:center; padding:15px 18px 14px; background:#18212a; cursor:pointer; }
+.fd:hover { background:#1c2731; }
+.fd > * { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:15.5px; color:var(--sub); }
+.fd .fn { font-size:19px; font-weight:700; color:#fff; }
+.fd .fn .fl { margin-right:7px; }
+.fd .ft { font-size:19px; font-weight:700; text-align:right; color:var(--ok); font-variant-numeric:tabular-nums; }
+.fd .fa { text-align:right; }
+.fd .fc { color:var(--mk); font-weight:700; }
+.fd.new .ft { color:var(--a1); }
+.fdnew { font-size:12px; font-weight:800; color:#fff; background:var(--a1); padding:1px 6px; margin-right:6px; }
+.fdnone { grid-column:1 / -1; color:var(--mute); font-size:15px; padding:8px 0; }
 /* 주 이동 줄 — 왼쪽에 큰 날짜(누르면 주 고르기), 오른쪽에 나라·시총. 표와 떨어져 있다. */
 .weeknav { gap:10px; padding:0; margin:14px 0 16px; border:0; background:none; }
 .weeknav .wtitle { position:relative; display:flex; align-items:center; gap:14px; height:48px; margin-right:10px; white-space:nowrap; }
@@ -9619,7 +9610,29 @@ select { appearance:none; -webkit-appearance:none; border-color:var(--ln); paddi
 .more { height:42px; margin:0; padding:0; border:0; color:var(--a3); font-weight:600; }
 .more:hover { background:#1c2731; }
 @media (max-width:1400px) { .day { border-bottom:1px solid var(--ln); } }
-@media (max-width:1330px) { .hero .samurai-nav { margin-right:0; } }
+/* 넓은 화면(1600 이상)에서는 날짜와 종목 줄을 한 단계 크게. 좁은 화면은 이름이 잘려서 그대로 둔다. */
+.weeknav .wtitle { height:56px; }
+.weeknav { margin:0 0 18px; align-items:flex-end; }
+.weeknav .wlabel { font-size:44px; letter-spacing:-.035em; }
+.weeknav .wsum { font-size:21px; font-weight:700; }
+.mpick .mp .n { display:none; }
+.dh { height:56px; }
+.dh .dnum { font-size:31px; font-weight:800; }
+.dh .dow, .dh .todaytag { font-size:18px; font-weight:700; }
+.dh .dcnt b { font-size:21px; }
+@media (min-width:1600px) {
+  .weeknav .wtitle { height:62px; margin-right:20px; }
+  .weeknav .wlabel { font-size:54px; }
+  .weeknav .wlabel::after { border-width:10px 9px 0; margin-left:16px; vertical-align:10px; }
+  .weeknav .wsum { font-size:24px; }
+  .mpick .mp .n { display:inline; margin-left:7px; font-weight:500; color:var(--mute); }
+  .dh { height:62px; padding:0 16px; }
+  .dh .dnum { font-size:34px; }
+  .chip, .chip.done { height:50px; padding:0 14px; font-size:17.5px; font-weight:700; }
+  .chip .cd, .chip .tm, .chip .cc { font-size:15.5px; }
+  .chip .fl { font-size:16px; }
+  .dsec.gap { padding-left:16px; font-size:15.5px; }
+}
 /* 상세창 — 둥근 모서리만 각지게, 색·배치는 그대로(회원님 12/23 "지금이 좋은거같아 … 둥근부분들 네모낳게"). 국기(.fl)와 차트 그림은 제외 */
 .md,.md :not(svg):not(svg *):not(.fl),.hdtip { border-radius:0 !important; }
 /* 상세창 바탕을 첫 화면(#0f1419)과 같게 — 12/23 회원님. 안쪽 칸도 한 단계씩 같이 내린다. */
@@ -9719,16 +9732,17 @@ button, select, input { font-family:inherit; }   /* 폰 「닫기」·주가 기
 </style>
 </head>
 <body>
-<div class="wrap">
-
-<div class="hero">
-<aside class="feed" aria-label="방금 실적을 발표한 회사">
-  <div class="fdhead"><span class="fddot" aria-hidden="true"></span>방금 발표
-    <span class="fdmeta" id="fdMeta"></span></div>
-  <div class="fdlist" id="fdList"></div>
-</aside>
+<header class="topbar"><div class="in">
 <h1><span class="mark" aria-hidden="true"></span>Earning <span class="jp">Samurai</span>
     <span class="byline">by CB</span></h1>
+<div class="find">
+  <span class="mag" aria-hidden="true"></span>
+  <input type="search" id="fq" autocomplete="off" spellcheck="false"
+         aria-label="종목 검색" aria-autocomplete="list" aria-controls="fqList"
+         placeholder="종목 검색">
+  <div class="fqlist" id="fqList" hidden></div>
+</div>
+</div></header>
 
 <nav class="samurai-nav" aria-label="어닝사무라이 메뉴">
   <a href="./" aria-current="page">실적 캘린더</a>
@@ -9740,19 +9754,14 @@ button, select, input { font-family:inherit; }   /* 폰 「닫기」·주가 기
   <a href="us-trade/#export">미국 수출</a>
   <a href="us-trade/#import">미국 수입</a>
 </nav>
+<div class="wrap">
 
-<div class="find">
-  <span class="mag" aria-hidden="true"></span>
-  <input type="search" id="fq" autocomplete="off" spellcheck="false"
-         aria-label="종목 검색" aria-autocomplete="list" aria-controls="fqList"
-         placeholder="종목 검색 — 엔비디아 / NVDA / 소니 / 6758 / 텐센트 / 00700">
-  <div class="fqlist" id="fqList" hidden></div>
-</div>
+<section class="feed" id="feed" aria-label="방금 실적을 발표한 회사">
+  <div class="fdhead">방금 발표<button type="button" class="fdmeta" id="fdMeta"></button></div>
+  <div class="fdlist" id="fdList"></div>
+</section>
 
-<div class="mtabs" id="mtabs"></div>
-</div>
-
-<h2><span class="n">1</span>주간 캘린더 <span class="meta" id="calMeta"></span></h2>
+<div class="lab">주간 캘린더</div>
 <div class="weeknav">
   <div class="wtitle">
     <div class="wlabel" id="wLabel">—</div>
@@ -9765,7 +9774,7 @@ button, select, input { font-family:inherit; }   /* 폰 「닫기」·주가 기
     <button class="btn" id="wToday">이번 주</button>
   </div>
   <span class="spacer"></span>
-  <span class="mpick" id="calMkts" title="나라를 켜고 끕니다. 맨 위 탭과 같이 움직입니다."></span>
+  <span class="mpick" id="calMkts"></span>
   <select id="fCap" autocomplete="off" title="시가총액으로 거릅니다. 캘린더와 표에 함께 적용됩니다."></select>
 </div>
 <div class="cal" id="cal"></div>
@@ -9849,15 +9858,14 @@ button, select, input { font-family:inherit; }   /* 폰 「닫기」·주가 기
   <div class="phpanel">
     <div class="phbar">
       <input type="search" id="phq" autocomplete="off" spellcheck="false" enterkeyhint="search"
-             placeholder="엔비디아 / NVDA / 소니 / 6758 / 텐센트">
+             placeholder="종목 검색">
       <button id="phqX">닫기</button>
     </div>
     <div class="phres" id="phRes"></div>
   </div>
 </div>
 
-<script id="payload" type="application/json">__DATA__</script>
-<script>
+<script id="app" type="text/plain">
 /* ══════════════════════════════════════════════════════════════
    글로벌 실적발표 캘린더 — 렌더링
    행은 배열로 들어온다. 자리 뜻:
@@ -9866,7 +9874,9 @@ button, select, input { font-family:inherit; }   /* 폰 「닫기」·주가 기
    종목 하나를 가리키는 열쇠는 코드가 아니라 '시장:코드' 다.
    일본 8035 와 홍콩 08035 는 다른 회사다.
    ══════════════════════════════════════════════════════════════ */
-const D = JSON.parse(document.getElementById('payload').textContent);
+const D = ES_D;
+let D_FULL = false;                       // 상세창 자료(fin·seg·…)까지 다 왔나 — esFull 이 켠다
+if (!D.fin) D.fin = D.fin0 || {};         // 그전에는 이번 주 앞뒤 회사의 「발표됨」 표시에 쓸 것만 있다
 const ROWS = D.rows, NOTE = D.notable;
 /* 상장은 했는데 실적 발표일이 아직 없는 회사(회원님 12/1) — 달력에는 없고 검색·상세창에만 있다. 날짜 칸이 비어 있다. */
 const NODATE = D.nodate || [];
@@ -11155,10 +11165,20 @@ function coLoad(k) {
     }
   }).catch(() => { CO[k] = 0; });
 }
+let mdWait = null;
 function openModal(k, dt) {
   const r = (byDate.get(dt) || []).find(x => keyOf(x) === k) || rowOfKey(k);
   if (!r) return;
   mdKey = k;
+  if (!D_FULL) {                              // 자료가 아직 오는 중 — 창만 먼저 열고, 다 오면 esFull 이 다시 연다
+    mdWait = [k, dt];
+    document.getElementById('mdTitle').innerHTML = FL(r[9]) + ' ' + esc(r[2]) + ' (' + esc(r[1]) + ')';
+    document.getElementById('mdSub').textContent = '불러오는 중…';
+    for (const id of ['mdList', 'mdFin']) document.getElementById(id).innerHTML = '';
+    document.getElementById('mdTabs').hidden = true;
+    document.getElementById('mdBack').hidden = false;
+    return;
+  }
   try { coLoad(k); } catch (e) {}
   const nt = NOTE[k], m = r[9], code = r[1];
   document.getElementById('mdTitle').innerHTML =
@@ -13307,8 +13327,7 @@ document.addEventListener('click', e => {
   }
   const chk = e.target.closest('[data-mchk]');
   if (chk) { toggleMarket(chk.dataset.mchk); return; }
-  const tab = e.target.closest('.mtab');
-  if (tab) { setMarket(tab.dataset.mkt); return; }
+  if (e.target.closest('#fdMeta')) { document.getElementById('feed').classList.toggle('all'); return; }
 
   const fd = e.target.closest('.fd');
   if (fd) { openModal(fd.dataset.key, fd.dataset.date); return; }
@@ -13425,39 +13444,22 @@ for (const id of ['mnQ', 'mnCap', 'mnNum', 'mnSort']) {
 }
 
 /* ── 시장 탭 ──────────────────────────────────────────────── */
-/* 탭을 누르면 그 시장만 켠다. 여러 시장을 같이 보려면 체크박스를 쓴다. */
-function setMarket(m) {
-  picked = m ? new Set([m]) : new Set(LIVE);
-  refresh();
-}
+/* 나라 고르기는 캘린더 위 한 줄뿐이다(회원님 12/24 — 두 번 나오던 것을 합침).
+   전부 켜져 있을 때 누르면 그 나라만 남고, 그다음부터는 누를 때마다 더하고 뺀다. 다 끄면 전부 켠다. */
 function toggleMarket(m) {
-  picked.has(m) ? picked.delete(m) : picked.add(m);
-  if (!picked.size) picked = new Set(LIVE);   // 전부 끄면 아무것도 안 보이므로 되돌린다
+  if (picked.size === LIVE.length) picked = new Set([m]);
+  else picked.has(m) ? picked.delete(m) : picked.add(m);
+  if (!picked.size) picked = new Set(LIVE);
   refresh();
 }
 function refresh() {
   expanded.clear(); reslice(); fillFilters(); fillWeeks(); renderAll();
 }
 function renderTabs() {
-  const all = picked.size === LIVE.length;
-  const tabs = [{ id: '', ko: '전체', n: D.nCos, has: true, on: all }]
-    .concat(MKTS.map(m => ({ id: m.id, ko: m.ko, n: m.count,
-                             has: m.has, on: !all && picked.has(m.id) })));
-  document.getElementById('mtabs').innerHTML = tabs.map(t =>
-    '<div title="' + esc(t.ko) + '" class="mtab m-' + (t.id || 'all') + (t.on ? ' on' : '') +
-    (t.has ? '' : ' empty') + '" data-mkt="' + t.id + '">' +
-    (t.id ? '<input type="checkbox" class="mchk" data-mchk="' + t.id + '"' +
-            (picked.has(t.id) ? ' checked' : '') + (t.has ? '' : ' disabled') +
-            ' title="여러 시장을 같이 보려면 체크하세요">' : '') +
-    (t.id ? FL(t.id) : '') + (t.id ? '' : esc(t.ko)) +   // 국기 옆 나라 이름은 뺀다 — 한 줄에 들어가게(회원님 12/12)
-    '<span class="n">' + (t.has ? t.n.toLocaleString() + '개' : '미수집') + '</span></div>'
-  ).join('');
-
-  // 캘린더 옆에도 같은 것을 둔다. 같은 data-mchk 를 쓰므로 어느 쪽을 눌러도 같다.
   document.getElementById('calMkts').innerHTML = MKTS.map(m =>
     '<button class="mp' + (picked.has(m.id) ? ' on' : '') + '" data-mchk="' + m.id + '"' +
     (m.has ? '' : ' disabled title="아직 수집하지 않았습니다"') + '>' +
-    FL(m.id) + ' ' + esc(m.ko) + '</button>').join('');
+    FL(m.id) + ' ' + esc(m.ko) + (m.has ? '<span class="n">' + m.count.toLocaleString() + '</span>' : '') + '</button>').join('');
 }
 
 /* ── 요약 카드 ────────────────────────────────────────────── */
@@ -13478,7 +13480,6 @@ function renderCards() {
     '<div class="card"><div class="k">' + c[0] + '</div>' +
     '<div class="v ' + c[2] + '">' + c[1] + '</div></div>').join('');
 
-  document.getElementById('calMeta').textContent = '';
 }
 
 /* ── 출처와 수집 구멍 ─────────────────────────────────────── */
@@ -13608,10 +13609,10 @@ document.getElementById('board').addEventListener('click', e => {
   scrSecSet = new Set([g]); scrPre = ''; document.getElementById('scrMkt').value = m; scrDraw();
   document.getElementById('scrMeta').scrollIntoView({ behavior: 'smooth' });
 });
-bdDraw();
 
 const SCR_BAD = [];
-const SCR = (() => {
+let SCR = [];
+function scrBuild() {
   const qi = l => { const m = /^([1-4])Q(\d\d)$/.exec(l || ''); return m ? (2000 + +m[2]) * 4 + (+m[1] - 1) : null; };
   const out = [];
   let newest = 0;
@@ -13650,7 +13651,7 @@ const SCR = (() => {
   }
   for (const o of out) if (o.L != null && o.L < newest - 2) Object.assign(o, { L: null, revY: null, opY: null, revY1: null, turn: false, record: false, opm: null, lab: '' });
   return out;
-})();
+}
 const SCR_PRE = [
   ['g20', '매출·영업이익 +20%↑', o => o.revY >= 20 && o.opY >= 20, 'revY'],
   ['g15x2', '2분기 연속 매출 +15%↑', o => o.revY >= 15 && o.revY1 >= 15, 'revY'],
@@ -13717,7 +13718,6 @@ document.getElementById('scrSecList').addEventListener('change', e => {
   const c = e.target.closest('[data-scrsec]'); if (!c) return;
   c.checked ? scrSecSet.add(c.dataset.scrsec) : scrSecSet.delete(c.dataset.scrsec); scrDraw();
 });
-scrDraw();
 
 const fq = document.getElementById('fq'), fqList = document.getElementById('fqList');
 let fqHits = [], fqAt = -1;
@@ -14275,6 +14275,7 @@ function renderFeed() {
   const hr = items.filter(x => now - x.t < 3600e3).length;
   document.getElementById('fdMeta').textContent =
     items.length ? (hr ? '1시간 내 ' + hr + '건 · ' : '') + '최근 ' + FEED_HOURS + '시간 ' + items.length + '건' : '';
+  document.getElementById('fdMeta').classList.toggle('can', items.length > 5);
   if (!items.length) { list.innerHTML = '<div class="fdnone">최근 ' + FEED_HOURS + '시간 안에 들어온 발표가 없습니다.</div>'; return; }
   const ago = t => {
     const m = Math.floor((now - t) / 60e3);
@@ -14290,9 +14291,8 @@ function renderFeed() {
     const day = r[12].slice(5).replace('-', '/');
     return '<div class="fd m-' + m + (isNew ? ' new' : '') + '" data-key="' + esc(keyOf(r)) +
       '" data-date="' + esc(r[0]) + '" title="' + esc(MKT[m] ? MKT[m].ko : m) + ' · 한국 ' + day + ' ' + r[13] + '">' +
-      '<div class="ft"><b>' + r[13] + '</b><small>' + (isNew ? '<span class="fdnew">NEW</span>' : esc(ago(t))) + '</small></div>' +
-      '<div class="fn"><b>' + FL(m) + ' ' + esc(r[2]) + '</b><small>' + sub + '</small></div>' +
-      '<div class="ft" style="text-align:right"><small>' + (isNew ? esc(ago(t)) : day) + '</small></div></div>';
+      '<div class="fn">' + FL(m) + ' ' + esc(r[2]) + '</div><div class="ft">' + r[13] + '</div>' +
+      '<div class="fs">' + sub + '</div><div class="fa">' + (isNew ? '<span class="fdnew">NEW</span>' : '') + esc(ago(t)) + '</div></div>';
   }).join('');
 }
 setInterval(renderFeed, 60e3);
@@ -14316,6 +14316,7 @@ setInterval(() => {
       v = (v || '').trim();
       if (!v || v === ES_BUILD) return;
       const u = new URL(location.href);
+      if (u.searchParams.get('_v') === v) return;       // 이미 그 판을 달라고 했는데 아직 안 왔다 — 되풀이하지 않는다
       u.searchParams.set('_v', v);
       u.hash = '';
       try { sessionStorage.setItem('esY', String(Math.round(scrollY))); } catch (_) {}   // 보던 자리로 돌아온다
@@ -14422,22 +14423,49 @@ function rtRepaint(key) {
     if (r) openModal(key, r[0]);
   }
 }
+let RTQ = [];                                 // 자료가 다 오기 전에 온 실시간 실적 — esFull 이 넣는다
+function rtTake(evs, key) {
+  if (!D_FULL) { RTQ.push(...evs); return; }
+  let n = 0;
+  for (const e of evs) { try { n += rtApply(e) ? 1 : 0; } catch (_) {} }
+  if (n) rtRepaint(key);
+}
 if (RT) {
   fetch(RT + '/api/live', { cache: 'no-store' }).then(r => r.json()).then(j => {
-    let n = 0;
-    for (const e of j.events || []) n += rtApply(e) ? 1 : 0;
-    if (n) rtRepaint();
+    rtTake(j.events || []);
   }).catch(() => {});
   try {
     const es = new EventSource(RT + '/stream');
-    es.onmessage = m => { try { const e = JSON.parse(m.data); if (rtApply(e)) rtRepaint(e.key); } catch (_) {} };
+    es.onmessage = m => { try { const e = JSON.parse(m.data); rtTake([e], e.key); } catch (_) {} };
   } catch (_) {}
 }
 
+/* 주·나라를 바꾸거나 회사를 찾을 때마다 부른다. 캘린더만 바로 그리고 아래쪽은 그다음에 — 월매출 표는 주·나라와
+   상관없는데 매번 같이 그려서 검색 한 번에 0.5초씩 멈췄다(12/24). 월매출은 esFull 과 그 표의 단추에서만 그린다. */
+let esLow = 0;
 function renderAll() {
   renderFeed();
   renderTabs(); renderCards(); renderCapNote();
-  renderCal(); renderMonthly(); renderGroups(); renderBars(); renderTable();
+  renderCal();
+  clearTimeout(esLow);
+  if (D_FULL) esLow = setTimeout(renderLow, 80);
+}
+function renderLow() { renderGroups(); renderBars(); renderTable(); }
+/* 상세창 자료까지 다 왔다 — 아래쪽 칸을 채우고, 기다리던 것(열어 둔 창·실시간 실적·메뉴 이동)을 마저 한다. */
+let esNav = null;
+function esFull(h) {
+  Object.assign(D, h);
+  D_FULL = true;
+  if (mdWait && mdKey === mdWait[0] && !document.getElementById('mdBack').hidden) openModal(mdWait[0], mdWait[1]);
+  mdWait = null;
+  renderCal();
+  SCR = scrBuild();
+  renderMonthly(); bdDraw(); scrDraw(); cmpDraw(); renderLow(); renderFoot();
+  const q = RTQ; RTQ = [];
+  if (q.length) rtTake(q);
+  if (esNav && esNav.scrollIntoView) esNav.scrollIntoView({ block: 'start' });
+  else if (esNav != null) scrollTo(0, +esNav);
+  esNav = null;
 }
 reslice(); fillFilters(); fillWeeks(); renderFoot(); renderAll();
 /* 위 메뉴(시장 현황판·스크리너·일본 월매출)는 주소에 「#…」 를 남기지 않고 내려간다(11/19 회원님: "들어가면 자꾸 일본 월차로 넘어간다").
@@ -14446,6 +14474,7 @@ document.querySelectorAll('.samurai-nav a[href^="#"]').forEach(a => a.addEventLi
   const t = document.getElementById(a.getAttribute('href').slice(1));
   if (!t) return;
   e.preventDefault();
+  if (!D_FULL) esNav = t;                     // 위쪽 칸이 채워지며 자리가 밀린다 — 다 온 뒤 한 번 더
   t.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }));
 (() => {
@@ -14456,9 +14485,38 @@ document.querySelectorAll('.samurai-nav a[href^="#"]').forEach(a => a.addEventLi
     history.replaceState(null, '', location.pathname + location.search);
     if (y == null) scrollTo(0, 0);
   }
-  if (y != null) scrollTo(0, +y);
+  if (y != null) esNav = +y;                  // 아래쪽이 다 채워진 뒤에 보던 자리로(esFull)
 })();
 </script>
+<script>
+/* ── 빨리 열기(12/24 회원님 "사이트 켤 때 느려진 거 같다") — 까닭은 docs/notes/screen.md 「빨리 열기」 ──
+   payload 는 한 덩어리(약 30MB) 그대로인데 차례가 「캘린더·검색에 쓰는 것 → "split":1 → 상세창 자료」다.
+   앞부분이 도착하면 바로 화면을 띄우고(esStart), 나머지는 다 온 뒤에 채운다(esRest → 화면 코드의 esFull). */
+var ES_D = null, ES_TXT = '', ES_AT = -1;
+function esStart(end) {
+  if (ES_D) return;
+  const p = document.getElementById('payload');
+  if (!p) return;
+  const cut = ',"split":1,', t = p.textContent, i = t.indexOf(cut);
+  if (i < 0 && !end) return;
+  ES_AT = i < 0 ? -1 : i + cut.length;
+  ES_D = JSON.parse(i < 0 ? t : t.slice(0, i) + '}');
+  clearInterval(ES_TICK);
+  const s = document.createElement('script');
+  s.textContent = document.getElementById('app').textContent + '\n//# sourceURL=app.js';
+  document.head.appendChild(s);
+}
+function esRest() {
+  esStart(true);
+  const p = document.getElementById('payload'), t = p.textContent;
+  const go = () => { const h = ES_AT < 0 ? {} : JSON.parse('{' + t.slice(ES_AT)); p.textContent = ''; esFull(h); };
+  // 서버가 그림 찍을 때 쓰는 작은 페이지(realtime/shot.py)는 그 자리에서 끝낸다. 사람이 보는 화면은 캘린더를 먼저 그린 뒤에.
+  if (t.length < 5e6) go(); else setTimeout(go, 60);
+}
+var ES_TICK = setInterval(esStart, 40);
+</script>
+<script id="payload" type="application/json">__DATA__</script>
+<script>esRest();</script>
 </body>
 </html>
 """
