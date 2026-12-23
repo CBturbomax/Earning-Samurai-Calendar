@@ -125,6 +125,13 @@ def pack_seg(cos=None):
                 for k in ("ci", "marks"):                     # 색 번호 · 기준 바뀐 자리 점선(실리콘투 12/14) — 있으면 그대로 넘긴다
                     if g.get(k):
                         one[ax][k] = g[k]
+        g = rec.get("geo2") or {}                             # 회사 IR 이 따로 낸 자세한 지역(휴젤 톡신·필러 — 공시엔 국내·국외뿐, 12/23)
+        if g.get("names") and len(g.get("q") or {}) >= 2:      # 회사가 발표한 마이너스(재고 되사옴)는 그대로 둔다
+            one["geo2"] = {"ax": g.get("ttl") or "지역", "names": g["names"],
+                           "pts": [[lab] + [g["q"][lab].get(n) for n in g["names"]] for lab in sorted(g["q"], key=order)]}
+            for k in ("ci", "marks", "yoyo", "fit", "ycap"):
+                if g.get(k):
+                    one["geo2"][k] = g[k]
         if one:
             out["kr:" + rec["code"]] = one
     return out
