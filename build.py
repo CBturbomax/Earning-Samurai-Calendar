@@ -8356,7 +8356,7 @@ setTimeout(() => {
 <link rel="icon apple-touch-icon" href="__ICON__">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@300..800&display=swap"
+<link href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@300..800&family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&display=swap"
       rel="stylesheet">
 <style>
 :root {
@@ -9448,6 +9448,92 @@ body.ph .md .ms { font-size:15px; }
 .samurai-nav a { display:block; padding:14px 20px; color:var(--mute); font-size:20px; font-weight:700; text-decoration:none; border-bottom:3px solid transparent; }
 .samurai-nav a:hover, .samurai-nav a:focus-visible { color:var(--fg); background:var(--panel); }
 .samurai-nav a[aria-current="page"] { color:#FFCB05; border-bottom-color:#FFCB05; }
+/* ══ 단말기 마감(회원님 12/23) — 까닭은 docs/notes/screen.md 「단말기 마감」 ══
+   각진 표 한 장, 강조는 금색(--a3), 숫자·코드는 폭 좁은 글꼴(--num). 차트는 건드리지 않는다. */
+:root { --ln:#2d3a45; --sub:#c3ced7; --num:'IBM Plex Sans Condensed','42dot Sans','Noto Sans JP','Malgun Gothic',sans-serif; }
+.btn, select, .mnbar select, input[type=search], .tools, .cmpb, .cmpcard, .cmpchip, .cmpx, .fqlist,
+.mtab, .weeknav, .day, .chip, .feed, .fdnew, .more, .mpick .mp, .cal .fl, .hero .fl, .weeknav .fl { border-radius:0; }
+input[type=search] { background:#0a0e12; border-color:var(--ln); }
+input[type=search]:focus { outline:1px solid var(--a3); border-color:var(--a3); }
+select { appearance:none; -webkit-appearance:none; border-color:var(--ln); padding-right:34px !important; background-color:#0a0e12;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none'%3E%3Cpath d='M1 3h8L5 8z' fill='%23FFB020'/%3E%3C/svg%3E") !important; background-position:right 13px center !important; background-size:9px !important; background-repeat:no-repeat !important; }
+.chk input, .mtab .mchk { appearance:none; -webkit-appearance:none; flex:none; width:16px; height:16px; margin:0;
+  border:1.5px solid #6b7d8b; background:none; }
+.chk input:checked, .mtab .mchk:checked { border-color:var(--a3); background:var(--a3) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3 8.2l3.4 3.4L13 4.6' stroke='%230f1419' stroke-width='2.2'/%3E%3C/svg%3E") center/100% no-repeat; }
+.chk input:focus-visible, .mtab .mchk:focus-visible { outline:2px solid #fff; outline-offset:1px; }
+.btn:hover { border-color:var(--a3); color:var(--a3); }
+.tools { background:none; border-color:var(--ln); }
+.cmpb { background:none; border-color:var(--ln); font-family:inherit; }
+.cmpb:hover, .cmpx:hover, .cmpchip:hover { border-color:var(--a3); }
+.cmpb.on { background:var(--a3); border-color:var(--a3); color:#0f1419; }
+/* 맨 위 */
+.hero .samurai-nav { gap:0; margin-right:calc(clamp(340px, calc(100% - 1030px), 560px) + 14px); }
+.samurai-nav a { padding:14px 13px; font-size:18px; white-space:nowrap; }
+.find .mag { width:18px; height:18px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none'%3E%3Ccircle cx='7.5' cy='7.5' r='5.5' stroke='%23FFB020' stroke-width='1.7'/%3E%3Cpath d='M11.6 11.6L17 17' stroke='%23FFB020' stroke-width='1.7'/%3E%3C/svg%3E") center/100% no-repeat; }
+.find input[type=search] { font-size:19px; padding-top:12px; padding-bottom:12px; }
+.mtabs { gap:0; margin-top:14px; }
+.mtab { background:none; border:1px solid var(--ln); margin-right:-1px; padding:0 16px; height:44px; font-size:18px; }
+.mtab .n { font-family:var(--num); font-size:18px; font-weight:500; color:var(--sub); }
+.mtab.on { background:var(--a3); border-color:var(--a3); color:#0f1419; }
+.mtab.on .n { color:#0f1419; font-weight:600; }
+.mtab.on .mchk:checked { border-color:#0f1419; }
+.feed { background:none; border-color:var(--ln); }
+.fdhead { background:#18212a; border-color:var(--ln); color:var(--a3); }
+.fddot { display:none; }
+.fd { border-left:0; padding-left:14px; }
+.fd .ft, .fd .fn small { font-family:var(--num); }
+.fd .ft b { font-size:18px; }
+.fd .ft small, .fd .fn small { font-size:14px; color:var(--sub); }
+/* 주 이동 줄 — 칸 높이가 모두 50px 이라 몇 줄로 꺾여도 배경의 가로줄이 칸 밑에 맞는다. */
+.weeknav { gap:0; padding:0; margin-bottom:0; border:1px solid var(--ln); border-bottom:0;
+  background:repeating-linear-gradient(to bottom, transparent 0 49px, var(--ln) 49px 50px); }
+.weeknav > * { display:flex; align-items:center; height:50px; padding:0 16px; border:0; border-right:1px solid var(--ln); }
+.weeknav > .spacer { flex:1; margin:0; padding:0; }
+.weeknav > div { gap:12px; }
+.weeknav .btn { background:none; font-size:17px; font-weight:600; }
+.weeknav .btn:hover { background:var(--a3); color:#0f1419; }
+.weeknav .wlabel { font-family:var(--num); font-size:23px; font-weight:600; letter-spacing:0; color:var(--a3); }
+.weeknav .wsum { font-size:16px; color:var(--sub); }
+.weeknav select { background-color:transparent; font-family:var(--num); font-size:17px; padding-right:34px; }
+.weeknav select:focus { outline-offset:-2px; }
+.weeknav select option { background:#0f1419; }
+#wPick { width:278px; max-width:none; }
+.weeknav .chk { font-size:16px; }
+.weeknav .mpick { padding:0; gap:0; flex-wrap:nowrap; margin-right:-1px; }
+.mpick .mp { background:none; color:var(--sub); border:0; border-right:1px solid var(--ln); height:50px; font-size:16px; padding:0 12px; opacity:.5; }
+.mpick .mp:last-child { border-right:0; }
+.mpick .mp.on { background:none; border-color:var(--ln); color:#fff; opacity:1; box-shadow:inset 0 -3px 0 var(--a3); }
+/* 주간 표 */
+.cal { gap:0; align-items:stretch; border:1px solid var(--ln); border-top:0; }
+.day, .day.today { background:none; border:0; border-right:1px solid var(--ln); box-shadow:none; }
+.day:last-child { border-right:0; }
+.day.today { background:#141b22; }
+.dh { height:46px; padding:0 12px; gap:9px; align-items:center; background:#18212a; border-color:var(--ln); }
+.dh .dnum { order:-1; font-family:var(--num); font-size:25px; font-weight:600; }
+.dh .dow { font-size:17px; color:var(--sub); }
+.dh .dcnt { font-size:16px; color:var(--sub); }
+.dh .dcnt b { font-family:var(--num); font-size:19px; font-weight:600; }
+.dh .todaytag { background:none; padding:0; margin:0; font-size:16px; }
+.day.today .dh { background:var(--a3); border-color:var(--a3); }
+.day.today .dh .dnum, .day.today .dh .dow, .day.today .dh .dcnt, .day.today .dh .dcnt b, .day.today .dh .todaytag { color:#0f1419; }
+.dbody { padding:0; }
+/* 종목 한 줄 = 국기 · 코드 · 이름 · 시각 · 시총. 시장 하나만 보면 국기가 빠지므로 grid 가 아니라 flex. */
+.chip, .chip.done { gap:5px; height:42px; margin:0; padding:0 9px; background:none; border:0; border-bottom:1px solid #212c35;
+  box-shadow:none; font-size:16px; font-weight:600; letter-spacing:-.02em; }
+.chip:hover { background:#1c2731; }
+.chip .fl { font-size:12px; margin-right:1px; }
+.chip .cd { font-family:var(--num); font-size:15px; font-weight:600; letter-spacing:0; min-width:41px; }
+.chip .we { order:1; border:0; padding:0; font-weight:600; color:var(--a3); }
+.chip .cn { order:0; line-height:1.3; position:relative; top:1px; }
+.chip .tm { order:2; font-family:var(--num); font-size:15px; font-weight:500; letter-spacing:0; padding:0; border:0; background:none; color:var(--sub); opacity:1; }
+.chip .tm.ok { color:var(--ok); font-weight:600; }
+.chip .cc { order:3; min-width:32px; text-align:right; font-family:var(--num); font-size:15px; font-weight:500; letter-spacing:0; color:var(--sub); }
+.dsec.gap { margin:0; padding:10px 12px; border:0; color:var(--mute); font-size:15px; font-weight:500; word-break:keep-all; }
+.dsec.gap:not(:last-child) { border-bottom:1px solid #212c35; }
+.more { height:42px; margin:0; padding:0; border:0; color:var(--a3); font-weight:600; }
+.more:hover { background:#1c2731; }
+@media (max-width:1400px) { .day { border-bottom:1px solid var(--ln); } }
+@media (max-width:1330px) { .hero .samurai-nav { margin-right:0; } }
 </style>
 </head>
 <body>
@@ -9474,7 +9560,7 @@ body.ph .md .ms { font-size:15px; }
 </nav>
 
 <div class="find">
-  <span class="mag" aria-hidden="true">🔎</span>
+  <span class="mag" aria-hidden="true"></span>
   <input type="search" id="fq" autocomplete="off" spellcheck="false"
          aria-label="종목 검색" aria-autocomplete="list" aria-controls="fqList"
          placeholder="종목 검색 — 엔비디아 / NVDA / 소니 / 6758 / 텐센트 / 00700">
@@ -9501,10 +9587,8 @@ body.ph .md .ms { font-size:15px; }
   <label class="chk"><input type="checkbox" id="jpToggle" autocomplete="off">원문 보기</label>
 </div>
 <div class="cal" id="cal"></div>
-<div class="tools">
-</div>
 
-<h2><span class="n">2</span>📊 실적 비교 <span class="meta" id="cmpMeta">단위: mil USD</span></h2>
+<h2><span class="n">2</span>실적 비교 <span class="meta" id="cmpMeta">단위: mil USD</span></h2>
 <section id="cmpSec">
 <div class="tools">
   <div class="cmpfind"><input type="search" id="cmpQ" placeholder="회사 검색" autocomplete="off" spellcheck="false">
@@ -9515,7 +9599,7 @@ body.ph .md .ms { font-size:15px; }
 <div id="cmpOut"></div>
 </section>
 
-<h2><span class="n">3</span>🇯🇵 일본 월매출 <span class="meta" id="mnMeta"></span></h2>
+<h2><span class="n">3</span>일본 월매출 <span class="meta" id="mnMeta"></span></h2>
 <div class="tools">
   <input type="search" id="mnQ" placeholder="회사·코드 검색 — 뷰셀 / 7685 / 라운드원" autocomplete="off">
   <select id="mnCap" autocomplete="off">
@@ -9534,10 +9618,10 @@ body.ph .md .ms { font-size:15px; }
 </div>
 <div id="mnList"></div>
 
-<h2><span class="n">4</span>🧭 시장 현황판 <span class="meta" id="bdMeta"></span></h2>
+<h2><span class="n">4</span>시장 현황판 <span class="meta" id="bdMeta"></span></h2>
 <div class="board" id="board"></div>
 
-<h2><span class="n">5</span>📈 실적 스크리너 <span class="meta" id="scrMeta"></span></h2>
+<h2><span class="n">5</span>실적 스크리너 <span class="meta" id="scrMeta"></span></h2>
 <div class="tools scrtools">
   <span class="scrpre" id="scrPre"></span>
   <select id="scrMkt" autocomplete="off"><option value="">전체 시장</option><option value="us">미국</option><option value="jp">일본</option><option value="hk">홍콩</option><option value="kr">한국</option><option value="eu">유럽</option></select>
@@ -9943,9 +10027,9 @@ function chip(r) {
   const got = dn || (past && haveNumbers(r)) || (today_ && haveNumbers(r)) ||
               (today_ && (r[9] === 'jp' || r[9] === 'hk') && r[14] === 1);
   const badge = got
-    ? '<span class="tm ok" title="실적이 나왔습니다. 눌러보세요.">✓' + (t ? ' ' + t : '') + '</span>'
+    ? '<span class="tm ok" title="실적이 나왔습니다. 눌러보세요.">' + (t || '발표') + '</span>'
     : past
-    ? '<span class="tm over" title="발표일이 지났습니다. 수치는 아직 못 받았습니다.">✓</span>'
+    ? '<span class="tm over" title="발표일이 지났습니다. 수치는 아직 못 받았습니다.">발표</span>'
     : t ? '<span class="tm ' + (r[14] ? 'exact' : 'approx') + '">' + t + '</span>'
         : timeTag(r);
   // 주말 발표는 다음 월요일 칸에 얹혀 있다. 실제 요일을 칩에 적는다.
@@ -13185,7 +13269,7 @@ function renderTabs() {
     (t.id ? '<input type="checkbox" class="mchk" data-mchk="' + t.id + '"' +
             (picked.has(t.id) ? ' checked' : '') + (t.has ? '' : ' disabled') +
             ' title="여러 시장을 같이 보려면 체크하세요">' : '') +
-    (t.id ? FL(t.id) : '<span class="gl">🌐</span>') + (t.id ? '' : esc(t.ko)) +   // 국기 옆 나라 이름은 뺀다 — 한 줄에 들어가게(회원님 12/12)
+    (t.id ? FL(t.id) : '') + (t.id ? '' : esc(t.ko)) +   // 국기 옆 나라 이름은 뺀다 — 한 줄에 들어가게(회원님 12/12)
     '<span class="n">' + (t.has ? t.n.toLocaleString() + '개' : '미수집') + '</span></div>'
   ).join('');
 
