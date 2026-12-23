@@ -9670,8 +9670,6 @@ button, select, input { font-family:inherit; }   /* 폰 「닫기」·주가 기
   <select id="wPick" autocomplete="off"></select>
   <span class="mpick" id="calMkts" title="나라를 켜고 끕니다. 맨 위 탭과 같이 움직입니다."></span>
   <select id="fCap" autocomplete="off" title="시가총액으로 거릅니다. 캘린더와 표에 함께 적용됩니다."></select>
-  <label class="chk"><input type="checkbox" id="kstToggle" autocomplete="off" checked>한국 시간</label>
-  <label class="chk"><input type="checkbox" id="jpToggle" autocomplete="off">원문 보기</label>
 </div>
 <div class="cal" id="cal"></div>
 
@@ -9794,10 +9792,9 @@ const noteOf = r => NOTE[keyOf(r)];
    r[0]=현지 날짜, r[12]=한국 날짜, r[13]='HH:MM', r[14]=1이면 원본의 실제 시각.
    현지 날짜로 칸을 나누면 한국에서 볼 때 어긋난다 — 미국 장후 발표는
    한국 시각으로 다음 날 새벽이라, 현지 기준 '오늘'이 실제로는 내일이다.
-   그래서 기본을 한국 시간으로 두고, 현지 시간으로 되돌리는 토글을 준다. */
-let useKst = true;
-const dateOf = r => (useKst && r[12]) ? r[12] : r[0];
-const timeOf = r => (useKst && r[13]) ? r[13] + (r[14] ? '' : '경') : '';
+   그래서 늘 한국 시간으로 보여준다(현지 시간 토글은 12/23 회원님이 빼심). */
+const dateOf = r => r[12] ? r[12] : r[0];
+const timeOf = r => r[13] ? r[13] + (r[14] ? '' : '경') : '';
 
 /* 캘린더에서 이 발표가 놓일 칸.
    주말은 칸을 내주지 않는다 — 한 주에 열네 건 남짓 있을 뿐인데 칸 두 개가
@@ -9898,10 +9895,9 @@ const esc = s => String(s).replace(/[&<>"]/g, c =>
   ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* r[2]=한글명, r[7]=원문, r[8]=변환등급(2 사전·1 단어사전·0 기계).
-   '원문 보기'를 켜면 원문을 그대로 보여준다. 미국처럼 원문이 곧 한글명인
-   (= 사전에 없어 영문을 그대로 쓴) 종목은 둘이 같으므로 한 번만 보인다. */
-let showJp = false;
-const nameOf = r => (showJp && r[7]) ? r[7] : r[2];
+   미국처럼 원문이 곧 한글명인(= 사전에 없어 영문을 그대로 쓴) 종목은
+   둘이 같으므로 한 번만 보인다. */
+const nameOf = r => r[2];
 const bothOf = r => r[2] === r[7] ? r[2] : r[2] + ' · ' + r[7];
 
 /* **오늘은 화면을 열 때 정한다.** 만들 때 박아 넣으면 날이 바뀌어도 다음 빌드가
@@ -10220,7 +10216,7 @@ function renderCal() {
 
   document.getElementById('wLabel').textContent = fmtWeek(week);
   document.getElementById('wSum').textContent =
-    total.toLocaleString() + '건' + (useKst ? ' · 한국 시간' : ' · 현지 시간');
+    total.toLocaleString() + '건' + ' · 한국 시간';
   wPick.value = D.weeks.includes(week) ? week : '';
 
   const wi = D.weeks.indexOf(week);
@@ -13324,12 +13320,6 @@ function capReport() {
 function renderCapNote() {}
 if (document.getElementById('q')) document.getElementById('q').oninput = renderTable;
 for (const id of ['tBig','tFuture']) if (document.getElementById(id)) document.getElementById(id).onchange = renderTable;
-/* 한국 시간으로 보면 미국 장후 발표가 다음 날 칸으로 옮겨간다.
-   날짜 묶음 자체가 달라지므로 다시 자른 뒤 전부 그린다. */
-document.getElementById('kstToggle').onchange = e => {
-  useKst = e.target.checked; expanded.clear(); reslice(); fillWeeks(); renderAll();
-};
-document.getElementById('jpToggle').onchange = e => { showJp = e.target.checked; renderCal(); };
 for (const id of ['mnQ', 'mnCap', 'mnNum', 'mnSort']) {
   const el = document.getElementById(id);
   if (el) el.addEventListener(id === 'mnQ' ? 'input' : 'change', renderMonthly);
