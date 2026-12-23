@@ -11508,7 +11508,11 @@ function finBlock(m, code) {
     .filter(l => !rg || (cmpQi(l) != null && cmpQi(l) >= rg[0] && cmpQi(l) <= rg[1])) : null;
   // 기간을 안 좁혔으면(양 끝) 사업부 그림을 실적 첫 분기에서 자르지 않는다 — 사업부가 실적보다 옛 해까지 있으면 다 보이게
   // (12/17 타이거메드: 실적은 1Q19 부터, 사업부는 1H18 부터)
-  SEG_RG = rg ? [rgOpen[0] ? -1e9 : rg[0], rgOpen[1] ? 1e9 : rg[1]] : null;
+  // 다만 **끌어서 고른 기간**이면 고른 그대로 자른다 — 실적(1Q18~)보다 옛 분기가 있는 그림(메타 광고 1Q16~)에서 1Q18~3Q26 을 골라도
+  // 실적 쪽 '전체'와 같다고 보고 안 잘랐다(회원님 12/23 "왜 드래그하면 확대가 안되냐").
+  const sa = rg && !FINRG.full && !FINRG.w ? cmpQi(FINRG.a) : null, sb = sa != null ? cmpQi(FINRG.b) : null;
+  SEG_RG = rg ? [sa != null && sa <= rg[0] ? sa : rgOpen[0] ? -1e9 : rg[0],
+    sb != null && sb < FINRG_UI[0] ? sb : rgOpen[1] ? 1e9 : rg[1]] : null;
   html += tools;
   if (pts.length >= 2) html += finChart(f, rg) + mgChart(f0);
   // 반기에만 이익을 내는 유럽 회사 — 위는 분기 매출, 아래에 반기 매출·영업이익률을 따로(회원님 12/9 '분기 매출 + 반기 이익')
@@ -11995,7 +11999,9 @@ const qLab = (k, i) => k === 'Q' ? (i % 4 + 1) + 'Q' + String(Math.floor(i / 4))
 let SEG_RG = null;   // 상세창 기간 막대가 고른 칸(분기 번호) — 사업부·지역 그림도 그 기간만(12/10)
 function onAxis(rows, nn) {
   const r0 = onAxis0(rows, nn);
-  return SEG_RG ? r0.filter(r => { const q = cmpQi(r[0]); return q == null || (q >= SEG_RG[0] && q <= SEG_RG[1]); }) : r0;
+  if (!SEG_RG) return r0;
+  const r1 = r0.filter(r => { const q = cmpQi(r[0]); return q == null || (q >= SEG_RG[0] && q <= SEG_RG[1]); });
+  return r1.length ? r1 : r0;                            // 고른 기간(1Q16~4Q17)에 이 그림 분기가 하나도 없으면 그대로 다 보인다
 }
 function onAxis0(rows, nn) {
   if (!rows.length) return rows;
