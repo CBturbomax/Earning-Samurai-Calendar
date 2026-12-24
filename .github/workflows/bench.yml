@@ -12,13 +12,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {id: earn-before-m, tool: run, prof: 폰, runs: 3, jobs: "before/earn:/before/earn/"}
-          - {id: earn-before-p, tool: run, prof: PC, runs: 3, jobs: "before/earn:/before/earn/"}
-          - {id: earn-after, tool: run, prof: "", runs: 5, jobs: "after/earn:/after/earn/"}
-          - {id: tw, tool: run, prof: "", runs: 5, jobs: "before/tw:/before/tw/ after/tw:/after/tw/"}
-          - {id: beauty, tool: run, prof: "", runs: 5, jobs: "before/beauty:/before/beauty/ after/beauty:/after/beauty/"}
-          - {id: light, tool: run, prof: "", runs: 3, jobs: "before/tech:/before/hub/tech-samurai/ before/hub:/before/hub/ before/exps:/before/exp/samyang/ before/screen:/before/screen/"}
-          - {id: look-tw, tool: look, prof: "", runs: 1, jobs: "tw"}
+          - {id: prof, tool: prof, prof: "", runs: 1, jobs: "before/earn:/before/earn/ after/earn:/after/earn/"}
           - {id: look-beauty, tool: look, prof: "", runs: 1, jobs: "beauty"}
     steps:
       - uses: actions/checkout@v4
