@@ -9592,7 +9592,8 @@ body.sian-b .md #mdList .cohd .cob { order:1; flex:1 1 0; min-width:0; padding:1
 body.sian-b .md #mdList .cohd .cot { order:2; flex:0 0 190px; flex-direction:column; flex-wrap:nowrap; align-items:flex-start; justify-content:center; gap:7px; padding:16px 18px; border-left:1px solid #33414d; }
 body.sian-b .cohd .cos { background:none; color:var(--a3); font-size:22px; padding:0; line-height:1.2; }
 body.sian-b .cohd .com { border:0; padding:0; font-size:18px; line-height:1.2; }
-body.sian-b .cohd .cor { margin:0; font-size:16px; }
+body.sian-b .cohd .cor { margin:0; font-size:16px; line-height:1.35; }
+.cohd .com, .cohd .cos, .cohd .cor { word-break:keep-all; }
 body.ph .md { padding:0 14px 40px; scroll-padding-top:120px; }
 body.ph .mdhd { flex-wrap:wrap; gap:0 10px; margin:0 -14px 14px; padding:10px 14px 0; min-height:0; }
 body.ph .md .mdhd .mt { flex:1 1 calc(100% - 90px); width:0; font-size:22px; gap:9px; min-height:42px; }
@@ -9617,7 +9618,8 @@ body.ph .cohd .co1 { font-size:25px; } body.ph .cohd .co1.s2 { font-size:22px; }
 body.ph .cohd .co2 { font-size:16.5px; }
 body.ph.sian-a .cohd .cot + .cob { margin-top:10px; }
 body.ph.sian-b .md #mdList .cohd .cob { padding:13px 13px 14px; }
-body.ph.sian-b .md #mdList .cohd .cot { flex-basis:96px; padding:12px 11px; }
+body.ph.sian-b .md #mdList .cohd { flex-direction:column; }
+body.ph.sian-b .md #mdList .cohd .cot { flex:none; flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:flex-start; gap:4px 12px; padding:9px 13px 10px; border-left:0; border-top:1px solid #33414d; }
 body.ph.sian-b .cohd .cos { font-size:17px; padding:0; } body.ph.sian-b .cohd .com { font-size:14.5px; padding:0; }
 body.ph .md dt { font-size:13px; } body.ph .md dd { font-size:15px; }
 /* 아래쪽 구역까지 같은 각진 표로(회원님 12/23) */
