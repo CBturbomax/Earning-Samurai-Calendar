@@ -7,7 +7,7 @@ const med=a=>{a=a.filter(x=>x!=null).sort((x,y)=>x-y);return a.length?a[Math.flo
 const b=await chromium.launch({channel:'chrome',args:['--ignore-certificate-errors']}),R={};
 for(const [pn,p] of Object.entries(P))if(!process.env.PROF||process.env.PROF===pn)for(const j of jobs){const [vs,url]=j.split(':'),site=vs.split('/')[1],s=S[site];const runs=[];
  for(let n=0;n<N;n++){const ctx=await b.newContext({viewport:p.vp,deviceScaleFactor:p.dsf,isMobile:p.mobile,hasTouch:p.mobile,ignoreHTTPSErrors:true,locale:'ko-KR',timezoneId:'Asia/Seoul'});
-  await ctx.route(/railway\.app/,r=>r.abort());
+  await ctx.route(/railway\.app/,r=>r.abort());if(vs.startsWith('nofont'))await ctx.route(/fonts\.(googleapis|gstatic)/,r=>r.abort());
   const r={};for(const k of ['처음','다시']){const pg=await ctx.newPage();const c=await ctx.newCDPSession(pg);await c.send('Network.enable');await c.send('Performance.enable');
    await c.send('Network.emulateNetworkConditions',{offline:false,latency:p.lat,downloadThroughput:p.down*125000,uploadThroughput:p.down*62500});await c.send('Emulation.setCPUThrottlingRate',{rate:p.cpu});
    let bytes=0,req=0,font=0;const ids=new Map();c.on('Network.responseReceived',e=>ids.set(e.requestId,e));c.on('Network.loadingFinished',e=>{bytes+=e.encodedDataLength;req++;const x=ids.get(e.requestId);if(x&&x.type==='Font')font++;});

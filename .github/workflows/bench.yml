@@ -12,8 +12,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {id: earn-mid, tool: run, prof: "", runs: 3, jobs: "mid/earn:/mid/earn/"}
+          - {id: font, tool: run, prof: "", runs: 5, jobs: "before/tech:/before/hub/tech-samurai/ nofont/tech:/before/hub/tech-samurai/ before/hub:/before/hub/ nofont/hub:/before/hub/ before/exps:/before/exp/samyang/ nofont/exps:/before/exp/samyang/ before/screen:/before/screen/ nofont/screen:/before/screen/"}
+          - {id: earn-after, tool: run, prof: "", runs: 5, jobs: "after/earn:/after/earn/"}
           - {id: look-mid, tool: look, prof: "", runs: 1, vv: "before,mid", jobs: "earn"}
+          - {id: look-earn, tool: look, prof: "", runs: 1, vv: "before,after", jobs: "earn"}
     steps:
       - uses: actions/checkout@v4
       - name: 준비
