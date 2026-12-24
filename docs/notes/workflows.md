@@ -25,7 +25,7 @@
 | `monthly.yml` | 10분 | `data/monthly_nums_jp.json` (월매출 수치 — 첨부 PDF) · `data/monthly_web_jp.json` (월매출 — 流通ニュース) · `data/monthly_ir_jp.json` (월매출 — 회사 IR) |
 | `segments_edinet.yml` | 하루 1번 | `data/segments_jp_hist.json` (EDINETDB_KEY 있을 때만 · 12/11 전엔 돌리는 워크플로가 없어 10월에 멈춰 있었다) |
 | `holders.yml` | 주 2회(월·목 19:47 UTC) | `data/holders.json` · `data/holders_watch.json` (주요 주주 표 — `scrape_holders_watch.py` 가 새 공시 난 회사를 찾고 `ai_holders.py` 가 그 회사만 Claude 로 다시 정리. **미국·한국만** — 일본은 주간 예약 세션이 `tools/ai/HOLDERS_JP_WEEK.md` 대로 같은 파일을 고친다(키 없이 InvestingWiki EDINET 목록 한 번으로 한 주치 5% 보고). holders.json 은 이 둘이 같이 쓰는 예외 — 시장이 달라 줄이 안 겹친다. 12/14) |
-| `geo_jp.yml` | 30분 + 이어달리기 | `data/geo_jp.json` (일본 지역별 매출·수주 — 최근 TDnet + 옛 JPX 보관소 거슬러 받기, 세 갈래) |
+| `geo_jp.yml` | 30분 + 이어달리기 | `data/geo_jp.json` (일본 지역별 매출·수주 — 최근 TDnet + 옛 JPX 보관소 거슬러 받기 + 수주·지역 둘째 규칙 다시 읽기, 세 갈래 · poppler 를 깐다. 12/24 의 `data/ord_txt_jp.json`·`ord_jp_hist.json`·`ord_mcp_jp.json` 은 읽기만 한다 — 어느 워크플로도 안 쓴다) |
 | `ai_seg.yml` | 30분 | `data/segments_aipr.json` (AI 사업부 판독 — 최근 분기 보도자료) |
 | `seg_hand_ai.yml` | 하루 세 번(10:17·18:17·22:17 KST) | `data/seg_hand_ai.json` (손값 홍콩 사업부의 새 반기 — `ai_seg_hand.py` 가 공고 PDF 를 AI 로 읽어 우리 이름으로. 12/17) |
 | `hand_next.yml` | 두 시간마다(19분) | `data/hand_next.json` (손값 `data/seg_hand` 뒤의 새 기간 — 사업부·지역·수주를 새 공시에서 저절로 잇는다. AI 없음, `hand_next.py`·`handread.py`. 12/24) |
@@ -37,6 +37,10 @@
 | `ai_fill.yml` | 이어달리기 + 30분 | `data/ai_fill_s{0..3}.json` (AI 빈칸 메우기 1Q18~ — **네 갈래 동시**, 갈래마다 제 파일. 옛 `ai_fill.json` 은 읽기만) |
 | **(워크플로 없음 — 손으로)** | 세션에서 | `data/earnings_kr.json` · `data/financials_kr.json` · `data/kr_raw/` (한국 — 세션에서 MCP 로 받아 `kr_pack.py` 로 묶는다. 워크플로가 쓰지 않는다. 12/9) |
 | `eu.yml`(유럽 실적, 하루 두 번 05:41·17:41 UTC) | stockanalysis | `data/financials_eu.json` · `data/earnings_eu.json` (유럽 피어 26곳 — `scrape_eu.py`, 목록은 `companies_eu.py`. 12/9) |
+
+**주인이 없는 자료 파일(12/24)** — 옛 기간만 담아 더 자라지 않는다. 어느 워크플로도 안 쓰고 build.py 가 읽기만 한다: `data/seg_hand/*.json`(공시를 읽은 손값) · `fix_cells.json`(틀린 칸 고침) ·
+`financials_jp_nc.json`(일본 옛 결산단신) · `financials_intl_old.json`(소스에서 밀려난 분기) · `op_old_us.json`(미국 옛 영업이익) · `ord_txt_jp.json`·`ord_jp_hist.json`·`ord_mcp_jp.json`(일본 수주) ·
+`segop_us.json`·`segop_jp.json`(사업부별 이익의 바탕 — 새 분기는 `segments.yml`(→ `segments_edgar.json`)과 `fresh.yml`(→ `segments_jp.json`)이 제 파일의 `op` 칸에 쌓고 `segop_*.py` 가 잇는다) · `rev_tag.json` · `jp_fin_fix.json` · `gp_cells.json`.
 
 **작업 제한은 단계 제한의 합보다 커야 한다**(11/02). `numbers.yml` 은 단계 합이 35분인데 작업 제한이 29분이라 마지막 「저장소에
 반영」 이 늘 잘렸다 — 11/01 16:39 부터 여덟 시간 넘게 실적 수치(미국 SEC·일본·홍콩)가 한 번도 저장되지 않았고 홍콩 3Q26 이 통째로

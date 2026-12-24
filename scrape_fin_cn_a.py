@@ -9,7 +9,7 @@ CATL(03750)·헝루이(01276)·싼화(02050)처럼 홍콩 상장이 늦은 회�
 
 결과: data/financials_cn_a.json {"v", "stocks": {"hk:03750": {"a": "300750", "ts", "cum": {"시작/끝": {항목: 위안}}}}}
 항목 이름은 **홍콩 F10 과 같게** 옮긴다(build.py hk_long_fin 이 그대로 쓴다):
-  营业额 = 营业总收入 · 毛利 = 营业收入 − 营业成本 − 税金及附加 · 销售及分销费用 = 销售费用 · 行政开支 = 管理费用 ·
+  营业额 = 营业总收入 · 毛利 = 营业收入 − 营业成本 · 税金 = 税金及附加 · 销售及分销费用 = 销售费用 · 行政开支 = 管理费用 ·
   研发费用 = 研发费用 · 经营溢利 = 营业利润 · 股东应占溢利 = 归属于母公司股东的净利润.
 build.py 는 홍콩 F10 에 **그 해 누계가 하나도 없는 해**만 이것으로 채우고, 겹치는 기간 값이 stockanalysis 와 맞을 때만 쓴다.
 
@@ -32,7 +32,7 @@ PAIRS = HERE / "data" / "ah_pairs.json"
 SECS = int(os.environ.get("CNA_SECS", "240"))
 FRESH_DAYS = 7
 SINCE = "2016-01-01"
-VER = 1
+VER = 2                    # 2: 毛利에서 세금을 안 뺀다(12/24) — 회사가 적는 毛利率·홍콩 F10 의 毛利 와 같은 정의(견준 3,422칸 중 3,162칸). 본업 이익은 税金 을 따로 뺀다
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"}
 API = ("https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_F10_FINANCE_GINCOME"
        "&columns=REPORT_DATE,REPORT_TYPE,TOTAL_OPERATE_INCOME,OPERATE_INCOME,OPERATE_COST,OPERATE_TAX_ADD,SALE_EXPENSE,"
@@ -99,7 +99,8 @@ def cum_of(rows):
         v = {"营业额": float(rev)}
         oi, oc = r.get("OPERATE_INCOME"), r.get("OPERATE_COST")
         if oi is not None and oc is not None:
-            v["毛利"] = float(oi) - float(oc) - float(r.get("OPERATE_TAX_ADD") or 0)
+            v["毛利"] = float(oi) - float(oc)
+            v["税金"] = float(r.get("OPERATE_TAX_ADD") or 0)
         for src, dst in (("SALE_EXPENSE", "销售及分销费用"), ("MANAGE_EXPENSE", "行政开支"), ("RESEARCH_EXPENSE", "研发费用"),
                          ("OPERATE_PROFIT", "经营溢利"), ("PARENT_NETPROFIT", "股东应占溢利")):
             if r.get(src) is not None:

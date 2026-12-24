@@ -66,6 +66,21 @@ class IntlStoreTest(unittest.TestCase):
         with contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(si.stocks_of(self.big)["jp:1"], rec(2.0))
 
+    def test_quarters_pushed_out_of_the_source_window_are_kept(self):
+        """소스가 최근 20분기만 주어도 앞서 받은 옛 분기는 남는다 — 통화·기준이 바뀐 회사는 잇지 않는다."""
+        ends = [f"{y}-{m}" for y in range(2020, 2027) for m in ("03-31", "06-30", "09-30", "12-31")]
+        full = lambda es, k=1.0, **more: dict(rec(1.0), points=[{"end": e, "rev": 100.0 * k + i, "opi": 1.0} for i, e in es], **more)
+        e = list(enumerate(ends))
+        prev, new = full(e[:20]), full(e[1:21])
+        self.assertEqual([p["end"] for p in si.keep_old(prev, new)["points"]], ends[:21])
+        self.assertEqual(si.keep_old(None, new), new)
+        self.assertEqual(si.keep_old(full(e[:20], 3.0), new), new)                      # 매출 기준이 통째로 달라짐
+        self.assertEqual(si.keep_old(dict(prev, cur="USD"), new), new)
+        self.assertEqual(si.keep_old(full(e[:3]), new), new)                            # 겹치는 분기가 넷이 안 됨
+        self.big.write_text(json.dumps({"stocks": {"jp:1": dict(prev, ts="2026-12-23T01:00")}}))
+        self.run_on("2026-12-24", {"jp:1": new})
+        self.assertEqual(len(si.stocks_of(self.big)["jp:1"]["points"]), 21)
+
     def test_every_reader_goes_through_stocks_of(self):
         """파일을 바로 열면 그날 바뀐 회사가 빠진다."""
         root = Path(si.__file__).parent

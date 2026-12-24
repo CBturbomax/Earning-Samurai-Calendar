@@ -306,6 +306,21 @@ def stocks_of(path):
     return merged(big, read_new(path.with_name(NEW.name))) if path.name == OUT.name else big.get("stocks", {})
 
 
+def keep_old(prev, rec):
+    """소스는 **최근 20분기만** 준다. 새 분기가 들어올 때마다 맨 앞 분기가 밀려나 우리 기록에서도 한 칸씩 사라지고 있었다
+    (넉 달에 6,902종목 8,075분기, 12/24) — 앞서 받아 둔 옛 분기를 남긴다.
+    통화가 같고 겹치는 분기 넷 이상의 매출이 대체로(70%) 같을 때만: 결산 기준이나 물가 조정(아르헨티나)이 통째로 바뀐 회사는 옛 값을 잇지 않는다."""
+    old, new = (prev or {}).get("points") or [], rec.get("points") or []
+    if not old or not new or (prev.get("cur") or "") != (rec.get("cur") or "") or (prev.get("freq") or "Q") != rec.get("freq"):
+        return rec
+    now, first = {p["end"]: p.get("rev") for p in new}, min(p["end"] for p in new)
+    same = [abs(p["rev"] / now[p["end"]] - 1) <= 0.02 for p in old if p.get("rev") and now.get(p["end"])]
+    if len(same) < 4 or sum(same) < 0.7 * len(same):
+        return rec
+    gone = [p for p in old if "2017" <= p["end"] < first]
+    return dict(rec, points=gone + new) if gone else rec
+
+
 def bare(rec):
     """확인 시각을 뗀 기록."""
     return {k: v for k, v in rec.items() if k != "ts"}
@@ -832,6 +847,7 @@ def main():
         tried += 1
         if rec:
             got += 1
+            rec = keep_old(stocks.get(k), rec)
         else:
             rec = dict(stocks.get(k) or {})
             rec["none"] = 1           # 두드려 봤지만 없더라는 표시
