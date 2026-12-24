@@ -872,56 +872,81 @@ JP_NOCAP_KEEP = set()       # 12/2 비움 — 오카야코키 7485 는 실적 �
 JP_NOCAP_DROP = {"jp:3055", "jp:8228"}
 
 
-def unsplit(r):
-    """야후 차트 결과(chart.result[0])의 시세를 그 자리에서 바로잡는다 — **주식분할을 알면서(events.splits) 그 앞 시세를 안 나눠 준 회사만**(12/24).
-    시마무라(8227)는 2026-02-19 에 3대1 로 쪼갰는데 야후가 02-17 까지를 그대로 두어, 주가가 하루에 1/3 이 되고 알림 그림에 「2년 -62.9%」로
-    나갔다(엠브라에르 EMBJ 4대1 도 같다 — 스크리너 1년 수익률 -68.7%). 분할 기록이 있고 **그 며칠 안에 정말 그 비율만큼 끊긴 자리가 있을 때만**
-    고친다 — 야후가 이미 나눠 준 회사는 끊긴 자리가 없고, 진짜 폭락(브레톤 01333)은 분할 기록이 없다. 봉 하나만 앞뒤 둘 다와 30배 넘게
-    어긋나면 잘못 온 값이라 뺀다(퓨처 4722: 2,434 → 243억 → 2,435엔). 돌려주는 것 = 고친 분할 [(날짜, 비율)]. 부를 때 주소에 events=div%2Csplits."""
-    import math
-    from datetime import datetime, timezone
-    q = ((r.get("indicators") or {}).get("quote") or [{}])[0]
-    ts, cl = r.get("timestamp") or [], q.get("close") or []
-    if len(ts) != len(cl):
-        return []
+import math
+from datetime import datetime, timezone
+
+
+def _quote(r):
+    return ((r.get("indicators") or {}).get("quote") or [{}])[0]
+
+
+def drop_odd(r):
+    """야후 차트 결과(chart.result[0])에서 한 봉만 앞뒤 둘 다와 30배 넘게(마지막 봉은 1,000배) 어긋나면 잘못 온 값이라 뺀다
+    (퓨처 4722: 2,434 → 243억 → 2,435엔)."""
+    cl = _quote(r).get("close") or []
     at = [i for i, c in enumerate(cl) if c and c > 0]
     odd = [i for a, i, b in zip(at, at[1:], at[2:]) if all(not 1 / 30 < cl[i] / cl[j] < 30 for j in (a, b))]
-    if len(at) > 1 and not 1e-3 < cl[at[-1]] / cl[at[-2]] < 1e3 and at[-2] not in odd:
+    if len(at) > 1 and at[-2] not in odd and not 1e-3 < cl[at[-1]] / cl[at[-2]] < 1e3:
         odd.append(at[-1])
     for i in odd:
         cl[i] = None
-    done = []
+
+
+def split_breaks(r, wide=False):
+    """야후 분할 기록(events.splits) 가운데 **일봉이 정말 그 비율만큼 한 번 끊긴 것** — [(분할일, 비율, 앞 봉 시각, 뒤 봉 시각)](12/24).
+    야후는 대개 옛 시세를 나눠서 주지만 몇 회사는 기록만 주고 안 나눈다 — 기록만 보고 나누면 멀쩡한 회사가 망가지고, 떨어진 것만 봐도 안 된다
+    (진짜 폭락: 브레톤 01333). 끊긴 자리는 분할일이거나 그 열흘쯤 앞이다(딥제로 02723: 10-16 분할, 10-06 부터 나눈 값). 며칠 만에 도로
+    튀면(TOPIX ETF 1306: 이틀만 1/10) 옛 시세는 멀쩡한 것이라 뺀다. **주봉·3개월봉으로는 판단하지 말 것** — 3대2 분할 다음 주에 그냥 20%
+    떨어진 것과 안 갈린다(인터링크 LINK·레지디오 REZI 를 또 나눴다). wide = 주봉에서 일봉으로 확인할 후보만 넉넉히 고를 때."""
+    ts, cl = r.get("timestamp") or [], _quote(r).get("close") or []
+    at = [i for i, c in enumerate(cl[:len(ts)]) if c and c > 0]
+    step = [(ts[a], ts[b], math.log(cl[b] / cl[a])) for a, b in zip(at, at[1:])]
+    out = []
     for s in sorted(((r.get("events") or {}).get("splits") or {}).values(), key=lambda s: -(s.get("date") or 0)):
         try:
             day, n = s["date"], float(s["numerator"]) / float(s["denominator"])
         except (KeyError, TypeError, ValueError, ZeroDivisionError):
             continue
-        if not n > 0 or 1 / 1.4 < n < 1.4:                       # 작은 주식배당은 하루 등락과 구별이 안 된다
+        if not n > 0 or 1 / 1.4 < n < 1.4:                   # 작은 주식배당은 하루 등락과 구별이 안 된다
             continue
-        want, best = math.log(n), None
-        at = [i for i, c in enumerate(cl) if c and c > 0]
-        for a, b in zip(at, at[1:]):
-            step = (ts[b] - ts[a]) / 86400
-            if ts[a] > day + 3 * 86400 or ts[b] < day - (step + 10) * 86400:
-                continue
-            off = abs(math.log(cl[b] / cl[a]) + want)            # 끊긴 폭이 분할 비율에서 얼마나 벗어났나
-            if off < min(abs(want) / 2, 0.2 if step < 6 else 0.35 if step < 15 else 9) and (best is None or off < best[0]):
-                best = (off, b)
-        if not best:
+        want, room = math.log(n), (0.75 if wide else 0.25) * abs(math.log(n))
+        hit = [(abs(x + want), a, b) for a, b, x in step
+               if abs(x + want) < room and a <= day + 3 * 86400 and b >= day - 14 * 86400 - (b - a) and b not in {c[3] for c in out}]
+        if not hit:
             continue
-        i = best[1]
-        for k in ("open", "high", "low", "close"):
-            v = q.get(k) or []
-            for j in range(min(i, len(v))):
-                if v[j]:
-                    v[j] /= n
-            if k != "close" and i < len(v) and v[i] and v[i] > 0:   # 끊긴 봉 안에 나누기 전 값이 섞여 온다(주봉의 그 주 고가)
-                x = math.log(v[i] / cl[i])
-                if abs(x - want) < abs(x):
-                    v[i] /= n
-        v = q.get("volume") or []
-        for j in range(min(i, len(v))):
-            if v[j]:
-                v[j] = int(v[j] * n)
-        done.append((datetime.fromtimestamp(day, timezone.utc).date().isoformat(), round(n, 4)))
-    return done
+        _, a, b = min(hit)
+        if not wide and any(abs(x - want) < room and abs(t - b) <= 20 * 86400 for _, t, x in step):    # 도로 튄 자리가 있다
+            continue
+        out.append((day, n, a, b))
+    return out
+
+
+def cut_prices(r, cuts):
+    """split_breaks 가 찾은 자리 앞의 시·고·저·종가를 비율로 나누고 거래량을 곱한다 — 봉 간격이 무엇이든. 끊긴 자리가 봉 안이면
+    (주봉·3개월봉) 종가는 뒤 값이고, 시가와 높은 쪽(병합이면 낮은 쪽) 끝이 앞 값이다."""
+    ts, q = r.get("timestamp") or [], _quote(r)
+    o, h, lo, c, v = (q.get(k) or [] for k in ("open", "high", "low", "close", "volume"))
+    for _, n, a, b in cuts:
+        for i, t in enumerate(ts):
+            if t > a:
+                break
+            whole = i + 1 < len(ts) and ts[i + 1] <= b       # 봉이 통째로 끊긴 자리 앞
+            for x in (o, h, lo, c) if whole else (o, h if n > 1 else lo):
+                if i < len(x) and x[i]:
+                    x[i] /= n
+            if whole and i < len(v) and v[i]:
+                v[i] = int(v[i] * n)
+            if not whole:                                    # 고가는 시가·종가보다 낮을 수 없다(저가는 거꾸로)
+                ends = [x[i] for x in (o, c) if i < len(x) and x[i]]
+                for x, f in ((h, max), (lo, min)):
+                    if i < len(x) and x[i]:
+                        x[i] = f([x[i]] + ends)
+
+
+def unsplit(r):
+    """**일봉** 전용 — 잘못 온 봉을 빼고, 야후가 주식분할을 알면서 안 나눠 준 옛 시세를 그 자리에서 나눈다(시마무라 8227: 3대1 인데 알림 그림이
+    「2년 -62.9%」). 부를 때 주소에 events=div%2Csplits. 돌려주는 것 = 고친 분할 [(날짜, 비율)]. 다시 불러도 또 나누지 않는다."""
+    drop_odd(r)
+    cuts = split_breaks(r)
+    cut_prices(r, cuts)
+    return [(datetime.fromtimestamp(day, timezone.utc).date().isoformat(), round(n, 4)) for day, n, _, _ in cuts]
