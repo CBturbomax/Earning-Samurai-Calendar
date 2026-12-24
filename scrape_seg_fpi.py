@@ -405,14 +405,15 @@ def collect():
             except ss.Blocked as e:
                 print(f"    {sym} {acc} 폴더 실패: {e}", file=sys.stderr, flush=True)
                 continue
-            done.add(acc)
             if not url:
+                done.add(acc)
                 continue                  # XBRL 표시는 있는데 인스턴스가 없다
             try:
                 blob = get(url, timeout=120)
             except ss.Blocked as e:
                 print(f"    {sym} {acc} 인스턴스 실패: {e}", file=sys.stderr, flush=True)
                 continue
+            done.add(acc)                 # 받은 뒤에 적는다(12/24) — 먼저 적으면 한 번 막힌 서류를 다시 안 받는다
             if not blob:
                 continue
             docs += 1

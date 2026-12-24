@@ -170,13 +170,13 @@ def main():
         cik = cik_of.get(sym) or cik_of.get(sym.replace(".", "-"))
         if not cik:
             continue
-        seen[sym] = last["end"]
         try:
             hit = pr.latest_earnings_8k(int(cik))
             raw = lu.ex99_html(int(cik), hit[0]) if hit else None
         except Exception as e:                             # noqa: BLE001
             print(f"  ! {sym} {e!r}"[:120])
-            continue
+            continue                                       # 못 받은 것은 '해 봤다'고 적지 않는다(12/24)
+        seen[sym] = last["end"]
         if not raw:
             continue
         pend = (date.fromisoformat(last["end"]) - timedelta(days=365)).isoformat()
