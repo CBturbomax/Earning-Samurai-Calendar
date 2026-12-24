@@ -32,6 +32,7 @@ import companies_hk
 import companies_kr
 import companies_eu
 import companies_us
+import fixcells
 import lite_page
 import rtget
 import segop
@@ -1209,7 +1210,6 @@ def load_fin():
     except Exception as e:                        # noqa: BLE001
         print(f"  !!!!! 홍콩 금융회사 본토 기준 실패: {e!r} !!!!!")
     try:                                          # 이미 실려 있던 틀린 칸을 공시 값으로(12/24, fixcells.py · data/fix_cells.json) — 자동 수집보다 이긴다
-        import fixcells
         recs = fixcells.load()
         since = {k: min((p["end"] for p in out[k]["points"] if p.get("end")), default="") for k in recs
                  if k.startswith("hk:") and k not in HK_SHORT and (out.get(k) or {}).get("points")}
@@ -3240,7 +3240,8 @@ def jp_hist_records():
         rows = v.get("q") or []
         if not rows:
             continue
-        per = jp_hist_quarters(rows, v.get("rows") or [])
+        big = set()
+        per = jp_hist_quarters(rows, v.get("rows") or [], big)
         if len(per) < JP_HIST_MIN_Q:
             continue
         fin = {q["end"]: q.get("rev")
@@ -3262,7 +3263,7 @@ def jp_hist_records():
             f = fin.get(when[k])
             for n in jp_hist_subtotals(per[k], f) if f and f > 0 else ():
                 del per[k][n]
-            if f and f > 0 and abs(sum(per[k].values()) - f) / f > JP_HIST_MAX_CELL:
+            if f and f > 0 and abs(sum(per[k].values()) - f) / f > (.015 if k in big else JP_HIST_MAX_CELL) or k in big and not (f and f > 0):
                 del per[k]
         if was:                          # 바꾼 해는 이력의 해 이름이 겹친다 — 같은 날짜가 둘이면 총매출에 가까운 쪽
             for k in sorted(per):
@@ -3445,7 +3446,7 @@ def _jp_bad_quarters(cum):
     return bad
 
 
-def jp_hist_quarters(rows, annual):
+def jp_hist_quarters(rows, annual, big=None):
     """누계 행 -> {(회계연도, 분기): {부문: 그 분기 매출}}."""
     ys = {}
     for fy, q, nm, e, rev, opi, dt, vb in rows:
@@ -3505,7 +3506,12 @@ def jp_hist_quarters(rows, annual):
                         tot = vv
                         break
             # 결산 분기가 9개월 누계보다 클 수는 없다. 넘으면 잘못 짝지은 것이다.
-            if tot is not None and d[3] < tot <= d[3] * 2:
+            # 다만 공사·부동산처럼 결산 분기에 몰리는 부문은 정말 넘는다 — 연간 이름이 똑같으면 받아 두고, 부르는 쪽이
+            # 그 분기의 합을 총매출과 1.5% 안으로 다시 본다(한 부문 때문에 결산 분기가 통째로 비던 곳 39곳 58분기, 12/24).
+            wide = big is not None and tot is not None and tot > d[3] * 2 and d[3] > 0 and any(x in ann_y for x in mine)
+            if wide:
+                big.add((fy, 4))
+            if wide or tot is not None and d[3] < tot <= d[3] * 2:
                 out.setdefault((fy, 4), {})[show] = tot - d[3]
                 need.setdefault(fy, set()).add(show)
 
@@ -3961,7 +3967,8 @@ def load_seg():
     # 20-F·6-K 의 인라인 XBRL 에서 그 자리를 메운다(scrape_seg_fpi.py).
     # **옛 분기 이력(XBRL 한 번에 · scrape_seg_hist_us.py)이 맨 앞**이다 — 회사의 모든 10-Q·10-K 를 읽은 것이라 벌크보다 길고
     # 정확하다(벌크는 테슬라가 2Q23 에서 끊기고 1분기 칸 두 부문이 뒤바뀌어 있었다). '긴 쪽이 뼈대' 규칙이 그대로 고른다.
-    for name in ("segments_sec.json", "segments_jp.json", "segments_fpi.json",
+    # segments_sec_keep.json — SEC 티커 목록에서 빠진(합병·상장폐지) 회사 38곳의 옛 기록. 벌크를 처음부터 다시 훑으면 CIK 를 못 찾아 사라진다(12/24).
+    for name in ("segments_sec_keep.json", "segments_sec.json", "segments_jp.json", "segments_fpi.json",
                  "segments.json"):                        # 뒤엣것이 이긴다(짧으면 빈 분기만 잇는다)
         p = HERE / "data" / name
         if not p.exists():
@@ -4748,13 +4755,65 @@ def _seg_tail(h, old):
     같은 부문이다(자금광업 2899 '제련제품'·'광산물' ↔ '제련 제품'·'광산 제품'). 이름이 맞는 줄만 옮겼더니 1H26 막대에 총매출의 17% 만 섰다(12/24)."""
     A, B = ({r[0]: r[1:] for r in g.get("pts") or []} for g in (h, old))
     out = {n: n for n in old.get("names") or [] if n in h["names"]}
+    flat = fixcells.flat                          # 띄어쓰기·가운뎃점만 다른 이름(NEC 'IT 서비스' ↔ 'IT서비스')
+    for n in old.get("names") or []:
+        w = next((w for w in h["names"] if n not in out and w not in out.values() and w not in (old.get("names") or []) and flat(w) == flat(n) != ""), None)
+        if w:
+            out[n] = w
     for j, n in enumerate(old.get("names") or []):
         for i, w in enumerate(h["names"] if n not in out else []):
             v = [(A[lab][i], B[lab][j]) for lab in A if lab in B and (A[lab][i] or B[lab][j])]
-            if w not in out.values() and len(v) >= 2 and all(x and y and abs(x / y - 1) <= 0.01 for x, y in v):
+            if w not in out.values() and len(v) >= 2 and _geo_name(w) == _geo_name(n) and all(x and y and abs(x / y - 1) <= 0.01 for x, y in v):
                 out[n] = w
                 break
     return out
+
+
+def _tail_join(h, old, last, rev, word, skip=(), strict=False):
+    """손값 그림 h 의 마지막 기간 뒤에 수집기 그림 old 의 새 기간을 잇는다(h 를 고친다) -> 못 이은 기간들.
+    예전에는 이름이 같은 줄만 옮겨서, 회사가 그 뒤에 나눔을 바꾸면 **막대가 반 토막** 났다 — HCA 67%(애틀랜틱 그룹 빠짐) · GE헬스케어 30%(AIS) ·
+    NEC 24%, 콴타·엔테그리스·JBT 는 한 줄만 남아 그림이 통째로 지워졌다(12/24, 30곳). 이제는 —
+      ① 짝 없는 줄을 더해야 합이 회사 매출과 맞으면 새 줄로 더하고 그 자리에 '기준 바뀜' 점선을 단다
+      ② 그래도 수집기 합의 90% 가 안 되면 그 기간은 잇지 않는다 — 반쪽 막대는 거짓말이다
+    사업부 그림에 지역 이름 줄은 더하지 않는다(수집기가 지역 축을 사업부 자리에 넣은 회사). strict(홍콩) — 절반 넘게 짝이 맞는 기간만 새 줄을 받는다
+    (광대홀딩스 1H26: 부문이 아니라 수익 종류로 나눈 줄 셋이 들어왔다)."""
+    pair, cut, new = _seg_tail(h, old), [], []
+    shr = sorted(sum(x or 0 for x in r[1:]) / rev[r[0]] for r in h["pts"][-8:] if rev.get(r[0]))
+    mid = shr[len(shr) // 2] if len(shr) >= 3 and .5 < shr[len(shr) // 2] < 1.5 else 1.0
+    rows = [r for r in old.get("pts") or [] if _lab_key(r[0]) > last and r[0] not in skip]
+    isgeo = lambda n: n not in ("기타", "법인") and _geo_name(n)                               # noqa: E731
+    area = 2 * sum(isgeo(n) for n in h["names"]) >= len(h["names"])
+    for r in rows:
+        lone = [(n, x) for n, x in zip(old["names"], r[1:]) if x and n not in pair]
+        if not lone or not rev.get(r[0]) or sum(1 for x in r[1:] if x) < 2 or word == "사업부" and not area and any(isgeo(n) for n, _x in lone):
+            continue
+        full, got = (sum(x or 0 for n, x in zip(old["names"], r[1:]) if every or n in pair) / rev[r[0]] / mid for every in (True, False))
+        if abs(full - 1) <= .05 and abs(full - 1) + .005 < abs(got - 1) and (got >= .5 or not strict):
+            for n, _x in lone:
+                w = n if n not in h["names"] else f"{n} (새 기준)"
+                pair[n] = w
+                new.append(w)
+                h["names"].append(w)
+                for q in h["pts"]:
+                    q.append(None)
+    big = lambda q: {n for j, n in enumerate(h["names"]) if (q[j + 1] or 0) > .05 * sum(x or 0 for x in q[1:])}      # noqa: E731
+    for r in rows:
+        row = [r[0]] + [None] * len(h["names"])
+        kin, add = (sum(x or 0 for n, x in zip(old["names"], r[1:]) if n in pair and (pair[n] in new) == late) for late in (False, True))
+        worse = add and rev.get(r[0]) and abs((kin + add) / rev[r[0]] / mid - 1) > abs(kin / rev[r[0]] / mid - 1) + .005      # 에코스타 2025년 「기타」 — 부문 간 거래를 빼기 전이라 더하면 넘친다
+        for n, x in zip(old["names"], r[1:]):
+            if n in pair and not (worse and pair[n] in new):
+                row[h["names"].index(pair[n]) + 1] = x
+        if sum(x or 0 for x in row[1:]) < .9 * (rev[r[0]] * mid if worse else sum(x or 0 for x in r[1:])):
+            cut.append(r[0])
+            continue
+        if any(x is not None for x in row[1:]):
+            labs, ago = [q[0] for q in h["pts"]] + [r[0]], h["pts"][-1]
+            if (big(row) - big(ago)) & set(new) and any(row[h["names"].index(n) + 1] is None for n in big(ago)) \
+                    and all(abs(labs.index(m[0]) - len(labs) + 1) > 1 for m in h.get("marks") or [] if m[0] in labs):        # 큰 줄이 없어지며 새 줄이 섰다
+                h["marks"] = (h.get("marks") or []) + [[r[0], f"{word} 기준 바뀜"]]
+            h["pts"].append(row)
+    return cut
 
 
 def _lab_key(lab):
@@ -4883,7 +4942,7 @@ def load_geo():
     """지역별 매출. 미국은 SEC 벌크·제출 서류의 지역 축(geo), 일본은 결산단신의 지역 표."""
     out = {}
     hist = sorted(p.name for p in (HERE / "data").glob("segments_hist_us_s*.json"))
-    for name in ("segments_sec.json", "segments_fpi.json") + tuple(hist):
+    for name in ("segments_sec_keep.json", "segments_sec.json", "segments_fpi.json") + tuple(hist):
         only_fill = name in hist                        # 옛 이력은 빈 분기만 잇는다(뼈대가 되면 최근 분기가 밀려난다)
         n = 0
         for k, v in (_read_stocks(name).get("stocks") or {}).items():
@@ -5240,7 +5299,10 @@ def load_geo_jp():
     out, more = {}, Counter()
     unit = re.compile(r"[（(](?:百万円|億円|千円)[）)]$")
     tidy = lambda by: {sp: {unit.sub("", n): x for n, x in row.items()} for sp, row in (by or {}).items()}      # noqa: E731
+    # 지역이 아닌 줄(12/24 이스즈 7202): 海外売上高 표의 합계 「Ⅰ 海外売上高」·「Ⅱ 連結売上高」·「Ⅲ …の割合」, 부문 사이 거래, 표로 잘못 읽힌 글월
+    junk = re.compile(r"連結売上(?:高|収益)|割合|内部売上|^(?:[ⅠⅡⅢ][.．、 ]?|[(（][1-3][)）])\s*海外売上|。|、.{8}")
     for k, v in raw.items():
+        v = {**v, **{a: {sp: r for sp, row in v[a].items() if (r := {n: x for n, x in row.items() if not junk.search(n)})} for a in ("geo", "g", "gl") if v.get(a)}}
         if not (v.get("geo") or v.get("g") or v.get("gl")):
             continue
         sg = SEG.get(k) or {}
@@ -5460,6 +5522,23 @@ def load_ord_jp():
                 continue
             cur[x] = v
         return cur
+    def first_ok(old, got, kind, cum, revs):
+        """공시를 다시 읽은 회사에서 첫 규칙의 값을 써도 되나 — **둘째 규칙이 못 읽은 칸을 메울 때만**. 마키노(6135)는 둘째 규칙이 상반기 공시와 잔고 줄을
+        못 읽어, 다시 읽자마자 맞는 값 여덟 분기와 수주잔고 줄이 통째로 사라졌다(12/24).
+          · 둘째 규칙과 겹치는 칸이 셋 넘고 열에 아홉이 0.1% 안에서 같다 — 같은 칸을 읽은 것이다
+          · 잔고는 겹치는 칸이 없어도 「앞 잔고 + 수주 − 매출 = 새 잔고」 가 네 번 넘게, 열에 여덟 맞으면 쓴다(매출의 3% 안)"""
+        pair = [(got[near(got, x)], y) for x, y in old.items() if near(got, x)]
+        if len(pair) >= 3:
+            return sum(abs(p - q) <= 0.001 * max(p, q) for p, q in pair) >= 0.9 * len(pair)
+        if kind != "ob" or pair or not cum.get("oh"):
+            return False
+        q = {e: r["v"] for e, r in _decum(_jp_spans(cum["oh"]), strict=True, quarterly=True).items() if r.get("v")}
+        ends, hit = sorted(old), []
+        for a, e in zip(ends, ends[1:]):
+            r, o = (next((d[x] for x in d if abs((iso(x) - iso(e)).days) <= 7), None) for d in (revs, q))
+            if r and o and 80 <= (iso(e) - iso(a)).days <= 100:
+                hit.append(abs(old[a] + o - r - old[e]) <= 0.03 * r)
+        return len(hit) >= 4 and sum(hit) >= 0.8 * len(hit)
     for k in sorted(set(raw) | set(hist) | set(mcp) | set(once)):
         v, h = raw.get(k) or {}, (hist.get(k) or {}).get("t") or {}
         t = {f: {**(h.get(f) or {}), **((v.get("t") or {}).get(f) or {})} for f in ("oh", "ob", "ohl", "obl", "ohs", "obs", "ohsl", "obsl")}
@@ -5478,12 +5557,15 @@ def load_ord_jp():
             n_src["둘째 규칙"] += len(got)
             old = {x: y for x, y in (v.get(kind) or {}).items() if y}
             old.update(confirmed(v.get(kind + "p"), old))
-            cut = "*" if k in again else no.get(kind)
+            cut = no.get(kind)
             old = {} if cut == "*" else {x: y for x, y in old.items() if x not in (cut or [])}
+            if k in again and old:                       # 이듬해 공시가 기준을 바꿔 다시 적은 해는 뺀다(스미토모중기계 6302 — 새 기준 9개월에서 옛 상반기를 빼면 4,057억)
+                redo = clash(got, t[kind + "l"])
+                old = {x: y for x, y in old.items() if x.split("/")[0] not in redo} if first_ok(old, got, kind, cum, revs) else {}
             if kind in (only.get(k) or []):              # 첫 규칙이 회사 전체라고 읽었지만 원문은 「（単体）」 인 표(도켄코퍼레이션)
                 t[kind + "s"], old = {**old, **t[kind + "s"]}, {}
             pair = [(got[near(got, x)], y) for x, y in old.items() if near(got, x)]
-            if old and got and (len(pair) < 3 or sum(abs(p - q) <= 0.01 * max(p, q) for p, q in pair) < 0.8 * len(pair)):
+            if old and got and k not in again and (len(pair) < 3 or sum(abs(p - q) <= 0.01 * max(p, q) for p, q in pair) < 0.8 * len(pair)):
                 log["첫 규칙 버림"].append(f"{k} {kind} 겹침 {len(pair)}")
                 old = {}
             for src, d in (("첫 규칙", old), ("따로 읽은 것", {x: r[kind] for x, r in ((mcp.get(k) or {}).get("cum") or {}).items() if r.get(kind)} if kind == "oh"
@@ -5825,7 +5907,7 @@ def load_ai_fill():
     # **옛 분기 이력(XBRL·JPX 보관소 — 이미 받아 둔 공짜 자료)도 같은 길로 빈칸에 넣는다(11/10).** load_seg 의 splice·prepend_old 는
     # 이름이 다르면(개편 전 기준) 뼈대 **안쪽** 빈칸을 못 채웠다 — AMD 2Q21 은 XBRL 이력에 있는데 화면이 비어, AI 가 같은 공시를
     # 글로 다시 읽고 있었다(회원님: "그냥 물어보면 토큰도 안 쓰고 바로 나오는데 그 원리대로 하라"). 검산(fits)·빈칸만 채우기는 AI 값과 같다.
-    nh = 0
+    nh = nhg = 0
     for name in sorted(p.name for p in (HERE / "data").glob("segments_hist_*_s*.json")):
         hj = _read_stocks(name)
         recs = list((hj.get("stocks") or {}).items()) + [(k0, v) for k0, lst in (hj.get("more") or {}).items() for v in lst]
@@ -5833,16 +5915,21 @@ def load_ai_fill():
             k = k0 if ":" in k0 else "us:" + k0
             rows = {str(r[0]): {n: x for n, x in zip(v.get("names") or [], r[1:]) if x}
                     for r in v.get("pts") or [] if re.match(r"\d{4}-\d\d-\d\d$", str(r[0]))}
-            rec = _as_rec(fits(k, {e: row for e, row in rows.items() if len(row) >= 1}, "seg"), "사업부")
+            # **지역 이력은 지역 그림의 빈칸에만**(12/24): 축을 안 보고 넣어, 사업부가 따로 있는 회사(DNOW)의 그림에 '미국·캐나다·해외' 줄이 섞이거나
+            # 분기가 더 많다는 까닭으로 사업부 그림을 통째로 밀어냈다.
+            geo = _is_geo(v) and bool(SEG.get(k)) and not _is_geo(SEG[k])
+            rec = _as_rec(fits(k, {e: row for e, row in rows.items() if len(row) >= 1}, "geo" if geo else "seg"), "지역" if geo else "사업부")
             if not rec:
                 continue
-            rec.pop("axis", None)
-            got, n = _ai_fill_one(SEG.get(k), rec)
+            if not geo:
+                rec.pop("axis", None)
+            box = GEO if geo else SEG
+            got, n = _ai_fill_one(box.get(k), rec)
             if n:
-                SEG[k] = got
-                nh += n
-    if nh:
-        print(f"  옛 분기 이력으로 화면 빈칸을 채움: 사업부 {nh:,}칸")
+                box[k] = got
+                nh, nhg = nh + n * (not geo), nhg + n * geo
+    if nh or nhg:
+        print(f"  옛 분기 이력으로 화면 빈칸을 채움: 사업부 {nh:,}칸 · 지역 {nhg:,}칸")
 
 
 # ── 부문 이름 한글 표기 ──────────────────────────────────────────
@@ -6519,6 +6606,7 @@ def seg_repair():
     for k0, v in AI_SEG_REC.items():
         hist.setdefault(k0, []).append(v)
     fixed = cos = 0
+    odd_rows = []
     for k, f in FIN.items():
         base = SEG.get(k)
         if not base or f.get("freq") not in ("Q", "H"):
@@ -6604,7 +6692,11 @@ def seg_repair():
             # 따로 온 stockanalysis 값과 3% 안에서 같으면 맞는 총매출이다 — 건드리지 않는다(제리스 4Q21: 회사 인수로 11 → 21.4백만 달러가 됐는데
             # 사들인 약이 빠진 옛 사업부 줄에 맞춰 11.1 로 되돌려 놓았다, 12/24).
             same = any(abs((date.fromisoformat(p["end"]) - _d).days) <= 10 and abs(rev / p["rev"] - 1) <= 0.03 for p in sa_pts)
-            if us_q and po is not None and not po.get("q") and med3 and prev_names and not same and (rev <= 0 or rev / med3 < 0.6 or rev / med3 > 1.7):
+            # **총매출이 0 이하일 때만 고친다**(12/24). 이 규칙은 '연간 − 9개월'이 항목을 섞어 터무니없던 때 만든 것이다. 재무 수집기가 누계끼리 빼게 고친 뒤로는
+            # 맞는 총매출을 부문 합 ÷ 평소 비율로 덮고 있었다 — 54분기 가운데 맞게 고친 것이 셋뿐(보그워너 4Q20 3,926 → 3,281 은 델파이를 사들인 분기,
+            # 앳모스 4분기 445 → 545 는 내부거래 몫이 철마다 다르다, 앱셀레라 4Q20 208 → 9.6 은 항체 로열티, 브리스토 2Q19 333 → 56 은 합병). 셋(윈덤 둘·애드밴스드 헬스)은
+            # fix_cells.json 과 '0 이하' 조건이 맡는다.
+            if us_q and po is not None and not po.get("q") and med3 and prev_names and not same and rev <= 0:
                 pk = {seg_key(n) for n in prev_names}
                 fixrow = None
                 for c in cand_rows(_d, cur_d):
@@ -6643,6 +6735,17 @@ def seg_repair():
                     key_ = (len({seg_key(n) for n in o} & {seg_key(n) for n in prev_names}), len(o))
                     if best is None or key_ > best[0]:
                         best = (key_, o)
+            # **가운데 끼인 한 분기만 딴 축이면 앉히지 않는다**(12/24) — 같은 서류의 제품 축 '연간 − 9개월'은 합이 늘 맞아서
+            # IBM 4Q19 · 이튼 3Q25 · 일루미나 4Q18 의 사업부 칸에 제품 줄이 앉았다. 앞뒤 분기끼리는 이름이 절반 넘게 같은데 이 줄만 다를 때다.
+            # 앞뒤끼리도 다르거나(기준이 바뀐 자리) 마지막 분기면 그대로 둔다 — 다 막아 보니 회사가 나눔을 바꾼 뒤의 멀쩡한 분기 850개가 비었다.
+            if best and prev_names and k.startswith("us:"):
+                nx_ = next((r for r in bpts if r[0] > e and (date.fromisoformat(r[0]) - _d).days > 20 and sum(1 for v in r[1:] if v) >= 2), None)
+                ks_, pk_ = ({seg_key(seg_ko(n)) for n in ns} for ns in (best[1], prev_names))      # 영문 이름만 다른 같은 부문(나이키 'NIKE Brand Total')이 있어 옮긴 이름으로 본다
+                nk_ = {seg_key(seg_ko(names[i])) for i, v in enumerate(nx_[1:]) if v} if nx_ else set()
+                beside = lambda a, b: 2 * len(a & b) >= min(len(a), len(b))                       # noqa: E731
+                if nk_ and beside(pk_, nk_) and not beside(ks_, pk_) and not beside(ks_, nk_):
+                    odd_rows.append(f"{k} {e}")
+                    best = None
             if not best:
                 if cur_d:
                     prev_names = prev_names or set(cur_d)
@@ -6678,6 +6781,8 @@ def seg_repair():
         print(f"  사업부 칸 바로잡기(합이 총매출과 맞는 조합으로): {fixed:,}칸 · {cos:,}곳 · 틀린 결산 분기 총매출을 고친 칸 {REVFIX[0]:,}")
         if len(REVFIX) > 1:
             print("    총매출 고친 예: " + " / ".join(REVFIX[1:]))
+    if odd_rows:
+        print(f"    합은 맞지만 앞뒤 분기와 이름이 딴판이라 안 앉힌 줄 {len(odd_rows):,} — " + " · ".join(odd_rows[:14]))
 
 
 load_ai_fill()                 # 부문 이름 옮기기(seg_ko)가 정의된 뒤에 — 같은 지역의 두 표기(TW·Taiwan)를 한 줄로
@@ -9784,7 +9889,11 @@ def segop_out(seg, geo, on_screen):
         return out
     raws = [segop.hand(seg_hand_raw()), segop.auto("segop_us"), segop.auto("segop_jp", FIN)]
     nets, gps = ({k: {p["end"]: p[n] for p in v.get("points") or [] if p.get("end") and p.get(n) is not None} for k, v in FIN.items()} for n in ("ni", "gp"))
-    return segop.build(raws, FIN_PK, seg, labels, seg_ko, on_screen, dual.items(), _dual_same, FIN_DROP, geo, JP_OPI, nets, gps)
+    got = segop.build(raws, FIN_PK, seg, labels, seg_ko, on_screen, dual.items(), _dual_same, FIN_DROP, geo, JP_OPI, nets, gps)
+    segop.fix(fixcells.load(), got, seg, geo)
+    segop.align(got, seg)
+    segop.lend(got, seg, geo, FIN_PK)
+    return got
 
 
 def ann_siblings(ann, packed):
@@ -10257,7 +10366,7 @@ def build():
     # 수집기가 빵꾸 낸 회사를 공시 원문으로 통째로 채운 것(data/seg_hand/<시장_코드>.json · 스시 체인, 회원님 12/9).
     # 손 값이 이기고, 손 값 마지막 분기보다 **뒤** 분기는 수집기 값을 같은 이름 칸에 이어 붙인다(새 분기는 저절로 들어오게).
     SEG_HAND_KEYS = set()
-    SEG_TAIL_CUT = []
+    SEG_TAIL_CUT, SEG_TAIL_NEW = [], []
     SEG_HAND_AX = {}     # 열쇠 -> 손값 파일에 든 축({"seg", "geo"}) — 같은 그림 두 벌일 때 손으로 옮긴 쪽을 남긴다
     for k_, v_ in eu_seg_hand("seg_hand", "").items():
         SEG_HAND_AX[k_] = {a_ for a_ in ("seg", "geo") if v_.get(a_)}
@@ -10268,26 +10377,18 @@ def build():
             if not h_:
                 continue
             old_ = (seg if ax_ == "seg" else {}).get(k_) or (KR_SEG.get(k_) or {}).get(ax_) or {}
-            last_ = _lab_key(h_["pts"][-1][0])
-            tail_ = _seg_tail(h_, old_) if k_[:3] == "hk:" else {}
-            for r_ in old_.get("pts") or []:
-                if r_[0] in FIN_DROP.get(k_, ()):
-                    continue
-                if _lab_key(r_[0]) > last_:
-                    row_ = [r_[0]] + [None] * len(h_["names"])
-                    for j_, nm_ in enumerate(old_.get("names") or []):
-                        nm_ = tail_.get(nm_, nm_)
-                        if nm_ in h_["names"]:
-                            row_[h_["names"].index(nm_) + 1] = r_[j_ + 1]
-                    if k_[:3] == "hk:" and sum(x_ or 0 for x_ in row_[1:]) < 0.9 * sum(x_ or 0 for x_ in r_[1:]):
-                        SEG_TAIL_CUT.append(f"{k_} {r_[0]}")     # 이름이 안 맞는 부문이 10% 넘게 빠지면 막대가 거짓말을 한다 — 그 칸은 잇지 않는다
-                        continue
-                    if any(x_ is not None for x_ in row_[1:]):
-                        h_["pts"].append(row_)
+            n0_ = len(h_["names"])
+            cut_ = _tail_join(h_, old_, _lab_key(h_["pts"][-1][0]), {p_[0]: p_[1] for p_ in (FIN_PK.get(k_) or {}).get("points") or [] if p_[1] and p_[1] > 0},
+                              "사업부" if ax_ == "seg" else "지역", FIN_DROP.get(k_, ()), k_[:3] == "hk:")
+            SEG_TAIL_CUT += [f"{k_} {lab_}" for lab_ in cut_]
+            if len(h_["names"]) > n0_:
+                SEG_TAIL_NEW.append(f"{k_} {'·'.join(h_['names'][n0_:])}")
         KR_SEG[k_] = v_
     REGION_WAS = {}      # 손값 사업부가 들어오며 자리를 내준 지역 그림(수집기가 지역을 사업부 자리에 넣어 둔 회사) — 지역 그림이 없으면 거기로 보낸다
     if SEG_TAIL_CUT:
-        print(f"  홍콩 손 값 사업부 뒤에 안 이은 수집기 칸(이름이 안 맞음): {len(SEG_TAIL_CUT)}칸 {' '.join(SEG_TAIL_CUT[:12])}")
+        print(f"  손 값 사업부 뒤에 안 이은 수집기 칸(이름이 안 맞아 반 토막이 남): {len(SEG_TAIL_CUT)}칸 {' · '.join(SEG_TAIL_CUT[:12])}")
+    if SEG_TAIL_NEW:
+        print(f"  손 값 사업부 뒤에 새 나눔을 줄째 이음: {len(SEG_TAIL_NEW)}곳 {' | '.join(SEG_TAIL_NEW[:16])}")
     for k_, v_ in KR_SEG.items():
         if k_ in on_screen and (v_.get("seg") or {}).get("pts"):
             if k_ in SEG_HAND_KEYS and _is_region(seg.get(k_)) and not _is_region(v_["seg"]):
@@ -10336,6 +10437,7 @@ def build():
     print(f"  한 분기에 같은 부문이 두 번(이름 두 개)·소계가 섞인 칸을 걷어냄: {SEG_ROWDUP[0]:,}칸")
     print(f"  총매출이 틀려(부문 합의 2.5배 넘게 작고 널뜀) 총매출 대조를 건너뛴 회사: {SEG_BADREV[0]:,}곳")
     geo_out, ord_out = {}, {}
+    GEO_TAIL = [[], []]
     for s_, rec in GEO.items():
         if s_ in on_screen:
             got = pack_seg(rec, FIN.get(s_))
@@ -10349,18 +10451,14 @@ def build():
                 ord_out[s_] = got
     for k_, v_ in KR_SEG.items():
         if k_ in on_screen and (v_.get("geo") or {}).get("pts"):
-            pts_ = [list(r_) for r_ in v_["geo"]["pts"]]
             auto_ = geo_out.get(k_) if k_ in SEG_HAND_AX else None
-            if auto_:   # 손 지역값 뒤 분기는 수집기 지역값을 같은 이름 칸에 이어 붙인다(3D매트릭스 12/10)
-                last_ = _lab_key(pts_[-1][0])
-                for r_ in auto_.get("pts") or []:
-                    if _lab_key(r_[0]) > last_:
-                        row_ = [r_[0]] + [None] * len(v_["geo"]["names"])
-                        for j_, nm_ in enumerate(auto_.get("names") or []):
-                            if nm_ in v_["geo"]["names"]:
-                                row_[v_["geo"]["names"].index(nm_) + 1] = r_[j_ + 1]
-                        if any(x_ is not None for x_ in row_[1:]):
-                            pts_.append(row_)
+            if auto_:   # 손 지역값 뒤 분기는 수집기 지역값을 이어 붙인다(3D매트릭스 12/10)
+                n0_ = len(v_["geo"]["names"])
+                cut_ = _tail_join(v_["geo"], auto_, _lab_key(v_["geo"]["pts"][-1][0]), {p_[0]: p_[1] for p_ in (FIN_PK.get(k_) or {}).get("points") or [] if p_[1] and p_[1] > 0}, "지역", (), k_[:3] == "hk:")
+                GEO_TAIL[0] += [f"{k_} {lab_}" for lab_ in cut_]
+                if len(v_["geo"]["names"]) > n0_:
+                    GEO_TAIL[1].append(f"{k_} {'·'.join(v_['geo']['names'][n0_:])}")
+            pts_ = [list(r_) for r_ in v_["geo"]["pts"]]
             side_ = _half_side(auto_, v_["geo"], k_ + "/geo") if auto_ and not v_.get("geo2") else None
             if side_:
                 v_["geo2"] = dict(side_, ax="반기 지역", marks=[m_ for m_ in side_["marks"] if m_[1]])
@@ -10368,6 +10466,7 @@ def build():
             for f_ in ("ci", "marks"):   # 색 번호 · 공시 기준 바뀐 자리 점선(실리콘투 12/14)
                 if v_["geo"].get(f_):
                     geo_out[k_][f_] = v_["geo"][f_]
+    print(f"  손 값 지역 뒤에 새 나눔을 줄째 이음: {len(GEO_TAIL[1])}곳 {' | '.join(GEO_TAIL[1][:16])} · 반 토막이 나 안 이은 칸 {len(GEO_TAIL[0])} {' · '.join(GEO_TAIL[0][:12])}")
     if HALF_KEPT:
         print(f"  손값 분기 그림 아래에 남긴 반기 그림(더 자세한 나눔): {len(HALF_KEPT)}곳 {HALF_KEPT[:12]}")
     moved_ = [k_ for k_, g_ in REGION_WAS.items() if k_ not in geo_out and not _weak_pic(g_, k_)]
@@ -10750,17 +10849,21 @@ def build():
     _gp_late()   # 동시 상장 짝에서 옮겨 온 분기(트립닷컴 2020·미니소 2021)에도 붙인다 — 빈칸에만 넣으니 두 번 불러도 같다(12/24)
     _gp_cells()  # 이미 있던 틀린 GPM(엑셀에너지·메르카도리브레·ITW …)을 공시 값으로
     try:                                          # 사업부·지역·수주 그림의 틀린 칸 — 사업부별 이익(segop_out)이 고친 매출을 보게 그 앞에서
-        import fixcells
         n1, n2 = fixcells.late(fixcells.load(), FIN_PK, seg, geo_out, ord_out)
         print(f"  틀린 그림을 공시 값으로: {n2:,}그림 · 화면 실적에서 다시 바로잡은 칸 {n1:,}")
-        dup_ = []                                 # 같은 부문이 두 이름으로 나란히 실려 막대가 두 배가 된 것(다이이치건설공업 「건설」·「건설 사업」)
+        dup_, same_ = [], []                      # 같은 부문이 두 이름으로 나란히 실려 막대가 두 배가 된 것(다이이치건설공업 「건설」·「건설 사업」)
         for g_ in (seg, geo_out):
             for k_ in list(g_):
                 got_ = fixcells.dup_cols(g_[k_], {q_[0]: q_[1] for q_ in (FIN_PK.get(k_) or {}).get("points") or []})
                 if got_:
                     g_[k_] = got_[0]
                     dup_.append(f"{k_} {got_[1][0]}")
+                got_ = fixcells.same_names(g_[k_])
+                if got_:
+                    g_[k_] = got_[0]
+                    same_.append(f"{k_} {got_[1][0]}")
         print(f"  같은 값이 두 이름으로 나란히 실린 그림을 고침: {len(dup_):,}곳 {' · '.join(dup_[:12])}")
+        print(f"  이름이 띄어쓰기만 다른 같은 줄을 하나로: {len(same_):,}곳 {' · '.join(same_[:12])}")
     except Exception as e:                        # noqa: BLE001
         print(f"  !!!!! 틀린 그림 고치기 실패: {e!r} !!!!!")
     try:
@@ -15178,7 +15281,8 @@ function segLines(names, pts, vis, opt) {
   // **분기 줄은 위 실적 그림과 딱 맞춘다**(회원님 12/11): 그림 칸을 좁혔더니 3Q26 이 위 그림과 어긋났다. 그래서 그림 칸(W·L·R)은
   // finChart 와 똑같이 두고, 이름표 자리(EX)만 오른쪽에 덧붙인다. SVG 를 그만큼 넓게 그려 배율을 위 그림과 같게(CSS --k).
   // 이름표가 그 자리를 넘으면 글씨를 조금 줄이고, 그래도 길면 두 줄로(아래 fit).
-  const W = opt.W || Math.max(820, n * 28), L = opt.L || (opt.endLab ? 62 : 58), R = opt.endLab ? 56 : 52, MK = opt.net ? netMarks(opt.marks, pts, { L, R, W, AX, K: opt.K || 1 }) : null, T = opt.pct ? 36 : MK ? MK.T : (opt.marks && opt.marks.length > 1 ? 64 : 46), H = (opt.H || 420) + (MK ? Math.max(0, MK.T - 64) : 0);   // 점선 이름이 둘 넘으면 두 줄 자리   // opt.W: 실적 비교의 작은 그림(폭 고정)
+  const W = opt.W || Math.max(820, n * 28), L = opt.L || (opt.endLab ? 62 : 58), R = opt.endLab ? 56 : 52, MS = opt.net || opt.pct ? null : markSpots(opt.marks, pts, { L, R, W, AX }),
+    MK = opt.net || (MS && MS.clash) ? netMarks(opt.marks, pts, { L, R, W, AX, K: opt.K || 1 }) : null, T = opt.pct ? 36 : MK ? MK.T : (opt.marks && opt.marks.length > 1 ? 64 : 46), H = (opt.H || 420) + (MK ? Math.max(0, MK.T - 64) : 0);   // 점선 이름이 둘 넘으면 두 줄 자리   // opt.W: 실적 비교의 작은 그림(폭 고정)
   // 이름표 자리 — 상세창 칸(950px)이 그림(900px)보다 50px 넓은 만큼만. 더 넓히면 칸에 막혀 배율이 어긋난다(플래닛랩스 8px).
   const EX = opt.endLab ? Math.floor(W * 0.055) : 0;
   const step = (W - L - R) / n, rot = step < 40 * (opt.K || 1), B = rot ? 58 : 44, BASE = H - B;   // opt.K: 폰에서 글씨가 커지는 배율(이익 그림만 넘긴다) — 반기 이름도 겹치면 세운다
@@ -15408,24 +15512,14 @@ function segLines(names, pts, vis, opt) {
   }
   // 기준 바뀐 자리(opt.marks: [[분기, 이름]]) — 그 분기 왼쪽 칸막이에 점선, 위에 사건 이름(회원님 12/14 — 날짜 + 사건 이름)
   // 이름은 점선 오른쪽에 — 다음 점선·그림 끝에 걸리면 왼쪽에, 그래도 겹치면 한 줄 위에(우시앱텍 4Q24·1Q25 이 붙어 있다, 12/17).
-  const mxs = (opt.marks || []).map(([lab]) => pts.findIndex(r => r[0] === lab)).filter(i => i > 0).map(i => cx(i) - step / 2);
-  const mbox = [];
-  (opt.marks || []).forEach(([lab, nm]) => {
+  (opt.marks || []).forEach(([lab]) => {
     const i = pts.findIndex(r => r[0] === lab);
     if (i <= 0) return;
-    const xn = cx(i) - step / 2, x = xn.toFixed(1);
+    const x = (cx(i) - step / 2).toFixed(1);
     body += '<line x1="' + x + '" y1="' + (T - 18) + '" x2="' + x + '" y2="' + BASE + '" style="stroke:rgba(255,255,255,.55);stroke-width:1.5;stroke-dasharray:5 4;pointer-events:none"/>';
-    if (opt.pct || !nm || MK) return;
-    const tw = [...nm].reduce((a, ch) => a + (ch.charCodeAt(0) > 0x2e80 ? AX : AX * 0.6), 0);
-    const tries = [];
-    [T - 22, T - 40].forEach(yy => { if (yy > AX) tries.push([xn + 6, yy, 'start'], [xn - 6 - tw, yy, 'end']); });
-    const ok = ([a, yy]) => a >= 4 && a + tw <= W - R && !mxs.some(m => m > a - 2 && m < a + tw + 2) &&
-      !mbox.some(b => b[1] === yy && a < b[0] + b[2] + 10 && b[0] < a + tw + 10);
-    const t = tries.find(ok) || tries[0];
-    mbox.push([t[0], t[1], tw]);
-    body += '<text x="' + (t[2] === 'end' ? xn - 6 : xn + 6).toFixed(1) + '" y="' + t[1] + '" text-anchor="' + t[2] +
-      '" style="font-size:' + AX + 'px;font-weight:700;fill:#cfd8e3;paint-order:stroke;stroke:#0b0f14;stroke-width:4px">' + esc(nm) + '</text>';
   });
+  if (MS && !MK) body += MS.spots.map(([x, dy, an, nm]) => '<text x="' + x.toFixed(1) + '" y="' + (T - dy) + '" text-anchor="' + an +
+    '" style="font-size:' + AX + 'px;font-weight:700;fill:#cfd8e3;paint-order:stroke;stroke:#0b0f14;stroke-width:4px">' + esc(nm) + '</text>').join('');
   if (MK) body += MK.body;
   let ticks = opt.pct ? M.ticks : opt.net ? NT.ticks : (lo < 0 ? [lo, 0, hi] : [0, hi / 2, hi]);
   if (opt.log && !opt.pct) {                               // 1·2·5 눈금 — 너무 많으면 10배 눈금만
@@ -15621,6 +15715,24 @@ function sopRender(id) {
 /* 이익 누적 막대 — 매출 누적 막대(segLines 의 stack)와 다른 점: 막대를 칸 가득(틈 없이, 검은 테두리로만 가름) · 조각 숫자는 가로로만, 중간 굵기 ·
    합계는 적자까지 더한 값을 0 위 더미 위에(전부 적자인 칸은 아래에). 안 들어가는 숫자는 숨겨 두고 그 분기를 짚으면 보인다(.vh). */
 // 점선 이름 — 부문 이익은 회사가 기준을 자주 바꿔 이름이 많고 길다(손값 306곳 가운데 40곳이 셋 이상). 겹치지 않게, 두 줄로 모자라면 줄을 더 둔다
+// 매출 선 그림은 먼저 오른쪽·왼쪽·한 줄 위 순으로 자리를 찾고(markSpots), 하나라도 자리가 없으면(clash) 이쪽 배치로 바꾼다 —
+// 알리바바처럼 한두 분기마다 기준이 바뀐 그림에서 이름끼리 겹쳐 아무것도 안 읽혔다(12/24)
+function markSpots(marks, pts, { L, R, W, AX }) {
+  const step = (W - L - R) / pts.length, A = (marks || []).map(([lab, nm]) => [L + step * pts.findIndex(r => r[0] === lab), nm]).filter(m => m[0] > L), box = [], spots = [];
+  const two = (marks || []).length > 1;                       // 점선 이름이 둘 넘으면 두 줄 자리(T 64)
+  let clash = false;
+  A.forEach(([xn, nm]) => {
+    if (!nm) return;
+    const tw = [...nm].reduce((a, ch) => a + (ch.charCodeAt(0) > 0x2e80 ? AX : AX * 0.6), 0);
+    const tries = (two ? [22, 40] : [22]).flatMap(dy => [[xn + 6, dy, 'start'], [xn - 6 - tw, dy, 'end']]);
+    const t = tries.find(([a, dy]) => a >= 4 && a + tw <= W - R && !A.some(m => m[0] > a - 2 && m[0] < a + tw + 2) &&
+      !box.some(b => b[1] === dy && a < b[0] + b[2] + 10 && b[0] < a + tw + 10));
+    if (!t) { clash = true; return; }
+    box.push([t[0], t[1], tw]);
+    spots.push([t[2] === 'end' ? xn - 6 : xn + 6, t[1], t[2], nm]);
+  });
+  return { spots, clash };
+}
 function netMarks(marks, pts, g) {
   const { L, R, W, AX, K } = g, step = (W - L - R) / pts.length, P = 18 * K, end = W - R;
   const A = (marks || []).map(([lab, nm]) => ({ i: pts.findIndex(r => r[0] === lab), nm })).filter(m => m.i > 0 && m.nm).sort((p, q) => p.i - q.i);

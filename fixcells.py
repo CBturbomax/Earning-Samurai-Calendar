@@ -7,8 +7,9 @@
 
 파일 꼴 {"stocks": {"us:BC": {
    "fin": {"2018-03-31": {"lab": "1Q18", "rev": 원 단위, "opi": …, "gp": …}},      # 적은 것만 바꾼다. null 이면 비운다. {"drop": true} 면 그 분기를 뺀다
-   "seg"|"geo"|"ord": {"rename": {옛 이름: 새 이름}, "relabel": {옛 분기: 새 분기}, "drop": [분기], "cells": {분기: {이름: 값|null}},
+   "seg"|"geo"|"ord": {"rename": {옛 이름: 새 이름 — 같은 이름의 둘째 줄은 '이름#2'}, "relabel": {옛 분기: 새 분기}, "drop": [분기], "cells": {분기: {이름: 값|null}},
                        "marks": [[분기, 글]], "replace": {"names": […], "pts": [[분기, 값…]], "marks": […]},
+                       "ax": 축 이름|null, "cov": …|null,
                        "was": {분기: {이름: 값}}},      # 뺄 분기가 고친 날의 최근 실적보다 뒤(앞날 이름을 단 옛 값)면 이 값 그대로일 때만 뺀다
    "marks": [["1Q24", "순액 기준으로 바뀜"]],            # 매출·영업이익 그림의 점선(회사가 기준을 바꾼 자리)
    "def": true,                                        # 매출 정의를 통째로 바꾼 회사 — 고친 분기 뒤에 자동 수집이 옛 정의로 이으면 그 자리에 점선
@@ -197,8 +198,13 @@ def _name(i, k):
     return f"{i % 4 + 1}Q{i // 4:02d}" if k == "Q" else f"{i % 2 + 1}H{i // 2:02d}"
 
 
-def axis(g, fx):
-    """그림 하나(names·pts·marks)에 고침을 얹은 새 그림을 돌려준다. g 가 없고 replace 도 없으면 None."""
+def flat(name):
+    """띄어쓰기·가운뎃점·'및'·끝의 '사업(부)'·'부문' 만 다른 이름을 한 가지로 — 'IT 서비스' = 'IT서비스', '제련 제품' = '제련제품 사업'."""
+    return re.sub(r"[ ·,&/()\-]|및|사업부?$|부문$", "", name)
+
+
+def axis(g, fx, rev=None):
+    """그림 하나(names·pts·marks)에 고침을 얹은 새 그림을 돌려준다. g 가 없고 replace 도 없으면 None. rev 는 {기간: 회사 매출}(사업부·지역일 때만)."""
     rep = fx.get("replace")
     if rep:
         # 통째로 다시 적은 그림 — **적은 마지막 분기보다 뒤에 새로 붙은 분기는 이름이 맞는 칸만 이어 붙인다.** 안 그러면 다음 실적부터 그림이 멈춘다.
@@ -207,9 +213,12 @@ def axis(g, fx):
         newer = [r for r in (g or {}).get("pts") or [] if lab_key(r[0]) > last]
         names = list(rep["names"])
         pts = [list(r) for r in rep["pts"]]
+        same, tot = {flat(n): n for n in reversed(names)}, lambda vs: sum(x for x in vs if x is not None)
+        # 적은 그림의 평소 '합 ÷ 매출'. 새 분기가 그 90% 에 못 미치면 수집기가 몇 줄을 못 읽은 것이다(토카로 0.68~0.74) — 반 토막 막대를 붙이느니 비운다
+        part = sorted(tot(r[1:]) / rev[r[0]] for r in sorted(pts, key=lambda r: lab_key(r[0]))[-8:] if (rev or {}).get(r[0], 0) > 0)
         for r in newer:
-            v = {n: x for n, x in zip(onm, r[1:]) if x is not None}
-            if v and set(v) <= set(names):
+            v = {n if n in names else same.get(flat(n), n): x for n, x in zip(onm, r[1:]) if x is not None}
+            if v and set(v) <= set(names) and not (part and (rev.get(r[0]) or 0) > 0 and tot(v.values()) / rev[r[0]] < .9 * part[len(part) // 2]):
                 pts.append([r[0]] + [v.get(n) for n in names])
         g = dict(g or {}, names=names, pts=pts)
         g.pop("marks", None)
@@ -218,6 +227,12 @@ def axis(g, fx):
     if not g:
         return None
     g = dict(g, names=list(g["names"]), pts=[list(r) for r in g["pts"]])
+    twin = {}                                                      # 번역하다 이름이 같아진 두 줄(원래는 다른 줄이다) — 둘째부터 '이름#2' 로 가리킨다. 안 고친 것은 끝에서 되돌린다
+    for i, n in enumerate(g["names"]):
+        k = g["names"][:i].count(n) + sum(1 for t in twin.values() if t == n) + 1
+        if k > 1:
+            twin[f"{n}#{k}"] = n
+            g["names"][i] = f"{n}#{k}"
     for old, new in (fx.get("rename") or {}).items():
         if old not in g["names"] or old == new:
             continue
@@ -252,17 +267,37 @@ def axis(g, fx):
         if row is None:
             row = [lab] + [None] * len(g["names"])
             g["pts"].append(row)
+        wrote = set()
         for nm, v in cells.items():
             if nm not in g["names"]:
                 if v is None:
+                    continue
+                w = next((w for w in g["names"] if flat(w) == flat(nm) != "" and w not in cells), None)      # 같은 줄을 띄어쓰기·가운뎃점만 다르게 적었다
+                x = row[g["names"].index(w) + 1] if w else 0
+                if w and (x is None or abs(x - v) <= .01 * abs(v)):
+                    row[g["names"].index(w) + 1] = v
+                    wrote.add(w)
                     continue
                 g["names"].append(nm)
                 for r in g["pts"]:
                     r.append(None)
             row[g["names"].index(nm) + 1] = v
+            wrote.add(nm)
+        # **적은 칸만으로 매출이 다 차면, 자동으로 온 딴 이름 줄은 같은 돈을 두 번 센 것이다**(이스즈 지역 '국내'↔'일본', 인스파이어드 4Q19 제품 줄) — 그 분기에서 뺀다
+        have, rv = [v for v in cells.values() if v is not None], (rev or {}).get(lab) or 0
+        if rv > 0 and len(have) > 1 and .97 <= sum(have) / rv <= 1.03 and sum(x for x in row[1:] if x is not None) / rv > 1.05:
+            for i, n in enumerate(g["names"]):
+                if n not in wrote:
+                    row[i + 1] = None
     if fx.get("marks"):
         have = {m[0] for m in g.get("marks") or []}
         g["marks"] = sorted((g.get("marks") or []) + [list(m) for m in fx["marks"] if m[0] not in have], key=lambda m: lab_key(m[0]))
+    for f in ("ax", "cov"):                                        # 그림 제목이 되는 축 이름 · 반쪽만 덮는다는 표시 — null 이면 뗀다
+        if f in fx:
+            g.pop(f, None)
+            if fx[f] is not None:
+                g[f] = fx[f]
+    g["names"] = [twin.get(n, n) for n in g["names"]]
     keep = [j for j in range(len(g["names"])) if any(r[j + 1] is not None for r in g["pts"])]
     if len(keep) < len(g["names"]):
         g["names"] = [g["names"][j] for j in keep]
@@ -319,6 +354,48 @@ def dup_cols(g, rev):
     return out, done
 
 
+def same_names(g):
+    """**이름이 띄어쓰기만 다른 같은 줄을 하나로**(콘크리트펌핑 「영국 사업」·「영국」, STM 「아날로그·MEMS·센서」·「… 사업」 — 62줄, 12/24). 소스마다 번역이 조금씩 달라
+    한 사업부가 중간에 색을 바꿨고, 두 이름으로 겹쳐 실린 분기(오요기술 다섯 분기)는 막대가 두 배였다. 겹친 분기의 값이 모두 같고,
+    한 줄에서 다른 줄로 넘어가는 자리마다 크기가 0.4~2.5배로 이어질 때만 — 5.6배로 뛰는 곳(아킬레스 「신발」)은 딴 줄에 붙은 이름이다."""
+    names, pts, done, i = list(g["names"]), [list(r) for r in g["pts"]], [], 0
+    pts.sort(key=lambda r: lab_key(r[0]))
+    while i < len(names):
+        j = i + 1
+        while j < len(names):
+            a, b, ok = i + 1, j + 1, flat(names[i]) == flat(names[j]) != ""
+            both = [r for r in pts if r[a] is not None and r[b] is not None] if ok else []
+            ok = ok and all(abs(r[a] - r[b]) <= .001 * abs(r[a]) for r in both)
+            run = [r for r in pts if r[a] is not None or r[b] is not None] if ok else []
+            for p, q in zip(run, run[1:]):
+                if (p[a] is None) != (q[a] is None) or (p[b] is None) != (q[b] is None):
+                    x, y = (r[a] if r[a] is not None else r[b] for r in (p, q))
+                    ok = ok and x and y and .4 <= y / x <= 2.5
+            if not ok or not run:
+                j += 1
+                continue
+            k = j if run[-1][a] is None else i                     # 지금 쓰는 이름을 남긴다
+            done.append(f"{names[i + j - k]}→{names[k]}")
+            names[i] = names[k]
+            del names[j]
+            for r in pts:
+                r[a] = r[a] if r[a] is not None else r[b]
+                del r[b]
+        i += 1
+    if not done:
+        return None
+    out = dict(g, names=names, pts=pts)
+    out.pop("ci", None)
+    has = {r[0]: {n for n, v in zip(names, r[1:]) if v} for r in pts}
+    labs = list(has)
+    keep = [m for m in g.get("marks") or [] if not (m[1] in ("사업부 기준 바뀜", "지역 기준 바뀜") and m[0] in labs[1:] and has[m[0]] == has[labs[labs.index(m[0]) - 1]])]
+    if keep != (g.get("marks") or []):                             # 이름만 갈려 '기준 바뀜' 으로 보이던 자리
+        out["marks"] = keep
+        if not keep:
+            del out["marks"]
+    return out, done
+
+
 def late(recs, pk, seg, geo, ord_):
     """화면 자료를 다 만든 뒤 한 번. (고친 실적 칸 수, 고친 그림 수)"""
     n = 0
@@ -327,7 +404,8 @@ def late(recs, pk, seg, geo, ord_):
             fx = rec.get(ax)
             if not fx or (not G.get(key) and not fx.get("replace")):
                 continue
-            g = axis(G.get(key), fx)
+            rev = None if ax == "ord" else {p[0]: p[1] for p in (pk.get(key) or {}).get("points") or [] if len(p) > 1 and p[1] is not None}
+            g = axis(G.get(key), fx, rev)
             if g:
                 G[key] = g
                 n += 1

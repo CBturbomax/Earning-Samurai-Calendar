@@ -853,6 +853,12 @@ def main():
             rec["geo"] = dedupe_names(rec["geo"])
         for sym in by_cik.get(cik, []):
             stocks[sym] = rec
+    # **SEC 티커 목록에서 빠진 회사(합병·상장폐지)의 옛 기록은 지우지 않는다** — CIK 를 못 찾아 못 훑었을 뿐 지난 분기 값은 그대로 맞다.
+    # 규칙을 바꿔 처음부터 다시 훑은 12/24 에 시스코(식자재)·AES·켄뷰 등 38곳이 통째로 사라졌다(되살린 것: data/segments_sec_keep.json).
+    kept = {s: r for s, r in (old.get("stocks") or {}).items() if s in caps and s not in want}
+    stocks.update(kept)
+    if kept:
+        print(f"  SEC 티커 목록에 없어 옛 기록을 그대로 둔 종목 {len(kept):,}: {' '.join(sorted(kept)[:40])}")
 
     if probe:
         for sym in ("AAPL", "MSFT", "AMD", "RKLB", "KO", "WM", "JCI"):
