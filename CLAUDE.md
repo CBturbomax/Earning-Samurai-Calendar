@@ -71,7 +71,8 @@ scrape_desc.py    ─> desc.json            ┘
 | 홍콩 일정(`scrape_hk.py`) | `docs/notes/hk.md` |
 | 월매출(`scrape_mon_*.py` · `montable.py` · `pdftext.py` · `monweb.py` · `monir.py`) | `docs/notes/monthly.md` |
 | 실적 수치·분기 이름(`scrape_fin*.py` · `build.py` 의 unstack) | `docs/notes/financials.md` |
-| 사업부·지역·수주·AI 판독(`scrape_seg_*.py` · `geojp.py` · `ai_seg.py` · `ai_fill.py`) | `docs/notes/segments.md` |
+| 사업부·지역·수주·AI 판독(`scrape_seg_*.py` · `geojp.py` · `ai_seg.py`) | `docs/notes/segments.md` |
+| AI 빈칸 메우기(`ai_fill.py` · `ai_fpi*.py` · `ai_jp_co.py` · `ai_agent_co.py` · `ai_web_co.py`) | `docs/notes/ai-fill.md` |
 | 실적 브리핑(`briefs.py` · `scrape_pr_us.py` · `briefBlock`) | `docs/notes/briefs.md` |
 | 컨콜 탭·설명회 질의응답(`scrape_qa_jp.py` · `ai_qa_jp.py` · `scrape_qa_us.py` · `ai_qa_us.py` · `ccHtml`) | `docs/notes/qa.md` |
 | GitHub Actions 워크플로(`.github/workflows/` — 주기·충돌·이어달리기·푸시·담당 파일 표) | `docs/notes/workflows.md` |
