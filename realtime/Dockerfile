@@ -7,6 +7,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends fonts-noto-cjk 
 RUN npm install -g @anthropic-ai/claude-code @openai/codex && npm cache clean --force   # 요약: Claude 계정 여럿 → 한도면 Codex(ChatGPT) · 12/22 새로 받음(opus 별명은 이 프로그램 판이 정한다)
 RUN pip install --no-cache-dir matplotlib==3.9.2 playwright==1.48.0 \
     && playwright install --with-deps chromium && rm -rf /var/lib/apt/lists/*
+# pdftotext 가 글꼴 정보를 안 담은 일본어 PDF(210건 중 2건 — 3166·3444)를 읽는 데 쓰는 자료. 위 층을 다시 짓지 않게 따로 둔다(12/24).
+RUN apt-get update && apt-get install -y --no-install-recommends poppler-data && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY . /app
 # 작업 줄(스레드)이 스무 개 넘게 돌아 glibc 가 줄마다 메모리 구역을 따로 잡으며 부풀었다 — 둘로 묶는다(11/28 요금 줄이기).

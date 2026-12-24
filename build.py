@@ -7115,6 +7115,8 @@ def load_fcst():
     except (OSError, ValueError):
         gs = {}
     now_ym = date.today().strftime("%Y-%m")
+    newest = lambda st: next((st[s] for s in ("3Q", "2Q", "1Q", "최초") if isinstance(st.get(s), list) and st[s] and st[s][0]), None)
+    month_end = lambda fy: f"{fy}-{calendar.monthrange(int(fy[:4]), int(fy[5:]))[1]:02d}"
     n_g = 0
     for k, fys in gs.items():
         if not k.startswith("jp:") or k in out or not isinstance(fys, dict):
@@ -7123,16 +7125,41 @@ def load_fcst():
         if not live:
             continue
         fy = live[0]
-        st = fys[fy]
-        v = next((st[s] for s in ("3Q", "2Q", "1Q", "최초") if isinstance(st.get(s), list) and st[s] and st[s][0]), None)
+        v = newest(fys[fy])
         if not v:
             continue
-        y_, m_ = int(fy[:4]), int(fy[5:])
-        end = f"{fy}-{calendar.monthrange(y_, m_)[1]:02d}"
-        out[k] = {"end": end, "rev": v[0], "opi": v[1] if len(v) > 1 else None, "ni": v[2] if len(v) > 2 else None, "src": "guide_hist"}
+        out[k] = {"end": month_end(fy), "rev": v[0], "opi": v[1] if len(v) > 1 else None, "ni": v[2] if len(v) > 2 else None, "src": "guide_hist"}
         n_g += 1
     if n_g:
         print(f"  회사 예상: 결산단신 요약에 없어 가이던스 이력으로 메운 일본 종목 {n_g:,}")
+    # **상반기** 예상이 연간인 척 들어 있는 곳(12/24 에 36곳, 거의 5월·8월 결산 — 빅카메라 3048 의 5,365억 엔은 상반기 매출이고 연간은 1조 820억)
+    # — 이력에 여섯 달 뒤 끝나는 연간 예상이 있고 매출이 그 4분의 3도 안 되면 연간 것으로 바꾼다.
+    n_h = 0
+    for k, f in out.items():
+        if not f.get("rev") or not f.get("end"):
+            continue
+        m = int(f["end"][:4]) * 12 + int(f["end"][5:7]) + 5
+        fy = f"{m // 12}-{m % 12 + 1:02d}"
+        v = newest((gs.get(k) or {}).get(fy) or {})
+        if v and f["rev"] < v[0] * 0.75:
+            out[k] = {"end": month_end(fy), "rev": v[0], "opi": v[1] if len(v) > 1 else None, "ni": v[2] if len(v) > 2 else None, "ts": f.get("ts")}
+            n_h += 1
+    if n_h:
+        print(f"  회사 예상: 상반기 예상이 들어 있던 것을 연간으로 바꾼 일본 종목 {n_h:,}")
+    # 결산단신 **뒤에** 낸 업적예상 수정 공시가 있으면 그것이 지금의 회사 예상이다. 실시간 사건은 나흘이면 빠져서, 그 뒤로 사이트가
+    # 고치기 전 예상으로 되돌아갔다(12/24 에 65곳). 이력의 _r = [낸 날짜, [매출, 영업이익, 순이익]] — 원문 XBRL 78건과 모두 같았다.
+    n_r = 0
+    for k, f in out.items():
+        rs = (((gs.get(k) or {}).get("_r") or {}).get((f.get("end") or "")[:7]) or []) if f.get("ts") else []
+        for day, (rev, opi, ni) in (r for r in rs if r[0] > f["ts"][:10]):
+            g = out[k]
+            rev = g.get("rev") if rev is None else rev
+            out[k] = {**g, "rev": rev, "opi": opi, "ni": ni, "ts": day,
+                      "prevRev": g.get("rev") if g.get("rev") != rev else g.get("prevRev"),
+                      "prevOpi": g.get("opi") if g.get("opi") != opi else g.get("prevOpi")}
+        n_r += out[k] is not f
+    if n_r:
+        print(f"  회사 예상: 결산단신 뒤의 업적예상 수정으로 바꾼 일본 종목 {n_r:,}")
     return out
 
 
@@ -14625,7 +14652,7 @@ function briefBlock(key, f, sg) {
     if (fc.opi != null) parts.push('영업이익 ' + briefMoney(fc.opi, (f && f.cur) || 'JPY'));
     s += parts.join(' · ');
     if (fc.prevOpi && fc.opi != null) {
-      const g = fc.opi / fc.prevOpi - 1;
+      const g = (fc.opi - fc.prevOpi) / Math.abs(fc.prevOpi);       // 옛 예상이 적자면 나눗셈만으로는 방향이 뒤집힌다(도쿄제철 -40억 → +10억이 '하향')
       if (Math.round(g * 100))
         s += ' — 직전 예상 대비 영업이익 <b class="' + briefCls(g) + '">' +
              briefPct(g) + ' ' + (g > 0 ? '상향' : '하향') + '</b>';
@@ -14752,7 +14779,17 @@ function tgGuide(gh, title, mkt, key) {
   const cnt = {};
   Object.keys(gh).forEach(f => { cnt[f.slice(5, 7)] = (cnt[f.slice(5, 7)] || 0) + Object.keys(gh[f]).length; });
   const fmo = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0];
-  const fys = Object.keys(gh).filter(f => f.slice(5, 7) === fmo).sort().slice(-8);   // 가급적 오래전부터(회원님 10/30)
+  let fys = Object.keys(gh).filter(f => f.slice(5, 7) === fmo).sort();
+  // 결산월을 바꾼 회사(니토리·다이후쿠·스미토모중기계…)는 **지금 결산월**의 해도 넣는다 — 바꾸기 전 해에서 그림이 멈춰 있었다(12/24).
+  // 그런 회사에서만 반기 예상(여섯 달 뒤 끝나는 해가 따로 있고 매출이 그 4분의 3도 안 되는 칸)과 옛 결산월로 남은 앞날 칸을 뺀다.
+  const end = ((key && D.fcst && D.fcst[key] || {}).end || '').slice(0, 7), cur = end.slice(5);
+  if (cur && cur !== fmo) {
+    const rv = f => ['실제', '3Q', '2Q', '1Q', '최초'].reduce((v, s) => v || ((gh[f] || {})[s] || [])[0], 0) || 0;
+    const half = f => { const m = +f.slice(0, 4) * 12 + +f.slice(5, 7) + 5; return rv(f) > 0 && rv(f) < 0.75 * rv((m - m % 12) / 12 + '-' + String(m % 12 + 1).padStart(2, '0')); };
+    const both = Object.keys(gh).filter(f => (f.slice(5, 7) === fmo || f.slice(5, 7) === cur) && f <= end && !half(f)).sort();
+    if (both.length) fys = both;
+  }
+  fys = fys.slice(-8);                                                       // 가급적 오래전부터(회원님 10/30)
   // 업적예상 수정(결산단신 사이에 낸 것)은 낸 날짜 차례대로 단계 사이에 끼운다. 결산단신은 결산기 끝 10·7·4·1달 전에 나온다.
   const PUB = { '최초': 10, '1Q': 7, '2Q': 4, '3Q': 1 };
   const seqOf = (f, gi) => {
@@ -17220,6 +17257,10 @@ function rtApply(ev) {
   const m = ev.mkt, code = ev.code, key = m + ':' + code;
   if (!MKT[m]) return false;
   if (OUTSET.has(key)) return false;                      // 빌드가 뺀 회사(은행·리츠·부동산·ETF)는 실시간으로도 싣지 않는다
+  // 예상(가이던스) 수정 공시는 실적 발표가 아니다 — 새 예상만 얹고 달력은 안 건드린다. 12/21 조지루시는 이 공시로 12/25 결산 줄이
+  // 12/21 로 옮겨져 '발표 완료 ✓'가 붙었고, 분기 발표가 끝난 회사들은 없던 발표 줄이 새로 생겼다(12/24).
+  // 분기 숫자도 안 얹는다: 예전 서버는 새 연간 예상에서 앞 세 분기를 빼 발표하지 않은 4Q 막대를 세웠다.
+  if (ev.preInfo && ev.preInfo.what === '가이던스 수정') { ev = Object.assign({}, ev, { point: null }); if (coReady(key)) rtCo(ev); else RTC.push(ev); return true; }
   let r = ROWS.find(x => keyOf(x) === key && Math.abs(Date.parse(x[0]) - Date.parse(ev.date)) <= 4 * 864e5);
   // 장후 발표 회사의 서류가 다음 날 아침 접수되면(외국 기업 6-K — 그랩) 발표일을 옮기지 않는다
   const lateFile = r && r[10] === '장후' && (Date.parse(ev.date) - Date.parse(r[0])) === 864e5;
@@ -17286,10 +17327,14 @@ function rtCo(ev) {                                       // 실적 차트·사�
   }
   // 일본 회사 통기 예상(가이던스) — 연간 표의 당해 칸·브리핑이 곧바로 새 예상을 쓴다.
   if (m === 'jp' && ev.guide && ev.guide.end && ev.guide.now) {
-    const o = D.fcst[key] || {};
-    D.fcst[key] = Object.assign({}, o, { end: ev.guide.end, rev: ev.guide.now[0], opi: ev.guide.now[1], ts: ev.date,
-      prevRev: o.end === ev.guide.end && o.rev !== ev.guide.now[0] ? o.rev : o.prevRev,
-      prevOpi: o.end === ev.guide.end && o.opi !== ev.guide.now[1] ? o.opi : o.prevOpi });
+    const o = D.fcst[key] || {}, now = ev.guide.now, same = (o.end || '').slice(0, 7) === ev.guide.end.slice(0, 7);      // (AI 가 읽은 것은 날이 28일로 온다) 결산기가 넘어갔으면 '직전 예상'은 지난해 것이라 견주지 않는다
+    const ni = now[2] == null ? null : now[2];
+    D.fcst[key] = Object.assign({}, o, { end: ev.guide.end, rev: now[0], opi: now[1], ts: ev.date, ni: ev.preInfo ? ni : same ? o.ni : null,
+      prevRev: !same ? null : o.rev !== now[0] ? o.rev : o.prevRev,
+      prevOpi: !same ? null : o.opi !== now[1] ? o.opi : o.prevOpi });
+    // 수정 공시: 연간 표의 당해 칸이 회사의 **옛 예상**이면(컨센서스가 아니면) 새 예상으로 바꾼다 — 알림 글과 그림이 다른 숫자를 말했다(12/24)
+    const b = ev.preInfo && same && (((D.ann || {})[key] || {}).y || []).find(r => r[5] && r[0].slice(0, 7) === ev.guide.end.slice(0, 7));
+    if (b) [o.rev, o.opi, o.ni].forEach((v, i) => { if (v != null && b[i + 1] === v) b[i + 1] = i === 2 ? ni : now[i]; });
   }
   if (ev.point && ev.point[1] != null) {
     const f = D.fin[key] = D.fin[key] || { freq: 'Q', cur: ev.cur, points: [] };

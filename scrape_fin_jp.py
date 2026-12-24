@@ -1489,6 +1489,51 @@ def forecast_from(vals):
             out[k] = r[k]
     return out
 
+
+# 업적예상 수정 공시(tse-rvfc)의 칸 이름 — 같은 기간의 '직전 예상'(Previous)과 '새 예상'(Current)이 나란히 있다.
+REV_CTX = re.compile(r"^(Current|Next)(Year|AccumulatedQ2)Duration_(Non)?ConsolidatedMember_"
+                     r"(Previous|Current)Member_(Forecast|Lower|Upper)Member$")
+REV_ORD = ("OrdinaryIncome", "OrdinaryIncomeLoss")
+REV_TAX = ("ProfitBeforeTaxIFRS", "ProfitLossBeforeTaxIFRS", "IncomeBeforeIncomeTaxesUS")
+
+
+def revised_from(vals):
+    """업적예상 수정 공시 -> [{cons, kind(FY·H1), start, end, prev, now, range, was}] — 연결 먼저, 연간 먼저.
+
+    prev·now 는 {rev, opi, ord(경상이익), tax(세전이익), ni}. 범위 예상은 가운데 값을 쓰고 양끝을 range(새)·was(직전)에 남긴다.
+    **영업이익 칸에 경상이익을 대신 넣지 않고**(forecasts_from 은 그렇게 한다), 한 항목의 직전·새 값은 같은 이름에서만 뽑는다 —
+    다른 이름끼리 견주면 없던 상향이 생긴다(12/24 공시 158건을 표의 증감률과 견줘 맞췄다)."""
+    opi = tuple(n for n in NAME_OPI if n not in REV_ORD)
+    recs = {}
+    for k, names in (("rev", NAME_REV), ("opi", opi), ("ord", REV_ORD), ("tax", REV_TAX), ("ni", NAME_NI + ("ProfitIFRS",))):
+        for nm in names:
+            for cid, v, (st, en) in vals.get(nm, []):
+                m = REV_CTX.match(cid)
+                if not (m and st and en):
+                    continue
+                r = recs.setdefault((bool(m[3]), m[1] == "Next", m[2] != "Year", st, en), {})
+                name, sides = r.setdefault(k, (nm, {}))
+                # 매출(NetSales·Sales)을 따로 적은 표의 OperatingRevenues 는 영업이익이다 — 하트시드·구리타공업·산요덴키가 그 칸에 넣었다
+                if name != nm and k == "rev" and nm.startswith("OperatingRevenues"):
+                    name, sides = r.setdefault("opi", (nm, {}))
+                if name == nm:
+                    sides.setdefault(m[4], {}).setdefault(m[5], v)
+    out = []
+    for (non, _, half, st, en), items in sorted(recs.items(), key=lambda x: x[0]):
+        r = {"cons": not non, "kind": "H1" if half else "FY", "start": st, "end": en, "prev": {}, "now": {}, "range": {}, "was": {}}
+        for k, (_, sides) in items.items():
+            for side, to in (("Previous", "prev"), ("Current", "now")):
+                s = sides.get(side) or {}
+                lo, hi = s.get("Lower"), s.get("Upper")
+                if "Forecast" in s:
+                    r[to][k] = s["Forecast"]
+                elif lo is not None and hi is not None:
+                    r[to][k] = (lo + hi) / 2
+                    r["range" if to == "now" else "was"][k] = [lo, hi]
+        out.append(r)
+    return out
+
+
 def collect():
     """최근 며칠치 결산단신을 훑어 분기 수치를 담는다."""
     OUT.parent.mkdir(parents=True, exist_ok=True)

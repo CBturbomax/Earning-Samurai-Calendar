@@ -18,6 +18,7 @@ import re
 import shutil
 import subprocess
 import time
+import unicodedata
 import urllib.request
 
 OR_KEY = os.environ.get("OPENROUTER_API_KEY", "")
@@ -259,6 +260,11 @@ def enabled():
     return bool(CC_TOKENS or CODEX_AUTH or AN_KEY or OR_KEY)
 
 
+def rest_left():
+    """Claude 계정이 모두 한도로 쉬는 중이면 가장 먼저 풀릴 때까지 남은 초, 아니면 0."""
+    return max(0, min((_REST.get(t, 0) for t in CC_TOKENS), default=0) - time.time())
+
+
 def us_text(raw):
     """보도자료 -> 앞머리(제목·인용·하이라이트) + 사업부 표가 있는 자리. 부문 표는 대개 뒤쪽이다."""
     t = plain(raw)
@@ -367,42 +373,78 @@ def us_guide(name, docs, timeout=150):
 PRE_ASK = ("아래는 일본 회사의 적시공시(결산단신보다 먼저 내는 실적 속보·업적 예상 수정·예상과 실적의 차이) 원문이다. "
            "JSON 으로만 답한다: {\"what\": \"실적 미리보기\"(이미 끝난 기간의 실적을 미리 알림) 또는 \"가이던스 수정\"(앞으로의 예상만 바꿈), "
            "\"period\": \"숫자가 가리키는 기간을 쉬운 한국어로(예: 2027년 3월기 상반기, 2026년 12월기 연간)\", "
-           "\"rows\": [{\"n\": \"매출\"|\"영업이익\"|\"경상이익\"|\"순이익\", \"prev\": 직전 회사 예상(없으면 null), \"now\": 이번 숫자(실적 또는 새 예상)}], "
+           "\"rows\": [{\"n\": \"매출\"|\"영업이익\"|\"경상이익\"|\"세전이익\"(국제회계기준의 税引前利益)|\"순이익\", \"prev\": 직전 회사 예상(없으면 null), \"now\": 이번 숫자(실적 또는 새 예상). 범위로 낸 예상은 [하한, 상한]}], "
            "\"fy\": 이번 공시로 바뀐 **연간(회계연도) 예상**이 있으면 {\"fy_end\": \"YYYY-MM\", \"rev\": 새 매출 예상, \"op\": 새 영업이익 예상, \"ni\": 새 순이익 예상} 아니면 null, "
            "\"why\": [바뀐 이유를 쉬운 한국어로 최대 3줄]}. "
+           "연결 표와 개별(個別) 표가 둘 다 있으면 연결만 쓴다. 연간과 상반기 예상이 둘 다 바뀌었으면 period·rows 는 연간으로 한다. "
+           "이미 끝난 기간의 「예상과 실적의 차이」와 앞으로의 「예상 수정」이 한 공시에 같이 있으면 what 은 \"가이던스 수정\", period·rows 는 수정된 예상 표로 한다. "
            "금액은 엔 1단위 숫자로(예: 11,500百万円 → 11500000000). 원문 표에 있는 것만, 지어내지 않는다.\n\n")
+_NUM = re.compile(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?")
+
+
+def nums_in(rows, text):
+    """rows 의 직전·새 숫자가 **모두** 원문에 한 단위(백만 엔·천 엔·억 엔…)로 적혀 있나 — AI 가 틀리게 읽거나 단위를 놓친 것을 거른다.
+    12/24: XBRL 정답 212벌로 재니 205벌이 통과한다(나머지는 PDF 글이 깨진 것). **증감액(새 − 직전)도 부호까지** 있어야 한다(범위 예상은 빼고) —
+    직전·새를 바꿔 읽거나 △ 를 놓친 것은 이것으로 걸린다(정답 132건은 그대로 지나고, 일부러 바꿔 넣은 132건은 3건만 지난다)."""
+    t = unicodedata.normalize("NFKC", text or "")
+    flat = re.sub(r"\s", "", t)
+    toks = {float(x.replace(",", "")) for s in (t, re.sub(r"(?<=[\d,]) (?=[\d,])", "", t)) for x in _NUM.findall(s)}
+    vals = [abs(v) for r in rows for v in (r.get("was") or [r.get("prev")]) + (r.get("range") or [r.get("now")]) if v]
+    signed = {(-1 if m[0] else 1) * float(m[1].replace(",", "")) for s in (t, re.sub(r"(?<=[\d,]) (?=[\d,])", "", t))
+              for m in re.findall(r"((?:[△▲] ?|(?<![\d~])[-−])?)(\d[\d,]*(?:\.\d+)?)", s)}
+    moves = [r["now"] - r["prev"] for r in rows if "増減" in flat and r.get("prev") is not None and r["now"] != r["prev"] and not (r.get("range") or r.get("was"))]
+    return bool(vals) and any(u in flat and all(round(v / sc, 4) in toks for v in vals) and all(any(abs(d / sc - x) <= 1 for x in signed) for d in moves)
+                              for sc, u in ((1e6, "百万円"), (1e3, "千円"), (1e8, "億円"), (1e4, "万円"), (1, "円")))
 
 
 def pre_read(name, title, text, timeout=60):
-    """적시공시(실적 속보·업적 예상 수정) -> {what, period, rows, fy, why} 또는 None."""
+    """적시공시(실적 속보·업적 예상 수정) -> {what, period, rows, fy, why, unsure}. 읽었는데 숫자가 없으면 {},
+    **AI 가 답을 못 했으면 None**(부른 쪽이 나중에 다시 읽힌다). 읽은 숫자가 원문에 없으면 한 번 더 읽고, 그래도 없으면 unsure 를 단다."""
     if not enabled() or len(text or "") < 80:
-        return None
+        return {}
+    p = None
+    for _ in range(2):
+        q = _pre_read(name, title, text, timeout)
+        p = q if q or p is None else p
+        if p and not p["unsure"]:
+            break
+    return p
+
+
+def _side(v):
+    """AI 가 적은 숫자 하나 또는 범위 [하한, 상한] -> (값 — 범위면 가운데, 범위면 [하한, 상한])."""
+    xs = sorted(float(str(x).replace(",", "")) for x in (v if isinstance(v, list) else [v]) if x not in (None, ""))
+    return (sum(xs) / len(xs) if xs else None), (xs if len(xs) == 2 and xs[0] < xs[1] else None)
+
+
+def _pre_read(name, title, text, timeout):
     try:
         out = _ask(f"{PRE_ASK}회사: {name}\n제목: {title}\n\n{text[:12000]}", timeout)
-        m = re.search(r"\{.*\}", out, re.S)
-        d = json.loads(m.group(0)) if m else {}
+        d = json.loads(re.search(r"\{.*\}", out, re.S).group(0)) if out else None
     except Exception as e:                                       # noqa: BLE001
         LOG("적시공시 읽기 실패:", name, repr(e)[:200])
+        return None
+    if d is None:
         return None
     rows = []
     for r in d.get("rows") or []:
         try:
-            now = float(str(r.get("now")).replace(",", ""))
-            prev = float(str(r.get("prev")).replace(",", "")) if r.get("prev") not in (None, "") else None
+            (now, to), (prev, was) = _side(r.get("now")), _side(r.get("prev"))
         except (TypeError, ValueError):
             continue
-        if r.get("n"):
-            rows.append({"n": str(r["n"])[:8], "now": now, "prev": prev})
+        if r.get("n") and now is not None:
+            rows.append(dict({"n": str(r["n"])[:8], "now": now, "prev": prev}, **({"range": to} if to else {}), **({"was": was} if was else {})))
     if not rows:
-        return None
+        return {}
     why = [str(x).strip() for x in d.get("why") or [] if str(x).strip()]
     bad = [x for x in why if KANA.search(x) or HAN_ONLY.search(x)]
     if bad:
         fx = translate_lines(bad)
         why = [fx.get(x, x) for x in why if not KANA.search(fx.get(x, x))]
     return {"what": "가이던스 수정" if "가이던스" in str(d.get("what")) else "실적 미리보기",
-            "period": str(d.get("period") or "")[:30], "rows": rows[:4], "fy": fy_guide(d.get("fy")) if d.get("fy") else None,
-            "why": why[:3]}
+            "period": str(d.get("period") or "")[:30], "rows": rows[:4],
+            "fy": fy_guide(dict(d["fy"], eps=d["fy"].get("ni"))) if isinstance(d.get("fy"), dict) else None,      # 연간 표의 셋째 칸(eps)에 순이익
+            "why": why[:3], "unsure": not nums_in(rows[:4], text)}
 
 
 BIZ_ASK = ("아래 회사들이 **실제로 무엇을 만들거나 파는지** 회사마다 한국어 한 줄(25자 안팎)로 적어라. "
