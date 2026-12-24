@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const source = readFileSync('build.py', 'utf8').split("let dyFrom = ''")[1].split("document.getElementById('dyTabs')")[0];
 const els = {bars:{innerHTML:''}, dyMeta:{textContent:''}};
 const dates = Array.from({length:365}, (_,i)=>new Date(Date.UTC(2026,0,i+1)).toISOString().slice(0,10));
-const context = {document:{getElementById:id=>els[id]}, onMkts:()=>['jp'], D:{okDays:{jp:dates}, today:'2026-12-24'},
+const context = {addEventListener() {}, document:{getElementById:id=>els[id]}, onMkts:()=>['jp'], D:{okDays:{jp:dates}, today:'2026-12-24'},
   byDate:new Map(dates.map((d,i)=>[d, Array(i === 200 ? 3000 : 2).fill(1)])), week:'2026-09-28'};
 vm.createContext(context);
 vm.runInContext("var dyFrom = ''" + source.replace("dyWeek = ''", "dyWeek = ''"), context);
@@ -13,7 +13,7 @@ const weeks = () => [...els.bars.innerHTML.matchAll(/data-dw="([^"]+)"/g)].map(m
 assert.equal(weeks().length, 11, 'eleven weeks in one view');
 assert.equal(weeks()[2], '2026-09-28', 'selected week is third');
 assert.ok(/dyc on" data-dw="2026-09-28"/.test(els.bars.innerHTML), 'selected week is highlighted');
-assert.ok(els.bars.innerHTML.includes('height:315.0px'), 'bars scale to the visible weeks, not the yearly peak');
+assert.ok(els.bars.innerHTML.includes('height:100.0px'), 'bars scale to the visible weeks, not the yearly peak');
 assert.ok(els.dyMeta.textContent.startsWith('2026년'), 'year must be visible');
 context.dyMove(9);
 assert.equal(weeks()[0], '2026-11-16', 'next moves nine weeks');

@@ -1,8 +1,10 @@
 name: 코드 검증
 
 on:
-  pull_request:
-    paths:
+  # 코드는 PR 없이 main 에 바로 올린다 — PR 에만 걸어 두었더니 10/13 뒤로 한 번도 안 돌았다(12/24)
+  push:
+    branches: [main]
+    paths: &watched
       - '*.py'
       - 'us-trade/**'
       - 'japan-exports/**'
@@ -12,10 +14,17 @@ on:
       - 'data/monthly_sources_jp.json'
       - 'data/monthly_reviewed_jp.json'
       - '.github/workflows/*.yml'
+      - '.github/scripts/**'
+  pull_request:
+    paths: *watched
   workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true      # 연달아 올리면 마지막 것만 본다
 
 jobs:
   validate:
