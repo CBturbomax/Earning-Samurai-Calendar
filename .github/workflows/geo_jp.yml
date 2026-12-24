@@ -1,9 +1,10 @@
 # 일본 지역별 매출 · 수주(受注高·受注残高) — 결산단신의 태그 없는 표(scrape_geo_jp.py + geojp.py).
 # **이 워크플로가 data/geo_jp.json 의 주인이다** — 다른 워크플로는 읽기만 한다.
 #
-# 최근 TDnet 결산단신(발표 당일)을 먼저 보고, 남은 시간에 옛 결산단신(JPX 보관소, 5~6년치)을
+# 최근 TDnet 결산단신(발표 당일)을 먼저 보고, 남은 시간에 옛 결산단신(JPX 보관소, 2016년~)을
 # 시총 큰 순으로 거슬러 받는다. 처음 한두 날은 거슬러 받기가 일이고, 다 받으면 최근 것만 보므로
 # 몇 분이면 끝난다. 받아둔 zip 은 이름으로 건너뛴다.
+# 수주·지역의 둘째 규칙을 고치면(TXT_VER · GEO2_VER) **그 회사들만** 다시 받는다 — 목록은 data/ord_txt_jp.json.
 
 name: 일본 지역별 매출·수주
 
@@ -46,6 +47,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+
+      # 2023년까지의 결산단신 본문은 PDF 에만 있다 — 표의 열은 poppler 의 글자 상자로 가른다(12/24, geojp.pdf_src)
+      - name: poppler
+        run: command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils) || true
 
       - name: 🗾 지역별 매출·수주 받기
         continue-on-error: true
