@@ -1,0 +1,22 @@
+// 고치기 전·후를 같은 순서로 눌러 가며 찍어 점 하나까지 견준다.  node look.mjs <주소> <결과> 사이트 ...
+import {createRequire} from 'module';import fs from 'fs';import {L} from './looks.mjs';
+const {chromium}=createRequire(import.meta.url)('playwright');
+const [,,base,out,...sites]=process.argv;const b=await chromium.launch({channel:'chrome',args:['--ignore-certificate-errors']});
+const P={폰:{viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true},PC:{viewport:{width:1440,height:900},deviceScaleFactor:1}};
+const dp=await b.newPage();
+const diff=(x,y)=>dp.evaluate(async([x,y])=>{const f=async s=>{const i=await createImageBitmap(await (await fetch('data:image/png;base64,'+s)).blob());const c=new OffscreenCanvas(i.width,i.height),g=c.getContext('2d');g.drawImage(i,0,0);return g.getImageData(0,0,i.width,i.height)};const a=await f(x),b=await f(y);if(a.width!==b.width||a.height!==b.height)return {size:[a.width,a.height,b.width,b.height]};let n=0,y0=1e9,y1=-1;for(let i=0;i<a.data.length;i+=4)if(Math.abs(a.data[i]-b.data[i])+Math.abs(a.data[i+1]-b.data[i+1])+Math.abs(a.data[i+2]-b.data[i+2])>24){n++;const q=Math.floor(i/4/a.width);y0=Math.min(y0,q);y1=Math.max(y1,q)}return {n,y0,y1,h:a.height}},[x.toString('base64'),y.toString('base64')]);
+const R={};let bad=0;
+for(const [pn,p] of Object.entries(P))for(const s of sites){const pg={};for(const v of ['before','after']){const c=await b.newContext({...p,ignoreHTTPSErrors:true,locale:'ko-KR',timezoneId:'Asia/Seoul',reducedMotion:'reduce'});await c.route(/railway\.app/,r=>r.abort());pg[v]=await c.newPage();pg[v].errs=[];pg[v].on('pageerror',e=>pg[v].errs.push(String(e).slice(0,200)));}
+ for(const [nm,path,act] of L[s]){const im={},tx={};for(const v of ['before','after']){const g=pg[v];if(path!=null){await g.goto('about:blank');await g.goto(base+'/'+v+'/'+path,{waitUntil:'load',timeout:120000});}
+   if(act)await g.evaluate(act);await g.waitForTimeout(400);
+   try{await g.waitForLoadState('networkidle',{timeout:15000})}catch(e){}
+   await g.evaluate(()=>document.fonts.ready);await g.waitForTimeout(1500);
+   await g.mouse.move(0,0);
+   im[v]=await g.screenshot({fullPage:true,animations:'disabled',timeout:120000});tx[v]=await g.evaluate(()=>document.body.innerText);}
+  const d=im.before.equals(im.after)?{n:0}:await diff(im.before,im.after);const same=tx.before===tx.after;if(d.size||d.n||!same)bad++;
+  R[pn+' '+s+' '+nm]={d,same};console.log(pn,s,nm,'다른 점',JSON.stringify(d),'글',same?'같음('+tx.after.length+'자)':'다름');
+  const key=(pn==='폰'?'m':'p')+'-'+s+'-'+Object.keys(R).length;if(d.size||d.n>50||path!=null&&s!=='x'){fs.writeFileSync('/tmp/out/'+key+'-b.png',im.before);fs.writeFileSync('/tmp/out/'+key+'-a.png',im.after);}
+  if(!same){const A=tx.before.split('\n'),B=tx.after.split('\n');for(let i=0;i<Math.max(A.length,B.length);i++)if(A[i]!==B[i]){console.log('   ',i,JSON.stringify(A[i]),'→',JSON.stringify(B[i]));break;}}}
+ for(const v of ['before','after'])if(pg[v].errs.length)console.log(pn,s,v,'오류',pg[v].errs.slice(0,4).join(' | '));
+ for(const v of ['before','after'])await pg[v].context().close();}
+fs.writeFileSync(out,JSON.stringify(R));console.log(bad?'달라진 화면 '+bad:'모두 같음');await b.close();
