@@ -2,7 +2,7 @@
  "key": "hk:01786",
  "cur": "CNY",
  "unit": "million",
- "note": "공시에서 읽어 옮긴 값(2026-12-24 빈칸 채우기)",
+ "note": "공시에서 읽어 옮긴 값(2026-12-24 빈칸 채우기) / 공시에서 읽어 옮긴 값(2026-12-24 빈칸 채우기)",
  "seg": {
   "names": [
    "기계 판매",
@@ -339,5 +339,74 @@
  "none": {
   "geo_part": "2021년은 중간공고 해외(280)가 연간(235)보다 커 기준이 달라 비움. 2024년부터 중간공고에 지역 표 없음(연간만)",
   "seg_note": "지금 화면은 1H25~1H26 의 '부품 판매'와 '제품 정비 서비스' 이름이 서로 바뀌어 있음(공고: 1H25 부품 614.74·정비 546.10). 옛 이름으로 맞추지 말 것"
+ },
+ "ord": {
+  "names": [
+   "수주잔고"
+  ],
+  "kind": {
+   "수주잔고": "stock"
+  },
+  "periods": [
+   {
+    "end": "2018-12-31",
+    "months": 6,
+    "v": {
+     "수주잔고": 1184.638
+    },
+    "src": "2019-02-28 연간공고 — transaction price allocated to the remaining performance obligations Total 1,184,638천"
+   },
+   {
+    "end": "2019-12-31",
+    "months": 6,
+    "v": {
+     "수주잔고": 1308.045
+    },
+    "src": "2020-03-20 연간공고 — transaction price allocated to the remaining performance obligations Total 1,308,045천"
+   },
+   {
+    "end": "2020-12-31",
+    "months": 6,
+    "v": {
+     "수주잔고": 1589.06
+    },
+    "src": "2021-03-19 연간공고 — transaction price allocated to the remaining performance obligations Total 1,589,060천"
+   },
+   {
+    "end": "2022-06-30",
+    "months": 6,
+    "v": {
+     "수주잔고": 2042.101
+    },
+    "src": "2022-08-26 중간공고 — contracted but not fulfilled RMB2,042,100,538.81"
+   },
+   {
+    "end": "2022-12-31",
+    "months": 6,
+    "v": {
+     "수주잔고": 2443.795
+    },
+    "src": "2023-03-24 연간공고 — contracted but not fulfilled RMB2,443,795,153.67"
+   },
+   {
+    "end": "2023-06-30",
+    "months": 6,
+    "v": {
+     "수주잔고": 2656.741
+    },
+    "src": "2023-08-25 중간공고 — contracted but not fulfilled RMB2,656,741,156.45"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 6,
+    "v": {
+     "수주잔고": 2797.818
+    },
+    "src": "2024-08-23 중간공고 — contracted but not fulfilled RMB2,797,818,322.05 (excluding tax)"
+   }
+  ],
+  "marks": [],
+  "basis": "회사 발표 전체 — 계약했지만 아직 이행하지 않은 금액(잔여 이행의무)",
+  "find": "remaining performance obligations"
  }
 }

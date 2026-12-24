@@ -33,7 +33,7 @@ SYM = {
     'V': r'^network and processing',
     'UNP': RAIL,
     'BKNG': r'^sales and other',
-    'SBUX': r'^product and distribution|^store operating|^cost of sales including',
+    'SBUX': r'^product and distribution|^(store|coffeehouse) operating|^cost of sales including',      # 2026 회계연도 10-K 부터 「Coffeehouse operating expenses」
     'HUM': r'^benefits',
     'LYV': r'^direct operating',
     'SKYD': r'^operating$|^operating',
@@ -66,6 +66,7 @@ SYM = {
     'LAUR': r'^direct cost|^educational',
     'LGCY': r'^educational',
     'LUCK': r'^location|^cost of',
+    'MARA': r'^cost of|^purchased energy|^operating and maintenance|^third-party hosting|^depreciation and amort',      # 2025 년부터 줄마다 따로 — 앞 분기의 cost of revenues 와 같은 묶음
     'FUN': r'^cost of food|^operating expenses$|^cost of',
     'PZZA': r'cost of sales|commissary|restaurant expenses|^other expenses',
     'PTLO': r'food, bev|^labor|^occupancy|^other operating',
@@ -146,6 +147,8 @@ KEEP = re.compile(r'cost of|exclusive|exclud|excl\.|programming|broadcast|ad val
 COSTL = re.compile(r"^(total )?(direct )?(costs?|expenses?) (of|and expenses of|related to|applicable to) |^(total )?costs? of|\bcost of\b", re.I)
 NOL = re.compile(r"cost of (capital|debt|removal|abandon|extinguish|reorgan|acqui|withdraw)|% |percent", re.I)
 SKIP = re.compile(r"^(CostsAndExpenses|OperatingExpenses|OperatingIncomeLoss|IncomeLoss|NetIncome|ProfitLoss|IncomeTax|Earnings|Weighted|InterestExpense|Nonoperating|OtherNonoperating|Benefits|GrossProfit)")
+# 매출 줄인데 이름이 원가와 같은 것(12/24) — 엑셀에너지의 「Natural gas」(RegulatedOperatingRevenueGas)를 원가로 세어 1Q20 이 61% 가 아니라 40% 로 나왔다
+REVT = re.compile(r"^(?!.*(Cost|Expense|Purchase)).*(Revenue|Sales)")
 AX = ("ProductOrService", "PublicUtilityRegulatedOrUnregulatedStatus", "BusinessGroup", "RelatedPartyTransactionsByRelatedParty",
       "ConsolidationItems=OperatingSegments;", "BusinessSegments")
 
@@ -160,16 +163,27 @@ def axis(a):
     return f"{'BusinessSegments' if k == 'StatementBusinessSegments' else k}={v};"
 
 
-def undup(vs):
-    """소계가 섞여 있으면(주택사업 합 = 주택 + 땅) 소계를 뺀다."""
-    vs = [v for v in vs if v]
+def unit(vs):
+    """그 표가 적은 단위(백만·천) — 값들에 공통으로 붙은 0 의 수."""
+    return 10 ** min(len(str(int(abs(v)))) - len(str(int(abs(v))).rstrip("0")) for v in vs)
+
+
+def undup(vs, names=None):
+    """소계가 섞여 있으면(주택사업 합 = 주택 + 땅) 소계를 뺀다.
+    **우연히 맞는 합은 소계가 아니다**(12/24): 샌즈 1Q22 식음료 65 = 객실 43 + 기타 22, 파크호텔 2Q21 기타 101 = 객실 59 + 식음료 42 처럼
+    백만 단위 두세 자리 수는 잘 맞는다. 합이 마지막 자리까지 같고(반올림 몫만), 다섯 자리가 넘거나 이름이 합계일 때만 소계다."""
+    ps = [(v, n) for v, n in zip(vs, names or [""] * len(vs)) if v]
+    vs = [v for v, _ in ps]
     if not 3 <= len(vs) <= 9:
         return vs
-    for x in sorted(vs, key=abs, reverse=True):
-        o = list(vs)
-        o.remove(x)
-        if any(abs(sum(c) - x) <= .0005 * abs(x) for k in range(2, len(o) + 1) for c in itertools.combinations(o, k)):
-            return undup(o)
+    u = unit(vs)
+    for x, n in sorted(ps, key=lambda p: -abs(p[0])):
+        if abs(x) < 1e4 * u and not re.search(r"total|aggregate", n, re.I):
+            continue
+        o = list(ps)
+        o.remove((x, n))
+        if any(abs(sum(v for v, _ in c) - x) <= len(c) * u for k in range(2, len(o) + 1) for c in itertools.combinations(o, k)):
+            return undup([v for v, _ in o], [m for _, m in o])
     return vs
 
 
@@ -184,7 +198,7 @@ def collapse(rows):
                 by.setdefault(t, {}).setdefault(ax, {}).setdefault(a, (v, l))
     for t, g in by.items():
         d = g[next(a for a in AX if a in g)]
-        out.append((t, next(iter(d.values()))[1], sum(undup([x[0] for x in d.values()]))))
+        out.append((t, next(iter(d.values()))[1], sum(undup([x[0] for x in d.values()], list(d)))))
     return out
 
 
@@ -197,7 +211,8 @@ def lines(rows, rev_tag):
         if t == "OperatingExpenses" and not re.match("total", l, re.I) or t == "CostsAndExpenses" and re.match("cost of (sales|goods|rev)", l, re.I) \
                 or t.startswith("BenefitsLosses") or re.match(r"(benefits?|medical)( expenses?)?$", l, re.I):
             o[t] = (abs(v), l)
-        elif not (SKIP.match(t) or rev_tag.match(t) or re.search(r"revenue|sales$|^total|income", l, re.I) and not re.search(r"cost|expens", l, re.I)):
+        elif not (SKIP.match(t) or rev_tag.match(t) or REVT.search(t) and not re.search(r"cost|expens|purchas", l, re.I)
+                  or re.search(r"revenue|sales$|^total|income", l, re.I) and not re.search(r"cost|expens", l, re.I)):
             o.setdefault(t, (abs(v), l))
     return o
 
@@ -208,13 +223,18 @@ def by_label(rows):
     tot = [v for _, l, v in ls if re.match(r"total cost", l, re.I) and not re.search(r"expens", l, re.I)]
     if tot or not ls:
         return max(tot) if tot else None
-    return whole(list({t: v for t, _, v in reversed(ls)}.values()), 1)
+    d = {t: (v, l) for t, l, v in reversed(ls)}.values()
+    return whole([v for v, _ in d], 1, [l for _, l in d])
 
 
-def whole(vs, n):
-    """값들의 합. 가장 큰 것이 나머지의 합이면(합계와 내역이 같이 있다) 그것 하나."""
-    vs = sorted(vs, reverse=True)
-    return vs[0] if len(vs) > n and min(vs) > 0 and abs(vs[0] - sum(vs[1:])) <= .003 * vs[0] else sum(vs)
+def whole(vs, n, names=None):
+    """값들의 합. 가장 큰 것이 나머지의 합이면(합계와 내역이 같이 있다) 그것 하나 —
+    undup 처럼 다섯 자리가 넘거나 이름이 합계일 때만(XPO 1Q26 인건비 880 ≒ 용역 423 + 연료 423 + 보험 35 는 우연이라 16% 가 58% 로 나왔다)."""
+    ps = sorted(zip(vs, names or [""] * len(vs)), key=lambda p: -p[0])
+    if len(ps) > n and ps[-1][0] > 0 and abs(ps[0][0] - sum(v for v, _ in ps[1:])) <= .003 * ps[0][0]:
+        if ps[0][0] >= 1e4 * unit(vs) or re.search(r"total|aggregate", ps[0][1], re.I):
+            return ps[0][0]
+    return sum(vs)
 
 
 def cost(sym, rule, rows, rev_tag):
@@ -228,9 +248,9 @@ def cost(sym, rule, rows, rev_tag):
     got = []
     for t, (v, l) in lines(rows, rev_tag).items():
         if sub and re.search(sub, l, re.I):
-            got.append(-v)
+            got.append((-v, l))
         elif re.search(add, l, re.I) or own and re.search(add, t, re.I):
             if not own and (EX.search(re.sub(r"\(.*?(\)|$)", "", l)) and not KEEP.search(l) or re.match(r"^total (operating )?(costs?|expenses)( and|$)", l, re.I)):
                 continue
-            got.append(v)
-    return whole(got, 2) if got else None
+            got.append((v, l))
+    return whole([v for v, _ in got], 2, [l for _, l in got]) if got else None

@@ -41,9 +41,9 @@ def parse_r(h):
         return []
     trs = re.findall(r"<tr[^>]*>(.*?)</tr>", m.group(0), re.S)
     title = text(re.search(r"<th[^>]*>(.*?)</th>", trs[0], re.S).group(1)) if "<th" in trs[0] else ""
-    unit = 1e6 if "$ in Millions" in title or "In Millions" in title.split("shares")[0] else 1e3 if "in Thousands" in title else 1
-    if re.search(r"(?<!shares )in Millions", title, re.I) and not re.search(r"\$ in Thousands", title, re.I):
-        unit = 1e6 if not re.search(r"shares in Millions", title, re.I) or re.search(r"\$\) in Millions|\$ in Millions", title, re.I) else unit
+    # 「USD ($) shares in Thousands」는 주식 수만 천 단위다 — 달러까지 천 배로 읽어 매출이 안 맞던 곳(MSGK · 모나크 · 사가)
+    title = re.sub(r"(shares?( data)?|\S+ / shares) in (thousands|millions|billions)", "", title, flags=re.I)
+    unit = 1e6 if re.search("in millions", title, re.I) else 1e3 if re.search("in thousands", title, re.I) else 1
     heads = [t for t in trs[:3] if "<th" in t]
     def ths(t, skip):
         out = []
@@ -59,13 +59,8 @@ def parse_r(h):
         months += [int(k.group(1)) if k else None] * c
     cols, at = [], 0
     for t, c in ths(heads[1], 0):
-        try:
-            d = datetime.strptime(re.sub(r"\[.*", "", t).strip(), "%b. %d, %Y").date().isoformat()
-        except ValueError:
-            try:
-                d = datetime.strptime(t.strip(), "%b %d, %Y").date().isoformat()
-            except ValueError:
-                d = None
+        k = re.match(r"([A-Z][a-z]{2})\.? (\d{1,2}), (\d{4})", t)      # 날짜 뒤에 단위가 붙는 표가 있다(레드록 「Sep. 30, 2026 USD ($) Casino_Property」)
+        d = datetime.strptime(" ".join(k.groups()), "%b %d %Y").date().isoformat() if k else None
         cols.append((months[at] if at < len(months) else None, d))
         at += c
     rows, axis = [], ""
@@ -131,7 +126,7 @@ def statement(cik, acc):
 
 STD = ("CostOfRevenue", "CostOfGoodsAndServicesSold", "CostOfGoodsAndServiceExcludingDepreciationDepletionAndAmortization",
        r"CostOf(GoodsAndServices?|Services|Revenues?|Sales)\w*(Excluding|Exclusive)\w*")
-REV = re.compile(r"^(RevenueFrom.*|Revenues|SalesRevenue\w*Net|SalesRevenueNet|RevenuesNetOf.*|HealthCareOrganizationRevenue.*|GrossSales|RegulatedAndUnregulatedOperatingRevenue|TotalRevenues\w*)$")
+REV = re.compile(r"^(RevenueFrom.*|Revenues|SalesRevenue\w*Net|SalesRevenueNet|RevenuesNetOf.*|HealthCareOrganizationRevenue.*|GrossSales|Regulated(AndUnregulated)?OperatingRevenue|TotalRevenues\w*)$")
 
 
 def total(rs, rx):
@@ -253,7 +248,7 @@ def load_fin():
 
 
 # 상장폐지·합병으로 SEC 티커 목록에서 빠진 회사(12/22) — 매출이 우리 것과 맞아야만 쓰므로 번호가 틀리면 그냥 빈칸이 된다
-CIK = {"ACVA": 1637873, "ATKR": 1666138, "BLFS": 834365, "BZH": 915840, "CCO": 1334978, "CRNX": 1658247, "HLX": 866829, "LBRDA": 1611983, "LBRDK": 1611983, "LEG": 58492, "PSKY": 813828, "TALK": 1803901, "WBD": 1437107, "ACA": 1739445, "ALOT": 8146, "BIPC": 1788348, "LAB": 1162194, "MSGS": 1636519, "NATH": 69733, "NWE": 73088, "QRVO": 1604778, "RAMP": 733269, "RMAX": 1581091, "SLP": 1023459, "TBPH": 1583107, "WEAV": 1609151,
+CIK = {"ACVA": 1637873, "ATKR": 1666138, "BLFS": 834365, "BZH": 915840, "CCO": 1334978, "CRNX": 1658247, "HLX": 866829, "LBRDA": 1611983, "LBRDK": 1611983, "LEG": 58492, "PSKY": 2041610, "TALK": 1803901, "WBD": 1437107, "ACA": 1739445, "ALOT": 8146, "BIPC": 1788348, "LAB": 1162194, "MSGS": 1636519, "NATH": 69733, "NWE": 1993004, "QRVO": 1604778, "RAMP": 733269, "RMAX": 1581091, "SLP": 1023459, "TBPH": 1583107, "WEAV": 1609151,
        "VAL": 314808, "SYY": 96021, "ROKU": 1428439, "KVUE": 1944048, "TECH": 842023, "DSGR": 703604, "CBZ": 944148, "MGPI": 835011, "HZO": 1057060,
        "UTZ": 1739566, "ITGR": 1114483, "PCRX": 1396814, "DV": 1819928, "GETY": 1898496, "DOMO": 1505952, "BWMN": 1847590,
        "PLCE": 1041859, "PSNL": 1527753, "LXFR": 1096056, "NCSM": 1692427, "BBBY": 1130713, "GBTG": 1820872, "AREN": 894871,
@@ -314,6 +309,15 @@ def fill(points, q, over=False):
         x, v = min(days, key=lambda t: abs((t[0] - e).days))
         if abs((x - e).days) <= 10:
             p["gpr"] = v
+
+
+def fill_notes(points, rec):
+    """gp_notes_us.json 한 회사의 비율을 빈 분기에(build.load_fin · scrape_fin_intl.write_gp 공용).
+    freq H(반기 비율)는 점 사이가 반년인 회사에만, 나머지는 분기 회사에만 — 주기가 바뀐 회사에 반기 값이 분기로 앉지 않게."""
+    e = sorted(datetime.strptime(p["end"], "%Y-%m-%d") for p in points if p.get("end"))
+    gap = sorted((b - a).days for a, b in zip(e, e[1:]))
+    if rec.get("q") and gap and (gap[len(gap) // 2] > 135) == (rec.get("freq") == "H"):
+        fill(points, rec["q"])
 
 
 def finish(rec, known):

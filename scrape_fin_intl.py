@@ -354,13 +354,14 @@ def write_gp(have):
         except (OSError, ValueError, KeyError):
             return {}
     jp, gf, em = rd("gp_jp.json"), rd("gp_fill.json"), rd("financials_hk_em.json")   # 상세창과 같은 채우기(12/22, build.load_fin)
+    gn = rd("gp_notes_us.json")                # 미국 빈 GPM — SEC 공시 원자료·보도자료에서 찾은 것(12/24) — 빈 분기만
 
     def filled(k, points):
         """빈 GPM 을 채우고 틀린 칸을 비운 점들 — build.load_fin 과 같은 순서."""
         import gp_clean
         import gp_hk
         import scrape_gp_jp
-        from scrape_gp_us import fill
+        from scrape_gp_us import fill, fill_notes
         pts = [dict(p) for p in points or []]
         gp_clean.clean(pts, k[:2] != "us")
         c = k[3:]
@@ -368,6 +369,8 @@ def write_gp(have):
             scrape_gp_jp.put(pts, c, (jp.get(c) or {}).get("q") or {}, (jp.get(c) or {}).get("v"))
         if k in gf:
             fill(pts, gf[k])
+        if k[:3] == "us:" and k[3:] in gn:
+            fill_notes(pts, gn[k[3:]])
         if k[:2] == "hk" and (em.get(k) or {}).get("cum"):
             gp_hk.fill(pts, em[k]["cum"])
             gp_clean.mixed(pts, em[k]["cum"])
@@ -414,6 +417,9 @@ def write_gp(have):
         if "us:" + t in gf:
             from scrape_gp_us import fill
             fill(pts, gf["us:" + t])
+        if t in gn:
+            from scrape_gp_us import fill_notes
+            fill_notes(pts, gn[t])
         for p in pts:
             if p.get("gpr") is not None and p.get("rev"):
                 p["gp"] = p["gpr"] * p["rev"]

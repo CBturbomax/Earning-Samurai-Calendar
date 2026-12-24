@@ -2,7 +2,7 @@
  "key": "hk:02727",
  "cur": "CNY",
  "unit": "million",
- "note": "공시에서 읽어 옮긴 값(2026-12-24 빈칸 채우기)",
+ "note": "공시에서 읽어 옮긴 값(2026-12-24 빈칸 채우기) / 공시에서 읽어 옮긴 값(2026-12-24 빈칸 채우기)",
  "seg": {
   "names": [
    "에너지장비",
@@ -371,5 +371,168 @@
     "src": "2026-08-28 중간공고"
    }
   ]
+ },
+ "ord": {
+  "names": [
+   "신규 수주",
+   "수주잔고"
+  ],
+  "kind": {
+   "신규 수주": "flow",
+   "수주잔고": "stock"
+  },
+  "periods": [
+   {
+    "end": "2018-06-30",
+    "months": 6,
+    "v": {
+     "신규 수주": 66530.0,
+     "수주잔고": 226090.0
+    },
+    "src": "2018-08-30 중간공고 — new orders RMB66.53 billion, orders on hand RMB226.09 billion"
+   },
+   {
+    "end": "2018-12-31",
+    "months": 6,
+    "v": {
+     "신규 수주": 64180.0,
+     "수주잔고": 206990.0
+    },
+    "src": "2019-03-29 연간공고 — new orders RMB130.71 billion − 상반기 66.53, orders on hand RMB206.99 billion"
+   },
+   {
+    "end": "2019-06-30",
+    "months": 6,
+    "v": {
+     "신규 수주": 77540.0,
+     "수주잔고": 255660.0
+    },
+    "src": "2019-08-30 중간공고 — new orders RMB77.54 billion, orders on hand RMB255.66 billion"
+   },
+   {
+    "end": "2019-12-31",
+    "months": 6,
+    "v": {
+     "신규 수주": 93250.0,
+     "수주잔고": 240860.0
+    },
+    "src": "2020-03-31 연간공고 — new orders RMB170.79 billion − 상반기 77.54, orders on hand RMB240.86 billion"
+   },
+   {
+    "end": "2020-06-30",
+    "months": 6,
+    "v": {
+     "신규 수주": 108840.0,
+     "수주잔고": 294370.0
+    },
+    "src": "2020-08-28 중간공고 — new orders RMB108.84 billion, orders on hand RMB294.37 billion"
+   },
+   {
+    "end": "2020-12-31",
+    "months": 6,
+    "v": {
+     "신규 수주": 76710.0,
+     "수주잔고": 276090.0
+    },
+    "src": "2021-03-26 연간공고 — new orders RMB185.55 billion − 상반기 108.84, orders on hand RMB276.09 billion"
+   },
+   {
+    "end": "2021-06-30",
+    "months": 6,
+    "v": {
+     "신규 수주": 73380.0,
+     "수주잔고": 275160.0
+    },
+    "src": "2021-08-27 중간공고 — new orders RMB73.38 billion, orders on hand RMB275.16 billion"
+   },
+   {
+    "end": "2021-12-31",
+    "months": 6,
+    "v": {
+     "신규 수주": 70800.0,
+     "수주잔고": 286100.0
+    },
+    "src": "2022-03-30 연간공고 — new orders RMB144.18 billion − 상반기 73.38, orders on hand RMB286.10 billion"
+   },
+   {
+    "end": "2022-06-30",
+    "months": 6,
+    "v": {
+     "신규 수주": 59240.0,
+     "수주잔고": 265960.0
+    },
+    "src": "2022-08-29 중간공고 — new orders RMB59.24 billion, orders on hand RMB265.96 billion"
+   },
+   {
+    "end": "2022-12-31",
+    "months": 6,
+    "v": {
+     "신규 수주": 74030.0,
+     "수주잔고": 268530.0
+    },
+    "src": "2023-03-29 연간공고 — new orders RMB133.27 billion − 상반기 59.24, orders on hand RMB268.53 billion"
+   },
+   {
+    "end": "2023-06-30",
+    "months": 6,
+    "v": {
+     "신규 수주": 82010.0,
+     "수주잔고": 284180.0
+    },
+    "src": "2023-08-30 중간공고 — new orders RMB82.01 billion, orders on hand RMB284.18 billion"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 6,
+    "v": {
+     "신규 수주": 55200.0,
+     "수주잔고": 265760.0
+    },
+    "src": "2024-03-28 연간공고 — new orders RMB137.21 billion − 상반기 82.01, orders on hand RMB265.76 billion"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 6,
+    "v": {
+     "신규 수주": 83660.0
+    },
+    "src": "2024-08-30 중간공고 — new orders RMB83.66 billion"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 6,
+    "v": {
+     "신규 수주": 69940.0
+    },
+    "src": "2025-03-28 연간공고 — new orders RMB153.60 billion − 상반기 83.66"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 6,
+    "v": {
+     "신규 수주": 109810.0
+    },
+    "src": "2025-08-29 중간공고 — new orders RMB109.81 billion"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 6,
+    "v": {
+     "신규 수주": 62990.0
+    },
+    "src": "2026-03-30 연간공고 — new orders RMB172.80 billion − 상반기 109.81"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 6,
+    "v": {
+     "신규 수주": 100390.0
+    },
+    "src": "2026-08-28 중간공고 — new orders RMB100.39 billion"
+   }
+  ],
+  "marks": [],
+  "basis": "회사 발표 전체(각 해 첫 발표값). 잔고는 아직 효력이 생기지 않은 계약을 포함하며, 2024년 중간공고부터 회사가 공개하지 않음",
+  "find": "new orders in the amount of; orders on hand amounted to"
  }
 }

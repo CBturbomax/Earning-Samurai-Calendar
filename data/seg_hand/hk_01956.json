@@ -2,7 +2,7 @@
  "key": "hk:01956",
  "cur": "CNY",
  "unit": "million",
- "note": "공시에서 읽어 옮긴 값(2026-12-24 빈칸 채우기)",
+ "note": "공시에서 읽어 옮긴 값(2026-12-24 빈칸 채우기) / 공시에서 읽어 옮긴 값(2026-12-24 빈칸 채우기)",
  "seg": {
   "names": [
    "AI 의사결정 플랫폼 구축",
@@ -94,5 +94,52 @@
  "none": {
   "seg": "2H25는 투자설명서 분류(전달 방식)가 달라 뺌",
   "fin": "2026년 6월 상장, 2023·2024년은 연간만"
+ },
+ "ord": {
+  "names": [
+   "신규 수주",
+   "수주잔고"
+  ],
+  "kind": {
+   "신규 수주": "flow",
+   "수주잔고": "stock"
+  },
+  "periods": [
+   {
+    "end": "2023-12-31",
+    "months": 6,
+    "v": {
+     "수주잔고": 168.688
+    },
+    "src": "2026-06-17 투자설명서 — Backlog (RMB in thousand)"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 6,
+    "v": {
+     "수주잔고": 133.486
+    },
+    "src": "2026-06-17 투자설명서 — Backlog (RMB in thousand)"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 6,
+    "v": {
+     "수주잔고": 288.873
+    },
+    "src": "2026-06-17 투자설명서 — Backlog (RMB in thousand)"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 6,
+    "v": {
+     "신규 수주": 355.1
+    },
+    "src": "2026-08-25 중간공고 — newly signed contracts approximately RMB355.1 million"
+   }
+  ],
+  "marks": [],
+  "basis": "회사 발표 전체",
+  "find": "newly signed contracts"
  }
 }
