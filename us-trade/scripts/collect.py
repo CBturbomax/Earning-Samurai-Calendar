@@ -63,6 +63,10 @@ def build_snapshot(catalog,contents,old=None):
     result={'latestMonth':latest,'checkedAt':dt.datetime.now(dt.timezone.utc).isoformat(),'unit':'USD','adjustment':'seasonally adjusted','classification':'Census End-use','items':items,'sources':{f:SOURCE.format(f) for f in all_series}}
     validate_snapshot(result,old);return result
 
+def same_data(old,new):
+    """확인 시각만 다르면 같은 자료다 — 그때는 파일을 다시 쓰지 않는다(확인 시각은 status.json 에 있다)."""
+    return {k:v for k,v in old.items() if k!='checkedAt'}=={k:v for k,v in new.items() if k!='checkedAt'}
+
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--source-dir',type=Path);args=parser.parse_args()
     path=ROOT/'data/trade.json'
@@ -77,7 +81,9 @@ def main():
             contents[flow]=content
         catalog=json.loads((ROOT/'catalog.json').read_text())
         data=build_snapshot(catalog,contents,old)
-        temp=path.with_suffix('.tmp');temp.write_text(json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n');temp.replace(path)
+        text=json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n'
+        if not old or not same_data(old,json.loads(text)):
+            temp=path.with_suffix('.tmp');temp.write_text(text);temp.replace(path)
         status={'ok':True,'checkedAt':data['checkedAt'],'latestMonth':data['latestMonth']}
         print(f"{len(data['items'])} series × 72 months; latest {data['latestMonth']}")
     except Exception as e:

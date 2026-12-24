@@ -59,7 +59,11 @@ MONTHS=list(calendar.month_abbr)[1:]
 PREFIXES=tuple(p for item in ITEMS for p in item[3])
 CATALOG_SIGNATURE=hashlib.sha256(json.dumps([(i[0],i[3]) for i in ITEMS]).encode()).hexdigest()
 SECTIONS=('28-38','84-85','86-89','90-92','94-96','16-24')
-COUNTRIES={'103':'한국','105':'중국','106':'대만','108':'홍콩','110':'베트남','111':'태국','112':'싱가포르','113':'말레이시아','117':'필리핀','118':'인도네시아','123':'인도','147':'아랍에미리트','205':'영국','207':'네덜란드','210':'프랑스','213':'독일','215':'스위스','218':'스페인','220':'이탈리아','304':'미국','302':'캐나다','305':'멕시코','410':'브라질','601':'호주','606':'뉴질랜드'}
+# 재무성 국가 코드. 2026-12-24 에 45곳을 더했다 — 공식 品別国別表의 「코드_나라이름」을 승용차·화물차 금액과 하나씩 맞춰 확인한 것만 넣었다
+# (전에는 화물차 수출의 45%가 이름 없는 나라였다). 확인하지 못한 나라는 화면에서 「그 밖」이다. 이름을 짐작해 넣지 말 것.
+COUNTRIES={'103':'한국','105':'중국','106':'대만','107':'몽골','108':'홍콩','110':'베트남','111':'태국','112':'싱가포르','113':'말레이시아','117':'필리핀','118':'인도네시아','120':'캄보디아','123':'인도','124':'파키스탄','125':'스리랑카','127':'방글라데시','129':'마카오','134':'이라크','137':'사우디아라비아','138':'쿠웨이트','140':'카타르','141':'오만','143':'이스라엘','144':'요르단','147':'아랍에미리트','153':'카자흐스탄','157':'조지아',
+ '202':'노르웨이','203':'스웨덴','204':'덴마크','205':'영국','206':'아일랜드','207':'네덜란드','208':'벨기에','209':'룩셈부르크','210':'프랑스','213':'독일','215':'스위스','217':'포르투갈','218':'스페인','220':'이탈리아','223':'폴란드','224':'러시아','225':'오스트리아','227':'헝가리','230':'그리스','231':'루마니아','233':'키프로스','234':'튀르키예','238':'우크라이나','245':'체코',
+ '302':'캐나다','304':'미국','305':'멕시코','306':'과테말라','312':'파나마','324':'푸에르토리코','401':'콜롬비아','407':'페루','409':'칠레','410':'브라질','413':'아르헨티나','501':'모로코','506':'이집트','524':'나이지리아','541':'케냐','543':'탄자니아','551':'남아프리카공화국','601':'호주','606':'뉴질랜드'}
 def fetch(url):
  for attempt in range(3):
   try:
@@ -157,6 +161,49 @@ def validate_history(world,latest):
  missing=required-set(world)
  if missing:raise ValueError(f'Missing published history: {sorted(missing)}')
 
+def same_data(path,doc):
+ """확인 시각만 다르면 같은 자료다 — 그때는 다시 쓰지 않는다(2MB 파일이 30분마다 커밋으로 쌓였다).
+ 확인 시각은 status.json 에 있다. 파일이 없거나 깨졌으면 새로 쓴다."""
+ try:old=json.loads(gzip.decompress(path.read_bytes()))
+ except Exception:return False
+ return {k:v for k,v in old.items() if k!='checkedAt'}=={k:v for k,v in doc.items() if k!='checkedAt'}
+
+def screen_files(doc):
+ """화면이 받는 가벼운 자료. main.json = 첫 화면(세계 합계 + 최신월 나라 비중), country/<코드>.json = 나라를 골랐을 때만.
+ 이름 없는 나라까지 든 전체 자료(exports.json.gz, 2MB)는 화면이 받지 않는다. 값은 원자료 그대로(천 엔)다."""
+ latest=doc['latestMonth'];months=sorted({m for item in doc['items'] for m in item['series']['WORLD']})
+ def cell(rows,m,key):return rows.get(m,{}).get(key)
+ items=[];units={}
+ for item in doc['items']:
+  world=item['series']['WORLD'];found={r['unit'] for r in world.values()}
+  # 단위가 하나로 일정한 품목만 수량을 싣는다 — 섞이면 수량·단가를 견줄 수 없다.
+  units[item['id']]=unit=found.pop() if len(found)==1 else None
+  share=[[c,cell(item['series'].get(c,{}),latest,'value')] for c in doc['countries']]
+  out={k:item[k] for k in ('id','name','group','hs','note')}
+  out['value']=[cell(world,m,'value') for m in months]
+  if unit:out.update(unit=unit,quantity=[cell(world,m,'quantity') for m in months])
+  out['share']=sorted(([c,v] for c,v in share if v),key=lambda x:-x[1])
+  items.append(out)
+ recent=months[-12:];size={c:sum(cell(i['series'].get(c,{}),m,'value') or 0 for i in doc['items'] for m in recent) for c in doc['countries']}
+ files={'main.json':dict(latestMonth=latest,valueUnit=doc['valueUnit'],months=months,
+  countries=[[c,doc['countries'][c]] for c in sorted(size,key=lambda c:-size[c])],items=items,
+  sources=[dict(label=s['label'],url=s['url']) for s in doc['sources']],sourceHome=doc['sourceHome'],calendar=doc['calendar'])}
+ for c,name in doc['countries'].items():
+  rows={}
+  for item in doc['items']:
+   mine=item['series'].get(c,{})
+   if not any(r['value'] for r in mine.values()):continue
+   rows[item['id']]={'value':[cell(mine,m,'value') for m in months]}
+   if units[item['id']]:rows[item['id']]['quantity']=[cell(mine,m,'quantity') for m in months]
+  files[f'country/{c}.json']=dict(code=c,name=name,latestMonth=latest,months=months,items=rows)
+ return files
+
+def write_screen_files(data,doc):
+ (data/'country').mkdir(exist_ok=True)
+ for name,body in screen_files(doc).items():
+  path=data/name;temp=path.with_suffix('.tmp')
+  temp.write_text(json.dumps(body,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8');temp.replace(path)
+
 def main():
  data=ROOT/'data';data.mkdir(exist_ok=True)
  now=dt.datetime.now(dt.timezone(dt.timedelta(hours=9)))
@@ -193,7 +240,10 @@ def main():
    items.append(dict(id=item_id,name=name,group=group,hs=prefixes,note=note,series=series))
   doc=dict(title='일본 수출 트래커',latestMonth=f'{year}-{month:02}',checkedAt=now.isoformat(),valueUnit='천 엔',displayMonths=60,countries=COUNTRIES,items=items,sources=[s for snap in snapshots for s in snap['sources']],sourceHome='https://www.customs.go.jp/toukei/info/tsdl.htm',calendar='https://www.customs.go.jp/toukei/calendar/calend.htm')
   for snap in snapshots:(data/f'year-{snap["year"]}.json.gz').write_bytes(gzip.compress(json.dumps(snap,ensure_ascii=False,separators=(',',':')).encode(),mtime=0))
-  target=data/'exports.json.gz';temp=data/'exports.tmp';temp.write_bytes(gzip.compress(json.dumps(doc,ensure_ascii=False,separators=(',',':')).encode(),mtime=0));temp.replace(target)
+  target=data/'exports.json.gz'
+  if not same_data(target,doc):
+   temp=data/'exports.tmp';temp.write_bytes(gzip.compress(json.dumps(doc,ensure_ascii=False,separators=(',',':')).encode(),mtime=0));temp.replace(target)
+  write_screen_files(data,doc)
   status.update(ok=True,latestMonth=doc['latestMonth'],items=len(items))
   print(json.dumps(status,ensure_ascii=False))
  except Exception as e:

@@ -1,7 +1,7 @@
 # Expanded trade discovery
 
-The discovery panels screen source classifications independently of the curated
-company catalog. They do not claim to cover every national tariff line.
+The 「5년 신고가」 · 「신고가 근접」 lists screen source classifications independently of
+the curated company catalog (「주요 품목」). They do not claim to cover every national tariff line.
 
 - Japan: every reported HS4 and HS6 code in the full national export CSVs.
   HS4 parents and HS6 children overlap; their counts and amounts must not be summed.
@@ -19,7 +19,12 @@ company catalog. They do not claim to cover every national tariff line.
 Each collector atomically replaces discovery.json only after validation, rejects
 publication regressions and writes discovery-status.json independently of the
 curated collector. Existing daily workflows run both collectors and preserve the
-last valid snapshot on failure. The UI displays discovery failures separately.
+last valid snapshot on failure. The UI displays discovery failures separately and shows
+「—」 instead of a count of zero (`load.mjs`, `board.mjs`).
+
+On screen, an HS6 child is folded into its HS4 parent when the parent is in the same or a
+stronger list; otherwise it stands alone. Japanese items below 1 bil JPY a month are left
+out of the lists but can be found by search (`items.mjs`).
 
 Company files are editorial product associations with primary-source references.
 They do not establish the named company's share of customs totals, shipment origin
@@ -31,3 +36,4 @@ Run:
     python -m unittest discover -s japan-exports/tests -v
     python -m unittest discover -s us-trade/tests -v
     node trade-shared/discovery.test.mjs
+    node trade-shared/highlights.test.mjs

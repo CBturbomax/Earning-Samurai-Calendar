@@ -66,6 +66,17 @@ class DiscoveryTests(unittest.TestCase):
                 with self.assertRaises(ValueError): discover.write_snapshot({'latestMonth':'2026-07'})
             self.assertEqual(artifact.read_bytes(),before)
 
+    def test_only_the_check_time_changing_keeps_the_file(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);(root/'data').mkdir();artifact=root/'data'/'discovery.json'
+            with patch.object(discover,'ROOT',root):
+                discover.write_snapshot({'latestMonth':'2026-08','checkedAt':'a','items':[1]})
+                before=artifact.read_bytes()
+                discover.write_snapshot({'latestMonth':'2026-08','checkedAt':'b','items':[1]})
+                self.assertEqual(artifact.read_bytes(),before)
+                discover.write_snapshot({'latestMonth':'2026-08','checkedAt':'c','items':[2]})
+                self.assertEqual(json.loads(artifact.read_text()),{'latestMonth':'2026-08','checkedAt':'c','items':[2]})
+
     def test_exact_sixty_month_window(self):
         months=months_ending('2026-08')
         self.assertEqual((len(months),months[0],months[-1]),(60,'2021-09','2026-08'))
