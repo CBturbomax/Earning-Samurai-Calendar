@@ -12,12 +12,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {id: tw, tool: run, prof: "", runs: 5, jobs: "before/tw:/before/tw/ after/tw:/after/tw/ after/tw2:/after/tw2/"}
+          - {id: trace, tool: trace, prof: "", runs: 1, jobs: "before/earn:/before/earn/ after/earn:/after/earn/"}
           - {id: beauty, tool: run, prof: "", runs: 5, jobs: "before/beauty:/before/beauty/ after/beauty:/after/beauty/"}
-          - {id: earn-after, tool: run, prof: "", runs: 5, jobs: "after/earn:/after/earn/"}
-          - {id: prof, tool: prof, prof: "", runs: 1, jobs: "after/beauty:/after/beauty/ after/tw:/after/tw/ after/earn:/after/earn/"}
           - {id: look-beauty, tool: look, prof: "", runs: 1, jobs: "beauty"}
-          - {id: look-earn, tool: look, prof: "", runs: 1, jobs: "earn"}
     steps:
       - uses: actions/checkout@v4
       - name: 준비
