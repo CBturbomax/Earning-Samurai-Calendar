@@ -2,15 +2,197 @@
  "key": "us:TTE",
  "cur": "USD",
  "unit": "million",
+ "note": "토탈에너지스 부문별 외부 매출(소비세 차감 = 연결 Revenues from sales 기준). 2022년부터의 5부문 구분만(2021년 이전 iGRP 구분·2Q22 재작성치는 못 구해 비움). 1Q22·1Q23·2Q23·1Q24·2Q24·1Q25·2Q25 는 사이트 총매출이 소비세 포함 Sales 라 합이 0.90~0.93 — 총매출 쪽을 Revenues from sales 로 고쳐야 맞음. / 공시에서 읽어 옮긴 값(2026-12-24 빈칸 채우기) — 사업부: 외부 고객 매출에서 소비세를 뺀 값(합 = 매출, 본사분 0.1% 미만은 제외) · 실적: 매출 = 소비세 뺀 Revenues from sales, 매출총이익 = 매출 − 구매원가(재고 변동 반영). 2Q20·1Q21·2Q21·2Q22 는 카드 매출이 소비세 포함 값이라 앞뒤와 기준이 달라 다시 적음",
  "seg": {
   "names": [
    "탐사·생산",
    "통합 LNG",
    "통합 전력",
    "정유·화학",
-   "마케팅·서비스"
+   "마케팅·서비스",
+   "통합 가스·재생·전력"
   ],
   "periods": [
+   {
+    "end": "2018-03-31",
+    "months": 3,
+    "label": "1Q18",
+    "v": {
+     "탐사·생산": 2218,
+     "통합 가스·재생·전력": 4340,
+     "정유·화학": 20892,
+     "마케팅·서비스": 15836
+    },
+    "src": "6-K 2019-04-26 EX-99.1 부문 표(외부 매출−소비세)"
+   },
+   {
+    "end": "2018-06-30",
+    "months": 3,
+    "label": "2Q18",
+    "v": {
+     "탐사·생산": 3119,
+     "통합 가스·재생·전력": 3547,
+     "정유·화학": 22482,
+     "마케팅·서비스": 16957
+    },
+    "src": "6-K 2019-07-25 EX-99.1 부문 표(외부 매출−소비세)"
+   },
+   {
+    "end": "2018-09-30",
+    "months": 3,
+    "label": "3Q18",
+    "v": {
+     "탐사·생산": 2433,
+     "통합 가스·재생·전력": 5568,
+     "정유·화학": 22749,
+     "마케팅·서비스": 17650
+    },
+    "src": "6-K 2019-10-30 EX-99.1 부문 표(외부 매출−소비세)"
+   },
+   {
+    "end": "2018-12-31",
+    "months": 3,
+    "label": "4Q18",
+    "v": {
+     "탐사·생산": 2119,
+     "통합 가스·재생·전력": 3781,
+     "정유·화학": 22543,
+     "마케팅·서비스": 17865
+    },
+    "src": "6-K 2020-02-06 EX-99.1 부문 표(외부 매출−소비세)"
+   },
+   {
+    "end": "2019-03-31",
+    "months": 3,
+    "label": "1Q19",
+    "v": {
+     "탐사·생산": 1794,
+     "통합 가스·재생·전력": 6419,
+     "정유·화학": 20935,
+     "마케팅·서비스": 15974
+    },
+    "src": "6-K 2019-07-25 EX-99.1 부문 표(외부 매출−소비세)"
+   },
+   {
+    "end": "2019-06-30",
+    "months": 3,
+    "label": "2Q19",
+    "v": {
+     "탐사·생산": 2273,
+     "통합 가스·재생·전력": 3789,
+     "정유·화학": 21748,
+     "마케팅·서비스": 17392
+    },
+    "src": "6-K 2020-07-30 EX-99.1 부문 표(외부 매출−소비세)"
+   },
+   {
+    "end": "2019-09-30",
+    "months": 3,
+    "label": "3Q19",
+    "v": {
+     "탐사·생산": 1631,
+     "통합 가스·재생·전력": 3667,
+     "정유·화학": 20625,
+     "마케팅·서비스": 16613
+    },
+    "src": "6-K 2020-10-30 EX-99.1 부문 표(외부 매출−소비세)"
+   },
+   {
+    "end": "2019-12-31",
+    "months": 3,
+    "label": "4Q19",
+    "v": {
+     "탐사·생산": 1563,
+     "통합 가스·재생·전력": 4292,
+     "정유·화학": 21275,
+     "마케팅·서비스": 16249
+    },
+    "src": "6-K 2021-02-09 EX-99.1 부문 표(외부 매출−소비세)"
+   },
+   {
+    "end": "2020-03-31",
+    "months": 3,
+    "label": "1Q20",
+    "v": {
+     "탐사·생산": 1582,
+     "통합 가스·재생·전력": 5090,
+     "정유·화학": 17873,
+     "마케팅·서비스": 14032
+    },
+    "src": "6-K 2021-04-29 EX-99.1 부문 표(외부 매출−소비세)"
+   },
+   {
+    "end": "2020-09-30",
+    "months": 3,
+    "label": "3Q20",
+    "v": {
+     "탐사·생산": 1142,
+     "통합 가스·재생·전력": 1995,
+     "정유·화학": 12949,
+     "마케팅·서비스": 11130
+    },
+    "src": "6-K 2021-10-28 EX-99.1 부문 표(외부 매출−소비세)"
+   },
+   {
+    "end": "2020-12-31",
+    "months": 3,
+    "label": "4Q20",
+    "v": {
+     "탐사·생산": 1257,
+     "통합 가스·재생·전력": 5231,
+     "정유·화학": 14424,
+     "마케팅·서비스": 11426
+    },
+    "src": "6-K 2022-02-10 EX-99.1 부문 표(외부 매출−소비세)"
+   },
+   {
+    "end": "2021-03-31",
+    "months": 3,
+    "label": "1Q21",
+    "v": {
+     "탐사·생산": 1514,
+     "통합 가스·재생·전력": 5502,
+     "정유·화학": 18796,
+     "마케팅·서비스": 12814
+    },
+    "src": "6-K 2022-04-28 EX-99.1 부문 표(외부 매출−소비세)"
+   },
+   {
+    "end": "2021-06-30",
+    "months": 3,
+    "label": "2Q21",
+    "v": {
+     "탐사·생산": 1743,
+     "통합 가스·재생·전력": 5086,
+     "정유·화학": 20628,
+     "마케팅·서비스": 14176
+    },
+    "src": "6-K 2021-10-28 9개월−1Q−3Q EX-99.1 부문 표(외부 매출−소비세)"
+   },
+   {
+    "end": "2021-09-30",
+    "months": 3,
+    "label": "3Q21",
+    "v": {
+     "탐사·생산": 1921,
+     "통합 가스·재생·전력": 8482,
+     "정유·화학": 22525,
+     "마케팅·서비스": 16135
+    },
+    "src": "6-K 2022-02-10 EX-99.1 부문 표(외부 매출−소비세)"
+   },
+   {
+    "end": "2021-12-31",
+    "months": 3,
+    "label": "4Q21",
+    "v": {
+     "탐사·생산": 2068,
+     "통합 가스·재생·전력": 11634,
+     "정유·화학": 24543,
+     "마케팅·서비스": 17042
+    },
+    "src": "6-K 2023-02-08 EX-99.1 부문 표(외부 매출−소비세)"
+   },
    {
     "end": "2022-03-31",
     "months": 3,
@@ -22,6 +204,19 @@
      "마케팅·서비스": 18685
     },
     "src": "6-K 1Q23 보도자료(2022 재작성 부문표) · 부문 외부매출 − 소비세(=Revenues from sales 기준, Corporate 0~15 제외)"
+   },
+   {
+    "end": "2022-06-30",
+    "months": 3,
+    "label": "2Q22",
+    "v": {
+     "탐사·생산": 2521,
+     "통합 LNG": 3901,
+     "통합 전력": 6380,
+     "정유·화학": 34875,
+     "마케팅·서비스": 22764
+    },
+    "src": "6-K 2023-10-26 9개월−1Q−3Q EX-99.1 부문 표(외부 매출−소비세)"
    },
    {
     "end": "2022-09-30",
@@ -227,7 +422,362 @@
     },
     "src": "6-K 3Q26 보도자료 · 부문 외부매출 − 소비세(=Revenues from sales 기준, Corporate 0~15 제외)"
    }
+  ],
+  "marks": [
+   [
+    "1Q22",
+    "사업부 기준 바뀜"
+   ]
   ]
  },
- "note": "토탈에너지스 부문별 외부 매출(소비세 차감 = 연결 Revenues from sales 기준). 2022년부터의 5부문 구분만(2021년 이전 iGRP 구분·2Q22 재작성치는 못 구해 비움). 1Q22·1Q23·2Q23·1Q24·2Q24·1Q25·2Q25 는 사이트 총매출이 소비세 포함 Sales 라 합이 0.90~0.93 — 총매출 쪽을 Revenues from sales 로 고쳐야 맞음."
+ "fin": {
+  "periods": [
+   {
+    "end": "2018-03-31",
+    "months": 3,
+    "rev": 43292,
+    "gp": 13846,
+    "src": "6-K 분기 보도자료 EX-99.1 손익표(Revenues from sales − Purchases, net of inventory variation)"
+   },
+   {
+    "end": "2018-06-30",
+    "months": 3,
+    "rev": 46102,
+    "gp": 15503,
+    "src": "6-K 분기 보도자료 EX-99.1 손익표(Revenues from sales − Purchases, net of inventory variation)"
+   },
+   {
+    "end": "2018-09-30",
+    "months": 3,
+    "rev": 48400,
+    "gp": 16049,
+    "src": "6-K 분기 보도자료 EX-99.1 손익표(Revenues from sales − Purchases, net of inventory variation)"
+   },
+   {
+    "end": "2018-12-31",
+    "months": 3,
+    "rev": 46312,
+    "gp": 12892,
+    "src": "6-K 분기 보도자료 EX-99.1 손익표(Revenues from sales − Purchases, net of inventory variation)"
+   },
+   {
+    "end": "2019-03-31",
+    "months": 3,
+    "rev": 45124,
+    "gp": 15403,
+    "src": "6-K 분기 보도자료 EX-99.1 손익표(Revenues from sales − Purchases, net of inventory variation)"
+   },
+   {
+    "end": "2019-06-30",
+    "months": 3,
+    "rev": 45202,
+    "gp": 14812,
+    "src": "6-K 분기 보도자료 EX-99.1 손익표(Revenues from sales − Purchases, net of inventory variation)"
+   },
+   {
+    "end": "2019-09-30",
+    "months": 3,
+    "rev": 42538,
+    "gp": 14640,
+    "src": "6-K 분기 보도자료 EX-99.1 손익표(Revenues from sales − Purchases, net of inventory variation)"
+   },
+   {
+    "end": "2019-12-31",
+    "months": 3,
+    "rev": 43385,
+    "gp": 15173,
+    "src": "6-K 분기 보도자료 EX-99.1 손익표(Revenues from sales − Purchases, net of inventory variation)"
+   },
+   {
+    "end": "2020-03-31",
+    "months": 3,
+    "rev": 38577,
+    "gp": 10509,
+    "src": "6-K 분기 보도자료 EX-99.1 손익표(Revenues from sales − Purchases, net of inventory variation)"
+   },
+   {
+    "end": "2020-06-30",
+    "months": 3,
+    "rev": 21562,
+    "gp": 9537,
+    "src": "6-K 분기 보도자료 EX-99.1 손익표(Revenues from sales − Purchases, net of inventory variation)"
+   },
+   {
+    "end": "2020-09-30",
+    "months": 3,
+    "rev": 27217,
+    "gp": 10332,
+    "src": "6-K 분기 보도자료 EX-99.1 손익표(Revenues from sales − Purchases, net of inventory variation)"
+   },
+   {
+    "end": "2020-12-31",
+    "months": 3,
+    "rev": 32348,
+    "gp": 11840,
+    "src": "6-K 분기 보도자료 EX-99.1 손익표(Revenues from sales − Purchases, net of inventory variation)"
+   },
+   {
+    "end": "2021-03-31",
+    "months": 3,
+    "rev": 38633,
+    "gp": 15235,
+    "src": "6-K 분기 보도자료 EX-99.1 손익표(Revenues from sales − Purchases, net of inventory variation)"
+   },
+   {
+    "end": "2021-06-30",
+    "months": 3,
+    "rev": 41633,
+    "gp": 14914,
+    "src": "6-K 분기 보도자료 EX-99.1 손익표(Revenues from sales − Purchases, net of inventory variation)"
+   },
+   {
+    "end": "2021-09-30",
+    "months": 3,
+    "rev": 49070,
+    "gp": 16726,
+    "src": "6-K 분기 보도자료 EX-99.1 손익표(Revenues from sales − Purchases, net of inventory variation)"
+   },
+   {
+    "end": "2021-12-31",
+    "months": 3,
+    "rev": 55298,
+    "gp": 19137,
+    "src": "6-K 분기 보도자료 EX-99.1 손익표(Revenues from sales − Purchases, net of inventory variation)"
+   },
+   {
+    "end": "2022-03-31",
+    "months": 3,
+    "rev": 63950,
+    "gp": 24302,
+    "src": "6-K 분기 보도자료 EX-99.1 손익표(Revenues from sales − Purchases, net of inventory variation)"
+   },
+   {
+    "end": "2022-06-30",
+    "months": 3,
+    "rev": 70445,
+    "gp": 25002,
+    "src": "6-K 분기 보도자료 EX-99.1 손익표(Revenues from sales − Purchases, net of inventory variation)"
+   },
+   {
+    "end": "2022-09-30",
+    "months": 3,
+    "rev": 64962,
+    "gp": 22160,
+    "src": "6-K 분기 보도자료 EX-99.1 손익표(Revenues from sales − Purchases, net of inventory variation)"
+   },
+   {
+    "end": "2022-12-31",
+    "months": 3,
+    "rev": 63953,
+    "gp": 22398,
+    "src": "6-K 분기 보도자료 EX-99.1 손익표(Revenues from sales − Purchases, net of inventory variation)"
+   },
+   {
+    "end": "2023-03-31",
+    "months": 3,
+    "rev": 58233,
+    "gp": 19882,
+    "src": "6-K 분기 보도자료 EX-99.1 손익표(Revenues from sales − Purchases, net of inventory variation)"
+   },
+   {
+    "end": "2023-06-30",
+    "months": 3,
+    "rev": 51534,
+    "gp": 17670,
+    "src": "6-K 분기 보도자료 EX-99.1 손익표(Revenues from sales − Purchases, net of inventory variation)"
+   },
+   {
+    "end": "2023-09-30",
+    "months": 3,
+    "rev": 54413,
+    "gp": 20737,
+    "src": "6-K 분기 보도자료 EX-99.1 손익표(Revenues from sales − Purchases, net of inventory variation)"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 3,
+    "rev": 54765,
+    "gp": 17615,
+    "src": "6-K 분기 보도자료 EX-99.1 손익표(Revenues from sales − Purchases, net of inventory variation)"
+   },
+   {
+    "end": "2024-03-31",
+    "months": 3,
+    "rev": 51883,
+    "gp": 18103,
+    "src": "6-K 분기 보도자료 EX-99.1 손익표(Revenues from sales − Purchases, net of inventory variation)"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 3,
+    "rev": 49183,
+    "gp": 17066,
+    "src": "6-K 분기 보도자료 EX-99.1 손익표(Revenues from sales − Purchases, net of inventory variation)"
+   },
+   {
+    "end": "2024-09-30",
+    "months": 3,
+    "rev": 47429,
+    "gp": 16004,
+    "src": "6-K 분기 보도자료 EX-99.1 손익표(Revenues from sales − Purchases, net of inventory variation)"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 3,
+    "rev": 47115,
+    "gp": 16773,
+    "src": "6-K 분기 보도자료 EX-99.1 손익표(Revenues from sales − Purchases, net of inventory variation)"
+   },
+   {
+    "end": "2025-03-31",
+    "months": 3,
+    "rev": 47899,
+    "gp": 17044,
+    "src": "6-K 분기 보도자료 EX-99.1 손익표(Revenues from sales − Purchases, net of inventory variation)"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 3,
+    "rev": 44676,
+    "gp": 15518,
+    "src": "6-K 분기 보도자료 EX-99.1 손익표(Revenues from sales − Purchases, net of inventory variation)"
+   },
+   {
+    "end": "2025-09-30",
+    "months": 3,
+    "rev": 43844,
+    "gp": 16653,
+    "src": "6-K 분기 보도자료 EX-99.1 손익표(Revenues from sales − Purchases, net of inventory variation)"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 3,
+    "rev": 45925,
+    "gp": 16389,
+    "src": "6-K 분기 보도자료 EX-99.1 손익표(Revenues from sales − Purchases, net of inventory variation)"
+   },
+   {
+    "end": "2026-03-31",
+    "months": 3,
+    "rev": 49516,
+    "gp": 22169,
+    "src": "6-K 분기 보도자료 EX-99.1 손익표(Revenues from sales − Purchases, net of inventory variation)"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 3,
+    "rev": 57097,
+    "gp": 18789,
+    "src": "6-K 분기 보도자료 EX-99.1 손익표(Revenues from sales − Purchases, net of inventory variation)"
+   },
+   {
+    "end": "2026-09-30",
+    "months": 3,
+    "rev": 61859,
+    "gp": 26654,
+    "src": "6-K 분기 보도자료 EX-99.1 손익표(Revenues from sales − Purchases, net of inventory variation)"
+   }
+  ]
+ },
+ "none": {
+  "geo": "연간 보고서(20-F XBRL, 2018~2025)에만 지역별 매출 표. 분기 보도자료·반기 보고서에는 부문 표만 있음",
+  "ord": "석유·가스 회사로 수주·수주잔고를 발표하지 않음(분기 보도자료·반기 보고서 확인)"
+ },
+ "annual": {
+  "geo": {
+   "names": [
+    "아프리카",
+    "프랑스",
+    "북미",
+    "기타 유럽",
+    "기타 지역"
+   ],
+   "periods": [
+    {
+     "end": "2018-12-31",
+     "v": {
+      "아프리카": 22263.0,
+      "프랑스": 47716.0,
+      "북미": 22243.0,
+      "기타 유럽": 99465.0,
+      "기타 지역": 17676.0
+     }
+    },
+    {
+     "end": "2019-12-31",
+     "v": {
+      "아프리카": 21303.0,
+      "프랑스": 43877.0,
+      "북미": 19946.0,
+      "기타 유럽": 99176.0,
+      "기타 지역": 16014.0
+     }
+    },
+    {
+     "end": "2020-12-31",
+     "v": {
+      "아프리카": 16011.0,
+      "프랑스": 32748.0,
+      "북미": 13258.0,
+      "기타 유럽": 67292.0,
+      "기타 지역": 11376.0
+     }
+    },
+    {
+     "end": "2021-12-31",
+     "v": {
+      "아프리카": 19520.0,
+      "프랑스": 43316.0,
+      "북미": 22998.0,
+      "기타 유럽": 85072.0,
+      "기타 지역": 34957.0
+     }
+    },
+    {
+     "end": "2022-12-31",
+     "v": {
+      "아프리카": 24582.0,
+      "프랑스": 58411.0,
+      "북미": 33188.0,
+      "기타 유럽": 122641.0,
+      "기타 지역": 42177.0
+     }
+    },
+    {
+     "end": "2023-12-31",
+     "v": {
+      "아프리카": 21709.0,
+      "프랑스": 55610.0,
+      "북미": 22219.0,
+      "기타 유럽": 97662.0,
+      "기타 지역": 39928.0
+     }
+    },
+    {
+     "end": "2024-12-31",
+     "v": {
+      "아프리카": 21901.0,
+      "프랑스": 49269.0,
+      "북미": 17915.0,
+      "기타 유럽": 89077.0,
+      "기타 지역": 36388.0
+     }
+    },
+    {
+     "end": "2025-12-31",
+     "v": {
+      "아프리카": 20012.0,
+      "프랑스": 45866.0,
+      "북미": 14463.0,
+      "기타 유럽": 90558.0,
+      "기타 지역": 30297.0
+     }
+    }
+   ]
+  }
+ },
+ "basis": {
+  "seg": "외부 고객 매출에서 소비세를 뺀 값(합 = 매출, 본사분 0.1% 미만은 제외)",
+  "fin": "매출 = 소비세 뺀 Revenues from sales, 매출총이익 = 매출 − 구매원가(재고 변동 반영). 2Q20·1Q21·2Q21·2Q22 는 카드 매출이 소비세 포함 값이라 앞뒤와 기준이 달라 다시 적음"
+ }
 }

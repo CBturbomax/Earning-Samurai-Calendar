@@ -1,0 +1,302 @@
+{
+ "key": "us:NRIX",
+ "cur": "USD",
+ "unit": "million",
+ "note": "공시에서 읽어 옮긴 값(2026-12-24 빈칸 채우기) — 사업부: 손익계산서의 협업·라이선스 매출(라이선스 줄이 없는 분기는 매출 전부가 협업 수익)",
+ "seg": {
+  "names": [
+   "라이선스 매출",
+   "협업 수익"
+  ],
+  "periods": [
+   {
+    "end": "2019-02-28",
+    "months": 3,
+    "label": "1Q19",
+    "v": {
+     "협업 수익": 9.234
+    },
+    "src": "손익계산서 Collaboration/License revenue (10-Q·10-K)"
+   },
+   {
+    "end": "2019-05-31",
+    "months": 3,
+    "label": "2Q19",
+    "v": {
+     "협업 수익": 9.439
+    },
+    "src": "손익계산서 Collaboration/License revenue (10-Q·10-K)"
+   },
+   {
+    "end": "2019-08-31",
+    "months": 3,
+    "label": "3Q19",
+    "v": {
+     "협업 수익": 10.58
+    },
+    "src": "손익계산서 Collaboration/License revenue (10-Q·10-K)"
+   },
+   {
+    "end": "2019-11-30",
+    "months": 3,
+    "label": "4Q19",
+    "v": {
+     "협업 수익": 1.862
+    },
+    "src": "손익계산서 Collaboration/License revenue (10-Q·10-K)"
+   },
+   {
+    "end": "2020-02-29",
+    "months": 3,
+    "label": "1Q20",
+    "v": {
+     "협업 수익": 2.864
+    },
+    "src": "손익계산서 Collaboration/License revenue (10-Q·10-K)"
+   },
+   {
+    "end": "2020-05-31",
+    "months": 3,
+    "label": "2Q20",
+    "v": {
+     "협업 수익": 4.182
+    },
+    "src": "손익계산서 Collaboration/License revenue (10-Q·10-K)"
+   },
+   {
+    "end": "2020-08-31",
+    "months": 3,
+    "label": "3Q20",
+    "v": {
+     "협업 수익": 4.085
+    },
+    "src": "손익계산서 Collaboration/License revenue (10-Q·10-K)"
+   },
+   {
+    "end": "2020-11-30",
+    "months": 3,
+    "label": "4Q20",
+    "v": {
+     "협업 수익": 6.689
+    },
+    "src": "손익계산서 Collaboration/License revenue (10-Q·10-K)"
+   },
+   {
+    "end": "2021-02-28",
+    "months": 3,
+    "label": "1Q21",
+    "v": {
+     "협업 수익": 5.011
+    },
+    "src": "손익계산서 Collaboration/License revenue (10-Q·10-K)"
+   },
+   {
+    "end": "2021-05-31",
+    "months": 3,
+    "label": "2Q21",
+    "v": {
+     "협업 수익": 7.091
+    },
+    "src": "손익계산서 Collaboration/License revenue (10-Q·10-K)"
+   },
+   {
+    "end": "2021-08-31",
+    "months": 3,
+    "label": "3Q21",
+    "v": {
+     "협업 수익": 10.252
+    },
+    "src": "손익계산서 Collaboration/License revenue (10-Q·10-K)"
+   },
+   {
+    "end": "2021-11-30",
+    "months": 3,
+    "label": "4Q21",
+    "v": {
+     "협업 수익": 7.396
+    },
+    "src": "손익계산서 Collaboration/License revenue (10-Q·10-K)"
+   },
+   {
+    "end": "2022-02-28",
+    "months": 3,
+    "label": "1Q22",
+    "v": {
+     "협업 수익": 9.621
+    },
+    "src": "손익계산서 Collaboration/License revenue (10-Q·10-K)"
+   },
+   {
+    "end": "2022-05-31",
+    "months": 3,
+    "label": "2Q22",
+    "v": {
+     "협업 수익": 11.432
+    },
+    "src": "손익계산서 Collaboration/License revenue (10-Q·10-K)"
+   },
+   {
+    "end": "2022-08-31",
+    "months": 3,
+    "label": "3Q22",
+    "v": {
+     "협업 수익": 10.791
+    },
+    "src": "손익계산서 Collaboration/License revenue (10-Q·10-K)"
+   },
+   {
+    "end": "2022-11-30",
+    "months": 3,
+    "label": "4Q22",
+    "v": {
+     "협업 수익": 6.783
+    },
+    "src": "손익계산서 Collaboration/License revenue (10-Q·10-K)"
+   },
+   {
+    "end": "2023-02-28",
+    "months": 3,
+    "label": "1Q23",
+    "v": {
+     "협업 수익": 12.685
+    },
+    "src": "손익계산서 Collaboration/License revenue (10-Q·10-K)"
+   },
+   {
+    "end": "2023-05-31",
+    "months": 3,
+    "label": "2Q23",
+    "v": {
+     "라이선스 매출": 20.0,
+     "협업 수익": 10.676
+    },
+    "src": "손익계산서 Collaboration/License revenue (10-Q·10-K)"
+   },
+   {
+    "end": "2023-08-31",
+    "months": 3,
+    "label": "3Q23",
+    "v": {
+     "협업 수익": 18.467
+    },
+    "src": "손익계산서 Collaboration/License revenue (10-Q·10-K)"
+   },
+   {
+    "end": "2023-11-30",
+    "months": 3,
+    "label": "4Q23",
+    "v": {
+     "협업 수익": 15.159
+    },
+    "src": "손익계산서 Collaboration/License revenue (10-Q·10-K)"
+   },
+   {
+    "end": "2024-02-29",
+    "months": 3,
+    "label": "1Q24",
+    "v": {
+     "협업 수익": 16.585
+    },
+    "src": "손익계산서 Collaboration/License revenue (10-Q·10-K)"
+   },
+   {
+    "end": "2024-05-31",
+    "months": 3,
+    "label": "2Q24",
+    "v": {
+     "협업 수익": 12.092
+    },
+    "src": "손익계산서 Collaboration/License revenue (10-Q·10-K)"
+   },
+   {
+    "end": "2024-08-31",
+    "months": 3,
+    "label": "3Q24",
+    "v": {
+     "협업 수익": 12.588
+    },
+    "src": "손익계산서 Collaboration/License revenue (10-Q·10-K)"
+   },
+   {
+    "end": "2024-11-30",
+    "months": 3,
+    "label": "4Q24",
+    "v": {
+     "협업 수익": 13.284
+    },
+    "src": "손익계산서 Collaboration/License revenue (10-Q·10-K)"
+   },
+   {
+    "end": "2025-02-28",
+    "months": 3,
+    "label": "1Q25",
+    "v": {
+     "협업 수익": 18.453
+    },
+    "src": "손익계산서 Collaboration/License revenue (10-Q·10-K)"
+   },
+   {
+    "end": "2025-05-31",
+    "months": 3,
+    "label": "2Q25",
+    "v": {
+     "라이선스 매출": 30.0,
+     "협업 수익": 14.056
+    },
+    "src": "손익계산서 Collaboration/License revenue (10-Q·10-K)"
+   },
+   {
+    "end": "2025-08-31",
+    "months": 3,
+    "label": "3Q25",
+    "v": {
+     "협업 수익": 7.894
+    },
+    "src": "손익계산서 Collaboration/License revenue (10-Q·10-K)"
+   },
+   {
+    "end": "2025-11-30",
+    "months": 3,
+    "label": "4Q25",
+    "v": {
+     "협업 수익": 13.577
+    },
+    "src": "손익계산서 Collaboration/License revenue (10-Q·10-K)"
+   },
+   {
+    "end": "2026-02-28",
+    "months": 3,
+    "label": "1Q26",
+    "v": {
+     "협업 수익": 6.252
+    },
+    "src": "손익계산서 Collaboration/License revenue (10-Q·10-K)"
+   },
+   {
+    "end": "2026-05-31",
+    "months": 3,
+    "label": "2Q26",
+    "v": {
+     "협업 수익": 9.043
+    },
+    "src": "손익계산서 Collaboration/License revenue (10-Q·10-K)"
+   },
+   {
+    "end": "2026-08-31",
+    "months": 3,
+    "label": "3Q26",
+    "v": {
+     "라이선스 매출": 653.156,
+     "협업 수익": 19.908
+    },
+    "src": "손익계산서 Collaboration/License revenue (10-Q·10-K)"
+   }
+  ]
+ },
+ "none": {
+  "geo": "지역별 매출 표 없음"
+ },
+ "basis": {
+  "seg": "손익계산서의 협업·라이선스 매출(라이선스 줄이 없는 분기는 매출 전부가 협업 수익)"
+ }
+}
