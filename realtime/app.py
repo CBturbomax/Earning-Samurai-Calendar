@@ -57,7 +57,7 @@ import scrape_fin_intl as fi       # noqa: E402
 import scrape_jp_tdnet as jt       # noqa: E402
 import montable                    # noqa: E402
 import pdftext                     # noqa: E402
-from markets import excluded, blocked, hk_too_small, ETF_TITLE   # noqa: E402
+from markets import excluded, blocked, hk_too_small, unsplit, ETF_TITLE   # noqa: E402
 
 import brief                       # noqa: E402
 # charts(matplotlib, 약 47MB)는 브라우저 그림이 실패할 때만 쓰는 예비 — 그때 불러온다(11/28).
@@ -2232,9 +2232,12 @@ def price_history(key, sec=True):
     sym = {"us": code.replace(".", "-"), "jp": code + ".T", "hk": code.lstrip("0").zfill(4) + ".HK"}.get(mkt)
     if not sym:
         return {}
-    j = json.loads(http_get(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=10y&interval=1d",
+    j = json.loads(http_get(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=10y&interval=1d&events=div%2Csplits",
                             ua=BROWSER_UA, timeout=20))
     r = ((j.get("chart") or {}).get("result") or [{}])[0]
+    cut = unsplit(r)                                     # 야후가 주식분할을 안 고친 옛 시세(시마무라 3대1 이 「2년 -62.9%」로 나갔다 — 12/24)
+    if cut:
+        log("주가: 분할 앞 시세를 고침", key, cut)
     tz = ZoneInfo((r.get("meta") or {}).get("exchangeTimezoneName") or "UTC")
     q = ((r.get("indicators") or {}).get("quote") or [{}])[0]
     cl = q.get("close") or []

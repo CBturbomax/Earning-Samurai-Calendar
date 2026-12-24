@@ -16,6 +16,7 @@ import zlib
 from datetime import datetime, timezone
 from pathlib import Path
 
+from markets import unsplit
 from realtime import pack
 
 HERE = Path(__file__).parent
@@ -33,6 +34,7 @@ def sym(k):
 
 def bars(j):
     r = ((j.get("chart") or {}).get("result") or [{}])[0]
+    unsplit(r)                                               # 야후가 주식분할을 안 고친 옛 시세(여러 번 불러도 한 번만 고쳐진다)
     q = ((r.get("indicators") or {}).get("quote") or [{}])[0]
     ts, cl, hi = r.get("timestamp") or [], q.get("close") or [], q.get("high") or []
     return [(t, c, h if h is not None else c) for t, c, h in zip(ts, cl, hi) if c is not None]
@@ -95,8 +97,8 @@ def main():
     now = datetime.now(timezone.utc)
     today = now.date().isoformat() + ("a" if now.hour < 12 else "p")      # 하루 두 번(아시아 장 마감 뒤 · 미국 장 마감 뒤)
     seen = db.setdefault("seen", {})
-    if db.get("v") != 3:                                     # 1: 3개월봉을 주봉으로 읽음 · 2: 업종 지수용 주봉(w)이 없음 — 다시 받는다                                     # 3개월봉을 주봉으로 읽던 판(1) — 통째로 다시
-        seen.clear(); db["v"] = 3
+    if db.get("v") != 4:                                     # 1: 3개월봉을 주봉으로 읽음 · 2: 업종 지수용 주봉(w)이 없음 · 3: 주식분할을 안 고침 — 통째로 다시 받는다
+        seen.clear(); db["v"] = 4
     todo = [k for k in todo if seen.get(k) != today]          
     print(f"주가: 오늘 볼 것 {len(todo):,}")
     t0, n, fails = time.time(), 0, 0
@@ -108,11 +110,14 @@ def main():
             continue
         try:
             base = f"https://query1.finance.yahoo.com/v8/finance/chart/{s}"
-            with urllib.request.urlopen(urllib.request.Request(base + "?range=2y&interval=1wk", headers=UA), timeout=20) as r:
+            with urllib.request.urlopen(urllib.request.Request(base + "?range=2y&interval=1wk&events=div%2Csplits", headers=UA), timeout=20) as r:
                 j = json.loads(r.read())
-            with urllib.request.urlopen(urllib.request.Request(base + "?range=max&interval=3mo", headers=UA), timeout=20) as r:
+            with urllib.request.urlopen(urllib.request.Request(base + "?range=max&interval=3mo&events=div%2Csplits", headers=UA), timeout=20) as r:
                 jmax = json.loads(r.read())
             fails = 0
+            cut = unsplit(((j.get("chart") or {}).get("result") or [{}])[0])
+            if cut:
+                print("  분할 앞 시세를 고침", k, cut)
         except urllib.error.HTTPError as e:
             if e.code in (401, 403, 429):
                 fails += 1
