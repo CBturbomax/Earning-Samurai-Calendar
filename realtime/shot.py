@@ -232,7 +232,8 @@ def _shoot(pw, get_src, ev, gh):
         page.add_script_tag(content=GUIDE_JS)
         page.wait_for_timeout(800)
         n = page.evaluate("([ev, gh]) => tgBuild(ev, gh)", [ev, gh])
-        page.add_style_tag(content=".finbox{overflow:visible!important}.finsvg{min-width:0!important;width:100%!important}")
+        # scroll-padding: 사이트 맨 위 줄(12/24)이 이 값을 주면서, 높이 1,088~1,200px 인 그림은 112px 아래로 밀려 찍혀 밑이 잘렸다.
+        page.add_style_tag(content="html{scroll-padding:0!important}.finbox{overflow:visible!important}.finsvg{min-width:0!important;width:100%!important}")
         return [el.screenshot(type="png") for el in page.query_selector_all("#tgshot .tgpart")][:n]
     finally:
         try:

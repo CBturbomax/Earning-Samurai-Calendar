@@ -26,11 +26,13 @@
 결과: data/financials_jp.json  (financials_intl.json 과 같은 꼴)
 """
 import io
+import itertools
 import json
 import os
 import re
 import sys
 import time
+import http.client
 import urllib.error
 import urllib.request
 import zipfile
@@ -113,7 +115,7 @@ def get(url, binary=False, timeout=30):
         if e.code == 404:
             return None
         raise Throttled(f"HTTP {e.code}")
-    except (urllib.error.URLError, TimeoutError, OSError, ValueError) as e:
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError, http.client.HTTPException) as e:
         raise Throttled(str(e))
 
 
@@ -525,6 +527,283 @@ def read_segments(blob):
 # 부문 이름 끝 번호 — 반기보고서 양식에서만 「Japan001」「Overseas002」로 붙는다(시마무라 8227 · 지치부철도 · 와카모토). 같은 부문인데 이름이
 # 달라 앞 누계를 못 빼 **아홉 달 누계가 석 달 칸에 앉았다**(12/24 알림 그림에 일본 5,375억 엔 — 실제 1,856억 엔).
 SEG_NUM = re.compile(r"(?<=[A-Za-z])0\d\d$")
+# ── 부문별 이익 ──────────────────────────────────────────────────────────
+#
+# 매출을 읽는 그 부문 표에 이익 줄도 같이 태그돼 있다(회원님 12/24: 사업부별 영업이익·이익률 그림). **read_segments 를 넓히지 않고
+# 따로 읽는다** — 그쪽은 0 이하를 버리는데 이익은 적자가 정상이고, 돌려주는 모양을 실시간 서버·옛 이력 수집기도 쓴다.
+# 저장도 새 칸(segments_jp.json 의 "op")이라 옛 소비자는 모르고 지나간다. 분기로 되돌리는 일은 segop_jp.py 몫이다.
+#
+# 이익의 종류는 태그가 말해 준다(괄호는 실제로 본 회사): OperatingIncome·OperatingProfitLossIFRS = 영업이익(소니·도요타),
+# OrdinaryIncome = 경상이익(일본우정), ProfitLossBeforeTaxIFRS = 세전이익(소프트뱅크그룹), ProfitLossAttributableToOwnersOfParent =
+# 순이익(미쓰비시상사·다이후쿠). SegmentProfitLossIFRS 는 회사마다 다른 이익이라 **그 줄의 머리글과 각주**로 가린다 —
+# 이토추 「営業利益」, 히타치 「Adjusted EBITA」, 리크루트 「EBITDA+S」. 못 가리면 "부문이익".
+SEG_OP = [(re.compile(p), r, b) for p, r, b in (
+    (r"^Operating(Income|Profit|IncomeLoss|ProfitLoss|Loss)(SegmentInformation)?$", 0, "영업이익"),   # 뒤 꼬리는 시마즈·GS유아사
+    (r"^(NonGAAP|Adjusted|Core|Normalized|Underlying)\w*Operating(Income|Profit)\w*$", 1, "조정 영업이익"),
+    (r"^Segment(Profit|Income|Loss)\w*$|^Business(Profit|Income)\w*$|^ProfitLossFromBusinessActivities$", 1, "부문이익"),
+    (r"^BeforeConsidering\w*$", 1, "조정 영업이익"),                          # 라쿠텐 — 모바일 생태계 기여액을 옮기기 앞(옛 분기와 이어지는 쪽)
+    (r"^(Adjusted|Operating)?(Segment)?EBITD?A\w*$|^(Adjusted)?(Segment)?EBIT$", 2, "부문이익"),
+    (r"^Profit(Loss)?BeforeFinanc\w*(Income)?Tax\w*$", 2, "EBIT"),             # 일본항공 「財務・法人所得税前利益」
+    (r"^Ordinary(Income|Profit|IncomeLoss|ProfitLoss|Loss)$", 3, "경상이익"),
+    (r"^(ProfitLoss|IncomeLoss|Income|Profit)Before(IncomeTax(es)?|Tax(es)?)\w*$", 4, "세전이익"),
+    (r"^ProfitLoss(ForThePeriod)?AttributableToOwnersOf(The)?(Parent|Company)$|^ProfitLoss$|^NetIncome(Loss)?$", 5, "순이익"),   # ForThePeriod… 는 소지쓰 1분기
+    (r"^(Contribution|Marginal)(Profit|Income|Margin)\w*$", 6, "공헌이익"),
+    (r"^GrossProfit(Loss)?(SegmentInformation)?$", 7, "매출총이익"))]
+# 머리글·라벨·각주의 말 -> 이익 종류. 위에서부터 먼저 맞는 것
+SEG_OP_TEXT = [(re.compile(p, re.I), b) for p, b in (
+    (r"(調整後|修正|Adjusted|Non-?GAAP)[^、。]{0,8}EBITDA", "조정 EBITDA"), (r"EBITDA[+＋]", "조정 EBITDA"), (r"EBITDA", "EBITDA"),
+    (r"EBITA", "부문이익"), (r"(調整後|修正|Adjusted)[^、。]{0,8}EBIT", "조정 EBIT"), (r"EBIT", "EBIT"),
+    (r"(調整後|修正|コア|Non-?GAAP|Core)[^、。]{0,6}営業(利益|損益)", "조정 영업이익"), (r"事業(利益|損益|損失)", "부문이익"),
+    (r"営業(利益|損益|損失)", "영업이익"), (r"経常(利益|損益|損失)", "경상이익"),
+    (r"(財務|金融|利息)[^、。]{0,14}税(引)?前", "EBIT"),
+    (r"税引前|税金等調整前|所得税前", "세전이익"),
+    (r"貢献利益|限界利益", "공헌이익"), (r"売上総利益|粗利", "매출총이익"),
+    (r"純利益|純損益|純損失|(四半期|中間|当期)(利益|損益)", "순이익"))]
+SEG_OP_NOTE = re.compile(r"(?:セグメント|事業別|部門別)[^、。]{0,6}(?:利益|損益|損失)[^、。]{0,30}?(?:は|の(?:合計|算定|測定)[^、。]{0,12}は?)[、，]?([^。]{2,120})")
+IX_TR = re.compile(r"<tr\b.*?</tr>", re.S | re.I)
+LAB_TAG = re.compile(r"<link:label\b([^>]*)>([^<]*)</link:label>")
+LAB_ID = re.compile(r'xlink:label="[^"]*?([A-Za-z0-9]+(?:Member|Membe|Memb|IFRS|Income|ProfitLoss|Profit|EBITDA))(?:_[^"]*)?"')
+SEG_OP_VER = 1
+# 이익률의 분모(같은 표의 매출). 화면 매출의 순위표(SEG_REV)를 먼저 쓰고, 거기 없는 업종별 이름만 뒤에 더한다 —
+# 은행·보험의 経常収益(OrdinaryIncomeBNK·OperatingIncomeINS)은 이름이 이익 같지만 매출이다.
+SEG_OP_REV = [(re.compile(p), r) for p, r in (
+    (r"^(Net|Gross)?(Operating|Ordinary|Sales|Insurance)?(And\w+?)?(Revenues?|Sales|Income)\d?(From|To)(External|Outside)?Customers\d?$", 30),
+    (r"^SalesAndFinancialServicesRevenueToCustomers$", 30),
+    (r"^(Net|Gross)?(Sales)?(And)?(Operating|Insurance|FinancialServices)?Revenues?(\d|BNK|SEC|INS|CNS|RWY|ELE|GAS|TEL|WAT|SEA|ELC|HWY|CNA|INV|LEA)?$", 40),
+    (r"^SalesAndFinancialServicesRevenue$|^OperatingIncomeINS$|^OrdinaryIncomeBNK$", 40))]
+
+
+def seg_op_rev(tag):
+    """이익률의 분모로 쓸 매출 항목의 순위. 외부 고객 매출이 먼저다."""
+    r = seg_rev_rank(tag)
+    if r is not None:
+        return r if r < 7 else r + 30                      # SEG_REV 의 앞 일곱은 외부 매출, 뒤는 내부 포함
+    t = tag[:-4] if tag.endswith("IFRS") else tag
+    return next((r for rx, r in SEG_OP_REV if rx.match(t)), None)
+
+
+def seg_op_kind(tag):
+    """부문 이익 항목이면 (순위, 종류). 아니면 None. 순위가 작을수록 먼저 쓴다 — 영업이익이 있으면 영업이익."""
+    t = tag[:-4] if tag.endswith("IFRS") else tag
+    for rx, r, b in SEG_OP:
+        if rx.match(t):
+            return r, b
+    return None
+
+
+def seg_op_basis(tag, head="", label="", notes=()):
+    """태그 + 그 줄의 머리글·라벨·각주 -> 화면에 적을 이익 종류(SEGOP 의 b 목록)."""
+    k = seg_op_kind(tag)
+    if not k:
+        return None
+    say = lambda t: next((b for rx, b in SEG_OP_TEXT if t and rx.search(t)), None)   # noqa: E731
+    told = say(head) or say(label)
+    if k[1] != "부문이익":
+        # 태그가 말한 종류를 믿되, 머리글이 '조정 뒤' 라고 적었으면 그쪽(태그는 표준 목록에서 가장 가까운 것을 골라 쓴 것이다)
+        return told if told and told.startswith("조정") and told.split()[-1] == k[1] else k[1]
+    if told:
+        return told
+    for n in notes:
+        m = SEG_OP_NOTE.search(n)
+        b = say(m.group(1)) if m else None
+        if b:
+            return b
+    return "부문이익"
+
+
+def _seg_span(st, en):
+    """기간의 달 수(어림). 52·53주 결산도 3·6·9·12 로 떨어진다."""
+    d = (date.fromisoformat(en) - date.fromisoformat(st)).days + 1
+    return next((m for m, lo, hi in ((3, 80, 100), (6, 170, 195), (9, 260, 285), (12, 350, 380)) if lo <= d <= hi), 0)
+
+
+def _seg_local(member):
+    return SEG_PREFIX.sub("", member.split(":")[-1])
+
+
+def _seg_settle(op, rev, tot):
+    """부문 줄의 합이 **회사가 표에 적은 계**와 맞나 -> 뺄 member 집합(맞으면 빈 집합), 안 맞으면 None, 적힌 계가 없으면 "?".
+
+    이름으로 거른 줄만 믿을 수 없다(실측 2,679건 가운데 47건이 안 맞았다). 작은 계가 부문처럼 태그된 회사가 있고(가오 「글로벌
+    컨슈머케어」 = 하이지 + 뷰티 + 화장품, GS유아사 「모빌리티」 = 국내 + 해외 전지 + 리튬), 부문 하나의 태그를 빠뜨린 회사도
+    있다(하모닉드라이브 북미). 앞엣것은 이익·매출이 **함께** 아래 줄들의 합과 같을 때만 빼고, 뒤엣것은 그 표를 버린다."""
+    if not tot:
+        return "?"
+    unit = 1e6 if all(abs(v) % 1e6 == 0 for v in op.values()) else 1e3
+    near = lambda a, b, n: abs(a - b) <= unit * (n + 1)                                    # noqa: E731
+    adj = sum(v for m, v in tot.items() if SEG_SKIP.search(m))
+    marks = [v for m, v in tot.items() if not SEG_SKIP.search(m)]
+
+    def fits(row):
+        s, o = sum(row.values()), sum(v for m, v in row.items() if re.search("NotIncludedInReportable|^Other", _seg_local(m)))
+        return any(near(x, t, len(row)) for x in (s, s - o, s + adj) for t in marks)
+    if not marks:
+        return "?"
+    if fits(op):
+        return set()
+    odd = {m for m in op if re.search(r"^Corporate|^Transfer|Adjust|Headquarter|^Unallocated", _seg_local(m), re.I)}
+    if odd and fits({m: v for m, v in op.items() if m not in odd}):
+        return odd
+    out = set()
+    for p in sorted(op, key=lambda m: -abs(op[m])):        # 작은 계 = 아래 줄 둘 이상의 합
+        rest = [m for m in op if m != p and m not in out][:12]
+        if any(near(sum(op[m] for m in c), op[p], n) and p in rev and near(sum(rev.get(m) or 0 for m in c), rev[p], n)
+               for n in range(2, min(7, len(rest) + 1)) for c in itertools.combinations(rest, n)):
+            out.add(p)
+            if fits({m: v for m, v in op.items() if m not in out}):
+                return out
+    return None
+
+
+def seg_op_doc(facts, heads=None, labels=None, notes=()):
+    """부문 표의 사실들 [(기간, 부문 member, 태그, 값)] -> 공시 하나의 부문 이익표. 없으면 None.
+
+    {"e": 이번 기간 끝, "t": [이익 태그…], "b": [종류…], "m": {부문: 회사가 쓴 이름}, "s": {기간: {부문: [매출, 이익…]}}, "u": 1(적힌 계가 없어 합을 못 견줬다)}
+    **전년 칸도 그대로 담는다** — 다음 해에 사업부를 다시 나누면 옛 분기는 이 칸에만 새 기준으로 남는다. 누계도 여기서 안 푼다."""
+    heads, labels = heads or {}, labels or {}
+    rev, op, tot = {}, {}, {}
+    for span, member, tag, v in facts:
+        r, k = seg_op_rev(tag), seg_op_kind(tag)
+        if SEG_TOTAL.match(member) or SEG_TOTAL.match(_seg_local(member)) or SEG_SKIP.search(member):
+            if r is None and k:
+                tot.setdefault(tag, {}).setdefault(span, {}).setdefault(member, v)
+        elif r is not None:
+            rev.setdefault((r, tag), {}).setdefault(span, {}).setdefault(member, v)
+        elif k:
+            op.setdefault(tag, {}).setdefault(span, {}).setdefault(member, v)
+    spans = [s for d in op.values() for s in d if _seg_span(*s.split("/"))]
+    if not spans:
+        return None
+    end = max(s.split("/")[1] for s in spans)
+    main = max((s for s in spans if s.endswith(end)), key=lambda s: _seg_span(*s.split("/")))        # 이번 기간 누계
+    size = lambda d: len(d.get(main) or {})                                                # noqa: E731
+    # 매출은 공시 하나에 항목 하나로 — 외부 매출이 있는 부문과 내부만 있는 부문을 섞으면 이익률의 분모가 줄마다 달라진다
+    rtag = next((k for k in sorted(rev) if size(rev[k]) >= 2), None)
+    sales = (rev.get(rtag) or {}).get(main) or {}
+    # 한 줄을 두 태그로 갈라 적은 공시가 있다(소지쓰 2025-07: 일곱 부문은 순이익 태그, 하나는 부문이익 태그) — 합이 계와 맞을 때만 한 줄로
+    by = sorted((t for t in op if size(op[t])), key=lambda t: (seg_op_kind(t)[0], -size(op[t]), t))
+    for a, b in itertools.permutations(by[:4], 2):
+        x, y = op[a].get(main) or {}, op[b].get(main) or {}
+        if x and y and not set(x) & set(y) and size(tot.get(a) or {}) and _seg_settle(x, sales, tot[a][main]) is None \
+                and _seg_settle({**x, **y}, sales, tot[a][main]) == set():
+            for s, row in op.pop(b).items():
+                op[a].setdefault(s, {}).update(row)
+            by.remove(b)
+            break
+    tags, drop, unsure = [], set(), 0
+    for t in by:
+        if size(op[t]) < 2:
+            continue
+        got = _seg_settle(op[t][main], sales, (tot.get(t) or {}).get(main))
+        if got is None:
+            continue
+        unsure |= got == "?" and not tags
+        drop |= set() if got == "?" else got
+        tags.append(t)
+    tags = tags[:3]
+    if not tags:
+        return None
+    out, name = {}, {}
+    for s in sorted(set(spans)):
+        row, sold = {}, (rev.get(rtag) or {}).get(s) or {}
+        for m in sorted(({m for t in tags for m in op[t].get(s) or {}} | set(sold)) - drop):
+            n = seg_name(m)
+            vals = [sold.get(m)] + [(op[t].get(s) or {}).get(m) for t in tags]
+            if n in row:                                   # 다듬은 이름이 겹치면 '기타'끼리다(seg_clean 과 같은 셈)
+                vals = [a if b is None else b if a is None else a + b for a, b in zip(row[n], vals)]
+            row[n] = vals
+            name.setdefault(n, labels.get(m) or "")
+        if any(v is not None for r in row.values() for v in r[1:]):
+            out[s] = row
+    if main not in out or len(out[main]) < 2:
+        return None
+    doc = {"e": end, "t": tags, "b": [seg_op_basis(t, heads.get(t), labels.get(t), notes) for t in tags], "m": name, "s": out}
+    if unsure:
+        doc["u"] = 1
+    return doc
+
+
+def read_seg_op(blob):
+    """결산단신 zip -> 부문 이익표(seg_op_doc). 없으면 None."""
+    try:
+        z = zipfile.ZipFile(io.BytesIO(blob))
+    except zipfile.BadZipFile:
+        return None
+    docs, labs = {}, []
+    for n in z.namelist():
+        try:
+            if n.lower().endswith(("ixbrl.htm", ".xbrl")):
+                docs[n] = z.read(n).decode("utf-8", "replace")
+            elif n.endswith("-lab.xml"):
+                labs.append(z.read(n).decode("utf-8", "replace"))
+        except (KeyError, OSError):
+            pass
+    periods = {}
+    for txt in docs.values():
+        for cid, body in CTX_RE.findall(txt):
+            d = {k.lower(): v for k, v in DATE_TAG.findall(body)}
+            if cid not in periods and d.get("startdate") and d.get("enddate"):
+                periods[cid] = d["startdate"] + "/" + d["enddate"]
+    facts, heads, notes = [], {}, []
+    for n, txt in docs.items():
+        base = n.rsplit("/", 1)[-1]
+        # 자본변동표(…ss…)의 열도 Member 문맥이다 — 순이익이 '이익잉여금' 부문의 이익으로 읽힌다
+        if "Attachment" not in n or not SEG_CTX.search(txt) or re.match(r"\d+-[a-z]{2}ss", base):
+            continue
+        had = len(facts)
+        for attrs, inner in IX_FACT.findall(IX_EMPTY.sub("", txt)):
+            a = dict(IX_ATTR.findall(attrs))
+            tag, cid = (a.get("name") or "").rsplit(":", 1)[-1], a.get("contextRef") or ""
+            if a.get("xsi:nil") == "true" or cid not in periods or FORECAST_CTX.search(cid):
+                continue
+            if seg_op_rev(tag) is None and not seg_op_kind(tag):
+                continue
+            member = seg_member(cid)
+            digits = re.sub(r"[^\d.-]", "", TAGS.sub("", inner))
+            if not member or not re.fullmatch(r"-?\d+(\.\d+)?", digits or ""):
+                continue
+            try:
+                v = float(digits) * 10 ** int(a.get("scale") or 0)
+            except ValueError:
+                continue
+            facts.append((periods[cid], member, tag, -v if a.get("sign") == "-" else v))
+        if len(facts) == had:
+            continue
+        for tr in IX_TR.findall(txt):                      # 이익 줄의 머리글 — 숫자가 시작되기 앞의 글
+            i = tr.lower().find("<ix:nonfraction")
+            if i < 0:
+                continue
+            h = re.sub(r"\s+|&#160;|&nbsp;", "", TAGS.sub("", tr[:i]))[:60]
+            for attrs, _x in IX_FACT.findall(IX_EMPTY.sub("", tr[i:])):
+                tag = (dict(IX_ATTR.findall(attrs)).get("name") or "").rsplit(":", 1)[-1]
+                if seg_op_kind(tag):
+                    heads.setdefault(tag, h)
+        flat = re.sub(r"\s+|&#160;|&nbsp;", "", TAGS.sub("", re.sub(r"<style.*?</style>", "", txt, flags=re.S)))
+        notes += [x for x in re.findall(r"[^。]{0,160}セグメント[^。]{0,8}(?:利益|損益|損失)[^。]{0,240}。", flat)][:8]
+    mem, labels = {f[1] for f in facts}, {}
+    for t in labs:
+        for attrs, x in LAB_TAG.findall(t):
+            m = LAB_ID.search(attrs)
+            if not m or not x.strip():
+                continue
+            labels.setdefault(m.group(1), x.strip())
+            for k in mem:
+                if k.endswith(m.group(1)) and m.group(1).startswith(SEG_PREFIX.sub("", k)[:4]):
+                    labels.setdefault(k, x.strip())
+    return seg_op_doc(facts, heads, labels, notes)
+
+
+def seg_op_put(box, doc, day="", keep=9):
+    """부문 이익표 하나를 그 종목 칸에 넣는다 — {이번 기간 끝: {d, t, b, m, s}}. 같은 기간이면 나중 공시(정정)가 이긴다.
+    값은 천 엔으로 줄여 담는다(원문이 백만·천 엔 단위라 잃는 것이 없다). 최근 keep 건만 둔다 — 전년 칸까지 이태 남짓이다."""
+    old = box.get(doc["e"])
+    if old and (old.get("d") or "") > day:
+        return
+    k = lambda v: None if v is None else round(v / 1000)                                 # noqa: E731
+    box[doc["e"]] = {"d": day, "t": doc["t"], "b": doc["b"], "m": doc["m"], **({"u": 1} if doc.get("u") else {}),
+                     "s": {s: {n: [k(v) for v in r] for n, r in row.items()} for s, row in doc["s"].items()}}
+    for e in sorted(box)[:-keep]:
+        del box[e]
 
 
 def seg_clean(row):
@@ -1211,6 +1490,51 @@ def forecast_from(vals):
             out[k] = r[k]
     return out
 
+
+# 업적예상 수정 공시(tse-rvfc)의 칸 이름 — 같은 기간의 '직전 예상'(Previous)과 '새 예상'(Current)이 나란히 있다.
+REV_CTX = re.compile(r"^(Current|Next)(Year|AccumulatedQ2)Duration_(Non)?ConsolidatedMember_"
+                     r"(Previous|Current)Member_(Forecast|Lower|Upper)Member$")
+REV_ORD = ("OrdinaryIncome", "OrdinaryIncomeLoss")
+REV_TAX = ("ProfitBeforeTaxIFRS", "ProfitLossBeforeTaxIFRS", "IncomeBeforeIncomeTaxesUS")
+
+
+def revised_from(vals):
+    """업적예상 수정 공시 -> [{cons, kind(FY·H1), start, end, prev, now, range, was}] — 연결 먼저, 연간 먼저.
+
+    prev·now 는 {rev, opi, ord(경상이익), tax(세전이익), ni}. 범위 예상은 가운데 값을 쓰고 양끝을 range(새)·was(직전)에 남긴다.
+    **영업이익 칸에 경상이익을 대신 넣지 않고**(forecasts_from 은 그렇게 한다), 한 항목의 직전·새 값은 같은 이름에서만 뽑는다 —
+    다른 이름끼리 견주면 없던 상향이 생긴다(12/24 공시 158건을 표의 증감률과 견줘 맞췄다)."""
+    opi = tuple(n for n in NAME_OPI if n not in REV_ORD)
+    recs = {}
+    for k, names in (("rev", NAME_REV), ("opi", opi), ("ord", REV_ORD), ("tax", REV_TAX), ("ni", NAME_NI + ("ProfitIFRS",))):
+        for nm in names:
+            for cid, v, (st, en) in vals.get(nm, []):
+                m = REV_CTX.match(cid)
+                if not (m and st and en):
+                    continue
+                r = recs.setdefault((bool(m[3]), m[1] == "Next", m[2] != "Year", st, en), {})
+                name, sides = r.setdefault(k, (nm, {}))
+                # 매출(NetSales·Sales)을 따로 적은 표의 OperatingRevenues 는 영업이익이다 — 하트시드·구리타공업·산요덴키가 그 칸에 넣었다
+                if name != nm and k == "rev" and nm.startswith("OperatingRevenues"):
+                    name, sides = r.setdefault("opi", (nm, {}))
+                if name == nm:
+                    sides.setdefault(m[4], {}).setdefault(m[5], v)
+    out = []
+    for (non, _, half, st, en), items in sorted(recs.items(), key=lambda x: x[0]):
+        r = {"cons": not non, "kind": "H1" if half else "FY", "start": st, "end": en, "prev": {}, "now": {}, "range": {}, "was": {}}
+        for k, (_, sides) in items.items():
+            for side, to in (("Previous", "prev"), ("Current", "now")):
+                s = sides.get(side) or {}
+                lo, hi = s.get("Lower"), s.get("Upper")
+                if "Forecast" in s:
+                    r[to][k] = s["Forecast"]
+                elif lo is not None and hi is not None:
+                    r[to][k] = (lo + hi) / 2
+                    r["range" if to == "now" else "was"][k] = [lo, hi]
+        out.append(r)
+    return out
+
+
 def collect():
     """최근 며칠치 결산단신을 훑어 분기 수치를 담는다."""
     OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -1245,6 +1569,7 @@ def collect():
     US_DONE.update(us_done)
     us_done = US_DONE
     seg_done = set(load_seg_done())
+    load_seg_op()                               # 부문 이익 — 나중에 붙은 다섯째 장부(SEG_OP_DONE)
     if len(done - seg_done) > 50:
         print(f"  부문을 아직 안 본 공시가 {len(done - seg_done):,}건 있다. 다시 뜯는다.",
               flush=True)
@@ -1273,9 +1598,9 @@ def collect():
             if "米国基準" in (r.get("title") or "") and r["zip"] not in us_done:
                 done.discard(r["zip"])
                 us_done.add(r["zip"])
-            if (r["zip"] in done and r["zip"] in seg_done
+            if (r["zip"] in done and r["zip"] in seg_done and r["zip"] in SEG_OP_DONE
                     and r["zip"] in fcst_done and r["zip"] in narr_done):
-                continue                    # 지난 실행에서 넷 다 봤다
+                continue                    # 지난 실행에서 다섯 다 봤다
             fresh = r["zip"] not in done
             fresh_fc = r["zip"] not in fcst_done
             fresh_nr = r["zip"] not in narr_done
@@ -1290,7 +1615,7 @@ def collect():
                     return save(stocks, done, got, skipped, segs, seg_done, fcst_done, narrs, narr_done)
                 continue
             # **받은 뒤에 '봤다'고 적는다**(12/24) — 먼저 적었더니 한 번 막힌 공시를 다시는 안 받았다.
-            for book in (done, seg_done, fcst_done, narr_done):
+            for book in (done, seg_done, fcst_done, narr_done, SEG_OP_DONE):
                 book.add(r["zip"])
             time.sleep(PAUSE)
             if not blob:
@@ -1311,6 +1636,9 @@ def collect():
 
             for st, en, row in read_segments(blob):
                 segs.setdefault(key, {})[st + "/" + en] = row
+            op = read_seg_op(blob)
+            if op:
+                seg_op_put(SEG_OP_BOX.setdefault(key, {}), op, day)
 
             if fresh_nr:
                 narr = read_narrative(blob)
@@ -1465,6 +1793,24 @@ def load_seg_done():
     return d.get("docs", []) if d.get("v") == SEG_JP_VER else []
 
 
+# 부문 이익표와, 그것까지 뜯어본 공시. save() 의 자리 인자를 또 늘리지 않으려고 US_DONE 처럼 여기 둔다.
+SEG_OP_BOX, SEG_OP_DONE = {}, set()
+
+
+def load_seg_op():
+    """받아둔 부문 이익표(segments_jp.json 의 "op")와 본 공시 장부. 판(SEG_OP_VER)이 다르면 장부만 버리고 다시 뜯는다.
+
+    뒤채움(segop_jp.json)이 이미 읽은 공시도 본 것으로 친다 — 첫 실행이 45일치 이천 건을 다시 받지 않게."""
+    d = _seg_file()
+    SEG_OP_BOX.update(d.get("op") or {})
+    SEG_OP_DONE.update((d.get("op_docs") or []) if d.get("op_v") == SEG_OP_VER else [])
+    try:
+        old = json.loads((HERE / "data" / "segop_jp.json").read_text(encoding="utf-8"))
+        SEG_OP_DONE.update((old.get("docs") or []) if old.get("v") == SEG_OP_VER else [])
+    except (ValueError, OSError):
+        pass
+
+
 # 부문 이름이 그대로 남아 있는 누계 점은 종목당 이만큼만 들고 있는다. 스무 분기면
 # 화면에 그리는 스물두 칸을 거의 채우고, 그 이상은 파일만 무거워진다.
 SEG_KEEP_RAW = 80
@@ -1507,6 +1853,10 @@ def save_segments(raw, seg_done=(), quiet=False):
         "docs": sorted(seg_done)[-6000:],
         "raw": {k: dict(sorted(v.items())[-SEG_KEEP_RAW:]) for k, v in raw.items()},
         "stocks": stocks,
+        # 부문 이익표(천 엔 · 누계 · 전년 칸까지). 분기로 되돌리는 일과 검산은 segop_jp.py 가 한다
+        "op_v": SEG_OP_VER,
+        "op_docs": sorted(SEG_OP_DONE)[-6000:],
+        "op": {k: v for k, v in sorted(SEG_OP_BOX.items()) if v},
     }
     tmp = SEG_OUT.with_suffix(".tmp")
     tmp.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")

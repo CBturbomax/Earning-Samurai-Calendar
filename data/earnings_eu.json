@@ -1,62 +1,62 @@
 {
  "source": "stockanalysis.com 개요 페이지의 다음 발표일 (scrape_eu.py)",
- "ts": "2026-12-23T22:11",
+ "ts": "2026-12-24T12:48",
  "companies": {
   "OR": {
    "name": "로레알",
    "en": "L'Oréal",
    "sector": "화장품·미용",
    "cur": "EUR",
-   "cap": 241991668091.0
+   "cap": 242471651565.0
   },
   "BEI": {
    "name": "바이어스도르프",
    "en": "Beiersdorf",
    "sector": "화장품·미용",
    "cur": "EUR",
-   "cap": 16582241492.0
+   "cap": 16678193442.0
   },
   "GALD": {
    "name": "갈더마",
    "en": "Galderma",
    "sector": "화장품·미용",
    "cur": "USD",
-   "cap": 43058334885.0
+   "cap": 43058337217.0
   },
   "ITP": {
    "name": "인터파퓸",
    "en": "Interparfums",
    "sector": "화장품·미용",
    "cur": "EUR",
-   "cap": 3004484210.0
+   "cap": 3013264117.0
   },
   "PUIG": {
    "name": "푸이그",
    "en": "Puig Brands",
    "sector": "화장품·미용",
    "cur": "EUR",
-   "cap": 12200907211.0
+   "cap": 12234704738.0
   },
   "MC": {
    "name": "LVMH",
    "en": "LVMH",
    "sector": "명품·의류",
    "cur": "EUR",
-   "cap": 183580842213.0
+   "cap": 184739625395.0
   },
   "RMS": {
    "name": "에르메스",
    "en": "Hermès",
    "sector": "명품·의류",
    "cur": "EUR",
-   "cap": 125009487487.0
+   "cap": 126266390588.0
   },
   "KER": {
    "name": "케링",
    "en": "Kering",
    "sector": "명품·의류",
    "cur": "EUR",
-   "cap": 18392752650.0
+   "cap": 18461418927.0
   },
   "MONC": {
    "name": "몽클레르",
@@ -70,7 +70,7 @@
    "en": "Inditex",
    "sector": "명품·의류",
    "cur": "EUR",
-   "cap": 185156147443.0
+   "cap": 185529948547.0
   },
   "HM.B": {
    "name": "H&M",
@@ -84,7 +84,7 @@
    "en": "adidas",
    "sector": "명품·의류",
    "cur": "EUR",
-   "cap": 28042604649.0
+   "cap": 28042606373.0
   },
   "PUM": {
    "name": "퓨마",
@@ -98,21 +98,21 @@
    "en": "ASML",
    "sector": "반도체",
    "cur": "EUR",
-   "cap": 480774553626.0
+   "cap": 485802460541.0
   },
   "ASM": {
    "name": "ASMI",
    "en": "ASM International",
    "sector": "반도체",
    "cur": "EUR",
-   "cap": 30119977688.0
+   "cap": 30334701600.0
   },
   "BESI": {
    "name": "BE세미컨덕터",
    "en": "BE Semiconductor",
    "sector": "반도체",
    "cur": "EUR",
-   "cap": 11147607667.0
+   "cap": 11321032822.0
   },
   "IFX": {
    "name": "인피니언",
@@ -126,7 +126,7 @@
    "en": "STMicroelectronics",
    "sector": "반도체",
    "cur": "USD",
-   "cap": 37493871476.0
+   "cap": 37941078912.0
   },
   "ATS": {
    "name": "AT&S",
@@ -147,7 +147,7 @@
    "en": "Schneider Electric",
    "sector": "전력기기·전선",
    "cur": "EUR",
-   "cap": 138643546789.0
+   "cap": 139172608447.0
   },
   "ABBN": {
    "name": "ABB",
@@ -161,14 +161,14 @@
    "en": "Prysmian",
    "sector": "전력기기·전선",
    "cur": "EUR",
-   "cap": 31445111810.0
+   "cap": 31445111811.0
   },
   "NEX": {
    "name": "넥상스",
    "en": "Nexans",
    "sector": "전력기기·전선",
    "cur": "EUR",
-   "cap": 4444029636.0
+   "cap": 4500669229.0
   },
   "NKT": {
    "name": "NKT",
@@ -182,7 +182,7 @@
    "en": "Siemens",
    "sector": "전력기기·전선",
    "cur": "EUR",
-   "cap": 202074206270.0
+   "cap": 202074213937.0
   },
   "LONN": {
    "name": "론자",
@@ -217,7 +217,7 @@
    "en": "Roche",
    "sector": "바이오",
    "cur": "CHF",
-   "cap": 328128756446.0
+   "cap": 327867596895.0
   }
  },
  "rows": [

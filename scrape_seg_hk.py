@@ -48,6 +48,7 @@ import os
 import re
 import sys
 import time
+import http.client
 import urllib.error
 import urllib.request
 from datetime import date, timedelta
@@ -87,7 +88,7 @@ def get(url, timeout=25):
         if e.code == 404:
             return None
         raise si.Throttled(f"HTTP {e.code}")
-    except (urllib.error.URLError, TimeoutError, OSError, ValueError) as e:
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError, http.client.HTTPException) as e:
         raise si.Throttled(str(e))
 
 

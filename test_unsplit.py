@@ -1,4 +1,5 @@
-"""야후 시세의 주식분할(markets.unsplit · scrape_px.repair) — 분할 기록이 있고 일봉이 정말 그만큼 한 번 끊긴 회사만 고친다. 숫자는 실제 시세."""
+"""야후 시세 바로잡기 — 주식분할(markets.unsplit · scrape_px.repair)은 분할 기록이 있고 일봉이 정말 그만큼 한 번 끊긴 회사만 고치고,
+둘로 갈려 오는 이번 주(scrape_px.weeks_of)는 한 줄로 합친다. 숫자는 실제 시세."""
 import copy
 import unittest
 from datetime import datetime, timedelta, timezone
@@ -147,6 +148,27 @@ class RepairTest(unittest.TestCase):
         rows = [((day - timedelta(weeks=60 - i)).date().isoformat(), 100.0, 150.0 if i == 40 else 101.0) for i in range(61)]
         s = scrape_px.summary({"chart": {"result": [res(rows)]}}, {"chart": {"result": [res([("2026-07-01", 100.0, 120.0), ("2026-10-01", 100.0, 110.0)])]}})
         self.assertEqual((33.3, 33.3), (s[7], s[8]))
+
+
+class ThisWeekTest(unittest.TestCase):
+    """야후는 이번 주를 「어제까지의 봉」과 「오늘 시세」 두 줄로 준다."""
+    MSFT = [("2026-09-14", 493.78), ("2026-09-21", 516.17), ("2026-09-28", 517.53), ("2026-10-05", 535.07), ("2026-10-12", 529.05),
+            ("2026-10-19", 524.51), ("2026-10-26", 521.91), ("2026-11-02", 530.61), ("2026-11-09", 523.88), ("2026-11-16", 484.52),
+            ("2026-11-23", 492.85), ("2026-11-30", 450.0), ("2026-12-07", 439.91), ("2026-12-14", 452.15)]
+
+    def summary(self, rows):
+        return scrape_px.summary({"chart": {"result": [res([(d + "T05:00:00" if len(d) == 10 else d, *x) for d, *x in rows])]}})
+
+    def test_four_weeks_ago_is_four_weeks_ago(self):
+        split = self.summary(self.MSFT + [("2026-12-21", 458.91), ("2026-12-23T21:00:01", 460.21)])
+        self.assertEqual(["2026-12-23", 460.21, -6.6, -10.8], split[:4])        # 합치기 전에는 +2.3 · -11.1 이었다
+        whole = self.summary(self.MSFT + [("2026-12-21", 460.21)])
+        self.assertEqual(split[1:4], whole[1:4])                                # 한 줄로 온 주도 그대로
+
+    def test_high_earlier_this_week_is_a_new_high(self):
+        """그레이미디어 GTN — 이번 주 고가 8.19 가 석 달 최고인데, 오늘 줄만 보면 신고가가 아니었다."""
+        rows = [(d, 6.0, 6.3) for d, _ in self.MSFT] + [("2026-12-21", 7.77, 8.19), ("2026-12-23T21:00:02", 7.77, 7.8)]
+        self.assertEqual(0, self.summary(rows)[6])
 
 
 if __name__ == "__main__":

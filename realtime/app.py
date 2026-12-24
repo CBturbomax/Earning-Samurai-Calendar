@@ -336,6 +336,14 @@ H = History()
 
 
 # ── 사건(새 실적) 보관 · 방송 ─────────────────────────────────────────────
+def pre_id(ev):
+    """적시공시(결산단신 전 속보·예상 수정)의 사건 번호에 꼬리표와 문서 번호 — 같은 분에 나온 그 회사 결산단신이나 다른 수정 공시와
+    번호가 같아 뒤에 온 쪽이 '이미 다룬 것'으로 사라질 수 있었다(12/24)."""
+    if ev.get("preInfo") and "/pre/" not in ev["id"]:
+        ev["id"] += "/pre/" + Path(ev.get("url") or "").stem
+    return ev["id"]
+
+
 class Store:
     def __init__(self):
         self.path = DATA / "events.json"
@@ -344,6 +352,8 @@ class Store:
             self.events = json.loads(self.path.read_text())
         except (OSError, ValueError):
             self.events = []
+        for e in self.events:
+            pre_id(e)
         self.subs = []                                          # SSE 손님들의 큐
         self.seen = set(e["id"] for e in self.events)
 
@@ -427,6 +437,11 @@ def dump_map(m, ensure_ascii=True):
     return m.to_json() if isinstance(m, pack.PackedRW) else json.dumps(m, ensure_ascii=ensure_ascii)
 
 
+def fc_same(a, b):
+    """[매출, 영업이익, 순이익] 두 예상이 같은가 — 한쪽이 빈 칸은 안 견준다."""
+    return a and b and all(x is None or y is None or abs(x - y) <= max(1, abs(y) * 1e-4) for x, y in zip(a, b))
+
+
 class Guide:
     """회계연도마다 {최초·1Q·2Q·3Q: [매출, 영업이익]}.
 
@@ -471,10 +486,9 @@ class Guide:
             if not hasattr(self, "rev"):
                 self.rev = load_map(DATA / "guide_rev_jp.json")
             known = list(self.get(code).get(fy, {}).values()) + [v for _, v in self.rev.get(code, {}).get(fy, [])]
-            same = lambda a, b: a and b and all((x is None or y is None or abs(x - y) <= max(1, abs(y) * 1e-4)) for x, y in zip(a, b))   # noqa: E731
             cur = self.rev.get(code) or {}
             lst = cur.setdefault(fy, [])
-            if any(d == published for d, _ in lst) or any(same(now, k) for k in known[-2:]):
+            if any(d == published for d, _ in lst) or any(fc_same(now, k) for k in known[-2:]):
                 return None
             prev = (lst[-1][1] if lst else None) or next((v for v in reversed(list(self.get(code).get(fy, {}).values())) if v), None)
             lst.append([published, now])
@@ -1000,16 +1014,41 @@ CRYPTO = re.compile(
 CRYPTO_KEEP = {"us:APLD"}      # 어플라이드디지털(AI 데이터센터) — desc.json 에 남의 설명(스테이블코인)이 잘못 붙어 있다
 
 
+def is_rev(ev):
+    """업적예상(가이던스) 수정 공시인가 — 실적 발표가 아니라서 이번 분기 숫자가 없다."""
+    return (ev.get("preInfo") or {}).get("what") == "가이던스 수정"
+
+
+def rev_move(r):
+    """공시 한 줄 {n, prev, now} -> (1 올림 · -1 내림 · 0 그대로(0.5% 안), 글) 또는 None(직전 예상 없음). 적자가 끼면 % 대신 말로."""
+    a, b = r.get("prev"), r.get("now")
+    if a is None or b is None:
+        return None
+    way = 0 if abs(b - a) <= abs(a) * 0.005 else 1 if b > a else -1
+    if a > 0 and b >= 0:
+        return way, pct((b / a - 1) * 100)
+    return way, "0%" if a == b else "흑자 전환" if b > 0 else "적자 전환" if a >= 0 else "적자 축소" if b > a else "적자 확대"
+
+
+def rev_dir(ev):
+    """수정 공시가 상향(1)인가 하향(-1)인가 — 영업이익 → 경상 → 세전 → 순이익 → 매출 가운데 **처음 움직인 것**이 간 쪽.
+    아무것도 안 움직였으면 0. AI 가 읽은 숫자가 원문에 없으면(unsure) 상향으로 치지 않는다."""
+    if ev["preInfo"].get("unsure"):
+        return 0
+    way = {r["n"]: rev_move(r)[0] for r in ev["preInfo"]["rows"] if rev_move(r)}
+    return next((way[n] for n in ("영업이익", "경상이익", "세전이익", "순이익", "매출") if way.get(n)), 0)
+
+
 def guide_boom(ev):
     """가이던스를 크게 올렸나 — 관심 범위 밖(업종·시총)이어도 보낸다(회원님 10/30).
     이익(영업·경상·순) +30% 이상, 또는 매출 +15% 이상 올린 것. 직전 회사 예상 대비."""
     pairs = []
-    g = ev.get("guide")
+    g = None if is_rev(ev) else ev.get("guide")                  # 수정 공시는 원문에 적힌 직전 예상과만 견준다 — 우리 장부는 낡았을 수 있다(410A, 12/24)
     if g and g.get("prev"):
         names = ("매출", "영업이익", "EPS" if ev["mkt"] == "us" else "순이익")
         pairs += [(n, a, b) for n, a, b in zip(names, g["prev"], g["now"])]
     p = ev.get("preInfo")
-    if p and p.get("what") == "가이던스 수정":
+    if is_rev(ev) and not p.get("unsure"):
         pairs += [(r["n"], r.get("prev"), r.get("now")) for r in p["rows"]]
     best = None
     for n, a, b in pairs:
@@ -1029,6 +1068,10 @@ def tg_pick(ev, pts):
         site_out = ev["key"] in set(H.D.get("out") or [])
     if site_out and ev["mkt"] == "hk":
         return False, "사이트에서 뺀 회사(홍콩 정체·적자 등)"          # build.py 가 뺀 회사 — 사이트와 알림을 맞춘다(12/3)
+    # 예상 수정 공시도 같다 — TDnet 줄에는 업종이 없어 은행지주(피데아)·해운(닛폰유센)·부동산(에스콘)과 시총 500억 원 미만(12/11
+    # "500억 언더는 그냥 가져오지마")이 급상향으로 지나갔다(12/24 실제 공시 210건으로 확인).
+    if site_out and is_rev(ev):
+        return False, "사이트에서 뺀 회사(은행·부동산·운송·시총 500억 원 미만)"
     if hk_too_small(ev["key"], ev.get("cap") or 0, float(H.D.get("usdKrw") or 1400)):
         return False, "홍콩 시총 1,000억 원 미만"                  # 12/3 — 가이던스 급상향이어도 안 보낸다(사이트에서도 뺐다)
     if ev["mkt"] == "jp" and re.search(r"銀行|銀$|投資法人|ＥＴＦ|ＥＴＮ|国債|社債|債券|リート|^Ｏｎｅ|^上場|^ｉ[ＳＦ]|^ＧＸ|^ＮＦ|^ＭＸ|ブル$|ベア$",
@@ -1043,6 +1086,8 @@ def tg_pick(ev, pts):
     if ev["key"] not in CRYPTO_KEEP and CRYPTO.search(unicodedata.normalize("NFKC", f"{ev.get('orig') or ''} {ev.get('name') or ''} {desc}")):
         return False, "코인 관련 제외"                              # 가이던스 급상향이어도 안 보낸다
     boom = guide_boom(ev)
+    if not boom and (ev.get("guide") or {}).get("prev0"):        # 수정 공시로 이미 알린 급상향 — 글은 「유지」여도 결산 알림은 예전처럼 간다
+        boom = guide_boom(dict(ev, guide=dict(ev["guide"], prev=ev["guide"]["prev0"])))
     if boom:
         return True, boom
     if ev["key"] not in TG_KEEP and ((ev["mkt"] == "jp" and (ev.get("sector") or "") in TG_OUT_JP) or
@@ -1055,7 +1100,9 @@ def tg_pick(ev, pts):
     if re.search(r"(?i)\bREIT\b|投資法人|리츠", ev.get("orig", "") + " " + ev.get("name", "")):
         return False, "리츠 제외"
     krw = (ev.get("cap") or 0) * 1e9 * float(H.D.get("usdKrw") or 1400)
-    if krw < BIG_BIO_KRW and (TG_BIO_IND.search(H.ind.get(ev["key"], "") or "") or BIO_DESC.search(desc)):
+    # 일본 신약 벤처는 세부 업종도 '신약'이라는 설명도 없는 곳이 있다(하트시드 219A · 이노바셀 504A) — 업종이 의약품인데 새 예상도 적자면 그것이다.
+    jp_bio = is_rev(ev) and ev.get("sector") == "의약품" and any((r["now"] or 0) < 0 for r in ev["preInfo"]["rows"])
+    if krw < BIG_BIO_KRW and (jp_bio or TG_BIO_IND.search(H.ind.get(ev["key"], "") or "") or BIO_DESC.search(desc)):
         return False, "신약 개발 바이오 제외"                          # 시총 10조 원 이상(대형 제약)은 보낸다
     if krw < MIN_KRW:
         return False, "시총 1,000억 원 미만" if krw else "시총 모름"
@@ -1254,7 +1301,7 @@ def _point_from_ai(ev, pts, b):
 
 PEND_PATH = DATA / "pending_tg.json"
 try:
-    PEND = json.loads(PEND_PATH.read_text())
+    PEND = {pre_id(e): e for e in json.loads(PEND_PATH.read_text()).values()}
 except (OSError, ValueError):
     PEND = {}
 PEND_LOCK = threading.Lock()
@@ -1387,21 +1434,25 @@ def tg_again(ev, point, text, more):
 
 
 def _tgday_key(ev):
-    return f"{ev['key']}|{ev.get('date', '')}"
+    """보낸 기록의 열쇠 — 결산 · 예상 수정(/pre) · 실적 미리보기(/flash)를 따로 센다. 셋은 같은 날 나와도 서로 다른 소식이다."""
+    return f"{ev['key']}{'/pre' if is_rev(ev) else '/flash' if ev.get('preInfo') else ''}|{ev.get('date', '')}"
 
 
 def _tg_already(ev):
-    """같은 회사가 그날이나 전날(장후 보도자료 → 다음 날 아침 6-K) 이미 텔레그램으로 나갔나 — 볼륨 기록과 보관된 사건 둘 다 본다."""
+    """같은 회사가 그날이나 전날(장후 보도자료 → 다음 날 아침 6-K) 이미 텔레그램으로 나갔나 — 볼륨 기록과 보관된 사건 둘 다 본다.
+    **결산단신은 그보다 먼저 나간 적시공시(예상 수정·속보)에 막히지 않는다** — 결산이 본 알림이다. 거꾸로 적시공시는 그날 결산단신이
+    나갔으면 안 보낸다(그 알림에 새 예상이 실린다). 예상 수정은 같은 날만 본다(12/24)."""
     try:
         d = date.fromisoformat(ev.get("date", ""))
     except ValueError:
         return False
-    days = {(d + timedelta(days=k)).isoformat() for k in (-1, 0, 1)}
-    if any(f"{ev['key']}|{x}" in TGDAY for x in days):
+    pre = bool(ev.get("preInfo"))
+    days = {(d + timedelta(days=k)).isoformat() for k in ((0,) if is_rev(ev) else (-1, 0, 1))}
+    if any(f"{ev['key']}|{x}" in TGDAY for x in days) or pre and _tgday_key(ev) in TGDAY:
         return True
     with S.lock:
         return any(e.get("key") == ev["key"] and e.get("date") in days and e.get("t_tg") and e.get("id") != ev.get("id")
-                   for e in S.events[-3000:])
+                   and (not e.get("preInfo") or pre and is_rev(e) == is_rev(ev)) for e in S.events[-3000:])
 
 
 def _tg_settled(old):
@@ -1419,6 +1470,8 @@ def tg_resume():
         log("못 보낸 채 꺼진 알림 — 마저 보낸다", e["key"], e.get("name"))
         p = e.get("point")
         POOL.submit(safe, finish, dict(e, _pend=True), dict(zip(("label", "rev", "opi", "ni", "eps"), p)) if p else None)
+    for e in [e for e in PEND.values() if is_rev(e)]:
+        POOL.submit(safe, rev_unhold, e)
 
 
 def finish(ev, point=None):
@@ -1493,7 +1546,27 @@ def finish(ev, point=None):
         if g0 is None or abs(g0) > 4:            # 예정일 밖인데 숫자도 없다 — 숫자 대기로 사이트에 올리지 않는다(12/17)
             log("실적 아님으로 봄 — 사이트에 안 올림", key, "캘린더 예정일 밖 · 숫자 없음", ev.get("title", "")[:80])
             return
-    if point is None and not ev.get("replay") and ev["mkt"] in ("us", "jp", "hk"):
+    # **예상 수정 공시는 분기 숫자를 기다리지 않는다**(회원님 12/24: "가이던스 상향 공시도 바로 알림 오게 해줘"). 상향이면 바로 보낸다.
+    # 하향·엇갈림은 회원님이 정하기 전이라 보낼지를 예전 문턱(AI 가 읽은 표의 전년 값이 우리 이력과 맞나)으로 가른다. 그 셈으로 나온
+    # '이번 분기'는 연간 예상에서 앞 분기를 뺀 값이라 **싣지 않는다** — 3360·7965·3776·338A 그림에 회사가 말한 적 없는 4Q26 막대가 섰다.
+    rev = is_rev(ev)
+    if rev and rev_dir(ev) <= 0 and not ev.get("replay") and not (ev.get("_pend") and (ev.get("tg") or ev.get("tgTry"))):       # 뒤엣것 = 이미 보내기로 하고 텔레그램만 못 닿은 것
+        moved = any(m and m[0] for m in map(rev_move, ev["preInfo"]["rows"]))
+        if moved:
+            th.join(90)
+        if not moved or not _point_from_ai(ev, pts, box.get("b")):
+            try:
+                ok0, why0 = tg_pick(ev, pts)
+            except Exception:                                    # noqa: BLE001
+                ok0, why0 = True, None
+            ev["tg"], ev["tgWhy"] = False, why0 if not ok0 else "원문에서 숫자 확인 못 함" if ev["preInfo"].get("unsure") else "가이던스 상향 아님"
+            ev.pop("hold", None)
+            S.add(ev)
+            S.broadcast(ev)
+            S.update(ev)
+            log("예상 수정 공시 · 안 보냄", key, ev["tgWhy"], guide_status(ev))
+            return
+    if point is None and not rev and not ev.get("replay") and ev["mkt"] in ("us", "jp", "hk"):
         lab0 = _target_label(ev, pts)
         have = next((p for p in pts if p[0] == lab0 and p[1]), None) if lab0 else None
         if have:                                  # 이력(SEC·TDnet)에 이미 그 분기가 있다
@@ -1620,11 +1693,16 @@ def finish(ev, point=None):
         # 톰슨로이터가 같은 순간 세 번 나갔다(11/03). 셋 다 '아직 안 보냄'을 본 뒤 보냈기 때문이다.
         with TGDAY_LOCK:
             if _tg_already(ev):
+                old = S.get(ev["id"]) or {}
+                if old is not ev and (old.get("tg") or old.get("tgTry")):
+                    return                       # 같은 공시를 다른 갈래(켤 때의 tg_resume)가 보내는 중 — 그 기록을 덮으면 다시 보내기가 막힌다
                 send, why = False, "이미 보냄"
                 ev["tg"], ev["tgWhy"] = send, why
             else:
                 TGDAY.add(_tgday_key(ev))
                 SENDING.add(_tgday_key(ev))
+    if send and ev["mkt"] == "jp" and not ev.get("preInfo"):
+        guide_told(ev)                           # 숫자를 기다리는 사이 수정 공시가 먼저 나갔으면 그 값과 견준다 — 같은 상향을 또 말하지 않는다
     if send:                                     # ① 그림·핵심 숫자 먼저 — 몇 초 안에
         ids = TG.send_album(("🧪 <i>지난 공시 다시 보내기(시험)</i>\n" if replay else "") + caption(ev), pngs)
         if not replay and TG.lost(ids):
@@ -1685,11 +1763,12 @@ def finish(ev, point=None):
         except Exception:                                        # noqa: BLE001
             log("미국 가이던스 실패", key, traceback.format_exc(limit=2))
     try:
-        ser_add_q(key, b, ev.get("cur") or "USD")
+        if not rev:                                              # 수정 공시의 표는 실적이 아니라 예상이다 — 사업부 이력에 넣지 않는다
+            ser_add_q(key, b, ev.get("cur") or "USD")
     except Exception:                                            # noqa: BLE001 — 추이 표 하나 못 읽어도 답장('왜'·AI 판독)은 간다
         log("분기 추이 표 실패", key, traceback.format_exc(limit=1))
     had_seg = bool(ev.get("segPoint"))
-    sp = None if had_seg else seg_ai_try(ev, b, seg)
+    sp = None if had_seg or rev else seg_ai_try(ev, b, seg)
     if sp:
         ev["segPoint"] = sp                     # 사이트 부문 막대에 이번 분기를 곧바로 얹는다
     if not replay:
@@ -1701,7 +1780,7 @@ def finish(ev, point=None):
         # 그림이 하나도 없던 회사(이력 없는 신규 상장 등)는 원문 손익 표의 이번/전년 비교를,
         # 사이트에 사업부별이 없는 회사는 원문 사업부 표를 그려 붙인다(둘 다 AI 판독, 표에 그렇게 적는다).
         alt = (SEGAI.get(key) or {}).get("alt") and SEGAI[key].get("label") == (ev.get("point") or [None])[0]
-        want = "fin" if b.get("fin") and not pngs else ""     # 한 분기짜리 사업부 표는 안 보낸다(시계열이 아니면 의미 없다)
+        want = "fin" if b.get("fin") and not pngs and not rev else ""     # 한 분기짜리 사업부 표는 안 보낸다(시계열이 아니면 의미 없다)
         if want and H.html:
             try:
                 segpng = (shot.render(dict({k: v for k, v in ev.items() if not k.startswith("_")}, onlySeg=want)) or [None])[0]
@@ -2554,7 +2633,7 @@ def followup(ev):
         items = [x for x in items if x]
         if items:
             out.append("\n".join([title] + [f"• {e(x)}" for x in items]))
-    if b.get("key") and not ev.get("point"):
+    if b.get("key") and not ev.get("point") and not is_rev(ev):
         sec("📊 <b>실적</b>", [b["key"]])
     sec("🏢 <b>비즈니스</b>", [biz.strip().rstrip(".")] if biz else [])
     sec("💡 <b>실적 배경</b>", b.get("why") or [])
@@ -2574,6 +2653,11 @@ def guide_status(ev):
     """가이던스가 직전 예상보다 올랐나·내렸나·그대로인가 — 회원님(10/30): "숫자보다 그게 더 중요."
     -> (상태, "매출 +3.0% / 영업이익 +5.1%") 또는 (None, "").
     일본은 결산단신 예상을 직전 예상과 직접 비교하고, 나머지는 AI 가 원문에서 읽은 판정(gstat)을 쓴다."""
+    if is_rev(ev):                                               # 예상 수정 공시 — 원문에 직전·새 예상이 나란히 있다
+        mv = [(r["n"], rev_move(r)) for r in ev["preInfo"]["rows"] if rev_move(r)]
+        ways = {m[0] for _, m in mv} - {0}
+        st = "첫 제시" if not mv else "유지" if not ways else "엇갈림" if len(ways) > 1 else "상향" if 1 in ways else "하향"
+        return st, " / ".join(f"{n} {m[1]}" for n, m in mv if m[0])
     g = ev.get("guide")
     if g and g.get("prev"):
         diff, signs = [], []
@@ -2718,10 +2802,9 @@ def caption(ev):
     if pre:                                       # 결산단신 전 실적 속보·예상 수정 — 직전 회사 예상 → 이번 숫자
         rs = []
         for r in pre["rows"]:
-            t = f"{r['n']} {oku(r['prev'])} → {oku(r['now'])}" if r.get("prev") else f"{r['n']} {oku(r['now'])}"
-            if r.get("prev") and r["prev"] > 0:
-                t += f" ({pct((r['now'] / r['prev'] - 1) * 100)})"
-            rs.append(t)
+            now, was = (f"{oku(x[0])[:-2]}~{oku(x[1])}" if x else oku(v) for x, v in ((r.get("range"), r["now"]), (r.get("was"), r.get("prev"))))
+            m = rev_move(r)
+            rs.append(f"{r['n']} {was} → {now} ({'가운데 값 ' if r.get('range') or r.get('was') else ''}{m[1]})" if m else f"{r['n']} {now}")
         lines += ["", f"🔥 {e(pre['period'])}" + (" · 직전 회사 예상 대비" if any(r.get('prev') for r in pre['rows']) else "")]
         lines += [e(x) for x in rs]
         gl = guide_line(ev)
@@ -3619,6 +3702,7 @@ def jp_process(row, day, replay=False):
             if not ev.get("guide") and not ev.get("guideQ") and row.get("pdf"):   # XBRL 로 못 뽑았다 — 첫 쪽 표를 AI 가 읽는다
                 ev["guide"] = guide_from_pdf(code, ev["name"], "https://www.release.tdnet.info/inbs/" + row["pdf"], day, vals)
                 ev["guideQ"] = ev.get("guideQ") or GQ_LAST.pop(code, None)
+            guide_told(ev)
             if ev.get("guideQ"):
                 guide_q_compare(ev)
             mark_noguide(code, vals, ev.get("guide") or ev.get("guideQ"))
@@ -3648,7 +3732,9 @@ def jp_process(row, day, replay=False):
 
 # 결산단신보다 먼저 실적을 알리는 공시 — 다카라토미 10/29 「上期業績予想と実績値との差異」(결산단신은 11/10).
 PRE_RE = re.compile(r"業績予想.{0,12}修正|予想.{0,6}実績.{0,6}差異|実績.{0,8}差異|決算速報|業績速報|業績.{0,4}(概要|概況)に関する")
-PRE_SKIP = re.compile(r"決算短信|訂正|取消|中止|延期|配当予想の修正に関するお知らせ$")
+# 예전에는 「…配当予想の修正に関するお知らせ」로 끝나면 배당만 바뀐 공시로 보고 버렸는데, 여기까지 온 것은 모두 「業績予想…修正」이 같이 있는
+# 공시였다 — 233건 가운데 22건(스미토모베이크라이트 +33%·세키스이카세이힌…)이 통째로 빠졌다(12/24). 배당만 바뀐 것은 PRE_RE 에 안 걸린다.
+PRE_SKIP = re.compile(r"決算短信|訂正|取消|中止|延期")
 # 이미 다룬 월차 (코드, 달, 기준). 메모리에만 두니 서버를 다시 켤 때마다 그날 월차가 또 나갔다 — 볼륨에 남긴다(12/24).
 MON_PATH = DATA / "mon_sent.json"
 try:
@@ -3675,37 +3761,124 @@ def mon_done(ev):
         put_file(MON_PATH, json.dumps(sorted(MON_DONE, key=lambda k: k[1])[-5000:], ensure_ascii=False))
 
 
-def jp_pre_process(row, day, replay=False):
-    code = row["code"]
-    if H.skip("jp", code, row["name"]):
+REV_KO = (("rev", "매출"), ("opi", "영업이익"), ("ord", "경상이익"), ("tax", "세전이익"), ("ni", "순이익"))
+TAN = {}                                         # {(날, 코드): 결산단신 사건 번호} — 같은 날 적시공시가 그 알림을 기다린다
+REVX = set()                                     # {(날, 코드, 시각)} — XBRL 이 든 예상 수정 공시. 같은 분에 같이 낸 설명자료는 안 읽는다
+
+
+def rev_use(recs, text):
+    """수정 공시 XBRL 에서 쓸 칸 — 연결, 연결을 안 내는 회사는 개별. **개별 칸만 있는데 글에 「連結」이 나오면 안 쓴다**: 연결 예상은 글에만
+    적고 XBRL 에는 개별만 넣는 회사가 있다(중국전력·요코레이 — 개별만 든 29곳 중 10곳, 12/24). 그때는 글을 AI 가 읽는다."""
+    text = text if "予想" in re.sub(r"\s", "", text or "") else ""             # 글꼴이 깨져 읽힌 PDF 는 못 읽은 것이다(210건 중 5건)
+    cons = [r for r in recs if r["cons"]]
+    return cons or ([] if not text or re.search(r"(?<!非)連結", re.sub(r"\s", "", text)) else recs)
+
+
+def rev_info(recs):
+    """수정 공시 XBRL 칸 -> preInfo. 연간이 움직였으면 연간, 그대로면 움직인 상반기."""
+    out = None
+    for r in recs:
+        rows = [dict({"n": n, "prev": r["prev"].get(k), "now": r["now"][k]}, **{s: r[s][k] for s in ("range", "was") if k in r[s]})
+                for k, n in REV_KO if k in r["now"]]
+        if not rows:
+            continue
+        y, m = int(r["end"][:4]), int(r["end"][5:7]) + 6           # 상반기 칸에는 결산기가 없다 — 끝난 달에서 여섯 달 뒤(시작한 달로 세면 11/20 결산인 조지루시가 10월기가 된다)
+        fy = r["end"][:7] if r["kind"] == "FY" else f"{y + (m > 12)}-{(m - 1) % 12 + 1:02d}"
+        info = {"what": "가이던스 수정", "period": f"{fy[:4]}년 {int(fy[5:])}월기 {'연간' if r['kind'] == 'FY' else '상반기'}", "rows": rows, "src": "xbrl"}
+        if any(v and v[0] for v in map(rev_move, rows)):
+            return info
+        out = out or info
+    return out
+
+
+def jp_pre_process(row, day, replay=False, _try=0):
+    def again(sec):
+        w = threading.Timer(sec, POOL.submit, (safe, jp_pre_process, row, day, replay, _try + 1))
+        w.daemon = True
+        w.start()
+    code, title = row["code"], row["title"]
+    if H.skip("jp", code, row["name"]) or not replay and _tg_settled(S.get(f"jp:{code}:{day} {row['time']}/pre/{Path(row['pdf']).stem}")):
         return
+    if not replay and (day, code) in TAN:                        # 같은 날 결산단신도 나왔다 — 그 알림에 새 예상이 같이 실린다
+        t = S.get(TAN[(day, code)]) or {}
+        if t.get("t_tg"):
+            log("적시공시 — 결산단신 알림에 실렸다", code, title[:40])
+            return
+        if not t.get("hold") and not t.get("tgWhy") and _try < 20:       # 아직 처리 중 — 30초마다, 10분까지. 결산이 안 나가면 이 공시를 보낸다
+            return again(30)
     url = "https://www.release.tdnet.info/inbs/" + row["pdf"]
-    ev = base_event("jp", code, row["name"], f"{day} {row['time']}", JST, "TDnet 적시공시", url, row["title"])
+    ev = base_event("jp", code, row["name"], f"{day} {row['time']}", JST, "TDnet 적시공시", url, title)
     ev["replay"] = replay
+    if not ev["sector"]:                                         # 결산을 낸 뒤 달력 줄에 업종이 비는 회사가 73곳 — 앞서 본 같은 회사 사건에서(4465 가 화학인데 지나갔다)
+        with S.lock:
+            ev["sector"] = next((e["sector"] for e in reversed(S.events) if e["key"] == ev["key"] and e.get("sector")), "")
+    text, recs, lost = "", [], False
     try:
-        text = pdftext.extract_text(http_get(url, ua=BROWSER_UA, timeout=30, binary=True), 6)
+        text = brief.pdf_text(http_get(url, ua=BROWSER_UA, timeout=30, binary=True), 6)
     except Exception as e:                                       # noqa: BLE001
+        lost = True
         log("적시공시 PDF 실패", code, repr(e)[:120])
-        return
-    if row.get("zip") and REV_TITLE.search(row["title"]):      # 업적예상 수정 XBRL — 직전·새 예상이 칸으로 다 있다(AI 보다 먼저)
+    if row.get("zip") and REV_TITLE.search(title):               # 업적예상 수정 XBRL — 직전·새 예상이 칸으로 다 있다(AI 보다 빠르고 정확하다)
         try:
-            vals = fj.read_summary(http_get("https://www.release.tdnet.info/inbs/" + row["zip"], ua=BROWSER_UA, timeout=30, binary=True))
-            fc = [r for r in fj.forecasts_from(vals or {}) if r["kind"] == "FY" and r.get("cons") and not r.get("base")]
-            if fc:
-                ev["guide"] = GD.add_rev(code, max(fc, key=lambda r: r["end"]), day)
+            recs = fj.revised_from(fj.read_summary(http_get("https://www.release.tdnet.info/inbs/" + row["zip"], ua=BROWSER_UA, timeout=30, binary=True)) or {})
         except Exception as e:                                   # noqa: BLE001
             log("업적예상 수정 XBRL 실패", code, repr(e)[:100])
-    p = brief.pre_read(ev["name"], row["title"], text)
-    if not p:
-        log("적시공시 숫자 없음", code, row["title"][:40])
+    use = rev_use(recs, text)
+    if recs and not use and re.search(r"個別業績予想.{0,3}修正", title) and "連結" not in title:
+        log("개별 예상만 수정 — 회사 전체(연결) 가이던스가 아니다", code, title[:40])
         return
+    p = rev_info(use) or brief.pre_read(ev["name"], title, text)
+    if not p and (p is None or lost) and not replay and _try < 26:       # AI 가 답을 못 했거나(계정이 모두 한도로 쉼) 원문을 못 받았다 — 갈수록 띄엄띄엄 다시
+        wait = max(brief.rest_left() + 60, 120 * (_try + 1))
+        log("적시공시 못 읽음 — 다시", code, title[:40], f"{wait / 60:.0f}분 뒤")
+        return again(wait)
+    if not p:
+        log("적시공시 숫자 없음", code, title[:40], "글", len(text))
+        return
+    if not REV_TITLE.search(title):                              # 「예상과 실적의 차이」는 실적이지 새 예상이 아니다 — AI 가 뭐라 하든 제목으로 가른다
+        p["what"] = "실적 미리보기"
+    elif "差異" not in title or "연간" in p["period"]:            # 막 끝난 기간의 예상을 고친 것(10월 말 상반기 상향…)도 예상 수정이다 — AI 는 '실적'이라 부르곤 한다
+        p["what"] = "가이던스 수정"
     ev["preInfo"] = p
-    if p.get("fy") and not ev.get("guide"):                      # 연간 예상이 바뀌었으면 가이던스 변천에도 적는다
-        g = p["fy"]
+    pre_id(ev)
+    fy, g = next((r for r in use if r["kind"] == "FY"), None), p.get("fy") or {}
+    if fy:                                                       # 연간 예상이 바뀌었으면 가이던스 변천에도 적는다
+        n = fy["now"]
+        ev["guide"] = GD.add_rev(code, {"end": fy["end"], "rev": n.get("rev"), "opi": n.get("opi"), "ni": n.get("ni")}, day)
+    elif g and is_rev(ev) and not p.get("unsure"):               # 실적 미리보기의 '연간'은 실적이지 새 예상이 아니다
         ev["guide"] = GD.add_rev(code, {"end": g["fy_end"] + "-28", "rev": g.get("rev"), "opi": g.get("op"), "ni": g.get("eps")}, day)
     ev["_text"] = text
-    log("적시공시", code, p["what"], p["period"])
+    log("적시공시", code, p["what"], p["period"], p.get("src") or "AI", "· 원문에 없는 숫자" if p.get("unsure") else "", guide_status(ev) if is_rev(ev) else "")
     finish(ev, None)
+
+
+def rev_unhold(ev):
+    """12/24 전에 '분기 숫자 대기'로 묶인 수정 공시 — 이제 안 기다린다. 상향이면 보내고 아니면 접는다(켤 때 한 번, tg_resume 이 부른다).
+    오늘 것은 켜자마자 jp_watch 가 목록에서 처음부터 다시 본다 — 여기서는 대기에서 빼기만 한다(둘이 겹치면 사유가 '이미 보냄'으로 덮인다)."""
+    if ev["date"] != f"{datetime.now(JST):%Y-%m-%d}" or stale(datetime.fromisoformat(ev["published"])):
+        try:
+            ev["_text"] = brief.pdf_text(http_get(ev["url"], ua=BROWSER_UA, timeout=30, binary=True), 6)
+            ev["preInfo"]["unsure"] = not brief.nums_in(ev["preInfo"]["rows"], ev["_text"])
+        except Exception as e:                                   # noqa: BLE001
+            log("적시공시 PDF 실패", ev["code"], repr(e)[:120])
+        finish(dict(ev, _pend=True), None)
+    with PEND_LOCK:
+        PEND.pop(ev["id"], None)
+        put_file(PEND_PATH, json.dumps(PEND, ensure_ascii=False, default=str))
+
+
+def guide_told(ev):
+    """결산단신의 '직전 예상'은 앞 결산단신 것이다. 그 뒤에 나온 수정 공시를 **이미 알렸으면** 그 값과 견준다 — 안 그러면 같은 상향을 결산 때
+    또 「상향」으로 알린다(12/24). 알린 적 없는 수정(하향·거른 회사)은 예전처럼 앞 결산단신과 견준다."""
+    g, k = ev.get("guide"), ev["key"]
+    if not g:
+        return
+    with H.lock:
+        last = max((r[0] for r in H.rows_by_key.get(k, []) if r[0] < ev["date"] and (r[14:] or [1])[0] == 1), default="")       # 앞 결산 발표일(지나간 예정 줄 말고)
+    for d, v in GD.revs(ev["code"]).get(g["end"][:7]) or []:
+        if last < d <= ev["date"] and (f"{k}/pre|{d}" in TGDAY or d < ev["date"] and f"{k}|{d}" in TGDAY):   # 뒤엣것 = 12/24 전 꼬리표 없는 기록
+            g.setdefault("prev0", g["prev"])                     # 보낼지(급상향인지)는 예전처럼 앞 결산단신과 견준다 — tg_pick
+            g["prev"] = [q if w is None else w for q, w in zip(g["prev"] or [None] * 3, v)]       # 수정 공시에 없는 칸은 앞 결산 값
 
 
 MONRT_PATH = DATA / "mon_rt.json"
@@ -3937,6 +4110,10 @@ def jp_watch():
                     capof = {r["code"]: max(((x[11] or 0) for x in H.rows_by_key.get("jp:" + r["code"]) or []), default=0)
                              for r in rows_all}
                 rows_all.sort(key=lambda r: -capof.get(r["code"], 0))    # 안정 정렬 — 시총 모르는 것은 목록 차례 그대로 뒤에
+            tan = lambda r: r["zip"] and fj.TANSHIN.search(r["title"]) and not fj.NOT_TANSHIN.search(r["title"])   # noqa: E731
+            TAN.update({(day, r["code"]): f"jp:{r['code']}:{day} {r['time']}" for r in rows_all if tan(r)})
+            rev = lambda r: REV_TITLE.search(r["title"]) and not PRE_SKIP.search(r["title"])     # noqa: E731
+            REVX.update((day, r["code"], r["time"]) for r in rows_all if r["zip"] and rev(r))
             for r in rows_all:
                 k = (day, r["code"], r["time"], r["title"])
                 if k in seen:
@@ -3947,8 +4124,10 @@ def jp_watch():
                 t = r["title"]
                 if ETF_TITLE.search(t):                           # ETF·ETN 결산단신 — 회사가 아니다
                     continue
-                if fj.TANSHIN.search(t) and not fj.NOT_TANSHIN.search(t) and r["zip"]:
+                if tan(r):
                     POOL.submit(safe, jp_process, r, day)
+                elif rev(r) and not r["zip"] and (day, r["code"], r["time"]) in REVX:
+                    log("수정 공시의 설명자료 — 본 공시를 읽는다", r["code"], t[:40])     # AI 가 잘못 읽으면 하향이 상향으로 나간다
                 elif PRE_RE.search(t) and not PRE_SKIP.search(t) and r.get("pdf"):
                     POOL.submit(safe, jp_pre_process, r, day)         # 결산단신 전 실적 속보·예상 수정(회원님 10/30)
                 elif jt.is_monthly(t) and r.get("pdf"):
@@ -4022,7 +4201,7 @@ ALERTS = {"n": 0, "lock": threading.Lock()}             # 지금 처리 중인 �
 
 def safe(fn, *a):
     alert = fn.__name__ in ("us_process", "jp_process", "jp_pre_process", "jp_mon_process", "hk_process",
-                            "pr_process", "finish", "mon_send")      # 보도자료·숫자 대기에서 풀린 알림이 빠져 보내는 중에 꺼졌다(12/24)
+                            "pr_process", "finish", "mon_send", "rev_unhold")      # 보도자료·숫자 대기에서 풀린 알림이 빠져 보내는 중에 꺼졌다(12/24)
     if alert:
         with ALERTS["lock"]:
             ALERTS["n"] += 1

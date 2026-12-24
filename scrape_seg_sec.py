@@ -76,6 +76,7 @@ import os
 import re
 import sys
 import time
+import http.client
 import urllib.error
 import urllib.request
 import zipfile
@@ -93,7 +94,7 @@ TICKERS = "https://www.sec.gov/files/company_tickers.json"
 # 3: 한 축짜리 행이 몇 줄 섞여 있어도 두 축 행을 버리지 않는다(엑슨)
 # 4: 더 잘게 쪼갠 쪽을 쓴다 · '부문 합계' 줄을 뺀다(셰브런)
 # 5: 지주회사로 갈아탄 티커를 옛 CIK 에 이어 붙인다(엑슨)
-SEG_SEC_VER = 9      # 9: ReportableSubsegments 표시도 부문 값(CAT) · 8: 결산 분기를 태그를 넘어 메움(에스티로더·메리어트)
+SEG_SEC_VER = 10     # 10: 아래 축의 같은 칸을 두 번 더하지 않는다(엠코) · 9: ReportableSubsegments 표시도 부문 값(CAT) · 8: 결산 분기를 태그를 넘어 메움(에스티로더·메리어트)
 # 열두 분기(3년)면 화면에 그리는 스물두 칸의 절반을 넘고, 큰 종목은
 # stockanalysis 가 스무 분기를 채워 준다. 한 분기 zip 이 85MB 라 열여섯으로
 # 늘리면 한 번에 1.4GB 다 — 남의 서버에서 그만큼 받을 이유가 없다.
@@ -162,7 +163,7 @@ def fetch(url, timeout=240):
         if e.code in (403, 404):
             return None                      # 아직 안 나온 분기
         raise Blocked(f"HTTP {e.code}")
-    except (urllib.error.URLError, TimeoutError, OSError) as e:
+    except (urllib.error.URLError, TimeoutError, OSError, http.client.HTTPException) as e:
         raise Blocked(str(e))
 
 
@@ -177,7 +178,7 @@ def exists(q):
         if e.code in (403, 404):
             return False
         raise Blocked(f"HTTP {e.code}")
-    except (urllib.error.URLError, TimeoutError, OSError) as e:
+    except (urllib.error.URLError, TimeoutError, OSError, http.client.HTTPException) as e:
         raise Blocked(str(e))
 
 
@@ -350,6 +351,7 @@ def scan(blob, want_cik, facts, pairs, rpo=None):
         return 0
 
     kept = 0
+    one, seen = None, {}                     # 지금 읽는 서류와 그 서류에서 이미 더한 칸(아래 축 행만)
     with z.open("num.txt") as f:
         cols = f.readline().decode("utf-8", "replace").rstrip("\r\n").split("\t")
         try:
@@ -428,10 +430,21 @@ def scan(blob, want_cik, facts, pairs, rpo=None):
                         .setdefault(member, {}).setdefault(tag, {}))
                 key = (p[idd], qtrs)
                 cur = slot.get(key)
+                # **아래 축의 같은 칸은 한 번만 더한다**(12/24 엠코 — 사업부 매출이 두 배였다). 한 서류에 `Segments=미국전기;Geographical=US` 가
+                # 외부 매출(표시 없음)과 부문 합계(`ConsolidationItems=OperatingSegments`, 부문 사이 거래 포함)로 두 번 실리고 태그까지 같다.
+                # 둘 다 있으면 외부 매출 쪽을 쓴다 — 더하면 회사 매출이 되는 값이다.
+                if p[ia] != one:
+                    one, seen = p[ia], {}
+                cell = (axis, member, tag, key, "".join(sorted(x for x in seg.split(";") if "ConsolidationItems=" not in x)))
+                gross = "ConsolidationItems=" in seg
+                had = seen.get(cell)
                 if cur is None or filed > cur[1]:
                     slot[key] = (val, filed, p[ia])
-                elif cur[2] == p[ia]:
-                    slot[key] = (cur[0] + val, cur[1], cur[2])
+                elif cur[2] != p[ia] or (had and (gross or not had[1])):
+                    continue
+                else:
+                    slot[key] = (cur[0] + val - (had[0] if had else 0), cur[1], cur[2])
+                seen[cell] = (val, gross)
     return kept
 
 

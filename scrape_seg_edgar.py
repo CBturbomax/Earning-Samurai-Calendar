@@ -72,6 +72,7 @@ import os
 import re
 import sys
 import time
+import http.client
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -79,13 +80,14 @@ from datetime import date
 from pathlib import Path
 
 import scrape_seg_sec as ss          # 축·상계·누계 규칙을 한 벌로 쓴다
+import segop_us as so                # 사업부별 이익 — 어느 태그·어느 축을 볼지
 
 HERE = Path(__file__).parent
 OUT = HERE / "data" / "segments_edgar.json"
 
 EDGAR_VER = 1
 # 2 — 지역 축(geo)과 수주잔고(RPO)를 같이 뜯는다.
-PARSE_VER = 4      # 4: 덮어쓰기 대신 합치기(덮여 사라진 최근 분기를 다시 읽는다)
+PARSE_VER = 5      # 5: 아래 축의 같은 칸을 두 번 더하지 않는다(쉐브론·엠코 — 외부 매출 + 부문 합계) · 4: 덮어쓰기 대신 합치기(덮여 사라진 최근 분기를 다시 읽는다)
 # 3: ReportableSubsegments 표시도 부문 값(CAT)
 
 IDX = "https://www.sec.gov/Archives/edgar/full-index/{y}/QTR{q}/form.idx"
@@ -105,6 +107,9 @@ IDX_QUARTERS = int(os.environ.get("SEG_EDGAR_IDX_QUARTERS", "3"))
 PER_CIK = int(os.environ.get("SEG_EDGAR_PER_CIK", "2"))
 PAUSE = float(os.environ.get("SEG_EDGAR_PAUSE", "0.13"))   # SEC 는 초당 10건까지
 GIVE_UP_AFTER = 8
+# **한 실행이 쓰는 시간**. 단계 한도가 25분인데 서류 한 장이 1.1초(12/24 — 예전 0.4초)로 느려져 2,200장이면 40분이다. 한도에 걸려 죽으면 받은 것이
+# 통째로 날아간다(12/24 규칙을 바꾼 뒤 첫 실행이 600장을 받고 한 번 끊겨 전부 버렸다). 시간이 되면 멈추고 저장한다 — 나머지는 다음 실행이 잇는다.
+MAX_SECS = float(os.environ.get("SEG_EDGAR_SECS", "1080"))
 
 # 인스턴스가 아닌 XBRL 곁다리 파일들. 이름으로 걸러낸다.
 NOT_INSTANCE = re.compile(r"_(cal|def|lab|pre)\.xml$|^FilingSummary\.xml$", re.I)
@@ -127,7 +132,7 @@ def get(url, timeout=120, binary=True):
         if e.code == 404:
             return None
         raise ss.Blocked(f"HTTP {e.code} {url}")
-    except (urllib.error.URLError, TimeoutError, OSError, ValueError, EOFError) as e:
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError, EOFError, http.client.HTTPException) as e:      # 받다 끊긴 것(IncompleteRead)은 OSError 가 아니다
         raise ss.Blocked(f"{e} {url}")
 
 
@@ -247,13 +252,29 @@ def ddate_of(end):
     return ss.month_end(d.year, d.month).strftime("%Y%m%d")
 
 
-def parse_instance(blob):
+def near_end(end):
+    """종료일을 **가장 가까운** 월말로. ddate_of 는 6일까지만 앞 달로 보내는데 벌크는 15일까지 보낸다 —
+    12주·16주 분기 회사(코스트코 5/11 · 펩시코 6/14)의 부문 이익이 바탕 자료와 다른 달에 놓이지 않게 벌크와 맞춘다."""
+    d = date.fromisoformat(end)
+    if d.day <= 15:
+        m, y = (12, d.year - 1) if d.month == 1 else (d.month - 1, d.year)
+        return ss.month_end(y, m).strftime("%Y%m%d")
+    return ss.month_end(d.year, d.month).strftime("%Y%m%d")
+
+
+def parse_instance(blob, op=False):
     """인스턴스 -> [(axis, member, sub_axis, tag, ddate, qtrs, value)]
 
     문맥을 먼저 다 읽고 사실을 훑는다. 두 번 훑는 대신 한 번에 담아 두는데,
     큰 서류가 30MB 까지 가므로 다 쓴 요소는 바로 버린다.
+
+    op=True 면 사업부별 이익(segop_us)이 쓰는 줄도 sub_axis 자리에 "op" 를 달고 나온다: (통화, 축 글자열, "op", ddate, qtrs, 태그, 값).
+    축 글자열은 벌크의 segments 칸과 같은 모양이고, 회사가 만든 태그에는 벌크 자료처럼 '*' 를 붙인다. 이익이라 음수도 줍는다.
+    기본은 끔 — scrape_seg_fpi 는 받은 줄을 통째로 파일에 적어 두므로 켜면 그 파일이 몇 배로 는다.
     """
     ctx = {}          # id -> (axis, member, sub_axis, ddate, qtrs)
+    octx, unit = {}, {}      # 사업부별 이익용 문맥 id -> (축 글자열, 월말, 분기수) · 단위 id -> 통화
+    sub, seen = {}, {}       # 문맥 id -> (표시를 뺀 축 글자열, 부문 합계 표시가 있나) · 아래 축의 칸 -> (facts 자리, 부문 합계 표시)
     facts = []
     root = None
     try:
@@ -291,11 +312,30 @@ def parse_instance(blob):
                     got = ss.parse_seg(";".join(dims) + ";") if q else None
                     if got:
                         ctx[cid] = (got[0], got[1], got[2], ddate_of(endd), q)
+                        sub[cid] = (";".join(sorted(d for d in dims if "ConsolidationItems=" not in d)), any("ConsolidationItems=" in d for d in dims))
+                    if op and q and len(dims) <= 4 and (so.seg_of(";".join(dims) + ";") or so.geo_only(";".join(dims))):
+                        octx[cid] = (";".join(sorted(dims)) + ";", near_end(endd), q)
+                elif op and cid and start and endd and not dims and qtrs_of(start, endd):
+                    octx[cid] = ("", near_end(endd), qtrs_of(start, endd))
                 el.clear()
                 if root is not None:
                     root.clear()
+            elif name == "unit":
+                ms = [(x.text or "").strip() for x in el.iter() if local(x.tag) == "measure"]
+                if len(ms) == 1 and "4217:" in ms[0]:
+                    unit[el.get("id")] = ms[0].split(":")[-1]
+                el.clear()
             elif el.get("contextRef"):
                 tag = name
+                o = octx.get(el.get("contextRef"))
+                if o and el.get("unitRef") in unit and (so.kind(tag) or so.is_rev(tag)):
+                    try:
+                        v = float((el.text or "").strip().replace(",", ""))
+                    except ValueError:
+                        v = None                       # nil · 빈칸
+                    if v is not None:
+                        std = re.search(r"fasb\.org|ifrs\.org|xbrl\.sec\.gov", el.tag)
+                        facts.append((unit[el.get("unitRef")], o[0], "op", o[1], o[2], ("" if std else "*") + tag, v))
                 # **이름으로 거르고 이름공간은 안 따진다.** 국내 기업은 us-gaap,
                 # 외국 기업은 ifrs-full, 그리고 회사가 제 이름공간으로 만든
                 # 확장 항목도 있다 — HSBC 의 부문 매출(RevenueAndOperatingIncome)
@@ -311,7 +351,18 @@ def parse_instance(blob):
                             val = float(txt)
                         except ValueError:
                             val = 0.0
-                        if val > 0:
+                        # **아래 축(제품·지역)의 같은 칸은 하나만 낸다** — 받는 쪽이 부문마다 다 더한다. 한 서류가 외부 매출과 부문 합계(부문 사이 거래 포함)를
+                        # 같은 태그로 나란히 실으면(쉐브론·엠코) 막대가 두 배가 된다. 둘 다 있으면 외부 매출. 벌크(scrape_seg_sec.scan)와 한 규칙이다.
+                        had = gross = None
+                        if val > 0 and slot[2] not in ("solo", "rpo"):
+                            cell, gross = sub[el.get("contextRef")]
+                            had = seen.get(slot + (tag, cell))
+                            if had is None:
+                                seen[slot + (tag, cell)] = (len(facts), gross)
+                            elif had[1] and not gross:
+                                facts[had[0]] = slot + (tag, val)
+                                seen[slot + (tag, cell)] = (had[0], gross)
+                        if val > 0 and had is None:
                             facts.append(slot + (tag, val))
                 el.clear()
                 if root is not None:
@@ -324,11 +375,17 @@ def parse_instance(blob):
 # ── 쌓기 ────────────────────────────────────────────────────────────────
 
 RPO = {}      # cik -> {ddate: (값, 접수일)} — 수주잔고. save() 가 티커별로 옮겨 적는다.
+OPROWS = {}   # (cik, 접수번호) -> [접수일, [사업부별 이익 줄]] — save_op() 가 회사가 쓰는 태그만 골라 작게 담는다.
+OPFORM = {}   # 접수번호 -> 서식. 10-Q 의 '연간' 줄, 10-K 의 '석 달' 줄은 기간을 잘못 단 것이라 segop_us 가 서식을 보고 거른다.
+OP_KEEP = 16  # 회사마다 이익 칸을 몇 서류까지 둘까(네 해치). 바탕(data/segop_us.json) 뒤로 쌓이는 것이라 이보다 오래되면 바탕을 새로 만든다.
 
 
 def absorb(facts_by_cik, pairs_by_cik, cik, filed, acc, rows):
     """벌크의 `scan()` 과 같은 모양으로 담는다. 나중에 낸 서류가 이긴다."""
     for axis, member, sub_axis, ddate, qtrs, tag, val in rows:
+        if sub_axis == "op":                    # 사업부별 이익 — 매출 기록과 섞이지 않게 따로
+            OPROWS.setdefault((cik, acc), [filed, []])[1].append((axis, member, sub_axis, ddate, qtrs, tag, val))
+            continue
         if sub_axis == "rpo":
             slot = RPO.setdefault(cik, {})
             old = slot.get(ddate)
@@ -472,6 +529,29 @@ def merge_rec(prev, rec):
     return out
 
 
+def save_op(old, by_cik):
+    """새 서류의 **부문 이익**을 old["op"][티커] 에 서류 한 장 한 칸으로 쌓는다(옛 소비자는 stocks·rpo 만 읽는다). 바탕(data/segop_us.json)에 있는
+    회사만, 그 회사가 바탕에서 쓰던 이익 태그와 같은 태그만 — 어느 태그·어느 기준인지는 segop_us 가 한 벌로 정한다."""
+    box, stocks, made, lost = old.setdefault("op", {}), so.base()["stocks"], set(), set()
+    for (cik, acc), (filed, rows) in sorted(OPROWS.items(), key=lambda x: (x[1][0], x[0][1])):
+        for t in by_cik.get(cik, []):
+            if t not in stocks:
+                continue
+            try:
+                cell = so.pack(stocks[t], acc, filed, rows, OPFORM.get(acc, ""))
+            except Exception as e:                       # noqa: BLE001 — 한 회사 때문에 나머지를 버리지 않는다
+                print(f"  ! 부문 이익을 못 담았다 {t} {acc}: {e!r}", file=sys.stderr)
+                continue
+            if cell is None:
+                lost.add(t)
+                continue
+            box[t] = sorted([c for c in box.get(t, []) if c["a"] != acc] + [cell], key=lambda c: (c["d"], c["a"]))[-OP_KEEP:]
+            made.add(t)
+    if OPROWS:
+        print(f"  사업부별 이익: 서류 {len(OPROWS):,}건 · 새 칸이 생긴 회사 {len(made):,}"
+              + (f" · 바탕에서 쓰던 이익 태그가 새 서류에 없는 회사 {len(lost - made):,}: {' '.join(sorted(lost - made)[:30])}" if lost - made else ""))
+
+
 def save(old, facts_by_cik, pairs_by_cik, by_cik, done):
     """쌓은 것을 종목 기록으로. 축·상계·누계 규칙은 벌크와 한 벌이다.
 
@@ -503,6 +583,7 @@ def save(old, facts_by_cik, pairs_by_cik, by_cik, done):
             for d, (v, _f) in by_d.items():
                 have[ss.iso(d)] = v
             rp[t] = sorted(have.items())
+    save_op(old, by_cik)
     old["v"] = EDGAR_VER
     old["source"] = "SEC EDGAR 제출 서류(인라인 XBRL 인스턴스)"
     old["note"] = ("벌크가 아직 안 실은 최근 분기를 메운다. 판단 규칙은 "
@@ -534,6 +615,9 @@ def main():
 
     # 분기 색인. 한 장에 그 분기 접수분이 다 있다.
     todo, seen_acc = [], set()
+    # 부문 이익은 바탕 자료를 만든 날(cut)부터 이어 붙인다. 매출만 읽고 done 에 적어 둔 그 뒤 서류는 한 번 더 받는다(이익을 읽기 전 판이 본 것)
+    cut, opdone = so.base().get("cut", "9999-12-31"), set(old.get("opdone", []))
+    op_cik = {c for c, ts in by_cik.items() if any(t in so.base()["stocks"] for t in ts)}
     quarters = recent_index_quarters(IDX_QUARTERS)
     for y, q in quarters:
         try:
@@ -550,7 +634,8 @@ def main():
             continue
         print(f"  {y}QTR{q} 색인 · 우리 종목 서류 {len(rows):,}건")
         for cik, acc, filed, form in rows:
-            if acc in done or acc in seen_acc:
+            again = filed >= cut and cik in op_cik and acc not in opdone
+            if acc in done and not again or acc in seen_acc:
                 continue
             seen_acc.add(acc)
             todo.append((cik, acc, filed, form))
@@ -588,21 +673,30 @@ def main():
                 continue
             blob = get(url)
             print(f"     {len(blob):,} bytes")
-            rows = parse_instance(blob)
-            print(f"     부문 매출 행 {len(rows)}")
-            for r in rows[:6]:
+            rows = parse_instance(blob, op=True)
+            print(f"     부문 매출 행 {sum(r[2] != 'op' for r in rows)} · 사업부별 이익이 볼 행 {sum(r[2] == 'op' for r in rows)}")
+            for r in [r for r in rows if r[2] != "op"][:6]:
                 print("      ", r)
         return
+
+    def seen(acc):
+        done.add(acc)
+        opdone.add(acc)
 
     facts_by_cik, pairs_by_cik = {}, {}
     ok = miss = 0
     streak = 0
-    for cik, acc, filed, _form in todo[:PER_RUN]:
+    t0 = time.monotonic()
+    for i, (cik, acc, filed, form) in enumerate(todo[:PER_RUN]):
+        if time.monotonic() - t0 > MAX_SECS:
+            print(f"  {MAX_SECS / 60:.0f}분이 지나 여기서 멈추고 저장한다 — 이번에 본 서류 {i:,}건")
+            break
+        OPFORM[acc] = form
         try:
             url = instance_url(cik, acc)
             time.sleep(PAUSE)
             if not url:
-                done.add(acc)               # 비XBRL 서류. 다시 볼 것 없다.
+                seen(acc)                   # 비XBRL 서류. 다시 볼 것 없다.
                 miss += 1
                 continue
             blob = get(url)
@@ -617,24 +711,28 @@ def main():
             continue
         streak = 0
         if blob is None:
-            done.add(acc)
+            seen(acc)
             miss += 1
             continue
         try:
-            rows = parse_instance(blob)
+            rows = parse_instance(blob, op=cik in op_cik)
         except ss.Blocked as e:
             print(f"  ! {acc}: {e}", file=sys.stderr)
-            done.add(acc)
+            seen(acc)
+            continue
+        except Exception as e:                       # noqa: BLE001 — 서류 한 장 때문에 나머지를 버리지 않는다. 본 것으로 치지 않아 다음에 다시 본다
+            print(f"  ! {acc}: 뜯다가 {e!r}", file=sys.stderr)
             continue
         absorb(facts_by_cik, pairs_by_cik, cik, filed, acc, rows)
-        done.add(acc)
+        seen(acc)
         ok += 1
         if ok % 50 == 0:
             print(f"  {ok:,}건 · 부문을 담은 회사 {len(facts_by_cik) + len(pairs_by_cik):,}",
                   flush=True)
 
+    old["opdone"] = sorted(opdone)[-20000:]
     made = save(old, facts_by_cik, pairs_by_cik, by_cik, done)
-    left = max(0, len(todo) - PER_RUN)
+    left = sum(1 for x in todo if x[1] not in done)
     print(f"\n서류 {ok:,}건 · 부문이 없던 서류 {miss:,}건 · 기록을 만든 종목 {made:,}")
     print(f"총 {old['count']:,}종목 -> {OUT}" + (f" · 남은 서류 {left:,}건" if left else ""))
 

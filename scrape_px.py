@@ -67,10 +67,19 @@ def bars(j):
     return [(t, c, h if h is not None else c) for t, c, h in zip(ts, cl, hi) if c is not None]
 
 
+def weeks_of(j):
+    """주봉. 야후는 이번 주를 「어제까지의 봉」과 「오늘 시세」 두 줄로 나눠 준다 — 한 줄로 합친다(12/24). 그대로 세면 「4주 전」이 3주 전이 돼
+    1개월 수익률이 통째로 틀렸다(마이크로소프트 -6.6% 가 +2.3% 로 나왔다)."""
+    rows = bars(j)
+    if len(rows) > 1 and rows[-1][0] - rows[-2][0] < 6.5 * 86400:
+        rows[-2:] = [(*rows[-1][:2], max(rows[-2][2], rows[-1][2]))]
+    return rows
+
+
 def summary(j, jmax=None):
     """j = 2년 주봉(수익률·13주·52주), jmax = 상장 이래 3개월봉(역사적 고가만). range=max 에 주봉을 달라고 하면 야후가
     3개월봉을 준다 — 그걸 주봉으로 읽어 마이크로소프트 1년 수익률이 +1,224% 로 나왔다(11/03). 그래서 둘로 나눠 받는다."""
-    rows = bars(j)
+    rows = weeks_of(j)
     if len(rows) < 14 or (rows[-1][0] - rows[-14][0]) > 13 * 8 * 86400:   # 13주가 석 달 남짓이어야 주봉이다
         return None
     last_t, last = rows[-1][0], rows[-1][1]
@@ -124,8 +133,8 @@ def main():
     now = datetime.now(timezone.utc)
     today = now.date().isoformat() + ("a" if now.hour < 12 else "p")      # 하루 두 번(아시아 장 마감 뒤 · 미국 장 마감 뒤)
     seen = db.setdefault("seen", {})
-    if db.get("v") != 5:                                     # 1: 3개월봉을 주봉으로 읽음 · 2: 업종 지수용 주봉(w)이 없음 · 3: 주식분할을 안 고침 · 4: 엉뚱한 회사까지 고침 — 통째로 다시 받는다
-        seen.clear(); db["v"] = 5
+    if db.get("v") != 6:                                     # 1: 3개월봉을 주봉으로 읽음 · 2: 업종 지수용 주봉(w)이 없음 · 3: 주식분할을 안 고침 · 4: 엉뚱한 회사까지 고침 · 5: 이번 주를 두 번 셈 — 통째로 다시 받는다
+        seen.clear(); db["v"] = 6
     todo = [k for k in todo if seen.get(k) != today]          
     print(f"주가: 오늘 볼 것 {len(todo):,}")
     t0, n, fails = time.time(), 0, 0
@@ -160,7 +169,7 @@ def main():
         if v:
             px[k] = v
             if cap.get(k, 0) >= 0.3:                            # 업종 지수용 주봉 종가 — 시총 약 4천억원 이상만(작은 회사는 가중치가 없다)
-                b = bars(j)[-105:]
+                b = weeks_of(j)[-105:]
                 wk[k] = [datetime.fromtimestamp(b[0][0], timezone.utc).date().isoformat(), [sig(c) for _, c, _ in b]]
         seen[k] = today
         n += 1

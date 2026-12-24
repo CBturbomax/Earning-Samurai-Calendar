@@ -24,6 +24,7 @@ import json
 import os
 import sys
 import time
+import http.client
 import urllib.error
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
@@ -72,7 +73,7 @@ def facts_of(cik):
         if e.code == 404:
             return None
         raise Throttled(f"HTTP {e.code}")
-    except (urllib.error.URLError, TimeoutError, OSError, ValueError) as e:
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError, http.client.HTTPException) as e:
         raise Throttled(str(e))
 
 

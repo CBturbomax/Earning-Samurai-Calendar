@@ -601,11 +601,13 @@ def layout_lines(data: bytes, max_pages: int = 40):
     return [re.sub(r"[ \t]{2,}", " | ", ln.strip()) for ln in txt.splitlines() if ln.strip()]
 
 
-def poppler_cells(data: bytes, max_pages: int = 40):
+def poppler_cells(data: bytes, max_pages: int = 40, box: bool = False):
     """**poppler 로 글자와 좌표를 꺼내 `extract_cells` 와 같은 꼴로 돌려준다**(11/22 회원님: "PDF 읽는 게 매번 말썽").
     우리 해석기는 폰트(CID·ToUnicode)·암호·좌표 변환을 손으로 풀어서 깨지는 공시가 남는다(10월분 152건 중 21건 「표없음」).
     `pdftotext -bbox-layout` 은 낱말마다 상자(xMin·yMin·xMax·yMax)를 주므로, 줄 묶기·칸 가르기만 우리 규칙대로 한다.
-    y 는 위에서 아래로 커진다 — 줄 차례만 쓰므로 뒤집을 필요는 없다. poppler 가 없으면 빈 목록."""
+    y 는 위에서 아래로 커진다 — 줄 차례만 쓰므로 뒤집을 필요는 없다. poppler 가 없으면 빈 목록.
+    box=True 면 칸마다 (왼쪽, 오른쪽, 글자)로 주고 쪽이 바뀌는 자리에 None 을 넣는다 — 숫자 칸은 오른쪽 끝이 맞춰져 있어
+    왼쪽 자리만으로는 표의 열을 못 가른다(12/24, geojp.pdf_src)."""
     import html
     import shutil
     import subprocess
@@ -640,14 +642,16 @@ def poppler_cells(data: bytes, max_pages: int = 40):
             cells, cur, cx0, cx1 = [], "", 0.0, 0.0
             for _yy, x0, x1, h, t in ws:
                 if cur and x0 - cx1 > max(h, 6.0) * 0.45:     # 칸 사이 — extract_cells 와 같은 잣대
-                    cells.append((round(cx0, 1), cur))
+                    cells.append((round(cx0, 1), round(cx1, 1), cur) if box else (round(cx0, 1), cur))
                     cur = ""
                 if not cur:
                     cx0 = x0
                 cur += t
                 cx1 = x1
             if cur:
-                cells.append((round(cx0, 1), cur))
+                cells.append((round(cx0, 1), round(cx1, 1), cur) if box else (round(cx0, 1), cur))
             if cells:
                 rows.append(cells)
+        if box:
+            rows.append(None)
     return rows

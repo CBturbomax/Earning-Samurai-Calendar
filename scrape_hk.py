@@ -28,6 +28,7 @@ import json
 import re
 import sys
 import time
+import http.client
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -82,7 +83,7 @@ def get(url: str, retries: int = 3) -> str:
         try:
             with urllib.request.urlopen(req, timeout=40) as r:
                 return r.read().decode("utf-8", "replace")
-        except (urllib.error.URLError, TimeoutError, OSError) as e:
+        except (urllib.error.URLError, TimeoutError, OSError, http.client.HTTPException) as e:
             if attempt == retries - 1:
                 raise
             time.sleep(2.0 * (attempt + 1))
@@ -167,7 +168,7 @@ def fetch_day(day: date, probe: bool = False):
             time.sleep(wait)
         try:
             text = get(query(a, b))
-        except (urllib.error.HTTPError, urllib.error.URLError, OSError) as e:
+        except (urllib.error.HTTPError, urllib.error.URLError, OSError, http.client.HTTPException) as e:
             print(f"    응답 이상 ({e})", file=sys.stderr, flush=True)
             continue
         if probe:
