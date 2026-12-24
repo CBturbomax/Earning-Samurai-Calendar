@@ -9758,15 +9758,14 @@ h2 .meta { font-size:18px; letter-spacing:0; line-height:1.5; color:var(--sub); 
 .gmore { display:flex; gap:20px; }
 .gmore button { height:42px; padding:0 2px; border:0; background:none; color:var(--sub); font-family:inherit; font-size:16px; font-weight:600; line-height:1; cursor:pointer; }
 .gmore button:hover { color:var(--a3); }
-/* 일자별 발표 건수 — 11주씩, 옆으로 밀지 않는다 */
+/* 일자별 발표 건수 — 11주씩, 옆으로 밀지 않는다. 참고용이라 낮게(회원님 12/24 "너무 위아래로 큰거같은데") */
 .dyw { display:flex; }
 .dyc { flex:1 1 0; min-width:0; border-left:1px solid #212c35; cursor:pointer; }
-.dyc .b { display:flex; align-items:flex-end; gap:5px; height:350px; padding:0 9px; border-bottom:1px solid #4a5a67; }
+.dyc .b { display:flex; align-items:flex-end; gap:3px; height:138px; padding:0 4px; border-bottom:1px solid #4a5a67; }
 .dyc .b > div { flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; cursor:pointer; }
-.dyc .b b { font-size:16px; font-weight:700; letter-spacing:-.04em; line-height:22px; color:#fff; }
-.dyc .b b.k { font-size:12.5px; }
-.dyc .b i { display:block; width:100%; background:var(--a2); }
-.dyc p { margin:0; padding-top:10px; text-align:center; font-size:17px; font-weight:700; line-height:1.4; white-space:nowrap; letter-spacing:-.02em; }
+.dyc .b b { flex:none; font-size:15px; font-weight:700; letter-spacing:-.04em; line-height:16px; white-space:nowrap; color:#fff; }
+.dyc .b i { flex:none; display:block; width:100%; background:var(--a2); }
+.dyc p { margin:0; padding-top:7px; text-align:center; font-size:17px; font-weight:700; line-height:1.4; white-space:nowrap; letter-spacing:-.02em; }
 .dyc p small { display:block; font-size:15.5px; font-weight:600; color:var(--sub); }
 .dyc:hover { background:#141b22; }
 .dyc.on .b i { background:var(--a3); } .dyc.on .b b, .dyc.on p { color:var(--a3); }
@@ -11098,7 +11097,18 @@ document.getElementById('groups').addEventListener('click', e => {
 
 /* ── 일자별 막대 — 11주를 한 화면에(12/24). 막대 높이는 보이는 기간 안에서 견준다: 예전엔 1년치 최고(실적철)에 맞춰
    평소 주가 바닥에 깔렸다. 캘린더의 주를 옮기면 그 주로 다시 맞춘다. ───────────────────── */
-let dyFrom = '', dyWeek = '';
+let dyFrom = '', dyWeek = '', dyW = 0;
+/* 막대 위 숫자가 겹치지 않게 — 칸보다 넓은 숫자는 조금 줄이고, 옆 숫자와 높이까지 비슷하면 하나를 한 줄 올린다.
+   hs: 막대 높이, ns: 건수, pitch: 막대 한 칸 폭 → [글자 크기, 올릴 px] */
+function dyLab(hs, ns, pitch) {
+  const f = ns.map(v => Math.min(15, (pitch + 3) / (String(v).length * .58))), w = ns.map((v, i) => String(v).length * .58 * f[i]), y = hs.slice();
+  for (let t = 0; t < 12; t++) for (let i = 1; i < ns.length; i++) {
+    if (!ns[i] || !ns[i - 1] || (w[i] + w[i - 1]) / 2 <= pitch - 1 || Math.abs(y[i] - y[i - 1]) >= 14) continue;
+    const up = y[i] === y[i - 1] ? (i % 2 ? i : i - 1) : y[i] > y[i - 1] ? i : i - 1;
+    y[up] = y[up === i ? i - 1 : i] + 14;
+  }
+  return ns.map((v, i) => [f[i], y[i] - hs[i]]);
+}
 function renderBars() {
   const el = document.getElementById('bars'), N = 11;
   const add = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
@@ -11114,10 +11124,15 @@ function renderBars() {
   });
   const max = Math.max(1, ...ws.flatMap(w => w[1].map(x => x[1])));
   document.getElementById('dyMeta').textContent = dyFrom.slice(0, 4) + '년 ' + md(dyFrom) + ' ~ ' + md(add(dyFrom, N * 7 - 3));
-  el.innerHTML = ws.map(([s, days]) => '<div class="dyc' + (s === sel ? ' on' : '') + '" data-dw="' + s + '"><div class="b">' + days.map(([d, v]) =>
-    '<div title="' + d + ' · ' + v + '건"><b' + (v > 999 ? ' class="k"' : '') + '>' + (v || '') + '</b><i style="height:' + (v ? Math.max(3, v / max * 315).toFixed(1) : 0) + 'px"></i></div>').join('') +
-    '</div><p>' + md(s) + ' ~ ' + md(add(s, 4)) + '<small>' + days.reduce((a, x) => a + x[1], 0).toLocaleString() + '건</small></p></div>').join('');
+  dyW = el.clientWidth || 1200;
+  el.innerHTML = ws.map(([s, days]) => {
+    const hs = days.map(x => x[1] ? Math.max(3, x[1] / max * 100) : 0), lb = dyLab(hs, days.map(x => x[1]), (dyW / N - 6) / days.length);
+    return '<div class="dyc' + (s === sel ? ' on' : '') + '" data-dw="' + s + '"><div class="b">' + days.map(([d, v], i) =>
+      '<div title="' + d + ' · ' + v + '건"><b style="font-size:' + lb[i][0].toFixed(1) + 'px;margin-bottom:' + lb[i][1].toFixed(1) + 'px">' + (v || '') + '</b><i style="height:' + hs[i].toFixed(1) + 'px"></i></div>').join('') +
+      '</div><p>' + md(s) + ' ~ ' + md(add(s, 4)) + '<small>' + days.reduce((a, x) => a + x[1], 0).toLocaleString() + '건</small></p></div>';
+  }).join('');
 }
+addEventListener('resize', () => { const w = document.getElementById('bars').clientWidth; if (w && dyFrom && Math.abs(w - dyW) > 20) renderBars(); });
 function dyMove(n) {
   if (n) dyFrom = new Date(Date.parse(dyFrom + 'T00:00:00Z') + n * 7 * 864e5).toISOString().slice(0, 10);
   else { const d = new Date(D.today + 'T00:00:00Z'); dyFrom = new Date(+d - ((d.getUTCDay() + 6) % 7 + 14) * 864e5).toISOString().slice(0, 10); }
