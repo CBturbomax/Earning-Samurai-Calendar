@@ -13,7 +13,7 @@ import re
 import sys
 from collections.abc import Mapping
 
-_MKT = re.compile(r"^(us|jp|hk):")
+_MKT = re.compile(r"^(us|jp|hk|kr|eu):")
 TAG = '<script id="payload" type="application/json">'
 
 
@@ -95,15 +95,118 @@ def load_jh(blob):
     return jh
 
 
+# ── 가벼운 페이지(12/24) ────────────────────────────────────────────────
+# index.html 에는 캘린더·검색에 쓰는 것과 "lz" 만 실리고, 회사별 자료(fin·seg·geo·…)는 data/co/<번호>.json 조각에 있다
+# (만드는 곳은 lite_page.py, 까닭은 docs/notes/screen.md 「빨리 열기」). 아래는 그것을 예전 통짜 payload 와 똑같이 되돌린다.
+# 통짜로 실린 옛 페이지(lz 없음)는 그대로 돌려준다 — 어느 쪽이 올라와 있어도 읽힌다.
+def lz_no(key, n):
+    """종목 열쇠 -> 조각 번호. 화면 코드(build.py 의 lzNo)와 같은 셈이다."""
+    h = 0
+    for c in key:
+        h = (h * 31 + ord(c)) % 65521
+    return h % n
+
+
+def lz_name(i):
+    return f"data/co/{i:02x}.json"
+
+
+def rows_of(z):
+    """rowz(회사 표 + 칸별 배열) -> 캘린더 줄 목록."""
+    n = len(z["ref"])
+    out = []
+    cols = [None if c is None else [c["u"][x] for x in c["i"]] if isinstance(c, dict) else c for c in z["r"]]
+    pos = [(j, cols[j]) for j in range(len(cols)) if cols[j] is not None]
+    for i in range(n):
+        r = [None] * len(cols)
+        for j, c in pos:
+            r[j] = c[i]
+        w = z["ref"][i]
+        for j, c in zip(z["k"], z["co"]):
+            r[j] = c[w]
+        out.append(r)
+    return out
+
+
+def payload_json(text):
+    i = text.index(TAG)
+    i = text.index(">", i) + 1
+    return json.loads(text[i:text.index("</script>", i)])
+
+
+def unlite(D, get, keys=None):
+    """가벼운 payload + 조각 -> 통짜 payload. get(경로) 는 조각의 글을 돌려준다. keys 를 주면 그 종목의 조각만 받는다."""
+    z = D.get("lz")
+    if not z:
+        return D
+    n = len(z["v"])
+    want = range(n) if keys is None else sorted({lz_no(k, n) for k in keys})
+    if len(want) > 1:
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(8) as ex:
+            parts = list(ex.map(lambda i: get(f"{lz_name(i)}?v={z['v'][i]}"), want))
+    else:
+        parts = [get(f"{lz_name(i)}?v={z['v'][i]}") for i in want]
+    per = {x: {} for x in z["per"]}
+    for t in parts:
+        for k, o in json.loads(t).items():
+            for x, v in o.items():
+                per[x][k] = v
+    out = {}
+    for k in z["ks"]:                                            # 예전 차례 그대로
+        out[k] = rows_of(D["rowz"]) if k == "rows" and "rowz" in D else per[k] if k in per else D[k]
+    return out
+
+
+def load_payload(text, get=None, keys=None):
+    """index.html 글 -> 통짜 payload(dict). 가벼운 판이면 get 으로 조각을 받아 합친다."""
+    return unlite(payload_json(text), get, keys)
+
+
+def dir_get(root):
+    """저장소 폴더에서 조각 읽기."""
+    from pathlib import Path
+    return lambda p: (Path(root) / p.split("?")[0]).read_text(encoding="utf-8")
+
+
+def url_get(base):
+    """사이트 주소에서 조각 받기. 한 번 삐끗하면 두 번 더."""
+    import gzip
+    import time
+    import urllib.request
+
+    def get(p):
+        for i in range(3):
+            try:
+                req = urllib.request.Request(base + p, headers={"User-Agent": "Mozilla/5.0", "Accept-Encoding": "gzip"})
+                with urllib.request.urlopen(req, timeout=60) as r:
+                    b = r.read()
+                    return (gzip.decompress(b) if r.headers.get("Content-Encoding") == "gzip" else b).decode("utf-8")
+            except Exception:                                    # noqa: BLE001
+                if i == 2:
+                    raise
+                time.sleep(1 + i)
+    return get
+
+
+def getter(where):
+    """사이트 주소(http…)면 받아 오고, 폴더면 거기서 읽는다."""
+    return url_get(where) if str(where).startswith("http") else dir_get(where)
+
+
+def load_site(root):
+    """저장소 사본의 index.html(+ data/co/) -> 통짜 payload. 수집기(ai_names·scrape_px·name_moves)가 쓴다."""
+    from pathlib import Path
+    return load_payload((Path(root) / "index.html").read_text(encoding="utf-8"), dir_get(root))
+
+
 def packable(v):
     return isinstance(v, dict) and len(v) > 50 and all(_MKT.match(str(x)) for x in list(v)[:50])
 
 
-def pack_payload(text):
+def pack_payload(text, get=None):
     """index.html 글 -> {"plain": 작은 것 그대로, "packed": {이름: {종목: JSON 바이트}}}"""
-    i = text.index(TAG)
-    i = text.index(">", i) + 1
-    D = json.loads(text[i:text.index("</script>", i)])
+    D = load_payload(text, get)
     plain, packed = {}, {}
     for k, v in D.items():
         if packable(v):
@@ -118,13 +221,11 @@ def _h(b):
     return hashlib.md5(b).digest()[:8]
 
 
-def pack_diff(text, old):
+def pack_diff(text, old, get=None):
     """바뀐 것만 돌려준다(12/02). old = {"p": {이름: {종목: 지문}}, "q": {이름: 지문}} — 부모가 지금 가진 것의 지문.
     10분마다 수만 개 조각을 통째로 새로 받아 부모 메모리에 빈자리가 쌓였다(314→482MB). 이제 바뀐 종목만 보내고,
     종목 차례가 그대로면 차례도 안 보낸다(부모는 예전 열쇠·조각을 그대로 쓴다)."""
-    i = text.index(TAG)
-    i = text.index(">", i) + 1
-    D = json.loads(text[i:text.index("</script>", i)])
+    D = load_payload(text, get)
     op, oq = old.get("p") or {}, old.get("q") or {}
     out = {"order": list(D), "plain": {}, "same": [], "packed": {}}
     for k, v in D.items():
@@ -184,10 +285,11 @@ if __name__ == "__main__":                                      # 자식 프로�
         sys.stdout.buffer.write(pickle.dumps({k: _enc(v) for k, v in d.items()}, protocol=4))
     elif sys.argv[1:2] == ["file"]:                              # pack.py file <장부.json>
         sys.stdout.buffer.write(pickle.dumps(load_file_child(sys.argv[2]), protocol=4))
-    elif sys.argv[1:2] == ["diff"]:                              # 표준입력: [8바이트 길이][지문 pickle][index.html]
+    elif sys.argv[1:2] == ["diff"]:                              # pack.py diff [사이트 주소] · 표준입력: [8바이트 길이][지문 pickle][index.html]
         raw = sys.stdin.buffer.read()
         n = int.from_bytes(raw[:8], "big")
         old = pickle.loads(raw[8:8 + n]) if n else {}
-        sys.stdout.buffer.write(pickle.dumps(pack_diff(raw[8 + n:].decode("utf-8"), old), protocol=4))
+        sys.stdout.buffer.write(pickle.dumps(pack_diff(raw[8 + n:].decode("utf-8"), old,
+                                                       getter(sys.argv[2]) if len(sys.argv) > 2 else None), protocol=4))
     else:                                                        # 표준입력 index.html
         sys.stdout.buffer.write(pickle.dumps(pack_payload(sys.stdin.buffer.read().decode("utf-8")), protocol=4))

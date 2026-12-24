@@ -159,6 +159,7 @@ def announced_recently(days=12):
 
 def newest_points():
     """티커 -> 우리가 가진 가장 새 분기의 종료일. 소스를 가리지 않는다."""
+    from scrape_fin_intl import stocks_of
     out = {}
     for name in ("financials.json", "financials_intl.json",
                  "financials_fpi.json"):
@@ -166,7 +167,7 @@ def newest_points():
         if not p.exists():
             continue
         try:
-            st = json.loads(p.read_text(encoding="utf-8")).get("stocks", {})
+            st = stocks_of(p)
         except (ValueError, OSError):
             continue
         for k, v in (st or {}).items():
@@ -405,14 +406,15 @@ def collect():
             except ss.Blocked as e:
                 print(f"    {sym} {acc} 폴더 실패: {e}", file=sys.stderr, flush=True)
                 continue
-            done.add(acc)
             if not url:
+                done.add(acc)
                 continue                  # XBRL 표시는 있는데 인스턴스가 없다
             try:
                 blob = get(url, timeout=120)
             except ss.Blocked as e:
                 print(f"    {sym} {acc} 인스턴스 실패: {e}", file=sys.stderr, flush=True)
                 continue
+            done.add(acc)                 # 받은 뒤에 적는다(12/24) — 먼저 적으면 한 번 막힌 서류를 다시 안 받는다
             if not blob:
                 continue
             docs += 1

@@ -106,6 +106,32 @@ class DiscoveryTests(unittest.TestCase):
             self.assertEqual(path.read_text(), original)
             self.assertEqual(json.loads((root/'data/discovery-status.json').read_text())['error'], 'ValueError')
 
+    def test_korean_names_follow_the_source_name_not_the_code(self):
+        # End-use 코드는 수입과 수출이 다른 분류다 — 같은 11110 이 수입은 종이, 수출은 연료유다.
+        m=self.load()
+        paper=self.rows({'11110':list(range(1,61))});fuel=[row[:2]+['FUEL OIL',row[3]] if row[0]!='DATE' else row for row in paper]
+        paper=[row[:2]+['PULPWOOD  AND WOODPULP',row[3]] if row[0]!='DATE' else row for row in paper]
+        names={i['flow']:i['name'] for i in m.build_from_rows({'import':paper,'export':fuel})['items']}
+        self.assertEqual(names['import'],m.KOREAN_NAMES['PULPWOOD AND WOODPULP'])
+        self.assertEqual(names['export'],m.KOREAN_NAMES['FUEL OIL'])
+        self.assertNotEqual(names['import'],names['export'])
+        self.assertEqual(m.korean_name('A name Census has never used'),'A name Census has never used')
+
+    def test_only_the_check_time_changing_keeps_the_file(self):
+        import json
+        import tempfile
+        from unittest.mock import patch
+        m=self.load()
+        with tempfile.TemporaryDirectory() as directory:
+            root=pathlib.Path(directory);(root/'data').mkdir()
+            for flow in ('import','export'):(root/(flow+'s_enduse.xlsx')).write_bytes(b'test')
+            path=root/'data/discovery.json'
+            for doc in ({'latestMonth':'2026-08','checkedAt':'a','items':[]},{'latestMonth':'2026-08','checkedAt':'b','items':[]}):
+                full={**doc,'eligibleItems':0,'totalItems':0}
+                with patch.object(m,'ROOT',root),patch.object(m,'xlsx_rows',return_value=[]),patch.object(m,'build_from_rows',return_value=full),patch('sys.argv',['discover.py','--source-dir',str(root)]):m.main()
+            self.assertEqual(json.loads(path.read_text())['checkedAt'],'a')
+            self.assertEqual(json.loads((root/'data/discovery-status.json').read_text())['checkedAt'],'b')
+
     def test_duplicate_month_fails_instead_of_double_counting(self):
         m=self.load(); rows=self.rows({'12345':[100]*60})
         with self.assertRaises(ValueError):

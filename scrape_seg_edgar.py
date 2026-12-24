@@ -378,13 +378,14 @@ def seg_last():
 
 def fin_last():
     """종목별 총매출의 마지막 분기. 이것보다 뒤진 만큼이 구멍이다."""
+    from scrape_fin_intl import stocks_of
     out = {}
     for name in ("financials.json", "financials_intl.json"):
         p = HERE / "data" / name
         if not p.exists():
             continue
         try:
-            got = json.loads(p.read_text(encoding="utf-8")).get("stocks", {})
+            got = stocks_of(p)
         except (ValueError, OSError):
             continue
         for t, r in got.items():
@@ -533,8 +534,17 @@ def main():
 
     # 분기 색인. 한 장에 그 분기 접수분이 다 있다.
     todo, seen_acc = [], set()
-    for y, q in recent_index_quarters(IDX_QUARTERS):
-        rows = filings(y, q, want_cik)
+    quarters = recent_index_quarters(IDX_QUARTERS)
+    for y, q in quarters:
+        try:
+            rows = filings(y, q, want_cik)
+        except ss.Blocked as e:
+            # 새 분기 첫날에는 그 분기 색인이 아직 없고, SEC 는 없는 파일에 403 을 주기도 한다(scrape_seg_sec.fetch 와 같은 까닭).
+            # 가장 새 분기만 건너뛰고 나머지로 계속한다. 지난 분기까지 막혔으면 진짜 막힌 것이니 그대로 멈춘다(12/24).
+            if (y, q) != max(quarters):
+                raise
+            print(f"  ! {y}QTR{q} 색인을 못 받았다 — 이번엔 건너뛴다: {e}", file=sys.stderr)
+            continue
         if rows is None:
             print(f"  {y}QTR{q} 색인 없음 (아직 안 나온 분기)")
             continue

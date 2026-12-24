@@ -46,7 +46,7 @@ LIST = {
     "SRT3":  ("사토리우스", "Sartorius", "etr/SRT3", "SRT3.DE", "바이오"),
     "BANB":  ("바켐", "Bachem", "swx/BANB", "BANB.SW", "바이오"),
     "MRK":   ("머크 KGaA", "Merck KGaA", "etr/MRK", "MRK.DE", "바이오"),
-    "ROG":   ("로슈", "Roche", "swx/ROG", "ROG.SW", "바이오"),
+    "ROP":   ("로슈", "Roche", "swx/ROP", "ROP.SW", "바이오"),   # 2026 년에 ROG → ROP 로 코드가 바뀌었다(옛 주소는 빈 페이지, 12/22)
 }
 
 COMPANIES = {c: {"name": v[0], "en": v[1], "sa": v[2], "yh": v[3], "sector": v[4]} for c, v in LIST.items()}

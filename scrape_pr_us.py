@@ -28,6 +28,7 @@ import time
 from datetime import date, timedelta
 from pathlib import Path
 
+import adpq_us
 import nqguide
 import scrape_seg_sec as ss
 from scrape_seg_edgar import get          # gzip 켠 EDGAR fetch. 404 는 None.
@@ -194,6 +195,11 @@ def main():
             pass
 
     cikmap = ss.cik_map()
+    if not probe:                                # 메타 광고 노출량·단가(12/23) — 새 보도자료가 없으면 요청 0번
+        try:
+            adpq_us.run(lambda acc: press_release(ss.cik_of(cikmap, adpq_us.SYM), acc))
+        except Exception as e:                   # noqa: BLE001 — 이것 때문에 브리핑 수집이 멈추면 안 된다
+            print(f"::warning::광고 P·Q 수집 실패: {e!r}")
     syms = probe or want()[:PER_RUN]
     stocks = dict(old)
     got = streak = 0

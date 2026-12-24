@@ -31,7 +31,8 @@ SEA·알리바바처럼 SEC 에 20-F(연 1회)만 내는 외국 기업도 여기
 **남의 서버다.** 종목이 4천 개라 매시간 전부 두드리면 민폐다. 시총 큰 순으로
 조금씩, 한 종목당 요청 한 번, 받아둔 것은 오래 쓴다.
 
-결과: data/financials_intl.json
+결과: data/financials_intl.json(하루 한 번 합친 것) + data/financials_intl_new.json(그 뒤 바뀐 회사·확인 시각)
+**읽는 곳은 파일을 바로 열지 말고 stocks_of() 를 쓴다** — 바로 열면 그날 바뀐 회사가 빠진다.
 """
 import json
 import os
@@ -45,12 +46,19 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 OUT = HERE / "data" / "financials_intl.json"
+# **큰 파일(21MB)은 하루 한 번만 고쳐 쓴다**(12/24 회원님 "저거 최적화 못해?"). 한 실행에 650곳을 두드려도 새 숫자는
+# 한두 곳뿐인데 확인한 시각까지 큰 파일에 적느라 20분마다 통째로 다시 저장됐다. 깃은 이 판을 앞 판이 아니라
+# financials.json 과 견줘 담는 일이 잦아 한 판에 4MB 씩, 하루 200MB 가 넘게 저장소가 불었다(그날 쌓인 것의 84%).
+# 그래서 큰 파일과 달라진 회사와 모든 회사의 확인 시각(ts)은 작은 파일에 둔다.
+NEW = HERE / "data" / "financials_intl_new.json"
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36")
 
-SA_INTL = "https://stockanalysis.com/quote/{ex}/{code}/financials/__data.json?p=quarterly"
-SA_US = "https://stockanalysis.com/stocks/{sym}/financials/__data.json?p=quarterly"
+# **손익 표는 /financials/income-statement/ 에 있다**(12/22). 12/9 무렵 소스가 /financials/ 를 요약 페이지로 바꿔서
+# 응답은 200 인데 표가 없어 일본·홍콩·유럽이 열흘 넘게 조용히 0건이었다. 또 바뀌면 main() 의 0건 경보가 잡는다.
+SA_INTL = "https://stockanalysis.com/quote/{ex}/{code}/financials/income-statement/__data.json?p=quarterly"
+SA_US = "https://stockanalysis.com/stocks/{sym}/financials/income-statement/__data.json?p=quarterly"
 EXCH = {"jp": "tyo", "hk": "hkg"}
 
 PER_RUN = int(os.environ.get("INTL_PER_RUN", "600"))     # 한 실행에 받을 종목 수
@@ -68,6 +76,7 @@ PAUSE = float(os.environ.get("INTL_PAUSE", "0.6"))       # 요청 사이 쉬는 
 INTL_VER = 2
 
 BACKOFF = (0, 5, 20, 60)
+BLIND_AFTER = 60       # 이만큼 두드려 하나도 못 받으면 소스가 바뀐 것으로 본다
 GIVE_UP_AFTER = 6      # 연속 이만큼 막히면 이번 실행은 접는다
 
 
@@ -75,10 +84,10 @@ class Throttled(Exception):
     """막혔다. '그 회사에 자료가 없다'와 전혀 다른 일이다."""
 
 
-def get(url, timeout=30):
+def get(url, timeout=30, ua=UA):
     """404 는 None(그 종목이 없다), 그 밖의 실패는 Throttled."""
     req = urllib.request.Request(url, headers={
-        "User-Agent": UA, "Accept": "application/json, text/plain, */*",
+        "User-Agent": ua, "Accept": "application/json, text/plain, */*",
         "Accept-Language": "en-US,en;q=0.9"})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -140,6 +149,9 @@ def find_currency(o, depth=0):
     if depth > 6:
         return ""
     if isinstance(o, dict):
+        c = o.get("curr")                     # 손익 페이지는 {"main": 거래 통화, "financial": 재무 통화} 로 준다(12/22)
+        if isinstance(c, dict) and re.fullmatch(r"[A-Z]{3}", str(c.get("financial") or "")):
+            return c["financial"]
         for k, v in o.items():
             if k.lower() in ("currency", "reportedcurrency", "curr") and isinstance(v, str):
                 s = v.strip().upper()
@@ -259,6 +271,73 @@ def series(url):
 GP_OUT = HERE / "data" / "gp_q.json"
 
 
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def write(path, obj):
+    """옆에 쓰고 이름을 바꾼다 — 시간이 차서 끊겨도 반쯤 쓴 파일이 남지 않는다."""
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(obj, ensure_ascii=False), encoding="utf-8")
+    tmp.replace(path)
+
+
+def merged(big, new):
+    """큰 파일 위에 그 뒤 바뀐 회사를 얹는다. 큰 파일의 날짜가 더 새것이면 이미 합친 뒤라 얹지 않는다."""
+    out = dict(big.get("stocks") or {})
+    if (new.get("day") or "") >= (big.get("day") or ""):
+        out.update(new.get("stocks") or {})
+    return out
+
+
+def read_new(path):
+    """작은 파일. 깨졌으면 비운 것으로 친다 — 하루 늦은 숫자가 통째로 없는 것보다 낫다."""
+    try:
+        return read(path)
+    except (ValueError, OSError) as e:
+        print(f"  ! {path.name} 읽기 실패: {e}", file=sys.stderr)
+        return {}
+
+
+def stocks_of(path):
+    """data/ 의 실적 파일 하나 -> {열쇠: 기록}. 해외 실적이면 그날 바뀐 회사까지 얹는다."""
+    path = Path(path)
+    big = read(path)
+    return merged(big, read_new(path.with_name(NEW.name))) if path.name == OUT.name else big.get("stocks", {})
+
+
+def bare(rec):
+    """확인 시각을 뗀 기록."""
+    return {k: v for k, v in rec.items() if k != "ts"}
+
+
+def fold(stocks, big):
+    """그동안 바뀐 회사를 큰 파일에 합친다 — 하루(UTC) 한 번, 실행 첫머리에. 바뀐 것이 없으면 그대로 둔다."""
+    day, st = date.today().isoformat(), {k: bare(r) for k, r in stocks.items()}
+    if big.get("day") == day or st == big.get("stocks"):
+        return big
+    big = {
+        "source": "stockanalysis.com (분기 실적)",
+        "note": ("분기만 담는다. 연간 막대는 추세를 못 보여준다. "
+                 "미국은 SEC 가 먼저이고, 분기를 못 구한 종목만 여기서 메운다. "
+                 "day 뒤로 바뀐 회사는 financials_intl_new.json 에 있다."),
+        "day": day,
+        "count": sum(1 for r in st.values() if r.get("points")),
+        "stocks": st,
+    }
+    write(OUT, big)
+    return big
+
+
+def save(stocks, big):
+    """큰 파일과 달라진 회사와 모든 회사의 확인 시각 — 작은 파일에."""
+    st = big.get("stocks") or {}
+    diff = {k: r for k, r in ((k, bare(r)) for k, r in stocks.items()) if r != st.get(k)}
+    write(NEW, {"day": big.get("day", ""), "stocks": diff,
+                "ts": {k: r["ts"] for k, r in stocks.items() if r.get("ts")}})
+    return len(diff)
+
+
 def write_gp(have):
     """「실적 비교」 탭이 GP·GPM 을 그릴 때 따로 받아 가는 작은 파일(12/8).
     페이지(index.html)에 넣으면 33MB 가 더 커지므로 탭에서 필요할 때만 받는다.
@@ -269,10 +348,38 @@ def write_gp(have):
             return None
         x = v / 1e6
         return round(x) if abs(x) >= 100 else round(x, 2)
+    def rd(f):
+        try:
+            return json.loads((HERE / "data" / f).read_text(encoding="utf-8"))["stocks"]
+        except (OSError, ValueError, KeyError):
+            return {}
+    jp, gf, em = rd("gp_jp.json"), rd("gp_fill.json"), rd("financials_hk_em.json")   # 상세창과 같은 채우기(12/22, build.load_fin)
+
+    def filled(k, points):
+        """빈 GPM 을 채우고 틀린 칸을 비운 점들 — build.load_fin 과 같은 순서."""
+        import gp_clean
+        import gp_hk
+        import scrape_gp_jp
+        from scrape_gp_us import fill
+        pts = [dict(p) for p in points or []]
+        gp_clean.clean(pts, k[:2] != "us")
+        c = k[3:]
+        if k[:2] == "jp" and (c in jp or c in scrape_gp_jp.NONE):
+            scrape_gp_jp.put(pts, c, (jp.get(c) or {}).get("q") or {}, (jp.get(c) or {}).get("v"))
+        if k in gf:
+            fill(pts, gf[k])
+        if k[:2] == "hk" and (em.get(k) or {}).get("cum"):
+            gp_hk.fill(pts, em[k]["cum"])
+            gp_clean.mixed(pts, em[k]["cum"])
+        gp_clean.clean(pts, k[:2] != "us")
+        for p in pts:
+            if p.get("gpr") is not None and p.get("rev"):
+                p["gp"] = p["gpr"] * p["rev"]
+        return pts
     out = {}
     for k, rec in have.items():
         cells = {}
-        for p in rec.get("points") or []:
+        for p in filled(k, rec.get("points")):
             if p.get("gp") is None or not p.get("rev") or not p.get("end"):
                 continue
             lab = label_of(p["end"])
@@ -291,12 +398,25 @@ def write_gp(have):
         sec = json.loads((HERE / "data" / "financials.json").read_text(encoding="utf-8")).get("stocks") or {}
     except (OSError, ValueError):
         sec = {}
+    try:                                       # 원가를 회사 고유 항목으로 내는 곳(12/22, scrape_gp_us.py)
+        own = json.loads((HERE / "data" / "gp_us.json").read_text(encoding="utf-8"))["stocks"]
+    except (OSError, ValueError, KeyError):
+        own = {}
     n_sec = 0
     for t, rec in sec.items():
         if rec.get("freq") != "Q" or (rec.get("cur") or "USD") != "USD":
             continue
         cells, prev = {}, None
-        for p in rec.get("points") or []:
+        pts = [dict(p) for p in rec.get("points") or []]
+        if t in own:
+            from scrape_gp_us import fill
+            fill(pts, own[t]["q"], own[t].get("over"))
+        if "us:" + t in gf:
+            from scrape_gp_us import fill
+            fill(pts, gf["us:" + t])
+        for p in pts:
+            if p.get("gpr") is not None and p.get("rev"):
+                p["gp"] = p["gpr"] * p["rev"]
             lab = p.get("label") or ""
             if not re.fullmatch(r"[1-4]Q\d\d", lab):
                 continue
@@ -535,6 +655,33 @@ def missing_announced(rec, last_ann):
     return last < want
 
 
+# 소스 주소가 바뀌어 헛걸음한 기간 — 이때 찍힌 '자료 없음' 표시는 믿지 않는다. 표시를 그대로 두면 새로 상장한 회사는
+# 60일 동안 다시 두드리지 않고, 방금 발표한 회사는 옛 분기에 멈춘다.
+BLIND = ("2026-12-09", "2026-12-22T00:22")     # 끝 = 고친 코드로 처음 돈 시각. 더 늦게 잡으면 새로 확인한 '없음'까지 지워 되풀이한다
+
+
+def forget_blind(old):
+    """헛걸음 기간에 '없음'으로 찍힌 기록의 시각을 지워 다시 받게 한다. 값(points)은 건드리지 않는다."""
+    n = 0
+    for rec in old.values():
+        if rec.get("none") and BLIND[0] <= (rec.get("ts") or "") < BLIND[1]:
+            rec["ts"] = ""
+            n += 1
+    return n
+
+
+def source_alive():
+    """자료가 늘 있는 회사(애플·마이크로소프트)로 소스가 살아 있는지 본다. 대기줄 앞에 원래 자료 없는 회사만 몰리면
+    60곳이 다 0건이라 눈이 먼 것으로 잘못 보고, '없음'도 안 남겨 다음 실행이 같은 60곳에서 또 멈췄다(12/22)."""
+    for code in ("AAPL", "MSFT"):
+        try:
+            if series(url_for("us", code)):
+                return True
+        except Throttled:
+            pass
+    return False
+
+
 def queue(old, cand, ann):
     """받을 순서.
 
@@ -637,13 +784,19 @@ def main():
                       f"영업이익 {x['opi'] if x['opi'] is None else format(x['opi'], ',.0f'):>14}")
         return
 
-    old = {}
-    if OUT.exists():
-        try:
-            old = json.loads(OUT.read_text(encoding="utf-8")).get("stocks", {})
-        except (ValueError, OSError):
-            pass
+    big = {}
+    try:
+        big = read(OUT)
+    except (ValueError, OSError):
+        pass
+    new = read_new(NEW)
+    ts = new.get("ts") or {}
+    old = {k: dict(r, ts=max(ts.get(k) or "", r.get("ts") or "")) for k, r in merged(big, new).items()}
+    big = fold(old, big)
 
+    n_blind = forget_blind(old)
+    if n_blind:
+        print(f"  소스 주소가 바뀐 동안 '없음'으로 찍힌 {n_blind:,}종목을 다시 받는다")
     cand = targets()
     ann = announcements()
     pending = queue(old, cand, ann)
@@ -653,7 +806,7 @@ def main():
 
     today = date.today().isoformat()
     stocks = dict(old)
-    got, streak = 0, 0
+    got, streak, tried, blind = 0, 0, 0, False
     for i, k in enumerate(todo):
         market, code = k.split(":", 1)
         u = url_for(market, code)
@@ -670,6 +823,7 @@ def main():
                           file=sys.stderr, flush=True)
                     break
                 continue              # 막힌 종목은 기록을 건드리지 않는다
+        tried += 1
         if rec:
             got += 1
         else:
@@ -681,33 +835,36 @@ def main():
         stocks[k] = rec
         if i % 25 == 24:
             print(f"    {i+1}/{len(todo)} (확보 {got})", flush=True)
-            OUT.write_text(json.dumps({"stocks": stocks}, ensure_ascii=False),
-                           encoding="utf-8")
+            save(stocks, big)
         time.sleep(PAUSE)
+        if tried == BLIND_AFTER and got == 0:
+            blind = not source_alive()
+            if blind:
+                break
 
+    # **두드린 종목이 전부 '없음'이면 회사가 아니라 우리 눈이 먼 것이다**(12/22 — 주소가 바뀌어 열흘 넘게 0건인데
+    # 아무도 몰랐다). '없음' 표시를 남기지 않고 지난 기록 그대로 두고, 단계를 빨갛게 끝낸다.
+    if blind:
+        stocks = dict(old)
     have = {k: v for k, v in stocks.items() if v.get("points")}
-    payload = {
-        "source": "stockanalysis.com (분기 실적)",
-        "note": ("분기만 담는다. 연간 막대는 추세를 못 보여준다. "
-                 "미국은 SEC 가 먼저이고, 분기를 못 구한 종목만 여기서 메운다."),
-        "count": len(have),
-        "stocks": stocks,
-    }
-    tmp = OUT.with_suffix(".tmp")
-    tmp.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
-    tmp.replace(OUT)
+    n_diff = save(stocks, big)
 
     write_gp(have)
+    if blind:
+        print(f"::error::stockanalysis — {tried}종목을 두드려 하나도 못 받았다. 페이지 주소나 모양이 바뀐 것 같다(SA_INTL·find_tables).")
 
     def cnt(m):
         return sum(1 for k in have if k.startswith(m))
     deep = [len(v["points"]) for v in have.values()]
-    print(f"\n{len(have):,}종목 -> {OUT} (자료 없는 종목 {len(stocks)-len(have):,} 표시만)")
+    print(f"\n{len(have):,}종목 (자료 없는 종목 {len(stocks)-len(have):,} 표시만) · "
+          f"{big.get('day', '')} 뒤로 바뀐 {n_diff:,}곳 -> {NEW.name}")
     print(f"  일본 {cnt('jp:'):,} · 홍콩 {cnt('hk:'):,} · 미국 보충 {cnt('us:'):,}")
     if deep:
         deep.sort()
         print(f"  분기 개수 중앙값 {deep[len(deep)//2]}개 "
               f"(가장 짧은 것 {deep[0]}개 · 가장 긴 것 {deep[-1]}개)")
+    if blind:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

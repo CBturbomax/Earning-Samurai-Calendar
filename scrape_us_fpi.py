@@ -28,11 +28,11 @@ import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+from markets import NASDAQ_UA
+
 HERE = Path(__file__).parent
 OUT = HERE / "data" / "earnings_us_fpi.json"
 SEC_UA = os.environ.get("SEC_UA", "Earning Samurai Calendar (cbpark@wisdomasset.co.kr)")
-NAS_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-          "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
 MIN_CAP = float(os.environ.get("FPI_MIN_CAP", "0.3"))      # 십억 달러
 DAYS = int(os.environ.get("FPI_DAYS", "200"))
 RECHECK_MIN = int(os.environ.get("FPI_RECHECK_MIN", "15"))
@@ -96,13 +96,24 @@ def clean_name(n):
 def screener(old):
     """나스닥 스크리너 — 전 상장 종목·시총. 여섯 시간마다만 다시 받는다."""
     s = old.get("screen") or {}
-    if s.get("ts", "") > (datetime.now(timezone.utc) - timedelta(hours=SCREEN_HOURS)).isoformat():
+    now = datetime.now(timezone.utc)
+    if s.get("ts", "") > (now - timedelta(hours=SCREEN_HOURS)).isoformat():
         return s
-    t = get("https://api.nasdaq.com/api/screener/stocks?tableonly=true&limit=10000&download=true",
-            NAS_UA, accept="application/json, text/plain, */*")
-    rows = (json.loads(t).get("data") or {}).get("rows") or []
-    if len(rows) < 3000:
-        raise RuntimeError(f"스크리너가 {len(rows)}줄뿐 — 껍데기로 본다")
+    if s.get("rows") and s.get("fail", "") > (now - timedelta(hours=1)).isoformat():
+        return s                                              # 방금 못 받았다 — 3분마다 다시 두드리지 않는다
+    try:
+        t = get("https://api.nasdaq.com/api/screener/stocks?tableonly=true&limit=10000&download=true",
+                NASDAQ_UA, accept="application/json")
+        rows = (json.loads(t).get("data") or {}).get("rows") or []
+        if len(rows) < 3000:
+            raise RuntimeError(f"스크리너가 {len(rows)}줄뿐 — 껍데기로 본다")
+    except Exception as e:                                    # noqa: BLE001
+        # 목록은 거의 안 바뀐다. 못 받았다고 멈추면 **멀쩡한 SEC 6-K 까지 같이 멈춘다** — 12/17 부터 이레 동안
+        # 유니레버·BAT·리오틴토 등 209곳의 새 공시를 한 번도 안 봤다(12/24). 옛 목록으로 계속 본다.
+        if not s.get("rows"):
+            raise
+        print(f"  나스닥 스크리너 실패({e}) — {s.get('ts', '')[:16]} 목록으로 계속한다", file=sys.stderr)
+        return dict(s, fail=now.isoformat())
     keep = {}
     for r in rows:
         sym = (r.get("symbol") or "").strip()

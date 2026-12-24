@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-data/earnings*.json  ->  index.html (단일 파일, 외부 의존 없음)
+data/earnings*.json  ->  index.html + data/co/*.json (회사별 자료 조각 — lite_page.py, 외부 의존 없음)
 
 일본·미국·홍콩 세 시장을 한 페이지에 합친다. 시장마다 수집 소스도 원본 언어도
 다르지만, 화면에 올라가는 행의 모양은 하나로 맞춘다 — pack_* 가 그 일을 한다.
@@ -13,6 +13,7 @@ data/earnings*.json  ->  index.html (단일 파일, 외부 의존 없음)
 """
 import base64
 import calendar
+import hashlib
 import json
 import os
 import re
@@ -20,6 +21,7 @@ import urllib.request
 from difflib import SequenceMatcher
 from collections import Counter
 from datetime import date, datetime, timedelta, timezone
+from html import unescape
 from pathlib import Path
 
 import companies
@@ -27,6 +29,7 @@ import companies_hk
 import companies_kr
 import companies_eu
 import companies_us
+import lite_page
 import rtget
 from descriptions import DESC_KO
 from markets import (CAP_STEPS, HK_TYPICAL, HKT, HOLIDAYS, JP_TYPICAL, KST, ETF_TITLE,
@@ -173,9 +176,7 @@ LOGO_TYPES = {".png": "image/png", ".svg": "image/svg+xml",
 def logo_uri() -> str:
     """올려 둔 그림이 있으면 그것, 없으면 SVG 로 그린 것.
 
-    **그림도 index.html 안에 통째로 담는다.** 파일을 따로 두고 주소로 부르면
-    산출물이 한 장이 아니게 되고, 캐시가 어긋났을 때 아이콘만 빈칸으로 뜬다.
-    파비콘·제목 옆·홈화면 아이콘이 모두 이 한 곳에서 나온다.
+    파비콘·제목 옆·홈화면 아이콘이 모두 이 한 곳에서 나온다(페이지에 적는 주소는 logo_href).
     """
     for ext, mime in LOGO_TYPES.items():
         p = HERE / ("logo" + ext)
@@ -191,6 +192,17 @@ def logo_uri() -> str:
         print(f"  로고: {p.name} ({len(raw)/1024:,.0f}KB)")
         return f"data:{mime};base64," + base64.b64encode(raw).decode()
     return data_uri(LOGO_SVG)
+
+
+def logo_href() -> str:
+    """페이지에 적는 로고 주소. 84KB 그림을 글로 두 번 심어 열 때마다 130KB 를 더 받았다(12/24) — 이제 옆에 있는
+    logo.* 파일을 부른다. ?v= 는 그림이 바뀌면 달라져 옛 그림이 남지 않는다. 올린 그림이 없으면 예전처럼 SVG 를 심는다."""
+    uri = logo_uri()
+    for ext in LOGO_TYPES:
+        p = HERE / ("logo" + ext)
+        if p.exists():
+            return f"logo{ext}?v={hashlib.md5(p.read_bytes()).hexdigest()[:8]}"
+    return uri
 
 
 
@@ -710,16 +722,22 @@ def pack_fin(rec, key=""):
     라벨은 받아둔 값을 쓰지 않고 여기서 다시 매긴다 — 종료일만 있으면 되므로
     표기 규칙을 고칠 때 4천 종목을 다시 받지 않아도 된다.
     """
-    out = {k: rec[k] for k in ("freq", "eps", "cur", "src", "prLast") if rec.get(k)}
+    # marks·yoyo: 사업을 팔아 회사가 기준을 바꾼 자리(점선)와 같은 기준끼리 견준 전년비(data/eu_hand 의 론자, 12/22)
+    out = {k: rec[k] for k in ("freq", "eps", "cur", "src", "prLast", "marks", "yoyo") if rec.get(k)}
     if rec.get("freq") in ("Q", "H"):
         pts = dedup_points(rec.get("points") or [])
+        two_half = False
         if key.startswith("hk:"):   # 일본·미국의 같은 값 두 분기는 다른 탈(분기 하나가 겹쳐 들어옴)이다 — 반기 회사가 아니다
-            pts = fold_fake_quarters(pts)
+            folded = fold_fake_quarters(pts)
+            two_half = folded is not pts        # 갓 상장해 반기가 두 개뿐이면 half_yearly 가 못 알아봐 2Q·4Q 로 섰다(12/24)
+            pts = folded
+            e = sorted(x["end"] for x in pts if x.get("end"))
+            two_half = two_half or (len(e) == 2 and 150 <= (date.fromisoformat(e[1]) - date.fromisoformat(e[0])).days <= 220)
         # **반기만 내는 회사는 반기답게 적는다.** 홍콩에 특히 많다. 점 사이가
         # 반년쯤이면 반기 보고다 — 그걸 2Q25·4Q25 로 적으면 사이가 빈 것처럼
         # 보여 헷갈린다. 화면 쪽은 이미 freq 가 'H' 면 「반기」로 쓰고 전년
         # 대비도 두 기간 전과 견준다.
-        kind = "H" if half_yearly(pts) else "Q"
+        kind = "H" if half_yearly(pts) or two_half else "Q"
         out["freq"] = kind
         natural = [(h_label(p["end"], p.get("mid", "")) if kind == "H"
                     else q_label(p["end"], p.get("mid", ""), p.get("q", "")))
@@ -728,11 +746,17 @@ def pack_fin(rec, key=""):
         # **밀린 이름이 제 날짜보다 한 칸 넘게 앞서면 밀기를 그만둔다**(11/03 — 회계연도를 바꾼 퍼거슨, 반기→분기로 바꾼 일본 회사가
         # 겹친 점 때문에 줄줄이 밀려 '2Q28' 같은 미래 분기가 섰다). 그때는 날짜대로의 이름을 쓰고, 같은 이름이 둘이면 뒤엣것을 남긴다.
         now_i = per_index(h_label(date.today().isoformat()) if kind == "H" else q_label(date.today().isoformat()))
-        if any(per_index(a) is not None and per_index(b) is not None and
-               (per_index(a) - per_index(b) > 1 or (now_i is not None and per_index(a) > now_i))
-               for a, b in zip(labs, natural)):
+        far = any(per_index(a) is not None and per_index(b) is not None and
+                  (per_index(a) - per_index(b) > 1 or (now_i is not None and per_index(a) > now_i))
+                  for a, b in zip(labs, natural))
+        # **한 칸만 밀린 것도 겹친 점 탓이면 그만둔다**(12/24) — 테라다인·럭스퍼·리페이 등 9곳은 몇 해 전 겹친 점 하나 때문에 그 뒤가 모두
+        # 밀려 9월 분기가 「4Q26」으로 섰다. 이때 겹친 둘은 뒤엣것이 아니라 truer_point 로 고른다.
+        one = not far and labs[-1:] != natural[-1:] and overlapped(pts)
+        if far or one:
             keep = {}
             for i, lab in enumerate(natural):
+                if one and lab in keep and truer_point(pts[keep[lab]], pts[i]):
+                    continue
                 keep[lab] = i
             idx = sorted(keep.values())
             pts = [pts[i] for i in idx]
@@ -770,6 +794,25 @@ def pack_fin(rec, key=""):
         hp = dedup_points(rec["half"])
         out["half"] = {"freq": "H", "cur": rec.get("cur"), "points": [[h_label(p["end"], p.get("mid", "")), p["rev"], p.get("opi")] for p in hp]}
     return out
+
+
+def overlapped(pts):
+    """종료일이 20일 안으로 붙은 두 점이 남아 있나(값이 달라 dedup_points 가 둘 다 둔 것)."""
+    ends = sorted(date.fromisoformat(p["end"]) for p in pts if p.get("end"))
+    return any((b - a).days <= 20 for a, b in zip(ends, ends[1:]))
+
+
+def truer_point(a, b):
+    """같은 분기의 두 점 중 앞엣것(a)이 진짜인가. 영업이익이 있는 쪽 → 월말에 가까운 쪽 → 뒤엣것.
+    테라다인 2020-03-31 의 494.1(영업이익 없음)은 1Q19 값이 잘못 온 것이고, 리페이 2019-07-10 은 합병한 날이다."""
+    if (a.get("opi") is None) != (b.get("opi") is None):
+        return b.get("opi") is None
+
+    def off(p):                                                  # 가장 가까운 월말까지 며칠
+        d = date.fromisoformat(p["end"])
+        nxt = (d.replace(day=28) + timedelta(days=4)).replace(day=1)
+        return min((nxt - d).days - 1, d.day)
+    return off(a) < off(b)
 
 
 def dedup_points(pts):
@@ -876,6 +919,7 @@ def load_fin():
     받는다(financials_jp.json). 열쇠는 `시장:코드` 로 맞춘다 — 일본 8035 와
     홍콩 08035 는 다른 회사이므로 코드만으로는 가를 수 없다.
     """
+    from scrape_fin_intl import stocks_of
     out = {}
     # financials_fpi.json 은 미국 상장 **외국 기업**(아메르스포츠·HSBC…)의
     # 6-K·20-F 에서 뽑은 수치다. 그들은 10-Q 를 안 내 SEC 쪽이 비고
@@ -892,7 +936,7 @@ def load_fin():
         if not p.exists():
             continue
         try:
-            got = json.loads(p.read_text(encoding="utf-8")).get("stocks", {})
+            got = stocks_of(p)                    # 해외 실적은 그날 바뀐 회사(financials_intl_new.json)까지 얹어 준다
         except (ValueError, OSError) as e:
             print(f"  ! {name} 읽기 실패: {e}")
             continue
@@ -933,6 +977,70 @@ def load_fin():
         load_fpi_pr(out)
     except Exception as e:                        # noqa: BLE001
         print(f"  ! 외국 기업 보도자료 수치 붙이기 실패: {e!r}")
+    def tidy_gp():                                # 말이 안 되는 GPM 비우기(12/22, gp_clean.py) — 채우기 앞뒤로
+        import gp_clean
+        n = 0
+        for k, r in out.items():
+            if r.get("points") and any((g := gp_clean.ratio(p)) is not None and (g > .9995 or g < -1) for p in r["points"]):
+                r["points"] = [dict(p) for p in r["points"]]
+                n += gp_clean.clean(r["points"], k[:2] != "us")
+        return n
+    try:
+        n0 = tidy_gp()
+    except Exception as e:                        # noqa: BLE001
+        n0 = 0
+        print(f"  ! GPM 다듬기 실패: {e!r}")
+    try:                                          # 원가를 회사 고유 항목으로 내는 미국 회사의 GPM(12/22, scrape_gp_us.py) — 빈 분기만
+        from scrape_gp_us import fill
+        for sym, r in json.loads((HERE / "data" / "gp_us.json").read_text(encoding="utf-8"))["stocks"].items():
+            if out.get("us:" + sym, {}).get("freq") == "Q":
+                out["us:" + sym]["points"] = [dict(p) for p in out["us:" + sym]["points"]]
+                fill(out["us:" + sym]["points"], r["q"], r.get("over"))
+    except Exception as e:                        # noqa: BLE001
+        print(f"  ! 미국 GPM(고유 항목) 붙이기 실패: {e!r}")
+    try:                                          # 일본 결산단신 첨부 손익계산서의 GPM(12/22, scrape_gp_jp.py) — 빈 분기와 원문과 다른 칸
+        import scrape_gp_jp
+        gj, fixed = json.loads((HERE / "data" / "gp_jp.json").read_text(encoding="utf-8"))["stocks"], 0
+        for code, r in {**{c: {"q": {}} for c in scrape_gp_jp.NONE}, **gj}.items():
+            if out.get("jp:" + code, {}).get("freq") == "Q":
+                out["jp:" + code]["points"] = [dict(p) for p in out["jp:" + code]["points"]]
+                fixed += scrape_gp_jp.put(out["jp:" + code]["points"], code, r["q"], r.get("v"))
+        print(f"  일본 GPM: 원문으로 바꾼 칸 {fixed}")
+    except Exception as e:                        # noqa: BLE001
+        print(f"  ! 일본 GPM 붙이기 실패: {e!r}")
+    try:                                          # 한 번 채운 옛 분기(두 시장 상장·외국 회사 공시, 12/22)
+        from scrape_gp_us import fill
+        for k, q in json.loads((HERE / "data" / "gp_fill.json").read_text(encoding="utf-8"))["stocks"].items():
+            if out.get(k, {}).get("freq") == "Q":
+                out[k]["points"] = [dict(p) for p in out[k]["points"]]
+                fill(out[k]["points"], q)
+    except Exception as e:                        # noqa: BLE001
+        print(f"  ! GPM 옛 분기 붙이기 실패: {e!r}")
+    try:                                          # 홍콩 빈 GPM — 받아 둔 동방재부 毛利 누계(12/22, gp_hk.py)
+        import gp_hk
+        n = 0
+        for k, r in json.loads((HERE / "data" / "financials_hk_em.json").read_text(encoding="utf-8"))["stocks"].items():
+            pts = (out.get(k) or {}).get("points")
+            if pts and r.get("cum") and any(p.get("rev") and p.get("gp") is None and p.get("gpr") is None for p in pts):
+                out[k]["points"] = [dict(p) for p in pts]
+                n += gp_hk.fill(out[k]["points"], r["cum"])
+        import gp_clean
+        mx = 0
+        for k, r in json.loads((HERE / "data" / "financials_hk_em.json").read_text(encoding="utf-8"))["stocks"].items():
+            if r.get("cum") and (out.get(k) or {}).get("points"):
+                out[k]["points"] = [dict(p) for p in out[k]["points"]]
+                mx += gp_clean.mixed(out[k]["points"], r["cum"])
+        print(f"  홍콩 빈 GPM: {n:,}칸 · 보고 기준이 섞여 비운 칸 {mx:,}")
+    except Exception as e:                        # noqa: BLE001
+        print(f"  ! 홍콩 GPM 붙이기 실패: {e!r}")
+    try:                                          # 공시에서 읽은 옛 기간·GPM(12/24, data/seg_hand 의 "fin") — 빈 칸만
+        fin_from_seg_hand(out)
+    except Exception as e:                        # noqa: BLE001
+        print(f"  ! 공시에서 읽은 옛 실적 붙이기 실패: {e!r}")
+    try:
+        print(f"  말이 안 되는 GPM 비움: 채우기 전 {n0:,}칸 · 뒤 {tidy_gp():,}칸")
+    except Exception as e:                        # noqa: BLE001
+        print(f"  ! GPM 다듬기 실패: {e!r}")
     return out
 
 
@@ -1352,6 +1460,207 @@ def hand_fin():
                 out[key]["opmFix"], out[key]["opmNote"] = rec["opm"], rec.get("opm_note", "")
     print(f"  손으로 옮긴 분기 실적(공시 원문): {len(out):,}종목 · {sum(len(v['points']) for v in out.values()):,}분기")
     return out
+
+
+_SEG_HAND_RAW = None
+
+
+def seg_hand_raw():
+    """data/seg_hand/<시장_코드>.json 을 한 번만 읽어 {열쇠: 기록} 으로. 사업부·지역은 eu_seg_hand 가, 실적(fin)은
+    fin_from_seg_hand 가, 수주(ord)는 hand_ord 가 읽는다."""
+    global _SEG_HAND_RAW
+    if _SEG_HAND_RAW is None:
+        _SEG_HAND_RAW = {}
+        for p in sorted((HERE / "data" / "seg_hand").glob("*.json")):
+            try:
+                r = json.loads(p.read_text(encoding="utf-8"))
+            except (OSError, ValueError) as e:
+                print(f"  손값 파일 못 읽음 {p.name}: {e}")
+                continue
+            if r.get("key"):
+                _SEG_HAND_RAW[r["key"]] = r
+    return _SEG_HAND_RAW
+
+
+def _near(points, end, days=20):
+    """종료일이 스무 날 안쪽인 점(같은 기간). 없으면 None."""
+    d, best = date.fromisoformat(end), None
+    for q in points:
+        if q.get("end"):
+            g = abs((date.fromisoformat(q["end"]) - d).days)
+            if g <= days and (best is None or g < best[0]):
+                best = (g, q)
+    return best[1] if best else None
+
+
+def _step(pts):
+    """점 간격이 석 달이면 3, 반년이면 6(화면의 half_yearly 와 같은 잣대). 못 가르면 None."""
+    ends = sorted(p["end"] for p in pts if p.get("end"))
+    if len(ends) < 2:
+        return None
+    gaps = sorted((date.fromisoformat(b) - date.fromisoformat(a)).days for a, b in zip(ends, ends[1:]))
+    if half_yearly(pts) or gaps[0] >= 150:                         # 빠진 반기가 많아 간격이 1년씩이어도 반기다(중국생물제약)
+        return 6
+    return 3 if gaps[len(gaps) // 2] <= 130 else None
+
+
+def fin_from_seg_hand(out):
+    """**공시를 읽어 옮긴 옛 기간 실적·매출총이익을 빈 칸에**(12/24 — 회원님 "홍콩 반기 실적도 너무 적게 있더라 · 빈 칸들 전부 다 채워버리자").
+    손값 파일(data/seg_hand/<시장_코드>.json)의 "fin": {"periods": [{end, months 3|6, rev, gp, opi, src}]} — 백만 단위, 화면과 같은 통화.
+      ① 분기 회사에는 석 달 값만, 반기 회사에는 여섯 달 값만 쓴다(한 줄에 섞지 않는다). 화면에 숫자가 아예 없던 회사는 새로 세운다.
+      ② 매출·영업이익은 그 기간 칸이 **아예 없을 때만**. 겹치는 기간의 매출이 우리 값과 2% 넘게 다른 회사(보고 기준이 다름)는 잇지 않는다.
+         다만 손값이 화면의 모든 기간을 담고 두 배 넘게 길거나, "whole": true(공시의 부문 합 = 공시 매출인데 화면 값만 다른 곳 — 이신그룹)
+         면 통째로 손값으로 바꾼다(핑안보험: 5분기 → 35분기, 기준 하나로).
+         그 뒤 수집기가 다른 기준의 새 분기를 이으면 그 자리에 점선(marks)을 긋는다.
+      ③ GPM 은 그 칸이 비었고 매출이 화면 값과 1% 안에서 같을 때만(같은 표의 매출총이익 ÷ 매출).
+      ④ 겹치는 기간의 영업이익이 우리 정의와 다르면(매출의 2% 넘게) 새 칸의 영업이익은 비운다 — 이익률 선이 꺾인다.
+      ⑤ 반기 회사라도 석 달 값이 화면의 모든 반기를 덮고 두 분기 합이 반기와 맞으면 분기로 올린다(본토·미국에도 상장된 홍콩 회사).
+      ⑥ **화면 값이 틀린 것을 원문으로 확인한 칸**은 그 기간에 "win": true — 매출을 그 값으로 바꾸고, 같이 적은 opi·gp 도 바꾼다(null 이면 비운다,
+         안 적으면 그대로 둔다). "drop": true 면 그 기간을 화면에서 뺀다(다섯 달짜리 토막 · 날짜가 밀린 점)."""
+    try:
+        from scrape_gp_jp import NONE as no_gp            # 원가 줄이 없는 일본 회사 — GPM 을 비워 두기로 한 곳
+    except Exception:                                      # noqa: BLE001
+        no_gp = {}
+    med = lambda v: sorted(v)[len(v) // 2]
+    n = {"new": 0, "gp": 0, "fix": 0}
+    who = {"new": [], "gp": [], "whole": [], "up": [], "born": [], "fix": []}
+    skip = []
+    for k, rec in seg_hand_raw().items():
+        by, gone = {3: {}, 6: {}}, []
+        for p in (rec.get("fin") or {}).get("periods") or []:
+            if not re.match(r"\d{4}-\d\d-\d\d$", str(p.get("end"))):
+                continue
+            if p.get("drop"):
+                gone.append(p["end"])
+            elif p.get("months") in by and (p.get("rev") or 0) > 0:
+                by[p["months"]][p["end"]] = p
+        if not by[3] and not by[6] and not gone:
+            continue
+        cur = out.get(k) or {}
+        if cur.get("points") and cur.get("cur") and rec.get("cur") and cur["cur"] != rec["cur"]:
+            skip.append(f"{k} 통화 {cur['cur']}≠{rec['cur']}")
+            continue
+        pts = [dict(p) for p in dedup_points(cur.get("points") or [])] if cur.get("freq") in ("Q", "H") else []
+        if k.startswith("hk:"):
+            pts = [dict(p) for p in fold_fake_quarters(pts)]
+        nfix = 0                                           # ⑥
+        for e in gone:
+            q = _near(pts, e, 7)
+            if q:
+                pts = [x for x in pts if x is not q]
+                nfix += 1
+        kind = _step(pts)
+        for e, h in (by[kind] if kind else {}).items():
+            q = _near(pts, e) if h.get("win") else None
+            if q:
+                q["rev"] = round(h["rev"] * 1e6)
+                for f in ("opi", "gp"):
+                    if f in h:
+                        q[f] = None if h[f] is None else round(h[f] * 1e6)
+                        if f == "gp":
+                            q.pop("gpr", None)
+                nfix += 1
+        if nfix:
+            who["fix"].append(k)
+            n["fix"] += nfix
+        if len(pts) >= 2 and kind is None:
+            skip.append(f"{k} 화면 값의 기간 간격이 들쭉날쭉")
+            continue
+        if len(pts) < 2:                                   # 화면에 숫자가 없던 회사(연간만 있던 메이디·패스트리테일링 등) — 새로
+            kind = 3 if len(by[3]) >= 4 else 6 if len(by[6]) >= 3 else None
+            if kind is None:
+                skip.append(f"{k} 새로 세우기엔 기간이 적음")
+                continue
+            pts = []
+        elif kind == 6 and len(by[3]) >= 8:                # ⑤ 반기 → 분기
+            q3 = [dict(p) for p in by[3].values()]
+            half = [p for p in pts if p["end"] >= "2018-03-01"]
+            pair = []
+            for p in half:
+                b = _near(q3, p["end"])
+                a = _near(q3, (date.fromisoformat(p["end"]) - timedelta(days=91)).isoformat()) if b else None
+                pair.append((a["rev"] + b["rev"]) * 1e6 / p["rev"] if a and b and p.get("rev") else None)
+            if half and all(x is not None for x in pair) and sum(abs(x - 1) <= .02 for x in pair) >= .8 * len(pair):
+                kind, pts = 3, []
+                who["up"].append(k)
+        mine = by[kind]
+        if not mine:
+            if nfix:
+                out[k] = dict(cur, points=pts)
+            else:
+                skip.append(f"{k} {'분기' if kind == 3 else '반기'} 회사인데 손값은 {'반기' if kind == 3 else '분기'}뿐")
+            continue
+        both = [(h, q) for e, h in mine.items() for q in [_near(pts, e)] if q and q.get("rev")]
+        rat = [h["rev"] * 1e6 / q["rev"] for h, q in both]
+        same = not rat or sum(abs(x - 1) <= .02 for x in rat) >= .8 * len(rat)
+        whole = False
+        if not same:
+            base = [p for p in pts if p["end"] >= "2018-01-31"]
+            miss = [p for p in base if not _near(list(mine.values()), p["end"])]
+            if (len(mine) >= 2 * len(base) or rec["fin"].get("whole")) and all(p["end"] > max(mine) for p in miss):
+                whole = True
+        dop = [abs(h["opi"] * 1e6 - q["opi"]) / q["rev"] for h, q in both if h.get("opi") is not None and q.get("opi") is not None]
+        opi_ok = whole or len(dop) < 2 or med(dop) <= .02
+        gp_ok = not (k.startswith("jp:") and k[3:] in no_gp)
+
+        def point(h):
+            e = h["end"]
+            mid = (date.fromisoformat(e) - timedelta(days=45 if kind == 3 else 90)).isoformat()
+            g = h.get("gp") if gp_ok else None
+            return {"label": q_label(e, mid) if kind == 3 else h_label(e, mid), "end": e, "mid": mid, "rev": round(h["rev"] * 1e6),
+                    "opi": round(h["opi"] * 1e6) if opi_ok and h.get("opi") is not None else None,
+                    "gp": round(g * 1e6) if g is not None and -1 <= g / h["rev"] <= 1 else None}
+        add, extra = [], {}
+        if whole:
+            tail = [p for p in pts if p["end"] > max(mine) and not _near(list(mine.values()), p["end"])]
+            new_ = [point(h) for h in mine.values()]
+            for q in new_:                                 # 손값에 영업이익이 없으면 화면에 있던 값을 둔다
+                b = _near(pts, q["end"]) if q["opi"] is None else None
+                near_ = b and b.get("rev") and abs(b["rev"] / q["rev"] - 1)       # 매출이 같은 칸만(세리아 4Q23 은 연간 값이 분기 칸에 있었다)
+                if b and b.get("opi") is not None and near_ is not None and (near_ <= .02 or rec["fin"].get("whole") and near_ <= .5):
+                    q["opi"] = b["opi"]
+                    if q["gp"] is None and near_ <= .02 and b.get("gpr") is not None:
+                        q["gpr"] = b["gpr"]
+            pts = new_ + tail
+            who["whole"].append(k)
+            if tail:
+                extra["marks"] = [[(q_label if kind == 3 else h_label)(tail[0]["end"], tail[0].get("mid", "")), "매출 기준이 다름"]]
+        elif same:
+            for e in sorted(mine):
+                if _near(pts, e):
+                    continue
+                nb = min(pts, key=lambda q: abs((date.fromisoformat(q["end"]) - date.fromisoformat(e)).days), default=None)
+                if nb and nb.get("rev") and not rat and not .1 <= mine[e]["rev"] * 1e6 / nb["rev"] <= 10:     # 단위가 어긋난 것
+                    skip.append(f"{k} {e} 이웃 기간과 열 배 넘게 다름")
+                    continue
+                add.append(point(mine[e]))
+        else:
+            skip.append(f"{k} 겹치는 {len(rat)}칸 매출이 다름(가운뎃값 {med(rat):.2f}배)")
+        ngp = 0
+        if gp_ok and not whole:
+            for h, q in both:
+                if h.get("gp") is not None and q.get("gp") is None and q.get("gpr") is None and \
+                        abs(h["rev"] * 1e6 / q["rev"] - 1) <= .01 and -1 <= h["gp"] / h["rev"] <= 1:
+                    q["gpr"] = h["gp"] / h["rev"]
+                    ngp += 1
+        if not (add or ngp or whole or nfix or k in who["up"]):
+            continue
+        if not cur.get("points") or cur.get("freq") not in ("Q", "H"):
+            who["born"].append(k)
+        out[k] = dict({a: b for a, b in cur.items() if a not in ("points", "none")}, **extra, freq="Q", cur=cur.get("cur") or rec.get("cur"),
+                      src=cur.get("src") if cur.get("points") and not whole else "hand",
+                      points=sorted(pts + add, key=lambda p: p["end"]))
+        n["new"] += len(add) if not whole else len(mine)
+        n["gp"] += ngp
+        if add:
+            who["new"].append(k)
+        if ngp:
+            who["gp"].append(k)
+    print(f"  공시에서 읽은 옛 실적(seg_hand 의 fin): 기간 {n['new']:,}칸 · {len(who['new']):,}곳 · GPM {n['gp']:,}칸 · {len(who['gp']):,}곳"
+          f" · 새로 세운 회사 {len(who['born'])} {who['born'][:12]} · 통째로 {len(who['whole'])} {who['whole'][:12]} · 반기→분기 {len(who['up'])} {who['up'][:12]}"
+          f" · 원문으로 바로잡은 칸 {n['fix']} · {len(who['fix'])}곳")
+    if skip:
+        print(f"    안 이은 곳 {len(skip)}: " + " · ".join(skip[:40]))
 
 
 WIKI_FC_NI = {}       # 종목 -> (결산기 끝, 회사 예상 순이익) — financials_jp_wiki.json 의 fc
@@ -2228,7 +2537,7 @@ def jp_hist_quarters(rows, annual):
             # 결산 분기 = 연간 − 3분기 누계. 연간 쪽 이름은 **이 부문에 속한
             # 이름 중 하나여야** 한다 — 닮은 이름으로 아무거나 집으면 엉뚱한
             # 부문의 연간값이 들어와 그 칸만 열 배로 솟는다(아식스 4Q23).
-            mine = members.get((fy, nm), {nm})
+            mine = sorted(members.get((fy, nm), {nm}), key=lambda x: (x != nm, x))   # 집합 차례로 돌면 빌드마다 값이 바뀐다
             # seg_key 는 가나·한자를 통째로 지운다 — 빈 열쇠로 맞추면 일본어 부문이 전부
             # 첫 연간 줄과 짝이 되어 4분기가 통째로 버려졌다(도쿄전력 9501, 10/29).
             keys = {seg_key(x) for x in mine} - {""}
@@ -2255,7 +2564,7 @@ def jp_hist_quarters(rows, annual):
         done4 = out.get((fy, 4), {})
         used = set()
         for nm, d in cum.items():
-            mine = members.get((fy, nm), {nm})
+            mine = sorted(members.get((fy, nm), {nm}), key=lambda x: (x != nm, x))   # 집합 차례로 돌면 빌드마다 값이 바뀐다
             used |= {x for x in ann_y if x in mine or (seg_key(x) and seg_key(x) in {seg_key(m) for m in mine})}
         left = {k: v for k, v in ann_y.items() if k not in used}
         miss = {link.get((fy, nm), nm): d[3] for nm, d in cum.items()
@@ -2336,6 +2645,42 @@ def jp_hist_endmon(per, fin):
     return (best[2], best[0]) if best else (None, None)
 
 
+def hk_fiscal_years():
+    """홍콩 회사의 회계연도 — {코드: 종료일 → 회계연도(끝난 해, 끝난 달)}.
+
+    이스트머니 원자료의 누계 기간(cum 의 "2025-04-01/2026-03-31")에서 읽는다. 회사가 적은 기간 그대로라 짐작이 아니다.
+    결산월을 바꾼 회사가 있어 그 날짜가 든 한 해를 먼저 찾고, 아직 안 끝난 해만 가장 최근 결산월로 매긴다."""
+    p = HERE / "data" / "financials_hk_em.json"
+    try:
+        raw = json.loads(p.read_text(encoding="utf-8")).get("stocks", {})
+    except (ValueError, OSError) as e:
+        print(f"  ! financials_hk_em.json 읽기 실패(홍콩 회계연도): {e}")
+        return {}
+    out = {}
+    for key, rec in raw.items():
+        years = []
+        for span in rec.get("cum") or {}:
+            try:
+                a, b = (date.fromisoformat(x) for x in span.split("/"))
+            except ValueError:
+                continue
+            if 350 <= (b - a).days <= 380:
+                years.append((b, a))
+        if not years:
+            continue
+        years.sort(reverse=True)
+
+        def fiscal(end, years=years):
+            d = date.fromisoformat(end) - timedelta(days=10)      # 52·53주 결산이 다음 달로 며칠 넘어가도 제 달로
+            for b, a in years:
+                if a <= d <= b:
+                    return b.year, b.month
+            m = years[0][0].month
+            return d.year + (d.month > m), m
+        out[key.split(":")[-1]] = fiscal
+    return out
+
+
 def hk_seg_records():
     """동화순 비중 스냅샷 -> 부문 금액 기록. {hk:코드: {axis, names, pts}}
 
@@ -2345,7 +2690,9 @@ def hk_seg_records():
 
     누계를 기간값으로 되돌리는 규칙:
       * 스냅샷 날짜를 총매출 점(FIN)의 종료일에 붙인다(20일 안).
-      * 같은 회계연도(총매출 라벨의 연도가 같은 것)의 누계 총매출을 만든다.
+      * 같은 회계연도의 누계 총매출을 만든다. **라벨의 연도(1H26)가 아니라 회사의 실제 회계연도로 묶는다**(12/24) —
+        3월 결산은 4~9월이 첫 반기인데 라벨로는 둘째라 사업부 금액이 틀렸다(왕왕 쌀과자 2026-09 1,308M ← 1,953M).
+        합은 총매출과 늘 맞아서 검산이 못 잡는다.
       * 그 회계연도 **첫 기간**의 스냅샷이면 비중 × 누계가 곧 그 기간 값이다.
       * 아니면 앞 스냅샷과의 차 — 연간 누계×연간 비중 − 상반기 누계×상반기 비중.
         **앞 기간 스냅샷이 없으면 그 기간은 버린다.** 두 기간에 걸친 값을 한
@@ -2362,24 +2709,23 @@ def hk_seg_records():
         return {}
 
     out = {}
+    years = hk_fiscal_years()
     for code, rec in raw.items():
         snaps = rec.get("snaps") or {}
-        if len(snaps) < 2:
+        if len(snaps) < 2 or code not in years:                   # 회계연도를 모르면 누계를 못 푼다 — 지어내지 않는다
             continue
         fin = FIN.get("hk:" + code)
         pts_fin = (fin or {}).get("points") or []
         if not pts_fin:
             continue
 
-        # 총매출 점: 종료일 -> (라벨, 값, 회계연도). 라벨 끝 두 자리가 연도다
-        # ('1H25'·'2H25'·'1Q26'). 연도를 못 읽는 라벨은 안 쓴다.
+        # 총매출 점: 종료일 -> (라벨, 값, 회계연도)
         fpts = []
         for q in pts_fin:
             lab, end, rev = q.get("label", ""), q.get("end", ""), q.get("rev")
-            m = re.search(r"(\d{2})$", lab)
-            if not (m and end and rev):
+            if not (end and rev):
                 continue
-            fpts.append((end, lab, float(rev), m.group(1)))
+            fpts.append((end, lab, float(rev), years[code](end)))
         fpts.sort()
         if not fpts:
             continue
@@ -2396,6 +2742,12 @@ def hk_seg_records():
         # 스냅샷마다: 그 기간까지의 회계연도 누계 총매출 × 비중 = 누계 부문값
         cums = {}                            # fin 색인 -> {부문: 누계값}
         for day, mix in snaps.items():
+            # 들여쓴 줄('&nbsp; &nbsp; (IT服务)')은 **바로 위 부문의 세부 내역**이다 — 같이 쌓으면 두 번 센다(12/24, 62곳).
+            # 빼고도 합이 100% 일 때만 뺀다. 위 부문 없이 세부만 온 스냅샷은 그대로 둔다.
+            top = [x for x in mix if not x[0].startswith("&nbsp;")]
+            if 97 <= sum(pct for _n, pct in top) <= 103:
+                mix = top
+            mix = [(unescape(n).strip(), pct) for n, pct in mix]
             i = near(day)
             if i is None:
                 continue
@@ -2958,6 +3310,15 @@ def splice(base, fresh):
 SEG = load_seg()
 
 
+def load_kpi(on_screen):
+    """운영 지표 — 손으로 옮긴 것(kpi_hand.json) + 메타 광고 노출량·단가(adpq_us.json, 보도자료가 나오면 저절로 이어진다)."""
+    out = {k: list(v) for k, v in _read_stocks("kpi_hand.json").get("stocks", {}).items() if k in on_screen}
+    for t, rec in (_read_stocks("adpq_us.json").get("stocks") or {}).items():
+        if "us:" + t in on_screen and rec.get("pts"):
+            out.setdefault("us:" + t, []).append({k: v for k, v in rec.items() if k not in ("seen", "bad", "ts")})
+    return out
+
+
 # ── 지역별 매출 · 수주(수주고·수주잔고·RPO) ─────────────────────────────
 # 회원님(11/02): "품목별 매출 Breakdown 처럼 지역별 매출, 그리고 수주·수주잔고·RPO 같은
 # 지표도 — 숫자와 YoY 차트 둘 다." 사업부 그림과 **같은 그림·같은 규칙**을 쓴다
@@ -3019,7 +3380,7 @@ def eu_seg_hand(sub="eu_seg", prefix="eu:"):
     srcs = sorted((HERE / "data" / sub).glob("*.json"))
     if sub == "seg_hand":
         # 손값 파일 없이 AI 가 옛 공고로 처음 만든 회사(ai_seg_back.py — 파마론·타이거메드 등, 12/17)
-        files = {p.stem.replace("_", ":", 1) for p in srcs}
+        files = {k for k, r in seg_hand_raw().items() if (r.get("seg") or {}).get("names")}
         srcs += [{"key": k, "cur": v.get("cur"), "unit": "million", "seg": {"names": list(v["names"]), "periods": []}}
                  for k, v in _SEG_HAND_AI.items() if k not in files and v.get("names") and v.get("periods")]
     for p in srcs:
@@ -3088,7 +3449,7 @@ def eu_seg_hand(sub="eu_seg", prefix="eu:"):
             hlong = None
             if ax == "seg" and rows is byk[3] and byk[6]:
                 hh = dict(byk[6])
-                qs = {lab: vals for lab, vals in byk[3].items()}
+                qs = {} if g.get("h_keep") else {lab: vals for lab, vals in byk[3].items()}    # h_keep: 반기 그림의 나눔이 분기 그림과 달라 분기 합을 섞지 않는다
                 for lab in list(qs):
                     q, yy = int(lab[0]), lab[2:]
                     if q in (2, 4):
@@ -3097,7 +3458,7 @@ def eu_seg_hand(sub="eu_seg", prefix="eu:"):
                         if a_ and hl not in hh:
                             hh[hl] = [(None if x is None or y is None else x + y) for x, y in zip(a_, b_)]
                 first_q = min((_lab_key(l) for l in byk[3]), default=None)
-                if first_q and sum(1 for l in byk[6] if _lab_key(l) < first_q) >= 2:
+                if first_q and (g.get("h_keep") or sum(1 for l in byk[6] if _lab_key(l) < first_q) >= 2):
                     hlong = hh
             keep = [j for j in range(len(names)) if any(x[j] is not None for x in rows.values())]
             if len(keep) < 2:
@@ -3111,6 +3472,8 @@ def eu_seg_hand(sub="eu_seg", prefix="eu:"):
                     one[ax]["one"] = 1
                 if g.get("marks"):       # 공시 기준 바뀐 자리 점선(진스크립트 1H24 레전드 연결 제외, 12/17) — 둘로 안 나누고 한 그림에
                     one[ax]["marks"] = g["marks"]
+                if g.get("ci"):          # 이름마다 색 번호 — 때가 안 겹치는 옛·새 사업부가 같은 색을 나눠 쓴다(론자 12/22)
+                    one[ax]["ci"] = [g["ci"][j] for j in keep]
                 if g.get("yoyo"):        # 회사가 같은 기준으로 다시 낸 전년비 {이름: {분기: 비율|null}} — 기준이 바뀐 해(우시앱텍 테스트 2025, 12/17)
                     one[ax]["yoyo"] = g["yoyo"]
                 if hlong:
@@ -3118,16 +3481,7 @@ def eu_seg_hand(sub="eu_seg", prefix="eu:"):
                     hp = [[lab] + [hlong[lab][j] for j in kp] for lab in sorted(hlong, key=lambda l: (int(l[2:]), int(l[0])))]
                     hp = [x for x in hp if any(y is not None for y in x[1:])]
                     hn = [names[j] for j in kp]
-                    mk = []
-                    for jj, nm in enumerate(hn):          # 3%+ 줄이 처음 생기거나 사라진 반기에 점선
-                        idx = [i for i, r in enumerate(hp) if r[jj + 1]]
-                        sh = max(((r[jj + 1] or 0) / (sum(x for x in r[1:] if x and x > 0) or 1)) for r in hp)
-                        if not idx or sh < 0.03:
-                            continue
-                        for i in (idx[0], idx[-1] + 1):
-                            hl_ = [r[0] for r in hp]
-                            if 0 < i < len(hp) and not any(abs(i - hl_.index(m_[0])) <= 1 for m_ in mk if m_[0] in hl_):
-                                mk.append([hp[i][0], "사업부 기준 바뀜"])   # 바로 옆 칸 점선은 하나만(글자 겹침)
+                    mk = _half_marks(hn, hp)
                     if g.get("hmarks"):  # 반기 그림 점선을 사건 이름으로 손으로(우시앱텍 12/17)
                         mk = [m_ for m_ in g["hmarks"] if m_[0] in [r[0] for r in hp]]
                     if len(hp) >= 4:
@@ -3135,10 +3489,48 @@ def eu_seg_hand(sub="eu_seg", prefix="eu:"):
                         if g.get("yoyo"):
                             one[ax]["h"]["yoyo"] = g["yoyo"]
         if one:
-            out[rec.get("key") or prefix + rec.get("code", p.stem)] = one
+            out.setdefault(rec.get("key") or prefix + rec.get("code", p.stem), {}).update(one)
     if out:
         print(f"  {sub} 사업부·지역(손으로 모은 것): {len(out):,}곳")
     return out
+
+
+def _half_marks(hn, hp):
+    """반기 긴 그림의 점선 — 3%+ 줄이 처음 생기거나 사라진 반기."""
+    mk = []
+    for jj, nm in enumerate(hn):
+        idx = [i for i, r in enumerate(hp) if r[jj + 1]]
+        sh = max(((r[jj + 1] or 0) / (sum(x for x in r[1:] if x and x > 0) or 1)) for r in hp)
+        if not idx or sh < 0.03:
+            continue
+        for i in (idx[0], idx[-1] + 1):
+            hl_ = [r[0] for r in hp]
+            if 0 < i < len(hp) and not any(abs(i - hl_.index(m_[0])) <= 1 for m_ in mk if m_[0] in hl_):
+                mk.append([hp[i][0], "사업부 기준 바뀜"])   # 바로 옆 칸 점선은 하나만(글자 겹침)
+    return mk
+
+
+HALF_KEPT = []       # 손값 분기 그림 아래에 남긴 수집기 반기 그림
+
+
+def _half_side(was, new, key):
+    """손값 **분기** 그림이 수집기의 **반기** 그림을 밀어낼 때, 반기 쪽 나눔이 더 자세하면 버리지 않고 '반기' 그림으로 아래에 남긴다
+    (차이나텔레콤: 분기 보고서엔 통신 서비스 합계뿐, 반기 보고서에만 이동통신·유선·산업디지털화 · 보다폰: 나라별은 반기에만)."""
+    hp = [r for r in _live(was) if r[0][1:2] == "H"]
+    now = {r[0]: r for r in _live(new)}
+    if len(hp) < 4 or not now or any(l[1:2] == "H" for l in now):
+        return None
+    wide = lambda r: sum(1 for x in r[1:] if x)
+    more = 0
+    for r in hp:
+        q = [now.get(f"{2 * int(r[0][0]) - i}Q{r[0][2:]}") for i in (1, 0)]
+        more += wide(r) > min(wide(x) if x else 0 for x in q)
+    if more < 4:
+        return None
+    js = [j for j in range(len(was["names"])) if any(r[j + 1] for r in hp)]
+    hn, hp = [was["names"][j] for j in js], [[r[0]] + [r[j + 1] for j in js] for r in hp]
+    HALF_KEPT.append(key)
+    return {"names": hn, "pts": hp, "marks": _half_marks(hn, hp) or [[hp[0][0], ""]]}
 
 
 def _lab_key(lab):
@@ -3152,6 +3544,32 @@ def _lab_key(lab):
 # ② 일본: 같은 사업부가 분기마다 다른 한글로 옮겨져 줄이 쪼개진 것(조명기기↔조명)을 잇는다.
 #    이름이 닮고(포함 관계·글자쌍 60%+) 값이 앞뒤 분기 ±50% 안일 때만. 값만 보고 잇기는 시험에서 틀린 게 많아 뺐다(화장품→피혁).
 import math
+def _seg_unswap(g):
+    """한 분기에서 두 줄의 값이 통째로 맞바뀐 칸을 되돌린다. [(분기, 이름, 이름)] 을 돌려준다.
+    **회사가 XBRL 이름표를 뒤바꿔 단다**(12/24): 테슬라 1Q23 10-Q 는 자동차 매출에 에너지 이름표를, AMD 2023년 10-Q 셋은 데이터센터에
+    클라이언트 이름표를 달았다. 본문 표는 멀쩡하다. 다음 해 비교치까지 틀리고 합은 매출과 맞아 검산에 안 걸린다.
+    틀린 값이 빈 값보다 나쁘므로 아주 좁게 건다 — 다른 분기의 3/4 이상(여섯 칸 이상)에서 한쪽이 늘 4배 넘게 큰데 이 칸만 거꾸로 4배 넘고,
+    맞바꾸면 바로 앞이나 뒤 칸과 둘 다 35% 안으로 이어질 때만. 그보다 애매한 것은 공시를 보고 seg_hand_cells.json 에 적는다."""
+    done, pts, names = [], g["pts"], g["names"]
+    near = lambda x, y: x and y and x > 0 and y > 0 and 1 / 1.35 <= x / y <= 1.35
+    for a in range(1, len(names) + 1):
+        for b in range(1, len(names) + 1):
+            if a == b:
+                continue
+            both = [r for r in pts if r[a] and r[b] and r[a] > 0 and r[b] > 0]
+            big = [r for r in both if r[a] >= 4 * r[b]]
+            if len(big) < 6 or len(big) < 0.75 * (len(both) - 1):
+                continue
+            for i, r in enumerate(pts):
+                if not (r[a] and r[b] and r[a] > 0 and r[b] >= 4 * r[a]):
+                    continue
+                if any(near(r[b], n[a]) and near(r[a], n[b]) and n[a] >= 4 * n[b]
+                       for n in pts[max(0, i - 1):i] + pts[i + 1:i + 2] if n[a] and n[b]):
+                    r[a], r[b] = r[b], r[a]
+                    done.append((r[0], names[a - 1], names[b - 1]))
+    return done
+
+
 def _seg_fix_dup_rows(g, rev):
     """서로 다른 두 분기의 값이 (값 둘 이상) 완전히 같으면 하나는 복사된 것. 매출과 덜 맞는 쪽을 비운다."""
     pts=g["pts"]; n=0
@@ -3323,7 +3741,142 @@ def load_ord():
     jp = load_ord_jp()
     out.update(jp)
     print(f"  수주: 미국 RPO {len(rp):,}종목 · 일본 {len(jp):,}")
+    try:
+        hand_ord(out)
+    except Exception as e:                        # noqa: BLE001
+        print(f"  ! 공시에서 읽은 수주 붙이기 실패: {e!r}")
     return out
+
+
+ORD_ALIAS = {"신규 수주": "수주고", "신규수주": "수주고", "신규 수주액": "수주고", "수주액": "수주고", "수주": "수주고", "순수주": "수주고",
+             "수주 잔고": "수주잔고", "수주잔액": "수주잔고", "백로그": "수주잔고", "RPO": "수주잔고(RPO)", "잔여 이행의무": "수주잔고(RPO)",
+             "남은 이행의무": "수주잔고(RPO)", "수주잔고 (RPO)": "수주잔고(RPO)"}
+ORD_COUNT = re.compile(r"\s*\((대|척|건|기|채|가구|세대|명|개|MW|GW|MWh|GWh|톤|만 톤|대수|건수)\)\s*$")   # 돈이 아닌 줄 — 금액 그림에 못 싣는다
+ORD_CUR = re.compile(r"\s*\((USD|달러|미국 달러|EUR|유로|CNY|위안|JPY|엔|HKD|홍콩달러)\)\s*$")     # 실적 통화와 다른 돈으로 낸 수주(엠브라에르 잔고는 달러, 실적은 헤알)
+ORD_CUR_OF = {"달러": "USD", "미국 달러": "USD", "유로": "EUR", "위안": "CNY", "엔": "JPY", "홍콩달러": "HKD"}
+ORD_READ = set()             # 손값 수주가 든 회사
+ORD_HAND = {}                # 열쇠 -> 손값에서 온 줄 이름들(kpi_hand 의 같은 그림과 겹치면 하나만 — ord_kpi_tidy)
+ORD_KPI = {}                 # 열쇠 -> [운영 지표 그림] — 대수·척수처럼 돈이 아닌 수주
+
+
+def hand_ord(out):
+    """**회사가 직접 발표하는 수주·수주잔고**(보도자료의 backlog·orders·bookings)와 주석의 남은 계약(RPO)을 읽어 옮긴 것(12/24 — 회원님
+    "미국은 수주, 수주잔고로 나중에 줄세우기도 하고싶으니까"). 손값 파일(data/seg_hand/<시장_코드>.json)의
+    "ord": {"names", "kind": {이름: stock|flow}, "periods": [{end, months, v, src}]} — 백만 단위.
+    이름 끝의 (척)·(대)·(달러)는 매출과 단위가 다르다는 표시 — 수주 그림에 섞지 않고 운영 지표 그림으로 보낸다.
+    이미 있는 줄(SEC RPO·일본 결산단신)과 같은 이름이면 **빈 칸만** 채우고 새 이름은 줄로 더한다. 흐름값(신규 수주)은 회사 주기와
+    같은 길이만 쓴다(분기 회사에 반기·연간 수주를 얹으면 두 배로 솟는다). 잔고는 그날 값이라 길이를 안 따진다."""
+    iso = date.fromisoformat
+    n = co = 0
+    drop = []
+    for k, rec in seg_hand_raw().items():
+        o = rec.get("ord") or {}
+        if not o.get("names") or not o.get("periods"):
+            continue
+        fp = [p for p in (FIN.get(k) or {}).get("points") or [] if p.get("end")]
+        step = 6 if half_yearly(fp) else 3
+        cols, cnt = {}, {}
+        for r in o["periods"]:
+            if not re.match(r"\d{4}-\d\d-\d\d$", str(r.get("end"))):
+                continue
+            for nm, x in (r.get("v") or {}).items():
+                if x is None or x <= 0 or nm not in o["names"]:
+                    continue
+                kind = (o.get("kind") or {}).get(nm) or ("stock" if re.search("잔고|RPO|잔액|이행", nm) else "flow")
+                if kind == "flow" and r.get("months") != step:
+                    continue
+                m, c = ORD_COUNT.search(nm), ORD_CUR.search(nm)
+                if m:
+                    cnt.setdefault((nm, m.group(1)), {})[r["end"]] = x
+                    continue
+                if c:
+                    cu = ORD_CUR_OF.get(c.group(1), c.group(1))
+                    if cu != ((FIN.get(k) or {}).get("cur") or rec.get("cur")):   # 다른 통화는 한 그림에 못 섞는다 — 운영 지표로
+                        cnt.setdefault((nm, "mil " + cu), {})[r["end"]] = x
+                        continue
+                    nm = ORD_CUR.sub("", nm)
+                cols.setdefault(ORD_ALIAS.get(nm, nm), {})[r["end"]] = round(x * 1e6)
+        if step == 6 and fp:                               # 반기 회사 — 반기 끝이 아닌 날(3·9월 말)의 잔고는 앉힐 칸이 없다
+            mons = {p["end"][5:7] for p in fp}
+            for nm in cols:
+                cols[nm] = {e: x for e, x in cols[nm].items() if _near(fp, e) or e[5:7] in mons}
+        for (nm, u), d in cnt.items():
+            pts = [[q_label(e) if step == 3 else h_label(e), x] for e, x in sorted(d.items())]
+            if len(pts) >= 2:
+                nm = ORD_CUR.sub("", ORD_COUNT.sub("", nm))
+                ORD_KPI.setdefault(k, []).append({"ttl": nm, "unit": u, "names": [nm], "pts": pts, "one": 1, "src": "회사 발표", "fit": 1})
+        cols = {nm: d for nm, d in cols.items() if d}
+        if o.get("only"):                                  # 옛 줄이 다른 것을 잘못 읽은 회사 — 손값만 쓴다
+            out.pop(k, None)
+        base = out.get(k)
+        cols = {nm: d for nm, d in cols.items() if len(d) >= 2 or (base and nm in base["names"])}
+        if not cols:
+            if o.get("periods") and k not in ORD_KPI:
+                drop.append(k)
+            continue
+        co += 1
+        ORD_READ.add(k)
+        base = out[k] = {"names": list((base or {}).get("names") or []), "pts": [list(r) for r in (base or {}).get("pts") or []]}
+        for nm, d in cols.items():
+            if nm not in base["names"]:
+                base["names"].append(nm)
+                for r in base["pts"]:
+                    r.append(None)
+                ORD_HAND.setdefault(k, set()).add(nm)
+            j = base["names"].index(nm) + 1
+            for e, x in sorted(d.items()):
+                r = min((r for r in base["pts"] if abs((iso(r[0]) - iso(e)).days) <= 20), key=lambda r: abs((iso(r[0]) - iso(e)).days), default=None)
+                if r is None:
+                    r = [e] + [None] * len(base["names"])
+                    base["pts"].append(r)
+                if r[j] is None:
+                    r[j] = x
+                    n += 1
+        base["pts"].sort(key=lambda r: r[0])
+    print(f"  공시에서 읽은 수주(seg_hand 의 ord): {n:,}칸 · {co:,}곳 · 대수·다른 통화라 운영 지표로 {len(ORD_KPI):,}곳"
+          + (f" · 주기가 안 맞거나 한 칸뿐이라 못 실은 곳 {len(drop)} {drop[:15]}" if drop else ""))
+
+
+def ord_kpi_tidy(ord_out, kpi):
+    """운영 지표(kpi_hand.json)가 이미 그리는 수주잔고·새 수주를 손값 수주가 또 그리지 않게 — 긴 쪽 하나만 남긴다(메드페이스·아이큐비아 등).
+    같은 줄인지는 이름(수주잔고 / 새 수주) 또는 값(겹치는 세 칸 이상이 3% 안)으로 본다. 대수로 낸 수주(ORD_KPI)는 운영 지표로 보낸다."""
+    same_nm = {"수주잔고": "수주잔고", "새 수주": "수주고"}
+    gone = []
+    for k, lines in ORD_HAND.items():
+        o = ord_out.get(k)
+        for c in list(kpi.get(k) or []):
+            if not o or len(c.get("names") or []) != 1 or not re.match(r"(mil|bil) ", c.get("unit") or ""):
+                continue
+            u = 1e6 if c["unit"][0] == "m" else 1e9
+            kv = {r[0]: r[1] * u for r in c["pts"] if r[1] is not None}
+            for nm in [x for x in lines if x in o["names"]]:
+                j = o["names"].index(nm) + 1
+                ov = {r[0]: r[j] for r in o["pts"] if r[j] is not None}
+                sh = [l for l in ov if l in kv]
+                eq = sum(abs(ov[l] - kv[l]) <= max(.03 * abs(kv[l]), .06 * u) for l in sh)
+                if not (same_nm.get(c["names"][0]) == nm or (len(sh) >= 3 and eq >= .8 * len(sh))):
+                    continue
+                if len(ov) > len(kv):
+                    kpi[k] = [x for x in kpi[k] if x is not c]
+                    gone.append(f"{k} 운영 지표 {c['names'][0]}")
+                else:
+                    o["names"] = [x for i, x in enumerate(o["names"]) if i != j - 1]
+                    o["pts"] = [[r[0]] + [x for i, x in enumerate(r[1:]) if i != j - 1] for r in o["pts"]]
+                    gone.append(f"{k} 수주 {nm}")
+                    if not o["names"]:
+                        ord_out.pop(k, None)
+                        o = None
+                break
+        if not kpi.get(k, True):
+            kpi.pop(k)
+    for k, cs in ORD_KPI.items():
+        have = {(c.get("ttl"), c.get("unit")) for c in kpi.get(k) or []}
+        add = [c for c in cs if (c["ttl"], c["unit"]) not in have]
+        if add:
+            kpi[k] = list(kpi.get(k) or []) + add
+    if gone:
+        print(f"  수주 그림 두 벌 가운데 짧은 쪽 뺌 {len(gone)}: {gone[:12]}")
+    return kpi
 
 
 def _jp_spans(by_span):
@@ -3401,6 +3954,50 @@ def _as_rec(qs, axis):
 GEO_EN = re.compile(r"Japan|America|Europe|Asia|China|Oceania|Overseas|Domestic|EMEA|Region|Area", re.I)
 
 
+GEO_PICK = []
+
+
+def _geo_pick_span(k, geo):
+    """**석 달치 표와 '누계 − 앞 누계'가 어긋나면 그 회사의 다른 분기와 닮은 쪽을 쓴다**(12/24 니덱 6594).
+    결산단신에는 지역 표가 여럿이다 — 니덱은 석 달치로는 「所在地別」(파는 회사 소재지)만, 누계로는 「地域別」(고객 지역)을 실어
+    2·3·4분기 칸만 기준이 다른 값이 앉아 일본·기타 아시아가 뒤바뀐 듯 튀었다. 둘 다 회사가 낸 값이고 합도 매출과 맞아 검산으로는 못 가른다.
+    잣대는 회계 1분기 칸(누계의 첫 칸이라 늘 누계 표와 같은 기준)의 지역 비중이다. 견줄 1분기가 없으면 손대지 않는다."""
+    by, iso = {}, date.fromisoformat
+    for sp, row in geo.items():
+        st, _, en = sp.partition("/")
+        if st and en and isinstance(row, dict):
+            by.setdefault(st, {})[en] = row
+    first = {min(e): e[min(e)] for e in by.values() if len(e) > 1}      # 누계 묶음의 첫 칸
+    first = {en: r for en, r in first.items()
+             if any(en in e and (iso(en) - iso(st)).days <= 125 for st, e in by.items())}
+    drop = set()
+    for st, ends in by.items():
+        order = sorted(ends)
+        for a, b in zip(order, order[1:]):
+            if not 60 <= (iso(b) - iso(a)).days <= 125 or set(ends[a]) != set(ends[b]):
+                continue
+            cum = {n: ends[b][n] - ends[a][n] for n in ends[b]}
+            if min(cum.values()) <= 0:
+                continue
+            for st2, e2 in by.items():
+                one = e2.get(b)
+                if st2 == st or one is None or (iso(b) - iso(st2)).days > 125 or set(one) != set(cum) or min(one.values()) <= 0:
+                    continue
+                if sum(abs(one[n] - cum[n]) > 0.03 * max(one[n], cum[n]) for n in cum) < 2:
+                    continue
+                refs = [r for en, r in first.items() if abs((iso(en) - iso(b)).days) <= 200 and set(r) == set(cum) and min(r.values()) > 0]
+                if not refs:
+                    continue
+
+                def far(row):
+                    t = sum(row.values())
+                    return sum(abs(math.log(row[n] / t * sum(r.values()) / r[n])) for r in refs for n in row)
+                if far(cum) < 0.7 * far(one):
+                    drop.add(f"{st2}/{b}")
+                    GEO_PICK.append((k, b))
+    return {sp: row for sp, row in geo.items() if sp not in drop}
+
+
 def load_geo_jp():
     """일본 지역별 매출 — data/geo_jp.json(scrape_geo_jp.py) 의 누계를 분기로.
 
@@ -3415,9 +4012,11 @@ def load_geo_jp():
         nm = sg.get("names") or []
         if nm and sum(1 for n in nm if GEO_EN.search(n)) >= max(2, len(nm) * 0.6):
             continue
-        rec = _as_rec(_decum(_jp_spans(v["geo"])), "지역")
+        rec = _as_rec(_decum(_jp_spans(_geo_pick_span(k, v["geo"]))), "지역")
         if rec:
             out[k] = rec
+    if GEO_PICK:
+        print(f"  일본 지역: 석 달치 표가 누계와 기준이 달라 누계 뺄셈을 쓴 칸 {len(GEO_PICK):,} · {len({k for k, _ in GEO_PICK}):,}곳")
     return out
 
 
@@ -3718,6 +4317,29 @@ try:
     SEG_KO_FILE = json.loads((HERE / "data" / "seg_ko.json").read_text(encoding="utf-8"))
 except (OSError, ValueError):
     SEG_KO_FILE = {}
+# payload 뒤쪽에 싣는 것(상세창·스크리너 자료). 화면은 이 앞까지만 오면 먼저 뜬다 — docs/notes/screen.md 「빨리 열기」
+LATE_KEYS = ("fin", "seg", "geo", "ann", "sur", "holders", "desc", "descKo", "ord", "briefs", "fcst", "px", "board",
+             "qa", "acq", "segNone", "geo2", "kpi", "gpKr")
+
+
+def split_payload(p):
+    """차례만 바꾼다: 캘린더·검색에 쓰는 것 → "split":1 → LATE_KEYS. 내용은 그대로라 서버(realtime)·es_chart 는 예전처럼 읽는다.
+    fin0 = 오늘 앞뒤 2주 회사의 「발표됨」 표시(doneInfo·haveNumbers)에 쓰는 두 칸만."""
+    day = datetime.strptime(p["today"], "%Y-%m-%d")
+    lo, hi = ((day + timedelta(days=n)).strftime("%Y-%m-%d") for n in (-14, 14))
+    fin0 = {}
+    for r in p["rows"]:
+        f = p["fin"].get(f"{r[9]}:{r[1]}")
+        if f and lo <= r[0] <= hi:
+            x = {"last": f["last"]} if f.get("last") else {}
+            if (f.get("eps") or {}).get("done"):
+                x["eps"] = {"done": f["eps"]["done"]}
+            if x:
+                fin0[f"{r[9]}:{r[1]}"] = x
+    out = {k: v for k, v in p.items() if k not in LATE_KEYS}
+    return {**out, "fin0": fin0, "split": 1, **{k: p[k] for k in LATE_KEYS if k in p}}
+
+
 def write_guide_site():
     """상세창 「가이던스 변천」 자료 — data/guide_site.json (상세창을 열 때만 받는다, 페이지를 무겁게 안 하려고).
     일본: data/guidance_hist_jp.json(결산단신 이력 스냅샷) + 서버가 결산단신마다 쌓은 것.
@@ -3942,12 +4564,12 @@ def load_board(packed):
     # 필수소비재에 소니) 못 쓴다. 비중 = 이 명단 안의 시총 비중(ETF 공식 비중 아님 — 운용사 보유 파일은 이 환경에서 못 받음, 11/22).
     US_SET = {k: v.split() for k, v in {
         "XLK": "NVDA AAPL MSFT AVGO ORCL PLTR AMD CSCO IBM CRM MU INTU NOW QCOM TXN AMAT LRCX KLAC ADBE ANET ADI PANW APH",
-        "XLC": "GOOGL META NFLX TMUS DIS T VZ CMCSA EA TTWO CHTR WBD OMC LYV",
+        "XLC": "GOOGL META NFLX TMUS DIS T VZ CMCSA TTWO CHTR WBD OMC LYV",
         "XLY": "AMZN TSLA HD MCD BKNG TJX LOW SBUX NKE ORLY MAR CMG ABNB GM F HLT RCL AZO ROST DHI",
         "XLP": "WMT COST PG KO PM PEP MO MDLZ CL MNST TGT KMB KDP KR GIS STZ HSY KHC SYY ADM",
         "XLV": "LLY JNJ ABBV UNH MRK ABT TMO ISRG AMGN BSX GILD DHR PFE SYK VRTX MDT BMY CVS ELV CI MCK HCA REGN ZTS",
         "IBB": "GILD AMGN VRTX REGN ALNY INSM BIIB MRNA NTRA ILMN BMRN INCY UTHR EXEL ARGX BNTX",
-        "XLF": "BRK-B JPM V MA BAC WFC GS MS AXP SCHW C SPGI BLK PGR CB MMC ICE CME COF PYPL",
+        "XLF": "BRK.B JPM V MA BAC WFC GS MS AXP SCHW C SPGI BLK PGR CB MRSH ICE CME COF PYPL",
         "XLI": "GE CAT RTX UBER GEV BA HON UNP ETN DE LMT ADP PH TT WM GD MMM NOC UPS CTAS EMR CSX ITW FDX",
         "ITA": "GE RTX BA LMT GD NOC HWM TDG AXON LHX TXT HEI CW",
         "XLE": "XOM CVX COP WMB EOG KMI PSX MPC SLB OKE VLO OXY BKR FANG TRGP EQT",
@@ -4317,7 +4939,7 @@ def load_desc():
                 or '">' in t[:120]):
             dropped += 1
             continue
-        out[k] = v
+        out[k] = dict(v, t=unescape(t))                       # 'M&amp;A' 가 그대로 보이던 50곳(12/24)
     if dropped:
         print(f"  사업 설명 원문 중 껍데기 {dropped}건은 싣지 않는다")
     return out
@@ -4592,7 +5214,11 @@ def fin_rev_by_seg():
     바꾸는 조건: stockanalysis 와 3% 넘게 다르고, 같은 분기 부문 줄(SEG·GEO·옛 이력) 하나가 '평소 비율 × stockanalysis' 의 2% 안이며
     '평소 비율 × SEC' 와는 5% 넘게 어긋날 때. 두 소스 + 사업부 합이 한쪽을 가리키는 셈이라 지어낸 값이 아니다.
     정의가 늘 다른 회사(셰브런 — 소비세 포함)는 평소 비율이 SEC 기준으로 잡혀 이 조건에 안 걸린다."""
-    intl = _read_stocks("financials_intl.json").get("stocks") or {}
+    from scrape_fin_intl import stocks_of
+    try:
+        intl = stocks_of(HERE / "data" / "financials_intl.json")
+    except (ValueError, OSError):
+        intl = {}
     hist = {}
     for name in sorted(p.name for p in (HERE / "data").glob("segments_hist_us_s*.json")):
         for k0, v in (_read_stocks(name).get("stocks") or {}).items():
@@ -4976,13 +5602,18 @@ def seg_align(pts, fin_rec):
     # 이름은 **화면 실적 차트가 쓰는 이름**(pack_fin)으로 — 반기 회사는 1H25·2H25 다. 소스의 원래 이름(2Q25·4Q25)을
     # 쓰면 부문 차트만 분기 이름이 되어 사이가 빈 것처럼 보이고 YoY 도 못 짝짓는다(홍콩 1,248곳, 11/01).
     raw = (fin_rec or {}).get("points") or []
-    packed = [x[0] for x in (pack_fin(fin_rec).get("points") or [])] if fin_rec else []
+    # **짝은 종료일로 짓는다, 순번이 아니라**(12/24) — pack_fin 은 겹친 점을 지우므로(dedup_points) 순번으로 지으면 그 뒤 이름이 모두
+    # 한 분기씩 앞섰다. 소노스 사업부 「3Q26」 칸에 2Q26 값이 섰고, 그런 사업부·지역 차트가 55곳이었다.
+    e2l = (pack_fin(fin_rec).get("_e2l") or {}) if fin_rec else {}
+    e2l = {date.fromisoformat(e): lab for e, lab in e2l.items()}
     fp = []
-    for k, p in enumerate(raw):
+    for p in raw:
         if not p.get("end"):
             continue
         try:
-            fp.append((date.fromisoformat(p["end"]), dict(p, label=packed[k] if k < len(packed) else p.get("label"))))
+            d = date.fromisoformat(p["end"])
+            near = min(e2l, key=lambda e: abs((e - d).days), default=None)     # 지워진 점은 가장 가까운 남은 점의 이름
+            fp.append((d, dict(p, label=e2l[near] if near else p.get("label"))))
         except ValueError:
             pass
     fp.sort(key=lambda x: x[0])
@@ -5327,17 +5958,25 @@ def drop_part_totals(rec):
     for _ in range(2):
         drop = None
         for j in range(len(names)):
-            cj = col(j)
-            others = [o for o in range(len(names)) if o != j]
-            for size in range(2, len(others)):
+            # 이 함수가 빌드 시간의 절반이었다(12/24). 결과는 그대로 두고 **떨어질 게 정해진 조합만** 일찍 버린다:
+            # 값이 있는 줄만 보고, 겹치는 칸이 넷 미만인 부문은 빼고, 어긋난 칸이 40%를 넘으면 그만 센다.
+            rows = [(v, r) for v, r in zip(col(j), pts) if v]
+            if len(rows) < 4:
+                continue
+            others = [o for o in range(len(names)) if o != j
+                      and sum(1 for _v, r in rows if o + 1 < len(r) and r[o + 1] is not None) >= 4]
+            most = 0.4 * len(rows) + 1e-6
+            for size in range(2, min(len(names) - 1, len(others) + 1)):
                 for sub in combinations(others, size):
                     hit = tot = 0
-                    for i, v in enumerate(cj):
-                        parts = [pts[i][o + 1] if o + 1 < len(pts[i]) else None for o in sub]
-                        if not v or any(x is None for x in parts):
+                    for v, r in rows:
+                        parts = [r[o + 1] if o + 1 < len(r) else None for o in sub]
+                        if None in parts:
                             continue
                         tot += 1
                         hit += abs(sum(parts) - v) <= abs(v) * 0.005
+                        if tot - hit > most:
+                            break
                     if tot >= 4 and hit / tot >= 0.6:
                         drop = j
                         dsub = sub
@@ -5581,13 +6220,15 @@ def ai_post_fill(packed, rec, fin_rec):
     return len(add)
 
 
-def pack_ord(rec, fin_rec):
+def pack_ord(rec, fin_rec, kind=None):
     """수주 지표 -> {"names", "pts": [[분기 이름, 값…]], "ax": "수주"}. 이름은 실적 차트 것을 빌린다(seg_align).
     시점값(잔고)·흐름값(수주고)이 섞이므로 총매출과 대 보지 않는다. 1Q18 앞은 YoY 계산용으로만 남긴다."""
     pts = [r for r in rec.get("pts") or [] if re.match(r"\d{4}-\d\d-\d\d$", str(r[0]))]
     if len(pts) < 2:
         return None
     lab = seg_align(pts, fin_rec)
+    if kind == "H":       # 반을 갈라 만든 가짜 분기 회사(홍콩)는 seg_align 이 접기 전 이름(2Q25)을 준다
+        lab = [(l if (l or "")[1:2] == "H" else h_label(r[0]), v) for r, (l, v) in zip(pts, lab)]
     rows, seen = [], set()
     for r, (l, _rev) in zip(pts, lab):
         if l in seen:
@@ -7079,7 +7720,359 @@ def ann_kr(ann, packed):
 _FX_Q = {}
 
 
-def dual_fill(seg, geo, seg_now):
+GEO_WORD = re.compile(r"미국|북미|남미|중남미|중미|아메리카|미주|유럽|아시아|일본|중국|중화권|한국|대한민국|캐나다|해외|국내|기타|EMEA|중동|아프리카|태평양|"
+                      r"인터내셔널|글로벌|지역|PRC|영국|독일|호주|국가|콜롬비아|멕시코|브라질|인도|대만|홍콩")   # 사업부 칸에 든 지역 이름 가리기
+
+
+GEO_WORD_PURE = re.compile(r"대중화권|" + GEO_WORD.pattern + r"|본토|아태|APJ|APAC|APA|LATAM|EMEIA|EME|CIS|네시아|싱가포르|프랑스|말레이시아|네덜란드|아일랜드|이탈리아|이스라엘|러시아|스위스|태국|"
+                      r"오세아니아|필리핀|베트남|폴란드|칠레|스페인|노르웨이|스웨덴|덴마크|핀란드|벨기에|룩셈부르크|오스트리아|포르투갈|그리스|헝가리|체코|루마니아|터키|튀르키예|"
+                      r"우크라이나|카자흐스탄|아랍에미리트|UAE|사우디아라비아|이집트|나이지리아|남아공|공화국|파키스탄|방글라데시|스리랑카|페루|아르헨티나|우루과이|파라과이|볼리비아|"
+                      r"에콰도르|코스타리카|온두라스|자메이카|바하마|푸에르토리코|카리브해?|뉴질랜드|마카오|아세안|동남아(?:시아)?|동북아(?:시아)?|구미|[북중남]+미|신흥국?|선진국?|세계|연합|"
+                      r"(?i:americas?|europe|asia|pacific|north|south|latin|western|eastern|united states|japan|china|international|domestic|rest of world)|"
+                      r"시장|사업부?|부문|자회사|법인|본사|소재국|매출|판매|영업|수출|내수|지방|제외|포함|전체|합계|총계|미구분|미배분|이외|그 외|그 밖의?|및|외|내|옛|구분|구 기준|비 |"
+                      r"[동서남북중]+부?|[\s·,()&/\-–~+’'.]")
+
+
+def _geo_name(n):
+    """이름이 지역뿐인가 — '북미 사업부'는 그렇다, '식음 서비스 (미국)'은 아니다(아라마크의 사업부 이름이다)."""
+    return not GEO_WORD_PURE.sub("", n)
+
+
+US_NOTE_AX = {}      # 열쇠 -> {"seg", "geo"} — us_notes.json 이 그린 축. 원문 대조를 거쳤으니 AI 시계열이 통째로 갈아치우지 못하게 한다
+
+
+def _note_tail(g, cur, h, revs):
+    """수집기 그림(cur)이 더 새 분기를 갖고 있으면 같은 줄에 이어 붙인다(손값과 같은 규칙). 줄은 ① 한글 이름 ② 공시 영문 이름(en)을
+    seg_ko 로 옮긴 것 ③ 겹치는 분기의 값(1% 안, 두 칸 이상)으로 짝짓는다. 큰 줄(5%+)이 다 있는 분기만 — 반쪽 막대를 안 만든다."""
+    if not cur or not cur.get("pts") or not g["pts"]:
+        return 0
+    last = _lab_key(g["pts"][-1][0])
+    new = [r for r in cur["pts"] if _lab_key(r[0]) > last and any(x is not None for x in r[1:])]
+    if not new:
+        return 0
+    al = {nm: j for j, nm in enumerate(g["names"])}
+    for j, es in enumerate(h.get("en") or []):
+        for e in es:
+            for y in (ISO_KO.get(e), seg_ko(e)):
+                if y:
+                    al.setdefault(y, j)
+    ours = {r[0]: r for r in g["pts"]}
+    mp = {}
+    for i, nm in enumerate(cur["names"]):
+        j = al.get(nm)
+        if j is None:
+            sh = [(r[i + 1], ours[r[0]]) for r in cur["pts"] if r[0] in ours and r[i + 1]]
+            hit = [jj for jj in range(len(g["names"]))
+                   if sum(1 for x, o in sh if o[jj + 1] and abs(o[jj + 1] - x) <= .01 * abs(x)) >= max(2, .8 * len(sh))]
+            j = hit[0] if len(hit) == 1 else None
+        if j is not None and j not in mp.values():
+            mp[i] = j
+    rest = g["names"].index(h["rest"]) if h.get("rest") in g["names"] else None
+    lr = g["pts"][-1]
+    tot = sum(x for x in lr[1:] if x) or 1
+    must = {j for j in range(len(g["names"])) if j != rest and (lr[j + 1] or 0) >= .05 * tot}
+    n = 0
+    for r in sorted(new, key=lambda r: _lab_key(r[0])):
+        row = [r[0]] + [None] * len(g["names"])
+        for i, j in mp.items():
+            row[j + 1] = r[i + 1]
+        if any(row[j + 1] is None for j in must):
+            break
+        rev = revs.get(r[0])
+        if rest is not None and row[rest + 1] is None and rev:      # '기타 지역' = 총매출 − 적힌 나라들
+            d = rev - sum(x for x in row[1:] if x)
+            row[rest + 1] = d if d > 0 else None
+        s = sum(x for x in row[1:] if x)
+        if rev and not .85 <= s / rev <= 1.15:
+            break
+        g["pts"].append(row)
+        n += 1
+    return n
+
+
+def _live(g):
+    return [r for r in (g or {}).get("pts") or [] if any(x is not None for x in r[1:])]
+
+
+def _weak_pic(g, k):
+    """뒤 규칙이 어차피 뺄 그림인가 — 두 해 넘게 멈췄거나 최근 네 분기가 줄 하나뿐."""
+    live = _live(g)
+    fp = (FIN_PK.get(k) or {}).get("points") or []
+    if not live or not fp:
+        return not live
+    a, b = _lab_key(live[-1][0]), _lab_key(fp[-1][0])
+    return (b[0] - a[0]) * 4 + b[1] - a[1] > 8 or all(sum(x is not None for x in r[1:]) <= 1 for r in live[-4:])
+
+
+def _is_region(g):
+    """이름이 다 지역인 그림(사업부 자리에 선 지역 그림)."""
+    live = _live(g)[-4:]
+    nm = [n for j, n in enumerate((g or {}).get("names") or []) if any(r[j + 1] is not None for r in live)]
+    return bool(nm) and ((g or {}).get("ax") == "지역" or all(_geo_name(n) for n in nm))
+
+
+def _twin_cols(sg, g):
+    """사업부 그림의 줄 -> 지역 그림의 같은 줄. 이름이 같고 값이 2% 안이거나, 이름이 달라도 세 분기 넘게 0.5% 안."""
+    gm = {r[0]: r for r in g["pts"]}
+    out = {}
+    for j, n in enumerate(sg["names"]):
+        best = None
+        for i, m in enumerate(g["names"]):
+            if i in out.values():
+                continue
+            sh = [(r[j + 1], gm[r[0]][i + 1]) for r in sg["pts"] if r[0] in gm and r[j + 1] is not None and gm[r[0]][i + 1] is not None]
+            tol, need = (.02, 1) if m == n else (.005, 3)
+            ok = sum(abs(a - b) <= tol * max(abs(a), abs(b), 1) for a, b in sh)
+            if ok >= need and ok >= 3 * (len(sh) - ok) and (best is None or (m == n, ok) > best[0]):
+                best = ((m == n, ok), i)
+        if best:
+            out[j] = best[1]
+    return out
+
+
+def _rows_to_geo(sg, g):
+    """사업부 자리에서 빼는 지역 그림에만 있던 분기를 지역 그림으로 옮긴다 — 줄이 다 짝지어진 분기만(값의 98%)."""
+    mp = _twin_cols(sg, g)
+    have = {r[0]: r for r in g["pts"]}
+    n = 0
+    for r in sg["pts"]:
+        tot = sum(abs(x) for x in r[1:] if x)
+        if not tot or any(x is not None for x in (have.get(r[0]) or [0])[1:]):
+            continue
+        if sum(abs(r[j + 1]) for j in mp if r[j + 1]) < .98 * tot:
+            continue
+        row = [r[0]] + [None] * len(g["names"])
+        for j, i in mp.items():
+            row[i + 1] = r[j + 1]
+        if r[0] in have:
+            g["pts"].remove(have[r[0]])
+        g["pts"].append(row)
+        n += 1
+    g["pts"].sort(key=lambda r: _lab_key(r[0]))
+    return n
+
+
+def _left_behind(sg, g):
+    """사업부 그림(sg)을 빼면 사라지는 분기 수(1Q18~). 지역 이름뿐인 그림은 지역 그림에 그 분기가 없을 때만,
+    사업부 이름이 섞인 그림(아라마크 유니폼 · 게르다우 특수강)은 그 분기 값의 90% 가 지역 그림에 같은 값으로 없을 때도 센다."""
+    have = {r[0]: [x for x in r[1:] if x] for r in _live(g)}
+    pure = _is_region(sg) and all(_geo_name(n) for n in sg["names"])
+    n = 0
+    for r in _live(sg):
+        if int(r[0][2:]) < 18:
+            continue
+        q = list(have.get(r[0]) or [])
+        if q and not pure:
+            tot, hit = sum(abs(x) for x in r[1:] if x), 0
+            for x in r[1:]:
+                m = next((y for y in q if x and abs(x - y) <= .02 * max(abs(x), abs(y))), None)
+                if m is not None:
+                    q.remove(m)
+                    hit += abs(x)
+            q = hit >= .9 * tot
+        n += not q
+    return n
+
+
+GEO_MOVED = [0]      # 사업부 자리에서 뺀 지역 그림에만 있던 분기를 지역 그림으로 옮긴 칸
+
+
+def _split_region(sg, g, revs):
+    """사업부 그림(sg)에 지역 그림(g)과 같은 줄이 들어 있을 때. None = 통째로 지역 그림이라 뺄 것 · 숫자 = 지역 줄만 있던 분기를 걷어낸 수(0 이면 그대로) ·
+    False = 지역 줄이 사업부 줄에 덧붙어 합이 매출을 넘긴 것(줄째 떼는 옛 규칙으로)."""
+    mp = _twin_cols(sg, g)
+    live = [r for r in _live(sg) if int(r[0][2:]) >= 18] or _live(sg)
+    if not mp or not live:
+        return 0
+    reg = [j for j, n in enumerate(sg["names"]) if j in mp or _geo_name(n)]
+    cover = lambda rows, js: sum(abs(r[j + 1]) for r in rows for j in js if r[j + 1]) / (sum(abs(x) for r in rows for x in r[1:] if x) or 1)
+    own = {r[0] for r in _live(g)}
+    whole = cover(live[-4:], mp) >= .9
+    if whole and not all(_geo_name(sg["names"][j]) for j in mp) and len(live) >= len([l for l in own if int(l[2:]) >= 18]):
+        return 0                       # 이름은 사업부인데 값만 같다(ACOG '제품 순매출' = '미국') — 뒤의 '같은 그림 두 벌' 규칙이 하나를 고른다
+    area = lambda r: cover([r], reg) >= .95                                                           # 지역 줄뿐인 분기
+    if all(area(r) for r in live) and cover(live[-8:], mp) < .5:
+        return 0                       # 지역으로 나눈 사업부인데 지역 그림과 나눔이 다르다(AGCO 북미·남미·유럽중동 ↔ 나라별) — 둘 다 둔다
+    twice = lambda r: area(r) and (whole or r[0] in own or int(r[0][2:]) < 18)                        # … 이고 지역 그림에 있는 분기
+    if not whole and not any(twice(r) for r in live):
+        rt = sorted(sum(x for x in r[1:] if x) / revs[r[0]] for r in live if revs.get(r[0]) and any(r[j + 1] for j in mp))[-8:]
+        return False if rt and rt[len(rt) // 2] >= 1.1 else 0
+    keep = [r for r in _live(sg) if not twice(r)]
+    cols = [j for j in range(len(sg["names"])) if any(r[j + 1] is not None for r in keep)]
+    if whole or not keep or len([j for j in cols if j not in reg]) < 2:       # 지역 그림이다 — 여기에만 있던 분기는 지역 그림으로 옮긴다
+        GEO_MOVED[0] += _rows_to_geo(sg, g) + _note_head(g, {"names": sg["names"], "pts": [r for r in sg["pts"] if area(r)]}, revs, "지역", mp)
+    if not keep or len([j for j in cols if j not in reg]) < 2:
+        return None if _left_behind(sg, g) < 4 else 0
+    new, old = _lab_key(max(revs, key=_lab_key)) if revs else (0, 0), _lab_key(keep[-1][0])
+    if (new[0] - old[0]) * 4 + new[1] - old[1] > 8 and _left_behind(sg, g) >= 8:
+        return 0                       # 걷어내면 옛 분기만 남아 '두 해 넘게 멈춘 그림'으로 통째로 빠진다(팬퍼시픽 — 옛 업태별 14분기 + 지금 지역별) — 그대로 둔다
+    n = len(_live(sg)) - len(keep)
+    sg["names"] = [sg["names"][j] for j in cols]
+    sg["pts"] = [[r[0]] + [r[j + 1] for j in cols] for r in keep]
+    return n
+
+
+def _nkey(n):
+    """띄어쓰기·가운뎃점만 다른 이름을 같은 줄로 — '아시아태평양' = '아시아·태평양', 'EMEA(유럽·중동·아프리카)' = '유럽·중동·아프리카'."""
+    return re.sub(r"[\s·&,/]", "", re.sub(r"^EMEA\((.+)\)$", r"\1", n))
+
+
+def _note_head(g, cur, revs, what, same=None):
+    """새 그림이 회사가 새로 짠 기준의 분기만 담았고 그 앞에 총매출과 맞는(3% 안) 옛 분기가 이어져 있으면 옛 줄을 그대로 앞에 둔다.
+    줄 이름이 다 같으면 그냥 잇고, 나눔이 다르면 세 분기 넘을 때만 잇고 바뀐 자리에 점선을 긋는다(인그리디언 — 2023년 지역 부문 → 용도 부문)."""
+    first = _lab_key(g["pts"][0][0])
+    run, last = [], first
+    for r in reversed([r for r in _live(cur) if _lab_key(r[0]) < first and int(r[0][2:]) >= 18]):
+        k, s = _lab_key(r[0]), sum(x for x in r[1:] if x)
+        if (last[0] - k[0]) * 4 + last[1] - k[1] > 2:
+            break
+        if not revs.get(r[0]) or not .97 <= s / revs[r[0]] <= 1.03 or sum(1 for x in r[1:] if x) < 2:
+            continue                   # 합이 안 맞는 분기는 건너뛴다(한 분기까지 — 둘이면 위에서 끊긴다)
+        run.append(r)
+        last = k
+    use = [j for j in range(len(cur["names"])) if any(r[j + 1] for r in run)]
+    ours = {}
+    for i, n in enumerate(g["names"]):
+        ours.setdefault(_nkey(n), i)
+    pos, new = {}, []
+    for j in use:
+        i = (same or {}).get(j, ours.get(_nkey(cur["names"][j])))        # same: 값으로 짝지은 줄(페이오니아 '중국' = '중화권')
+        if i is None or i in pos.values():
+            new.append(j)
+        else:
+            pos[j] = i
+    if not run or (new and len(run) < 3):
+        return 0
+    for j in new:
+        n = cur["names"][j]
+        g["names"].append(n if n not in g["names"] else n + "(옛 구분)")
+        pos[j] = len(g["names"]) - 1
+        for r in g["pts"]:
+            r.append(None)
+    head = []
+    for r in reversed(run):
+        row = [r[0]] + [None] * len(g["names"])
+        for j in use:
+            row[pos[j] + 1] = r[j + 1]
+        head.append(row)
+    if new:
+        g["marks"] = [[g["pts"][0][0], what + " 기준 바뀜"]] + (g.get("marks") or [])
+    g["pts"] = head + g["pts"]
+    return len(head)
+
+
+def us_notes_fill(seg, geo_out, hand_ax, on_screen):
+    """**SEC 재무제표 주석 자료에서 뽑은 지역·사업부 매출로 미국 빈칸을 메운다**(12/24 — 회원님 "매출별, 지역별 브렉다운 꼼꼼히").
+    10-Q·10-K 주석에는 있는데 수집기가 못 고른 축이다 — 두 축이 겹쳐 적힌 것(넷플릭스 지역=지역×스트리밍), 소계가 섞인 것, 나라 몇 곳만 적힌 것.
+    data/us_notes.json 의 stocks 는 원문 대조를 거친 것(한글 이름), mode A = 화면에 없던 축, B = 합이 매출과 안 맞던 그림을 바꾸는 것.
+    cells 는 지금 그림의 빈 분기 — 값으로 줄을 짝지은 것. 손값 파일(seg_hand)에 그 축이 있으면 손대지 않는다."""
+    raw = _read_stocks("us_notes.json")
+    n = Counter()
+    late, have = [], []
+    for k, axes in (raw.get("stocks") or {}).items():
+        if k not in on_screen:
+            continue
+        revs = {p[0]: p[1] for p in (FIN_PK.get(k) or {}).get("points") or [] if p[1]}
+        for ax, G in (("geo", geo_out), ("seg", seg)):
+            h = axes.get(ax)
+            if not h or len(h.get("names") or []) < 2 or ax in hand_ax.get(k, ()):
+                continue
+            rows = {}
+            for r, (lab, _rv) in zip(h["pts"], seg_align(h["pts"], FIN.get(k))):
+                if re.match(r"\d[QH]\d\d$", lab or "") and lab not in FIN_DROP.get(k, ()) and any(x for x in r[1:]):
+                    rows[lab] = [lab] + [int(x) if x else None for x in r[1:]]
+            if len(rows) < 3:
+                continue
+            cur = G.get(k)
+            if _weak_pic(cur, k):                      # 뒤에서 어차피 빠질 그림(멈춤·한 줄)은 없는 것으로 본다
+                cur = None
+            g = {"names": list(h["names"]), "pts": [rows[l] for l in sorted(rows, key=_lab_key)]}
+            if cur and ax == "seg" and _is_region(cur) and not _is_region(g):
+                if _weak_pic(geo_out.get(k), k) and "geo" not in hand_ax.get(k, ()):     # 사업부 자리에 서 있던 지역 그림은 제자리로 보낸다
+                    geo_out[k] = {"names": cur["names"], "pts": cur["pts"], "ax": "지역"}
+                    n["geo", "사업부 자리에서 옮김"] += 1
+                cur = None
+            live = _live(cur)
+            if h.get("mode") != "B" and len(live) >= .6 * len(rows):
+                n[ax, "이미 있음"] += 1
+                have.append(k + "/" + ax)
+                continue
+            n[ax, "이은 분기"] += _note_tail(g, cur, h, revs)
+            if _weak_pic(g, k):                        # 두 해 넘게 멈춘 자료 — 세워도 뒤 규칙이 뺀다. 그 사이 멀쩡한 사업부 그림만 건드린다(WW · 도널리)
+                n[ax, "멈춘 자료라 안 씀"] += 1
+                continue
+            if h.get("mode") == "B" and cur:
+                n[ax, "앞에 둔 옛 기준 분기"] += _note_head(g, cur, revs, "지역" if ax == "geo" else "사업부")
+            if live:
+                a, b = _lab_key(g["pts"][-1][0]), _lab_key(live[-1][0])
+                if (b[0] - a[0]) * 4 + b[1] - a[1] > 2:           # 지금 그림이 더 새것 — 바꾸면 최근 분기가 사라진다
+                    late.append(k + "/" + ax)
+                    continue
+            if ax == "geo":
+                g["ax"] = "지역"
+            elif h.get("ax"):
+                g["ax"] = h["ax"]
+            if h.get("marks"):
+                g["marks"] = h["marks"] + g.get("marks", [])
+            G[k] = g
+            US_NOTE_AX.setdefault(k, set()).add(ax)
+            n[ax, "바꿈" if live else "새로"] += 1
+            n[ax, "칸"] += len(g["pts"])
+    for k, axes in (raw.get("cells") or {}).items():
+        for ax, G in (("geo", geo_out), ("seg", seg)):
+            g = G.get(k)
+            if not g or not axes.get(ax) or ax in hand_ax.get(k, ()) or ax in US_NOTE_AX.get(k, ()):
+                continue
+            idx = {nm: j for j, nm in enumerate(g["names"])}
+            got = 0
+            for lab, cells in axes[ax].items():
+                hit = {idx[nm]: v for nm, v in cells.items() if nm in idx and v}
+                if len(hit) < 2 or sum(hit.values()) < .95 * sum(v for v in cells.values() if v) or lab in FIN_DROP.get(k, ()):
+                    continue
+                row = next((r for r in g["pts"] if r[0] == lab), None)
+                if row is None:
+                    row = [lab] + [None] * len(g["names"])
+                    g["pts"].append(row)
+                elif any(x is not None for x in row[1:]):
+                    # 이미 값이 있으면 손대지 않는다. 단 그 값이 **다른 분기 값을 통째로 복사한 것**이면(알파프로테크 4Q22 = 2Q22) 바른 값으로 바꾼다
+                    v0 = [x for x in row[1:] if x]
+                    if len(v0) < 2 or not any(r is not row and r[1:] == row[1:] for r in g["pts"]) and \
+                            not any(l2 != lab and sorted(v0) == sorted(v for v in c2.values() if v) for l2, c2 in axes[ax].items()):
+                        continue
+                    for j in range(1, len(row)):
+                        row[j] = None
+                for j, v in hit.items():
+                    row[j + 1] = int(v)
+                got += 1
+            if got:
+                g["pts"].sort(key=lambda r: _lab_key(r[0]))
+                n[ax, "빈 분기 이음"] += got
+    if n:
+        print("  미국 주석 자료(us_notes.json): " + " · ".join(f"{'지역' if a == 'geo' else '사업부'} {b} {c:,}" for (a, b), c in sorted(n.items()))
+              + (f" · 지금 그림이 더 새것이라 안 바꾼 곳 {len(late)} {late[:10]}" if late else "") + (f" · 이미 있는 곳 {have[:12]}" if have else ""))
+
+
+def _dual_pics(a, b, pics):
+    """같은 회사 두 종목(통화·매출이 같음)의 그림을 서로 메운다 — 짧은 쪽의 분기를 다 담은 더 긴 그림만. 손값 실적(fin)으로 두 쪽 실적 길이가
+    같아지면 아래 규칙이 그림을 안 나눠 줘, 홍콩 니오가 33분기에서 24분기로 줄었다(12/24)."""
+    A, B = FIN_PK.get(a), FIN_PK.get(b)
+    if (A.get("cur") or "") != (B.get("cur") or ""):
+        return 0
+    bv = {p[0]: p[1] for p in B["points"] if p[1]}
+    pr = [(p[1], bv[p[0]]) for p in A["points"] if p[1] and bv.get(p[0])]
+    if len(pr) < 4 or sum(1 for x, y in pr if abs(x / y - 1) <= .02) < .8 * len(pr):
+        return 0
+    n = 0
+    for G in pics:
+        for x, y in ((a, b), (b, a)):
+            gl, gs = G.get(x), G.get(y)
+            if gl and (not gs or len(gl["pts"]) > len(gs["pts"]) and {r[0] for r in _live(gs)} <= {r[0] for r in _live(gl)}):
+                G[y] = gl
+                n += 1
+    return n
+
+
+def dual_fill(seg, geo, seg_now, ord_=None):
     """홍콩·미국에 같이 상장한 같은 회사(markets.HK_US_DUAL) — 이력이 긴 쪽으로 짧은 쪽을 메운다(회원님 12/18 비원 메디슨 6160).
     홍콩 쪽은 stockanalysis(위안으로 바꾼 값)라 4Q21 부터였고, 미국 ONC 는 SEC 원문(10-Q·달러) 1Q17 부터였다 — 같은 회사가 홍콩 탭에서만 짧았다.
       · 같은 통화: 겹치는 분기 매출이 2% 안에서 80% 이상 맞으면 짧은 쪽에 **없는 분기만** 더한다.
@@ -7102,6 +8095,7 @@ def dual_fill(seg, geo, seg_now):
         long_, short_ = (b, a) if first(B) < first(A) else (a, b)
         L, S = FIN_PK[long_], FIN_PK[short_]
         if first(L) >= first(S):
+            n_seg += _dual_pics(a, b, [seg, geo] + ([ord_] if ord_ is not None else []))
             continue
         lv = {p[0]: p[1] for p in L["points"] if p[1]}
         pairs = [(p[1], lv[p[0]]) for p in S["points"] if p[1] and lv.get(p[0])]
@@ -7153,6 +8147,7 @@ def dual_fill(seg, geo, seg_now):
                 del G[short_]                       # 통화가 바뀐 실적에 옛 통화 그림을 남기지 않는다
         if not same and short_ in seg_now:
             del seg_now[short_]
+        n_seg += _dual_pics(a, b, [seg, geo] + ([ord_] if ord_ is not None else []))
     print(f"  홍콩·미국 동시 상장 같은 회사: 실적 {n_fin}곳 · 사업부·지역 그림 {n_seg}개 메움 — {' '.join(done)}")
 
 
@@ -7612,8 +8607,9 @@ def build():
     SEG_HAND_KEYS = set()
     SEG_HAND_AX = {}     # 열쇠 -> 손값 파일에 든 축({"seg", "geo"}) — 같은 그림 두 벌일 때 손으로 옮긴 쪽을 남긴다
     for k_, v_ in eu_seg_hand("seg_hand", "").items():
-        SEG_HAND_KEYS.add(k_)
         SEG_HAND_AX[k_] = {a_ for a_ in ("seg", "geo") if v_.get(a_)}
+        if v_.get("seg"):              # 지역·수주·실적만 든 손값 파일(12/24)은 '손값 사업부' 가 아니다
+            SEG_HAND_KEYS.add(k_)
         for ax_ in ("seg", "geo"):
             h_ = v_.get(ax_)
             if not h_:
@@ -7631,15 +8627,26 @@ def build():
                     if any(x_ is not None for x_ in row_[1:]):
                         h_["pts"].append(row_)
         KR_SEG[k_] = v_
+    REGION_WAS = {}      # 손값 사업부가 들어오며 자리를 내준 지역 그림(수집기가 지역을 사업부 자리에 넣어 둔 회사) — 지역 그림이 없으면 거기로 보낸다
     for k_, v_ in KR_SEG.items():
         if k_ in on_screen and (v_.get("seg") or {}).get("pts"):
+            if k_ in SEG_HAND_KEYS and _is_region(seg.get(k_)) and not _is_region(v_["seg"]):
+                rv_ = {p_[0]: p_[1] for p_ in (FIN_PK.get(k_) or {}).get("points") or [] if p_[1]}
+                fit_ = [r_ for r_ in _live(seg[k_]) if rv_.get(r_[0]) and .97 <= sum(x_ for x_ in r_[1:] if x_) / rv_[r_[0]] <= 1.03]
+                if len(fit_) >= 4:
+                    REGION_WAS[k_] = {"names": seg[k_]["names"], "pts": fit_, "ax": "지역"}
+            side_ = _half_side(seg.get(k_), v_["seg"], k_) if k_ in SEG_HAND_KEYS and not v_["seg"].get("h") else None
             seg[k_] = {"names": v_["seg"]["names"], "pts": v_["seg"]["pts"]}
+            if side_:
+                seg[k_]["h"] = side_
             if v_["seg"].get("one"):
                 seg[k_]["one"] = 1
             if v_["seg"].get("marks"):
                 seg[k_]["marks"] = v_["seg"]["marks"]
             if v_["seg"].get("yoyo"):
                 seg[k_]["yoyo"] = v_["seg"]["yoyo"]
+            if v_["seg"].get("ci"):
+                seg[k_]["ci"] = v_["seg"]["ci"]
             if v_["seg"].get("h"):                   # 반기 긴 그림(분기 그림보다 옛 해 — 우시앱텍 1H18~, 12/17)
                 seg[k_]["h"] = v_["seg"]["h"]
     # 수집기가 틀리게 잡은 칸을 IR 원문 숫자로 갈아끼운다(data/seg_hand_cells.json — 리크루트 4Q24, 12/9)
@@ -7677,13 +8684,13 @@ def build():
                 geo_out[s_] = got
     for s_, rec in ORD.items():
         if s_ in on_screen:
-            got = pack_ord(rec, FIN.get(s_))
+            got = pack_ord(rec, FIN.get(s_), (FIN_PK.get(s_) or {}).get("freq") if s_ in ORD_READ else None)
             if got:
                 ord_out[s_] = got
     for k_, v_ in KR_SEG.items():
         if k_ in on_screen and (v_.get("geo") or {}).get("pts"):
             pts_ = [list(r_) for r_ in v_["geo"]["pts"]]
-            auto_ = geo_out.get(k_) if k_ in SEG_HAND_KEYS else None
+            auto_ = geo_out.get(k_) if k_ in SEG_HAND_AX else None
             if auto_:   # 손 지역값 뒤 분기는 수집기 지역값을 같은 이름 칸에 이어 붙인다(3D매트릭스 12/10)
                 last_ = _lab_key(pts_[-1][0])
                 for r_ in auto_.get("pts") or []:
@@ -7694,10 +8701,23 @@ def build():
                                 row_[v_["geo"]["names"].index(nm_) + 1] = r_[j_ + 1]
                         if any(x_ is not None for x_ in row_[1:]):
                             pts_.append(row_)
+            side_ = _half_side(auto_, v_["geo"], k_ + "/geo") if auto_ and not v_.get("geo2") else None
+            if side_:
+                v_["geo2"] = dict(side_, ax="반기 지역", marks=[m_ for m_ in side_["marks"] if m_[1]])
             geo_out[k_] = {"names": v_["geo"]["names"], "pts": pts_, "ax": "지역"}
             for f_ in ("ci", "marks"):   # 색 번호 · 공시 기준 바뀐 자리 점선(실리콘투 12/14)
                 if v_["geo"].get(f_):
                     geo_out[k_][f_] = v_["geo"][f_]
+    if HALF_KEPT:
+        print(f"  손값 분기 그림 아래에 남긴 반기 그림(더 자세한 나눔): {len(HALF_KEPT)}곳 {HALF_KEPT[:12]}")
+    moved_ = [k_ for k_, g_ in REGION_WAS.items() if k_ not in geo_out and not _weak_pic(g_, k_)]
+    geo_out.update({k_: REGION_WAS[k_] for k_ in moved_})
+    if moved_:
+        print(f"  손값 사업부가 들어와 지역 자리로 옮긴 지역 그림: {len(moved_)}곳 {moved_[:12]}")
+    try:
+        us_notes_fill(seg, geo_out, SEG_HAND_AX, on_screen)
+    except Exception as e:                        # noqa: BLE001
+        print(f"  ! 미국 주석 자료 붙이기 실패: {e!r}")
     # 한국 수주 — DART 정기보고서 「수주상황」 표의 수주잔고(data/kr_raw/seg 의 ord · 삼성바이오로직스 등, 12/17). 시점값이라 매출과 대 보지 않는다.
     for k_, v_ in KR_SEG.items():
         o_ = v_.get("ord") or {}
@@ -7754,7 +8774,7 @@ def build():
             continue
         labs = sorted(r.get("pts") or {}, key=lab_key)
         cur = seg.get(k)
-        if k in SEG_HAND_KEYS and cur:
+        if (k in SEG_HAND_KEYS or "seg" in US_NOTE_AX.get(k, ())) and cur:
             # 손값 회사는 통째로 바꾸지 않고, 손값 뒤 새 분기만 같은 이름 칸에 잇는다(애니컬러 12/14).
             for l in labs:
                 if lab_key(l) <= lab_key(cur["pts"][-1][0]):
@@ -7781,14 +8801,23 @@ def build():
         print(f"  사업부별 매출: 보도자료 AI 판독으로 이번 분기를 이은 종목 {ai_n:,} · 지금 기준 시계열로 바꾼 종목 {ser_n:,}")
     # 사업부 칸에 지역 숫자가 그대로 들어간 것(클라우드플레어 — 사업부 그림이 지역 그림과 똑같이 두 번, 회원님 12/10).
     # 지역 표에 같은 이름·같은 값(2% 안)으로 있는 사업부 칸은 뺀다. 남은 칸이 둘 미만이거나 남은 것도 다 지역 이름이면 사업부 그림을 통째로 뺀다.
-    GEO_WORD = re.compile(r"미국|북미|남미|중남미|중미|아메리카|미주|유럽|아시아|일본|중국|중화권|한국|대한민국|캐나다|해외|국내|기타|EMEA|중동|아프리카|태평양|"
-                          r"인터내셔널|글로벌|지역|PRC|영국|독일|호주|국가|콜롬비아|멕시코|브라질|인도|대만|홍콩")
     seg_geo_dup = [0, 0]
     SEG_AS_GEO = {}      # 지역 그림과 같아서 뺀 사업부 그림 — 빈칸 목록(seg_holes·audit_gaps)에선 '있음'으로 본다. 안 그러면 수집기·AI 가 그 회사를 매번 다시 두드린다.
     for k_, g_ in geo_out.items():
         sg_ = seg.get(k_)
-        if not sg_ or k_ in SEG_HAND_KEYS:
+        if not sg_ or k_ in SEG_HAND_KEYS or "seg" in US_NOTE_AX.get(k_, ()):
             continue
+        # 이번에 새로 들어온 지역 그림(주석 자료·손값, 12/24)은 이름만 보고 사업부 줄을 떼지 않는다 — 멀쩡한 그림이 깨진다.
+        if "geo" in US_NOTE_AX.get(k_, ()) or "geo" in SEG_HAND_AX.get(k_, ()):
+            got_ = _split_region(sg_, g_, {p_[0]: p_[1] for p_ in (FIN_PK.get(k_) or {}).get("points") or [] if p_[1]})
+            if got_ is None:
+                SEG_AS_GEO[k_] = seg.pop(k_)
+                seg_geo_dup[0] += 1
+                continue
+            if got_:
+                seg_geo_dup[1] += 1
+            if got_ is not False:
+                continue
         gi_ = {n_: j_ for j_, n_ in enumerate(g_["names"])}
         gm_ = {r_[0]: r_ for r_ in g_["pts"]}
         drop_ = []
@@ -7847,6 +8876,9 @@ def build():
             for nm_, val_ in cells_.items():
                 if nm_ in g_["names"]:
                     row_[g_["names"].index(nm_) + 1] = val_
+    swp_ = [(k_, *x_) for ax_, G_ in (("seg", seg), ("geo", geo_out)) for k_, g_ in G_.items()
+            if k_ not in SEG_HAND_AX and ax_ not in US_NOTE_AX.get(k_, ()) for x_ in _seg_unswap(g_)]
+    print(f"  두 사업부 이름표가 통째로 맞바뀐 칸을 바로잡음: {len(swp_):,}칸" + (" — " + " · ".join(" ".join(x_) for x_ in swp_[:12]) if swp_ else ""))
     fixd_ = [0, 0]
     for G_ in (seg, geo_out):
         for k_, g_ in G_.items():
@@ -7896,7 +8928,7 @@ def build():
         got_ = sum(abs(p_[j_ + 1]) for p_ in rows_ for j_, n_ in enumerate(r_["names"]) if n_ in names_ and p_[j_ + 1] is not None)
         return got_ / tot_ if tot_ else 0.0
 
-    same_ = {"seg": [], "geo": []}
+    same_, kept_two_ = {"seg": [], "geo": []}, []
     for k_ in list(seg):
         g_ = geo_out.get(k_)
         if not g_ or not g_.get("pts") or not seg[k_].get("pts"):
@@ -7923,18 +8955,25 @@ def build():
         hand_ = SEG_HAND_AX.get(k_, set())
         if hand_ == {"geo"}:                 # 지역만 손으로 옮겼다(에어비앤비) — 손값 지역 그림을 남긴다
             seg_is_geo_ = True
-        elif hand_ == {"seg"}:
+        elif hand_ == {"seg"} or US_NOTE_AX.get(k_) == {"seg"}:
             seg_is_geo_ = False
         else:
             seg_is_geo_ = sg_.get("ax") == "지역" or bool(live_ and all(GEO_WORD.search(n_) for n_ in live_))
         if seg_is_geo_:
+            GEO_MOVED[0] += _rows_to_geo(sg_, g_)
+            if ("geo" in US_NOTE_AX.get(k_, ()) or "geo" in hand_) and _left_behind(sg_, g_) >= 8:
+                kept_two_.append(k_)         # 요즘 분기만 같고 옛 분기는 다른 나눔이다(게르다우 — 특수강 사업부) — 둘 다 둔다
+                continue
             SEG_AS_GEO[k_] = seg.pop(k_)
             same_["seg"].append(k_)
         else:
+            if "geo" in US_NOTE_AX.get(k_, ()) or "geo" in hand_:       # 새로 채운 지역 그림에만 있던 분기는 사업부 그림에 옮겨 두고 뺀다
+                GEO_MOVED[0] += _rows_to_geo(g_, sg_)
             del geo_out[k_]
             same_["geo"].append(k_)
     print(f"  사업부·지역 그림이 값까지 똑같아 하나 뺌: 사업부 쪽 {len(same_['seg'])}곳 {same_['seg'][:12]} · "
-          f"지역 쪽 {len(same_['geo'])}곳 {same_['geo'][:12]}")
+          f"지역 쪽 {len(same_['geo'])}곳 {same_['geo'][:12]} · 지역 그림으로 옮긴 분기 {GEO_MOVED[0]}"
+          + (f" · 옛 분기가 달라 둘 다 둠 {kept_two_[:12]}" if kept_two_ else ""))
     # 한 그림 안에서 **두 줄이 값까지 똑같은 것**도 같은 줄 두 번이다(엔씨노 '구독'·'라이선스 & 서비스' — 이름만 바꾼 것,
     # 보잉 수주 '수주잔고(RPO)'·'수주잔고'). 같이 있는 분기가 셋 이상이고 모두 0.5% 안이면 한 줄로 합친다 —
     # 최근 분기까지 이어진 이름을 남기고, 빈 분기는 다른 줄 값으로 메운다.
@@ -8030,9 +9069,10 @@ def build():
     # 공시 원문에서 옮긴 한국어 코멘트(briefs.py). 코멘트는 (종목, 분기) 열쇠라
     # 다음 분기가 오면 자동으로 내려간다 — 낡은 말이 새 분기에 붙는 것을 막는다.
     try:
-        dual_fill(seg, geo_out, seg_now)
+        dual_fill(seg, geo_out, seg_now, ord_out)
     except Exception as e:                        # noqa: BLE001
         print(f"  ! 홍콩·미국 동시 상장 메우기 실패: {e!r}")
+    kpi_out = ord_kpi_tidy(ord_out, load_kpi(on_screen))
     fcst = {k: v for k, v in load_fcst().items() if k in on_screen}
     briefs = {k: v for k, v in BRIEFS.items() if k in on_screen}
     if fcst:
@@ -8129,9 +9169,11 @@ def build():
         # 자동 수집이 없는 시장(한국) — 푸터가 '회사가 발표하면 그날 채워진다'고 말하지 않게
         "noAuto": [m for m in MARKET_ORDER if MARKETS[m].get("auto") is False],
         "euSa": {c: v["sa"] for c, v in companies_eu.COMPANIES.items()},
+        # 회사 IR 이 따로 낸 자세한 지역(휴젤 톡신·필러 — 공시 지역은 국내·국외뿐, 회원님 12/23) — 지역별 그림 밑에 하나 더 그린다
+        "geo2": {k: v["geo2"] for k, v in KR_SEG.items() if k in on_screen and v.get("geo2")},
         "ord": ord_out,
         # 운영 지표(매장 수·회원 수 등) — 회사 공시에서 손으로 옮긴 것(data/kpi_hand.json · 회원님 12/15 핏이지). 매출이 아니라 따로 그린다.
-        "kpi": {k: v for k, v in _read_stocks("kpi_hand.json").get("stocks", {}).items() if k in on_screen},
+        "kpi": kpi_out,
         # 일본 월매출(月次). [날짜, 시각, 코드, 한글명, 원문명, 대상월, 달정확도,
         #                  제목, 첨부, 시총, 업종] — 여기는 '무엇을 언제 냈나'고
         # 숫자는 monthlyNum 에 따로 있다(못 읽은 종목은 거기 없다).
@@ -8183,14 +9225,23 @@ def build():
     if _kbad:
         raise SystemExit(f"build.py: k(천) 단위가 화면 코드에 있다 — mil 아래 눈금은 쓰지 않는다: {_kbad[:5]}")
 
-    html = TEMPLATE.replace("__ICON__", logo_uri()) \
+    html = TEMPLATE.replace("__ICON__", logo_href()) \
                    .replace("__FLAGCSS__", flag_css()) \
                    .replace("__HEAD__", head) \
                    .replace("__TLNOTE__", tl_note) \
                    .replace("__MKTCSS__", mkt_css) \
-                   .replace("__BUILDVER__", build_ver) \
-                   .replace("__DATA__", json.dumps(payload, ensure_ascii=False,
-                                                   separators=(",", ":")))
+                   .replace("__BUILDVER__", build_ver)
+    # 가벼운 판(12/24, lite_page.py) — 회사별 자료는 data/co/ 조각으로. 되돌려 견줘서 다르면 예전처럼 통짜로 싣는다.
+    full = split_payload(payload)
+    lite, shards = lite_page.split(full) if lite_page.ON else (full, None)
+    if not lite_page.ON:
+        pass
+    elif lite_page.check(full, lite, shards):
+        print(f"  회사별 자료 조각 {lite_page.write(HERE, shards)}/{len(shards)}개 새로 씀")
+    else:
+        print("  ! 가벼운 판이 원본과 달라 통짜로 싣는다 — lite_page.py 를 볼 것")
+        lite = full
+    html = html.replace("__DATA__", lite_page.dumps(lite))
     write_guide_site()
     OUT.write_text(html, encoding="utf-8")
     VERSION.write_text(build_ver + "\n", encoding="utf-8")
@@ -8231,6 +9282,23 @@ TEMPLATE = r"""<!DOCTYPE html>
 /* 「폰 화면에 맞추기」 버튼은 걷어냈다(11/19 회원님: "눌렀더니 PC 화면으로 복구가 안 돼").
    예전에 눌러 둔 기기에 남은 선택을 지워 PC 화면으로 되돌린다. */
 try { localStorage.removeItem('esFit'); } catch (e) {}
+/* 새로고침하면 처음 상태로(회원님 12/22: "계속 새로고침 해도 전에 봤던 게 남아있더라"). 비교하던 회사·기간·로그·달러·누적 막대를
+   브라우저에 남기지 않고, 예전에 남긴 것(localStorage)도 지운다. 단 새 빌드를 받으려고 **페이지가 스스로** 다시 열 때는 보던 것이
+   사라지면 안 되므로 esStash 가 sessionStorage 에 잠깐 맡기고, 다음 화면이 한 번 꺼내 쓰고 지운다. */
+const ES_KEEP = (() => {
+  let k = null;
+  try {
+    ['es.cmp.v1', 'es.cmp.v2', 'es.pxlog', 'es.finrg', 'es.finusd', 'es.segstk'].forEach(x => localStorage.removeItem(x));
+    k = JSON.parse(sessionStorage.getItem('esKeep') || 'null');
+    sessionStorage.removeItem('esKeep');
+    const nav = performance.getEntriesByType('navigation')[0];
+    if (nav && nav.type === 'reload') k = null;              // 사람이 누른 새로고침 — 맡긴 것이 있어도 버린다
+  } catch (e) {}
+  return k || {};
+})();
+function esStash() {
+  try { sessionStorage.setItem('esKeep', JSON.stringify(typeof esState === 'function' ? esState() : ES_KEEP)); } catch (e) {}
+}
 </script>
 <!-- GitHub Pages는 같은 URL에 새 파일을 덮어쓴다. 캐시가 남으면 지난주 일정을
      이번주로 착각하게 되므로 매번 새로 받도록 강제한다. -->
@@ -8239,26 +9307,27 @@ try { localStorage.removeItem('esFit'); } catch (e) {}
 <meta http-equiv="Expires" content="0">
 <script>
 /* GitHub Pages/CDN 이 예전 index.html 을 잡고 있어도, 한 번 최신판을 받은 뒤부터는
-   version.txt 를 no-store 로 확인해 새 빌드가 있으면 query string 을 바꿔 강제 갱신한다. */
+   version.txt 를 no-store 로 확인해 새 빌드가 있으면 query string 을 바꿔 강제 갱신한다.
+   **본문을 받기 전에 먼저 묻는다** — 다 받은 뒤에 물으면 옛 판을 그리고 나서 처음부터 또 받는다(12/24). */
 const ES_BUILD = "__BUILDVER__";
-setTimeout(() => {
+(() => {
   fetch('./version.txt?t=' + Date.now(), {cache:'no-store'})
     .then(r => r.ok ? r.text() : '')
     .then(v => {
       v = (v || '').trim();
       if (!v || v === ES_BUILD) return;
       const u = new URL(location.href);
+      if (u.searchParams.get('_v') === v) return;       // 이미 그 판을 달라고 했는데 아직 안 왔다 — 되풀이하지 않는다
       u.searchParams.set('_v', v);
       u.hash = '';                         // 「#mnMeta」 꼬리를 들고 다시 열면 월매출로 내려간다(11/19)
+      esStash();
       location.replace(u.toString());
     }).catch(() => {});
-}, 800);
+})();
 </script>
 <title>Earning Samurai</title>
 <!-- 대표 아이콘. 그림 파일을 따로 두지 않고 SVG 를 그대로 심는다.
      제목 옆 로고와 **같은 곳(build.py 의 LOGO_SVG)** 에서 온다. -->
-<!-- rel 을 둘로 나누지 않고 한 줄에 적는다. 그림을 그대로 심으므로 link 를
-     따로 두면 같은 84KB 가 한 벌 더 들어간다. -->
 <link rel="icon apple-touch-icon" href="__ICON__">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -8315,16 +9384,6 @@ h2 .n { color:var(--a3); margin-right:10px; }
 /* ── 시장 탭 ───────────────────────────────────────────────── */
 /* --mk 는 시장 강조색. markets.py 가 유일한 출처고 여기로 흘러온다. */
 __MKTCSS__
-.mtabs { display:flex; flex-wrap:wrap; gap:10px; margin:20px 0 4px; }
-.mtab {
-  display:flex; align-items:center; gap:9px; background:var(--panel);
-  border:1px solid var(--line); border-bottom:3px solid transparent;
-  border-radius:10px; padding:10px 18px; cursor:pointer;
-  font-family:inherit; color:var(--fg); font-size:19px; font-weight:700;
-  line-height:1.2;
-}
-.mtab:hover { border-color:#31414f; }
-.mtab .mchk { width:17px; height:17px; accent-color:var(--mk,var(--a2)); cursor:pointer; margin:0; }
 /* 국기. 이모지가 아니라 그림이다 — 윈도우는 국기 이모지를 못 그린다. */
 .fl {
   display:inline-block; width:1.42em; height:1em; vertical-align:-.14em;
@@ -8332,19 +9391,7 @@ __MKTCSS__
   box-shadow:0 0 0 1px rgba(255,255,255,.14) inset;
 }
 __FLAGCSS__
-.mtab .fl { width:1.5em; height:1.06em; }
 .gl { font-size:20px; line-height:1; }
-.mtab .n {
-  color:var(--mute); font-weight:600; font-size:17px;
-  font-variant-numeric:tabular-nums;
-}
-.mtab.m-all { --mk:#93a4b1; }
-.mtab.on { background:#1b2530; border-bottom-color:var(--mk,var(--a2)); }
-.mtab.on .n { color:var(--fg); }
-/* 아직 수집하지 않은 시장. 눌러서 사유를 볼 수 있게 죽이지는 않는다. */
-.mtab.empty { opacity:.55; }
-.mtab.empty .n { color:#6b7b88; font-weight:400; }
-
 .note {
   background:#1a2129; border:1px solid var(--line); border-left:5px solid var(--a3);
   border-radius:8px; padding:14px 20px; margin:14px 0; color:#c9d6e0; font-size:19px;
@@ -8352,7 +9399,7 @@ __FLAGCSS__
 
 
 /* 월매출 비교: 기업 × 공통 24개월. 다른 섹션의 스타일과 독립적이다. */
-.mnboard { --mn-company:270px; --mn-cap:125px; --mn-cover:110px; border:1px solid #455873; border-radius:12px; overflow:auto; max-height:820px; background:#0c1521; scrollbar-color:#708caf #1a273a; }
+.mnboard { --mn-company:250px; --mn-cap:84px; border:1px solid #455873; border-radius:12px; overflow:auto; max-height:820px; background:#0c1521; scrollbar-color:#708caf #1a273a; }
 .mnmatrix { width:100%; min-width:2250px; table-layout:fixed; border-spacing:0; font-size:16px; font-variant-numeric:tabular-nums; }
 .mnmatrix th,.mnmatrix td { padding:0; border-right:1px solid #314156; border-bottom:1px solid #3b4b60; text-align:center; height:82px; font-size:16px; }
 .mnmatrix thead th { position:sticky; top:0; z-index:3; background:#263d58; color:#f1f6ff; font-weight:750; height:78px; font-size:16px; line-height:1.65; border-bottom:3px solid #789bc6; }
@@ -8371,7 +9418,7 @@ __FLAGCSS__
 .mncoverage strong { color:#edf5ff; font-size:17px; }.mncoverage small { display:block; font-size:12px; color:#9eb4cf; margin-top:5px; }
 .mnmatrix thead .mncaphead { background:#21344e; border-right:2px solid #536984; }
 .mnmatrix thead .mncoverhead { background:#1c2e46; border-right:3px solid #8298b4; }
-.mnmatrix .mnlatestcol { position:sticky; right:0; z-index:2; font-weight:900; border-left:3px solid #a8caff; box-shadow:-4px 0 10px #0003; background:#203c60 !important; }
+.mnmatrix .mnlatestcol { position:sticky; right:0; z-index:2; font-weight:900; border-left:3px solid #a8caff; box-shadow:none; }
 .mnmatrix thead .mnlatestcol { z-index:4; background:#426b9f !important; color:#fff; }
 .mnmatrix .mnyear { border-left:2px solid #718aaa; }
 .mnmatrix .mncell { width:100%; height:100%; min-height:82px; padding:0 5px; background:transparent; border:0; color:inherit; font:inherit; font-weight:700; cursor:pointer; white-space:nowrap; }
@@ -8384,27 +9431,6 @@ __FLAGCSS__
 .mnscrollhint { color:#b4c9e5; font-size:14px; margin:0 0 12px; }
 .mnnews { display:flex; align-items:center; gap:6px 12px; flex-wrap:wrap; border:1px solid #33465f; border-left:3px solid #e8b04a; border-radius:8px; background:#101b2a; padding:7px 12px; margin:0 0 14px; font-size:13px; color:#b1c3d9; }
 .mnnews > b { color:#e8b04a; white-space:nowrap; }
-/* 월매출 모멘텀 — YoY 가 세게 지속되거나 가속하는 회사(회원님 11/29). 금융 단말기처럼 차분하게:
-   이모지·색 태그 없이 줄마다 [회사 · 한 줄 근거] [6개월 막대] [최신 YoY]. 첫 판이 "AI 냄새 난다"고 해서 다시 그렸다. */
-.mnhot { margin:0 0 18px; border:1px solid var(--line); border-left:4px solid var(--a3); border-radius:10px; background:var(--panel); overflow:hidden; }
-.mnhot-h { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 14px; padding:10px 16px 9px; border-bottom:1px solid var(--line); }
-.mnhot-h b { font-size:17px; font-weight:800; color:var(--fg); }
-.mnhot-h .c { font-size:14px; color:var(--mute); font-variant-numeric:tabular-nums; }
-.mnhot-h .c em { font-style:normal; color:var(--a3); font-weight:800; }
-.mnhot-h .r { margin-left:auto; font-size:12.5px; color:var(--mute); }
-.mnhot-g { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); margin:0 -1px -1px 0; }
-.mnhot-r { display:grid; grid-template-columns:150px minmax(0, 1fr) 58px; align-items:center; gap:12px; padding:7px 16px;
-  background:none; border:0; border-right:1px solid var(--line); border-bottom:1px solid var(--line);
-  text-align:left; font:inherit; color:var(--fg); cursor:pointer; }
-.mnhot-r:hover { background:rgba(255,176,32,.06); }
-.mnhot-r .nm { min-width:0; line-height:1.25; }
-.mnhot-r .n { display:block; font-size:15.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.mnhot-r .s { display:block; font-size:12px; color:var(--mute); font-variant-numeric:tabular-nums; white-space:nowrap; }
-.mnhot-r .s i { font-style:normal; font-weight:700; color:var(--a3); margin-left:6px; }
-.mnhot-r svg { display:block; width:100%; max-width:220px; height:auto; justify-self:center; }
-.mnhot-r svg text { font-family:inherit; font-variant-numeric:tabular-nums; }
-.mnhot-r .v { text-align:right; font-size:17px; font-weight:800; font-variant-numeric:tabular-nums; color:var(--a1); }
-.mnhot-r .v.dn { color:var(--ok); }
 .mnnews button { background:none; border:0; padding:0; font:inherit; color:#dce7f5; cursor:pointer; white-space:nowrap; }
 .mnnews button:hover { text-decoration:underline; }
 .mnnews .mnnewsd { color:#8ea3bd; margin-right:4px; }
@@ -8427,7 +9453,6 @@ __FLAGCSS__
 .mnaudit button { background:none; border:0; color:#dce9fb; font:inherit; cursor:pointer; }
 
 @media(max-width:700px) {
-  .mnboard { --mn-company:112px; --mn-cap:76px; --mn-cover:62px; }
   .mnmatrix .mncompany { font-size:13px; padding:8px 5px; }
   .mncompany small { flex-wrap:wrap; gap:3px; font-size:10px; }
   .mncompany .mnticker { font-size:11px; padding:2px 4px; }
@@ -8448,61 +9473,7 @@ __FLAGCSS__
    같은 꼴이다 — 묶음 머리에 종목 수와 합계, 카드마다 코드·이름·업종·시총,
    그 아래 최신월 수치와 전년비, 막대 그림, 맨 아래 한 줄짜리 사업 설명.
    한 종목이 한 줄을 다 쓰던 큰 카드도, 이름만 빽빽하던 작은 카드도 아니다. */
-.board .bdl { font-size:15px; opacity:.9; margin:4px 0 14px; line-height:1.8; padding:10px 14px; border-radius:10px; background:rgba(139,148,158,.1); }
-.board .bdcols { display:grid; grid-template-columns:1fr; gap:22px; }
-.board .bdc { border:1px solid var(--line, #30363d); border-radius:12px; padding:14px 16px 10px; background:var(--panel, #161b22); }
-.board .bdh { font-weight:800; font-size:22px; margin:0 0 8px; display:flex; align-items:center; gap:8px; } .board .bdh .fl { transform:scale(1.4); margin-right:4px; } .board .bdh small { font-weight:400; opacity:.65; font-size:14px; }
-.board .bdi { display:flex; flex-wrap:wrap; gap:6px 22px; font-size:15px; margin-bottom:10px; } .board .bdi small { opacity:.6; }
-.board .bds { display:flex; flex-wrap:wrap; gap:6px 36px; font-size:17px; padding:10px 14px; border-radius:10px; background:rgba(139,148,158,.1); margin-bottom:10px; }
-.board .bdr { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
-.board .bdr th { font-size:13px; font-weight:600; opacity:.75; padding:4px 8px; text-align:right; white-space:nowrap; vertical-align:bottom; line-height:1.3; }
-.board .bdr th small { font-weight:400; opacity:.8; font-size:11.5px; }
-.board .bdr td { font-size:16px; padding:7px 8px; text-align:right; border-top:1px solid rgba(139,148,158,.15); white-space:nowrap; }
-.board .bdr .l { text-align:left; } .board .bdr td.nm { font-weight:800; font-size:17px; }
-.board .bdr tr.f td.nm { cursor:pointer; text-decoration:underline dotted rgba(139,148,158,.6); }
-.board .bdr tr:hover td { background:rgba(245,179,1,.06); }
-.board .bdr td.st { font-size:15px; font-weight:800; }
-.board .bdr td.n { font-weight:800; font-size:17px; padding-left:4px; }
-.board .bdr td.lds { white-space:normal; padding-top:5px; padding-bottom:5px; }
-.board .ldg { display:grid; grid-template-columns:repeat(3, 175px); gap:0 14px; }
-.board .ld { cursor:pointer; min-width:0; } .board .ld:hover .ln { color:#f5b301; }
-.board .ld .l1 { display:flex; justify-content:space-between; gap:6px; font-size:14.5px; line-height:1.3; }
-.board .ld .ln { font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.board .ld i { font-style:normal; font-weight:800; flex:none; }
-.board .ld .l2 { display:flex; align-items:center; gap:6px; margin-top:3px; }
-.board .ld .lw { flex:1; height:6px; border-radius:3px; background:rgba(139,148,158,.22); overflow:hidden; }
-.board .ld .lw b { display:block; height:100%; background:#f5b301; opacity:.85; }
-.board .ld em { font-style:normal; font-size:12px; opacity:.75; flex:none; width:56px; text-align:right; }
-.board .bdr svg { width:90px; height:26px; display:block; margin-left:auto; }
-.board .bar { position:relative; width:140px; height:20px; margin-left:auto; }
-.board .bar::before { content:""; position:absolute; left:50%; top:0; bottom:0; border-left:1px solid rgba(139,148,158,.5); }
-.board .bar i { position:absolute; top:3px; height:14px; border-radius:2px; opacity:.6; }
-.board .bar i.up { background:#ff5c5c; } .board .bar i.dn { background:#4c9aff; }
-.board .bdl .lead { color:#ff6b6b; } .board .bdl .fade { color:#f0b23e; } .board .bdl .fall { color:#5ca8ff; } .board .bdl .turn { color:#5fcf93; }
-.board tr.lead .st { color:#ff6b6b; } .board tr.fade .st { color:#f0b23e; } .board tr.fall .st { color:#5ca8ff; } .board tr.turn .st { color:#5fcf93; }
 .board .up { color:#ff5c5c; } .board .dn { color:#4c9aff; }
-.scrsecs { position:relative; }
-.scrsecs summary { cursor:pointer; padding:6px 12px; border:1px solid var(--line, #30363d); border-radius:8px; list-style:none; }
-.scrsecs[open] summary { border-color:#f5b301; color:#f5b301; }
-.scrsecs > div { position:absolute; z-index:20; top:110%; left:0; width:min(560px, 90vw); max-height:340px; overflow:auto;
-  background:var(--bg2, #0d1117); border:1px solid #f5b301; border-radius:10px; padding:10px; display:grid;
-  grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:4px 10px; }
-.scrsecs small { opacity:.55; }
-.scrtools { flex-wrap:wrap; }
-.scrpre { display:flex; flex-wrap:wrap; gap:6px; }
-.scrpre button { background:var(--panel, #161b22); color:inherit; border:1px solid var(--line, #30363d); border-radius:16px;
-  padding:5px 12px; cursor:pointer; font:inherit; font-size:13px; }
-.scrpre button.on { border-color:#f5b301; color:#f5b301; font-weight:700; }
-.scrwrap { max-height:620px; overflow:auto; border:1px solid var(--line, #30363d); border-radius:10px; }
-.scrt { width:100%; border-collapse:collapse; font-size:13px; }
-.scrt th { position:sticky; top:0; background:var(--bg2, #0d1117); text-align:right; padding:7px 8px; font-weight:600; cursor:pointer; white-space:nowrap; }
-.scrt th.l, .scrt td.l { text-align:left; }
-.scrt td { padding:6px 8px; text-align:right; border-top:1px solid var(--line, #21262d); white-space:nowrap; }
-.scrt tr.scrr { cursor:pointer; }
-.scrt tr.scrr:hover td { background:rgba(245,179,1,.07); }
-.scrt tr.scrg td { background:rgba(245,179,1,.10); color:#f5b301; font-weight:800; text-align:left; border-top:2px solid #f5b301; padding:8px; }
-.scrt .up { color:#ff5c5c; } .scrt .dn { color:#4c9aff; }
-.scrt .cd { opacity:.65; font-size:12px; margin-right:6px; }
 .mn { display:flex; flex-direction:column; gap:22px; }
 .mgrp > h3 { font-size:20px; font-weight:800; margin:0 0 10px;
              border-left:4px solid var(--a2); padding-left:10px; }
@@ -8684,30 +9655,8 @@ input[type=search]:focus { outline:2px solid var(--a1); border-color:var(--a1); 
 .cmphd .dim { color:var(--mute); font-size:16px; }
 .cmpx { margin-left:auto; background:none; border:1px solid var(--line); color:var(--mute); border-radius:6px; cursor:pointer; font-size:15px; padding:3px 9px; }
 .cmpx:hover { color:var(--fg); border-color:var(--a1); }
-.cmprow { display:flex; flex-wrap:wrap; gap:6px; align-items:stretch; margin:4px 0; }
-.cmprow .lb { color:var(--mute); font-size:15px; width:84px; flex:none; padding-top:7px; line-height:1.2; }
-.cmprow .lb small { display:block; font-size:12px; }
-.cmpchip { display:flex; flex-direction:column; align-items:flex-start; gap:2px; min-width:120px; text-align:left;
-           background:var(--bg); color:var(--fg); border:1px solid var(--line); border-radius:8px; padding:5px 10px 6px; cursor:pointer; font-size:16px; }
-.cmpchip:hover { border-color:var(--a1); }
-.cmpchip .v { color:var(--mute); font-size:13px; }
-.cmpchip .bar { display:block; width:100%; height:3px; background:var(--line); border-radius:2px; }
-.cmpchip .bar i { display:block; height:3px; background:var(--mute); border-radius:2px; }
-.cmpchip.on { border-color:var(--c); box-shadow:inset 4px 0 0 var(--c); background:#1b2530; font-weight:700; }
-.cmpchip.on .bar i { background:var(--c); }
 .cmppair { display:inline-flex; gap:3px; margin-right:8px; }
 .cmppair .cmpb + .cmpb { font-size:15px; }
-.cmprlab { font-size:17px; margin-left:6px; }
-.cmpruler { position:relative; flex:1 1 100%; max-width:1000px; margin-top:6px; border:1px solid var(--line); border-radius:6px;
-            background:var(--bg); user-select:none; touch-action:none; cursor:cell; font-size:12px; color:var(--mute); }
-.cmpruler .yr, .cmpruler .qs { display:flex; }
-.cmpruler .yr span { text-align:center; border-left:1px solid var(--line); padding:3px 0; color:var(--fg); }
-.cmpruler .qs span { flex:1; text-align:center; padding:3px 0; border-top:1px solid var(--line); }
-.cmpruler .qs span.y0 { border-left:1px solid var(--line); }
-.cmpruler .yr span:first-child, .cmpruler .qs span:first-child { border-left:none; }
-.cmpruler .box { position:absolute; top:-2px; bottom:-2px; border:2px solid var(--a1); background:rgba(240,67,90,.14); border-radius:4px; cursor:grab; }
-.cmpruler .box .e { position:absolute; top:-2px; bottom:-2px; width:10px; cursor:ew-resize; }
-.cmpruler .box .l { left:-6px; } .cmpruler .box .r { right:-6px; }
 .cmpgrid { display:grid; grid-template-columns:1fr; gap:2px; max-width:1000px; }
 .cmpcell .finsvg .fx { fill:#d7dde4; font-weight:600; }
 .cmpcell .finsvg .fx.now { fill:#fff; }
@@ -8719,7 +9668,6 @@ input[type=search]:focus { outline:2px solid var(--a1); border-color:var(--a1); 
 .cmpcell .finhead { margin:4px 0 0; }
           border-radius:6px; cursor:pointer; touch-action:none; user-select:none; }
 .cmpnote { color:var(--mute); font-size:16px; margin:6px 0 0; }
-.cmpadd { margin-left:12px; font-size:16px; padding:6px 12px; vertical-align:middle; }
 .chk {
   display:inline-flex; align-items:center; gap:8px; font-size:19px;
   cursor:pointer; user-select:none; white-space:nowrap;
@@ -9152,6 +10100,9 @@ body:not(.ph) .md .finsvg.endlab { max-width:calc(900px * var(--k)); min-width:0
 .finsvg .vn.gpm { fill:#A9B3BD; }
 .finsvg .fx.gpm { fill:#A9B3BD; }
 .finsvg .fend { font-size:17px; font-weight:800; paint-order:stroke; stroke:#0f1419; stroke-width:3px; }   /* 선 끝 이름표 */
+.finsvg .fend { cursor:pointer; }
+.finlegend .fintg { cursor:pointer; user-select:none; }
+.finlegend .fintg.off { opacity:.35; text-decoration:line-through; }
 .finsvg .fend.rev { fill:#7fb5e6; } .finsvg .fend.gpm { fill:#A9B3BD; } .finsvg .fend.opm { fill:#ED7D31; }
 .finsvg .fl.yoy { stroke:#5B9BD5; }
 .finsvg .dot { stroke:#0f1419; stroke-width:1.2; }
@@ -9245,16 +10196,6 @@ body:not(.ph) .md .finsvg.endlab { max-width:calc(900px * var(--k)); min-width:0
 /* ── 발표 건수 차트 ────────────────────────────────────────── */
 .chartbox { background:var(--panel); border:1px solid var(--line); border-radius:10px;
             padding:14px 12px 8px; margin-top:14px; overflow-x:auto; }
-svg.bars { display:block; height:280px; max-width:none; }
-#dailyChartScroll { scrollbar-width:auto; scrollbar-color:var(--mute) var(--panel); }
-#dailyChartScroll:focus-visible { outline:2px solid var(--a1); outline-offset:3px; }
-svg.bars .date { fill:var(--fg); font-size:13px; font-weight:600; }
-svg.bars text { font-family:inherit; fill:var(--mute); font-size:11px; }
-svg.bars .vl { fill:var(--fg); font-size:11px; font-weight:700; }
-svg.bars rect.b { fill:var(--a2); }
-svg.bars rect.b.wk { fill:var(--a1); }
-svg.bars rect.b:hover { fill:var(--a3); }
-
 /* ── 상세 모달 ─────────────────────────────────────────────── */
 .mdback { position:fixed; inset:0; background:rgba(6,10,14,.82); z-index:50;
           display:flex; align-items:center; justify-content:center; padding:24px; }
@@ -9319,171 +10260,533 @@ body.ph .md .ms { font-size:15px; }
    실제 공시 시각이 있는 줄(시각정확도 1: 미국 8-K 접수 · 일본 TDnet · 홍콩
    HKEXnews)만 싣는다 — 「경」으로 어림한 시각을 '방금'이라 부르면 거짓말이다.
    나라는 칩과 같은 규칙(--mk 왼쪽 띠·국기)으로 가른다. */
-.hero { position:relative; }
-.feed { position:absolute; top:0; right:0; bottom:6px; z-index:2;
-        width:clamp(340px, calc(100% - 1030px), 560px);
-        display:flex; flex-direction:column; overflow:hidden;
-        background:var(--panel); border:1px solid var(--line); border-radius:12px; }
-.fdhead { display:flex; align-items:center; gap:9px; padding:11px 16px;
-          font-size:17px; font-weight:800; background:#1b2530; border-bottom:1px solid var(--line); }
-.fddot { width:9px; height:9px; border-radius:50%; background:var(--a1);
-         box-shadow:0 0 0 0 rgba(240,67,90,.7); animation:fdpulse 1.8s infinite; }
-@keyframes fdpulse { 70% { box-shadow:0 0 0 8px rgba(240,67,90,0); } 100% { box-shadow:0 0 0 0 rgba(240,67,90,0); } }
-.fdmeta { margin-left:auto; color:var(--mute); font-size:13px; font-weight:500; }
-.fdlist { flex:1; overflow-y:auto; scrollbar-width:thin; scrollbar-color:#2f4252 transparent; }
-.fd { display:grid; grid-template-columns:62px minmax(0,1fr) auto; align-items:center; gap:12px;
-      padding:9px 14px 9px 11px; border-left:3px solid var(--mk); border-bottom:1px solid #1f2a33;
-      cursor:pointer; }
-.fd:hover { background:#1b2530; }
-.fd .ft { font-variant-numeric:tabular-nums; line-height:1.2; }
-.fd .ft b { display:block; font-size:16px; color:var(--fg); }
-.fd .ft small { font-size:12px; color:var(--mute); }
-.fd .fn { min-width:0; line-height:1.3; }
-.fd .fn b { display:block; font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.fd .fn small { display:block; font-size:13px; color:var(--mute); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.fd .fn .fc { color:var(--mk); font-weight:700; }
-.fd .fl { font-size:14px; }
-.fd.new { background:rgba(240,67,90,.07); }
-.fd.new .ft b { color:var(--a1); }
-.fdnew { font-size:11px; font-weight:800; color:#fff; background:var(--a1); border-radius:4px;
-         padding:1px 5px; letter-spacing:.3px; }
-.fdnone { color:var(--mute); font-size:15px; padding:18px 16px; }
-/* 시장 탭이 오른쪽 피드 밑으로 들어가 잘렸다(회원님 12/10 — 유럽 탭). 피드 폭만큼 비워 두고 줄바꿈한다. */
-.hero .mtabs { margin-right:calc(clamp(340px, calc(100% - 1030px), 560px) + 14px); }
-@media (max-width:1330px) {
-  .feed { position:static; width:auto; height:300px; margin:14px 0 6px; }
-  .hero .mtabs { margin-right:0; }
-}
-
 .foot { color:var(--mute); font-size:17px; margin-top:56px; line-height:1.7;
         border-top:1px solid var(--line); padding-top:18px; }
 .foot a { color:var(--a2); }
-.samurai-nav { display:flex; flex-wrap:wrap; gap:8px; margin:24px 0; border-bottom:1px solid var(--line); }
-.samurai-nav a { display:block; padding:14px 20px; color:var(--mute); font-size:20px; font-weight:700; text-decoration:none; border-bottom:3px solid transparent; }
+.samurai-nav { display:flex; flex-wrap:wrap; }
+.samurai-nav a { text-decoration:none; }
 .samurai-nav a:hover, .samurai-nav a:focus-visible { color:var(--fg); background:var(--panel); }
-.samurai-nav a[aria-current="page"] { color:#FFCB05; border-bottom-color:#FFCB05; }
+/* ══ 단말기 마감(회원님 12/23) — 까닭은 docs/notes/screen.md 「단말기 마감」 ══
+   각진 표 한 장, 강조는 금색(--a3), 글꼴은 전부 42dot Sans. 차트는 건드리지 않는다. */
+:root { --ln:#2d3a45; --sub:#c3ced7; }
+.btn, select, .mnbar select, input[type=search], .tools, .cmpb, .cmpcard, .cmpchip, .cmpx, .fqlist,
+.weeknav, .day, .chip, .fdnew, .more, .mpick .mp, .cal .fl, .feed .fl, .weeknav .fl { border-radius:0; }
+input[type=search] { background:#0a0e12; border-color:var(--ln); }
+input[type=search]:focus { outline:1px solid var(--a3); border-color:var(--a3); }
+select { appearance:none; -webkit-appearance:none; border-color:var(--ln); padding-right:34px !important; background-color:#0a0e12;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none'%3E%3Cpath d='M1 3h8L5 8z' fill='%23FFB020'/%3E%3C/svg%3E") !important; background-position:right 13px center !important; background-size:9px !important; background-repeat:no-repeat !important; }
+.chk input { appearance:none; -webkit-appearance:none; flex:none; width:16px; height:16px; margin:0;
+  border:1.5px solid #6b7d8b; background:none; }
+.chk input:checked { border-color:var(--a3); background:var(--a3) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3 8.2l3.4 3.4L13 4.6' stroke='%230f1419' stroke-width='2.2'/%3E%3C/svg%3E") center/100% no-repeat; }
+.chk input:focus-visible { outline:2px solid #fff; outline-offset:1px; }
+.btn:hover { border-color:var(--a3); color:var(--a3); }
+.tools { background:none; border-color:var(--ln); }
+.cmpb { background:none; border-color:var(--ln); font-family:inherit; }
+.cmpb:hover, .cmpx:hover, .cmpchip:hover { border-color:var(--a3); }
+.cmpb.on { background:var(--a3); border-color:var(--a3); color:#0f1419; }
+.find .mag { width:18px; height:18px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none'%3E%3Ccircle cx='7.5' cy='7.5' r='5.5' stroke='%23FFB020' stroke-width='1.7'/%3E%3Cpath d='M11.6 11.6L17 17' stroke='%23FFB020' stroke-width='1.7'/%3E%3C/svg%3E") center/100% no-repeat; }
+/* 맨 위(회원님 12/24 시안 「가2」) — 로고 + 큰 검색칸 한 줄은 내려도 따라온다("회사 검색을 엄청 자주 쓰고 저게 생명"). 메뉴는 그 아랫줄. */
+html { scroll-padding-top:112px; }
+body { padding-top:0; }
+.topbar { position:sticky; top:0; z-index:44; margin:0 -28px; padding:0 28px; background:var(--bg); border-bottom:1px solid var(--ln); }
+body.ph .topbar { position:relative; }
+.topbar .in { max-width:1680px; margin:0 auto; height:92px; display:flex; align-items:center; gap:44px; }
+.topbar h1 { font-size:27px; letter-spacing:-.02em; margin:0; gap:7px; flex-wrap:nowrap; white-space:nowrap; }
+.topbar h1 .mark { margin-right:5px; }
+.topbar h1 .byline { font-size:16px; font-weight:500; }
+.topbar .find { flex:1; max-width:none; margin:0; }
+.topbar .find input[type=search] { width:100%; height:60px; box-sizing:border-box; padding:0 22px 0 62px; font-size:22px; font-weight:600;
+  color:#fff; border:2px solid var(--a3); }
+.topbar .find input::placeholder { color:var(--mute); font-weight:500; }
+.topbar .find .mag { left:22px; width:25px; height:25px; }
+.topbar .fqi { font-size:20px; padding:13px 22px; }
+.samurai-nav { gap:0; margin:0 -28px 32px; padding:0 max(28px, calc((100% - 1680px) / 2)); border-bottom:1px solid var(--ln); }
+.samurai-nav a { display:flex; align-items:center; height:56px; box-sizing:border-box; padding:0 20px; font-size:18px; font-weight:600; color:var(--sub);
+  border:0; white-space:nowrap; }
+.samurai-nav a:first-child { margin-left:-20px; }
+.samurai-nav a[aria-current="page"] { color:var(--a3); font-weight:800; border:0; box-shadow:inset 0 -4px 0 var(--a3); }
+.lab { font-size:18px; font-weight:700; color:var(--a3); margin:0 0 6px; }
+/* 방금 발표 — 가로 다섯 칸. 오른쪽 글을 누르면 72시간치가 다 펼쳐진다. */
+.feed { margin:0 0 40px; }
+.fdhead { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:11px; font-size:18px; font-weight:700; color:var(--a3); }
+.fdmeta { background:none; border:0; padding:4px 0; font:inherit; font-size:16px; font-weight:500; color:var(--mute); cursor:pointer; }
+.fdmeta:hover { color:var(--a3); }
+.fdmeta.can::after { content:''; display:inline-block; width:7px; height:7px; margin:0 3px 3px 10px; border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(45deg); }
+.feed.all .fdmeta.can::after { margin-bottom:-1px; transform:rotate(225deg); }
+.fdlist { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; }
+.feed:not(.all) .fd:nth-child(n+6) { display:none; }
+.feed.all .fdlist { max-height:460px; overflow-y:auto; scrollbar-width:thin; scrollbar-color:#2f4252 transparent; }
+.fd { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:7px 10px; align-items:center; padding:15px 18px 14px; background:#18212a; cursor:pointer; }
+.fd:hover { background:#1c2731; }
+.fd > * { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:15.5px; color:var(--sub); }
+.fd .fn { font-size:19px; font-weight:700; color:#fff; }
+.fd .fn .fl { margin-right:7px; }
+.fd .ft { font-size:19px; font-weight:700; text-align:right; color:var(--ok); font-variant-numeric:tabular-nums; }
+.fd .fa { text-align:right; }
+.fd .fc { color:var(--mk); font-weight:700; }
+.fd.new .ft { color:var(--a1); }
+.fdnew { font-size:12px; font-weight:800; color:#fff; background:var(--a1); padding:1px 6px; margin-right:6px; }
+.fdnone { grid-column:1 / -1; color:var(--mute); font-size:15px; padding:8px 0; }
+/* 주 이동 줄 — 왼쪽에 큰 날짜(누르면 주 고르기), 오른쪽에 나라·시총. 표와 떨어져 있다. */
+.weeknav { gap:10px; padding:0; margin:14px 0 16px; border:0; background:none; }
+.weeknav .wtitle { position:relative; display:flex; align-items:center; gap:14px; height:48px; margin-right:10px; white-space:nowrap; }
+.weeknav .wlabel { font-size:34px; font-weight:800; letter-spacing:-.02em; color:#fff; line-height:1; }
+.weeknav .wlabel::after { content:''; display:inline-block; vertical-align:5px; margin-left:12px;
+  border:7px solid transparent; border-top:9px solid var(--a3); border-bottom:0; }
+.weeknav .wtitle:hover .wlabel { color:var(--a3); }
+.weeknav .wtitle:focus-within { outline:2px solid var(--a3); outline-offset:3px; }
+.weeknav .wsum { font-size:19px; font-weight:600; color:var(--a3); }
+/* 고르는 칸은 투명하게 날짜 위에 덮는다 — 날짜를 두 번 쓰지 않으려고. */
+#wPick { position:absolute; inset:0; width:100%; height:100%; max-width:none; opacity:0; cursor:pointer; font-size:17px; }
+.weeknav .wmove { display:flex; }
+.weeknav .btn { display:flex; align-items:center; justify-content:center; height:48px; padding:0 18px; margin:0;
+  background:none; border:1px solid #3a4a57; font-size:18px; font-weight:700; white-space:nowrap; }
+.weeknav .btn + .btn { border-left:0; }
+.weeknav .btn.ar { width:50px; padding:0; }
+.weeknav .btn.ar::before { content:''; width:11px; height:11px; border:solid currentColor; border-width:0 0 2.5px 2.5px;
+  transform:translateX(3px) rotate(45deg); }
+.weeknav #wNext::before { transform:translateX(-3px) rotate(225deg); }
+.weeknav .btn:hover:not(:disabled) { background:var(--a3); color:#0f1419; }
+.weeknav .mpick { gap:0; flex-wrap:nowrap; border:1px solid #3a4a57; }
+.weeknav .mpick:empty { display:none; }
+.mpick .mp { height:46px; padding:0 13px; background:none; border:0; border-right:1px solid var(--ln);
+  font-size:18px; font-weight:700; color:#8296a5; white-space:nowrap; }
+.mpick .mp:last-child { border-right:0; }
+.mpick .mp .fl { font-size:19px; margin-right:3px; }
+.mpick .mp:not(.on) .fl { opacity:.35; }
+.mpick .mp.on { background:#22303c; border-color:var(--ln); color:#fff; }
+.weeknav select { font-size:17px; font-weight:600; letter-spacing:-.02em; }
+.weeknav #fCap { height:48px; background-color:transparent; border:1px solid #3a4a57; padding:0 34px 0 16px; }
+.weeknav select option { background:#0f1419; }
+/* 주간 표 */
+.cal { gap:0; align-items:stretch; border:1px solid var(--ln); }
+.day, .day.today { background:none; border:0; border-right:1px solid var(--ln); box-shadow:none; }
+.day:last-child { border-right:0; }
+.day.today { background:#141b22; }
+.dh { height:46px; padding:0 12px; gap:9px; align-items:center; background:#18212a; border-color:var(--ln); }
+.dh .dnum { order:-1; font-size:25px; font-weight:600; }
+.dh .dow { font-size:17px; color:var(--sub); }
+.dh .dcnt { font-size:16px; color:var(--sub); }
+.dh .dcnt b { font-size:19px; font-weight:600; }
+.dh .todaytag { background:none; padding:0; margin:0; font-size:16px; }
+.day.today .dh { background:var(--a3); border-color:var(--a3); }
+.day.today .dh .dnum, .day.today .dh .dow, .day.today .dh .dcnt, .day.today .dh .dcnt b, .day.today .dh .todaytag { color:#0f1419; }
+.dbody { padding:0; }
+/* 종목 한 줄 = 국기 · 코드 · 이름 · 시각 · 시총. 시장 하나만 보면 국기가 빠지므로 grid 가 아니라 flex. */
+.chip, .chip.done { gap:5px; height:42px; margin:0; padding:0 9px; background:none; border:0; border-bottom:1px solid #212c35;
+  box-shadow:none; font-size:16px; font-weight:600; letter-spacing:-.02em; }
+.chip:hover { background:#1c2731; }
+.chip .fl { font-size:12px; margin-right:1px; }
+.chip .cd { font-size:14px; font-weight:600; letter-spacing:-.03em; min-width:42px; }
+.chip .we { order:1; border:0; padding:0; font-weight:600; color:var(--a3); }
+.chip .cn { order:0; line-height:1.3; position:relative; top:1px; }
+.chip .tm { order:2; font-size:14px; font-weight:500; letter-spacing:-.03em; font-variant-numeric:tabular-nums; padding:0; border:0; background:none; color:var(--sub); opacity:1; }
+.chip .tm.ok { color:var(--ok); font-weight:600; }
+.chip .cc { order:3; min-width:32px; text-align:right; font-size:14px; font-weight:500; letter-spacing:-.03em; font-variant-numeric:tabular-nums; color:var(--sub); }
+.dsec.gap { margin:0; padding:10px 12px; border:0; color:var(--mute); font-size:15px; font-weight:500; word-break:keep-all; }
+.dsec.gap:not(:last-child) { border-bottom:1px solid #212c35; }
+.more { height:42px; margin:0; padding:0; border:0; color:var(--a3); font-weight:600; }
+.more:hover { background:#1c2731; }
+@media (max-width:1400px) { .day { border-bottom:1px solid var(--ln); } }
+/* 넓은 화면(1600 이상)에서는 날짜와 종목 줄을 한 단계 크게. 좁은 화면은 이름이 잘려서 그대로 둔다. */
+.weeknav .wtitle { height:56px; }
+.weeknav { margin:0 0 18px; align-items:flex-end; }
+.weeknav .wlabel { font-size:44px; letter-spacing:-.035em; }
+.weeknav .wsum { font-size:21px; font-weight:700; }
+.mpick .mp .n { display:none; }
+.dh { height:56px; }
+.dh .dnum { font-size:31px; font-weight:800; }
+.dh .dow, .dh .todaytag { font-size:18px; font-weight:700; }
+.dh .dcnt b { font-size:21px; }
+@media (min-width:1600px) {
+  .weeknav .wtitle { height:62px; margin-right:20px; }
+  .weeknav .wlabel { font-size:54px; }
+  .weeknav .wlabel::after { border-width:10px 9px 0; margin-left:16px; vertical-align:10px; }
+  .weeknav .wsum { font-size:24px; }
+  .mpick .mp .n { display:inline; margin-left:7px; font-weight:500; color:var(--mute); }
+  .dh { height:62px; padding:0 16px; }
+  .dh .dnum { font-size:34px; }
+  .chip, .chip.done { height:50px; padding:0 14px; font-size:17.5px; font-weight:700; }
+  .chip .cd, .chip .tm, .chip .cc { font-size:15.5px; }
+  .chip .fl { font-size:16px; }
+  .dsec.gap { padding-left:16px; font-size:15.5px; }
+}
+/* 상세창 — 둥근 모서리만 각지게, 색·배치는 그대로(회원님 12/23 "지금이 좋은거같아 … 둥근부분들 네모낳게"). 국기(.fl)와 차트 그림은 제외 */
+.md,.md :not(svg):not(svg *):not(.fl),.hdtip { border-radius:0 !important; }
+/* 상세창 바탕을 첫 화면(#0f1419)과 같게 — 12/23 회원님. 안쪽 칸도 한 단계씩 같이 내린다. */
+.md { --panel:#0f1419; border-color:var(--ln); }
+.md .biz, .md .brief { background:#141b22; }
+.md .fctab tbody tr { background:#0f1419 !important; }
+.md .hdtab tbody td { background:#0f1419; }
+.md .fctab tbody th, .md .hdtab tbody th { background:#141c24 !important; }
+.md .fctab thead th, .md .hdtab thead th { background:#182a3c !important; }
+.md .fctab thead th.cur { background:#214766 !important; }
+.md .hdtab tr.hdf > * { background:#1f1e16 !important; }
+button, select, input { font-family:inherit; }   /* 폰 「닫기」·주가 기간 버튼이 Arial 로 떴다 */
+.pxb { font-family:inherit; }
+/* 상세창 「다」(12/24 회원님: "다 로 하되 순서는 지금처럼 시총 PER 주주구성 먼저") — 창 폭 1000 은 그대로 둔다(넓히면 텔레그램으로 보낼 때 글씨가 작아진다).
+   이름·탭·단추를 위에 붙는 한 줄(.mdhd)로 모으고, 발표 시각·업종·시장은 칸 한 줄로. 안쪽 순서는 finBlock 그대로. */
+.mdback { padding:28px 24px; }
+.md { padding:0 32px 26px; max-height:calc(100vh - 56px); scroll-padding-top:96px; }
+.mdhd { position:sticky; top:0; z-index:30; display:flex; align-items:center; gap:14px; min-height:78px; margin:0 -32px 20px; padding:0 32px;
+  background:#141b22; border-bottom:1px solid var(--ln); }
+.md .mdhd .mt { display:flex; align-items:center; gap:14px; margin:0; min-width:0; font-size:32px; font-weight:800; letter-spacing:-.03em; line-height:1.15; color:#fff; }
+.mdhd .mt .fl { flex:none; font-size:28px; }
+.mdhd .mt .cd { font-size:22px; font-weight:700; letter-spacing:0; color:var(--mk); white-space:nowrap; }
+.md .mdhd .ms { flex:1 1 0; min-width:0; margin:0; font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.mdhd .mdtabs { margin:0; border:0; align-self:stretch; flex:none; }
+.mdhd .mdtabs button { margin:0; padding:0 20px; font-size:20px; font-weight:600; color:var(--sub); border:0; }
+.mdhd .mdtabs button.on { color:var(--a3); font-weight:800; box-shadow:inset 0 -4px 0 var(--a3); }
+.mdhd .phx { display:block; flex:none; float:none; position:static; margin:0; height:46px; padding:0 16px; border:1px solid #3a4a57; background:none; color:var(--fg);
+  font-size:16.5px; font-weight:700; white-space:nowrap; cursor:pointer; }
+.mdhd .phx:hover { background:#22303c; }
+.md dl { display:flex; gap:0; margin:0 0 20px; border:1px solid var(--ln); }
+.md dl[hidden] { display:none; }
+.md dl > div { flex:1 1 auto; padding:11px 16px 12px; border-right:1px solid var(--ln); }
+.md dl > div:last-child { border-right:0; }
+.md dt { font-size:15px; margin-bottom:2px; }
+.md dd { font-size:18px; font-weight:700; }
+.md .biz { background:none; border:0; padding:0; margin:0 0 20px; font-size:20px; font-weight:600; }
+#mdFin, #mdCC { margin-top:0; }
+/* 회사 소개(회원님 12/24 시안 「나」, "글씨체는 저거보단 좀 작게.. 너무 부담스럽게 큼") — 노란 띠 상자, 왼쪽 하는 일 · 오른쪽 업종·시장 */
+.md #mdList { display:block; border:0; margin:0 0 20px; }
+.md #mdList[hidden] { display:none; }
+#mdFin > .biz { display:none; }
+.md #mdList .cohd { display:flex; align-items:stretch; padding:0; border:0; background:#18212a; border-left:5px solid var(--a3); }
+.md #mdList .cohd .cob { order:1; flex:1 1 0; min-width:0; padding:13px 18px 14px; border:0; align-self:center; }
+.md #mdList .cohd .cot { order:2; flex:0 0 auto; min-width:160px; max-width:290px; box-sizing:border-box; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:4px; padding:11px 16px 12px; border:0; border-left:1px solid #33414d; }
+.cohd p { margin:0; word-break:keep-all; overflow-wrap:anywhere; text-wrap:balance; }
+.cohd .co1 { color:#fff; font-size:24px; font-weight:700; line-height:1.36; letter-spacing:-.02em; }
+.cohd .co1.s2 { font-size:21px; } .cohd .co1.s3 { font-size:19px; } .cohd .co1.raw { font-size:17px; font-weight:600; letter-spacing:0; line-height:1.45; text-wrap:wrap; }
+.cohd .co2 { color:#fff; font-size:17px; font-weight:500; line-height:1.45; }
+.cohd .co1 + .co2 { margin-top:4px; }
+.cohd .cos, .cohd .com, .cohd .cor { color:#fff; font-size:16px; font-weight:600; line-height:1.3; word-break:keep-all; }
+.cohd .cos { color:var(--a3); font-size:18px; font-weight:700; }
+.cohd .cor { font-size:15px; } .cohd .cor b { margin-left:6px; font-weight:700; } .cohd .cor .dim { display:none; }
+body.ph .md { padding:0 14px 40px; scroll-padding-top:120px; }
+body.ph .mdhd { flex-wrap:wrap; gap:0 10px; margin:0 -14px 14px; padding:10px 14px 0; min-height:0; }
+body.ph .md .mdhd .mt { flex:1 1 calc(100% - 90px); width:0; font-size:22px; gap:9px; min-height:42px; }
+body.ph .mdhd .mt > span:nth-child(2) { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+body.ph .mdhd .mt .fl { font-size:20px; }
+body.ph .mdhd .mt .cd { font-size:16px; }
+body.ph .md .mdhd .ms { display:none; }
+body.ph .md .mdhd .phx { display:block; position:static; float:none; order:1; margin:0; flex:none; height:40px; font-size:15px; padding:0 13px; }
+body.ph .mdhd .mdtabs { order:3; height:46px; }
+body.ph .mdhd .mdtabs button { font-size:18px; padding:0 16px; }
+body.ph .md dl { flex-wrap:wrap; }
+body.ph .md dl > div { padding:9px 11px; }
+/* 폰 컨콜 톤 표 — 칸이 좁아 「자신 있음」이 잘렸다 */
+body.ph .cctone { width:100% !important; table-layout:fixed; }
+body.ph .cctone th, body.ph .cctone td, body.ph .cctone th *, body.ph .cctone td * { font-size:12.5px !important; letter-spacing:-.04em; }
+body.ph .cctone th, body.ph .cctone td { padding-left:3px !important; padding-right:3px !important; }
+body.ph .cctone thead th .now { display:none; }
+body.ph .md #mdList { margin-bottom:14px; }
+body.ph .md #mdList .cohd { flex-direction:column; }
+body.ph .md #mdList .cohd .cob { flex:none; align-self:stretch; padding:10px 12px 11px; }
+body.ph .md #mdList .cohd .cot { flex:none; min-width:0; max-width:none; flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:flex-start; gap:3px 11px; padding:7px 12px 8px; border-left:0; border-top:1px solid #33414d; }
+body.ph .cohd .co1 { font-size:19px; } body.ph .cohd .co1.s2 { font-size:17.5px; } body.ph .cohd .co1.s3 { font-size:16.5px; } body.ph .cohd .co1.raw { font-size:15px; }
+body.ph .cohd .co2 { font-size:15px; }
+body.ph .cohd .cos { font-size:15.5px; } body.ph .cohd .com, body.ph .cohd .cor { font-size:14px; }
+body.ph .md dt { font-size:13px; } body.ph .md dd { font-size:15px; }
+/* 아래쪽 구역까지 같은 각진 표로(회원님 12/23) */
+/* 표·상자 공통 */
+.mnboard,.mnnews,.mncompany .mnticker,.mnnews .mnnewsmore,.mnbar select,.board .bdc,.board .bdl,.board .bds,.board .ld .lw,.board .bar i,.scroll,.qtag,.gbox,.chartbox,.mcard,.mnrows { border-radius:0; }
+/* 3 일본 월매출 */
+.mnbar { border-color:var(--ln); gap:0; }
+.mnbar button { padding:12px 16px; color:var(--mute); }
+.mnbar button[aria-selected="true"] { color:#FFCB05; border-bottom:3px solid #FFCB05; }
+.mnbar select { background-color:#0a0e12; border-color:var(--ln); color:var(--fg); padding:8px 12px; font-size:17px; }
+.mnsummary,.mnfoot { color:var(--sub); }
+.mnscrollhint { display:none; }
+.mnnews { background:none; border:1px solid var(--ln); padding:10px 14px; font-size:14px; color:var(--sub); }
+.mnnews > b { color:var(--a3); }
+.mnnews button { color:var(--fg); }
+.mnnews .mnnewsd { color:var(--mute); }
+.mnnews .mnnewsmore { border:0; color:var(--a3); font-weight:600; }
+
+
+
+
+
+.mnboard { background:none; border-color:var(--ln); scrollbar-color:#3a4a57 transparent; }
+.mnmatrix th,.mnmatrix td { border-right:1px solid #212c35; border-bottom:1px solid #212c35; height:62px; }
+.mnmatrix thead th,.mnmatrix thead th:first-child,.mnmatrix thead .mncaphead,.mnmatrix thead .mncoverhead { background:#18212a; color:var(--sub); font-weight:600; border-right:1px solid var(--ln); border-bottom:1px solid var(--ln); height:64px; line-height:1.5; }
+.mnmatrix .mnsort { min-height:64px; }
+.mnmatrix th:first-child,.mnmatrix .mncapcell,.mnmatrix .mncoverage { background:var(--bg); border-right:1px solid var(--ln); color:var(--fg); }
+.mnmatrix .mncompany { padding:9px 14px; font-size:17px; font-weight:700; }
+.mncompany small { margin-top:3px; gap:8px; color:var(--mute); font-size:13px; }
+.mncompany .mnticker { background:none; border:0; padding:0; color:var(--a1); font-size:14px; font-weight:600; letter-spacing:0; }
+.mncoverage strong { color:var(--fg); font-weight:600; }
+.mncoverage small { color:var(--mute); margin-top:1px; }
+.mnmatrix .mncapcell { font-size:16px; font-weight:600; }
+.mnmatrix .mncell { min-height:62px; }
+.mnmatrix .mnyear { border-left:1px solid #4a5a67; }
+
+.mnmatrix thead .mnlatestcol { background:var(--a3) !important; color:#0f1419; font-weight:700; }
+.mnaudit th,.mnaudit td { border-color:#212c35; color:var(--sub); }
+.mnaudit button { color:var(--fg); }
+/* 월매출 「카드 + 표」(12/24 회원님: "가독성 슈퍼개선 · 시각화") — 위 「잘 나가는 회사」 카드, 아래 24개월 표. */
+.mvh { display:flex; align-items:baseline; gap:14px; margin:26px 0 16px; }
+.mvh > b { font-size:38px; font-weight:800; letter-spacing:-.03em; color:#fff; line-height:1.2; }
+.mvh > span { font-size:19px; color:var(--mute); }
+.mvt { display:flex; margin-left:auto; border:1px solid #3a4a57; align-self:center; }
+.mvt button { height:46px; padding:0 18px; border:0; border-right:1px solid var(--ln); background:none; color:#8296a5; font:inherit; font-size:17px; font-weight:700; cursor:pointer; }
+.mvt button:last-child { border-right:0; }
+.mvt button:hover { color:#fff; }
+.mvt button.on { background:#22303c; color:#fff; }
+.mvc { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.mvk { display:block; width:100%; min-width:0; background:#18212a; border:0; padding:18px 20px 12px; text-align:left; font:inherit; color:var(--fg); cursor:pointer; }
+.mvk:hover { background:#1e2933; }
+.mvk .t { display:flex; align-items:flex-start; gap:10px; }
+.mvk .t > span:first-child { min-width:0; }
+.mvk .n { display:block; font-size:22px; font-weight:700; color:#fff; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.mvk .c { display:block; font-size:16px; color:var(--sub); margin-top:5px; white-space:nowrap; }
+.mvk .c em { font-style:normal; font-weight:700; color:var(--a1); }
+.mvk .v { margin-left:auto; font-size:40px; font-weight:800; letter-spacing:-.03em; line-height:1; color:var(--a1); white-space:nowrap; }
+.mvk .v.dn { color:var(--ok); }
+.mvk svg { display:block; width:100%; height:auto; margin-top:14px; }
+.mvk svg text { font-family:inherit; font-variant-numeric:tabular-nums; }
+.mvmore { display:block; width:100%; height:54px; margin-top:14px; border:1px solid #3a4a57; background:none; color:var(--fg); font:inherit; font-size:18px; font-weight:700; cursor:pointer; }
+.mvmore:hover { background:#18212a; }
+#mnTop { margin-bottom:34px; }
+#mnTop .mnnews { margin:0 0 6px; }
+.mnboard { border:0; max-height:900px; }
+.mnmatrix .mnrest td { padding:0; border:0; }
+.mnmatrix { min-width:1180px; border-collapse:separate; border-spacing:0; }
+.mnmatrix th,.mnmatrix td { height:46px; border:0; border-right:1px solid #0f1419; border-bottom:1px solid #0f1419; }
+.mnmatrix thead th,.mnmatrix thead th:first-child,.mnmatrix thead .mncaphead { background:#18212a; border:0; height:36px; line-height:1; }
+.mnmatrix thead .mny th { height:40px; top:0; }
+.mnmatrix thead .mnm th { top:40px; }
+.mnmatrix thead .mny .mnyy { font-size:18px; font-weight:700; color:#fff; border-left:2px solid #0f1419; }
+.mnmatrix .mnsort { min-height:0; height:100%; padding:0; line-height:1; }
+.mnmatrix thead .mnm .mnsort { height:36px; font-size:16px; font-weight:600; color:var(--sub); }
+.mnmatrix thead .mny .mnsort { height:76px; font-size:17px; font-weight:700; }
+.mnmatrix thead th:first-child .mnsort { text-align:left; padding-left:14px; }
+.mnmatrix thead .mncaphead .mnsort { text-align:right; padding-right:14px; font-size:16px; }
+.mnmatrix thead .mnsort:hover { color:#fff; background:none; }
+.mnmatrix thead th[aria-sort="descending"] .mnsort,.mnmatrix thead th[aria-sort="ascending"] .mnsort { color:var(--a3); box-shadow:inset 0 -3px 0 var(--a3); }
+.mnmatrix thead .mnlatestcol .mnsort,.mnmatrix thead .mnlatestcol[aria-sort] .mnsort { color:#0f1419; font-size:19px; font-weight:800; box-shadow:none; }
+.mnmatrix th:first-child,.mnmatrix .mncapcell { background:var(--bg); border-right:0; border-bottom:1px solid #212c35; }
+.mnmatrix .mncompany { display:flex; align-items:center; height:46px; padding:0 8px 0 14px; font-size:18.5px; font-weight:700; line-height:1; }
+.mnmatrix .mncompany i { font-style:normal; flex:0 0 51px; font-size:15px; font-weight:700; color:var(--a1); }
+.mnmatrix .mncompany span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; line-height:1.3; }
+.mnmatrix .mncapcell { font-size:16px; font-weight:500; color:var(--sub); text-align:right; padding-right:14px; }
+.mnmatrix .mncell { min-height:46px; height:46px; padding:0; font-size:17px; font-weight:700; }
+.mnmatrix td.no .mncell { font-size:14px; font-weight:500; }
+.mnmatrix tbody .mnlatestcol { background-color:transparent; border-left:3px solid var(--a3); position:static; }
+.mnmatrix tbody .mnlatestcol .mncell { font-size:23px; font-weight:800; }
+.mnmatrix .mnyear { border-left:3px solid #0f1419; }
+.mnmatrix tbody tr:hover th:first-child,.mnmatrix tbody tr:hover .mncapcell { background:#18212a; }
+#mnSort[hidden] { display:none; }
+.mnmatrix thead .mnm th:first-child { left:auto; z-index:3; padding:0; text-align:center; }
+.mnmatrix thead .mnm th:first-child .mnsort { text-align:center; padding:0; }
+.mnmatrix thead .mny th:first-child { padding:0; }
+.mnmatrix thead .mnlatestcol { border-left:3px solid var(--a3); }
+.mvk .v small { font-size:18px; font-weight:700; letter-spacing:0; color:var(--sub); margin-right:8px; }
+/* 6 테마별 */
+.gmkt { border:0; padding:0; margin:28px 0 0; font-size:20px; }
+.groups { gap:0; margin-top:10px; border-top:1px solid var(--ln); border-left:1px solid var(--ln); }
+.gbox { background:none; border:0; border-right:1px solid var(--ln); border-bottom:1px solid var(--ln); padding:0; }
+.gbox h3 { margin:0; padding:10px 12px; font-size:18px; background:#18212a; border-bottom:1px solid var(--ln); }
+.gbox h3 .gn { font-size:15px; }
+.grow { padding:0 12px; height:40px; font-size:16px; font-weight:600; border-bottom:1px solid #212c35; }
+.grow:hover { background:#1c2731; }
+.grow .gc { color:var(--mk,#8fb8dc); font-size:14px; font-weight:600; letter-spacing:-.03em; flex-basis:46px; }
+.grow .ge { font-size:14px; font-weight:400; }
+.grow .gd { font-size:15px; font-weight:600; font-variant-numeric:tabular-nums; }
+.grow .qtag { border:0; padding:0; font-size:14px; font-weight:500; }
+.qtag.q4 { color:var(--sub); }
+/* 7 · 그 밖의 표 */
+.chartbox { background:none; border-color:var(--ln); }
+.scroll { border-color:var(--ln); }
+/* ── 나머지 화면(12/24 회원님: 현황판 「나」 카드 · 테마별 · 일자별) ── */
+h2 { display:flex; align-items:flex-end; gap:14px; border:0; padding:0; margin:64px 0 18px; font-size:38px; font-weight:800; letter-spacing:-.035em; line-height:1.15; }
+h2 .meta { font-size:18px; letter-spacing:0; line-height:1.5; color:var(--sub); padding-bottom:2px; }
+.sg { display:flex; flex:none; border:1px solid #3a4a57; margin-left:auto; letter-spacing:0; }
+.sg button { display:flex; align-items:center; gap:8px; height:46px; margin:0; padding:0 20px; border:0; border-right:1px solid #3a4a57; background:none; color:var(--sub);
+  font-family:inherit; font-size:17.5px; font-weight:600; line-height:1; white-space:nowrap; cursor:pointer; }
+.sg button:last-child { border-right:0; }
+.sg button:hover { color:#fff; }
+.sg button.on { background:#22303c; color:#fff; font-weight:800; box-shadow:inset 0 -3px 0 var(--a3); }
+/* 시장 현황판 — 업종 하나가 카드 하나, 윗줄 색 = 상태 */
+.bdg { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; font-variant-numeric:tabular-nums; }
+.bdk { background:#18212a; padding:15px 18px 14px; border-top:3px solid var(--c); min-width:0; }
+.bdk .t { display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
+.bdk .t b { font-size:21px; font-weight:700; color:#fff; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.bdk .t i { font-style:normal; font-size:36px; font-weight:800; letter-spacing:-.03em; line-height:1; }
+.bdk .s { display:flex; gap:14px; margin-top:5px; font-size:16px; font-weight:600; color:var(--sub); white-space:nowrap; }
+.bdk .s b { font-weight:700; color:var(--c); }
+.bdk .s i { font-style:normal; }
+.bdk svg { display:block; width:100%; height:44px; margin:8px 0; }
+.bdk .c { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.bdk .c > div { cursor:pointer; font-size:15.5px; font-weight:600; color:#fff; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.bdk .c > div:hover { color:var(--a3); }
+.bdk .c i { display:block; font-style:normal; font-size:17px; font-weight:700; }
+/* 테마별 발표일 */
+.groups { grid-template-columns:repeat(3,minmax(0,1fr)); gap:30px 28px; border:0; margin:0; }
+.gbox { border:0; }
+.gbox h3 { display:flex; align-items:baseline; justify-content:space-between; background:none; padding:0 2px 10px; border-bottom:2px solid #4a5a67; font-size:23px; font-weight:800; }
+.gbox h3 .gn { font-size:16px; font-weight:600; }
+.grow, .grow:last-child { gap:10px; height:47px; padding:0 2px; font-size:19px; font-weight:700; border-bottom:1px solid #212c35; }
+.grow .gc { flex:0 0 76px; font-size:16px; overflow:hidden; text-overflow:ellipsis; }
+.grow .gd { font-size:19px; font-weight:700; }
+.grow .gd small { display:inline-block; width:15px; margin-left:8px; font-size:15.5px; font-weight:600; color:var(--sub); }
+.grow .gd.past { font-weight:600; }
+.gmore { display:flex; gap:20px; }
+.gmore button { height:42px; padding:0 2px; border:0; background:none; color:var(--sub); font-family:inherit; font-size:16px; font-weight:600; line-height:1; cursor:pointer; }
+.gmore button:hover { color:var(--a3); }
+/* 일자별 발표 건수 — 11주씩, 옆으로 밀지 않는다. 참고용이라 낮게(회원님 12/24 "너무 위아래로 큰거같은데") */
+.dyw { display:flex; }
+.dyc { flex:1 1 0; min-width:0; border-left:1px solid #212c35; cursor:pointer; }
+.dyc .b { display:flex; align-items:flex-end; gap:3px; height:138px; padding:0 4px; border-bottom:1px solid #4a5a67; }
+.dyc .b > div { flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; cursor:pointer; }
+.dyc .b b { flex:none; font-size:15px; font-weight:700; letter-spacing:-.04em; line-height:16px; white-space:nowrap; color:#fff; }
+.dyc .b i { flex:none; display:block; width:100%; background:var(--a2); }
+.dyc p { margin:0; padding-top:7px; text-align:center; font-size:17px; font-weight:700; line-height:1.4; white-space:nowrap; letter-spacing:-.02em; }
+.dyc p small { display:block; font-size:15.5px; font-weight:600; color:var(--sub); }
+.dyc:hover { background:#141b22; }
+.dyc.on .b i { background:var(--a3); } .dyc.on .b b, .dyc.on p { color:var(--a3); }
+/* ── 실적 비교 「나」(12/24) — 왼쪽: 회사마다 사업부·지역 매출(비중·매출·YoY), 오른쪽: 비교 차트. 줄을 누르면 옆 차트에 선이 붙는다 ── */
+#cmpSec { display:grid; grid-template-columns:minmax(0,1fr); }
+#cmpSec.on { grid-template-columns:560px minmax(0,1fr); gap:0 30px; align-items:start; }
+#cmpSec:not(.on) .cmprt { display:none; }
+#cmpSec .cmpfind { max-width:none; }
+#cmpSec .cmpfind input[type=search] { width:100%; height:58px; box-sizing:border-box; padding:0 20px; font-size:19px; border:1px solid #3a4a57; background:#0a0d12; }
+.cmpcards { gap:12px; margin:14px 0 0; }
+.cmpcards:empty { margin:0; }
+.cmpcard { border:0; background:#18212a; padding:16px 18px 12px; font-variant-numeric:tabular-nums; }
+.cmphd { gap:11px; margin:0 0 6px; font-size:24px; }
+.cmphd b { font-weight:800; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.cmphd .dim { font-size:17px; font-weight:700; color:var(--mk); }
+.cmphd .cmpx { flex:none; border:0; padding:6px 0 6px 10px; font-family:inherit; font-size:16px; font-weight:600; color:var(--sub); }
+.cmplb { display:flex; justify-content:space-between; margin-top:12px; padding-bottom:4px; border-bottom:1px solid #3a4a57; font-size:15.5px; font-weight:600; color:var(--sub); }
+.cmpr { display:grid; grid-template-columns:18px minmax(0,1fr) 84px 50px 88px 70px; align-items:center; width:100%; height:38px; margin:0; padding:0; border:0; border-bottom:1px solid #24303a;
+  background:none; color:#fff; font-family:inherit; font-size:17.5px; font-weight:600; font-variant-numeric:tabular-nums; text-align:right; cursor:pointer; }
+.cmpr:hover { background:#1e2934; }
+.cmpr::before { content:''; width:11px; height:11px; box-sizing:border-box; border:2px solid #56687a; }
+.cmpr .nm { text-align:left; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding-right:8px; }
+.cmpr .w { height:9px; background:#26323d; } .cmpr .w i { display:block; height:9px; background:#7d909f; }
+.cmpr .s { font-weight:800; }
+.cmpr .up { color:#ff5c5c; font-weight:700; } .cmpr .dn { color:#4c9aff; font-weight:700; }
+.cmpr.tot { height:44px; font-size:19px; font-weight:700; }
+.cmpr.on::before, .cmpr.on .w i { background:var(--c); border-color:var(--c); }
+.cmpr.on .nm { color:var(--c); font-weight:800; }
+.cmpr.old .o { grid-column:3 / -1; color:var(--mute); font-size:15.5px; }
+.cmpold { height:36px; padding:0; border:0; background:none; color:var(--mute); font-family:inherit; font-size:15.5px; font-weight:600; cursor:pointer; }
+.cmpold:hover { color:var(--a3); }
+.cmprt .cmpsel { flex-wrap:nowrap; gap:0; margin:0 0 6px; border:1px solid var(--ln); }
+.cmprt .cmppair { display:flex; flex:1 1 auto; gap:0; margin:0; border-right:1px solid var(--ln); }
+.cmprt .cmppair:last-child { border-right:0; }
+.cmprt .cmpb, .cmprt .cmppair .cmpb + .cmpb { flex:1 1 auto; height:50px; padding:0 6px; border:0; background:none; color:var(--sub); font-size:17.5px; font-weight:600; white-space:nowrap; }
+.cmprt .cmpb:hover { color:#fff; }
+.cmprt .cmpb.on { background:#22303c; color:#fff; font-weight:800; box-shadow:inset 0 -3px 0 var(--a3); }
+#cmpOut .finwrap { margin:0; padding:0; border:0; }
+.sg:empty { display:none; }
+@media (max-width:1600px) { #cmpSec.on { grid-template-columns:470px minmax(0,1fr); gap:0 24px; } .cmpr { grid-template-columns:18px minmax(0,1fr) 44px 46px 80px 76px; font-size:16.5px; }
+  .cmprt .cmpb, .cmprt .cmppair .cmpb + .cmpb { font-size:16px; padding:0 4px; } }
 </style>
 </head>
 <body>
-<div class="wrap">
-
-<div class="hero">
-<aside class="feed" aria-label="방금 실적을 발표한 회사">
-  <div class="fdhead"><span class="fddot" aria-hidden="true"></span>방금 발표
-    <span class="fdmeta" id="fdMeta"></span></div>
-  <div class="fdlist" id="fdList"></div>
-</aside>
+<header class="topbar"><div class="in">
 <h1><span class="mark" aria-hidden="true"></span>Earning <span class="jp">Samurai</span>
     <span class="byline">by CB</span></h1>
+<div class="find">
+  <span class="mag" aria-hidden="true"></span>
+  <input type="search" id="fq" autocomplete="off" spellcheck="false"
+         aria-label="종목 검색" aria-autocomplete="list" aria-controls="fqList"
+         placeholder="종목 검색">
+  <div class="fqlist" id="fqList" hidden></div>
+</div>
+</div></header>
 
 <nav class="samurai-nav" aria-label="어닝사무라이 메뉴">
   <a href="./" aria-current="page">실적 캘린더</a>
   <a href="#cmpMeta">실적 비교</a>
   <a href="#mnMeta">일본 월매출</a>
   <a href="#bdMeta">시장 현황판</a>
-  <a href="#scrMeta">실적 스크리너</a>
   <a href="japan-exports/">일본 수출</a>
   <a href="us-trade/#export">미국 수출</a>
   <a href="us-trade/#import">미국 수입</a>
 </nav>
+<div class="wrap">
 
-<div class="find">
-  <span class="mag" aria-hidden="true">🔎</span>
-  <input type="search" id="fq" autocomplete="off" spellcheck="false"
-         aria-label="종목 검색" aria-autocomplete="list" aria-controls="fqList"
-         placeholder="종목 검색 — 엔비디아 / NVDA / 소니 / 6758 / 텐센트 / 00700">
-  <div class="fqlist" id="fqList" hidden></div>
-</div>
-
-<div class="mtabs" id="mtabs"></div>
-</div>
-
-<h2><span class="n">1</span>주간 캘린더 <span class="meta" id="calMeta"></span></h2>
-<div class="weeknav">
-  <button class="btn" id="wPrev">← 이전 주</button>
-  <div>
-    <div class="wlabel" id="wLabel">—</div>
-    <div class="wsum" id="wSum"></div>
-  </div>
-  <button class="btn" id="wNext">다음 주 →</button>
-  <span class="spacer"></span>
-  <button class="btn" id="wToday">이번 주</button>
-  <select id="wPick"></select>
-  <span class="mpick" id="calMkts" title="나라를 켜고 끕니다. 맨 위 탭과 같이 움직입니다."></span>
-  <select id="fCap" title="시가총액으로 거릅니다. 캘린더와 표에 함께 적용됩니다."></select>
-  <label class="chk"><input type="checkbox" id="kstToggle" checked>한국 시간</label>
-  <label class="chk"><input type="checkbox" id="jpToggle">원문 보기</label>
-</div>
-<div class="cal" id="cal"></div>
-<div class="tools">
-</div>
-
-<h2><span class="n">2</span>📊 실적 비교 <span class="meta" id="cmpMeta">단위: mil USD</span></h2>
-<section id="cmpSec">
-<div class="tools">
-  <div class="cmpfind"><input type="search" id="cmpQ" placeholder="회사 검색" autocomplete="off" spellcheck="false">
-    <div class="fqlist" id="cmpList" hidden></div></div>
-</div>
-<div class="cmpcards" id="cmpCards"></div>
-<div class="cmpsel" id="cmpCtl"></div>
-<div class="cmpsel" id="cmpRange"></div>
-<div id="cmpOut"></div>
+<section class="feed" id="feed" aria-label="방금 실적을 발표한 회사">
+  <div class="fdhead">방금 발표<button type="button" class="fdmeta" id="fdMeta"></button></div>
+  <div class="fdlist" id="fdList"></div>
 </section>
 
-<h2><span class="n">3</span>🇯🇵 일본 월매출 <span class="meta" id="mnMeta"></span></h2>
+<div class="lab">주간 캘린더</div>
+<div class="weeknav">
+  <div class="wtitle">
+    <div class="wlabel" id="wLabel">—</div>
+    <div class="wsum" id="wSum"></div>
+    <select id="wPick" autocomplete="off" aria-label="주 고르기"></select>
+  </div>
+  <div class="wmove">
+    <button class="btn ar" id="wPrev" aria-label="이전 주" title="이전 주"></button>
+    <button class="btn ar" id="wNext" aria-label="다음 주" title="다음 주"></button>
+    <button class="btn" id="wToday">이번 주</button>
+  </div>
+  <span class="spacer"></span>
+  <span class="mpick" id="calMkts"></span>
+  <select id="fCap" autocomplete="off" title="시가총액으로 거릅니다. 캘린더와 표에 함께 적용됩니다."></select>
+</div>
+<div class="cal" id="cal"></div>
+
+<h2>일자별 발표 건수 <span class="meta" id="dyMeta"></span><span class="sg" id="dyTabs"><button type="button" data-dy="-9">‹ 이전</button><button type="button" data-dy="0">이번 주</button><button type="button" data-dy="9">다음 ›</button></span></h2>
+<div class="dyw" id="bars"></div>
+
+<h2>실적 비교 <span class="meta" id="cmpMeta">단위: mil USD</span><span class="sg" id="cmpTabs"></span></h2>
+<section id="cmpSec">
+<div class="cmplf">
+  <div class="cmpfind"><input type="search" id="cmpQ" placeholder="회사 더하기" aria-label="비교할 회사 찾기" autocomplete="off" spellcheck="false">
+    <div class="fqlist" id="cmpList" hidden></div></div>
+  <div class="cmpcards" id="cmpCards"></div>
+</div>
+<div class="cmprt">
+  <div class="cmpsel" id="cmpCtl"></div>
+  <div id="cmpOut"></div>
+</div>
+</section>
+
+<h2>일본 월매출 <span class="meta" id="mnMeta"></span></h2>
+<div id="mnTop"></div>
 <div class="tools">
   <input type="search" id="mnQ" placeholder="회사·코드 검색 — 뷰셀 / 7685 / 라운드원" autocomplete="off">
-  <select id="mnCap">
+  <select id="mnCap" autocomplete="off">
     <option value="0" selected>시총 가리지 않기</option>
     <option value="0.5">시총 5,000억원 이상</option>
     <option value="1">1조원 이상</option>
     <option value="3">3조원 이상</option>
   </select>
-  <label class="chk"><input type="checkbox" id="mnNum" checked>수치 있는 종목만</label>
+  <label class="chk"><input type="checkbox" id="mnNum" autocomplete="off" checked>수치 있는 종목만</label>
   <span class="count" id="mnCnt"></span>
 </div>
 <div class="mnbar" role="tablist" aria-label="월매출 보기">
   <button type="button" role="tab" data-mnview="compare" aria-selected="true">월매출 비교</button>
   <button type="button" role="tab" data-mnview="audit" aria-selected="false">수집 점검</button>
-  <select id="mnSort" aria-label="월매출 정렬"><option value="cap">시총 큰 순</option><option value="cap-asc">시총 작은 순</option><option value="month" disabled>월 제목을 눌러 정렬</option><option value="name">기업명 순</option><option value="coverage">수집 개월 순</option></select>
+  <select id="mnSort" autocomplete="off" aria-label="월매출 정렬"><option value="cap">시총 큰 순</option><option value="cap-asc">시총 작은 순</option><option value="month" disabled>월 제목을 눌러 정렬</option><option value="name">기업명 순</option><option value="coverage">수집 개월 순</option></select>
 </div>
 <div id="mnList"></div>
 
-<h2><span class="n">4</span>🧭 시장 현황판 <span class="meta" id="bdMeta"></span></h2>
+<h2>시장 현황판 <span class="meta" id="bdMeta">지수 대비 3개월 강한 순</span><span class="sg" id="bdTabs"></span></h2>
 <div class="board" id="board"></div>
 
-<h2><span class="n">5</span>📈 실적 스크리너 <span class="meta" id="scrMeta"></span></h2>
-<div class="tools scrtools">
-  <span class="scrpre" id="scrPre"></span>
-  <select id="scrMkt"><option value="">전체 시장</option><option value="us">미국</option><option value="jp">일본</option><option value="hk">홍콩</option><option value="kr">한국</option><option value="eu">유럽</option></select>
-  <select id="scrCap">
-    <option value="0">시총 가리지 않기</option><option value="0.5" selected>5,000억원 이상</option>
-    <option value="1">1조원 이상</option><option value="3">3조원 이상</option><option value="10">10조원 이상</option>
-  </select>
-  <label class="chk"><input type="checkbox" id="scrSec">업종별로 묶기</label>
-  <label class="chk" title="전년 기저가 낮아 성장률이 부풀려진 종목을 뺍니다"><input type="checkbox" id="scrBase">YoY +200%↑ 제외</label>
-  <label class="chk" title="최근 1년 안에 큰 인수로 매출이 뛴 회사(미국, SEC 확인)를 뺍니다"><input type="checkbox" id="scrAcq">인수 효과 빼기</label>
-  <details class="scrsecs" id="scrSecs"><summary id="scrSecSum">업종 고르기</summary><div id="scrSecList"></div></details>
-</div>
-<div class="scrwrap" id="scr"></div>
-
-<h2><span class="n">6</span>테마별 주요 종목 실적발표일 <span class="meta" id="gMeta"></span></h2>
+<h2>테마별 발표일 <span class="meta" id="gMeta"></span><span class="sg" id="gTabs"></span></h2>
 <div id="groups"></div>
-
-<h2><span class="n">7</span>일자별 발표 건수 <span class="meta">좌우로 스크롤 · 막대를 누르면 그 주로 이동</span></h2>
-<div class="chartbox" id="dailyChartScroll" tabindex="0" role="region" aria-label="일자별 발표 건수, 좌우로 스크롤"><svg class="bars" id="bars" viewBox="0 0 360 280"
-     preserveAspectRatio="xMinYMid meet" role="img" aria-label="날짜별 발표 건수 막대 차트"></svg></div>
 
 <!-- 7 전체 종목 표 · 맨 아래 출처·설명 글은 지웠다(회원님 11/29 "이런 거 다 없애버려"). 그리는 코드는 요소가 없으면 그냥 넘어간다. -->
 </div>
 
 <div class="mdback" id="mdBack" hidden>
   <div class="md" role="dialog" aria-modal="true">
-    <button class="phx" id="mdX" aria-label="닫기">✕ 닫기</button>
-    <p class="mt" id="mdTitle"></p>
-    <p class="ms" id="mdSub"></p>
+    <div class="mdhd">
+      <p class="mt" id="mdTitle"></p>
+      <p class="ms" id="mdSub"></p>
+      <div class="mdtabs" id="mdTabs" hidden><button type="button" data-p="fin" class="on">실적</button><button type="button" data-p="cc">컨콜</button></div>
+      <button type="button" class="phx" id="mdX">닫기</button>
+    </div>
     <dl id="mdList"></dl>
-    <div class="mdtabs" id="mdTabs" hidden><button type="button" data-p="fin" class="on">실적</button><button type="button" data-p="cc">컨콜</button></div>
     <div id="mdFin"></div>
     <div id="mdCC" hidden></div>
     <div class="mact">
@@ -9498,15 +10801,14 @@ body.ph .md .ms { font-size:15px; }
   <div class="phpanel">
     <div class="phbar">
       <input type="search" id="phq" autocomplete="off" spellcheck="false" enterkeyhint="search"
-             placeholder="엔비디아 / NVDA / 소니 / 6758 / 텐센트">
+             placeholder="종목 검색">
       <button id="phqX">닫기</button>
     </div>
     <div class="phres" id="phRes"></div>
   </div>
 </div>
 
-<script id="payload" type="application/json">__DATA__</script>
-<script>
+<script id="app" type="text/plain">
 /* ══════════════════════════════════════════════════════════════
    글로벌 실적발표 캘린더 — 렌더링
    행은 배열로 들어온다. 자리 뜻:
@@ -9515,7 +10817,34 @@ body.ph .md .ms { font-size:15px; }
    종목 하나를 가리키는 열쇠는 코드가 아니라 '시장:코드' 다.
    일본 8035 와 홍콩 08035 는 다른 회사다.
    ══════════════════════════════════════════════════════════════ */
-const D = JSON.parse(document.getElementById('payload').textContent);
+const D = ES_D;
+let D_FULL = false;                       // 뒤쪽 자료까지 다 왔나 — esFull 이 켠다
+/* ── 회사별 자료는 누를 때 받는다(12/24 — docs/notes/screen.md 「빨리 열기」) ──
+   D.lz 가 있으면 가벼운 판이다: fin·seg·geo… 는 data/co/<번호>.json 조각에 있고(lite_page.py), 처음엔 회사마다 마지막 분기만 안다.
+   **회사 자료(D.fin[k].points·D.seg[k]…)를 쓰는 새 코드는 coReady(k) 를 보고 아니면 coNeed(k).then(…) 으로 받은 뒤 그린다.**
+   서버가 그림 찍는 페이지처럼 통짜로 실려 온 판(lz 없음)에서는 coReady 가 늘 참이다. */
+const LZ = D.lz || null, LZ_ST = {};      // 조각 번호 → 1(받음) · Promise(받는 중)
+const lzNo = k => { let h = 0; for (let i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) % 65521; return h % LZ.v.length; };
+const coReady = k => !LZ || LZ_ST[lzNo(k)] === 1;
+function coNeed(k) {
+  if (coReady(k)) return Promise.resolve();
+  const n = lzNo(k), get = again => fetch('./data/co/' + (n < 16 ? '0' : '') + n.toString(16) + '.json?v=' + LZ.v[n])
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .catch(e => again ? new Promise(ok => setTimeout(ok, 700)).then(() => get(0)) : Promise.reject(e));
+  return LZ_ST[n] = LZ_ST[n] || get(1).then(j => {
+    for (const c in j) for (const x in j[c]) (D[x] = D[x] || {})[c] = j[c][x];
+    LZ_ST[n] = 1;
+    RTC.splice(0).forEach(e => { if (coReady(e.mkt + ':' + e.code)) { try { rtCo(e); } catch (_) {} } else RTC.push(e); });   // 자료보다 먼저 온 실시간 실적
+  }).catch(e => { LZ_ST[n] = 0; throw e; });
+}
+const coHint = k => { if (k && !coReady(k)) coNeed(k).catch(() => {}); };      // 누를 것 같으면 미리
+if (LZ) {
+  LZ.per.forEach(x => { D[x] = {}; });
+  const put = (k, v) => { D.fin[k] = { last: LZ.days[v[0]], lab: LZ.labs[v[1]] }; if (LZ.done[k]) D.fin[k].eps = { done: LZ.done[k] }; };
+  LZ.at.forEach((v, i) => { if (v) put(D.rowz.co[0][i] + ':' + D.rowz.co[1][i], v); });
+  for (const k in LZ.more) put(k, LZ.more[k]);
+}
+if (!D.fin) D.fin = D.fin0 || {};         // 통짜 판이 다 오기 전 — 이번 주 앞뒤 회사의 「발표됨」 표시에 쓸 것만 있다
 const ROWS = D.rows, NOTE = D.notable;
 /* 상장은 했는데 실적 발표일이 아직 없는 회사(회원님 12/1) — 달력에는 없고 검색·상세창에만 있다. 날짜 칸이 비어 있다. */
 const NODATE = D.nodate || [];
@@ -9538,10 +10867,9 @@ const noteOf = r => NOTE[keyOf(r)];
    r[0]=현지 날짜, r[12]=한국 날짜, r[13]='HH:MM', r[14]=1이면 원본의 실제 시각.
    현지 날짜로 칸을 나누면 한국에서 볼 때 어긋난다 — 미국 장후 발표는
    한국 시각으로 다음 날 새벽이라, 현지 기준 '오늘'이 실제로는 내일이다.
-   그래서 기본을 한국 시간으로 두고, 현지 시간으로 되돌리는 토글을 준다. */
-let useKst = true;
-const dateOf = r => (useKst && r[12]) ? r[12] : r[0];
-const timeOf = r => (useKst && r[13]) ? r[13] + (r[14] ? '' : '경') : '';
+   그래서 늘 한국 시간으로 보여준다(현지 시간 토글은 12/23 회원님이 빼심). */
+const dateOf = r => r[12] ? r[12] : r[0];
+const timeOf = r => r[13] ? r[13] + (r[14] ? '' : '경') : '';
 
 /* 캘린더에서 이 발표가 놓일 칸.
    주말은 칸을 내주지 않는다 — 한 주에 열네 건 남짓 있을 뿐인데 칸 두 개가
@@ -9642,10 +10970,9 @@ const esc = s => String(s).replace(/[&<>"]/g, c =>
   ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* r[2]=한글명, r[7]=원문, r[8]=변환등급(2 사전·1 단어사전·0 기계).
-   '원문 보기'를 켜면 원문을 그대로 보여준다. 미국처럼 원문이 곧 한글명인
-   (= 사전에 없어 영문을 그대로 쓴) 종목은 둘이 같으므로 한 번만 보인다. */
-let showJp = false;
-const nameOf = r => (showJp && r[7]) ? r[7] : r[2];
+   미국처럼 원문이 곧 한글명인(= 사전에 없어 영문을 그대로 쓴) 종목은
+   둘이 같으므로 한 번만 보인다. */
+const nameOf = r => r[2];
 const bothOf = r => r[2] === r[7] ? r[2] : r[2] + ' · ' + r[7];
 
 /* **오늘은 화면을 열 때 정한다.** 만들 때 박아 넣으면 날이 바뀌어도 다음 빌드가
@@ -9683,6 +11010,8 @@ function weekDays(w) {
 function countWeek(w) {
   return weekDays(w).reduce((s, d) => s + (byDate.get(d) || []).length, 0);
 }
+/* 큰 날짜에는 올해면 연도를 뺀다. 고르는 목록에는 연도가 늘 있다. */
+const wkTitle = w => fmtWeek(w).replace(' (' + D.today.slice(0, 4) + ')', '');
 function fmtWeek(w) {
   const a = parse(w), b = parse(addDays(w, 4));
   return (a.getMonth()+1) + '/' + a.getDate() + ' ~ ' + (b.getMonth()+1) + '/' + b.getDate()
@@ -9858,9 +11187,9 @@ function chip(r) {
   const got = dn || (past && haveNumbers(r)) || (today_ && haveNumbers(r)) ||
               (today_ && (r[9] === 'jp' || r[9] === 'hk') && r[14] === 1);
   const badge = got
-    ? '<span class="tm ok" title="실적이 나왔습니다. 눌러보세요.">✓' + (t ? ' ' + t : '') + '</span>'
+    ? '<span class="tm ok" title="실적이 나왔습니다. 눌러보세요.">' + (t || '발표') + '</span>'
     : past
-    ? '<span class="tm over" title="발표일이 지났습니다. 수치는 아직 못 받았습니다.">✓</span>'
+    ? '<span class="tm over" title="발표일이 지났습니다. 수치는 아직 못 받았습니다.">발표</span>'
     : t ? '<span class="tm ' + (r[14] ? 'exact' : 'approx') + '">' + t + '</span>'
         : timeTag(r);
   // 주말 발표는 다음 월요일 칸에 얹혀 있다. 실제 요일을 칩에 적는다.
@@ -9896,7 +11225,7 @@ function renderCal() {
       ' 일정은 아직 수집하지 않았습니다.' +
       '<span>저장소에서 <b>python ' + esc(MKT[mkt].scraper) + '</b> 을 돌린 뒤 ' +
       '<b>python build.py</b> 로 다시 만들면 이 자리에 채워집니다.</span></div>';
-    document.getElementById('wLabel').textContent = fmtWeek(week);
+    document.getElementById('wLabel').textContent = wkTitle(week);
     document.getElementById('wSum').textContent = '미수집';
     wPick.value = D.weeks.includes(week) ? week : '';
     document.getElementById('wPrev').disabled = false;
@@ -9962,9 +11291,9 @@ function renderCal() {
       '<div class="dbody">' + body + '</div></div>';
   }).join('');
 
-  document.getElementById('wLabel').textContent = fmtWeek(week);
+  document.getElementById('wLabel').textContent = wkTitle(week);
   document.getElementById('wSum').textContent =
-    total.toLocaleString() + '건' + (useKst ? ' · 한국 시간' : ' · 현지 시간');
+    total.toLocaleString() + '건';
   wPick.value = D.weeks.includes(week) ? week : '';
 
   const wi = D.weeks.indexOf(week);
@@ -10245,6 +11574,7 @@ function mnYoyHtml(code, targetPeriod) {
 
 let mnView = 'compare';
 let mnNewsOpen = false;
+let mnHotOpen = false, mnHotTab = 'all';
 let mnMonthSort = null;
 let mnCompareScroll = null;
 function mnSortCompanies(list, sort) {
@@ -10264,6 +11594,7 @@ function mnSortCompanies(list, sort) {
 function mnHeaderSort(key) {
   const select = document.getElementById('mnSort');
   if (key === 'cap') { select.value = select.value === 'cap' ? 'cap-asc' : 'cap'; }
+  else if (key === 'name') { select.value = 'name'; }
   else {
     mnMonthSort = {period:key, direction:select.value === 'month' && mnMonthSort && mnMonthSort.period === key && mnMonthSort.direction === 'desc' ? 'asc' : 'desc'};
     const option = select.querySelector('option[value="month"]');
@@ -10273,11 +11604,32 @@ function mnHeaderSort(key) {
   }
   renderMonthly();
 }
+/* 표 위 단추 — 시총 큰 순 · 이번 달 많이 는 순 · 많이 준 순 */
+function mnQuickSort(q) {
+  const select = document.getElementById('mnSort');
+  if (q === 'cap') select.value = 'cap';
+  else {
+    mnMonthSort = {period:mnPeriod(MN_B), direction:q === 'up' ? 'desc' : 'asc'};
+    const option = select.querySelector('option[value="month"]');
+    option.disabled = false;
+    option.textContent = mnMonthSort.period + (q === 'up' ? ' 큰 순' : ' 작은 순');
+    select.value = 'month';
+  }
+  mnCompareScroll = {left:0, top:0};
+  const board = document.querySelector('#mnList .mnboard');
+  if (board) board.scrollTop = 0;
+  renderMonthly();
+}
 function mnSortAria(key, sort) {
+  if (key === 'name') return sort === 'name' ? 'ascending' : 'none';
   if (key === 'cap') return sort === 'cap' ? 'descending' : sort === 'cap-asc' ? 'ascending' : 'none';
   return sort === 'month' && mnMonthSort && mnMonthSort.period === key ? (mnMonthSort.direction === 'asc' ? 'ascending' : 'descending') : 'none';
 }
-function mnSortArrow(key, sort) { const a = mnSortAria(key, sort); return a === 'none' ? ' ↕' : a === 'ascending' ? ' ▲' : ' ▼'; }
+function mnWon(b) {                        // 176조 · 8.2조 · 8,424억
+  if (!b) return '—';
+  const jo = b * D.usdKrw / 1000;
+  return jo >= 10 ? Math.round(jo) + '조' : jo >= 1 ? jo.toFixed(1) + '조' : Math.round(jo * 10000).toLocaleString() + '억';
+}
 
 function mnPeriod(k) { return Math.floor(k / 12) + '-' + String(k % 12 + 1).padStart(2, '0'); }
 function mnHeatRows(code) {
@@ -10316,38 +11668,39 @@ function mnHot(list, months) {
   }
   if (!hits.length) return '';
   hits.sort((a, b) => b.x.cap - a.x.cap);
-  const fmt = v => (v > 0 ? '+' : '') + Math.round(v);
-  // 6개월 막대 + 막대마다 YoY 숫자와 달(회원님 11/29: "몇 개월째보다 막대마다 +15% +7%"). 최신 달만 진하게.
-  // 마이너스가 있으면 0 선을 가운데에, 없으면 바닥에.
-  const spark = (seq, L) => {
-    const W = 200, BH = 14, H = 33, cw = W / 6, bw = 14;   // 화면 폭과 거의 1:1 — 숫자가 찌그러지지 않게
-    const top = Math.max(10, ...seq.map(v => Math.abs(v || 0)));
-    const neg = seq.some(v => v !== null && v < 0);
-    const mid = neg ? BH / 2 : BH, sc = ((neg ? BH / 2 : BH) - 1) / top;
-    return '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">' +
-      seq.map((v, i) => {
-        const cx = cw * i + cw / 2, on = i === 5;
-        const tip = '<title>' + mnPeriod(L - 5 + i) + ' ' + (v === null ? '—' : fmt(v) + '%') + '</title>';
-        if (v === null) return '<text x="' + cx.toFixed(1) + '" y="' + (H - 3) + '" text-anchor="middle" font-size="14" fill="#5c6b78">—' + tip + '</text>';
-        const h = Math.max(1.5, Math.abs(v) * sc);
-        return '<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + (v >= 0 ? mid - h : mid).toFixed(1) + '" width="' + bw + '" height="' + h.toFixed(1) +
-          '" rx="1.5" fill="' + (v >= 0 ? '#F0435A' : '#7FD1A4') + '" opacity="' + (on ? .95 : .38) + '">' + tip + '</rect>' +
-          '<text x="' + cx.toFixed(1) + '" y="' + (H - 3) + '" text-anchor="middle" font-size="15" font-weight="' + (on ? 700 : 500) +
-          '" fill="' + (v >= 0 ? (on ? '#ff6b7d' : '#b98b92') : (on ? '#7FD1A4' : '#86a89a')) + '">' + fmt(v) + '</text>';   // % 는 머리말에
-      }).join('') + '</svg>';
+  const fmt = v => (Math.round(v) > 0 ? '+' : '') + (Math.round(v) || 0);
+  // 최근 12개월 막대 — 막대마다 숫자, 마지막 달만 진하게(12/24 「카드」 판). 옛 6개월 줄 표는 막대가 너무 작았다.
+  const chart = h => {
+    const W = 520, H = 150, cw = W / 12, v = [];
+    for (let k = h.L - 11; k <= h.L; k++) v.push(mnHeatValue(h.x.series.get(mnPeriod(k))));
+    const pos = Math.max(0, ...v.map(a => a || 0)), neg = Math.min(0, ...v.map(a => a || 0));
+    const T = 20, B = 26 + (neg < 0 ? 18 : 0), sc = (H - T - B) / Math.max(12, pos - neg), z = H - B + neg * sc;
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">' + v.map((a, i) => {
+      const cx = (cw * i + cw / 2).toFixed(1), on = i === 11;
+      const mo = '<text x="' + cx + '" y="' + (H - 4) + '" text-anchor="middle" font-size="14.5" font-weight="' + (on ? 800 : 500) +
+        '" fill="' + (on ? '#FFB020' : '#93a4b1') + '">' + ((h.L - 11 + i) % 12 + 1) + '월</text>';
+      if (a === null) return mo;
+      const q = Math.max(2, Math.abs(a) * sc), t = fmt(a);
+      return mo + '<rect x="' + (cx - 14).toFixed(1) + '" y="' + (a >= 0 ? z - q : z).toFixed(1) + '" width="28" height="' + q.toFixed(1) +
+        '" fill="' + (a >= 0 ? '#F0435A' : '#7FD1A4') + '" opacity="' + (on ? 1 : .55) + '"/>' +
+        '<text x="' + cx + '" y="' + (a >= 0 ? z - q - 6 : z + q + 16).toFixed(1) + '" text-anchor="middle" font-size="' + (t.length > 3 ? 14.5 : 17) +
+        '" font-weight="800" fill="' + (on ? '#fff' : a >= 0 ? '#ff8a98' : '#7FD1A4') + '">' + t + '</text>';
+    }).join('') + '<line x1="0" x2="' + W + '" y1="' + z.toFixed(1) + '" y2="' + z.toFixed(1) + '" stroke="#3a4a57"/></svg>';
   };
-  const nKeep = hits.filter(h => h.keep).length, nAcc = hits.filter(h => h.acc && !h.keep).length;
-  return '<div class="mnhot"><div class="mnhot-h"><b>월매출 모멘텀</b>' +
-    '<span class="c"><em>' + hits.length + '</em>개사 · 강세 지속 ' + nKeep + ' · 가속 ' + nAcc + '</span>' +
-    '<span class="r">강세 지속: 3개월 연속 YoY +' + HOT_KEEP + '% 이상 · 가속: 최근 3개월 평균 +' + HOT_ACC_MIN + '% 이상, 직전 3개월보다 ' + HOT_ACC + '%p↑ · 막대·숫자는 최근 6개월 YoY(%)</span></div>' +
-    '<div class="mnhot-g">' + hits.map(h => {
-      const s6 = h.seq, last = s6[5];
-      const tag = h.keep ? '강세 지속' : '가속';
-      const tip = h.x.ko + ' (' + h.x.code + ') · 최근 6개월 YoY ' + s6.map(v => v === null ? '—' : fmt(v) + '%').join(' / ');
-      return '<button class="mnhot-r" data-mcode="' + esc(h.x.code) + '" title="' + esc(tip) + '">' +
-        '<span class="nm"><span class="n">' + esc(h.x.ko) + '</span><span class="s">' + esc(h.x.code) + '<i>' + tag + '</i></span></span>' +
-        spark(s6, h.L) + '<span class="v' + (last < 0 ? ' dn' : '') + '">' + fmt(last) + '%</span></button>';
-    }).join('') + '</div></div>';
+  const tab = { all:hits, keep:hits.filter(h => h.keep), acc:hits.filter(h => !h.keep) };
+  const cur = tab[mnHotTab] || hits, shown = mnHotOpen ? cur : cur.slice(0, 9);
+  const btn = (k, t, tip) => '<button type="button" data-mnhot="' + k + '" title="' + tip + '"' + (mnHotTab === k ? ' class="on"' : '') + '>' + t + ' ' + tab[k].length + '</button>';
+  return '<div class="mvh"><b>잘 나가는 회사</b><span>' + hits.length + '곳 · 전년동월비 % · 최근 12개월</span><div class="mvt">' +
+    btn('all', '전체', '강세 지속과 가속') +
+    btn('keep', '강세 지속', '3개월 연속 +' + HOT_KEEP + '% 이상') +
+    btn('acc', '가속', '최근 3개월 평균 +' + HOT_ACC_MIN + '% 이상이고 직전 3개월보다 ' + HOT_ACC + '%p 넘게 높음') + '</div></div>' +
+    '<div class="mvc">' + shown.map(h => {
+      const last = h.seq[5];
+      return '<button type="button" class="mvk" data-mcode="' + esc(h.x.code) + '"><span class="t"><span><span class="n">' + esc(h.x.ko) +
+        '</span><span class="c"><em>' + esc(h.x.code) + '</em> · ' + mnWon(h.x.cap) + ' · ' + (h.keep ? '강세 지속' : '가속') + '</span></span>' +
+        '<span class="v' + (last < 0 ? ' dn' : '') + '">' + (h.L < MN_B ? '<small>' + (h.L % 12 + 1) + '월</small>' : '') + fmt(last) + '%</span></span>' + chart(h) + '</button>';
+    }).join('') + '</div>' +
+    (cur.length > 9 ? '<button type="button" class="mvmore" data-mnhotmore>' + (mnHotOpen ? '접기' : (cur.length - 9) + '곳 더보기') + '</button>' : '');
 }
 /* 최근 업데이트 알리미 — 공식 발표일이 확인된 줄만, 최신 5건. 필터와 무관하게
    '방금 누가 냈나'를 보여 준다. 발표일 모르는 줄은 순서를 못 매기므로 뺀다. */
@@ -10365,7 +11718,7 @@ function mnRecentNews(byCode) {
   const shown = mnNewsOpen ? all : all.slice(0, 12);
   const more = all.length > 12
     ? '<button class="mnnewsmore" data-mnnews>' + (mnNewsOpen ? '접기 ▲' : '+' + (all.length - 12) + '곳 더보기 ▼') + '</button>' : '';
-  return '<div class="mnnews' + (mnNewsOpen ? ' open' : '') + '" aria-label="최근 업데이트된 월매출"><b>🔔 최근 업데이트 <small>(' + all.length + '곳 · 30일)</small></b>' +
+  return '<div class="mnnews' + (mnNewsOpen ? ' open' : '') + '" aria-label="최근 업데이트된 월매출"><b>최근 업데이트 <small>(' + all.length + '곳 · 30일)</small></b>' +
     (mnNewsOpen ? more : '') + '<div class="mnnewslist">' +
     shown.map(h => '<button data-mngo="' + esc(h.x.code) + '" title="' + esc(h.x.orig + ' · 표에서 이 회사로 이동') + '"><span class="mnnewsd">' +
       (+h.day.slice(5,7)) + '/' + (+h.day.slice(8,10)) + '</span>' + esc(h.x.ko) + ' ' + (h.per ? (+h.per.slice(5)) + '월분' : '') + '</button>').join('<span aria-hidden="true">·</span>') +
@@ -10375,7 +11728,7 @@ function mnRecentNews(byCode) {
 /* 알리미에서 누르면 표의 그 회사 줄로 간다. 필터에 가려져 있으면 필터를 풀고 간다. */
 function mnGoTo(code) {
   const host = document.getElementById('mnList');
-  const find = () => host.querySelector('.mnmatrix tr[data-mrow="' + CSS.escape(code) + '"]');
+  const find = () => { if (mnMore) mnMore(1e9); return host.querySelector('.mnmatrix tr[data-mrow="' + CSS.escape(code) + '"]'); };
   let tr = mnView === 'compare' ? find() : null;
   if (!tr) {
     mnView = 'compare';
@@ -10393,6 +11746,25 @@ function mnGoTo(code) {
   tr.classList.remove('mnflash'); void tr.offsetWidth; tr.classList.add('mnflash');
 }
 
+let mnMore = null;                               // 월매출 표에 줄을 몇 째까지 더 넣기 — 다 넣었으면 null
+/* 월매출 표는 칸이 2만 개라 통째로 두면 폰이 종목창 하나 여는 데도 다 다시 셈했다(12/24). 앞의 몇 줄만 넣고 표를 내리면 이어 넣는다.
+   아직 안 넣은 줄의 자리는 빈 줄(.mnrest) 하나가 높이로 지켜서 스크롤 막대는 전과 같다. */
+const MN_FIRST = 40;
+function mnFill(board, rest, list, row) {
+  const h = rest.previousElementSibling.offsetHeight || 46;
+  let at = MN_FIRST;
+  const more = to => {
+    to = Math.min(list.length, to);
+    if (to > at) { rest.insertAdjacentHTML('beforebegin', list.slice(at, to).map(row).join('')); at = to; }
+    if (at < list.length) rest.firstChild.style.height = (list.length - at) * h + 'px';
+    else { rest.remove(); if (mnMore === more) mnMore = null; }
+  };
+  const near = top => { const need = Math.ceil((top + board.clientHeight) / h) + 20; if (need > at) more(need + 40); };
+  mnMore = more;
+  more(0);
+  if (mnCompareScroll) near(mnCompareScroll.top);
+  board.addEventListener('scroll', () => { if (rest.isConnected) near(board.scrollTop); }, {passive:true});
+}
 function renderMonthly() {
   const host = document.getElementById('mnList');
   if (!host) return;
@@ -10418,14 +11790,14 @@ function renderMonthly() {
   mnSortCompanies(list, sort);
   document.getElementById('mnMeta').textContent = '전년동월비 · 최근 24개월';
   document.getElementById('mnCnt').textContent = list.length + '개사';
-  const total = list.reduce((n,x) => n + x.coverage, 0);
-  const full = list.filter(x => x.coverage === 24).length;
-  let html = '<div class="mnsummary"><span><b>' + list.length + '</b>개 기업 · ' +
-    (capMin ? '시총 ' + capMin + '조원 이상 · ' : '') + '24개월 · <b>' + total.toLocaleString() +
-    '개 수치</b> · 기간 완전 수집 <b>' + full + '사</b></span>' +
-    '<span><span class="mnup">■ 매출 증가</span>　<span class="mndown">■ 매출 감소</span>　빈칸 클릭: 수집 상태</span></div>';
-  html += mnRecentNews(byCode);
-  html += mnHot(list, months);
+  const top = document.getElementById('mnTop');
+  if (top) {                               // 카드는 아래 검색·시총 거름을 타지 않는다 — 글자를 칠 때 화면이 들썩이지 않게
+    for (const x of byCode.values()) if (!x.series) x.series = mnHeatRows(x.code);
+    const t = mnRecentNews(byCode) + mnHot([...byCode.values()], months);
+    if (top._h !== t) { top._h = t; top.innerHTML = t; }
+  }
+  document.getElementById('mnSort').hidden = mnView !== 'audit';
+  let html = '', row = null;
   if (!list.length) { host.innerHTML = html + '<div class="mnempty">조건에 맞는 월매출 종목이 없습니다.</div>'; return; }
   if (mnView === 'audit') {
     html += '<div class="mnboard"><table class="mnaudit"><thead><tr><th>기업</th><th>수집 개월</th><th>비교 기준</th><th>수치 출처</th><th>미수집 월</th><th>최근 원자료</th></tr></thead><tbody>';
@@ -10435,26 +11807,42 @@ function renderMonthly() {
       return '<tr><td><button data-mcode="' + esc(x.code) + '">' + esc(x.ko) + '</button></td><td>' + x.coverage + '/24</td><td>' + esc((n.historyBase || n.base || '월매출') + (n.scope ? ' · ' + n.scope : '')) + '</td><td>' + esc(n.historySrc || n.src || '수치 미수집') + '</td><td>' + (missing || '없음') + '</td><td>' + (url ? '<a class="mpdf" target="_blank" rel="noopener" href="' + esc(url) + '">원문 ↗</a>' : '미확인') + '</td></tr>';
     }).join('') + '</tbody></table></div>';
   } else {
-    html += '<div class="mnscrollhint">월별 매출 증감률 · 좌우로 스크롤해 24개월 비교 · 기업명·시총·수집 개월 고정 · 월/시총 제목 클릭: 큰 순 ↔ 작은 순</div><div class="mnboard" tabindex="0" aria-label="기업별 최근 24개월 월매출 비교표"><table class="mnmatrix"><colgroup><col style="width:var(--mn-company)"><col style="width:var(--mn-cap)"><col style="width:var(--mn-cover)">' + '<col>'.repeat(23) + '<col style="width:85px">' + '</colgroup><thead><tr><th scope="col">기업명 · 티커</th><th scope="col" class="mncaphead" aria-sort="' + mnSortAria('cap', sort) + '"><button class="mnsort" data-mnsort="cap">시가총액' + mnSortArrow('cap', sort) + '</button></th><th scope="col" class="mncoverhead">수집 개월</th>' +
-      months.map((p,i) => '<th scope="col" aria-sort="' + mnSortAria(p, sort) + '" class="' + (i === 23 ? 'mnlatestcol ' : '') + (p.endsWith('-01') ? 'mnyear' : '') + '"><button class="mnsort" data-mnsort="' + p + '" aria-label="' + p + ' 월매출 정렬">' + p.slice(2,4) + '년<br>' + (+p.slice(5)) + '월' + mnSortArrow(p, sort) + (i === 23 ? '<small style="display:block;font-size:12px">최신</small>' : '') + '</button></th>').join('') + '</tr></thead><tbody>';
-    html += list.map(x => {
+    const q0 = sort === 'cap' ? 'cap' : sort === 'month' && mnMonthSort.period === months[23] ? (mnMonthSort.direction === 'asc' ? 'dn' : 'up') : '';
+    const quick = (k, t) => '<button type="button" data-mnquick="' + k + '"' + (q0 === k ? ' class="on"' : '') + '>' + t + '</button>';
+    const years = [];
+    for (const p of months.slice(0, 23)) { const y = p.slice(0,4), e = years[years.length - 1]; if (e && e[0] === y) e[1]++; else years.push([y, 1]); }
+    const th = (key, cls, text, span) => '<th scope="col"' + (span ? ' rowspan="2"' : '') + ' class="' + cls + '" aria-sort="' + mnSortAria(key, sort) +
+      '"><button class="mnsort" data-mnsort="' + key + '"' + (key.length === 7 ? ' aria-label="' + key + ' 월매출 정렬"' : '') + '>' + text + '</button></th>';
+    html += '<div class="mvh"><b>회사별 월매출</b><span>' + list.length + '곳 · 전년동월비 % · 24개월</span><div class="mvt">' +
+      quick('cap', '시총 큰 순') + quick('up', '이번 달 많이 는 순') + quick('dn', '많이 준 순') + '</div></div>' +
+      '<div class="mnboard" tabindex="0" aria-label="기업별 최근 24개월 월매출 비교표"><table class="mnmatrix"><colgroup><col style="width:var(--mn-company)"><col style="width:var(--mn-cap)">' +
+      '<col>'.repeat(23) + '<col style="width:100px"></colgroup><thead><tr class="mny">' + th('name', '', '회사', 1) + th('cap', 'mncaphead', '시총', 1) +
+      years.map(y => '<th class="mnyy" colspan="' + y[1] + '">' + (y[1] < 2 ? y[0].slice(2) : y[0]) + '년</th>').join('') +
+      th(months[23], 'mnlatestcol', (+months[23].slice(5)) + '월', 1) + '</tr><tr class="mnm">' +
+      months.slice(0, 23).map(p => th(p, p.endsWith('-01') ? 'mnyear' : '', (+p.slice(5)) + '월')).join('') + '</tr></thead><tbody>';
+    row = x => {
       const n = MNUM[x.code] || {}, basis = n.historyBase || n.base || '월매출';
-      return '<tr data-mrow="' + esc(x.code) + '"><th scope="row"><button class="mncompany" data-mcode="' + esc(x.code) + '" title="' + esc(x.orig + ' · ' + (n.scope || basis)) + '">' + esc(x.ko) + '<small><span class="mnticker">' + esc(x.code) + '</span><span class="mnmeta">' + esc(basis + ' · ' + x.sect) + '</span></small></button></th><td class="mncapcell">' + (x.cap ? capJo(x.cap).toFixed(1) + '조 원' : '—') + '</td><td class="mncoverage">' + '<strong>' + x.coverage + '</strong> / 24<small>개월 수집</small></td>' + months.map((p,i) => {
+      return '<tr data-mrow="' + esc(x.code) + '"><th scope="row"><button class="mncompany" data-mcode="' + esc(x.code) + '" title="' + esc(x.orig + ' · ' + (n.scope || basis)) + '"><i>' + esc(x.code) + '</i><span>' + esc(x.ko) + '</span></button></th><td class="mncapcell">' + mnWon(x.cap) + '</td>' + months.map((p,i) => {
         const value = mnHeatValue(x.series.get(p));
         const rounded = value === null ? null : Math.round(value);
         // TDnet·JPX 공시 목록을 다 훑어 그 달 월차 공시가 **실제로 없었던** 칸은 「없음」(회원님 11/04: 더블체크해서 없다고 표기)
         const none = value === null && (D.monNone || {})[x.code] && D.monNone[x.code].includes(p);
-        const label = rounded === null ? (none ? '없음' : '—') : (rounded > 0 ? '+' : '') + rounded + '%';
-        const color = value === null ? '#526980' : rounded === 0 ? '#9aaabd' : value > 0 ? '#ffaaa5' : '#72d8bd';
-        const bg = value === null ? 'transparent' : 'rgba(' + (value >= 0 ? '191,92,91,' : '32,150,120,') + (.06 + Math.min(Math.abs(value),40) / 40 * .46).toFixed(3) + ')';
+        const label = rounded === null ? (none ? '없음' : '—') : (rounded > 0 ? '+' : '') + (rounded || 0) + (i === 23 ? '%' : '');
+        const color = !rounded ? (value === null ? '#526980' : '#93a4b1') : Math.abs(value) >= 12 || i === 23 ? '#fff' : rounded > 0 ? '#ffb3bc' : '#a5e3c4';
+        const bg = value === null ? 'transparent' : !rounded ? 'rgba(120,140,155,.08)' :
+          'rgba(' + (rounded > 0 ? '240,67,90,' : '60,160,120,') + (.08 + Math.min(Math.abs(value), 30) / 30 * .62).toFixed(2) + ')';
         const tip = x.ko + ' · ' + p + ' · ' + basis + ' · ' + (n.scope || '') + ' · ' + (value === null ? (none ? '이 달은 월차 공시가 없음(TDnet·JPX 공시 목록 확인)' : mnHeatReason(x.code,p)) : '전년동월비 ' + (Math.round(value*10)/10) + '%');
-        return '<td class="' + (i === 23 ? 'mnlatestcol ' : '') + (p.endsWith('-01') ? 'mnyear' : '') + '" style="color:' + color + ';background:' + bg + '"><button class="mncell" data-mcode="' + esc(x.code) + '" data-mperiod="' + p + '" title="' + esc(tip) + '" aria-label="' + esc(tip) + '">' + label + '</button></td>';
+        return '<td class="' + (value === null ? 'no ' : '') + (i === 23 ? 'mnlatestcol ' : '') + (p.endsWith('-01') ? 'mnyear' : '') + '" style="color:' + color + ';background:' + bg + '"><button class="mncell" data-mcode="' + esc(x.code) + '" data-mperiod="' + p + '" title="' + esc(tip) + '" aria-label="' + esc(tip) + '">' + label + '</button></td>';
       }).join('') + '</tr>';
-    }).join('') + '</tbody></table></div>';
+    };
+    html += list.slice(0, MN_FIRST).map(row).join('') + (list.length > MN_FIRST ? '<tr class="mnrest"><td colspan="26"></td></tr>' : '') + '</tbody></table></div>';
   }
-  host.innerHTML = html + '<div class="mnfoot">전년동월비 증감률 · 정수 반올림 · 수집된 시총·설정 환율 기준 · 기존점/전점 등 비교 기준은 기업명 아래 표시. 기업명이나 숫자를 누르면 상세 내용을 확인할 수 있습니다.</div>';
+  host.innerHTML = html;
   const board = host.querySelector('.mnboard:has(.mnmatrix)');
+  const rest = list.length > MN_FIRST ? host.querySelector('.mnrest') : null;
+  mnMore = null;
   if (board) {
+    if (rest) mnFill(board, rest, list, row);
     board.scrollLeft = mnCompareScroll ? mnCompareScroll.left : board.scrollWidth;
     board.scrollTop = mnCompareScroll ? mnCompareScroll.top : 0;
     board.addEventListener('scroll', () => { mnCompareScroll = {left:board.scrollLeft, top:board.scrollTop}; }, {passive:true});
@@ -10467,6 +11855,8 @@ function mnPctText(v) {
   const n = Math.round(d);
   return {txt:(n >= 0 ? '+' : '') + n + '%', cls:n >= 0 ? 'up' : 'dn'};
 }
+
+addEventListener('keydown', e => { if (mnMore && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') mnMore(1e9); });      // 월매출 표 — 브라우저 찾기에는 다 있게
 
 function mnLatestSnapshot(num, target) {
   if (!num || !num.verified || !num.latest) return '';
@@ -10569,27 +11959,24 @@ function openMonthly(code) {
   // 실적 캘린더 범위 밖이라 ROWS 에 없는 회사도 월차 목록에서는 열려야 한다.
   const rows = MN.filter(r => r[2] === code).sort((a,b) => a[0].localeCompare(b[0]));
   if (!rows.length) return;
+  if (!coReady(key)) { coNeed(key).then(() => openMonthly(code), () => {}); return; }      // 회사 소개 한 줄
   const r = rows[rows.length - 1];
   mdKey = key;
-  document.getElementById('mdTitle').innerHTML = FL('jp') + ' ' + esc(r[3]) +
-    ' (' + esc(code) + ')';
-  document.getElementById('mdSub').textContent = r[4] && r[4] !== r[3] ? r[4] : '';
-  document.getElementById('mdList').innerHTML =
-    '<dt>최근 월차 발표</dt><dd>' +
-      (r[11] === 'official' ? esc(r[0]) : '미확인') + '</dd>' +
-    '<dt>대상월</dt><dd>' + esc(r[5] || '—') + '</dd>' +
-    (r[9] ? '<dt>시가총액</dt><dd>' + capKo(r[9]) + '</dd>' : '') +
-    (r[10] ? '<dt>업종</dt><dd>' + esc(r[10]) + '</dd>' : '') +
-    '<dt>시장</dt><dd>일본</dd>';
+  mdHead('jp', r[3], code, r[4] && r[4] !== r[3] ? r[4] : '');
+  mdInfo([['최근 월차 발표', r[11] === 'official' ? esc(r[0]) : '미확인'], ['대상월', esc(r[5] || '—')],
+    r[9] && ['시가총액', capKo(r[9])], r[10] && ['업종', esc(r[10] === '情報通信' ? '정보·통신' : r[10])], ['시장', '일본']], key);
   const L = links('jp', code);
   const a1 = document.getElementById('mdLink1'), a2 = document.getElementById('mdLink2');
   a1.textContent = L[0]; a1.href = L[1];
   a2.textContent = L[2]; a2.href = L[3];
   document.getElementById('mdFin').innerHTML = monthlyBlock(code);
+  mdTopUp(key);
   ccReset(null);
   document.getElementById('mdBack').hidden = false;
 }
 
+let gMkt = '';
+const gOpen = new Set();
 function renderGroups() {
   // 종목마다 한 줄만 남긴다. 오늘 이후 일정이 있으면 그 중 가장 이른 것,
   // 없으면 가장 최근 과거 일정. VIEW가 날짜 오름차순이라 한 번만 훑으면 된다.
@@ -10599,92 +11986,88 @@ function renderGroups() {
     const k = keyOf(r), cur = first.get(k);
     if (!cur || (cur[0] < D.today && (r[0] >= D.today || r[0] > cur[0]))) first.set(k, r);
   }
-  // 시장을 가로질러 보는 중이면 시장별로 묶어서 낸다. 테마 이름이 시장마다
-  // 겹치므로(둘 다 '금융'이 있다) 한 통에 부으면 섞여버린다.
-  const shownMkts = onMkts();
-  let shown = 0, dictTotal = 0, html = '';
-  for (const m of shownMkts) {
-    const order = D.groupOrder[m] || [];
-    const perGroup = {};
-    for (const g of order) perGroup[g] = [];
-    for (const [k, r] of first) {
-      if (r[9] !== m) continue;
-      const g = NOTE[k][2];
-      if (perGroup[g]) perGroup[g].push(r);
-    }
-    const boxes = order.filter(g => perGroup[g].length).map(g => {
-      const rs = perGroup[g].sort((a, b) => a[0] < b[0] ? -1 : 1);
-      shown += rs.length;
-      return '<div class="gbox m-' + m + '"><h3>' + esc(g) +
-        '<span class="gn">' + rs.length + '종목</span></h3>' +
-        rs.map(r => {
-          const nt = NOTE[keyOf(r)], past = r[0] < D.today;
-          // 칩·표와 같은 data-key/data-date 를 달아 둔다. 이벤트 위임이 그대로
-          // 받아 같은 상세창을 연다 — 여기만 안 열리면 그게 더 헷갈린다.
-          return '<div class="grow" data-key="' + esc(keyOf(r)) +
-            '" data-date="' + r[0] + '"><span class="gc">' + esc(r[1]) + '</span>' +
-            '<span class="gk">' + esc(nt[0]) +
-            ' <span class="ge">' + esc(nt[1]) + '</span></span>' +
-            '<span class="gd' + (past ? ' past' : '') + '">' + r[0].slice(5) +
-            ' <span class="qtag">' + esc(r[4]) + '</span></span></div>';
-        }).join('') + '</div>';
-    }).join('');
-    dictTotal += Object.keys(NOTE).filter(k => k.startsWith(m + ':')).length;
-    if (!boxes) continue;
-    if (!mkt) html += '<h3 class="gmkt m-' + m + '">' + FL(m) + ' ' +
-                      esc(MKT[m].ko) + '</h3>';
-    html += '<div class="groups">' + boxes + '</div>';
-  }
-  document.getElementById('groups').innerHTML =
-    html || '<div class="empty">수집된 주목종목 일정이 없습니다.</div>';
-  document.getElementById('gMeta').textContent =
-    shown + '종목 / 사전 등재 ' + dictTotal + '종목';
-}
-
-/* ── 일자별 막대 ──────────────────────────────────────────── */
-function renderBars() {
-  const src = [...new Set(onMkts().flatMap(m => D.okDays[m] || []))].sort();
-  const days = src.filter(d => (byDate.get(d) || []).length);
-  const svg = document.getElementById('bars');
-  const viewport = document.getElementById('dailyChartScroll');
-  const H = 280, PAD_L = 12, PAD_B = 52, PAD_T = 24, bw = 56;
-  const W = Math.max(viewport.clientWidth - 24, days.length * bw + PAD_L * 2, 1);
-  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-  svg.style.width = W + 'px';
-  if (!days.length) {
-    svg.innerHTML = '';
-    viewport.scrollLeft = 0;
-    delete viewport.dataset.focusKey;
-    return;
-  }
-  const max = Math.max(...days.map(d => byDate.get(d).length), 1);
-  const wk = new Set(weekDays(week));
-  const parts = days.map((d, i) => {
-    const v = byDate.get(d).length;
-    const h = (H - PAD_B - PAD_T) * v / max;
-    const x = PAD_L + i * bw, y = H - PAD_B - h;
-    const label = d.slice(5).replace('-', '/');
-    return '<g><rect class="b' + (wk.has(d) ? ' wk' : '') + '" x="' + (x + bw * .12).toFixed(1) +
-      '" y="' + y.toFixed(1) + '" width="' + (bw * .76).toFixed(1) + '" height="' +
-      Math.max(h, 1).toFixed(1) + '" data-date="' + d + '"><title>' + d + ' · ' +
-      v + '건</title></rect>' +
-      (v >= max * .45 ? '<text class="vl" x="' + (x + bw / 2).toFixed(1) + '" y="' +
-        (y - 5).toFixed(1) + '" text-anchor="middle">' + v + '</text>' : '') +
-      '<text class="date" x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - PAD_B + 21) +
-      '" text-anchor="middle">' + label + '</text>' +
-      '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - PAD_B + 39) +
-      '" text-anchor="middle">' + d.slice(0, 4) + '</text></g>';
+  const ms = onMkts().filter(m => [...first.values()].some(r => r[9] === m));
+  const m = ms.includes(gMkt) ? gMkt : ms[0];                  // 나라는 하나씩(12/24) — 다 이으면 화면 여덟 장 길이였다
+  mktTabs('gTabs', ms, m);
+  const per = {};
+  let shown = 0;
+  for (const [k, r] of first) if (r[9] === m) (per[NOTE[k][2]] = per[NOTE[k][2]] || []).push(r);
+  const row = r => {
+    const nt = NOTE[keyOf(r)], past = r[0] < D.today;
+    // 칩·표와 같은 data-key/data-date — 이벤트 위임이 그대로 받아 같은 상세창을 연다
+    return '<div class="grow" data-key="' + esc(keyOf(r)) + '" data-date="' + r[0] + '" title="' + esc(nt[1] + ' · ' + r[4]) + '"><span class="gc">' + esc(r[1]) + '</span>' +
+      '<span class="gk">' + esc(nt[0]) + '</span><span class="gd' + (past ? ' past' : '') + '">' + +r[0].slice(5, 7) + '/' + +r[0].slice(8) +
+      '<small>' + '일월화수목금토'[new Date(r[0] + 'T00:00:00Z').getUTCDay()] + '</small></span></div>';
+  };
+  const N = 7;
+  const html = (D.groupOrder[m] || []).filter(g => per[g]).map(g => {
+    const rs = per[g].sort((a, b) => a[0] < b[0] ? -1 : 1), next = rs.filter(r => r[0] >= D.today), past = rs.filter(r => r[0] < D.today).reverse();
+    shown += rs.length;
+    const id = m + '|' + g, all = gOpen.has(id + '|n'), po = gOpen.has(id + '|p');
+    const top = next.length ? next : past, rest = top.length - N;       // 앞으로 나올 곳이 없는 테마는 최근 발표를 바로 보인다
+    const btn = (w, on, t) => '<button type="button" data-gopen="' + esc(id + '|' + w) + '">' + t + (on ? ' ▴' : ' ▾') + '</button>';
+    return '<div class="gbox m-' + m + '"><h3>' + esc(g) + '<span class="gn">' + rs.length + '종목</span></h3>' +
+      (all ? top : top.slice(0, N)).map(row).join('') + (next.length && po ? past.map(row).join('') : '') +
+      '<div class="gmore">' + (rest > 0 ? btn('n', all, all ? '접기' : '나머지 ' + rest + '곳') : '') +
+      (next.length && past.length ? btn('p', po, '이미 발표 ' + past.length + '곳') : '') + '</div></div>';
   }).join('');
-  svg.innerHTML = parts;
-  // Refocus only when the selected week or available dates change.
-  const focusKey = week + '|' + onMkts().join(',') + '|' + days.join(',');
-  if (viewport.dataset.focusKey !== focusKey) {
-    let i = days.findIndex(d => d >= week);
-    if (i < 0) i = days.length - 1;
-    viewport.scrollLeft = Math.max(0, PAD_L + (i + .5) * bw - viewport.clientWidth / 2);
-    viewport.dataset.focusKey = focusKey;
-  }
+  document.getElementById('groups').innerHTML = html ? '<div class="groups">' + html + '</div>' : '<div class="empty">수집된 주목종목 일정이 없습니다.</div>';
+  document.getElementById('gMeta').textContent = shown + '종목';
 }
+/* 제목 오른쪽 나라 단추 — 현황판·테마별이 같이 쓴다 */
+function mktTabs(id, ms, on) {
+  document.getElementById(id).innerHTML = ms.map(m => '<button type="button" data-mt="' + m + '" class="' + (m === on ? 'on' : '') + '">' + FL(m) + ' ' + esc(MKT[m].ko) + '</button>').join('');
+}
+document.getElementById('gTabs').addEventListener('click', e => { const b = e.target.closest('[data-mt]'); if (b) { gMkt = b.dataset.mt; renderGroups(); } });
+document.getElementById('groups').addEventListener('click', e => {
+  const b = e.target.closest('[data-gopen]'); if (!b) return;
+  const k = b.dataset.gopen; gOpen.has(k) ? gOpen.delete(k) : gOpen.add(k); renderGroups();
+});
+
+/* ── 일자별 막대 — 11주를 한 화면에(12/24). 막대 높이는 보이는 기간 안에서 견준다: 예전엔 1년치 최고(실적철)에 맞춰
+   평소 주가 바닥에 깔렸다. 캘린더의 주를 옮기면 그 주로 다시 맞춘다. ───────────────────── */
+let dyFrom = '', dyWeek = '', dyW = 0;
+/* 막대 위 숫자가 겹치지 않게 — 칸보다 넓은 숫자는 조금 줄이고, 옆 숫자와 높이까지 비슷하면 하나를 한 줄 올린다.
+   hs: 막대 높이, ns: 건수, pitch: 막대 한 칸 폭 → [글자 크기, 올릴 px] */
+function dyLab(hs, ns, pitch) {
+  const f = ns.map(v => Math.min(15, (pitch + 3) / (String(v).length * .58))), w = ns.map((v, i) => String(v).length * .58 * f[i]), y = hs.slice();
+  for (let t = 0; t < 12; t++) for (let i = 1; i < ns.length; i++) {
+    if (!ns[i] || !ns[i - 1] || (w[i] + w[i - 1]) / 2 <= pitch - 1 || Math.abs(y[i] - y[i - 1]) >= 14) continue;
+    const up = y[i] === y[i - 1] ? (i % 2 ? i : i - 1) : y[i] > y[i - 1] ? i : i - 1;
+    y[up] = y[up === i ? i - 1 : i] + 14;
+  }
+  return ns.map((v, i) => [f[i], y[i] - hs[i]]);
+}
+function renderBars() {
+  const el = document.getElementById('bars'), N = 11;
+  const add = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+  const mon = d => add(d, -((new Date(d + 'T00:00:00Z').getUTCDay() + 6) % 7));
+  const sel = mon(week);
+  if (dyWeek !== week || !dyFrom) { dyFrom = add(sel, -14); dyWeek = week; }
+  const ok = new Set(onMkts().flatMap(m => D.okDays[m] || [])), cnt = d => ok.has(d) ? (byDate.get(d) || []).length : 0;
+  const md = d => +d.slice(5, 7) + '/' + +d.slice(8);
+  const ws = Array.from({ length: N }, (_, i) => {
+    const s = add(dyFrom, i * 7), days = [];
+    for (let j = 0; j < 7; j++) { const d = add(s, j), v = cnt(d); if (j < 5 || v) days.push([d, v]); }
+    return [s, days];
+  });
+  const max = Math.max(1, ...ws.flatMap(w => w[1].map(x => x[1])));
+  document.getElementById('dyMeta').textContent = dyFrom.slice(0, 4) + '년 ' + md(dyFrom) + ' ~ ' + md(add(dyFrom, N * 7 - 3));
+  dyW = el.clientWidth || 1200;
+  el.innerHTML = ws.map(([s, days]) => {
+    const hs = days.map(x => x[1] ? Math.max(3, x[1] / max * 100) : 0), lb = dyLab(hs, days.map(x => x[1]), (dyW / N - 6) / days.length);
+    return '<div class="dyc' + (s === sel ? ' on' : '') + '" data-dw="' + s + '"><div class="b">' + days.map(([d, v], i) =>
+      '<div title="' + d + ' · ' + v + '건"><b style="font-size:' + lb[i][0].toFixed(1) + 'px;margin-bottom:' + lb[i][1].toFixed(1) + 'px">' + (v || '') + '</b><i style="height:' + hs[i].toFixed(1) + 'px"></i></div>').join('') +
+      '</div><p>' + md(s) + ' ~ ' + md(add(s, 4)) + '<small>' + days.reduce((a, x) => a + x[1], 0).toLocaleString() + '건</small></p></div>';
+  }).join('');
+}
+addEventListener('resize', () => { const w = document.getElementById('bars').clientWidth; if (w && dyFrom && Math.abs(w - dyW) > 20) renderBars(); });
+function dyMove(n) {
+  if (n) dyFrom = new Date(Date.parse(dyFrom + 'T00:00:00Z') + n * 7 * 864e5).toISOString().slice(0, 10);
+  else { const d = new Date(D.today + 'T00:00:00Z'); dyFrom = new Date(+d - ((d.getUTCDay() + 6) % 7 + 14) * 864e5).toISOString().slice(0, 10); }
+  renderBars();
+}
+document.getElementById('dyTabs').addEventListener('click', e => { const b = e.target.closest('[data-dy]'); if (b) dyMove(+b.dataset.dy); });
 
 /* ── 전체 표 ──────────────────────────────────────────────── */
 let sortKey = 0, sortDir = 1;
@@ -10804,34 +12187,82 @@ function coLoad(k) {
     }
   }).catch(() => { CO[k] = 0; });
 }
+let mdWait = null;
+function mdGo() {                                // 기다리던 상세창의 자료가 왔다 — 아직 그 창이 열려 있으면 그린다
+  const w = mdWait;
+  if (!w || !D_FULL || !coReady(w[0])) return;
+  mdWait = null;
+  if (mdKey === w[0]) openModal(w[0], w[1]);      // 닫으면 mdKey 가 비므로 다시 뜨지 않는다
+}
+let mdTop = null;                                // 창이 다 그려지면 맨 위에 붙일 한 줄(월매출 칸을 눌렀을 때) — [종목, 줄]
+function mdTopUp(k) { const t = mdTop; if (t && t[0] === k) { mdTop = null; document.getElementById('mdFin').prepend(t[1]); } }
+/* 상세창 위 한 줄(이름·코드)과 정보 칸 — openModal·openMonthly 가 같이 쓴다 */
+function mdHead(m, name, code, sub) {
+  const t = document.getElementById('mdTitle'), s = document.getElementById('mdSub');
+  t.innerHTML = FL(m) + '<span>' + esc(name) + '</span><span class="cd m-' + m + '">' + esc(code) + '</span>';
+  s.textContent = s.title = sub;
+}
+/* 회사 소개 상자 — 하는 일이 크게, 업종·시장이 옆에(회원님 12/24 시안 「나」) */
+function coHero(rows, k) {
+  const get = n => (rows.find(x => x[0] === n) || [])[1] || '';
+  const sec = get('업종'), mk = get('시장'), rest = rows.filter(x => x[0] !== '업종' && x[0] !== '시장');
+  const ko = (D.descKo && D.descKo[k] || '').trim(), raw = ko ? '' : (D.desc && D.desc[k] || '').trim();
+  const cut = /^(.{4,}?[가-힣)\]])\.\s+(.+)$/.exec(ko);             // 첫 문장을 크게, 나머지는 아랫줄에
+  const main = (cut ? cut[1] : ko || raw).replace(/([가-힣)\]])\.$/, '$1'), more = cut ? cut[2].replace(/\.$/, '') : '';
+  const big = main || sec;                                        // 소개가 없는 회사는 업종을 크게
+  return '<div class="cohd"><div class="cot">' + (sec && main ? '<span class="cos">' + sec + '</span>' : '') +
+    (mk ? '<span class="com">' + mk + '</span>' : '') + rest.map(x => '<span class="cor">' + x[0] + '<b>' + x[1] + '</b></span>').join('') + '</div>' +
+    (big ? '<div class="cob"><p class="co1' + (raw ? ' raw' : main.length > 60 ? ' s3' : main.length > 31 ? ' s2' : '') + '">' + (main ? esc(main) : big) + '</p>' +
+      (more ? '<p class="co2">' + esc(more) + '</p>' : '') + '</div>' : '') + '</div>';
+}
+function mdInfo(rows, k) {
+  document.getElementById('mdList').innerHTML = coHero(rows.filter(Boolean), k);
+}
+
 function openModal(k, dt) {
   const r = (byDate.get(dt) || []).find(x => keyOf(x) === k) || rowOfKey(k);
   if (!r) return;
   mdKey = k;
+  if (!D_FULL || !coReady(k)) {               // 자료가 아직 오는 중 — 창만 먼저 열고, 다 오면(esFull·mdGo) 다시 연다
+    mdWait = [k, dt];
+    const shell = () => {
+      if (mdKey !== k || !mdWait || mdWait[0] !== k) return;
+      mdHead(r[9], r[2], r[1], '불러오는 중…');
+      for (const id of ['mdList', 'mdFin']) document.getElementById(id).innerHTML = '';
+      document.getElementById('mdTabs').hidden = true;
+      document.getElementById('mdBack').hidden = false;
+    };
+    // 닫힌 창에 남은 앞 회사 그림은 먼저 비운다 — 텔레그램 그림을 찍는 서버가 앞 회사 것을 찍지 않게
+    if (document.getElementById('mdBack').hidden) for (const id of ['mdList', 'mdFin']) document.getElementById(id).innerHTML = '';
+    if (D_FULL) setTimeout(shell, 150); else shell();      // 조각은 대개 이 안에 온다 — 빈 창을 먼저 그렸다 다시 그리면 두 번 일이다
+    coNeed(k).then(mdGo, () => {
+      shell();
+      if (mdWait && mdWait[0] === k && mdKey === k) document.getElementById('mdFin').innerHTML = '<p class="finnote">자료를 못 불러왔습니다. 창을 닫고 다시 눌러 주세요.</p>';
+    });
+    return;
+  }
   try { coLoad(k); } catch (e) {}
   const nt = NOTE[k], m = r[9], code = r[1];
-  document.getElementById('mdTitle').innerHTML =
-    FL(m) + ' ' + esc(r[2]) + ' (' + esc(code) + ')' +
-    (D.fin && D.fin[k] ? ' <button type="button" class="btn cmpadd" data-k="' + esc(k) + '">📊 비교에 더하기</button>' : '');
-  document.getElementById('mdSub').textContent =
-    altOf(r).concat(r[8] === 0 ? ['한글 표기는 기계 변환'] : []).join(' · ');
+  mdHead(m, r[2], code, altOf(r).concat(r[8] === 0 ? ['한글 표기는 기계 변환'] : []).join(' · '));
   const dd = Math.round((parse(r[0]) - parse(D.today)) / 86400000);
   const dn = doneInfo(r);
-  document.getElementById('mdList').innerHTML =      // 발표일·분기·테마 줄은 뺐다(회원님 11/03)
-    (!r[0] ? '<dt>실적 발표일</dt><dd>아직 잡히지 않음 <span class="dim">' + (m === 'kr' ? '(발표일 공시를 아직 못 받은 회사)' : '(실적 캘린더에 날짜가 없는 회사 — 갓 상장했거나 일정을 못 받은 회사)') + '</span></dd>' : '') +
-    (r[10] ? '<dt>발표 시각</dt><dd>' + esc(r[10]) +
-             (r[10] === '장전' ? ' (Before Open)' : r[10] === '장중' ? ' (Market Hours)' : ' (After Close)') +
-             (r[13] ? ' · 한국 ' + esc(r[12].slice(5).replace('-', '/')) + ' ' + r[13] + (r[14] === 2 ? ' (회사 예정 시각)' : r[14] ? ' (실제 공시 시각)' : '경') : '') + '</dd>' : '') +
-    (r[11] || liveCap(k) ? '<dt>시가총액</dt><dd>' + capKo(r[11], k) + '</dd>' : '') +
-    (r[5] ? '<dt>업종</dt><dd>' + esc(r[5]) + '</dd>' : '') +
-    '<dt>시장</dt><dd>' + esc(MKT[m].ko) + (r[6] ? ' · ' + esc(r[6]) : '') + '</dd>';
+  const fcst = fcstTable(m, code);
+  mdInfo([                                          // 발표일·분기·테마 줄은 뺐다(회원님 11/03)
+    !r[0] && ['실적 발표일', '아직 잡히지 않음 <span class="dim">' + (m === 'kr' ? '(발표일 공시를 아직 못 받은 회사)' : '(실적 캘린더에 날짜가 없는 회사)') + '</span>'],
+    r[10] && ['발표 시각', (r[13] ? esc(r[12].slice(5).replace('-', '/')) + ' ' + r[13] + (r[14] === 2 ? ' (회사 예정 시각)' : r[14] ? ' (실제 공시 시각)' : '경') + ' · ' : '') + esc(r[10])],
+    // 연간 표 위에 시총 상자가 있으면 여기서는 뺀다 — 같은 값이 두 번 나왔다
+    !fcst.includes('class="capbox"') && (r[11] || liveCap(k)) && ['시가총액', capKo(r[11], k)],
+    r[5] && ['업종', esc(r[5] === '情報通信' ? '정보·통신' : r[5])],
+    ['시장', esc(MKT[m].ko) + (r[6] ? ' · ' + esc(r[6]) : '')]], k);
   const L = links(m, code);
   const a1 = document.getElementById('mdLink1'), a2 = document.getElementById('mdLink2');
   a1.textContent = L[0]; a1.href = L[1];
   a2.textContent = L[2]; a2.href = L[3];
+  if (!MD_FIN || MD_FIN[0] !== m || MD_FIN[1] !== code) FIN_OFF = new Set();
   MD_FIN = [m, code];
   document.getElementById('mdFin').innerHTML =
     finBlock(m, code) + (m === 'jp' ? monthlyBlock(code) : '');
+  mdTopUp(k);
   if (CC.k !== k || document.getElementById('mdBack').hidden) ccReset(k);
   document.getElementById('mdBack').hidden = false;
   // 새 회사는 늘 맨 위에서 — 앞 회사를 내려 보던 자리에서 시작하던 것(회원님 11/29). 그림이 늦게 차도 한 번 더.
@@ -10851,12 +12282,15 @@ function ccReset(k) {
   tabs.hidden = !has;
   tabs.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.p === 'fin'));
   document.getElementById('mdFin').hidden = false;
+  document.getElementById('mdList').hidden = false;
   const cc = document.getElementById('mdCC'); cc.hidden = true; cc.innerHTML = '';
 }
 function ccTab(p) {
   CC.tab = p;
   document.querySelectorAll('#mdTabs button').forEach(b => b.classList.toggle('on', b.dataset.p === p));
   document.getElementById('mdFin').hidden = p !== 'fin';
+  document.getElementById('mdList').hidden = p !== 'fin';
+  document.querySelector('#mdBack .md').scrollTop = 0;
   const cc = document.getElementById('mdCC'); cc.hidden = p !== 'cc';
   if (p !== 'cc') return;
   const k = CC.k, f = k.replace(':', '_');
@@ -11187,8 +12621,7 @@ function holdersBox(key) {
 // 기간 버튼(YTD~10년) · 실적 발표일 점선과 「실적 발표 후 주가 반응」 · 끌면 그 구간 수익률.
 // 반응 셈: 장후 = 발표일 종가→다음 거래일 종가, 장전 = 전날→발표일, 장중 = 전날→다음 거래일(이틀).
 const PX = {};
-let PXLOG = false;
-try { PXLOG = localStorage.getItem('es.pxlog') === '1'; } catch (e) {}
+let PXLOG = !!ES_KEEP.pxlog;
 function pxSlot(key) {
   if (!RT) return '';
   setTimeout(() => pxFill(key), 0);
@@ -11277,6 +12710,9 @@ function pxRender(key) {
   const idx = d => { let a = 0, b = all.length - 1; while (a < b) { const c = (a + b) >> 1; if (all[c][0] < d) a = c + 1; else b = c; } return a; };
   const ev = S.ev.filter(e => e[0] >= pts[0][0] && e[0] <= last);
   const many = ev.length > 14;
+  // 왼쪽 끝 날짜가 줄머리 「실적 발표일」을 덮었다(12/23 일본오라클 1년) — 글씨만 오른쪽으로 비키고, 다음 날짜에 닿으면 줄머리를 뺀다
+  const evx = ev.map(e => tx(e[0])), HX = 112, evNear = ev.length && (!many || ev.length === 1) && evx[0] < HX;
+  const evShift = evNear && (ev.length < 2 || evx[1] - HX > 58), evHead = !evNear || evShift;
   let rlab = '';
   ev.forEach((e, k) => {
     const i = idx(e[0]);                                   // 발표일과 같거나 바로 뒤 거래일
@@ -11291,9 +12727,10 @@ function pxRender(key) {
     s += '<line x1="' + x.toFixed(1) + '" y1="' + (T - 8) + '" x2="' + x.toFixed(1) + '" y2="' + BASE + '" style="stroke:' +
       (lastEv ? '#ED7D31' : 'rgba(255,255,255,.28)') + ';stroke-dasharray:4 4;stroke-width:' + (lastEv ? 1.8 : 1.2) + '"/>';
     if (many && !lastEv) return;
-    s += '<text class="fx' + (lastEv ? ' now' : '') + '" x="' + x.toFixed(1) + '" y="' + (T - 34) + '" text-anchor="middle" style="font-size:15px;font-weight:700">' +
+    const lx = k === 0 && evShift ? HX : x;
+    s += '<text class="fx' + (lastEv ? ' now' : '') + '" x="' + lx.toFixed(1) + '" y="' + (T - 34) + '" text-anchor="middle" style="font-size:15px;font-weight:700">' +
       (+e[0].slice(5, 7)) + '/' + e[0].slice(8, 10) + '</text>' +
-      '<text class="vn" x="' + x.toFixed(1) + '" y="' + (T - 14) + '" text-anchor="middle" style="font-size:17px;font-weight:800;fill:' +
+      '<text class="vn" x="' + lx.toFixed(1) + '" y="' + (T - 14) + '" text-anchor="middle" style="font-size:17px;font-weight:800;fill:' +
       (r >= 0 ? '#ff6b6b' : '#5fb3ff') + '">' + (r >= 0 ? '+' : '') + (r * 100).toFixed(1) + '%</text>';
   });
   if (ohlc && bars.length) {
@@ -11326,7 +12763,7 @@ function pxRender(key) {
       '<text x="' + mx + '" y="' + (BASE - 15) + '" text-anchor="middle" style="font-size:16px;font-weight:800;fill:' + c + '">' +
       (r >= 0 ? '+' : '') + (r * 100).toFixed(1) + '%  <tspan style="fill:#9fb0c0;font-weight:600;font-size:14px">' + dd(a[0]) + ' → ' + dd(b[0]) + '</tspan></text>';
   }
-  if (ev.length) s += '<text class="fx now" x="4" y="' + (T - 34) + '" style="font-size:14px;font-weight:700">실적 발표일</text>' +   // 회원님 11/03 — 줄머리에 이름만
+  if (ev.length && evHead) s += '<text class="fx now" x="4" y="' + (T - 34) + '" style="font-size:14px;font-weight:700">실적 발표일</text>' +   // 회원님 11/03 — 줄머리에 이름만
     '<text class="fx" x="4" y="' + (T - 14) + '" style="font-size:14px;font-weight:700">주가 반응</text>';
   S.view = { pts, tx, L, R, W };
   const r1 = pts[n - 1][1] / pts[0][1] - 1;
@@ -11342,7 +12779,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('.pxb');
   if (!b) return;
   const S = PX[b.dataset.pxk]; if (!S) return;
-  if (b.dataset.r === 'log') { PXLOG = !PXLOG; try { localStorage.setItem('es.pxlog', PXLOG ? '1' : ''); } catch (er) {} }
+  if (b.dataset.r === 'log') PXLOG = !PXLOG;
   else { S.range = b.dataset.r; S.sel = null; }
   const el = document.querySelector('.pxslot[data-key="' + b.dataset.pxk + '"]'); if (el) el.innerHTML = pxRender(b.dataset.pxk);
 });
@@ -11423,7 +12860,11 @@ function finBlock(m, code) {
     .filter(l => !rg || (cmpQi(l) != null && cmpQi(l) >= rg[0] && cmpQi(l) <= rg[1])) : null;
   // 기간을 안 좁혔으면(양 끝) 사업부 그림을 실적 첫 분기에서 자르지 않는다 — 사업부가 실적보다 옛 해까지 있으면 다 보이게
   // (12/17 타이거메드: 실적은 1Q19 부터, 사업부는 1H18 부터)
-  SEG_RG = rg ? [rgOpen[0] ? -1e9 : rg[0], rgOpen[1] ? 1e9 : rg[1]] : null;
+  // 다만 **끌어서 고른 기간**이면 고른 그대로 자른다 — 실적(1Q18~)보다 옛 분기가 있는 그림(메타 광고 1Q16~)에서 1Q18~3Q26 을 골라도
+  // 실적 쪽 '전체'와 같다고 보고 안 잘랐다(회원님 12/23 "왜 드래그하면 확대가 안되냐").
+  const sa = rg && !FINRG.full && !FINRG.w ? cmpQi(FINRG.a) : null, sb = sa != null ? cmpQi(FINRG.b) : null;
+  SEG_RG = rg ? [sa != null && sa <= rg[0] ? sa : rgOpen[0] ? -1e9 : rg[0],
+    sb != null && sb < FINRG_UI[0] ? sb : rgOpen[1] ? 1e9 : rg[1]] : null;
   html += tools;
   if (pts.length >= 2) html += finChart(f, rg) + mgChart(f0);
   // 반기에만 이익을 내는 유럽 회사 — 위는 분기 매출, 아래에 반기 매출·영업이익률을 따로(회원님 12/9 '분기 매출 + 반기 이익')
@@ -11459,9 +12900,13 @@ function finBlock(m, code) {
   // 지역별 매출 · 수주 — 사업부 그림과 같은 꼴(숫자 + YoY, 범례로 끄고 켬). 회원님 11/02.
   const gg = usdSeg(D.geo && D.geo[key], cur0), og = usdSeg(D.ord && D.ord[key], cur0);
   if (gg) html += segChart(gg, f.cur || 'USD');
+  const g2 = usdSeg(D.geo2 && D.geo2[key], cur0);   // 회사 IR 의 자세한 지역(휴젤 톡신·필러, 12/23)
+  if (g2) html += segChart(g2, f.cur || 'USD');
   if (og) html += segChart(og, f.cur || 'USD');
   // 운영 지표(매장 수·회원 수 — 회원님 12/15 핏이지) — 지표마다 그림 하나. 단위가 돈이 아니라 환산하지 않는다.
-  ((D.kpi && D.kpi[key]) || []).forEach(k => { html += segChart(Object.assign({ kpi: 1 }, k), ''); });
+  // 값이 증가율인 지표(pctv — 메타 광고 Q·P, 12/23)는 매출용 규칙(4배 뛰면 기준 바뀜 등)을 안 거치고 바로 그린다
+  ((D.kpi && D.kpi[key]) || []).forEach(k => { const g = Object.assign({ kpi: 1 }, k);
+    html += k.pctv ? segDraw(g, k.names, onAxis(k.pts, k.names.length), '', '') : segChart(g, ''); });
   // 사업부·지역 그림 밑에도 같은 기간 막대 — 맨 위까지 올라가지 않고 고치게(회원님 12/10)
   // 사업부·지역 밑 기간 막대도 뺐다(12/12) — 각 차트의 분기 글씨 줄로 고른다
   html += rtSegBlock(key);
@@ -11906,7 +13351,9 @@ const qLab = (k, i) => k === 'Q' ? (i % 4 + 1) + 'Q' + String(Math.floor(i / 4))
 let SEG_RG = null;   // 상세창 기간 막대가 고른 칸(분기 번호) — 사업부·지역 그림도 그 기간만(12/10)
 function onAxis(rows, nn) {
   const r0 = onAxis0(rows, nn);
-  return SEG_RG ? r0.filter(r => { const q = cmpQi(r[0]); return q == null || (q >= SEG_RG[0] && q <= SEG_RG[1]); }) : r0;
+  if (!SEG_RG) return r0;
+  const r1 = r0.filter(r => { const q = cmpQi(r[0]); return q == null || (q >= SEG_RG[0] && q <= SEG_RG[1]); });
+  return r1.length ? r1 : r0;                            // 고른 기간(1Q16~4Q17)에 이 그림 분기가 하나도 없으면 그대로 다 보인다
 }
 function onAxis0(rows, nn) {
   if (!rows.length) return rows;
@@ -11946,6 +13393,67 @@ function segDraw(sg, names, pts, cur, tag) {
 let SEG_UVSET = null;
 const uvS = l => SEG_UVSET && SEG_UVSET.has(l) ? ';fill:#f0a030' : '';
 const uvQ = l => SEG_UVSET && SEG_UVSET.has(l) ? '?' : '';
+/* 여러 선 그림의 점 숫자 자리(실적 비교, 12/22). 칸(분기)마다 숫자를 점과 같은 위아래 순서로 세우고, 그 안에서
+   제 점에 가깝고 · 다른 숫자와 안 겹치고 · 선과 점을 덜 가리는 자리를 고른다. 옆 칸 숫자와도 안 겹치게 몇 번 되풀이한다.
+   그래도 겹치면(칸이 아주 많을 때) 옛 분기 숫자부터 t = null — 숨겨 두고 마우스를 올리면 보인다. */
+function fitLabs(its, o) {
+  const FS = o.FS, UP = FS * 0.74, DN = FS * 0.04, GAP = FS * 0.96, ST = 2;
+  const cw = ch => ch === '%' ? 0.9 : ch === ',' || ch === '.' ? 0.3 : ch === '-' ? 0.45 : 0.6;
+  its.forEach(q => { q.w = [...o.fmt(q.v)].reduce((a, ch) => a + cw(ch), 0) * FS; });
+  const T0 = Math.ceil(FS * 0.8), N = Math.max(1, Math.floor((o.BASE - 4 - T0) / ST) + 1);
+  const cols = {}, by = {};
+  its.forEach(q => { (cols[q.i] = cols[q.i] || []).push(q); (by[q.j] = by[q.j] || {})[q.i] = q; });
+  const lineY = (j, x) => {                                  // 선 j 의 x 자리 높이(선이 없는 자리는 null)
+    const L = lines[j];
+    for (const [a, b] of L) if (x >= a.x && x <= b.x) return a.yy + (b.yy - a.yy) * (x - a.x) / (b.x - a.x || 1);
+    return null;
+  };
+  const lines = {};
+  Object.keys(by).forEach(j => { lines[j] = Object.keys(by[j]).filter(i => by[j][+i + 1]).map(i => [by[j][i], by[j][+i + 1]]); });
+  its.forEach(q => {                                         // 자리마다의 값 — 숫자끼리의 겹침은 아래에서 더한다
+    const xs = [-0.5, -0.33, -0.17, 0, 0.17, 0.33, 0.5].map(k => q.x + k * q.w), hits = [];
+    Object.keys(lines).forEach(j => xs.forEach(x => { const v = lineY(j, x); if (v != null) hits.push(v); }));
+    const dots = its.filter(p => p !== q && Math.abs(p.x - q.x) < q.w / 2 + 3);
+    q.cost = [];
+    for (let g = 0; g < N; g++) {
+      const t = T0 + g * ST, top = t - UP, bot = t + DN, gap = bot < q.yy ? q.yy - bot : top > q.yy ? top - q.yy : -10;
+      let c = gap < 8 ? (8 - gap) * 7 : Math.max(0, gap - 13) * 1.1;
+      if ((top > q.yy) !== !!(o.pct && q.v < 0)) c += 3;      // 비기면 점 위(음수는 점 아래)
+      hits.forEach(v => { if (v > top - 2 && v < bot + 2) c += 7; });
+      dots.forEach(p => { if (p.yy > top - 5 && p.yy < bot + 5) c += 40; });
+      q.cost.push(c);
+    }
+  });
+  const ks = Object.keys(cols).map(Number).sort((a, b) => b - a), sp = Math.ceil(GAP / ST);
+  ks.forEach(i => cols[i].sort((p, q) => p.yy - q.yy));
+  for (let pass = 0; pass < 5; pass++) ks.forEach(i => {
+    const C = cols[i], near = its.filter(p => p.i !== i && p.t != null), F = [];
+    C.forEach((q, k) => {
+      const nb = near.filter(p => Math.abs(p.x - q.x) < (p.w + q.w) / 2 + 1), row = [], from = [];
+      let best = Infinity, bg = -1;
+      for (let g = 0; g < N; g++) {
+        const t = T0 + g * ST;
+        let c = q.cost[g];
+        nb.forEach(p => { const d = Math.abs(p.t - t); if (d < GAP) c += 150 + 300 * (1 - d / GAP); });
+        if (k) { const h = g - sp; if (h >= 0 && F[k - 1].row[h] < best) { best = F[k - 1].row[h]; bg = h; } c += best; }
+        row.push(c); from.push(bg);
+      }
+      F.push({ row, from });
+    });
+    let g = -1;
+    for (let k = C.length - 1; k >= 0; k--) {
+      const R = F[k].row, top = g < 0 ? N - 1 : g;
+      if (g < 0) { g = 0; for (let x = 1; x <= top; x++) if (R[x] < R[g]) g = x; }
+      C[k].t = isFinite(R[g]) ? T0 + g * ST : null;
+      g = k ? F[k].from[g] : g;
+      if (g < 0) { for (let m = k - 1; m >= 0; m--) C[m].t = null; break; }
+    }
+  });
+  its.slice().sort((p, q) => q.i - p.i).forEach((q, n, A) => {
+    if (q.t != null && A.slice(0, n).some(p => p.t != null && Math.abs(p.x - q.x) < (p.w + q.w) / 2 && Math.abs(p.t - q.t) < FS * 0.8)) q.t = null;
+  });
+  return its;
+}
 function segLines(names, pts, vis, opt) {
   // 선 그림 하나 — opt: { vals(i,j) -> 값|null, fmt, pct, H }
   // 생김새는 finChart 와 똑같이(회원님 11/02): 칸 30px · 좁으면 분기 이름을 세워 쓰고 · 글씨 13px 굵게 · 해마다 칸막이.
@@ -11956,7 +13464,7 @@ function segLines(names, pts, vis, opt) {
   // **분기 줄은 위 실적 그림과 딱 맞춘다**(회원님 12/11): 그림 칸을 좁혔더니 3Q26 이 위 그림과 어긋났다. 그래서 그림 칸(W·L·R)은
   // finChart 와 똑같이 두고, 이름표 자리(EX)만 오른쪽에 덧붙인다. SVG 를 그만큼 넓게 그려 배율을 위 그림과 같게(CSS --k).
   // 이름표가 그 자리를 넘으면 글씨를 조금 줄이고, 그래도 길면 두 줄로(아래 fit).
-  const W = opt.W || Math.max(820, n * 28), L = opt.endLab ? 62 : 58, R = opt.endLab ? 56 : 52, T = opt.pct ? 36 : (opt.marks && opt.marks.length > 1 ? 64 : 46), H = opt.H || 420;   // 점선 이름이 둘 넘으면 두 줄 자리   // opt.W: 실적 비교의 작은 그림(폭 고정)
+  const W = opt.W || Math.max(820, n * 28), L = opt.L || (opt.endLab ? 62 : 58), R = opt.endLab ? 56 : 52, T = opt.pct ? 36 : (opt.marks && opt.marks.length > 1 ? 64 : 46), H = opt.H || 420;   // 점선 이름이 둘 넘으면 두 줄 자리   // opt.W: 실적 비교의 작은 그림(폭 고정)
   // 이름표 자리 — 상세창 칸(950px)이 그림(900px)보다 50px 넓은 만큼만. 더 넓히면 칸에 막혀 배율이 어긋난다(플래닛랩스 8px).
   const EX = opt.endLab ? Math.floor(W * 0.055) : 0;
   const step = (W - L - R) / n, rot = step < 40, B = rot ? 58 : 44, BASE = H - B;
@@ -11968,7 +13476,7 @@ function segLines(names, pts, vis, opt) {
   if (opt.pct) {
     const rec = [];                                          // 최근 12칸의 값으로 가운데 띠를 잡는다(yoyMap)
     names.forEach((nm, j) => { if (vis(j)) for (let i = Math.max(0, n - 12); i < n; i++) { const v = opt.vals(i, j); if (v != null) rec.push(v); } });
-    var M = opt.mg ? mgMap(all) : yoyMap(all, rec); lo = M.lo; hi = M.hi;
+    var M = opt.mg ? mgMap(all) : yoyMap(all, opt.ycap ? rec.map(v => Math.min(v, opt.ycap * 0.93)) : rec); lo = M.lo; hi = M.hi;
   } else if (opt.log) {
     // 로그 축(실적 비교 · 회원님 12/10): 매출 차이가 큰 회사끼리 견줘도 작은 회사 선이 바닥에 깔리지 않게
     const pos = all.filter(v => v > 0);
@@ -12064,7 +13572,7 @@ function segLines(names, pts, vis, opt) {
       'paint-order:stroke;stroke:#0b0f14;stroke-width:4px;stroke-linejoin:round;fill:' +   // 모든 선 그림 숫자에 어두운 테두리(12/9 가독성)
       (opt.pct && !multi && v < 0 ? '#5fb3ff' : c) + '">' + txt + '</text>';
   };
-  const later = [], hid = [];   // hid: 규칙대로 안 적은 점 숫자 — 숨겨 두고 그 분기에 마우스를 올리면 보인다(회원님 12/15)
+  const later = [], hid = [], fitL = [];   // hid: 규칙대로 안 적은 점 숫자 — 숨겨 두고 그 분기에 마우스를 올리면 보인다(회원님 12/15)
   if (!opt.stack) names.forEach((nm, j) => {
     if (!vis(j)) return;
     const c = (opt.colors && opt.colors[j]) || SEG_COLORS[j % SEG_COLORS.length];
@@ -12078,7 +13586,7 @@ function segLines(names, pts, vis, opt) {
     // 단 기준이 바뀌어 옛 이름이 끝난 그림(opt.marks)에서는 두 분기 넘게 앞서 끝난 선에 끝 이름표를 안 단다(오른쪽 끝에 옛 나라 이름이 쌓인다 — 범례에 있다)
     if (opt.endLab && !(opt.marks && lastP[0] < n - 3)) ends.push({ y: y(lastP[1]), c, j, nm, v: lastP[1] });
     // 바닥에 깔린 작은 부문(축 높이의 4% 밑)은 숫자를 안 적는다 — 아래 분기 이름과 겹쳐 둘 다 안 읽혔다(에스티로더 '기타').
-    const tiny = !opt.pct && !opt.log && multi && Math.max(...ps.map(q => Math.abs(q[1]))) < (hi - lo) * 0.04;
+    const tiny = !opt.fit && !opt.pct && !opt.log && multi && Math.max(...ps.map(q => Math.abs(q[1]))) < (hi - lo) * 0.04;
     ps.forEach(([i, v]) => {
       const yy = y(v), x = cx(i);
       body += '<circle class="dot" data-q="' + esc(pts[i][0]) + '" cx="' + x.toFixed(1) + '" cy="' + yy.toFixed(1) + '" r="3.8" fill="' + c + '"><title>' +
@@ -12086,6 +13594,7 @@ function segLines(names, pts, vis, opt) {
       if (tiny || (opt.label && !opt.label.has(j)) || (opt.lastOnly && i !== ps[ps.length - 1][0])) { hid.push({ j, i, v, x, yy, c }); return; }
       // lastOnly: 칸이 많으면 끝 숫자만   // 부문이 많으면 핵심 부문만 숫자를 적는다(선·점은 다 그린다)
       // 선이 많은 기준 바뀜 그림(opt.marks)은 숫자를 나중에 한꺼번에 — 맨 끝 분기 숫자부터 자리를 잡는다(실리콘투: 3Q26 '기타 국가' 1,361 이 빠졌다)
+      if (opt.fit) { fitL.push({ j, i, v, x, yy, c }); return; }
       if (opt.marks) { later.push({ j, i, v, x, yy, c }); return; }
       const t = putLab(x, yy, v, c, pts[i][0]);
       if (t) body += t; else hid.push({ j, i, v, x, yy, c });
@@ -12096,6 +13605,16 @@ function segLines(names, pts, vis, opt) {
     const lastI = Math.max(...later.map(q => q.i));
     later.filter(q => q.i === lastI).sort((p, q) => q.v - p.v).concat(later.filter(q => q.i !== lastI))
       .forEach(q => { const t = putLab(q.x, q.yy, q.v, q.c, pts[q.i][0]); if (t) body += '<g class="sl" data-j="' + q.j + '">' + t + '</g>'; else hid.push(q); });
+  }
+  // 실적 비교(opt.fit) — 숫자를 선을 다 그린 뒤 맨 위에, 다른 숫자·선·점을 피한 자리에 적는다(회원님 12/22 캡처: 선이 숫자를 덮었다)
+  if (fitL.length) {
+    fitLabs(fitL, { FS, BASE, pct: opt.pct, fmt: opt.fmt }).forEach(q => {
+      if (q.t == null) { hid.push(q); return; }
+      placed.push([q.x, q.t, q.w]);
+      body += '<g class="sl" data-j="' + q.j + '"><text class="vn" data-q="' + esc(pts[q.i][0]) + '" x="' + q.x.toFixed(1) + '" y="' + q.t.toFixed(1) +
+        '" text-anchor="middle" style="font-size:' + FS + 'px;font-weight:800;paint-order:stroke;stroke:#0b0f14;stroke-width:4px;stroke-linejoin:round;fill:' +
+        q.c + '">' + opt.fmt(q.v) + '</text></g>';
+    });
   }
   // 숨긴 숫자의 자리 — 보이는 숫자와 같은 칸의 다른 숨긴 숫자를 피해서. 자리가 없으면 점 바로 위(그 분기만 잠깐 보이니 괜찮다).
   if (hid.length) {
@@ -12178,7 +13697,7 @@ function segLines(names, pts, vis, opt) {
     ticks = [];
     for (let e = lo; e <= hi * 1.0001; e *= 10) [1, 2, 5].forEach(m => { if (e * m <= hi * 1.0001) ticks.push(e * m); });
     if (ticks.length > 7) ticks = ticks.filter(v => Math.abs(Math.log10(v) % 1) < 1e-9);
-    if (!ticks.includes(hi)) ticks.push(hi);
+    if (!ticks.includes(hi)) { ticks = ticks.filter(v => y(v) - y(hi) > AX + 2); ticks.push(hi); }   // 100,000 과 120,000 이 겹쳐 찍혔다(12/22)
   }
   const axis = ticks.map(v =>
     '<line class="' + (v === 0 && (lo < 0 || opt.pct) ? 'fzero' : 'fz') + '" x1="' + L + '" y1="' + y(v).toFixed(1) + '" x2="' + (W - R) +
@@ -12203,9 +13722,10 @@ function segRender(id) {
   const has = j => pts.some(r => r[j + 1] != null);
   const vis = j => has(j) && !off.has(j);
   const allV = pts.flatMap(r => r.slice(1).filter(v => v != null));
-  const usdBig = sg.usd && Math.max(...pts.map(r => r.slice(1).reduce((x, v) => x + (v > 0 ? v : 0), 0)), 0) >= 1e10;   // 분기 합 100억 달러↑ 는 bil(실적 그림과 같은 기준)
+  const usdLike = sg.usd || cur === 'USD';   // 미국 회사(달러 그대로)도 같은 기준 — 12/21
+  const usdBig = usdLike && Math.max(...pts.map(r => r.slice(1).reduce((x, v) => x + (v > 0 ? v : 0), 0)), 0) >= 1e9;   // 분기 합 10억 달러↑ 는 bil(실적 그림과 같은 기준, 12/21)
   const U = sg.kpi ? { div: 1, ko: sg.unit || '' } :
-    sg.usd ? (usdBig ? { div: 1e9, ko: 'bil USD' } : { div: 1e6, ko: 'mil USD' }) : unitFor(Math.max(...allV.filter((v, k) => true), 1), cur);
+    usdLike ? (usdBig ? { div: 1e9, ko: 'bil USD' } : { div: 1e6, ko: 'mil USD' }) : unitFor(Math.max(...allV.filter((v, k) => true), 1), cur);
   // sg.ci: 이름마다 색 번호(때가 안 겹치는 옛·새 이름은 같은 색을 나눠 쓴다 — 실리콘투 15개 지역) · sg.marks: 기준 바뀐 자리 점선
   const colors = sg.ci ? sg.ci.map(k => SEG_COLORS[k % SEG_COLORS.length]) : null, marks = sg.marks || null;
   // 큰 부문 하나가 축을 다 먹어 작은 부문 셋 넘게가 바닥에 깔리면(우시앱텍: 화학 14,000 · 나머지 1,500 밑 — 숫자가 뭉개졌다, 회원님 12/17)
@@ -12218,7 +13738,7 @@ function segRender(id) {
     if (sm.length >= 3 && sm.length < vj.length) small = new Set(sm);
   }
   const vTop = (i, j) => pts[i][j + 1] == null ? null : pts[i][j + 1] / U.div;
-  const top = segLines(names, pts, vis, { vals: vTop, fmt: sg.pctv ? pcN : fmtN, pct: !!sg.pctv, mg: !!sg.pctv, endLab: true, colors, marks,
+  const top = segLines(names, pts, vis, { vals: vTop, fmt: sg.pctv ? pcN : fmtN, pct: !!sg.pctv, mg: !!sg.pctv, endLab: true, colors, marks, fit: !!sg.fit && !stk,   // sg.fit: 숫자를 겹치지 않는 자리에 다 적는다(휴젤 지역, 12/23)
     label: small ? new Set(names.map((_, j) => j).filter(j => !small.has(j))) : null,
     stack: stk });   // 수주·수주잔고는 더하면 뜻이 없다 — 선 그대로
   // 예전엔 바로 밑에 「OO 뺀 나머지」·「작은 부문만」 그림을 한 번 더 그렸다(12/17). 회원님 12/21: "작은 부분만 이런 건 굳이 안 보여줘도 돼 —
@@ -12232,7 +13752,7 @@ function segRender(id) {
   (sg.names === names ? (sg.pts || []) : []).concat(pts).forEach(r => { byLab[r[0]] = r; });
   const prevLab = l => { const m = /^(\d)([QH])(\d\d)$/.exec(l); return m ? m[1] + m[2] + String(+m[3] - 1).padStart(2, '0') : null; };
   // sg.yoyo: 기준을 바꿔 다시 쓴 해는 회사가 같은 기준으로 낸 전년비를 그대로(없으면 null — 다른 기준끼리 나누지 않는다, 우시앱텍 테스트 2025)
-  const yoy = (i, j) => { const o = sg.yoyo && !sg.usd && sg.yoyo[names[j]];
+  const yoy = (i, j) => { const o = sg.yoyo && sg.yoyo[names[j]];
     if (o && pts[i][0] in o) return o[pts[i][0]];
     const a = pts[i][j + 1], pr = byLab[prevLab(pts[i][0])], b = pr ? pr[j + 1] : null;
     return (a != null && b != null && b > 0) ? a / b - 1 : null; };
@@ -12243,7 +13763,9 @@ function segRender(id) {
   const visY = j => has(j) && !offY.has(j);
   const visJ = names.map((_, j) => j).filter(visY);
   let label = null;
-  if (visJ.length > 4) {
+  // 기준이 바뀌어 옛·새 이름이 이어지는 그림은 이름 수가 아니라 **한 기간에 같이 그려지는 선 수**로 센다(론자: 이름 10개, 동시에는 4개 이하 — 12/22)
+  const conc = marks ? Math.max(0, ...pts.map((r, i) => visJ.filter(j => yoy(i, j) != null).length)) : visJ.length;
+  if (conc > 4) {
     const recent = j => pts.slice(-4).reduce((a, r) => a + (r[j + 1] || 0), 0);
     // 개수는 정하지 않는다 — 큰 순으로 담다가 합이 매출의 70% 를 넘으면 멈춘다(한 부문이 70% 면 하나, 고르게 나뉘면 셋까지).
     // 그래도 매출의 20% 넘는 부문은 빠뜨리지 않는다.
@@ -12255,7 +13777,7 @@ function segRender(id) {
       if ((acc < 0.7 && label.size < 3) || sh >= 0.2) { label.add(j); acc += sh; }
     }
   }
-  const bot = sg.noYoY ? '' : segLines(names, pts, visY, { vals: yoy, fmt: pcS, pct: true, H: 300, label, endLab: true, colors, marks });   // noYoY: 값이 이미 증가율인 지표(12/15)
+  const bot = sg.noYoY ? '' : segLines(names, pts, visY, { vals: yoy, fmt: pcS, pct: true, H: 300, label, endLab: true, colors, marks, fit: !!sg.fit, ycap: sg.ycap });   // sg.ycap: 가운데 띠의 위 끝(밑이 작아 +300% 가 잦은 줄이 있을 때) · noYoY: 값이 이미 증가율인 지표(12/15)
   const ax = esc(sg.ax || '사업부');
   // 수주 지표(수주고·수주잔고·RPO)는 '…별 매출'이 아니다 — 제목을 따로 단다.
   const ttl = sg.kpi ? esc(sg.ttl || '운영 지표') : sg.ax === '수주' ? '수주 · 수주잔고' : ax + '별 매출';
@@ -12265,8 +13787,8 @@ function segRender(id) {
     '<span class="lg seglg' + (o.has(j) ? ' off' : '') + '" data-sid="' + id + '" data-k="' + k + '" data-j="' + j + '" style="--c:' +
     (colors ? colors[j] : SEG_COLORS[j % SEG_COLORS.length]) + '">' + esc(nm) + '</span>').join('') + '</div>';
   return '<div class="finhead sub">' + ttl + (tag ? ' <span class="now">' + esc(tag) + '</span>' : '') +
-    '<span class="dim">(단위: ' + esc(U.ko) + (sg.unitNote ? ' · ' + esc(sg.unitNote) : '') +
-    (sg.cov ? ' · 총매출의 ' + sg.cov + '%' + (sg.cov > 105 ? ' — 부문끼리 주고받은 것 포함' : '') : '') + ')</span></div>' +
+    (sg.noUnit ? '</div>' : '<span class="dim">(단위: ' + esc(U.ko) + (sg.unitNote ? ' · ' + esc(sg.unitNote) : '') +
+    (sg.cov ? ' · 총매출의 ' + sg.cov + '%' + (sg.cov > 105 ? ' — 부문끼리 주고받은 것 포함' : '') : '') + ')</span></div>') +   // noUnit: 제목에 YoY 라고 적힌 그림(메타 광고, 12/23)
     top + leg(off, '') + zoom +
     (bot ? '<div class="finhead sub">' + ttlY + '</div>' + bot : '') +
     (bot ? leg(offY, 'y').slice(0, -6) : '<div class="finlegend">') +
@@ -12282,6 +13804,14 @@ function segHl(e, on) {
   w.classList.add('hl');
   w.querySelectorAll('.sl[data-j="' + t.dataset.j + '"]').forEach(x => x.classList.add('on'));
 }
+document.addEventListener('click', e => {
+  const t = e.target.closest && e.target.closest('[data-fin]');
+  if (!t || !MD_FIN) return;
+  const k = t.dataset.fin;
+  FIN_OFF.has(k) ? FIN_OFF.delete(k) : FIN_OFF.add(k);
+  if (['rev', 'gpm', 'opm'].every(x => FIN_OFF.has(x))) FIN_OFF.delete(k);   // 다 끄면 빈 그림 — 마지막 하나는 안 꺼진다
+  finRgSet(FINRG);
+});
 document.addEventListener('mouseover', e => segHl(e, true));
 document.addEventListener('mouseout', e => segHl(e, false));
 document.addEventListener('click', e => {
@@ -12331,8 +13861,9 @@ const pcN = v => { const r = Math.round(v * 100); return (r === 0 ? 0 : r) + '%'
 function yoyMap(vals, recent) {
   const [lo, hi] = yoyRange(vals, recent);
   const vmax = Math.max(hi, ...vals), vmin = Math.min(lo, ...vals);
-  const top = vmax > hi ? 0.2 : 0, bot = vmin < lo ? 0.15 : 0, core = 1 - top - bot;
-  const pos = v => v > hi ? bot + core + top * (v - hi) / (vmax - hi)
+  // 끝값이 눈금과 1%p 도 안 떨어지면 띠를 안 만든다 — 눈금에 -20% 가 두 번 찍혔다(론자 사업부 -20.4%, 12/22)
+  const top = vmax > hi + 0.01 ? 0.2 : 0, bot = vmin < lo - 0.01 ? 0.15 : 0, core = 1 - top - bot;
+  const pos = v => v > hi && !top ? 1 : v < lo && !bot ? 0 : v > hi ? bot + core + top * (v - hi) / (vmax - hi)
                  : v < lo ? bot * (v - vmin) / (lo - vmin)
                  : bot + core * (v - lo) / (hi - lo);
   const ticks = [lo, 0, hi].filter((v, k) => k === 1 || v !== 0);
@@ -12363,14 +13894,14 @@ function yoyRange(vals, recent) {
 }
 
 
-/* 상세창 기간 막대 — 고른 기간은 모든 회사에 같이 쓴다(이 브라우저에 남는다). w: '최근 n분기' 단추 */
-var FINRG_UI = null, MD_FIN = null, FINRG = { full: 1 };
-try { FINRG = JSON.parse(localStorage.getItem('es.finrg') || 'null') || FINRG; } catch (e) {}
+/* 상세창 기간 — 고른 기간은 모든 회사에 같이 쓴다(새로고침하면 전체로). */
+var FINRG_UI = null, MD_FIN = null, FINRG = ES_KEEP.finrg || { full: 1 };
+// 분기 실적 그림에서 끈 것(매출·GPM·OPM — 범례나 선 끝 이름을 누르면 끄고 켠다, 회원님 12/21). 다른 회사를 열면 다 켠다.
+var FIN_OFF = new Set();
 /* 보기 단추 둘(회원님 12/12) — ① mil USD: 실적·사업부·지역·수주를 **그 분기 평균 환율**(D.fx — 실적 비교 칸과 같은 것)로 달러로 바꿔
    YoY 도 달러 기준이 된다. 사이트 원칙(통화 환산 안 함)은 기본값으로 지키고, 단추를 눌렀을 때만. 환율이 없는 분기는 빈칸(지어 넣지 않는다).
-   ② 누적 막대: 사업부·지역 매출 그림(위 그림만)을 선 대신 쌓은 막대로. 둘 다 이 브라우저에 남는다. */
-var FINUSD = false, SEGSTK = false;
-try { FINUSD = localStorage.getItem('es.finusd') === '1'; SEGSTK = localStorage.getItem('es.segstk') === '1'; } catch (e) {}
+   ② 누적 막대: 사업부·지역 매출 그림(위 그림만)을 선 대신 쌓은 막대로. 둘 다 새로고침하면 꺼진다(12/22). */
+var FINUSD = !!ES_KEEP.finusd, SEGSTK = !!ES_KEEP.segstk;
 function usdRate(cur, lab) {
   if (!cur || cur === 'USD') return 1;
   const i = cmpQi(String(lab).replace(/E$/, ''));
@@ -12383,14 +13914,23 @@ const usdPts = (pts, cur) => (pts || []).map(p => {
   return [p[0]].concat(p.slice(1).map(v => v == null ? null : r ? v / r : null));
 });
 const usdOk = cur => !cur || cur === 'USD' || !!(D.fx || {})[cur];
+// 현지 통화 전년비를 달러 기준으로 — 두 기간 환율만큼만 옮긴다(12/22)
+const usdYo = (yo, cur) => { const o = {};
+  Object.keys(yo).forEach(l => { const a = usdRate(cur, l), b = usdRate(cur, l.slice(0, 2) + String(+l.slice(2) - 1).padStart(2, '0'));
+    o[l] = yo[l] == null || !a || !b ? null : (1 + yo[l]) * b / a - 1; });
+  return o; };
 function usdFin(f) {
   if (!FINUSD || !f || !usdOk(f.cur)) return f;
   const cur = f.cur || 'USD', o = Object.assign({}, f, { cur: 'USD', usd: 1, points: usdPts(f.points, cur) });
   if (f.nq) { const r = usdRate(cur, f.nq[0]); o.nq = r ? f.nq.map((v, k) => (k === 1 || k === 3) && v != null ? v / r : v) : null; }
+  if (f.yoyo) o.yoyo = usdYo(f.yoyo, cur);
   if (f.half) o.half = Object.assign({}, f.half, { cur: 'USD', usd: 1, points: usdPts(f.half.points, f.half.cur || cur) });
   return o;
 }
-const usdSeg = (sg, cur) => !sg || !FINUSD || !usdOk(cur) ? sg : Object.assign({}, sg, { usd: 1, pts: usdPts(sg.pts, cur) });
+const usdSeg = (sg, cur) => { if (!sg || !FINUSD || !usdOk(cur)) return sg;
+  const o = Object.assign({}, sg, { usd: 1, pts: usdPts(sg.pts, cur) });
+  if (sg.yoyo) { o.yoyo = {}; Object.keys(sg.yoyo).forEach(nm => { o.yoyo[nm] = usdYo(sg.yoyo[nm], cur); }); }
+  return o; };
 function finTools(cur, hasSeg) {
   return '<div class="fintools">' +
     (usdOk(cur) ? '<button type="button" class="cmpb' + (FINUSD ? ' on' : '') + '" data-ft="usd" title="그 분기 평균 환율로 달러 환산 — YoY 도 달러 기준">mil USD' + (FINUSD ? ' ✓' : '') + '</button>' : '') +
@@ -12401,26 +13941,11 @@ document.addEventListener('click', e => {
   const t = e.target.closest && e.target.closest('.fintools [data-ft]');
   if (!t) return;
   if (t.dataset.ft === 'usd') FINUSD = !FINUSD; else SEGSTK = !SEGSTK;
-  try { localStorage.setItem('es.finusd', FINUSD ? '1' : '0'); localStorage.setItem('es.segstk', SEGSTK ? '1' : '0'); } catch (e2) {}
   finRgSet(FINRG);
 });
-function finRangeUI(lo, hi, a, b) {
-  const N = hi - lo + 1;
-  let yr = '', qs = '';
-  for (let i = lo; i <= hi; i++) {
-    if (i === lo || i % 4 === 0) {
-      const span = Math.min(hi + 1, (Math.floor(i / 4) + 1) * 4) - i;
-      yr += '<span style="flex:' + span + '">' + (span >= 2 ? Math.floor(i / 4) : "'" + String(Math.floor(i / 4) % 100)) + '</span>';
-    }
-    qs += '<span class="' + (i % 4 === 0 ? 'y0' : '') + '">' + (i % 4 + 1) + 'Q</span>';
-  }
-  return '<div class="cmpsel finRange" data-lo="' + lo + '" data-hi="' + hi + '" data-a="' + a + '" data-b="' + b + '">' +
-    '<div class="cmpruler"><div class="yr">' + yr + '</div><div class="qs">' + qs + '</div>' +
-    '<div class="box" style="left:' + ((a - lo) / N * 100) + '%;width:' + ((b - a + 1) / N * 100) + '%"><i class="e l"></i><i class="e r"></i></div></div></div>';
-}
 /* 차트 밑 분기 글씨 줄을 끌어서 기간 고르기(회원님 12/12: "밑에 1Q18 글씨를 건드려서 기간 조정 — 그 글씨는 그대로").
-   글씨 위에 안 보이는 칸(axhit)만 얹는다 — 모양은 하나도 안 바뀐다. 끌면 옅은 띠로 고른 칸을 보여 주고, 놓으면 위 기간 막대와
-   같은 기간(FINRG)이 된다. 두 번 누르면 전체 기간. 상세창(#mdFin) 안의 차트에서만 — 실적 비교 화면은 제 막대를 쓴다.
+   글씨 위에 안 보이는 칸(axhit)만 얹는다 — 모양은 하나도 안 바뀐다. 끌면 옅은 띠로 고른 칸을 보여 주고, 놓으면
+   그 기간이 된다. 두 번 누르면 전체 기간. 상세창(#mdFin)은 FINRG, 실적 비교(#cmpOut, 12/22)는 CS.from·to 를 바꾼다(cmpAx).
    차트 프로그램처럼(회원님 12/12): **왼→오로 긁으면 확대, 오→왼으로 긁으면 한 단계 전으로**(확대 이력 AX_HIST, 없으면 전체). */
 /* 분기 짚기(회원님 12/15): 그림 위에 마우스를 올리면(폰은 누르면) 그 분기 칸에 옅은 띠, 점을 키우고 막대를 노랗게,
    규칙대로 숨겨 둔 숫자(.vh)도 그 분기 것은 보인다. 같은 묶음(사업부 그림 = .segwrap, 실적 그림 = .finwrap)의
@@ -12490,7 +14015,7 @@ function qBand(base) { return '<rect class="qband" x="0" y="0" width="0" height=
 })();
 var AX_HIST = [];
 function axHit(labs, L, step, y0, h) {
-  return '<rect class="axhit" x="' + L + '" y="' + y0 + '" width="' + (step * labs.length).toFixed(1) + '" height="' + h +
+  return '<rect class="axhit" role="slider" aria-label="기간" x="' + L + '" y="' + y0 + '" width="' + (step * labs.length).toFixed(1) + '" height="' + h +
     '" data-labs="' + labs.map(esc).join(',') + '" style="fill:transparent;cursor:ew-resize;touch-action:pan-y"/>';
 }
 (function axHitInit() {
@@ -12499,9 +14024,9 @@ function axHit(labs, L, step, y0, h) {
     return Math.max(0, Math.min(n - 1, Math.floor((ev.clientX - b.left) / b.width * n))); };
   const ok = l => l && !/E$/.test(l) && cmpQi(l) != null;
   document.addEventListener('pointerdown', e => {
-    const r = e.target.closest && e.target.closest('#mdFin rect.axhit'); if (!r) return;
+    const r = e.target.closest && e.target.closest('#mdFin rect.axhit, #cmpOut rect.axhit'); if (!r) return;
     const labs = r.dataset.labs.split(',');
-    d = { r, labs, i0: 0, i1: 0, x: +r.getAttribute('x'), w: +r.getAttribute('width') };
+    d = { r, labs, cmp: !!r.closest('#cmpOut'), i0: 0, i1: 0, x: +r.getAttribute('x'), w: +r.getAttribute('width') };
     d.i0 = d.i1 = idx(e, r);
     const svg = r.ownerSVGElement, hl = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
     hl.setAttribute('y', 0); hl.setAttribute('height', +r.getAttribute('y') + +r.getAttribute('height'));
@@ -12516,89 +14041,43 @@ function axHit(labs, L, step, y0, h) {
   document.addEventListener('pointermove', e => { if (!d) return; d.i1 = idx(e, d.r); paint(); });
   document.addEventListener('pointerup', () => {
     if (!d) return;
-    const { labs, i0, i1, hl } = d; d = null; hl.remove();
+    const { labs, i0, i1, hl, cmp } = d; d = null; hl.remove();
+    if (i1 < i0 && cmp) { cmpAx('back'); return; }
     if (i1 < i0) { finRgSet(AX_HIST.pop() || { full: 1 }); return; }     // 오→왼 = 전 단계로
     let a = Math.min(i0, i1), b = Math.max(i0, i1);
     while (a <= b && !ok(labs[a])) a++;
     while (b >= a && !ok(labs[b])) b--;
     if (b - a < 1) return;                      // 한 칸만 누른 것은 고르기가 아니다
+    if (cmp) { cmpAx({ a: labs[a], b: labs[b] }); return; }
     AX_HIST.push(FINRG); if (AX_HIST.length > 20) AX_HIST.shift();
     finRgSet({ a: labs[a], b: labs[b] });
   });
+  document.addEventListener('pointercancel', () => { if (d) { d.hl.remove(); d = null; } });   // 폰에서 위아래로 밀면 고르기를 그만둔다
   document.addEventListener('dblclick', e => {
+    if (e.target.closest && e.target.closest('#cmpOut rect.axhit')) { cmpAx('full'); return; }
     if (e.target.closest && e.target.closest('#mdFin rect.axhit')) { AX_HIST = []; finRgSet({ full: 1 }); }
   });
 })();
 function finRgSet(o) {
   FINRG = o;
-  try { localStorage.setItem('es.finrg', JSON.stringify(o)); } catch (e) {}
   if (!MD_FIN) return;
   const el = document.getElementById('mdFin'), keep = [];
   for (let p = el; p; p = p.parentElement) if (p.scrollTop) keep.push([p, p.scrollTop]);
   el.innerHTML = finBlock(MD_FIN[0], MD_FIN[1]) + (MD_FIN[0] === 'jp' ? monthlyBlock(MD_FIN[1]) : '');
   keep.forEach(([p, t]) => { p.scrollTop = t; });
 }
-(function finRgInit() {
-  let drag = null, cur = null;
-  const rgEl = () => cur;
-  const qAt = (rg, ev) => {
-    const r = rg.querySelector('.cmpruler').getBoundingClientRect(), lo = +rg.dataset.lo, hi = +rg.dataset.hi;
-    return lo + Math.max(0, Math.min(hi - lo, Math.floor((ev.clientX - r.left) / r.width * (hi - lo + 1))));
-  };
-  const paint = (rg, x, y) => {
-    const lo = +rg.dataset.lo, N = +rg.dataset.hi - lo + 1, bx = rg.querySelector('.box');
-    bx.style.left = (x - lo) / N * 100 + '%'; bx.style.width = (y - x + 1) / N * 100 + '%';
-  };
-  document.addEventListener('click', e => {
-    const t = e.target.closest && e.target.closest('.finRange [data-frw]');
-    if (!t) return;
-    const w = +t.dataset.frw;
-    finRgSet(w === 999 ? { full: 1 } : { w });
-  });
-  document.addEventListener('pointerdown', e => {
-    const ru = e.target.closest && e.target.closest('.finRange .cmpruler'); if (!ru) return;
-    const rg = cur = ru.closest('.finRange'); e.preventDefault();
-    const a = +rg.dataset.a, b = +rg.dataset.b, i = qAt(rg, e);
-    const kind = e.target.classList.contains('l') ? 'l' : e.target.classList.contains('r') ? 'r'
-      : (i >= a && i <= b && e.target.closest('.box')) ? 'm' : 'new';
-    drag = { kind, a, b, i0: i, x: kind === 'new' ? i : a, y: kind === 'new' ? i : b };
-    ru.setPointerCapture(e.pointerId);
-    paint(rg, drag.x, drag.y);
-  });
-  document.addEventListener('pointermove', e => {
-    if (!drag) return;
-    const rg = rgEl(); if (!rg) return;
-    const lo = +rg.dataset.lo, hi = +rg.dataset.hi, i = qAt(rg, e);
-    let x = drag.a, y = drag.b;
-    if (drag.kind === 'l') x = Math.min(i, y - 1);
-    else if (drag.kind === 'r') y = Math.max(i, x + 1);
-    else if (drag.kind === 'm') { const d = Math.max(lo - drag.a, Math.min(hi - drag.b, i - drag.i0)); x = drag.a + d; y = drag.b + d; }
-    else { x = Math.min(drag.i0, i); y = Math.max(drag.i0, i); }
-    drag.x = x; drag.y = y; paint(rg, x, y);
-  });
-  document.addEventListener('pointerup', () => {
-    if (!drag) return;
-    const rg = rgEl();
-    let { x, y } = drag; drag = null;
-    if (!rg) return;
-    const lo = +rg.dataset.lo, hi = +rg.dataset.hi;
-    if (y - x < 1) { if (y < hi) y = x + 1; else x = y - 1; }
-    finRgSet(x === lo && y === hi ? { full: 1 } : { a: cmpLab(x), b: cmpLab(y) });
-  });
-})();
-
 /* 실적 차트의 GPM(회원님 12/21) — 빌드가 같은 소스의 GP÷매출로 셈해 f.gpm = [첫 분기 이름, 글자열] 로 싣는다
    (분기 하나에 글자 하나: chr(0x400 + 0.5%p 단위), 빈 분기 '.'). 분기 이름은 화면 실적 차트와 같은 것이라 칸이 어긋나지 않는다. */
 let GPM_AT = null;
 function finGpm(key, f0) {
   const g = f0 && f0.gpm;
-  if (!g || f0.freq !== 'Q') return null;
-  const q0 = cmpQi(g[0]);
+  if (!g || (f0.freq !== 'Q' && f0.freq !== 'H')) return null;
+  const q0 = cmpQi(g[0]), st = f0.freq === 'H' ? 2 : 1;   // 반기 회사(론자·우시바이오)는 반기 하나에 글자 하나(12/22)
   if (q0 == null) return null;
   const out = {};
   let n = 0;
   (f0.points || []).forEach(p => {
-    const q = cmpQi(p[0]), ch = q == null ? '.' : g[1].charAt(q - q0);
+    const q = cmpQi(p[0]), ch = q == null ? '.' : g[1].charAt((q - q0) / st);
     if (!ch || ch === '.') return;
     out[p[0]] = (ch.charCodeAt(0) - 0x400) / 200; n++;
   });
@@ -12616,6 +14095,7 @@ function finChart(f, rg) {
   const back = f.freq === 'H' ? 2 : 4;
   // 성장률은 자르기 전에 계산한다 — 자른 뒤 계산하면 앞 네 분기가 빈다.
   const yoyAll = all.map((p, i) => {
+    if (f.yoyo && p[0] in f.yoyo) return f.yoyo[p[0]];      // 기준이 바뀐 해 — 같은 기준끼리 견준 값(론자 12/22)
     const prev = all[i - back];
     return (prev && prev[1]) ? p[1] / prev[1] - 1 : null;
   });
@@ -12624,6 +14104,7 @@ function finChart(f, rg) {
   let keep = all.map((p, i) => i).filter(i => labFrom18(all[i][0])).slice(-N);
   if (rg) keep = keep.filter(i => { const q = cmpQi(all[i][0]); return q != null && q >= rg[0] && q <= rg[1]; });   // 기간 막대(12/10)
   const pts = keep.map(i => all[i]), yoy = keep.map(i => yoyAll[i]);
+  if (!pts.length) return '';                  // 1Q18 뒤 숫자가 없는 회사(옛 분기만 남은 일본 9636·1997) — 상세창이 통째로 멈췄다(12/22)
   const latest = pts.length ? pts[pts.length - 1][0] : '';
   // 다음 분기 가이던스 E칸(회원님 12/11) — 맨 오른쪽에 노란 띠 + 점선 막대. 최신 실적 바로 다음 분기일 때만
   // (실시간 서버가 새 분기를 얹었으면 그 전망은 지난 것이라 뺀다). 기간 막대로 끝을 잘랐을 때도 뺀다.
@@ -12641,7 +14122,8 @@ function finChart(f, rg) {
   const rmaxRaw = Math.max(...pts.map(p => p[1]), 1);
   // 막대 숫자는 두~네 자리로 — 5자리(25,908 mil JPY)면 칸이 좁아 겹친다. 10 이상이 되는 가장 큰 단위(25.9 bil JPY).
   const hitU = SCALES.find(([d]) => rmaxRaw / d >= 10) || SCALES[SCALES.length - 1];
-  const U = f.usd ? (rmaxRaw >= 1e10 ? { div: 1e9, ko: 'bil USD' } : { div: 1e6, ko: 'mil USD' }) : f.cur === 'KRW' ? (rmaxRaw >= 1e12 ? { div: 1e12, ko: '조 원' } : { div: 1e8, ko: '억 원' })  // 한국은 억 원(회원님 12/9) — 분기 1조 넘는 회사는 조 원(7자리 숫자가 겹쳐서)
+  // 분기 매출 10억 달러↑ 는 bil USD — 어도비 6,760 처럼 4자리 mil 숫자가 옆 막대와 붙었다(회원님 12/21 「큰 회사만 bil」)
+  const U = (f.usd || (f.cur || 'USD') === 'USD') ? (rmaxRaw >= 1e9 ? { div: 1e9, ko: 'bil USD' } : { div: 1e6, ko: 'mil USD' }) : f.cur === 'KRW' ? (rmaxRaw >= 1e12 ? { div: 1e12, ko: '조 원' } : { div: 1e8, ko: '억 원' })  // 한국은 억 원(회원님 12/9) — 분기 1조 넘는 회사는 조 원(7자리 숫자가 겹쳐서)
     : { div: hitU[0], ko: (hitU[1] ? hitU[1] + ' ' : '') + (f.cur || 'USD') };
   const sc = v => v / U.div;
 
@@ -12670,13 +14152,26 @@ function finChart(f, rg) {
   // 숫자가 칸보다 넓으면 한 칸 걸러 한 줄 위로 — 옆 숫자와 붙지 않게
   const wide = txt => String(txt).length * 16 * 0.6 > step * 0.96;
 
+  // 회사가 기준을 바꾼 자리(f.marks: [[기간, 사건 이름]]) — 사업부 그림(segLines 의 marks)과 같은 점선 + 이름(론자 12/22)
+  const mkSvg = (H, T, nm) => (f.marks || []).map(([lab, t]) => {
+    const i = pts.findIndex(p => p[0] === lab);
+    if (i <= 0) return '';
+    const xn = cx(i) - step / 2, tw = [...t].reduce((a, ch) => a + (ch.charCodeAt(0) > 0x2e80 ? 15 : 9), 0), left = xn + 6 + tw > W - R;
+    return '<line x1="' + xn.toFixed(1) + '" y1="' + (T - 18) + '" x2="' + xn.toFixed(1) + '" y2="' + (H - B) +
+      '" style="stroke:rgba(255,255,255,.55);stroke-width:1.5;stroke-dasharray:5 4;pointer-events:none"/>' + (!nm ? '' :
+      '<text x="' + (left ? xn - 6 : xn + 6).toFixed(1) + '" y="' + (T - 22) + '" text-anchor="' + (left ? 'end' : 'start') +
+      '" style="font-size:15px;font-weight:700;fill:#cfd8e3;paint-order:stroke;stroke:#0b0f14;stroke-width:4px">' + esc(t) + '</text>');
+  }).join('');
+
   /* ── (1) 분기 실적: 매출 막대 + GPM·OPM 선 ─────────────────── */
   const H1 = 420, T1 = 46, BASE1 = H1 - B;
   const rmax = niceMax(sc(rmaxRaw));
   const OF = f.opmFix || {};      // 영업이익 숫자는 없고 이익률만 원문에서 아는 분기(앱러빈 옛 분기 — 앱 포함 전사 기준)
-  const opm = pts.map((p, i) => (p[2] != null && p[1]) ? [i, p[2] / p[1]] : (OF[p[0]] != null ? [i, OF[p[0]]] : null)).filter(Boolean);
+  const opm0 = pts.map((p, i) => (p[2] != null && p[1]) ? [i, p[2] / p[1]] : (OF[p[0]] != null ? [i, OF[p[0]]] : null)).filter(Boolean);
+  const opm = FIN_OFF.has('opm') ? [] : opm0, revOn = !FIN_OFF.has('rev');   // 끈 것은 축 계산에서도 뺀다
   // GPM(회원님 12/21) — 가이던스 E칸은 빼고. 회색 선.
-  const GP = GPM_AT ? pts.map((p, i) => i !== iE && GPM_AT[p[0]] != null ? [i, GPM_AT[p[0]]] : null).filter(Boolean) : [];
+  const GP0 = GPM_AT ? pts.map((p, i) => i !== iE && GPM_AT[p[0]] != null ? [i, GPM_AT[p[0]]] : null).filter(Boolean) : [];
+  const GP = FIN_OFF.has('gpm') ? [] : GP0;
   const gv = GP.map(o => o[1]), ov = opm.map(o => o[1]);
   // GPM 최저가 OPM 최고보다 한참 위면(두 선 폭 합의 절반보다, 5%p 보다 더) 가운데 % 를 잘라
   // GPM 은 위 띠, OPM 은 아래 띠에 각자 축으로 그린다(회원님 12/21 로블록스·코스트코). 막대는 키 62% 까지만 — GPM 숫자와 안 부딪히게.
@@ -12732,7 +14227,7 @@ function finChart(f, rg) {
     PL.push(lbx(x, best, t, fs));
     return best;
   };
-  if (GP.length) pts.forEach((p, i) => PL.push(lbx(cx(i), ry(sc(p[1])) - 6, fmtN(sc(p[1])), 14)));
+  if (GP.length && revOn) pts.forEach((p, i) => PL.push(lbx(cx(i), ry(sc(p[1])) - 6, fmtN(sc(p[1])), 14)));
   const gpTy = {};
   if (gy) GP.forEach(o => { const y = gy(o[1]); gpTy[o[0]] = lpick(cx(o[0]), pcN(o[1]), 16, [y - 10, y - 29, y + 22, y - 48]); });
   const opmAt = {};
@@ -12747,7 +14242,7 @@ function finChart(f, rg) {
   });
 
   let bars = '';
-  pts.forEach((p, i) => {
+  if (revOn) pts.forEach((p, i) => {
     const v = sc(p[1]), h = Math.max(BASE1 - ry(v), 1), x = cx(i) - step * 0.34;
     // 이익률 선이 막대 꼭대기를 지나가는 자리에서는 숫자끼리 겹친다. 막대 안에
     // 넣어 보려 했더니 막대가 글자보다 좁아 잘렸다. 글자에 바탕색 테두리를 둘러
@@ -12768,7 +14263,7 @@ function finChart(f, rg) {
       '<text class="vn rev" x="' + cx(i).toFixed(1) +
       '" y="' + ty.toFixed(1) + '" text-anchor="middle" style="font-size:14px;font-weight:800;letter-spacing:-0.3px">' + fmtN(v) + '</text>';
   });
-  const rAxis = [0, rmax / 2, rmax].map(v =>
+  const rAxis = !revOn ? '' : [0, rmax / 2, rmax].map(v =>
     '<line class="fz" x1="' + L + '" y1="' + ry(v).toFixed(1) + '" x2="' + (W - R) +
     '" y2="' + ry(v).toFixed(1) + '"/>' +
     '<text class="fx" x="' + (L - 8) + '" y="' + (ry(v) + 5).toFixed(1) +
@@ -12797,7 +14292,7 @@ function finChart(f, rg) {
     opmSvg = oy.cut.map(v => '<line x1="' + L + '" y1="' + oy(v).toFixed(1) + '" x2="' + (W - R) + '" y2="' + oy(v).toFixed(1) +
       '" style="stroke:rgba(255,140,66,.45);stroke-dasharray:4 4"/>').join('') + opmSvg;
     opmAxis = tk.map(v =>
-      '<text class="fx' + (GP.length && !BRK ? '' : ' opm') + '" x="' + (W - R + 8) + '" y="' + (oy(v) + 5).toFixed(1) + '" style="font-size:15px">' +
+      '<text class="fx' + (GP.length && !BRK ? (opm.length ? '' : ' gpm') : ' opm') + '" x="' + (W - R + 8) + '" y="' + (oy(v) + 5).toFixed(1) + '" style="font-size:15px">' +
       pcN(v) + '</text>').join('');
   }
   // GPM 선(회색) — 잘랐으면 위 띠에 제 축(최저·최고), 안 잘랐으면 OPM 과 같은 축
@@ -12813,13 +14308,13 @@ function finChart(f, rg) {
   // 선 끝 이름표(회원님 12/21 — 사업부 Breakdown 처럼): 오른쪽 축 눈금 바깥(EX 자리)에 매출 / GPM / OPM. 서로 붙으면 위아래로 민다.
   const EX = Math.floor(W * 0.055);
   const nowI2 = iE >= 0 ? iE - 1 : n - 1;
-  const endL = [[ry(sc(pts[nowI2][1])) + 12, '매출', 'rev']];
+  const endL = revOn ? [[ry(sc(pts[nowI2][1])) + 12, '매출', 'rev']] : [];
   if (gy && GP.length >= 2) endL.push([gy(GP[GP.length - 1][1]) + 5, 'GPM', 'gpm']);
   const oLast = opm.filter(o => o[0] !== iE).pop();
   if (oy && oLast) endL.push([oy(oLast[1]) + 5, 'OPM', 'opm']);
   endL.sort((a, b) => a[0] - b[0]);
   for (let k = 1; k < endL.length; k++) endL[k][0] = Math.max(endL[k][0], endL[k - 1][0] + 20);
-  const endSvg = endL.map(e => '<text class="fend ' + e[2] + '" x="' + (W + 2) + '" y="' + Math.min(e[0], BASE1 - 2).toFixed(1) + '">' + e[1] + '</text>').join('');
+  const endSvg = endL.map(e => '<text class="fend ' + e[2] + '" data-fin="' + e[2] + '" x="' + (W + 2) + '" y="' + Math.min(e[0], BASE1 - 2).toFixed(1) + '">' + e[1] + '</text>').join('');
   const svgOpen = H => '<svg viewBox="0 0 ' + (W + EX) + ' ' + H + '" class="finsvg endlab" style="--k:' + ((W + EX) / W).toFixed(4) + '"';
 
   /* ── (2) 매출 성장률 (YoY) ───────────────────────────────── */
@@ -12831,7 +14326,7 @@ function finChart(f, rg) {
     const M = yoyMap(vs, vs.slice(-12)), lo = M.lo, hi = Infinity;
     const gy = v => BASE2 - (BASE2 - T2) * M.pos(v);
     const yTy = o => { const y = gy(o[1]), dn = (o[1] < 0 && o[1] >= lo) || o[1] > hi;
-      return dn ? y + 21 : y - 10; };
+      return dn && y + 21 < BASE2 - 4 ? y + 21 : y - 10; };   // 바닥 가까운 음수는 위로 — 아래로 내리면 분기 이름과 겹쳤다(론자 2H24 -3%, 12/22)
     const ticks = M.ticks;
     const axis = M.breaks.map(v => '<line x1="' + L + '" y1="' + gy(v).toFixed(1) + '" x2="' + (W - R) + '" y2="' + gy(v).toFixed(1) +
       '" style="stroke:rgba(255,255,255,.35);stroke-dasharray:4 4"/>').join('') + ticks.map(v =>
@@ -12854,7 +14349,7 @@ function finChart(f, rg) {
         '<circle class="dot yoy" data-q="' + esc(pts[o[0]][0]) + '" cx="' + cx(o[0]).toFixed(1) + '" cy="' + gy(o[1]).toFixed(1) + '" r="3.8"/>' +
         '<text class="vn yoy" x="' + cx(o[0]).toFixed(1) + '" y="' + yTy(o).toFixed(1) +
         '" text-anchor="middle" style="font-size:16px;font-weight:800' + (o[1] < 0 ? ';fill:#5fb3ff' : '') + '">' + pcN(o[1]) + '</text>').join('') +
-      eSvg + xlab(H2) + axHit(pts.map(p => p[0]), L, step, H2 - B, B) + '</svg></div>';
+      eSvg + mkSvg(H2, T2) + xlab(H2) + axHit(pts.map(p => p[0]), L, step, H2 - B, B) + '</svg></div>';
   }
 
   const per = f.freq === 'H' ? '반기' : '분기';
@@ -12869,15 +14364,16 @@ function finChart(f, rg) {
     '<span class="dim">(단위: ' + esc(U.ko) + ')</span>' +
     (notes.length ? '<span class="warn">' + notes.join(' · ') + '</span>' : '') + '</div>' +
     '<div class="finbox">' + svgOpen(H1) + qAttr(pts.map(p => p[0]), L, step) + '>' +
-    qBand(BASE1) + band(BASE1, T1) + rAxis + bars + gpmSvg + opmSvg + opmAxis + endSvg + xlab(H1) + axHit(pts.map(p => p[0]), L, step, H1 - B, B) + '</svg></div>' +
-    '<div class="finlegend"><span class="lg rev">매출</span>' + (gpmSvg ? '<span class="lg gpm">GPM</span>' : '') +
-    '<span class="lg opm">OPM</span></div>' +
+    qBand(BASE1) + band(BASE1, T1) + rAxis + bars + mkSvg(H1, T1, 1) + gpmSvg + opmSvg + opmAxis + endSvg + xlab(H1) + axHit(pts.map(p => p[0]), L, step, H1 - B, B) + '</svg></div>' +
+    '<div class="finlegend">' + [['rev', '매출', 1], ['gpm', 'GPM', GP0.length >= 2], ['opm', 'OPM', opm0.length >= 1]].map(([k, t, on]) => !on ? '' :
+      '<span class="lg fintg ' + k + (FIN_OFF.has(k) ? ' off' : '') + '" data-fin="' + k + '">' + t + '</span>').join('') + '</div>' +
     yoySvg +
     '<div class="finlegend"><span class="lg yoy">매출 성장률 (YoY)</span>' +
     '<span class="src">' + (f.opmNote ? esc(f.opmNote) + ' · ' : '') + '출처 ' + (SRC_KO[f.src || 'sec'] || '회사 공시') + '</span></div></div>';
 }
-function closeModal() { document.getElementById('mdBack').hidden = true; mdKey = null; }
+function closeModal() { document.getElementById('mdBack').hidden = true; mdKey = mdTop = null; }
 document.getElementById('mdClose').onclick = closeModal;
+document.getElementById('mdX').onclick = () => closeModal();
 document.getElementById('mdBack').onclick = e => {
   if (e.target.id === 'mdBack') closeModal();
 };
@@ -12894,8 +14390,7 @@ document.addEventListener('click', e => {
   }
   const chk = e.target.closest('[data-mchk]');
   if (chk) { toggleMarket(chk.dataset.mchk); return; }
-  const tab = e.target.closest('.mtab');
-  if (tab) { setMarket(tab.dataset.mkt); return; }
+  if (e.target.closest('#fdMeta')) { document.getElementById('feed').classList.toggle('all'); return; }
 
   const fd = e.target.closest('.fd');
   if (fd) { openModal(fd.dataset.key, fd.dataset.date); return; }
@@ -12917,13 +14412,22 @@ document.addEventListener('click', e => {
     document.querySelectorAll('[data-mnview]').forEach(b => b.setAttribute('aria-selected', String(b === viewButton)));
     renderMonthly(); return;
   }
-  const newsMore = e.target.closest('#mnList [data-mnnews]');
+  const newsMore = e.target.closest('#mnTop [data-mnnews]');
   if (newsMore) { mnNewsOpen = !mnNewsOpen; renderMonthly(); return; }
-  const newsGo = e.target.closest('#mnList [data-mngo]');
+  const newsGo = e.target.closest('#mnTop [data-mngo]');
   if (newsGo) { mnGoTo(newsGo.dataset.mngo); return; }
+  const hotTab = e.target.closest('#mnTop [data-mnhot]');
+  if (hotTab) { mnHotTab = hotTab.dataset.mnhot; renderMonthly(); return; }
+  if (e.target.closest('#mnTop [data-mnhotmore]')) {
+    mnHotOpen = !mnHotOpen; renderMonthly();
+    if (!mnHotOpen) document.getElementById('mnTop').scrollIntoView({block:'start'});
+    return;
+  }
+  const quick = e.target.closest('#mnList [data-mnquick]');
+  if (quick) { mnQuickSort(quick.dataset.mnquick); return; }
   const monthlySort = e.target.closest('#mnList [data-mnsort]');
   if (monthlySort) { mnHeaderSort(monthlySort.dataset.mnsort); return; }
-  const mrow = e.target.closest('#mnList [data-mcode]');
+  const mrow = e.target.closest('#mnTop [data-mcode], #mnList [data-mcode]');
   if (mrow && !e.target.closest('.mpdf')) {
     openMonthly(mrow.dataset.mcode);
     const period = mrow.dataset.mperiod;
@@ -12940,14 +14444,16 @@ document.addEventListener('click', e => {
         link.className = 'mpdf'; link.textContent = ' · 이 달 원자료 ↗';
         note.append(link);
       }
-      document.getElementById('mdFin').prepend(note);
+      const k = 'jp:' + mrow.dataset.mcode;
+      mdTop = [k, note];
+      if (D_FULL && coReady(k)) mdTopUp(k);            // 아니면 자료가 와서 창이 그려질 때 붙는다
     }
     return;
   }
 
-  const bar = e.target.closest('rect.b');
+  const bar = e.target.closest('[data-dw]');
   if (bar) {
-    const d = parse(bar.dataset.date);
+    const d = parse(bar.dataset.dw);
     go(iso(new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay()+6)%7))));
     document.getElementById('cal').scrollIntoView({ behavior:'smooth', block:'center' });
   }
@@ -13006,51 +14512,28 @@ function capReport() {
 function renderCapNote() {}
 if (document.getElementById('q')) document.getElementById('q').oninput = renderTable;
 for (const id of ['tBig','tFuture']) if (document.getElementById(id)) document.getElementById(id).onchange = renderTable;
-/* 한국 시간으로 보면 미국 장후 발표가 다음 날 칸으로 옮겨간다.
-   날짜 묶음 자체가 달라지므로 다시 자른 뒤 전부 그린다. */
-document.getElementById('kstToggle').onchange = e => {
-  useKst = e.target.checked; expanded.clear(); reslice(); fillWeeks(); renderAll();
-};
-document.getElementById('jpToggle').onchange = e => { showJp = e.target.checked; renderCal(); };
 for (const id of ['mnQ', 'mnCap', 'mnNum', 'mnSort']) {
   const el = document.getElementById(id);
   if (el) el.addEventListener(id === 'mnQ' ? 'input' : 'change', renderMonthly);
 }
 
 /* ── 시장 탭 ──────────────────────────────────────────────── */
-/* 탭을 누르면 그 시장만 켠다. 여러 시장을 같이 보려면 체크박스를 쓴다. */
-function setMarket(m) {
-  picked = m ? new Set([m]) : new Set(LIVE);
-  refresh();
-}
+/* 나라 고르기는 캘린더 위 한 줄뿐이다(회원님 12/24 — 두 번 나오던 것을 합침).
+   전부 켜져 있을 때 누르면 그 나라만 남고, 그다음부터는 누를 때마다 더하고 뺀다. 다 끄면 전부 켠다. */
 function toggleMarket(m) {
-  picked.has(m) ? picked.delete(m) : picked.add(m);
-  if (!picked.size) picked = new Set(LIVE);   // 전부 끄면 아무것도 안 보이므로 되돌린다
+  if (picked.size === LIVE.length) picked = new Set([m]);
+  else picked.has(m) ? picked.delete(m) : picked.add(m);
+  if (!picked.size) picked = new Set(LIVE);
   refresh();
 }
 function refresh() {
   expanded.clear(); reslice(); fillFilters(); fillWeeks(); renderAll();
 }
 function renderTabs() {
-  const all = picked.size === LIVE.length;
-  const tabs = [{ id: '', ko: '전체', n: D.nCos, has: true, on: all }]
-    .concat(MKTS.map(m => ({ id: m.id, ko: m.ko, n: m.count,
-                             has: m.has, on: !all && picked.has(m.id) })));
-  document.getElementById('mtabs').innerHTML = tabs.map(t =>
-    '<div title="' + esc(t.ko) + '" class="mtab m-' + (t.id || 'all') + (t.on ? ' on' : '') +
-    (t.has ? '' : ' empty') + '" data-mkt="' + t.id + '">' +
-    (t.id ? '<input type="checkbox" class="mchk" data-mchk="' + t.id + '"' +
-            (picked.has(t.id) ? ' checked' : '') + (t.has ? '' : ' disabled') +
-            ' title="여러 시장을 같이 보려면 체크하세요">' : '') +
-    (t.id ? FL(t.id) : '<span class="gl">🌐</span>') + (t.id ? '' : esc(t.ko)) +   // 국기 옆 나라 이름은 뺀다 — 한 줄에 들어가게(회원님 12/12)
-    '<span class="n">' + (t.has ? t.n.toLocaleString() + '개' : '미수집') + '</span></div>'
-  ).join('');
-
-  // 캘린더 옆에도 같은 것을 둔다. 같은 data-mchk 를 쓰므로 어느 쪽을 눌러도 같다.
   document.getElementById('calMkts').innerHTML = MKTS.map(m =>
     '<button class="mp' + (picked.has(m.id) ? ' on' : '') + '" data-mchk="' + m.id + '"' +
     (m.has ? '' : ' disabled title="아직 수집하지 않았습니다"') + '>' +
-    FL(m.id) + ' ' + esc(m.ko) + '</button>').join('');
+    FL(m.id) + ' ' + esc(m.ko) + (m.has ? '<span class="n">' + m.count.toLocaleString() + '</span>' : '') + '</button>').join('');
 }
 
 /* ── 요약 카드 ────────────────────────────────────────────── */
@@ -13071,7 +14554,6 @@ function renderCards() {
     '<div class="card"><div class="k">' + c[0] + '</div>' +
     '<div class="v ' + c[2] + '">' + c[1] + '</div></div>').join('');
 
-  document.getElementById('calMeta').textContent = '';
 }
 
 /* ── 출처와 수집 구멍 ─────────────────────────────────────── */
@@ -13144,173 +14626,43 @@ const FIND = (() => {
   });
 })();
 
-/* ── 실적 스크리너(회원님 11/03) — 이미 실린 분기 실적(D.fin)만으로 화면에서 거른다. 분기 보고 회사만(반기 회사는 뺀다).
-   기준 분기는 회사마다 가장 최근 분기, 비교는 전년 같은 분기(라벨 '3Q26' ↔ '3Q25'). 오래된 실적(가장 새 분기보다 두 분기 넘게 뒤)은 뺀다. */
-/* ── 시장 현황판(회원님 11/03) — D.board: 나라마다 지수·ETF + 업종 지수 타일. 업종 타일을 누르면 아래 스크리너가 그 업종으로 걸러진다. */
-let scrSecSet = new Set();
+/* ── 시장 현황판(회원님 11/03) — D.board: 나라마다 지수·ETF + 업종 지수 타일. */
+let bdMkt = '';
 function bdDraw() {
-  /* 업종 순위표(회원님 11/22: "주도 섹터가 뭔지, 꼬라박는 섹터가 뭔지 RS 로 — 하락 초입인지 마무리인지").
-     줄 = 업종, 위에서 아래로 3개월 지수 대비 강한 순. 상태 한 단어 + 고점 대비 + RS 선(52주). */
+  /* 업종 카드(12/24 회원님 「나」) — 왼쪽 위부터 3개월 지수 대비 강한 순. 카드 윗줄 색 = 상태(주도·꺾이는 중·바닥·하락), 선 = RS 1년.
+     나라는 단추로 하나씩. 회사를 누르면 그 회사 창이 열린다. */
   const B = D.board || [], el = document.getElementById('board');
   if (!B.length) { el.innerHTML = '<p class="meta">주가를 아직 모으는 중입니다.</p>'; return; }
-  const MK = { us: FL('us') + ' 미국', jp: FL('jp') + ' 일본', hk: FL('hk') + ' 홍콩', kr: FL('kr') + ' 한국', eu: FL('eu') + ' 유럽' };
-  const pf = v => v == null ? '—' : (v > 0 ? '+' : '') + (Math.abs(v) >= 10 ? Math.round(v) : v.toFixed(1));
+  const ms = B.map(g => g.m), G = B.find(g => g.m === bdMkt) || B[0];
+  mktTabs('bdTabs', ms, G.m);
+  const pct = v => v == null ? '—' : (v > 0 ? '+' : '') + (Math.abs(v) >= 10 ? Math.round(v) : v.toFixed(1)) + '%';
   const cls = v => v == null ? '' : v >= 0 ? 'up' : 'dn';
   const ST = t => {
     const w = t.wb || 0;
-    if (t.st === 'lead') return ['lead', '🔥 주도'];
-    if (t.st === 'fade') return ['fade', '⚠️ 꺾이는 중'];
-    if (t.st === 'turn') return ['turn', w > 0 ? '🌱 반등 시작' : '🌱 바닥 다지는 중'];
-    return ['fall', w < 0 ? (-w <= 4 ? '🩸 하락 초입' : '🩸 하락 ' + (-w) + '주째') : '🩸 힘 빠지는 중'];
+    if (t.st === 'lead') return ['#ff5c5c', '주도'];
+    if (t.st === 'fade') return ['#FFB020', '꺾이는 중'];
+    if (t.st === 'turn') return ['#7FD1A4', w > 0 ? '반등 시작' : '바닥 다지는 중'];
+    return ['#4c9aff', w < 0 ? (-w <= 4 ? '하락 초입' : '하락 ' + (-w) + '주째') : '힘 빠지는 중'];
   };
   const spark = a => {
-    if (!a || a.length < 2) return '';
-    const W = 90, H = 26, lo = Math.min(...a), hi = Math.max(...a);
-    const pts = a.map((v, i) => (i / (a.length - 1) * W).toFixed(1) + ',' + (H - 2 - (v - lo) / ((hi - lo) || 1) * (H - 4)).toFixed(1)).join(' ');
-    const c = a[a.length - 1] >= a[0] ? '#ff5c5c' : '#4c9aff';
-    return '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none"><polyline fill="none" stroke="' + c + '" stroke-width="1.5" points="' + pts + '"/></svg>';
+    if (!a || a.length < 2) return '<svg></svg>';
+    const W = 380, H = 44, lo = Math.min(...a), hi = Math.max(...a);
+    const pts = a.map((v, i) => (i / (a.length - 1) * W).toFixed(1) + ',' + (H - 3 - (v - lo) / ((hi - lo) || 1) * (H - 6)).toFixed(1)).join(' ');
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none"><polyline fill="none" stroke="' + (a[a.length - 1] >= a[0] ? '#ff5c5c' : '#4c9aff') +
+      '" stroke-width="2.2" vector-effect="non-scaling-stroke" points="' + pts + '"/></svg>';
   };
-  const pct = v => v == null ? '—' : pf(v) + '%';
-  const col = g => {
-    const idx = g.t.filter(t => t.idx), sec = g.t.filter(t => !t.idx && t.q3 != null).sort((a, b) => b.q3 - a.q3);
-    const bench = (idx.find(t => t.rel === 0) || idx[0] || {}).n || '지수';
-    const mx = Math.max(1, ...sec.map(t => Math.abs(t.q3)));
-    const top = sec.filter(t => t.st === 'lead').slice(0, 3).map(t => t.n), bot = sec.filter(t => t.st === 'fall').slice(-3).reverse().map(t => t.n);
-    let h = '<div class="bdc"><div class="bdh">' + MK[g.m] + '</div>';
-    h += '<table class="bdr"><thead><tr><th class="l">업종</th><th colspan="2">RS 점수</th>' +
-      '<th>최근 1개월</th><th>고점 대비</th><th class="l">상태</th>' +
-      '<th class="l">이 업종 대표 기업 3곳</th><th>RS 선</th></tr></thead><tbody>';
-    for (const t of sec) {
-      const [sc, sl] = ST(t), w = Math.abs(t.q3) / mx * 50;
-      const ld = (t.ld || []).map(x => '<div class="ld" data-bdk="' + esc(x[3]) + '" title="' + esc(x[0]) + '"><div class="l1"><span class="ln">' + esc(x[0]) + '</span><i class="' + cls(x[2]) + '">' + pct(x[2]) + '</i></div>' +
-        '<div class="l2"><span class="lw"><b style="width:' + Math.min(100, x[1]) + '%"></b></span><em>비중 ' + x[1] + '%</em></div></div>').join('');
-      h += '<tr class="' + sc + (t.f ? ' f" data-bdf="' + esc(t.f.join('|')) : '') + '"><td class="l nm">' + esc(t.n) + '</td>' +
-        '<td><div class="bar"><i class="' + cls(t.q3) + '" style="' + (t.q3 >= 0 ? 'left:50%' : 'right:50%') + ';width:' + w.toFixed(1) + '%"></i></div></td><td class="n ' + cls(t.q3) + '">' + pct(t.q3) + '</td>' +
-        '<td class="' + cls(t.q1) + '">' + pct(t.q1) + '</td><td>-' + Math.abs(t.d52).toFixed(0) + '%</td><td class="l st">' + sl + '</td>' +
-        '<td class="l lds"><div class="ldg">' + (ld || '<small>—</small>') + '</div></td><td>' + spark(t.rs) + '</td></tr>';
-    }
-    return h + '</tbody></table></div>';
-  };
-  el.innerHTML = '<div class="bdcols">' + B.map(col).join('') + '</div>';
+  el.innerHTML = '<div class="bdg">' + G.t.filter(t => !t.idx && t.q3 != null).sort((a, b) => b.q3 - a.q3).map(t => {
+    const [c, sl] = ST(t);
+    return '<div class="bdk" style="--c:' + c + '"><div class="t"><b>' + esc(t.n) + '</b><i class="' + cls(t.q3) + '">' + pct(t.q3) + '</i></div>' +
+      '<div class="s"><b>' + sl + '</b><span>1개월 <i class="' + cls(t.q1) + '">' + pct(t.q1) + '</i></span><span>고점 -' + Math.abs(t.d52).toFixed(0) + '%</span></div>' + spark(t.rs) +
+      '<div class="c">' + (t.ld || []).map(x => '<div data-bdk="' + esc(x[3]) + '" title="' + esc(x[0]) + ' · 비중 ' + x[1] + '%">' + esc(x[0]) + '<i class="' + cls(x[2]) + '">' + pct(x[2]) + '</i></div>').join('') + '</div></div>';
+  }).join('') + '</div>';
 }
+document.getElementById('bdTabs').addEventListener('click', e => { const b = e.target.closest('[data-mt]'); if (b) { bdMkt = b.dataset.mt; bdDraw(); } });
 document.getElementById('board').addEventListener('click', e => {
   const k = e.target.closest('[data-bdk]');
-  if (k) { const x = FIND.find(f => f.k === k.dataset.bdk); if (x) openModal(x.k, x.r[0]); return; }
-  const t = e.target.closest('[data-bdf]'); if (!t) return;
-  const [m, g] = t.dataset.bdf.split('|');
-  scrSecSet = new Set([g]); scrPre = ''; document.getElementById('scrMkt').value = m; scrDraw();
-  document.getElementById('scrMeta').scrollIntoView({ behavior: 'smooth' });
+  if (k) { const x = FIND.find(f => f.k === k.dataset.bdk); if (x) openModal(x.k, x.r[0]); }
 });
-bdDraw();
-
-const SCR_BAD = [];
-const SCR = (() => {
-  const qi = l => { const m = /^([1-4])Q(\d\d)$/.exec(l || ''); return m ? (2000 + +m[2]) * 4 + (+m[1] - 1) : null; };
-  const out = [];
-  let newest = 0;
-  for (const x of FIND) {
-    if (!x.r[0]) continue;                      // 발표일 없는 회사는 스크리너 밖(검색·상세창에만)
-    const o = { k: x.k, r: x.r, cap: x.cap, L: null, revY: null, opY: null, revY1: null, turn: false, record: false, opm: null, lab: '' };
-    const px = D.px && D.px[x.k];
-    if (px) [o.r1, o.r3, o.r6, o.r12, o.d13, o.d52, o.dall, o.rs] = px;
-    const f = D.fin && D.fin[x.k];
-    fin: if (f && f.freq === 'Q' && f.points && f.points.length >= 6) {
-      const by = new Map();
-      for (const p of f.points) { const i = qi(p[0]); if (i != null && p[1] != null) by.set(i, p); }
-      const idx = [...by.keys()].sort((a, b) => a - b);
-      if (!idx.length) break fin;
-      const L = idx[idx.length - 1], cur = by.get(L), py = by.get(L - 4), prv = by.get(L - 1), pp = by.get(L - 5);
-      if (!py || !(py[1] > 0)) break fin;
-      // 앞뒤 분기보다 턱없이 작은 '전년 분기'는 수집 구멍(부분 기간·단위 어긋남)이다 — +37,500% 같은 숫자를 만든다. 뺀다.
-      const nb = [by.get(L - 5), by.get(L - 3)].filter(Boolean).map(p => p[1]);
-      if (nb.length && py[1] < 0.35 * Math.min(...nb)) break fin;
-      // 이번 분기만 앞 네 분기의 세 배 넘게 솟은 것도 수집 잘못(다른 항목·누계를 읽음)이다 — 회사 차트도 같이 손봐야 할 것들.
-      const p4 = [1, 2, 3, 4].map(d => by.get(L - d)).filter(Boolean).map(p => p[1]);
-      if (p4.length >= 3 && cur[1] > 3 * Math.max(...p4)) { SCR_BAD.push(x.k); break fin; }
-      const g = (a, b) => (a != null && b != null && b > 0) ? (a / b - 1) * 100 : null;
-      const revY = g(cur[1], py[1]);
-      if (revY > 1000) { SCR_BAD.push(x.k); break fin; }            // 매출 열 배 넘게 — 실제로는 수집 잘못뿐이었다(Greif +37,500%)
-      const hist = idx.filter(i => i < L).map(i => by.get(i)[1]);
-      Object.assign(o, { L, lab: cur[0], revY, opY: g(cur[2], py[2]), revY1: prv && pp ? g(prv[1], pp[1]) : null,
-        turn: cur[2] != null && py[2] != null && py[2] <= 0 && cur[2] > 0,
-        record: hist.length >= 8 && cur[1] > Math.max(...hist),
-        opm: cur[2] != null && cur[1] > 0 ? cur[2] / cur[1] * 100 : null });
-      newest = Math.max(newest, L);
-      // 최근 네 분기 안에 인수로 매출이 뛰었으면 이번 전년비에 인수 효과가 섞여 있다(미국 · D.acq)
-      o.acq = ((D.acq || {})[x.k] || []).some(a => { const i = qi(a[0]); return i != null && i >= L - 3 && i <= L; });
-    }
-    if (o.L != null || px) out.push(o);
-  }
-  for (const o of out) if (o.L != null && o.L < newest - 2) Object.assign(o, { L: null, revY: null, opY: null, revY1: null, turn: false, record: false, opm: null, lab: '' });
-  return out;
-})();
-const SCR_PRE = [
-  ['g20', '매출·영업이익 +20%↑', o => o.revY >= 20 && o.opY >= 20, 'revY'],
-  ['g15x2', '2분기 연속 매출 +15%↑', o => o.revY >= 15 && o.revY1 >= 15, 'revY'],
-  ['turn', '흑자 전환', o => o.turn, 'revY'],
-  ['rec', '분기 매출 사상 최고', o => o.record, 'revY'],
-  ['h13', '3개월 신고가', o => o.d13 === 0, 'rs'],
-  ['h52', '52주 신고가', o => o.d52 === 0, 'rs'],
-  ['hall', '역사적 신고가', o => o.dall === 0, 'rs'],
-  ['rs', 'RS 강도 상위', o => o.rs >= 90, 'rs'],
-  ['g20h', '실적 +20% & 52주 신고가 근처(5% 안)', o => o.revY >= 20 && o.opY >= 20 && o.d52 != null && o.d52 <= 5, 'rs'],
-];
-let scrPre = 'g20', scrSort = null, scrDesc = true;
-function scrDraw() {
-  const pre = SCR_PRE.find(p => p[0] === scrPre) || ['', '', o => o.revY != null || o.rs != null, 'revY'], mkt = document.getElementById('scrMkt').value,
-        capMin = +document.getElementById('scrCap').value, bySec = document.getElementById('scrSec').checked;
-  const jo = b => b * 1e9 * D.usdKrw / 1e12;
-  const base = document.getElementById('scrBase').checked;
-  const secOf = o => o.r[9] === 'jp' ? ({ '식품': '식료품', '자동차': '운송용기기', '情報通信': '정보·통신', '비철금속제품': '비철금속', '섬유': '섬유제품', '기타제조': '기타제품', '요업': '유리·토석제품' }[o.r[5]] || o.r[5]) : o.r[5];
-  const noAcq = document.getElementById('scrAcq').checked;
-  let rows = SCR.filter(o => pre[2](o) && (!noAcq || !o.acq) && (!scrSecSet.size || scrSecSet.has(secOf(o) || '업종 미상')) && (!base || !(o.revY >= 200 || o.opY >= 200)) && (!mkt || o.r[9] === mkt) && (!capMin || (o.cap && jo(o.cap) >= capMin)));
-  const key = scrSort || pre[3];
-  rows.sort((a, b) => ((b[key] ?? -1e9) - (a[key] ?? -1e9)) * (scrDesc ? 1 : -1) * (key === 'd52' ? -1 : 1));
-  if (bySec) rows.sort((a, b) => (a.r[5] ? 0 : 1) - (b.r[5] ? 0 : 1) || (a.r[5] || '').localeCompare(b.r[5] || ''));   // 업종 미상은 맨 뒤
-  document.getElementById('scrPre').innerHTML = SCR_PRE.map(p =>
-    '<button data-scrpre="' + p[0] + '" class="' + (p[0] === scrPre ? 'on' : '') + '">' + p[1] + '</button>').join('');
-  document.getElementById('scrMeta').innerHTML = rows.length.toLocaleString() + '종목' +
-    (scrSecSet.size ? ' · <button class="btn" id="scrSecX">업종 ' + scrSecSet.size + '개 ✕</button>' : '');
-  const sx = document.getElementById('scrSecX'); if (sx) sx.onclick = () => { scrSecSet.clear(); scrDraw(); };
-  // 업종 고르기 — 지금 시장·시총에 있는 업종을 종목 수 많은 순으로(회원님 11/03: "건설·경기소비재만 체크하면 그것만")
-  const cnt = new Map();
-  for (const o of SCR) if ((!mkt || o.r[9] === mkt) && (!capMin || (o.cap && jo(o.cap) >= capMin))) { const g = secOf(o) || '업종 미상'; cnt.set(g, (cnt.get(g) || 0) + 1); }
-  document.getElementById('scrSecSum').textContent = scrSecSet.size ? '업종 ' + scrSecSet.size + '개 고름' : '업종 고르기';
-  document.getElementById('scrSecList').innerHTML = [...cnt].sort((a, b) => b[1] - a[1]).map(([g, n]) =>
-    '<label class="chk"><input type="checkbox" data-scrsec="' + esc(g) + '"' + (scrSecSet.has(g) ? ' checked' : '') + '>' + esc(g) + ' <small>' + n + '</small></label>').join('');
-  const pf = v => Math.abs(v) >= 10 ? Math.round(v).toLocaleString() : v.toFixed(1);   // 두 자리 넘으면 소수점 없이(회원님 11/03)
-  const pc = v => v == null ? '—' : '<span class="' + (v >= 0 ? 'up' : 'dn') + '">' + (v >= 0 ? '+' : '') + pf(v) + '%</span>';
-  const th = (k, t, l) => '<th class="' + (l ? 'l' : '') + '"' + (k ? ' data-scrsort="' + k + '"' : '') + '>' + t + (key === k ? (scrDesc ? ' ▼' : ' ▲') : '') + '</th>';
-  let h = '<table class="scrt"><thead><tr>' + th('', '회사', 1) + th('', '업종', 1) + th('cap', '시총') + th('', '분기') +
-          th('revY', '매출 YoY') + th('opY', '영업이익 YoY') + th('revY1', '직전 분기 매출 YoY') + th('opm', '영업이익률') +
-          th('r3', '3개월 주가') + th('r12', '1년 주가') + th('d52', '52주 고가 대비') + th('rs', 'RS') + '</tr></thead><tbody>';
-  let sec = null;
-  for (const o of rows.slice(0, 600)) {
-    if (bySec && o.r[5] !== sec) { sec = o.r[5]; h += '<tr class="scrg"><td colspan="12">' + esc(sec || '업종 미상') + '</td></tr>'; }
-    h += '<tr class="scrr" data-key="' + esc(o.k) + '" data-date="' + o.r[0] + '"><td class="l">' + FL(o.r[9]) + ' <span class="cd">' + esc(o.r[1]) + '</span>' + esc(o.r[2]) + (o.acq ? ' <span title="최근 1년 안 인수로 매출이 뛴 회사 — 전년비에 인수 효과가 섞여 있다">🔀</span>' : '') +
-         '</td><td class="l">' + esc(o.r[5] || '') + '</td><td>' + (o.cap ? capShort(o.cap) : '—') + '</td><td>' + esc(o.lab) +
-         '</td><td>' + pc(o.revY) + '</td><td>' + (o.turn ? '<span class="up">흑자 전환</span>' : pc(o.opY)) + '</td><td>' + pc(o.revY1) +
-         '</td><td>' + (o.opm == null ? '—' : pf(o.opm) + '%') + '</td><td>' + pc(o.r3) + '</td><td>' + pc(o.r12) +
-         '</td><td>' + (o.d52 == null ? '—' : o.d52 === 0 ? '<span class="up">신고가</span>' : '-' + pf(o.d52) + '%') +
-         '</td><td>' + (o.rs == null ? '—' : o.rs) + '</td></tr>';
-  }
-  if (!rows.length) h += '<tr><td colspan="12" class="l">조건에 맞는 종목이 없습니다.</td></tr>';
-  document.getElementById('scr').innerHTML = h + '</tbody></table>';
-}
-document.getElementById('scrPre').addEventListener('click', e => {
-  const b = e.target.closest('[data-scrpre]'); if (b) { scrPre = scrPre === b.dataset.scrpre ? '' : b.dataset.scrpre; scrSort = null; scrDesc = true; scrDraw(); }
-});
-document.getElementById('scr').addEventListener('click', e => {
-  const t = e.target.closest('[data-scrsort]');
-  if (t) { const k = t.dataset.scrsort; scrDesc = scrSort === k ? !scrDesc : true; scrSort = k; scrDraw(); return; }
-  const tr = e.target.closest('tr.scrr'); if (tr) openModal(tr.dataset.key, tr.dataset.date);
-});
-['scrMkt', 'scrCap', 'scrSec', 'scrBase', 'scrAcq'].forEach(id => document.getElementById(id).onchange = scrDraw);
-document.getElementById('scrSecList').addEventListener('change', e => {
-  const c = e.target.closest('[data-scrsec]'); if (!c) return;
-  c.checked ? scrSecSet.add(c.dataset.scrsec) : scrSecSet.delete(c.dataset.scrsec); scrDraw();
-});
-scrDraw();
 
 const fq = document.getElementById('fq'), fqList = document.getElementById('fqList');
 let fqHits = [], fqAt = -1;
@@ -13373,10 +14725,10 @@ function fqOpen(i) { openHit(fqHits[i]); }
    그림은 사업부 그림과 같은 함수(segLines) — 색·글씨·축이 상세창과 같다. 고른 것은 이 브라우저에 남는다. */
 /* ── 실적 비교(회원님 12/8) ─────────────────────────────────────────────
    회사를 검색해 카드로 더하고, 카드 안의 단추(회사 전체 · 사업부 · 지역)를 눌러 선을 켜고 끈다 — 한 번 더 누르면 빠진다.
-   위 단추로 지표(매출 · GP · GPM · OP · OPM · 매출 비중)와 YoY 를 고르고, 기간 막대로 보는 분기를 늘리고 줄인다.
+   위 단추로 지표(매출 · GP · GPM · OP · OPM · 매출 비중)와 YoY 를 고르고, 그림 밑 분기 줄을 끌어 기간을 고른다(axHit).
    숫자는 모두 mil USD — 그 분기 평균 환율(D.fx). 사이트의 '통화 환산 안 함' 원칙은 이 칸에서만 예외다.
    GP 는 페이지에 없다(33MB 가 더 커진다) — data/gp_q.json 을 필요할 때만 받는다(scrape_fin_intl.py 가 만든다). */
-const CMP_KEY = 'es.cmp.v2', CMP_MAX_LINES = 10;
+const CMP_MAX_LINES = 10;
 const CMP_COLORS = ['#4DA6FF', '#FF8C42', '#FF5C7A', '#3FD9A0', '#B98CFF', '#FFD34D', '#5CE1E6', '#FF9ECF', '#A3E635', '#F5F5F5'];   // 비교 칸 전용 — 사이트 색보다 밝게(회원님 12/9 '색깔 확실하게')
 const CMP_MET = [
   { id: 'rev', t: '매출', u: 'mil USD', kind: 'abs' },
@@ -13385,24 +14737,15 @@ const CMP_MET = [
   { id: 'opm', t: 'OPM', kind: 'pct', tot: 1 },
   { id: 'mix', t: '매출 비중', u: '사업부·지역이 회사 매출에서 차지하는 몫', kind: 'pct', part: 1 },
 ];
-let CS = { cos: [], m: ['rev', 'opm'], yoy: false, from: '', to: '' };
-try {
-  const v2 = JSON.parse(localStorage.getItem(CMP_KEY) || 'null');
-  if (v2 && Array.isArray(v2.cos)) CS = Object.assign(CS, v2);
-  else {                                                      // 예전(v1) 목록 — 줄 하나하나를 회사 카드로 묶는다
-    (JSON.parse(localStorage.getItem('es.cmp.v1') || '[]') || []).forEach(s => {
-      if (!s || !s.k) return;
-      let c = CS.cos.find(x => x.k === s.k);
-      if (!c) CS.cos.push(c = { k: s.k, on: [] });
-      c.on.push(s.t === 'tot' ? 'tot' : (s.t === 'seg' ? 's:' : 'g:') + s.n);
-    });
-  }
-} catch (e) {}
-CS.cos = CS.cos.filter(c => c && c.k && Array.isArray(c.on));
-// YoY 는 지표마다 따로 고른다 — 'rev_y' 처럼(회원님 12/9: '+YoY' 는 무엇의 YoY 인지 모호). 예전 '+YoY' 켜 둔 상태는 고른 지표마다 YoY 로 옮긴다
-if (CS.yoy) { CS.m = CS.m.concat((CS.m || []).map(id => id + '_y')); delete CS.yoy; }
+// 새로고침하면 빈 칸으로 연다 — 페이지가 스스로 새 빌드를 받을 때만 ES_KEEP 으로 이어진다(회원님 12/22)
+const CS = Object.assign({ cos: [], m: ['rev', 'opm'], from: '', to: '' }, ES_KEEP.cmp || {});
+let CMP_HIST = ES_KEEP.cmpHist || [];                        // 기간 확대 이력 — 오→왼으로 끌면 한 단계 전으로
+function esState() {                                         // esStash 가 맡기는 것 — 지금 보고 있는 상태
+  return { cmp: CS, cmpHist: CMP_HIST, finrg: FINRG, finusd: FINUSD, segstk: SEGSTK, pxlog: PXLOG };
+}
+CS.cos = (CS.cos || []).filter(c => c && c.k && Array.isArray(c.on));
+// YoY 는 지표마다 따로 고른다 — 'rev_y' 처럼(회원님 12/9: '+YoY' 는 무엇의 YoY 인지 모호)
 CS.m = (CS.m || []).filter((id, n, A) => A.indexOf(id) === n && CMP_MET.some(m => m.id === id.replace(/_y$/, '')));
-const cmpSave = () => { try { localStorage.setItem(CMP_KEY, JSON.stringify(CS)); } catch (e) {} };
 const cmpQi = l => {
   let m = /^([1-4])Q(\d\d)$/.exec(l || '');
   if (m) return (2000 + +m[2]) * 4 + (+m[1] - 1);
@@ -13445,15 +14788,20 @@ function cmpSeries(k, it) {
     const half = /H/.test(lab), a = cmpFx(cur, i), b = half ? cmpFx(cur, i - 1) : a;
     if (!a || !b) return;
     const r = (half ? (a + b) / 2 : a) * 1e6, x = { h: half };
-    Object.keys(o).forEach(q => { x[q] = o[q] == null ? null : (q === 'brk' ? o[q] : o[q] / r); });
+    Object.keys(o).forEach(q => { x[q] = o[q] == null ? null : (q === 'brk' || q === 'yo' || q === 'yoS' ? o[q] : o[q] / r); });
     out.set(i, x);
   };
   if (it === 'tot') {
     const f = D.fin && D.fin[k];
     if (!f || !f.points) return '실적 없음';
     if (f.freq === 'A') return '연간만 있음';
-    f.points.forEach(p => put(p[0], { rev: p[1], op: p[2] }));
+    const yu = f.yoyo && cur !== 'USD' ? usdYo(f.yoyo, cur) : f.yoyo || {}, mk = new Set((f.marks || []).map(m => m[0]));
+    f.points.forEach(p => put(p[0], { rev: p[1], op: p[2], brk: mk.has(p[0]) ? 1 : 0, yo: yu[p[0]], yoS: p[0] in yu ? 1 : 0 }));
     const g = GPQ && GPQ[k];
+    if (!g) {                                                // gp_q.json 에 없는 회사(유럽 손값) — 상세창 GPM 줄을 그대로
+      const at = finGpm(k, f) || {};
+      Object.keys(at).forEach(l => { const x = out.get(cmpQi(l)); if (x) { x.gp = at[l]; x.gpr = 1; } });
+    }
     if (g && (g[0] || cur) === cur) {                       // GP 는 같은 소스의 매출과 짝지어 GPM 을 낸다
       g[2].forEach((v, n) => {
         const i = g[1] + n, x = out.get(i), fx = cmpFx(cur, i);
@@ -13472,6 +14820,7 @@ function cmpSeries(k, it) {
     //   ① 생기거나 사라진 옆 줄이 회사 매출의 10% 넘게 크고(무라타 모듈 23% → 디바이스·모듈)
     //   ② 그 분기에 이 줄의 전 분기 대비 변화가 회사 전체 변화와 10%p 넘게 어긋날 때(무라타 컴포넌트 -24% vs 전체 +1%).
     const sum = v => v.reduce((s, x) => s + (x != null && x > 0 ? x : 0), 0);
+    const y0 = (S.yoyo || {})[it.slice(2)] || {}, yS = cur !== 'USD' ? usdYo(y0, cur) : y0;   // 회사가 같은 기준으로 낸 전년비
     S.pts.forEach((p, n) => {
       const v = p.slice(1), tot = sum(v);
       let brk = false;
@@ -13490,60 +14839,100 @@ function cmpSeries(k, it) {
         const sold = !bornAny && goneV > 0 && v[j] - q[j] < goneV * 0.5;
         brk = churn && !sold && qt > 0 && Math.abs(v[j] / q[j] - tot / qt) > 0.10;
       }
-      put(p[0], { rev: p[j + 1], tot: tot || null, brk: brk ? 1 : 0 });
+      put(p[0], { rev: p[j + 1], tot: tot || null, brk: brk ? 1 : 0, yo: yS[p[0]], yoS: p[0] in yS ? 1 : 0 });
     });
   }
   return out.size ? out : '분기 값 없음';
 }
 
-/* 카드 — 회사 하나. 단추마다 최근 분기 매출(mil USD)과 비중을 적어 무엇이 큰 사업인지 바로 보이게 한다. */
+/* 분기 선 → 반기 선. 두 분기가 다 있을 때만 더한다(반쪽을 반기라고 하지 않는다). 반기 회사 점은 그대로. */
+function cmpHalf(d) {
+  const out = new Map(), add = (x, y) => x == null || y == null ? null : x + y;
+  d.forEach((x, i) => {
+    if (x.h) { out.set(i, x); return; }
+    const p = d.get(i - 1);
+    if (i % 2 !== 1 || !p || p.h) return;
+    out.set(i, { h: true, rev: add(p.rev, x.rev), op: add(p.op, x.op), gp: add(p.gp, x.gp), gpr: add(p.gpr, x.gpr), tot: add(p.tot, x.tot), brk: p.brk || x.brk ? 1 : 0 });
+  });
+  return out;
+}
+
+/* 카드 — 회사 하나. 줄마다 최근 분기 비중·매출(mil USD)·YoY. 매출·YoY 는 차트와 같은 cmpSeries 에서 가져온다(두 곳 숫자가 다르면 안 된다). */
+const cmpOldOpen = new Set();
 function cmpCard(c, ci, colorOf) {
-  const k = c.k, r = rowOfKey(k), cur = cmpCur(k);
-  const chip = (it, label, sub, pct) => {
-    const on = c.on.includes(it), col = colorOf(ci, it);
-    return '<button type="button" class="cmpchip' + (on ? ' on' : '') + '" data-ci="' + ci + '" data-it="' + esc(it) + '"' +
-      (on ? ' style="--c:' + col + '"' : '') + ' title="' + (on ? '한 번 더 누르면 차트에서 빠집니다' : '누르면 차트에 더합니다') + '">' +
-      '<span class="nm">' + esc(label) + '</span>' + (sub ? '<span class="v">' + sub + '</span>' : '') +
-      (pct != null ? '<span class="bar"><i style="width:' + Math.max(2, Math.round(pct * 100)) + '%"></i></span>' : '') + '</button>';
+  const k = c.k, r = rowOfKey(k), mk = k.split(':')[0];
+  const val = (it, lab) => {
+    const d = cmpSeries(k, it), i = cmpQi(lab);
+    if (typeof d === 'string' || i == null) return ['—', '—'];
+    const x = d.get(i), o = d.get(i - 4);
+    let y = x && x.yoS ? x.yo : x && o && x.rev != null && o.rev > 0 ? x.rev / o.rev - 1 : null;
+    if (x && !x.yoS) for (let t = i - 3; t <= i; t++) if ((d.get(t) || {}).brk) y = null;
+    return [x && x.rev != null ? fmtN(x.rev) : '—', y == null ? '—' : '<span class="' + (y >= 0 ? 'up' : 'dn') + '">' + (y >= 0 ? '+' : '') + (Math.round(y * 100) || 0) + '%</span>'];
+  };
+  const row = (it, label, cls, cells) => {
+    const on = c.on.includes(it);
+    return '<button type="button" class="cmpr' + cls + (on ? ' on' : '') + '" data-ci="' + ci + '" data-it="' + esc(it) + '" aria-pressed="' + on + '" title="' + esc(label) + '"' +
+      (on ? ' style="--c:' + colorOf(ci, it) + '"' : '') + '><span class="nm">' + esc(label) + '</span>' + cells + '</button>';
   };
   const last = (f => f && f.points && f.points.length ? f.points[f.points.length - 1] : null)(D.fin && D.fin[k]);
-  const usd = (v, lab) => { const i = cmpQi(lab), fx = i != null ? cmpFx(cur, i) : null; return v != null && fx ? fmtN(v / fx / 1e6) : '—'; };
-  let h = '<div class="cmpcard"><div class="cmphd">' + FL(k.split(':')[0]) + ' <b>' + esc(r ? r[2] : k) + '</b>' +
+  const tv = last ? val('tot', last[0]) : ['—', '—'];
+  let h = '<div class="cmpcard m-' + mk + '"><div class="cmphd">' + FL(mk) + '<b>' + esc(r ? r[2] : k) + '</b>' +
     '<span class="dim">' + esc(k.split(':')[1]) + '</span>' +
-    '<button type="button" class="cmpx" data-cmpdel="' + ci + '" title="이 회사를 빼기">✕</button></div>';
-  h += '<div class="cmprow"><span class="lb">회사</span>' +
-    chip('tot', '회사 전체', last ? last[0] + ' ' + usd(last[1], last[0]) : '', null) + '</div>';
+    '<button type="button" class="cmpx" data-cmpdel="' + ci + '">빼기</button></div>';
+  h += row('tot', '회사 전체' + (last ? ' ' + last[0] : ''), ' tot', '<span></span><span></span><span>' + tv[0] + '</span><span>' + tv[1] + '</span>');
   [['s', D.seg, '사업부'], ['g', D.geo, '지역']].forEach(([p, G, lb]) => {
     const S = (G || {})[k];
     if (!S || !(S.names || []).length) return;
-    let row = null;                                              // 가장 최근에 값이 있는 분기
-    for (let n = S.pts.length - 1; n >= 0 && !row; n--) if (S.pts[n].slice(1).some(v => v != null)) row = S.pts[n];
-    const sum = row ? row.slice(1).reduce((s, v) => s + (v != null && v > 0 ? v : 0), 0) : 0;
-    const order = S.names.map((nm, j) => [nm, row ? row[j + 1] : null]).sort((a, b) => (b[1] || -1) - (a[1] || -1));
-    h += '<div class="cmprow"><span class="lb">' + lb + (row ? '<small>' + row[0] + '</small>' : '') + '</span>' +
-      order.map(([nm, v]) => {
-        const j = S.names.indexOf(nm);
-        if (v != null && row) return chip(p + ':' + nm, nm, usd(v, row[0]) + (sum > 0 && v > 0 ? ' · ' + Math.round(v / sum * 100) + '%' : ''), sum > 0 ? v / sum : null);
-        let end = '';                                            // 지금은 없는 줄(옛 사업부 이름) — 언제까지 있었나
-        S.pts.forEach(q => { if (q[j + 1] != null) end = q[0]; });
-        return chip(p + ':' + nm, nm, end ? '옛 구분 · ~' + end : '값 없음', null);
-      }).join('') + '</div>';
+    let R = null;                                                // 가장 최근에 값이 있는 분기
+    for (let n = S.pts.length - 1; n >= 0 && !R; n--) if (S.pts[n].slice(1).some(v => v != null)) R = S.pts[n];
+    if (!R) return;
+    const sum = R.slice(1).reduce((s, v) => s + (v != null && v > 0 ? v : 0), 0);
+    const all = S.names.map((nm, j) => [nm, R[j + 1], j]).sort((a, b) => (b[1] || -1) - (a[1] || -1));
+    const old = all.filter(x => x[1] == null), id = k + '|' + p, open = cmpOldOpen.has(id);
+    h += '<div class="cmplb"><span>' + lb + ' ' + esc(R[0]) + '</span><span>비중 · 매출 · YoY</span></div>' +
+      all.filter(x => x[1] != null).map(([nm, v]) => {
+        const s = sum > 0 && v > 0 ? v / sum : null, t = val(p + ':' + nm, R[0]);
+        return row(p + ':' + nm, nm, '', '<span class="w">' + (s == null ? '' : '<i style="width:' + Math.max(1, s * 100).toFixed(0) + '%"></i>') + '</span><span class="s">' +
+          (s == null ? '—' : Math.round(s * 100) + '%') + '</span><span>' + t[0] + '</span><span>' + t[1] + '</span>');
+      }).join('') +
+      // 지금은 없는 줄(옛 사업부 이름) — 접어 두고, 언제까지 있었나를 적는다. 켜 둔 것은 접어도 보인다
+      old.filter(x => open || c.on.includes(p + ':' + x[0])).map(([nm, , j]) => {
+        let end = ''; S.pts.forEach(q => { if (q[j + 1] != null) end = q[0]; });
+        return row(p + ':' + nm, nm, ' old', '<span class="o">' + (end ? end + '까지' : '값 없음') + '</span>');
+      }).join('') +
+      (old.length ? '<button type="button" class="cmpold" data-cmpold="' + esc(id) + '">옛 구분 ' + old.length + '개 ' + (open ? '▴' : '▾') + '</button>' : '');
   });
   return h + '</div>';
 }
 
 function cmpRange(lo, hi) {
   let a = cmpQi(CS.from), b = cmpQi(CS.to);
-  if (CS.full) { a = lo; b = hi; }
-  if (a == null || a < lo || a > hi) a = Math.max(lo, hi - 19);          // 처음엔 최근 5년
-  if (b == null || b > hi || b < lo) b = hi;
-  if (a > b) [a, b] = [b, a];
-  return [a, b];
+  if (CS.full) return [lo, hi];
+  if (a == null || b == null || a > hi || b < lo) return [Math.max(lo, hi - 19), hi];          // 처음엔 최근 5년
+  return [Math.max(lo, a), Math.min(hi, b)];
+}
+/* 그림 밑 분기 줄을 끌었을 때(axHit) — {a,b}: 그 기간으로 확대 · 'back': 한 단계 전(없으면 전체) · 'full': 전체. 모든 비교 그림이 같이 바뀐다. */
+function cmpAx(o) {
+  const st = (f, t, full) => { CS.from = f; CS.to = t; CS.full = full; };
+  if (o === 'full') { CMP_HIST = []; st('', '', 1); }
+  else if (o === 'back') { const p = CMP_HIST.pop() || ['', '', 1]; st(...p); }
+  else {
+    CMP_HIST.push([CS.from, CS.to, CS.full || 0]); if (CMP_HIST.length > 20) CMP_HIST.shift();
+    st(cmpLab(cmpQi(o.a) - (/H/.test(o.a) ? 1 : 0)), cmpLab(cmpQi(o.b)), 0);       // 반기 칸은 그 반기의 첫 분기부터
+  }
+  cmpDraw();
 }
 
+const CMP_BAD = new Set();
 function cmpDraw() {
-  const box = document.getElementById('cmpCards'), out = document.getElementById('cmpOut'), ctl = document.getElementById('cmpCtl');
+  const box = document.getElementById('cmpCards'), out = document.getElementById('cmpOut'), ctl = document.getElementById('cmpCtl'), tabs = document.getElementById('cmpTabs');
   if (!box || !out) return;
+  if (LZ && CS.cos.length) {                       // 담은 회사 자료를 받은 뒤 그린다. 못 받은 회사는 빈 채로 그린다(다시 담으면 다시 받는다)
+    if (!D_FULL) return;                           // esFull 이 다시 부른다
+    const miss = CS.cos.filter(c => !coReady(c.k) && !CMP_BAD.has(c.k));
+    if (miss.length) { Promise.all(miss.map(c => coNeed(c.k).catch(() => CMP_BAD.add(c.k)))).then(cmpDraw); return; }
+  }
+  document.getElementById('cmpSec').classList.toggle('on', CS.cos.length > 0);
   // 선 목록과 색 — 켜진 단추 순서대로 색을 준다
   const lines = [];
   CS.cos.forEach((c, ci) => c.on.forEach(it => lines.push({ ci, k: c.k, it })));
@@ -13551,12 +14940,11 @@ function cmpDraw() {
   box.innerHTML = CS.cos.map((c, ci) => cmpCard(c, ci, colorOf)).join('');
   // 지표 단추
   const mb = (id, t) => '<button type="button" class="cmpb' + (CS.m.includes(id) ? ' on' : '') + '" data-met="' + id + '">' + t + '</button>';
-  ctl.innerHTML = '<span class="lbl">지표</span>' + CMP_MET.map(m => '<span class="cmppair">' + mb(m.id, m.t) +
-    (m.id === 'mix' ? '' : mb(m.id + '_y', m.t + ' YoY')) + '</span>').join('') +
-    (CS.cos.length ? ' <button type="button" class="cmpb" data-cmpclear="1">모두 비우기</button>' : '');
+  ctl.innerHTML = CMP_MET.map(m => '<span class="cmppair">' + mb(m.id, m.t) +
+    (m.id === 'mix' ? '' : mb(m.id + '_y', m.t + ' YoY')) + '</span>').join('');
+  tabs.innerHTML = CS.cos.length ? '<button type="button" data-cmpclear="1">모두 비우기</button>' : '';
   if (!lines.length) {
     out.innerHTML = '';
-    document.getElementById('cmpRange').innerHTML = '';
     return;
   }
   const has = id => CS.m.includes(id) || CS.m.includes(id + '_y');
@@ -13567,6 +14955,13 @@ function cmpDraw() {
   const cos = [];
   lines.forEach((l, j) => { if (!cos.some(c => c.k === l.k)) cos.push({ k: l.k, col: CMP_COLORS[j % CMP_COLORS.length] }); });
   const cdata = totOn ? cos.map(c => cmpSeries(c.k, 'tot')) : [];
+  // 반기만 내는 회사(론자·우시바이오)와 분기 회사(삼성바이오)를 한 그림에 두면 반기 값이 두 배로 보인다 — 하나라도 반기 회사면
+  // 분기 회사의 두 분기를 더해 반기로 맞춘다(12/22 CDMO 비교). 「반기로 맞춤」 단추로 끄고 켠다.
+  const anyH = [...data, ...cdata].some(d => typeof d !== 'string' && [...d.values()].some(x => x.h));
+  const anyQ = [...data, ...cdata].some(d => typeof d !== 'string' && [...d.values()].some(x => !x.h));
+  const HV = anyH && (!anyQ || CS.hv !== 0);          // 다 반기면 단추 없이 반기 칸으로
+  if (anyH && anyQ) tabs.insertAdjacentHTML('afterbegin', '<button type="button" class="' + (HV ? 'on' : '') + '" data-cmphv="' + (HV ? 0 : 1) + '">반기로 맞춤</button>');
+  if (HV) [data, cdata].forEach(A => A.forEach((d, j) => { if (typeof d !== 'string') A[j] = cmpHalf(d); }));
   let lo = Infinity, hi = -Infinity;
   [...data, ...cdata].forEach((d, j) => {
     if (typeof d === 'string') { if (j < lines.length) bad.push(cmpLineName(lines[j].k, lines[j].it) + ' — ' + d); return; }
@@ -13578,9 +14973,9 @@ function cmpDraw() {
     return;
   }
   const [a, b] = cmpRange(lo, hi);
-  cmpRangeUI(lo, hi, a, b);
-  const n = b - a + 1, labs = [];
-  for (let i = 0; i < n; i++) labs.push([cmpLab(a + i)]);
+  const ix = [], labs = [];                                   // 칸마다의 분기 번호 — 반기로 맞추면 2·4분기 칸만(1H·2H)
+  for (let i = a; i <= b; i++) if (!HV || i % 2) { ix.push(i); labs.push([HV ? (i % 4 === 1 ? '1H' : '2H') + cmpLab(i).slice(2) : cmpLab(i)]); }
+  const n = ix.length;
   const metV = {
     rev: x => x.rev, op: x => x.op,
     gpm: x => x.gp != null && x.gpr > 0 ? x.gp / x.gpr : null,
@@ -13588,6 +14983,7 @@ function cmpDraw() {
     mix: x => x.tot && x.rev != null ? x.rev / x.tot : null,
   };
   const cells = [], skipped = [];
+  const axL = niceMax(Math.max(1, ...[...data, ...cdata].flatMap(d => typeof d === 'string' ? [] : ix.map(i => (d.get(i) || {}).rev || 0)))) >= 1e5 ? 74 : 58;   // 100,000 이 왼쪽으로 잘렸다
   CMP_MET.filter(m => has(m.id)).forEach(m => {
     // 이 지표가 쓰는 줄 — 전사 지표면 회사 줄, 아니면 켠 줄(비중은 사업부·지역만)
     const src = m.tot ? cdata : data;
@@ -13595,7 +14991,7 @@ function cmpDraw() {
     const colors = m.tot ? cos.map(c => c.col) : lines.map((l, j) => CMP_COLORS[j % CMP_COLORS.length]);
     const ok = j => typeof src[j] !== 'string' && (!m.part || lines[j].it !== 'tot');
     const at = (j, i) => ok(j) ? src[j].get(i) || null : null;
-    const val = (i, j) => { const x = at(j, a + i); return x ? metV[m.id](x) : null; };
+    const val = (i, j) => { const x = at(j, ix[i]); return x ? metV[m.id](x) : null; };
     if (!names.some((_, j) => ok(j) && labs.some((_, i) => val(i, j) != null))) {
       skipped.push(m.t + (m.part ? ' — 사업부·지역 줄을 켜야 나옵니다'
         : m.id === 'gpm' ? (GPQ_ST === 'loading' ? ' — 받는 중' : ' — GP 자료가 아직 없습니다') : ' — 값 없음'));
@@ -13607,22 +15003,28 @@ function cmpDraw() {
       const mx = names.map((_, j) => Math.max(0, ...labs.map((_, i) => val(i, j) || 0))).filter(v => v > 0);
       logOn = CS.ax === 'log' || (CS.ax !== 'lin' && mx.length > 1 && Math.max(...mx) / Math.min(...mx) > 5);
     }
-    const opt = { log: logOn, vals: val, fmt, pct, H: 340, W: Math.max(1000, n * 34), colors, fs: 20, ax: 16, sw: 3.4, halo: 1 };   // 화면 폭 1000 안 · 글씨 크고 진하게(12/9)   // 점마다 숫자를 다 적는다(회원님 12/9) — 칸이 많으면 그림을 넓혀 숫자 자리를 낸다
-    let cell = CS.m.includes(m.id) ? '<div class="cmpcell"><div class="finhead sub">' + m.t +
-      (m.id === 'rev' ? ' <button type="button" class="cmpb' + (logOn ? ' on' : '') + '" data-cmpax="' + (logOn ? 'lin' : 'log') + '" title="로그 축: 매출 차이가 큰 회사끼리도 선 모양(성장)이 같은 눈으로 보인다">' +
-        (logOn ? '로그 축 ✓' : '로그 축') + '</button>' : '') + '</div>' + segLines(names, labs, ok, opt) + '</div>' : '';
+    // 넷 넘게 켜면 숫자가 많다 — 그림을 조금 높이고, 칸까지 많으면 글씨를 줄여 숫자가 제 점 가까이 앉게(12/22). 축 자리(L)는 모든 그림이 같게.
+    const opt = { log: logOn, vals: val, fmt, pct, H: 340 + 60 * Math.min(4, Math.max(0, lines.length - 3)), W: Math.max(1000, n * 34), L: axL, colors,
+      fs: n <= 14 ? 20 : lines.length > 3 ? 16 : n < 30 ? 17 : 20,   // 30칸부터는 W 가 넓어져 화면에선 저절로 줄어 보인다
+      ax: 16, sw: 3.4, fit: 1 };   // 화면 폭 1000 안 · 글씨 크고 진하게(12/9)   // 점마다 숫자를 다 적는다(회원님 12/9) — 칸이 많으면 그림을 넓혀 숫자 자리를 낸다
+    // 로그 축 단추는 위 지표 줄에 — 제목 옆에 두면 그림을 캡처할 때 같이 찍힌다(회원님 12/22). 그림 안에는 단추를 두지 않는다.
+    if (m.id === 'rev' && CS.m.includes('rev'))
+      tabs.insertAdjacentHTML('afterbegin', '<button type="button" class="' + (logOn ? 'on' : '') + '" data-cmpax="' + (logOn ? 'lin' : 'log') +
+        '" title="매출 그림을 로그 축으로 — 매출 차이가 큰 회사끼리도 선 모양(성장)이 같은 눈으로 보인다">로그 축</button>');
+    let cell = CS.m.includes(m.id) ? '<div class="cmpcell"><div class="finhead sub">' + m.t + '</div>' + segLines(names, labs, ok, opt) + '</div>' : '';
     if (CS.m.includes(m.id + '_y')) {
       const yv = (i, j) => {
-        const c = at(j, a + i), o = at(j, a + i - 4);
+        const c = at(j, ix[i]), o = at(j, ix[i] - 4);
+        if (c && c.yoS && m.id === 'rev') return c.yo;       // 회사가 기준을 바꾼 해 — 같은 기준끼리 견준 값(환율만 옮김)
         if (!c || !o) return null;
-        for (let t = a + i - 3; t <= a + i; t++) if ((at(j, t) || {}).brk) return null;   // 그 사이에 이 줄이 다시 짜였으면 안 그린다
+        for (let t = ix[i] - 3; t <= ix[i]; t++) if ((at(j, t) || {}).brk) return null;   // 그 사이에 이 줄이 다시 짜였으면 안 그린다
         const p = metV[m.id](c), q = metV[m.id](o);
         if (p == null || q == null) return null;
         return pct ? p - q : (q > 0 ? p / q - 1 : null);
       };
       cell += '<div class="cmpcell"><div class="finhead sub">' + m.t + (pct ? ' YoY(%p)' : ' YoY') + '</div>' +
         segLines(names, labs, ok, Object.assign({}, opt, { vals: yv, pct: true, log: false,
-          fmt: pct ? (v => (v >= 0 ? '+' : '') + (v * 100).toFixed(1) + 'p') : pcN })) + '</div>';
+          fmt: pct ? (v => { const r = Math.round(v * 100) || 0; return (r > 0 ? '+' : '') + r + 'p'; }) : pcN })) + '</div>';
     }
     cells.push(cell);
   });
@@ -13634,34 +15036,12 @@ function cmpDraw() {
   out.innerHTML = cells.length ? '<div class="finwrap">' + h + '</div>' : '';
 }
 
-/* 기간 — 엑셀처럼(회원님 12/9). 분기 눈금(연도 줄 + 1Q·2Q·3Q·4Q 줄)에 고른 구간이 테두리 상자로 보인다.
-   상자 양 끝을 끌면 늘리고 줄이고, 상자 가운데를 끌면 옮기고, 상자 밖을 누른 채 끌면 그 구간을 새로 고른다. */
-function cmpRangeUI(lo, hi, a, b) {
-  const el = document.getElementById('cmpRange');
-  const N = hi - lo + 1;
-  let yr = '', qs = '';
-  for (let i = lo; i <= hi; i++) {
-    if (i === lo || i % 4 === 0) {
-      const span = Math.min(hi + 1, (Math.floor(i / 4) + 1) * 4) - i;
-      yr += '<span style="flex:' + span + '">' + (span >= 2 ? Math.floor(i / 4) : "'" + String(Math.floor(i / 4) % 100)) + '</span>';
-    }
-    qs += '<span class="' + (i % 4 === 0 ? 'y0' : '') + '">' + (i % 4 + 1) + 'Q</span>';
-  }
-  el.innerHTML = '<span class="lbl">기간</span>' +
-    [['2년', 7], ['3년', 11], ['5년', 19], ['전체', 999]].map(([t, w]) =>
-      '<button type="button" class="cmpb' + (b === hi && (w === 999 ? a === lo : a === Math.max(lo, hi - w)) ? ' on' : '') + '" data-rgw="' + w + '">' + t + '</button>').join('') +
-    '<b class="cmprlab">' + cmpLab(a) + ' ~ ' + cmpLab(b) + '</b>' +
-    '<div style="flex-basis:100%;height:0"></div>' +
-    '<div class="cmpruler"><div class="yr">' + yr + '</div><div class="qs">' + qs + '</div>' +
-    '<div class="box" style="left:' + ((a - lo) / N * 100) + '%;width:' + ((b - a + 1) / N * 100) + '%"><i class="e l"></i><i class="e r"></i></div></div>';
-  el.dataset.lo = lo; el.dataset.hi = hi; el.dataset.a = a; el.dataset.b = b;
-}
-
 function cmpAddCo(k, it) {
+  CMP_BAD.delete(k);
   let c = CS.cos.find(x => x.k === k);
   if (!c) { CS.cos.push(c = { k, on: [] }); if (CS.cos.length > 8) CS.cos.shift(); }
   if (it && !c.on.includes(it)) c.on.push(it);
-  cmpSave(); cmpDraw();
+  cmpDraw();
 }
 
 (function cmpInit() {
@@ -13685,70 +15065,27 @@ function cmpAddCo(k, it) {
   });
   q.addEventListener('blur', () => setTimeout(() => { list.hidden = true; }, 150));
   const sec = document.getElementById('cmpSec');
-  sec.addEventListener('click', e => {
+  [sec, document.getElementById('cmpTabs')].forEach(el => el.addEventListener('click', e => {
     const t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.cmpold) { const id = t.dataset.cmpold; cmpOldOpen.has(id) ? cmpOldOpen.delete(id) : cmpOldOpen.add(id); cmpDraw(); return; }
     if (t.dataset.ci != null && t.dataset.it) {                 // 줄 켜고 끄기 — 한 번 더 누르면 빠진다
       const c = CS.cos[+t.dataset.ci], it = t.dataset.it;
       if (!c) return;
       const n = c.on.indexOf(it);
       if (n >= 0) c.on.splice(n, 1);
       else if (CS.cos.reduce((s, x) => s + x.on.length, 0) < CMP_MAX_LINES) c.on.push(it);
-      cmpSave(); cmpDraw(); return;
+      cmpDraw(); return;
     }
-    if (t.dataset.cmpdel != null) { CS.cos.splice(+t.dataset.cmpdel, 1); cmpSave(); cmpDraw(); return; }
-    if (t.dataset.cmpclear) { CS.cos = []; cmpSave(); cmpDraw(); return; }
-    if (t.dataset.cmpax) { CS.ax = t.dataset.cmpax; cmpSave(); cmpDraw(); return; }   // 로그 축 켜고 끄기
+    if (t.dataset.cmpdel != null) { CS.cos.splice(+t.dataset.cmpdel, 1); cmpDraw(); return; }
+    if (t.dataset.cmpclear) { CS.cos = []; CMP_HIST = []; CS.from = CS.to = ''; CS.full = 0; delete CS.ax; cmpDraw(); return; }
+    if (t.dataset.cmphv) { CS.hv = +t.dataset.cmphv; cmpDraw(); return; }   // 반기로 맞춤 켜고 끄기
+    if (t.dataset.cmpax) { CS.ax = t.dataset.cmpax; cmpDraw(); return; }   // 로그 축 켜고 끄기
     if (t.dataset.met) {
       const n = CS.m.indexOf(t.dataset.met);
       if (n >= 0) CS.m.splice(n, 1); else CS.m.push(t.dataset.met);
-      cmpSave(); cmpDraw(); return;
+      cmpDraw(); return;
     }
-    if (t.dataset.rgw) {
-      const el = document.getElementById('cmpRange'), lo = +el.dataset.lo, hi = +el.dataset.hi, w = +t.dataset.rgw;
-      CS.from = cmpLab(Math.max(lo, hi - w)); CS.to = cmpLab(hi); CS.full = w === 999 ? 1 : 0; cmpSave(); cmpDraw();
-    }
-  });
-  const rg = document.getElementById('cmpRange');
-  let drag = null;
-  const qAt = ev => {
-    const r = rg.querySelector('.cmpruler').getBoundingClientRect(), lo = +rg.dataset.lo, hi = +rg.dataset.hi;
-    return lo + Math.max(0, Math.min(hi - lo, Math.floor((ev.clientX - r.left) / r.width * (hi - lo + 1))));
-  };
-  const paint = (x, y) => {
-    const lo = +rg.dataset.lo, N = +rg.dataset.hi - lo + 1, bx = rg.querySelector('.box');
-    bx.style.left = (x - lo) / N * 100 + '%'; bx.style.width = (y - x + 1) / N * 100 + '%';
-    rg.querySelector('.cmprlab').textContent = cmpLab(x) + ' ~ ' + cmpLab(y);
-  };
-  rg.addEventListener('pointerdown', e => {
-    const ru = e.target.closest('.cmpruler'); if (!ru) return;
-    e.preventDefault();
-    const a = +rg.dataset.a, b = +rg.dataset.b, i = qAt(e);
-    const kind = e.target.classList.contains('l') ? 'l' : e.target.classList.contains('r') ? 'r'
-      : (i >= a && i <= b && e.target.closest('.box')) ? 'm' : 'new';
-    drag = { kind, a, b, i0: i, x: kind === 'new' ? i : a, y: kind === 'new' ? i : b };
-    ru.setPointerCapture(e.pointerId);
-    paint(drag.x, drag.y);
-  });
-  rg.addEventListener('pointermove', e => {
-    if (!drag) return;
-    const lo = +rg.dataset.lo, hi = +rg.dataset.hi, i = qAt(e);
-    let x = drag.a, y = drag.b;
-    if (drag.kind === 'l') x = Math.min(i, y - 1);
-    else if (drag.kind === 'r') y = Math.max(i, x + 1);
-    else if (drag.kind === 'm') { const d = Math.max(lo - drag.a, Math.min(hi - drag.b, i - drag.i0)); x = drag.a + d; y = drag.b + d; }
-    else { x = Math.min(drag.i0, i); y = Math.max(drag.i0, i); }
-    drag.x = x; drag.y = y; paint(x, y);
-  });
-  rg.addEventListener('pointerup', () => {
-    if (!drag) return;
-    let { x, y } = drag; drag = null;
-    if (y - x < 1) { if (y < +rg.dataset.hi) y = x + 1; else x = y - 1; }   // 적어도 두 분기
-    CS.from = cmpLab(x); CS.to = cmpLab(y); CS.full = 0; cmpSave(); cmpDraw();
-  });
-  document.addEventListener('click', e => {                     // 상세창의 「📊 비교에 더하기」
-    const m = e.target.closest && e.target.closest('.cmpadd');
-    if (m) { cmpAddCo(m.dataset.k, 'tot'); m.textContent = '✓ 비교에 들어감 — 「실적 비교」 칸'; }
-  });
+  }));
   cmpDraw();
 })();
 
@@ -13765,7 +15102,7 @@ function openHit(x) {
 /* ── 폰 모드 — 돋보기 → 폰 크기 검색 → 폰 크기 상세창(회원님 11/28) ──────────
    손으로 확대해 검색하고 다시 줄여 실적을 보던 것을, 줄인 PC 화면 그대로 둔 채 바로 하게 한다.
    상세창 내용은 PC 와 같다(openModal 그대로). 크기만 보이는 화면 한 장에 맞춘다. */
-const PH = matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) <= 820;
+const PH = (matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) <= 820) || /[?&]ph=1/.test(location.search);
 const phFindL = document.getElementById('phFindL'), phq = document.getElementById('phq'),
       phRes = document.getElementById('phRes');
 let phHits = [];
@@ -13852,7 +15189,18 @@ if (PH) {
     .observe(document.getElementById('mdBack'), { attributes: true, attributeFilter: ['hidden'] });
 }
 
-fq.oninput = () => { fqHits = fqSearch(fq.value); fqAt = fqHits.length ? 0 : -1; fqDraw(); };
+let fqHint = 0;
+fq.oninput = () => {
+  fqHits = fqSearch(fq.value); fqAt = fqHits.length ? 0 : -1; fqDraw();
+  clearTimeout(fqHint); fqHint = setTimeout(() => { if (fqHits[0]) coHint(fqHits[0].k); }, 250);      // 맨 위 회사 자료를 미리
+};
+/* 회사 칸에 마우스를 올리거나 손가락이 닿으면 그 회사 자료를 미리 받는다 — 누르는 순간 바로 뜨게(12/24) */
+if (LZ) {
+  const at = e => { const t = e.target.closest && e.target.closest('[data-key], [data-mcode]'), k = t && (t.dataset.key || 'jp:' + t.dataset.mcode); return k && MKT[k.split(':')[0]] ? k : ''; };
+  let wait = 0;
+  document.addEventListener('pointerover', e => { clearTimeout(wait); const k = at(e); if (k && e.pointerType !== 'touch') wait = setTimeout(coHint, 90, k); }, { passive: true });
+  document.addEventListener('pointerdown', e => coHint(at(e)), { passive: true });
+}
 fq.onfocus = () => { if (fq.value.trim()) { fqHits = fqSearch(fq.value); fqDraw(); } };
 fq.onkeydown = e => {
   if (e.key === 'Escape') { fq.value = ''; fqClose(); fq.blur(); return; }
@@ -13900,6 +15248,7 @@ function renderFeed() {
   const hr = items.filter(x => now - x.t < 3600e3).length;
   document.getElementById('fdMeta').textContent =
     items.length ? (hr ? '1시간 내 ' + hr + '건 · ' : '') + '최근 ' + FEED_HOURS + '시간 ' + items.length + '건' : '';
+  document.getElementById('fdMeta').classList.toggle('can', items.length > 5);
   if (!items.length) { list.innerHTML = '<div class="fdnone">최근 ' + FEED_HOURS + '시간 안에 들어온 발표가 없습니다.</div>'; return; }
   const ago = t => {
     const m = Math.floor((now - t) / 60e3);
@@ -13915,9 +15264,8 @@ function renderFeed() {
     const day = r[12].slice(5).replace('-', '/');
     return '<div class="fd m-' + m + (isNew ? ' new' : '') + '" data-key="' + esc(keyOf(r)) +
       '" data-date="' + esc(r[0]) + '" title="' + esc(MKT[m] ? MKT[m].ko : m) + ' · 한국 ' + day + ' ' + r[13] + '">' +
-      '<div class="ft"><b>' + r[13] + '</b><small>' + (isNew ? '<span class="fdnew">NEW</span>' : esc(ago(t))) + '</small></div>' +
-      '<div class="fn"><b>' + FL(m) + ' ' + esc(r[2]) + '</b><small>' + sub + '</small></div>' +
-      '<div class="ft" style="text-align:right"><small>' + (isNew ? esc(ago(t)) : day) + '</small></div></div>';
+      '<div class="fn">' + FL(m) + ' ' + esc(r[2]) + '</div><div class="ft">' + r[13] + '</div>' +
+      '<div class="fs">' + sub + '</div><div class="fa">' + (isNew ? '<span class="fdnew">NEW</span>' : '') + esc(ago(t)) + '</div></div>';
   }).join('');
 }
 setInterval(renderFeed, 60e3);
@@ -13941,9 +15289,11 @@ setInterval(() => {
       v = (v || '').trim();
       if (!v || v === ES_BUILD) return;
       const u = new URL(location.href);
+      if (u.searchParams.get('_v') === v) return;       // 이미 그 판을 달라고 했는데 아직 안 왔다 — 되풀이하지 않는다
       u.searchParams.set('_v', v);
       u.hash = '';
       try { sessionStorage.setItem('esY', String(Math.round(scrollY))); } catch (_) {}   // 보던 자리로 돌아온다
+      esStash();                                            // 보던 비교·기간도 그대로
       location.replace(u.toString());
     }).catch(() => {});
 }, 120e3);
@@ -13988,8 +15338,12 @@ function rtApply(ev) {
   // 캘린더 예정일(±4일)에 없는 공시·기사는 **새 분기 숫자가 있을 때만** 발표로 싣는다(회원님 12/17: "앱러빈 오늘 실적발표 아니잖아").
   // 12/16 앱러빈은 6주 지난 3분기 기사, 스틸다이내믹스는 분기 중간 가이던스 — 둘 다 이미 가진 3Q26 숫자였는데 새 줄(✓)을 만들었다.
   if (!r) {
-    const lab = ev.point && ev.point[0];
-    const have = lab && ((D.fin[key] || {}).points || []).some(p => p[0] === lab && p[1] != null);
+    const lab = ev.point && ev.point[0], F = D.fin[key] || {};
+    if (lab && D.fin[key] && !coReady(key) && F.lab !== lab && !(qkey(F.lab) && qkey(lab) > qkey(F.lab))) {   // 마지막 분기보다 옛 분기 — 가졌는지는 자료를 받아 봐야 안다
+      coNeed(key).then(() => rtTake([ev], key), () => {});
+      return false;
+    }
+    const have = lab && (F.lab === lab || (F.points || []).some(p => p[0] === lab && p[1] != null));
     if (have || /이미 발표된 분기|실적 아님/.test(ev.tgWhy || '') || (m === 'us' && !lab)) return false;
   }
   if (r && lateFile) {}                                   // 다음 날 아침 서류 — 날짜도 안 옮기고 줄도 새로 만들지 않는다
@@ -14012,6 +15366,12 @@ function rtApply(ev) {
   }
   if (m === 'us') { D.live = D.live || {}; D.live[code] = [ev.date, ev.url || '']; }
   if (ev.brief && (ev.brief.segs || []).length) RTSEG[key] = Object.assign({ src: ev.src }, ev.brief);
+  if (coReady(key)) rtCo(ev); else RTC.push(ev);          // 회사 자료를 아직 안 받았으면 받을 때 얹는다(coNeed)
+  return true;
+}
+const RTC = [];
+function rtCo(ev) {                                       // 실적 차트·사업부·회사 예상에 얹기
+  const m = ev.mkt, key = m + ':' + ev.code;
   if (ev.finAll && !(D.fin[key] && (D.fin[key].points || []).length >= 2)) D.fin[key] = ev.finAll;
   // 보도자료 부문 표(AI 판독) — 사업부별 막대에 이번 분기를 곧바로 얹는다.
   const sp = ev.segPoint;
@@ -14037,7 +15397,6 @@ function rtApply(ev) {
     const i = (f.points || []).findIndex(p => p[0] === pt[0]);
     if (same) {} else if (i >= 0) f.points[i] = pt; else (f.points = f.points || []).push(pt);
   }
-  return true;
 }
 function rtRepaint(key) {
   reslice(); renderAll();
@@ -14046,43 +15405,112 @@ function rtRepaint(key) {
     if (r) openModal(key, r[0]);
   }
 }
+let RTQ = [];                                 // 자료가 다 오기 전에 온 실시간 실적 — esFull 이 넣는다
+function rtTake(evs, key) {
+  if (!D_FULL) { RTQ.push(...evs); return; }
+  let n = 0;
+  for (const e of evs) { try { n += rtApply(e) ? 1 : 0; } catch (_) {} }
+  if (n) rtRepaint(key);
+}
 if (RT) {
   fetch(RT + '/api/live', { cache: 'no-store' }).then(r => r.json()).then(j => {
-    let n = 0;
-    for (const e of j.events || []) n += rtApply(e) ? 1 : 0;
-    if (n) rtRepaint();
+    rtTake(j.events || []);
   }).catch(() => {});
   try {
     const es = new EventSource(RT + '/stream');
-    es.onmessage = m => { try { const e = JSON.parse(m.data); if (rtApply(e)) rtRepaint(e.key); } catch (_) {} };
+    es.onmessage = m => { try { const e = JSON.parse(m.data); rtTake([e], e.key); } catch (_) {} };
   } catch (_) {}
 }
 
+/* 주·나라를 바꾸거나 회사를 찾을 때마다 부른다. 캘린더만 바로 그리고 아래쪽은 그다음에 — 월매출 표는 주·나라와
+   상관없는데 매번 같이 그려서 검색 한 번에 0.5초씩 멈췄다(12/24). 월매출은 esFull 과 그 표의 단추에서만 그린다. */
+let esLow = 0;
 function renderAll() {
   renderFeed();
   renderTabs(); renderCards(); renderCapNote();
-  renderCal(); renderMonthly(); renderGroups(); renderBars(); renderTable();
+  renderCal(); renderBars();                       // 일자별 막대는 캘린더 바로 밑이라 같이 뜬다
+  clearTimeout(esLow);
+  if (D_FULL) esLow = setTimeout(renderLow, 80);
+}
+function renderLow() { renderGroups(); renderTable(); }
+/* 상세창 자료까지 다 왔다 — 아래쪽 칸을 채우고, 기다리던 것(열어 둔 창·실시간 실적·메뉴 이동)을 마저 한다. */
+let esNav = null;
+function esFull(h) {
+  Object.assign(D, h);
+  D_FULL = true;
+  if (D.monthlyNum !== MNUM) Object.assign(MNUM, D.monthlyNum || {});      // 가벼운 판은 월매출 숫자가 뒤에 온다
+  mdGo();
+  renderCal();
+  renderMonthly(); bdDraw(); cmpDraw(); renderLow(); renderFoot();
+  const q = RTQ; RTQ = [];
+  if (q.length) rtTake(q);
+  if (esNav && esNav.scrollIntoView) esNav.scrollIntoView({ block: 'start' });
+  else if (esNav != null) scrollTo(0, +esNav);
+  esNav = null;
 }
 reslice(); fillFilters(); fillWeeks(); renderFoot(); renderAll();
-/* 위 메뉴(시장 현황판·스크리너·일본 월매출)는 주소에 「#…」 를 남기지 않고 내려간다(11/19 회원님: "들어가면 자꾸 일본 월차로 넘어간다").
+{ const c = new URLSearchParams(location.search).get('co'), r = c && rowOfKey(c); if (r) openModal(c, r[0]); }   // 주소에 ?co=jp:3360 → 그 회사 창을 바로 연다(점검용 · &ph=1 은 폰 모양)
+/* 위 메뉴(시장 현황판·일본 월매출)는 주소에 「#…」 를 남기지 않고 내려간다(11/19 회원님: "들어가면 자꾸 일본 월차로 넘어간다").
    한 번 누른 「#mnMeta」 가 주소에 남아, 다시 들어오거나 2분마다 새 빌드를 받을 때마다 월매출로 뛰었다. */
 document.querySelectorAll('.samurai-nav a[href^="#"]').forEach(a => a.addEventListener('click', e => {
   const t = document.getElementById(a.getAttribute('href').slice(1));
   if (!t) return;
   e.preventDefault();
+  if (!D_FULL) esNav = t;                     // 위쪽 칸이 채워지며 자리가 밀린다 — 다 온 뒤 한 번 더
   t.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }));
 (() => {
-  const NAV = ['#bdMeta', '#scrMeta', '#mnMeta'];
+  const NAV = ['#bdMeta', '#mnMeta'];
   let y = null;
   try { y = sessionStorage.getItem('esY'); sessionStorage.removeItem('esY'); } catch (_) {}
   if (NAV.includes(location.hash)) {
     history.replaceState(null, '', location.pathname + location.search);
     if (y == null) scrollTo(0, 0);
   }
-  if (y != null) scrollTo(0, +y);
+  if (y != null) esNav = +y;                  // 아래쪽이 다 채워진 뒤에 보던 자리로(esFull)
 })();
 </script>
+<script>
+/* ── 빨리 열기(12/24 회원님 "사이트 켤 때 느려진 거 같다") — 까닭은 docs/notes/screen.md 「빨리 열기」 ──
+   payload 차례가 「캘린더·검색에 쓰는 것 → "split":1 → 나머지」다. 앞부분이 도착하면 바로 화면을 띄우고(esStart),
+   나머지는 다 온 뒤에 채운다(esRest → 화면 코드의 esFull). 회사별 자료는 누를 때 따로 받는다(화면 코드의 coNeed). */
+var ES_D = null, ES_TXT = '', ES_AT = -1;
+/* 캘린더 줄 풀기 — 회사 이름·업종은 회사 표(co)에 한 번만 있다(lite_page.pack_rows) */
+function esRows(z) {
+  const w = z.r.length, own = [], col = [];
+  z.r.forEach((c, j) => { if (c) { own.push(j); col.push(c.u ? c.i.map(x => c.u[x]) : c); } });
+  return z.ref.map((x, i) => {
+    const r = new Array(w);
+    for (let n = 0; n < own.length; n++) r[own[n]] = col[n][i];
+    for (let n = 0; n < z.k.length; n++) r[z.k[n]] = z.co[n][x];
+    return r;
+  });
+}
+function esStart(end) {
+  if (ES_D) return;
+  const p = document.getElementById('payload');
+  if (!p) return;
+  const cut = ',"split":1,', t = p.textContent, i = t.indexOf(cut);
+  if (i < 0 && !end) return;
+  ES_AT = i < 0 ? -1 : i + cut.length;
+  ES_D = JSON.parse(i < 0 ? t : t.slice(0, i) + '}');
+  if (ES_D.rowz) ES_D.rows = esRows(ES_D.rowz);
+  clearInterval(ES_TICK);
+  const s = document.createElement('script');
+  s.textContent = document.getElementById('app').textContent + '\n//# sourceURL=app.js';
+  document.head.appendChild(s);
+}
+function esRest() {
+  esStart(true);
+  const p = document.getElementById('payload'), t = p.textContent;
+  const go = () => { const h = ES_AT < 0 ? {} : JSON.parse('{' + t.slice(ES_AT)); p.textContent = ''; esFull(h); };
+  // 서버가 그림 찍을 때 쓰는 작은 페이지(realtime/shot.py)는 그 자리에서 끝낸다. 사람이 보는 화면은 캘린더를 먼저 그린 뒤에.
+  if (t.length < 5e6 && !ES_D.lz) go(); else setTimeout(go, 60);
+}
+var ES_TICK = setInterval(esStart, 40);
+</script>
+<script id="payload" type="application/json">__DATA__</script>
+<script>esRest();</script>
 </body>
 </html>
 """

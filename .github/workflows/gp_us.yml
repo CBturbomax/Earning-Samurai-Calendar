@@ -1,0 +1,23 @@
+# 미국 GPM 중 매출원가를 회사 고유 항목으로 내는 곳(12/22) — scrape_gp_us.py 머리말. 하루 한 번, 새 10-Q·10-K 만 읽는다.
+name: 미국 GPM(고유 항목)
+on:
+  schedule:
+    - cron: '23 2 * * *'      # 미국 장 마감 뒤 접수분까지(02:23 UTC)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: gp-us
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scrape_gp_us.py
+        env:
+          SEC_UA: 'Earning Samurai Calendar (cbpark@wisdomasset.co.kr)'
+      - run: bash .github/scripts/save_owned.sh "미국 GPM(고유 항목) $(date -u +%F' '%H:%M) [skip ci]" data/gp_us.json

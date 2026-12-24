@@ -29,7 +29,7 @@ LOCAL = [os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "index.h
 
 
 def _ok(b):
-    return b and len(b) > 1_000_000 and b'"fin":{"' in b
+    return b and len(b) > 1_000_000 and (b'"fin":{"' in b or b'"lz":{' in b)
 
 
 def get_html():
@@ -404,14 +404,75 @@ def render(s, job, names, node_src=None, keep=None):
     sys.exit("사이트 함수가 쓰는 이름이 너무 많다")
 
 
-def load_payload(s):
-    """사이트 index.html 의 데이터 덩어리(D) 전체."""
+def get_shard(no, ver, src):
+    """회사별 자료 조각 data/co/<번호>.json — index.html 을 읽은 곳 옆(파일) → gh api → raw → Pages → 저장소 사본."""
+    path = f"data/co/{no:02x}.json"
+    near = [os.path.join(os.path.dirname(os.path.abspath(p)), path) for p in [src.split(" ")[-1]] if os.path.exists(p) and p != CACHE]
+    for p in near:
+        if os.path.exists(p):
+            return json.load(open(p, encoding="utf-8"))
+    try:
+        b = subprocess.run(["gh", "api", f"repos/{REPO}/contents/{path}", "-H", "Accept: application/vnd.github.raw"],
+                           capture_output=True, timeout=60).stdout
+        if b[:1] == b"{" and b'"message"' not in b[:40]:
+            return json.loads(b)
+    except Exception:
+        pass
+    for url in (f"https://raw.githubusercontent.com/{REPO}/main/{path}",
+                f"https://cbturbomax.github.io/Earning-Samurai-Calendar/{path}?v={ver}"):
+        try:
+            return json.loads(urllib.request.urlopen(url, timeout=60).read())
+        except Exception:
+            pass
+    for p in LOCAL:
+        q = os.path.join(os.path.dirname(p), path)
+        if os.path.exists(q):
+            return json.load(open(q, encoding="utf-8"))
+    sys.exit(f"어닝사무라이 회사 자료({path})를 못 받았다.")
+
+
+def unlite(D, src, tick):
+    """가벼운 페이지(12/24 — 회사별 자료가 data/co/ 조각에 있다)면 물어본 회사의 조각만 받아 예전 모양으로 채운다.
+    셈은 저장소의 realtime/pack.py 와 같다(이 파일은 혼자 내려받아 쓰므로 여기 한 벌 더 둔다)."""
+    z = D.get("lz")
+    if not z:
+        return D
+    R = D.get("rowz")
+    if R:
+        cols = [None if c is None else [c["u"][x] for x in c["i"]] if isinstance(c, dict) else c for c in R["r"]]
+        D["rows"] = []
+        for i, w in enumerate(R["ref"]):
+            r = [c[i] if c is not None else None for c in cols]
+            for j, c in zip(R["k"], R["co"]):
+                r[j] = c[w]
+            D["rows"].append(r)
+    known = {f"{r[9]}:{r[1]}": 1 for r in (D.get("rows") or []) + (D.get("nodate") or [])}
+    known.update(z.get("more") or {})
+    n, want = len(z["v"]), set()
+    for t in tick:
+        h = 0
+        for c in key_of(t, known):
+            h = (h * 31 + ord(c)) % 65521
+        want.add(h % n)
+    for x in z["per"]:
+        D[x] = {}
+    for no in sorted(want):
+        for k, o in get_shard(no, z["v"][no], src).items():
+            for x, v in o.items():
+                D[x][k] = v
+    return D
+
+
+def load_payload(s, src="", tick=()):
+    """사이트 index.html 의 데이터 덩어리(D) 전체. 가벼운 페이지면 tick 회사들의 자료만 찬다."""
     m = re.search(r'<script[^>]*id="payload"[^>]*>', s)
     if m:
         try:
-            return json.loads(s[m.end():s.find("</script>", m.end())])
+            D = json.loads(s[m.end():s.find("</script>", m.end())])
         except Exception:
-            pass
+            D = None
+        if D is not None:
+            return unlite(D, src, tick)
     i = s.find('"fin":{"')
     fin, _ = json.JSONDecoder().raw_decode(s, i + 6)
     return {"fin": fin}
@@ -486,7 +547,7 @@ def main():
         sys.exit(__doc__)
     tick = [t for a in args for t in re.split(r"[,\s]+", a) if t]
     s, src = get_html()
-    D = load_payload(s)
+    D = load_payload(s, src, [*tick, *patch])
     fin = D.get("fin") or {}
     ann = D.get("ann") or {}
     pxs = {key_of(a, {**ann, **fin}): float(b) for a, b in (x.split("=", 1) for x in pxarg.split(",") if "=" in x)}

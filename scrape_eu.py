@@ -24,7 +24,7 @@ from scrape_fin_intl import Throttled, get, parse, unflatten, label_of
 HERE = Path(__file__).parent
 FIN_OUT = HERE / "data" / "financials_eu.json"
 ERN_OUT = HERE / "data" / "earnings_eu.json"
-SA_Q = "https://stockanalysis.com/quote/{sa}/financials/__data.json?p=quarterly"
+SA_Q = "https://stockanalysis.com/quote/{sa}/financials/income-statement/__data.json?p=quarterly"   # 12/9 무렵 /financials/ 는 요약만 남았다(12/22)
 SA_OV = "https://stockanalysis.com/quote/{sa}/__data.json"
 PAUSE = 1.0
 MON = {m: i + 1 for i, m in enumerate(["Jan", "Feb", "Mar", "Apr", "May", "Jun",
@@ -91,7 +91,11 @@ def merge_hand(code, rec):
     """data/eu_hand/<코드>.json(회사 발표에서 손으로 모은 2018~ 값, 백만 단위)을 stockanalysis 값과 합친다.
     - 분기(months 3): stockanalysis 에 없는 분기만 더한다(겹치면 stockanalysis 가 이긴다 — 날짜 20일 안이면 같은 분기).
     - 반기만 이익을 내는 회사: stockanalysis 가 반기로 준다. 그때는 손으로 모은 **분기 매출**을 points 로 세우고
-      (영업이익은 비움 — 분기 이익은 발표가 없다), 반기 손익은 half 에 따로 둔다(상세창이 반기 차트를 하나 더 그린다)."""
+      (영업이익은 비움 — 분기 이익은 발표가 없다), 반기 손익은 half 에 따로 둔다(상세창이 반기 차트를 하나 더 그린다).
+      분기 매출도 안 내는 회사(론자)는 반기를 points 로 세운다 — half 까지 두면 같은 그림이 두 번 나온다.
+    - "win": true — 손값이 이긴다(론자: 사업을 팔 때마다 회사가 기준을 바꿔 다시 냈는데 stockanalysis 는 그걸 섞고,
+      다시 낸 반기는 빈칸으로 둔다). 손값 마지막 기간 **뒤** 새 반기는 stockanalysis 로 저절로 이어진다.
+    - "marks": [[기간, 사건 이름]] · "yoyo": {기간: 비율|null} — 기준이 바뀐 자리 점선과, 같은 기준끼리 견준 전년비."""
     try:
         h = json.loads((HAND / f"{code}.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -100,14 +104,19 @@ def merge_hand(code, rec):
     def pt(x):
         f = lambda v: None if v is None else float(v) * mul
         return {"label": label_of(x["end"]), "end": x["end"], "rev": f(x.get("rev")), "opi": f(x.get("op")),
-                "ni": f(x.get("ni")), "gp": None, "hand": 1}
+                "ni": f(x.get("ni")), "gp": f(x.get("gp")), "hand": 1}
     hq = [pt(x) for x in h.get("periods") or [] if x.get("months") == 3 and x.get("rev") is not None]
     hh = [pt(x) for x in h.get("periods") or [] if x.get("months") == 6 and x.get("rev") is not None]
     rec = dict(rec or {"freq": "Q", "cur": h.get("cur", ""), "src": "hand", "gpv": 1, "points": []})
     sa = rec.get("points") or []
+    win = bool(h.get("win"))
+    if win:                          # 손값 마지막 기간 뒤 것만 받는다
+        last = max((x["end"] for x in h.get("periods") or []), default="")
+        sa = [p for p in sa if p["end"] > last and _days(p["end"], last) > 20]
+        rec["src"] = "hand"
     ends = sorted(p["end"] for p in sa)
     gaps = sorted(_days(a, b) for a, b in zip(ends, ends[1:]))
-    semi = bool(gaps) and 150 <= gaps[len(gaps) // 2] <= 220
+    semi = bool(gaps) and 150 <= gaps[len(gaps) // 2] <= 220 or (win and not hq)
     def union(base, extra):
         out = list(base)
         for e in extra:
@@ -119,9 +128,14 @@ def merge_hand(code, rec):
         if len(hq) >= 4:
             rec["points"] = [dict(p, opi=None, ni=None) for p in sorted(hq, key=lambda p: p["end"])]
             rec["qrev_only"] = 1
+        else:
+            rec["points"] = rec.pop("half")
     else:
         rec["points"] = union(sa, hq)
     rec["hand_basis"] = h.get("basis", "")
+    for f_ in ("marks", "yoyo"):
+        if h.get(f_):
+            rec[f_] = h[f_]
     return rec
 
 
@@ -155,7 +169,8 @@ def main():
                        "points": [{"label": label_of(e), "end": e, "rev": v[0], "opi": v[1], "ni": v[2], "gp": v[3]}
                                   for e, v in sorted(got.items())]}
                 ok_fin += 1
-        fin[k] = merge_hand(code, rec) if rec else old_fin.get(k)
+        # 못 받았으면 지난 값. 지난 값도 없으면 손으로 모은 값만이라도 싣는다(론자).
+        fin[k] = merge_hand(code, rec) if rec else (old_fin.get(k) or merge_hand(code, None))
         time.sleep(PAUSE)
         ov = None
         txt = fetch(SA_OV.format(sa=c["sa"]))
@@ -191,6 +206,11 @@ def main():
     ERN_OUT.write_text(json.dumps({"source": "stockanalysis.com 개요 페이지의 다음 발표일 (scrape_eu.py)", "ts": now,
                                    "companies": cos, "rows": sorted(rows, key=lambda r: (r["date"], r["code"]))},
                                   ensure_ascii=False, indent=1), encoding="utf-8")
+    # 발표일은 받았는데 실적만 0곳 — 주소가 바뀐 것이다(12/9~12/21 에 열흘 넘게 이랬는데 초록불이라 몰랐다).
+    # 파일은 저장하고(발표일은 새 것이다) 단계만 빨갛게 끝낸다 — eu.yml 의 저장 단계는 always() 다.
+    if ok_fin < len(companies_eu.COMPANIES) // 2:
+        print(f"::error::유럽 실적 — {ok_fin}곳만 받았다. stockanalysis 손익 페이지 주소나 모양을 확인할 것(SA_Q).")
+        sys.exit(1)
 
 
 if __name__ == "__main__":

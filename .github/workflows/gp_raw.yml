@@ -1,0 +1,50 @@
+# GPM 빈칸 메우기 재료 모으기(회원님 12/22) — 손으로만. 저장소 자료는 안 건드리고 결과를 임시 가지 gp-raw 에만 남긴다(tools/gp_raw.py).
+name: GPM 재료 모으기
+on:
+  workflow_dispatch:
+    inputs:
+      kind: {description: 'us 또는 jp', required: true}
+      parts: {description: 'JSON 배열 — us: ["2018q2",…] · jp: ["0/12",…]', required: true}
+permissions:
+  contents: write
+concurrency:
+  group: gp-raw-${{ inputs.kind }}
+jobs:
+  part:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      matrix:
+        p: ${{ fromJSON(inputs.parts) }}
+    env:
+      SEC_UA: 'Earning Samurai Calendar (cbpark@wisdomasset.co.kr)'
+      KIND: ${{ inputs.kind }}
+      P: ${{ matrix.p }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          N="$KIND-$(echo "$P" | tr / _)"; echo "N=$N" >> "$GITHUB_ENV"
+          [ "$KIND" = jp ] && { command -v pdftotext || { sudo apt-get update -qq; sudo apt-get install -y -qq poppler-utils poppler-data; }; }
+          python tools/gp_raw.py "$KIND" "$P" "$N.json" && gzip -9 "$N.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.N }}
+          path: ${{ env.N }}.json.gz
+  push:
+    needs: part
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: raw
+          merge-multiple: true
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd raw && ls -la && git init -q && git add . && git -c user.name=bot -c user.email=b@b commit -qm "raw"
+          git push -f "https://x-access-token:$GH_TOKEN@github.com/${{ github.repository }}" HEAD:refs/heads/gp-raw-${{ inputs.kind }}

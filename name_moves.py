@@ -24,6 +24,8 @@ import unicodedata
 from datetime import date, timedelta
 from pathlib import Path
 
+from realtime import pack
+
 HERE = Path(__file__).parent
 OUT = HERE / "data" / "name_moves.json"
 SHOGO = HERE / "data" / "jp_shogo.json"
@@ -89,9 +91,7 @@ def active(d=None, today=None):
 
 
 def _payload():
-    h = (HERE / "index.html").read_text(encoding="utf-8")
-    m = re.search(r'<script[^>]*id="payload"[^>]*>(.*?)</script>', h, re.S)
-    return json.loads(m.group(1))
+    return pack.load_site(HERE)
 
 
 def _fp(pk):

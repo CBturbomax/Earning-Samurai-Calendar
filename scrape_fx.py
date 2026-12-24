@@ -26,10 +26,11 @@ BASE = ["JPY", "HKD", "CNY", "EUR", "GBP", "CAD", "AUD", "CHF", "TWD", "KRW", "B
 
 
 def currencies():
+    from scrape_fin_intl import stocks_of
     out = set(BASE)
     for fn in ("financials.json", "financials_intl.json", "financials_jp.json", "financials_fpi.json", "financials_kr.json"):
         try:
-            st = json.loads((HERE / "data" / fn).read_text(encoding="utf-8")).get("stocks", {})
+            st = stocks_of(HERE / "data" / fn)
         except (OSError, ValueError):
             continue
         for v in st.values():

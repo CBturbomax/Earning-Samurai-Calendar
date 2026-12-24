@@ -1,5 +1,5 @@
 # 월매출 PDF 중 표 규칙이 못 읽은 것만 AI(Codex)로 — ai_mon.py, 세 갈래 · 갈래마다 data/monthly_ai_jp_s{0..2}.json. 원래 틀: ai_desc — **여섯 갈래 동시**(Codex · Claude 1·2번 계정 각 둘), 갈래마다 제 파일 data/desc_ko_ai_s{0..5}.json.
-# 끝나면 1분 뒤 다음 실행(이어달리기). 한도에 걸린 갈래는 그 실행에서 멈춘다(추가 결제 금지).
+# 끝나면 다음 실행(이어달리기) — 읽은 것이 있으면 바로, 없으면 10분 뒤(12/24). 한도에 걸린 갈래는 그 실행에서 멈춘다(추가 결제 금지).
 name: AI 월매출 판독
 
 on:
@@ -20,6 +20,10 @@ jobs:
     runs-on: ubuntu-latest
     if: github.ref_name == 'main'
     timeout-minutes: 40
+    outputs:                              # 갈래마다 '이번에 판독이 있었나' — relay 가 바로 이을지 쉬었다 이을지 고른다
+      busy0: ${{ steps.read.outputs.busy0 }}
+      busy1: ${{ steps.read.outputs.busy1 }}
+      busy2: ${{ steps.read.outputs.busy2 }}
     strategy:
       fail-fast: false
       matrix:
@@ -33,7 +37,7 @@ jobs:
       TOK2: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN_2 }}
       CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
       EDINETDB_KEY: ${{ secrets.EDINETDB_KEY }}
-      AI_MODEL: haiku
+      AI_MODEL: opus
       CODEX_EFFORT: low
       AIMON_SHARD: '${{ matrix.shard }}/3'
       AIMON_BATCH: '6'
@@ -60,7 +64,7 @@ jobs:
         run: |
           has() { case $1 in claude1) [ -n "$TOK1" ];; claude2) [ -n "$TOK2" ];; codex) [ -n "$CODEX_AUTH_JSON" ];; esac; }
           pick=""
-          for e in ${{ matrix.want }} codex claude1 claude2; do has $e && { pick=$e; break; }; done
+          for e in ${{ matrix.want }} claude1 claude2 codex; do has $e && { pick=$e; break; }; done
           echo "엔진: ${pick:-없음}"
           case $pick in
             claude1) echo "CLAUDE_CODE_OAUTH_TOKEN=$TOK1" >> "$GITHUB_ENV"; echo "AI_ENGINE=claude" >> "$GITHUB_ENV";;
@@ -76,11 +80,15 @@ jobs:
         if: env.AI_ENGINE == 'codex'
         run: npm install -g @openai/codex >/dev/null 2>&1 && codex --version
       - name: 🤖 월매출 판독
+        id: read
         if: env.AI_READY == '1'
         continue-on-error: true
         timeout-minutes: 32
         run: |
-          W=$PWD; (cd /tmp && python "$W/ai_mon.py") | tail -8
+          W=$PWD; (cd /tmp && python "$W/ai_mon.py") | tee /tmp/ai_mon.log | tail -8
+          if grep -qE '물어본 [1-9]' /tmp/ai_mon.log && ! grep -q '한도 — 멈춘다' /tmp/ai_mon.log; then
+            echo "busy${{ matrix.shard }}=1" >> "$GITHUB_OUTPUT"
+          fi
       - name: 저장소에 반영
         if: env.AI_READY == '1'
         run: |
@@ -98,6 +106,9 @@ jobs:
       - name: 다음 실행(밀린 판독이 남아 있는 동안 이어달리기)
         env:
           GH_TOKEN: ${{ github.token }}
+          BUSY: ${{ needs.desc.outputs.busy0 }}${{ needs.desc.outputs.busy1 }}${{ needs.desc.outputs.busy2 }}
         run: |
-          sleep 20
+          # 읽을 것이 없으면 10분 쉰다(12/24) — 남은 게 0건인데도 1분 40초마다 다시 떠서 4만 번을 넘겼다.
+          # 아예 끊지는 않는다: 30분 크론이 실제로는 몇 시간에 한 번만 돌아 새 공시 판독이 그만큼 늦는다.
+          if [ -n "$BUSY" ]; then sleep 20; else sleep 600; fi
           gh workflow run ai_mon.yml --repo "${{ github.repository }}" --ref main || true

@@ -11,7 +11,7 @@
 | 테마 그룹을 바꾼다 | 해당 시장 `companies*.py`의 `GROUP_ORDER` |
 | 화면·기능·CSS | `build.py`의 `TEMPLATE` (HTML/CSS/JS가 전부 여기 있다) |
 | 종목 검색(맨 위) | `build.py`의 `FIND` / `fqSearch` / `fqOpen` — 아래 표의 `#q` 와 다른 것이다 |
-| **📊 실적 비교** 탭(여러 회사·사업부·지역 줄을 mil USD 로 겹쳐 그림 — 12/8) | 화면 `build.py` 의 `cmpSeries`/`cmpCard`/`cmpDraw`/`cmpRangeUI`/`cmpInit`(그림은 `segLines` 재사용) · GP 는 `scrape_fin_intl.py` 의 `write_gp` → `data/gp_q.json`(화면이 따로 받음), 상세창 「비교에 더하기」는 `openModal`. 환율 `scrape_fx.py` → `data/fx_q.json`(collect.yml 담당) → `load_fx` → `D.fx`. 의도 `docs/intent/compare.md` |
+| **📊 실적 비교** 탭(여러 회사·사업부·지역 줄을 mil USD 로 겹쳐 그림 — 12/8) | 화면 `build.py` 의 `cmpSeries`/`cmpCard`/`cmpDraw`/`cmpAx`(기간)/`cmpInit`(그림은 `segLines` 재사용) · GP 는 `scrape_fin_intl.py` 의 `write_gp` → `data/gp_q.json`(화면이 따로 받음), 상세창 「비교에 더하기」는 `openModal`. 환율 `scrape_fx.py` → `data/fx_q.json`(collect.yml 담당) → `load_fx` → `D.fx`. 의도 `docs/intent/compare.md` |
 | **상장은 했는데 실적 발표일이 없는 미국 회사**(신규 상장 — 검색·상세창에만) | 고르기 `markets.py` 의 `us_listed_only`(제외 규칙 `_LISTED_NOT_CO`/`_LISTED_IND_OUT`) · 싣기 `build.py` 의 `nodate` → `D.nodate` · 화면 `NODATE`/`rowOfKey` |
 | 갓 상장해 SEC 재무가 없는 회사의 분기 실적(앤트로픽 — 상장 서류에서 손으로) | `data/financials_hand.json` → `build.py` 의 `hand_fin` |
 | 회원님이 영원히 빼라고 한 회사(사이트·텔레그램) | `data/blocked.json` 의 keys — main 에만 올리면 된다(서버 재배포 필요 없음) |
@@ -20,7 +20,7 @@
 | 업종·거래소·발표시각 한글 표기 | `markets.py`의 `SECTOR_KO` / `MARKET_KO` / `TIMING_KO` |
 | 시장을 하나 더 붙인다 | `markets.py` 항목 추가 → `scrape_*.py` → `companies_*.py` → `build.py`의 `DICTS` |
 | **한국 회사**(12/9 — 소비재·메모리·기판·전력기기, 시총 1조↑) | 자료 `kr_pack.py`(data/kr_raw → `earnings_kr.json`·`financials_kr.json`) · 업종→테마 `companies_kr.py` · 줄 만들기 `build.py` 의 `pack_kr`(시각은 `to_kst` 의 kr — 지난 공시는 비움, 어닝콜 예정은 「경」) · 시총 `scrape_caps.py` 의 `load_codes_kr`(.KS/.KQ), 없으면 `kr_caps_fallback`(cap_krw) · 비교 탭 GP `gp_kr` → `D.gpKr` |
-| **유럽 회사**(12/9 — 화장품·명품·반도체·전력기기 피어 26곳) | 목록 `companies_eu.py`(더하고 빼기는 여기만) · 수집 `scrape_eu.py`(워크플로 `eu.yml`, stockanalysis 실적·다음 발표일·시총) · 줄 `build.py` 의 `pack_eu` · 시총 `eu_caps_fallback` · 반기 회사는 `pack_fin` 이 알아서 반기로. 할 일: 반기 회사의 분기 매출(1Q·3Q), 2021년 이전 실적 |
+| **유럽 회사**(12/9 — 화장품·명품·반도체·전력기기·바이오 피어 31곳) | 목록 `companies_eu.py`(더하고 빼기는 여기만) · 수집 `scrape_eu.py`(워크플로 `eu.yml`, stockanalysis 실적·다음 발표일·시총) · 줄 `build.py` 의 `pack_eu` · 시총 `eu_caps_fallback` · 반기 회사는 `pack_fin` 이 알아서 반기로. 할 일: 반기 회사의 분기 매출(1Q·3Q), 2021년 이전 실적 |
 | 규모 필터 눈금·환율 | `markets.py`의 `CAP_STEPS` / `USD_KRW` |
 | 발표 시각을 옮기는 규칙 | `markets.py`의 `US_BMO`/`US_AMC`/`JP_TYPICAL`, `build.py`의 `to_kst` |
 | 미국 실적 수치를 더 받는다 | `scrape_fin.py` — 매출 태그는 `REV_TAGS` |

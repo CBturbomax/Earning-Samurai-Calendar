@@ -27,6 +27,8 @@ import urllib.request
 from http.cookiejar import CookieJar
 from pathlib import Path
 
+from markets import NASDAQ_UA
+
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
 HERE = Path(__file__).parent
@@ -175,9 +177,7 @@ def us_sectors():
     요청 한 번이면 끝나므로 시총 받는 김에 같이 받아둔다.
     """
     req = urllib.request.Request(NASDAQ_SCREENER, headers={
-        "User-Agent": UA, "Accept": "application/json, text/plain, */*",
-        "Referer": "https://www.nasdaq.com/market-activity/stocks/screener",
-    })
+        "User-Agent": NASDAQ_UA, "Accept": "application/json"})
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
             body = json.loads(r.read().decode("utf-8", "replace"))

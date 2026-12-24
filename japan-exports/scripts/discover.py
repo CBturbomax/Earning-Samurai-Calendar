@@ -168,10 +168,16 @@ def run_collection():
 
 def write_snapshot(doc):
     target = ROOT/'data'/'discovery.json'
-    if target.exists() and json.loads(target.read_text()).get('latestMonth', '') > doc['latestMonth']:
+    old = json.loads(target.read_text()) if target.exists() else {}
+    if old.get('latestMonth', '') > doc['latestMonth']:
         raise ValueError('Official discovery publication month regressed; preserving previous snapshot')
+    text = json.dumps(doc, ensure_ascii=False, separators=(',',':'))+'\n'
+    # 확인 시각만 달라졌으면 다시 쓰지 않는다 — 1.2MB 파일이 30분마다 커밋으로 쌓였다.
+    # 확인 시각은 discovery-status.json 에 있다.
+    if {k:v for k,v in old.items() if k != 'checkedAt'} == {k:v for k,v in json.loads(text).items() if k != 'checkedAt'}:
+        return
     temp = target.with_suffix('.tmp')
-    temp.write_text(json.dumps(doc, ensure_ascii=False, separators=(',',':'))+'\n')
+    temp.write_text(text)
     temp.replace(target)
 
 

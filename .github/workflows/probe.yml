@@ -17,32 +17,37 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: 🔎 결산단신 첨부의 매출총이익을 읽나(12/21 GPM)
+      - name: 🔎 GPM 빈 회사 원가 태그 2(12/21)
         continue-on-error: true
         run: |
           python3 - > /tmp/probe.txt 2>&1 <<'PY'
-          import json, urllib.request, scrape_fin_jp as fj
-          UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/124.0"}
-          def get(u, b=False):
-              return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=40).read()
-          for code in ("7974", "9983", "4911"):
+          import json, os, re, time, urllib.request
+          UA = {"User-Agent": os.environ["SEC_UA"]}
+          def get(u):
+              time.sleep(0.15)
+              return json.loads(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read())
+          tick = {v["ticker"]: v["cik_str"] for v in get("https://www.sec.gov/files/company_tickers.json").values()}
+          pat = re.compile(r"Cost|Gross", re.I); no = re.compile(r"Amortized|Lease|Treasury|Debt|Benefit|Restructur|Capitaliz|Severance|Pension|Acquisition|Investment|Issuance|Integration|Inventory|Contract", re.I)
+          for s in "SYY KVUE WDAY CDNS QRVO CARR CMG ALC NOMD PYPL TECH HUM CHTR ROKU FOX".split():
+              cik = tick.get(s)
+              if not cik:
+                  print(s, "no cik"); continue
               try:
-                  j = json.loads(get(f"https://webapi.yanoshin.jp/webapi/tdnet/list/{code}.json?limit=300&hasXBRL=1"))
+                  facts = get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json")["facts"]
               except Exception as e:
-                  print(code, "list fail", e); continue
-              items = [it.get("Tdnet", it) for it in j.get("items") or []]
-              items = [it for it in items if it.get("url_xbrl") and fj.TANSHIN.search(it.get("title") or "") and not fj.NOT_TANSHIN.search(it.get("title") or "")]
-              print(code, "tanshin", len(items), "oldest", min((it["pubdate"] for it in items), default=""))
-              for it in items[::max(1, len(items) // 4)][:5]:
-                  fn = it["url_xbrl"].rsplit("/", 1)[-1]
-                  try:
-                      blob = get(f"https://www2.jpx.co.jp/disc/{code}0/{fn}")
-                  except Exception as e:
-                      print("  ", it["pubdate"][:10], "zip fail", e); continue
-                  g = fj.read_gp(blob)
-                  v = fj.read_summary(blob) or {}
-                  rev = {k: x for k, x in __import__("json").loads(json.dumps({})).items()}
-                  print("  ", it["pubdate"][:10], it["title"][:40], "gp", sorted(g.items())[:4])
+                  print(s, "fail", e); continue
+              rows = []
+              for ns, f in facts.items():
+                  for name, node in f.items():
+                      if not pat.search(name) or no.search(name):
+                          continue
+                      for u, usd in (node.get("units") or {}).items():
+                          q = [x for x in usd if "Q" in (x.get("frame") or "")]
+                          if len(q) >= 4:
+                              yrs = sorted({x["frame"][2:6] for x in q})
+                              rows.append((len(q), f"{ns}:{name}[{u}]", yrs[0] + "-" + yrs[-1]))
+              rows.sort(reverse=True)
+              print(s, " | ".join(f"{n}:{c}({y})" for c, n, y in rows[:10]))
           PY
       - name: 결과를 probe-out 가지에
         if: always()

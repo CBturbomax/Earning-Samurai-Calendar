@@ -29,15 +29,17 @@ import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+from markets import NASDAQ_UA
+
 HERE = Path(__file__).parent
 OUT = HERE / "data" / "financials.json"
 # 한꺼번에 다시 받을 때(backfill_us.yml) 갈래마다 따로 쓴다 — 읽기는 늘 OUT 에서.
+BACKFILL = HERE / "data" / "financials_backfill.json"   # backfill_us.yml 의 제 파일(12/21)
+EPS_KEEP = HERE / "data" / "eps_keep_us.json"           # 지워졌던 EPS 이력(12/24, 손으로 한 번 만든 것 — 아무 워크플로도 안 쓴다)
 OUT_W = Path(os.environ["FIN_OUT"]) if os.environ.get("FIN_OUT") else OUT
 
 # SEC 는 연락처가 담긴 User-Agent 를 요구한다(그쪽 이용약관).
 SEC_UA = os.environ.get("SEC_UA", "Earning Samurai Calendar (cbpark@wisdomasset.co.kr)")
-NAS_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-          "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
 
 TICKERS = "https://www.sec.gov/files/company_tickers.json"
 CONCEPT = "https://data.sec.gov/api/xbrl/companyconcept/CIK{cik:010d}/{ns}/{tag}.json"
@@ -66,6 +68,12 @@ NI_TAG = "NetIncomeLoss"
 IFRS_REV = ["Revenue", "RevenueFromContractsWithCustomers"]
 IFRS_OPI = "ProfitLossFromOperatingActivities"
 IFRS_NI = "ProfitLoss"
+SALES_TAGS = set(REV_TAGS + IFRS_REV)
+try:                                            # 손익계산서에 총매출 줄이 있는 회사(까닭은 그 파일 note, 12/24)
+    _T = json.loads((HERE / "data" / "rev_tag.json").read_text(encoding="utf-8"))
+    TOTAL_CIK, SOME_CIK, NET_CIK = set(_T["total"]), set(_T["some"]), set(_T["net"])
+except (OSError, ValueError, KeyError):
+    TOTAL_CIK, SOME_CIK, NET_CIK = set(), set(), set()
 
 PER_RUN = int(os.environ.get("FIN_PER_RUN", "250"))   # 한 번에 받을 종목 수
 SINCE = "2017-01-01"                                  # 1Q18 부터(회원님 10/30) — 전년비를 그리려면 한 해 더 앞부터
@@ -84,7 +92,7 @@ SINCE = "2017-01-01"                                  # 1Q18 부터(회원님 10
 #   7 -> 8  1Q18 부터 받는다(SINCE 2018-10 -> 2017-01). 회원님: "1Q18부터 좀 더 장기로."
 #   8 -> 9  대부분 맞는 옛 태그로 빈 분기를 메운다(mostly). 3M 등 929종목의 3Q21~1Q23 구멍.
 #   9 -> 10 앞 두 매출 태그를 늘 같이 보고, 꾸준히 1.5배 넘게 작은 쪽(매출의 일부)은 뼈대에서 뺀다(휴매나·SoFi·Greif).
-FIN_VER = 11   # 11: 매출총이익(gp)을 같이 받는다(회원님 12/21 — 실적 차트 GPM 선)
+FIN_VER = 13   # 11: 매출총이익(gp)을 같이 받는다(회원님 12/21 — 실적 차트 GPM 선). 12: 원가 태그 넷으로 빈 분기 채움(12/21) 13: 결산 분기를 같은 기준의 연간·9개월로 뺀다(12/24)
 
 BACKOFF = (0, 5, 20, 60)   # SEC 가 막으면 쉬었다 다시. 없는 태그(404)는 재시도 않는다.
 GIVE_UP_AFTER = 5          # 연속 이만큼 막히면 이번 실행은 접는다
@@ -138,7 +146,7 @@ def frame_q(frame):
     return f"{int(m.group(2))}Q{int(m.group(1)) % 100:02d}" if m else ""
 
 
-def quarters(units):
+def quarters(units, sales=False):
     """companyconcept 응답 -> ({종료일: (값, 한가운데)}, 연간도 같은 꼴).
 
     기간 길이로 가른다. 350~380일이면 연간이고, **60~125일이면 분기**다.
@@ -181,33 +189,81 @@ def quarters(units):
             continue
         if de < ds:
             continue
-        rows.append((ds, de, (de - ds).days + 1, float(v), frame_q(x.get("frame"))))
+        rows.append((ds, de, (de - ds).days + 1, float(v), frame_q(x.get("frame")), x.get("filed") or ""))
 
-    q, a = {}, {}
-    for ds, de, days, v, fr in rows:
+    q, a, by = {}, {}, {}                # by: 화면에 쓰는 분기 값을 낸 공시 날짜
+    for ds, de, days, v, fr, filed in rows:
         if 60 <= days <= 125:
-            q[de.isoformat()] = (v, mid_of(ds, de), fr)
+            k = de.isoformat()
+            q[k] = (v, mid_of(ds, de), fr, dict(q[k][3] if k in q else {}, **{filed: v}))   # 넷째 = {낸 날: 값} (same_basis)
+            by[k] = filed
         elif 350 <= days <= 380:
-            a[de.isoformat()] = (v, mid_of(ds, de), "")
+            old = a.get(de.isoformat())
+            a[de.isoformat()] = (v, mid_of(ds, de), "", (old[3] if old else ()) + (v,))   # 넷째 = 그동안 낸 값 모두(plausible)
 
     # 누적값 - 그보다 짧은 같은 시작의 누적값 = 마지막 조각.
-    derived = {}
-    for ds, de, days, v, _fr in rows:
-        if days <= 125:
+    # **같은 기준으로 낸 값끼리 뺀다**(12/24). 예전에는 '나중에 다시 낸 연간 − 처음 낸 9개월'을 빼서, 사업을 떼어 낸 회사의 결산 분기가
+    # 엉뚱했다: 존슨앤드존슨 4Q21 98억(실제 248억) · AT&T 4Q20 170억(457억) · IBM 4Q19 23억(218억) · 엑셀론 4Q20 −83억. 305사 396칸.
+    #   9개월 = 우리가 쓰는 3분기 값과 **같은 공시에 실린** 누계(1~3분기와 기준이 같다)
+    #   연간   = 그 누계가 처음 나온 뒤 **맨 먼저 낸** 연간 값
+    # 매출(sales)만 한 번 더 본다: 그 결과가 앞 분기 가장 작은 값의 0.7배에 못 미치면 다른 짝(처음 낸 9개월 · 다른 연간 값) 가운데
+    # 앞 분기들과 나란한 것을 쓴다. 이익은 결산 분기에 손상차손으로 크게 빠지는 일이 흔해 그러지 않는다(달러트리 4Q23).
+    derived, longs = {}, {}
+    for r in rows:
+        if r[2] > 125:
+            longs.setdefault((r[1], r[2] // 45), []).append(r)
+    for (de, _k), big in sorted(longs.items(), key=lambda t: t[0]):
+        ds = big[-1][0]
+        prev = [r for r in rows if r[1] < de and abs((r[0] - ds).days) <= 7
+                and 55 <= (de - r[1]).days <= 125]      # 남는 조각이 한 분기여야 한다
+        if not prev:
             continue
-        prev = None
-        for ps, pe, _pd, pv, _pf in rows:
-            if pe >= de or abs((ps - ds).days) > 7:
-                continue
-            if not 55 <= (de - pe).days <= 125:
-                continue          # 남는 조각이 한 분기여야 한다
-            if prev is None or pe > prev[0]:
-                prev = (pe, pv)
-        if prev:
-            derived[de.isoformat()] = (v - prev[1],
-                                       mid_of(prev[0] + timedelta(days=1), de), "")
+        pe = max(r[1] for r in prev)
+        nine = {}                                       # 누계 값 -> 처음 낸 날
+        for r in prev:
+            if r[1] == pe and (r[3] not in nine or r[5] < nine[r[3]]):
+                nine[r[3]] = r[5]
+
+        def last(n):
+            later = sorted((r for r in big if r[5] >= nine[n]), key=lambda r: r[5])
+            return (later[0][3] - n, later[0][5]) if later else None
+        same = [r[3] for r in prev if r[1] == pe and r[5] == by.get(pe.isoformat())]
+        n0 = same[-1] if same else min(nine, key=lambda n: nine[n])
+        # 다시 낸 9개월만 있고 같은 기준의 연간은 아직이면(하니웰 2025년 — 이듬해 결산에야 나온다) 처음 낸 값끼리 뺀다
+        got = last(n0) or last(min(nine, key=lambda n: nine[n])) or (big[-1][3] - n0, big[-1][5])
+        val, when = got
+        part = [q[k][0] for k in q if ds.isoformat() < k <= pe.isoformat()]
+        if sales and part and min(part) > 0 and val < 0.7 * min(part):
+            for x in [last(n) for n in sorted(nine, key=lambda n: nine[n])] + [(r[3] - n0, r[5]) for r in big]:
+                if x and 0.7 * min(part) <= x[0] <= 1.5 * max(part):
+                    val, when = x
+                    break
+        old = {}                                        # 연간을 낸 날마다, 그날까지 나온 9개월 값을 뺀 것
+        for r in big:
+            m = [n for n in nine if nine[n] <= r[5]]
+            if m:
+                old[r[5]] = r[3] - max(m, key=lambda n: nine[n])
+        if sales and part and min(part) > 0 and val <= 0:
+            continue                                    # 매출이 0 이하 — 기준이 다른 둘을 뺀 것이다(어플라이드디지털 2Q25 −33). 빈칸이 낫다
+        derived[de.isoformat()] = (val, mid_of(pe + timedelta(days=1), de), "", dict(old, **{when: val}))
     for k, val in derived.items():
+        if k in q and k in a and q[k][0] and q[k][0] in a[k][3] and abs(val[0]) < 0.7 * abs(q[k][0]):
+            q[k] = val            # 석 달 칸에 한 해 값을 잘못 단 공시다(나이소스 4Q24: 석 달 52억 = 한 해 52억, 12/24)
+        elif sales and k in q and k in a and val[0] > 0 and abs(q[k][0] / val[0] - 1) > 0.25:
+            # 신고된 결산 분기 값이 앞 세 분기와 더해 어느 연간 값과도 안 맞고, 뺀 값은 맞으면 날짜를 잘못 단 공시다
+            # (인스파이어드 4Q19: 신고 31 = 전해 전환기 값 · 153.4 − 87.0 = 66.4, 12/24)
+            end = date.fromisoformat(k)
+            three = [v[0] for e, v in q.items() if 20 < (end - date.fromisoformat(e)).days < 300]
+            if (len(three) == 3 and any(abs(sum(three) + val[0] - y) <= 0.01 * abs(y) for y in a[k][3])
+                    and not any(abs(sum(three) + q[k][0] - y) <= 0.03 * abs(y) for y in a[k][3])):
+                q[k] = val
         q.setdefault(k, val)      # 신고된 분기 값이 있으면 그쪽이 우선
+    # 뺄 9개월이 없어 못 고친 '석 달 칸의 한 해 값'은 버린다 — 오라클은 이 칸 넷 때문에 멀쩡한 계약 매출 줄이 '매출의 일부'로 몰려
+    # 버려지고 2018~2021 분기가 통째로 비었다(4Q19 석 달 395억 = 한 해 395억, 12/24).
+    if sales and len(q) >= 6:
+        mid = sorted(abs(v[0]) for v in q.values())[len(q) // 2]
+        for k in [k for k, v in q.items() if k in a and v[0] and v[0] in a[k][3] and v[0] >= 2.2 * mid]:
+            del q[k]
     return q, a
 
 
@@ -259,9 +315,28 @@ def one(cik, ns, tag):
         if d is None:
             return {}, {}, ""              # 404 — 이 회사는 이 태그를 안 쓴다
         units, cur = biggest_unit(d)
-        q, a = quarters(units)
+        q, a = quarters(units, sales=tag in SALES_TAGS)
         return q, a, cur
     raise Throttled(f"{tag}: 네 번 다 실패")
+
+
+def same_basis(rev, x):
+    """이 이익·원가 칸이 매출 칸과 **같은 기준**에서 나온 값인가(12/24). 맞춰 줄 배수(대개 1.0)를 돌려주고, 못 맞추면 0.
+
+    사업을 떼어 낸 뒤 매출은 다시 낸 값인데 원가는 옛 값뿐이면 둘을 빼거나 나눈 이익률이 엉뚱하다(XPO 4Q20: 매출은 물류 자회사를
+    뺀 29억, 원가는 넣은 23억). 그 이익을 낸 공시가 같은 기간에 적은 매출이 우리 매출과 1% 안이면 그대로 쓰고, 10% 안이면
+    **그 공시 안의 이익률**이 그대로 나오게 배수를 준다(gp 는 이익률 선에만 쓴다). 그보다 다르면 딴 회사나 마찬가지라 비운다.
+    매출을 다시 낸 적이 없으면 따질 것이 없다."""
+    rv, xv = (rev[3] if len(rev) > 3 else {}), (x[3] if len(x) > 3 else {})
+    if not rv or not xv or not rev[0]:
+        return 1.0
+    if all(abs(v - rev[0]) <= 0.01 * abs(rev[0]) for v in rv.values()):
+        return 1.0
+    r = [rv[d] for d, v in xv.items() if v == x[0] and rv.get(d)]
+    if any(abs(v - rev[0]) <= 0.01 * abs(rev[0]) for v in r):
+        return 1.0
+    r = [rev[0] / v for v in r if 0.9 <= v / rev[0] <= 1.1]
+    return min(r, key=lambda k: abs(k - 1)) if r else 0
 
 
 def compatible(base, add):
@@ -301,21 +376,82 @@ def plausible(rev_q, rev_a):
     """
     if not rev_a or len(rev_q) < 2:
         return True
+    full = []                                   # 넉 분기가 다 있는 해: 합이 연간과 맞나
     for end, av in rev_a.items():
-        year_val = av[0]
-        if not year_val:
+        years = [y for y in (av[3] if len(av) > 3 else (av[0],)) if y]   # 다시 낸 값까지 — 어느 기준과든 맞으면 된다
+        if not years:
             continue
         y_end = date.fromisoformat(end)
-        y_start = date(y_end.year - 1, y_end.month, 1)
-        qs = [v[0] for e, v in rev_q.items() if y_start.isoformat() < e <= end]
+        # 그 해에 끝난 분기만(12/24) — 예전에는 전해 결산 분기까지 다섯을 세어, 12월 결산 회사는 온전한 해를 한 번도 견주지 못했다
+        qs = [v[0] for e, v in rev_q.items() if 0 <= (y_end - date.fromisoformat(e)).days < 350]
         # 그 해 분기가 다 모여 있지 않아도 된다. 평균 분기에 넷을 곱해 견준다 —
         # 넉 개가 다 있는 해만 따지면 중간중간 빠진 회사는 영영 못 걸러낸다
         # (UBS 가 그랬다: 분기가 띄엄띄엄 열넷이라 온전한 해가 없었다).
         if not 2 <= len(qs) <= 4:
             continue
-        if not 0.6 <= (sum(qs) / len(qs) * 4) / year_val <= 1.4:
-            return False
-    return True
+        ok = any(0.6 <= (sum(qs) / len(qs) * 4) / y <= 1.4 for y in years)
+        if len(qs) == 4:
+            full.append(ok)
+        elif not ok:
+            full.append(None)
+    # **온전한 해가 있으면 그것으로 판정한다**(12/24) — 두세 분기뿐인 해의 평균은 빨리 크거나 철을 타는 회사에서 크게 어긋난다.
+    # 로켓랩은 상장 첫해 두 분기(11 · 16) 때문에 넉 분기가 다 맞는 다섯 해까지 버리고 연간만 남았다.
+    whole = [x for x in full if x is not None]
+    return sum(whole) >= 0.75 * len(whole) if whole else None not in full
+
+
+def by_quarter(mq, total, part, whole):
+    """총매출(Revenues)이 몇 해만 있어 뼈대로 못 쓰는 회사 — 둘 다 있는 분기는 분기마다 고른다(12/24). mq 를 고친다.
+
+    · 같은 공시에서는 같았는데 총매출만 나중에 다시 낸 값이 있으면 그것(아이쓰리버티컬스 4Q22: 계약 매출 86, 이듬해 총매출 52).
+    · 같은 공시에 다르게 나란히 있으면 총매출 — 계약 매출은 그 일부다(스틸다이내믹스 2022년 97% · 유니언퍼시픽은 화물 매출만 93%).
+    · 건드리지 않는 것: 둘의 비가 분기마다 들쭉날쭉한 곳(총매출 칸에 투자 이익이 섞였다 — 캐나이), 계약 매출만 있는 분기가 옆에 남아
+      기준이 섞이는 곳(나이소스는 결산 분기마다 계약 매출뿐이다)."""
+    tq, pq = total[0], part[0]
+    off = lambda x: abs(x - 1) > 0.005
+    same, tiny = {}, {}
+    for k in tq:
+        if k not in pq or not tq[k][0] or not pq[k][0] or len(tq[k]) < 4 or len(pq[k]) < 4:
+            continue
+        tv, pv, r = tq[k][3], pq[k][3], tq[k][0] / pq[k][0]
+        both = [d for d in tv if d in pv and pv[d]]
+        if not off(r):
+            tiny[k] = tq[k]
+        elif k in total[1] and k in part[1] and part[1][k][0] and not off(total[1][k][0] / part[1][k][0]):
+            same[k] = r          # 한 해 값은 같은데 결산 분기만 다르다 — 계약 매출 쪽 9개월이 일부였다(유니언퍼시픽 4Q19)
+        elif both and off(tv[max(both)] / pv[max(both)]):
+            if not off(pv[max(both)] / pq[k][0]) or max(tv) >= max(pv):      # 계약 매출을 그 뒤 다시 냈으면 다시 낸 쪽
+                same[k] = r
+        elif max(tv) > max(pv) and 0.2 <= r < 1:
+            mq[k] = tq[k]
+    r = sorted(same.values())
+    mid = r[len(r) // 2] if r else 0
+    if not whole or len(r) < 3 or not 1 < mid <= 1.5 or sum(0.8 * mid <= x <= 1.25 * mid for x in r) < 0.8 * len(r):
+        return
+    fix, ends = {k: tq[k] for k in same}, sorted(set(tq) | set(pq))
+    # 결산 분기만 총매출이 없을 때: 새 연간 보고서가 계약 매출 칸에 총매출을 적기 시작했으면(지난해 값이 총매출로 바뀌어 있다)
+    # 총매출 9개월을 뺀다(MSG 엔터테인먼트 2Q26)
+    for k in pq:
+        if k in tq or k not in part[1]:
+            continue
+        y = date.fromisoformat(k)
+        nine = [x for x in tq if 60 <= (y - date.fromisoformat(x)).days <= 300]
+        last = [x for x in part[1] if x in total[1] and total[1][x][0] and 350 <= (y - date.fromisoformat(x)).days <= 380]
+        if len(nine) == 3 and last and sum(x in same for x in nine) >= 2:
+            vals = part[1][last[0]][3]
+            if not off(vals[-1] / total[1][last[0]][0]) and off(vals[0] / vals[-1]):
+                fix[k] = (part[1][k][0] - sum(tq[x][0] for x in nine),) + tuple(pq[k][1:])
+    mixed = 0
+    for i, k in enumerate(ends):
+        if k < "2018-02" or k in tq or k in fix:
+            continue
+        near = [next((x for x in ends[i::d] if x in tq or x in fix), "") for d in (-1, 1)]     # 앞뒤로 가장 가까운, 둘을 견줄 수 있는 분기
+        near = [x for x in near if x and abs((date.fromisoformat(x) - date.fromisoformat(k)).days) <= 200]
+        if near and all(x in same for x in near) and mid > 1.01:
+            mixed += 1
+    if not mixed:
+        mq.update(tiny)
+        mq.update(fix)
 
 
 def merged(cik, ns, tags, into=None, enough=0):
@@ -339,16 +475,21 @@ def merged(cik, ns, tags, into=None, enough=0):
     mq, ma, cur = into if into else ({}, {}, "")
     fresh = (date.today() - timedelta(days=150)).isoformat()
 
-    got = []
+    got, total, part = [], None, None
     for tag in tags:
         q, a, c = one(cik, ns, tag)
         if q or a:
             got.append((q, a, c))
+            if tag == "Revenues":
+                total = got[-1]
+            elif tag == REV_CORE[0]:
+                part = got[-1]
         # 첫 태그만으로 넉넉하고 최근까지 온다면 더 물어볼 것이 없다.
         # 다만 앞 둘(고객 계약 매출 · 총매출)은 늘 같이 본다 — 보험·금융은 첫 태그가 매출의 일부뿐이다(휴매나: 고객 계약 매출
         # 30억 달러 대 총매출 320억, SoFi·Greif 도 같은 꼴). 첫 태그에서 멈추면 큰 쪽을 영영 안 묻는다(11/03).
         if (enough and not into and len(got) == 2 and tag != tags[0]
-                and len(q) >= enough and reaches(q) >= fresh):
+                and len(q) >= enough and reaches(q) >= fresh
+                and min(min(g[0], default="9") for g in got) < "2018-05"):   # 2018년 초가 비면 옛 태그도 묻는다(12/24)
             break
 
     # 뼈대는 분기와 연간을 **따로** 고른다. 한 태그의 (분기, 연간)을 묶어서
@@ -359,12 +500,20 @@ def merged(cik, ns, tags, into=None, enough=0):
     # 다만 최근까지 오는 것끼리는 반드시 개수로 가려야 한다 — 날짜만 보고
     # 고르면 점 두 개짜리 태그가 스물두 개짜리를 이긴다(엑슨이 실행마다
     # 22개와 2개를 오갔다).
-    def rank(d):
-        return (reaches(d) >= fresh, len(d), reaches(d))
+    # 다만 점 두세 개뿐인 새 태그가 서른 분기짜리를 이기게 두지 않는다 — 합병으로 회계 주체가 바뀐 헬릭스에너지가 새 태그 두 분기 때문에
+    # 옛 분기 서른을 잃었다(12/24). 새 태그가 같은 줄이면 어차피 아래에서 빈 최근 칸을 메운다.
+    longest = max((len(t[0]) for t in got), default=0)
+
+    def rank(d, quarter=True):
+        return (reaches(d) >= fresh and not (quarter and len(d) < 4 and longest >= 12), len(d), reaches(d))
 
     # **같은 기간에 한 태그가 다른 태그의 1.5배를 넘게 꾸준히 크면 작은 쪽은 매출의 일부다** — 뼈대 후보에서 뺀다.
     # 총매출(Revenues)은 고객 계약 매출(보험료·이자 제외)보다 작을 수 없다.
     def part_of(small, big):
+        # 큰 쪽이 몇 해 전에 끝난 옛 태그면 따질 것이 못 된다(큐리그닥터페퍼: 2018년에 끝난 옛 매출 태그는 합병 전 다른 회사 값, 12/24)
+        old = big and small and (date.fromisoformat(max(small)) - date.fromisoformat(max(big))).days > 400
+        if old and not (total and int(cik) in TOTAL_CIK and big in total):
+            return False
         shared = [k for k in small if k in big and small[k][0] and big[k][0] and small[k][0] > 0]
         if len(shared) < 3:
             return False
@@ -372,11 +521,27 @@ def merged(cik, ns, tags, into=None, enough=0):
         return r >= 1.5
     keep = [t for t in got if not any(part_of(t[0], u[0]) or part_of(t[1], u[1]) for u in got if u is not t)]
     got = keep or got
+    # **총매출(Revenues)과 고객 계약 매출이 같은 기간에 다르면, 손익계산서에 총매출 줄이 있는 회사는 총매출이 뼈대다**(12/24, rev_tag.json).
+    # 고객 계약 매출은 임대·이자·파생 매출을 뺀 일부라 1~35% 작다(메르카도리브레 71% · 레이놀즈 97%). 목록에 없는 회사의 Revenues 는
+    # 주석에 나오는 다른 숫자다(리퍼블릭서비시스: 자회사 거래를 빼기 전 값) — 안 쓴다.
+    # 최근까지 오고 2018년부터 빈 분기가 더 생기지 않을 때만 — 아니면 그림에 구멍이 난다(ATN 인터내셔널). 그때는 by_quarter 가 분기마다 고른다.
+    if not mq and total in got and part in got and int(cik) in TOTAL_CIK:
+        both = [k for k in total[0] if k in part[0] and total[0][k][0]]
+        diff = [k for k in both if abs(part[0][k][0] / total[0][k][0] - 1) > 0.005]
+        if (len(diff) >= max(3, 0.2 * len(both)) and reaches(total[0]) >= reaches(part[0])
+                and all(k in total[0] for k in part[0] if k >= "2018-02")):
+            got = [total] + [t for t in got if t is not total]
+            mq, cur = dict(total[0]), cur or total[2]
+            if not ma and reaches(total[1]) >= reaches(part[1]):
+                ma = dict(total[1])
+            total = None
     if not mq and got:
         pick = max(got, key=lambda t: rank(t[0]))
         mq, cur = dict(pick[0]), cur or pick[2]
+        if total and part and pick is part and int(cik) in TOTAL_CIK | SOME_CIK:
+            by_quarter(mq, total, part, int(cik) in TOTAL_CIK)
     if not ma and got:
-        pick = max(got, key=lambda t: rank(t[1]))
+        pick = max(got, key=lambda t: rank(t[1], False))
         ma, cur = dict(pick[1]), cur or pick[2]
 
     for q, a, c in got:
@@ -426,7 +591,12 @@ REV_NO = re.compile(r"deferred|unearned|remaining|obligation|"
                     r"cost|receivable|percent|concentration|discount|"
                     r"allowance|segment|geographic|disaggregat|adjustment|"
                     r"incometax|taxespaid|pershare|persquare|growth|benchmark|"
-                    r"policy|textblock|table|axis|member|domain", re.I)
+                    r"policy|textblock|table|axis|member|domain|"
+                    # 유가증권을 사고판 돈·판매세·손익은 매출이 아니다(12/24) — 매출 없는 신약 회사에 '매도가능증권 취득액'이 매출로 올라
+                    # 있었다(카발레타 25·50·51 · 아레스캐피털 23억 · 싱크로니). 미국 1,200곳 가운데 마흔 곳이 이 꼴이었다.
+                    r"proceeds|payments|purchase|securities|available|heldfor|maturit|fairvalue|unobservable|portfolio|proforma|"
+                    r"acqui|excise|salestax|andsalestax|gainloss|comprehensive|sellingprofit|sublease|commission|discontinued|"
+                    r"disposal|loans|assetsales|equipment|realestate|saletype|salestype|leaseback|receipts|collected|impairment", re.I)
 
 
 # 영업이익·순이익도 이름이 갈린다. companyfacts 를 이미 받아 왔으니 같은 응답에서
@@ -449,7 +619,7 @@ def pick_best(facts, names=None, ok=None, no=None):
             elif not ok.search(name) or no.search(name):
                 continue
             units, cur = biggest_unit(node)
-            q, a = quarters(units)
+            q, a = quarters(units, sales=names is None)
             key = (reaches(q) or reaches(a), len(q), len(a))
             cmp = (reaches(best[0]) or reaches(best[1]), len(best[0]), len(best[1]))
             if key > cmp:
@@ -481,7 +651,69 @@ def discover(cik, budget):
             pick_best(facts, names=NI_NAMES))
 
 
+# **법인이 바뀐 회사** — 티커가 새 SEC 번호를 가리켜 옛 분기가 끊긴다(12/24). 새 번호 -> 옛 번호.
+# 순이익·매출이 원 단위까지 같은 두 번호를 SEC frames 로 찾아 확인했다. 겹치는 분기가 어긋나면 잇지 않는다(join_old).
+PREV_CIK = {2115436: 34088,     # 엑슨모빌
+            2012383: 1364742,   # 블랙록
+            1835632: 1058057,   # 마벨
+            1858681: 1411494,   # 아폴로
+            2011641: 1832433,   # 퍼거슨
+            2041610: 813828,    # 파라마운트스카이댄스
+            1792044: 1623613,   # 비아트리스(마일란)
+            1811074: 97517,     # 텍사스퍼시픽랜드
+            1996862: 1144519,   # 번지
+            2074176: 1602065,   # 바이퍼에너지
+            1883685: 1772757,   # 드래프트킹스
+            1841666: 6769,      # APA(아파치)
+            1895262: 1458891,   # 노블
+            1993004: 73088,     # 노스웨스턴에너지
+            1819576: 1330436,   # 리퀴디아
+            2013745: 1340122,   # 칼루멧
+            1748824: 1611702,   # 브라이트스피어
+            1867096: 1346302,   # 제리스
+            1803696: 1690666,   # 아데이아
+            1902733: 1566895,   # 엔시노
+            1937653: 1403752,   # 자임웍스
+            2126198: 1575828,   # 엑스프로
+            1981535: 1025561,   # 샤프링크
+            2007919: 1739614,   # 인히브릭스
+            1971213: 912752,    # 싱클레어
+            1999001: 811532,    # 식스 플래그스(시더페어)
+            2104052: 45876,     # 엔바이리
+            1958086: 1000229,   # 코어랩
+            2119322: 1438231,   # 디지마크
+            1770450: 108772,    # 제록스
+            1831096: 1082506,   # 그레이트엘름
+            2152623: 1593538}   # 나비언트
+TOTAL_CIK |= {o for n, o in PREV_CIK.items() if n in TOTAL_CIK}
+
+
+def join_old(new, old):
+    """옛 법인의 분기를 앞에 붙인다. 겹치는 분기가 하나라도 5% 넘게 다르면(사업을 떼고 다시 낸 회사) 안 붙인다. 있는 분기는 안 덮는다."""
+    if not old or old["freq"] != "Q" or (new and new["cur"] != old["cur"]):
+        return new
+    if not new or new["freq"] != "Q" and len(old["points"]) >= 6:
+        return old
+    if new["freq"] != "Q":
+        return new
+    d = lambda p: date.fromisoformat(p["end"])
+    near = [(p, o) for p in new["points"] for o in old["points"] if abs((d(p) - d(o)).days) <= 20 and p["rev"] and o["rev"]]
+    if any(abs(o["rev"] / p["rev"] - 1) > 0.05 for p, o in near):
+        return new
+    first = d(new["points"][0])
+    if not near and (first - d(old["points"][-1])).days > 130:
+        return new
+    add = [o for o in old["points"] if all(abs((d(p) - d(o)).days) > 45 for p in new["points"])]
+    return dict(new, points=sorted(add + new["points"], key=lambda p: p["end"]))
+
+
 def series(cik, budget=None):
+    new = series_one(cik, budget)
+    old = PREV_CIK.get(int(cik))
+    return join_old(new, series_one(old)) if old else new
+
+
+def series_one(cik, budget=None):
     """한 종목의 분기 매출·영업이익·순이익 시계열.
 
     미국 기준(us-gaap)과 국제 기준(IFRS)을 **둘 다** 본다. 없으면 넘어가는 게
@@ -490,9 +722,18 @@ def series(cik, budget=None):
     건졌다고 거기서 멈추면 그 뒤 몇 해가 통째로 빈다(실제로 도요타가
     2019~2020 두 해만 나왔다).
     """
-    got = merged(cik, "us-gaap", REV_CORE, enough=24)
+    got = merged(cik, "us-gaap", REV_MORE[:1]) if int(cik) in NET_CIK else ({}, {}, "")
+    if len(got[0]) >= 6:                         # 증권·금융 회사: 이자비용 뺀 순매출이 매출이다. 옛 분기만 맞는 줄로 메운다
+        got = merged(cik, "us-gaap", REV_CORE, into=got, enough=24)
+    else:
+        got = merged(cik, "us-gaap", REV_CORE, enough=24)
     if thin(got[0], got[1]):
-        got = merged(cik, "us-gaap", REV_MORE, into=got, enough=24)   # 은행 등
+        more = merged(cik, "us-gaap", REV_MORE, into=got, enough=24)   # 은행 등
+        if len(more[0]) < 6 and len(got[0]) < 4 and not got[1]:
+            # 점 한두 개짜리 다른 줄이 은행의 진짜 매출 줄을 '값이 어긋난다'고 막는다(모건스탠리: 고객 계약 매출 1분기뿐) — 따로 세워 본다
+            alone = merged(cik, "us-gaap", REV_MORE, enough=24)
+            more = alone if len(alone[0]) > len(more[0]) else more
+        got = more
     used_ifrs = False
     if thin(got[0], got[1]):
         before = (len(got[0]), len(got[1]))
@@ -509,6 +750,11 @@ def series(cik, budget=None):
         got = (q3 if len(q3) > len(got[0]) else got[0],
                a3 if len(a3) > len(got[1]) else got[1],
                got[2] or c3)
+    if not plausible(got[0], got[1]) or not got[0]:
+        # 금융 회사는 계약 매출이 매출의 한 조각이라 연간과 안 맞는다(베터홈앤파이낸스: 3 대 총매출 45) — 이자까지 넣은 순매출 줄을 물어본다(12/24)
+        alt = merged(cik, "us-gaap", REV_MORE[:1], enough=24)
+        if len(alt[0]) >= 6 and plausible(alt[0], alt[1]):
+            got = alt
     rev_q, rev_a, cur = got
     # 분기 줄이 연간과 앞뒤가 안 맞으면(은행의 수수료 수익 같은 다른 줄) 버린다.
     # 긴 줄보다 맞는 줄이 낫다 — 매출이라 적어 놓고 다른 걸 보여주면 안 된다.
@@ -538,16 +784,57 @@ def series(cik, budget=None):
 
     # 매출총이익(GP) — 실적 차트의 GPM 선(회원님 12/21). GrossProfit 을 다는 회사가 많지만
     # 안 다는 회사는 매출 − 매출원가로 구한다. 같은 종료일이 둘 다 있을 때만. 없는 분기를 지어내지 않는다.
+    # (12/21 v12) 예전엔 원가 태그 하나만 골라 GrossProfit 이 절반만 있으면 멈췄다 → 홈디포(GP 26분기·매출 56)가 비었다.
+    # 이제 빈 분기마다 아래 순서로 채운다. 우버·도어대시·린데·하우멧은 「감가상각 뺀 원가」 태그를 쓴다.
+    # 피앤지·화이자처럼 2018년에 원가 태그를 갈아탄 회사는 옛 태그(CostOfGoodsSold)로 앞을 채운다.
+    # 디즈니·UPS·버라이즌·철도·전력처럼 원가 줄을 따로 안 내는 회사는 그대로 빈칸이다(지어내지 않는다).
     gp_q, _, _ = one(cik, "us-gaap", "GrossProfit")
-    if len(gp_q) < len(rev_q) // 2:
-        for tag in ("CostOfRevenue", "CostOfGoodsAndServicesSold"):
-            cq, _, _ = one(cik, "us-gaap", tag)
-            got_gp = {e: (rev_q[e][0] - cq[e][0],) + tuple(rev_q[e][1:])
-                      for e in rev_q if e in cq and cq[e][0] is not None and rev_q[e][0]}
-            if len(got_gp) > len(gp_q):
-                gp_q = got_gp
-            if len(gp_q) >= len(rev_q) // 2:
+    fit = {e: same_basis(rev_q[e], v) for e, v in gp_q.items() if e in rev_q and v[0] is not None}
+    gp_q = {e: (gp_q[e][0] * k,) + tuple(gp_q[e][1:]) for e, k in fit.items() if k}
+    if len(gp_q) < len(rev_q):
+        def fill(cost):
+            for e in rev_q:
+                if e in gp_q or e not in cost or cost[e][0] is None or not rev_q[e][0]:
+                    continue
+                k = same_basis(rev_q[e], cost[e])
+                if k:
+                    gp_q[e] = (rev_q[e][0] - cost[e][0] * k,) + tuple(rev_q[e][1:])
+        for tag in ("CostOfRevenue", "CostOfGoodsAndServicesSold",
+                    "CostOfGoodsAndServiceExcludingDepreciationDepletionAndAmortization", "CostOfGoodsSold"):
+            if len(gp_q) >= len(rev_q):
                 break
+            cq, _, _ = one(cik, "us-gaap", tag)
+            if tag == "CostOfGoodsSold" and cq:
+                # 옛 공시는 제품 원가(CostOfGoodsSold)와 용역 원가(CostOfServices)를 따로 냈다(GE·노스롭·T모바일).
+                # 둘 다 있는 분기는 더한 것이 매출원가다.
+                sq, _, _ = one(cik, "us-gaap", "CostOfServices")
+                cq = {e: ((v[0] + sq[e][0],) + tuple(v[1:]) if e in sq and v[0] is not None and sq[e][0] is not None else v)
+                      for e, v in cq.items()}
+            fill(cq)
+    if used_ifrs and len(gp_q) < len(rev_q):
+        # IFRS 로 내는 외국 회사(알콘·노마드푸드)는 ifrs-full 에 GrossProfit·CostOfSales 가 있다(12/21).
+        g2, _, _ = one(cik, "ifrs-full", "GrossProfit")
+        for e, v in g2.items():
+            if e in rev_q and e not in gp_q:
+                gp_q[e] = v
+        if len(gp_q) < len(rev_q):
+            c2, _, _ = one(cik, "ifrs-full", "CostOfSales")
+            for e in rev_q:
+                if e not in gp_q and e in c2 and c2[e][0] is not None and rev_q[e][0]:
+                    gp_q[e] = (rev_q[e][0] - abs(c2[e][0]),) + tuple(rev_q[e][1:])   # IFRS 는 원가를 음수로 다는 회사가 있다
+
+    # 앞뒤 분기와 30%p 넘게 동떨어진 GPM 은 버린다 — 하우멧 1Q19 가 −61%(앞뒤 18~19%)로 나왔다.
+    # 분할·재작성으로 누적값 빼기가 어긋난 칸이다. 틀린 값보다 빈칸.
+    if len(gp_q) >= 5:
+        es = sorted(gp_q)
+        m = {e: gp_q[e][0] / rev_q[e][0] for e in es if rev_q[e][0]}
+        bad = set()
+        for i, e in enumerate(es):
+            nb = sorted(m[x] for x in es[max(0, i - 2):i] + es[i + 1:i + 3] if x in m)
+            if e in m and len(nb) >= 2 and abs(m[e] - nb[len(nb) // 2]) > 0.30:
+                bad.add(e)
+        for e in bad:
+            gp_q.pop(e, None)
 
     # 분기가 있으면 분기로, 없으면(20-F 만 내는 외국 기업) 연간으로 낸다.
     # 다만 분기가 어쩌다 두어 개 섞여 있는 회사가 있다 — 그걸 붙잡으면 8년치
@@ -589,7 +876,7 @@ def _gp_ok(gp, rev):
 def reported(sym):
     """발표 완료 여부와 최근 EPS. UpcomingQuarter 는 아직 안 나온 분기다."""
     try:
-        d = get(NAS_EPS.format(sym=sym), NAS_UA)
+        d = get(NAS_EPS.format(sym=sym), NASDAQ_UA)
     except Exception:
         return None
     eps = (d.get("data") or {}).get("earningsPerShare") or []
@@ -695,7 +982,8 @@ def queue(old, cand):
             continue
         empty = bool(rec) and not rec.get("points") and not rec.get("eps")
         if not rec or rec.get("v") != FIN_VER:
-            pri = 0
+            # 형식만 헌 것(값은 있다)은 방금 발표한 회사 뒤에 선다 — 판을 올린 날 5천 곳이 앞줄을 차지하면 새 분기가 몇 시간 늦는다(12/24)
+            pri = 1.5 if rec and rec.get("points") and gap > NEAR_DAYS else 0
         else:
             ts = rec.get("ts") or ""
             if empty:
@@ -773,6 +1061,29 @@ def main():
             old = json.loads(OUT.read_text(encoding="utf-8")).get("stocks", {})
         except (ValueError, OSError):
             pass
+    # 한꺼번에 다시 받기(backfill_us.yml) 결과는 제 파일(financials_backfill.json)에 둔다 — financials.json 의 주인은
+    # numbers.yml 하나라, 12/21 backfill 이 financials.json 에 2,043곳을 넣자 4분 뒤 numbers 가 옛 판으로 덮었다.
+    # 여기서 받아들인다: 같은 판(FIN_VER)이고 우리 것보다 새것일 때만.
+    if BACKFILL.exists():
+        try:
+            bf = json.loads(BACKFILL.read_text(encoding="utf-8")).get("stocks", {})
+        except (ValueError, OSError):
+            bf = {}
+        took = 0
+        for k, v in bf.items():
+            o = old.get(k)
+            if v.get("v") == FIN_VER and (not o or o.get("v") != FIN_VER or (v.get("ts") or "") > (o.get("ts") or "")):
+                old[k] = dict(v, eps=o["eps"]) if o and o.get("eps") and not v.get("eps") else v
+                took += 1
+        print(f"  한꺼번에 받은 것 {took:,}종목 받아들임")
+    # 12/17~24 나스닥이 답을 안 주는 동안 지워진 EPS 이력(3,580곳 → 222곳)을 12/16~20 저장본에서 되살린다.
+    # 값은 그때 나스닥에서 받은 그대로다. 비어 있는 종목에만 넣고, 새로 받으면 그것이 이긴다.
+    if EPS_KEEP.exists():
+        keep = json.loads(EPS_KEEP.read_text(encoding="utf-8"))["stocks"]
+        back = [k for k, e in keep.items() if k in old and not old[k].get("eps")]
+        for k in back:
+            old[k] = dict(old[k], eps={"done": keep[k], "upcoming": None})
+        print(f"  지워졌던 EPS 이력 {len(back):,}종목 되살림")
 
     print("  티커→CIK 목록 받는 중")
     cikmap = {}
@@ -800,8 +1111,17 @@ def main():
             try:
                 s = series(cik, budget)
                 streak = 0
+                o = stocks.get(sym) or {}
+                if budget[0] <= 0 and o.get("freq") == "Q" and (
+                        not s or s["freq"] != "Q" or len(s["points"]) < len(o.get("points") or [])):
+                    # 무거운 조회 예산이 떨어져 얇게 나온 것이다. 긴 옛 기록을 덮지 않고 다음 실행에 다시 받는다(12/24)
+                    continue
                 if s:
                     rec.update(s)
+                elif o.get("src") == "sec" and (o.get("v") or 0) < FIN_VER:
+                    # 새 규칙으로 '매출이 없다'고 나왔으면 옛 규칙이 엉뚱한 항목으로 만든 값은 지운다(카발레타·싱크로니 등 31곳, 12/24).
+                    # 다른 출처(stockanalysis)에 매출이 있으면 build 가 그것을 쓴다.
+                    stocks[sym] = {k: v for k, v in o.items() if k not in ("points", "freq", "cur", "src")}
             except Throttled as e:
                 # 막힌 것은 '자료 없음'이 아니다. 기록을 건드리지 않고 넘어가
                 # 다음 실행에서 다시 물어본다. 여기서 ts 를 찍어 버리면
@@ -819,6 +1139,8 @@ def main():
         r = reported(sym)
         if r:
             rec["eps"] = r
+        elif rec and (stocks.get(sym) or {}).get("eps"):
+            rec["eps"] = stocks[sym]["eps"]          # 못 받은 것은 '없어진 것'이 아니다 — 있던 이력을 둔다(12/24)
         if rec:
             got += 1
         else:

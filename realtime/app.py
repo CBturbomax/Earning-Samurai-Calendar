@@ -22,6 +22,7 @@ import collections
 import gzip
 import hashlib
 import html
+import http.client
 from email.utils import parsedate_to_datetime
 import io
 import json
@@ -143,6 +144,23 @@ def log(*a):
     del LOGS[:-300]
 
 
+def put_file(path, text):
+    """장부 쓰기 — 옆에 다 쓴 뒤 이름을 바꾼다. 곧바로 덮어쓰면 디스크가 차거나(12/02) 쓰는 중에 꺼졌을 때 파일이 잘리고,
+    다음에 켤 때 말없이 빈 장부(보낸 기록·옛 결산 이력)로 시작한다(12/24). 못 써도 알림은 가야 하니 멈추지 않고 적어만 둔다."""
+    tmp = path.with_name(f"{path.name}.{threading.get_ident()}.tmp")
+    try:
+        tmp.write_text(text, encoding="utf-8")
+        os.replace(tmp, path)
+        return True
+    except OSError as e:
+        log("장부 저장 실패", path.name, e)
+        try:
+            tmp.unlink()
+        except OSError:
+            pass
+        return False
+
+
 # **SEC 는 IP 하나에 초당 10건을 넘으면 10분쯤 막는다.** 이 서버 안의 여러 일(8-K 피드 2초 · 6-K 확인 · 보도자료 받기 · 전년 수치 ·
 # 옛 이력 메우기)이 저마다 SEC 를 두드려 한도를 넘었고, 막히자 피드가 5초마다 열두 쪽을 다시 받아 **막힘이 풀리지 않았다** —
 # 11/03 밤 8-K·6-K 를 하나도 못 받았다(페라리·그랩). 프로세스 전체의 SEC 요청을 여기 한 곳에서 초당 5건으로 묶는다.
@@ -190,7 +208,7 @@ def http_get(url, ua=None, timeout=20, binary=False):
 class History:
     """사이트가 가진 것 — 종목 이름·시총·지난 분기·사업부. 20분마다 새로."""
 
-    FILES = ("financials.json", "financials_intl.json", "financials_jp.json",
+    FILES = ("financials.json", "financials_intl.json", "financials_intl_new.json", "financials_jp.json",
              "caps.json", "earnings_us.json", "earnings_us_fpi.json", "guidance_hist_jp.json", "segments_jp.json",
              "blocked.json")                                     # 회원님 영구 제외 목록 — 바꿔도 서버 재배포 없이 10분 안에 먹는다(12/7)
 
@@ -206,6 +224,7 @@ class History:
     def refresh(self):
         newH = None
         try:
+            where = str(ROOT) if os.environ.get("HISTORY_LOCAL") else SITE   # 회사별 조각(data/co/)을 받을 곳 — pack.unlite
             if os.environ.get("HISTORY_LOCAL"):                 # 시험용 — 저장소의 index.html
                 t = (ROOT / "index.html").read_text(encoding="utf-8")
             else:
@@ -215,16 +234,14 @@ class History:
                 oldD = self.D if (self.ts and getattr(self, "_hash", None)) else {}
                 oldH = self._hash if oldD else {}
                 hb = pickle.dumps(oldH, protocol=4) if oldH else b""
-                r = subprocess.run([sys.executable, str(Path(__file__).with_name("pack.py")), "diff"],
+                r = subprocess.run([sys.executable, str(Path(__file__).with_name("pack.py")), "diff", where],
                                    input=len(hb).to_bytes(8, "big") + hb + t.encode("utf-8"), capture_output=True, timeout=180)
                 if r.returncode:
                     raise RuntimeError("pack.py " + r.stderr.decode("utf-8", "replace")[-300:])
                 D, newH = pack.apply_diff(r.stdout, oldD, oldH)     # 지문은 self.D 를 바꿀 때 같이 바꾼다(어긋나면 바뀐 것을 놓친다)
                 del r, hb, oldD, oldH
             else:
-                i = t.index('<script id="payload" type="application/json">')
-                i = t.index(">", i) + 1
-                D = json.loads(t[i:t.index("</script>", i)])
+                D = pack.load_payload(t, pack.getter(where))
             self.html = shot.split_html(t)
             del t
         except Exception as e:                                   # noqa: BLE001
@@ -252,6 +269,8 @@ class History:
                 if et:
                     self.etag[fn] = et
                 fin_new = fin_new or fn == "financials.json"
+                if fn == "financials_intl.json":
+                    lu._INTL = None                              # 하루 한 번 바뀐다 — 다음에 쓸 때 새로 푼다
             except Exception as e:                               # noqa: BLE001
                 log("이력:", fn, "실패", e)
         # sec_prior 의 financials.json(17MB → 풀면 75MB) — 예전엔 10분마다 비워 알림 때마다 통째로 다시 풀었다(11/30 /api/memx 1등).
@@ -271,7 +290,7 @@ class History:
         except (OSError, ValueError):
             ind = {}
         with self.lock:
-            prevD = self.D if self.ts else None
+            prevD = self.D if self.rows_by_key else None          # 앞서 받은 것이 없으면(켤 때 실패) 견줄 것이 없다 — 지난 월차가 전부 '새 달'로 보인다
         if D:
             try:
                 site_mon_alerts(prevD, D)
@@ -365,9 +384,7 @@ class Store:
                 return
             self._dirty = False
             body = json.dumps(self.events, ensure_ascii=False)
-        tmp = self.path.with_suffix(".tmp")
-        tmp.write_text(body)
-        tmp.replace(self.path)
+        put_file(self.path, body)
 
     def broadcast(self, ev):
         msg = "data: " + json.dumps(ev, ensure_ascii=False) + "\n\n"
@@ -441,9 +458,7 @@ class Guide:
         cur = self.own.get(code) or {}                    # 꺼내 고쳐 다시 넣는다 — 조각(PackedRW)은 꺼낸 것이 사본이다
         cur.setdefault(fy, {})[st] = vals
         self.own[code] = cur
-        tmp = self.path.with_suffix(".tmp")
-        tmp.write_text(dump_map(self.own))
-        tmp.replace(self.path)
+        put_file(self.path, dump_map(self.own))
 
     def add_rev(self, code, fc, published):
         """업적예상 수정 공시 — 결산단신 사이에 바뀐 연간 예상(연결만). {코드: {결산기: [[공시일, [매출, 영업이익, 순이익]], …]}}.
@@ -465,9 +480,7 @@ class Guide:
             lst.append([published, now])
             lst.sort()
             self.rev[code] = cur
-            tmp = (DATA / "guide_rev_jp.json").with_suffix(".tmp")
-            tmp.write_text(dump_map(self.rev))
-            tmp.replace(DATA / "guide_rev_jp.json")
+            put_file(DATA / "guide_rev_jp.json", dump_map(self.rev))
         return {"stage": "수정", "prev": prev, "now": now, "end": fc["end"]}
 
     def revs(self, code):
@@ -531,9 +544,7 @@ class GuideQ:
             cur = self.own.get(code) or {}
             cur[rec["end"][:7]] = row
             self.own[code] = cur
-            tmp = self.path.with_suffix(".tmp")
-            tmp.write_text(dump_map(self.own, ensure_ascii=False))
-            tmp.replace(self.path)
+            put_file(self.path, dump_map(self.own, ensure_ascii=False))
         return self.next_q(code, rec["end"][:7])
 
     def get(self, code):
@@ -556,8 +567,7 @@ class GuideQ:
             vals, span = fc, "분기" if row["months"] == 3 else "상반기"
         else:
             return None
-        mo = int(fc_end[5:7])
-        return {"label": f"{(mo + 2) // 3}Q{fc_end[2:4]}", "end": fc_end, "span": span, "pub": row["pub"],
+        return {"label": q_label_end(fc_end), "end": fc_end, "span": span, "pub": row["pub"],      # 1·4·7·10월에 끝나는 분기도 사이트와 같은 이름(12/24)
                 "rev": vals[0], "opi": vals[1], "ni": vals[2]}
 
 
@@ -594,6 +604,9 @@ def fyq_label(code, end_ym):
 
 
 # ── 텔레그램 ─────────────────────────────────────────────────────────────
+STOPPING = [0.0]                                                 # 끄기 요청(SIGTERM)을 받은 때 — on_term 이 적고 40초 안에 끈다
+
+
 class Telegram:
     """구독: 봇에게 아무 말이나(또는 /start) 보낸 대화방. /stop 이면 빠진다."""
 
@@ -609,11 +622,18 @@ class Telegram:
                 self.subs.add(int(cid))
         self.offset = 0
         self._gates, self._gl = {}, threading.Lock()
+        self._down = {}                                          # 대화방 -> 이때까지는 한 번만 해 본다(방금 여러 번 다 안 됐다)
+
+    WAITS = (2, 5, 10, 20, 30)                                   # 끊김·서버 오류 때 다시 보내기까지(초)
 
     def api(self, method, data=None, files=None, timeout=60):
         """**한도에 걸리면 기다렸다 다시 보낸다**(11/04 회원님: 채널에만 몇 개 빠진다). 텔레그램은 채널·그룹에 1분 20건쯤만 받고
         넘으면 429(retry_after 초)를 준다 — 예전엔 그 실패를 적기만 하고 버렸다. 개인 대화방은 한도가 넉넉해 안 빠졌다.
-        대화방마다 보내기를 줄 세우고(채널은 3초 간격), 429 면 retry_after 만큼 쉬고 다섯 번까지 다시."""
+        대화방마다 보내기를 줄 세우고(채널은 3초 간격), 429 면 retry_after 만큼 쉬고 다섯 번까지 다시.
+        **보내다 끊기거나 텔레그램 쪽 오류(500·502·503)여도 다시 보낸다**(12/24 — 502 한 번에 그 회사 실적이 사라졌다). 다 보낸 뒤 답을
+        못 받은 것(시간 초과 · 답을 기다리다 끊김 · 504)은 이미 올라갔을 수 있어 다시 안 보내고 TimeoutError 로 알린다(또 보내면 두 번 나간다).
+        한 알림이 여러 번 다 안 되면 5분 동안은 그 방에 한 번씩만 해 보고 tg_again 에 넘긴다 — 텔레그램이 죽은 사이 일꾼 8개가 모두 여기 묶이면
+        뒤에 온 공시는 사이트에 뜨는 것까지 10~30분 밀린다."""
         url = f"https://api.telegram.org/bot{TG_TOKEN}/{method}"
         if files:
             body, ctype = multipart(data or {}, files)
@@ -621,6 +641,17 @@ class Telegram:
             body, ctype = urllib.parse.urlencode(data or {}).encode(), "application/x-www-form-urlencoded"
         cid = (data or {}).get("chat_id")
         gate = self._gate(cid) if cid is not None and method.startswith("send") else None
+        t0 = time.time()
+
+        def give_up():                                           # 그만 되풀이하나
+            now = time.time()
+            if not gate or now < self._down.get(cid, 0):
+                return True
+            if attempt == 5 or now - t0 > 90:
+                self._down[cid] = now + 300
+                return True
+            return False
+
         for attempt in range(6):
             if gate:
                 with gate[0]:
@@ -628,9 +659,14 @@ class Telegram:
                     if w > 0:
                         time.sleep(w)
                     gate[1][0] = time.time()
+                if STOPPING[0] and time.time() - STOPPING[0] > 34:   # 곧 꺼진다 — 지금 보내면 갔는지 못 적고 꺼져 새 서버가 또 보낸다
+                    raise RuntimeError("끄는 중 — 새 서버가 보낸다")
             req = urllib.request.Request(url, data=body, headers={"Content-Type": ctype})
+            got = False
             try:
                 with urllib.request.urlopen(req, timeout=timeout) as r:
+                    got = True                                   # 200 이 왔다 — 뒤에 글이 끊겨도 보낸 것이다
+                    self._down.pop(cid, None)
                     return json.loads(r.read())
             except urllib.error.HTTPError as e:
                 raw = e.read() or b"{}"
@@ -642,7 +678,21 @@ class Telegram:
                     log("텔레그램 한도 — 기다렸다 다시", cid, f"{ra or 5}초")
                     time.sleep((ra or 5) + 1)
                     continue
-                raise RuntimeError(f"HTTP {e.code} {raw[:200]!r}")
+                if e.code == 504 and gate:
+                    raise TimeoutError("HTTP 504") from e
+                if e.code < 500 or give_up():
+                    raise RuntimeError(f"HTTP {e.code} {raw[:200]!r}")
+                why = f"HTTP {e.code}"
+            except TimeoutError:
+                raise
+            except (OSError, http.client.HTTPException) as e:
+                if got or not isinstance(e, urllib.error.URLError):   # URLError = 잇기·보내기 중(안 갔다) · 맨 오류 = 답을 기다리던 중(갔을 수 있다)
+                    raise TimeoutError("답이 끊김") from e
+                if give_up():
+                    raise
+                why = repr(e)[:100]
+            log("텔레그램 전송 끊김 — 다시", cid, why)
+            time.sleep(self.WAITS[attempt])
         raise RuntimeError("텔레그램 다시 보내기 다섯 번 실패")
 
     def _gate(self, cid):
@@ -654,7 +704,7 @@ class Telegram:
             return g
 
     def save(self):
-        self.path.write_text(json.dumps(sorted(self.subs)))
+        put_file(self.path, json.dumps(sorted(self.subs)))
 
     def targets(self):
         """보낼 곳: 채널·그룹(음수 id)이 있으면 그쪽에만(12/06 회원님: 개인 대화방과 채널에 2개씩 와서 채널만). 없으면 구독자 전부."""
@@ -689,12 +739,16 @@ class Telegram:
                 log("텔레그램 폴링:", e)
                 time.sleep(5)
 
+    def say(self, cid, text, reply=None):
+        """글 한 건 -> 메시지 번호. 못 보내면 예외."""
+        d = {"chat_id": cid, "text": text, "parse_mode": "HTML", "disable_web_page_preview": "true"}
+        if reply:
+            d.update(reply_to_message_id=reply, allow_sending_without_reply="true")
+        return self.api("sendMessage", d).get("result", {}).get("message_id")
+
     def send_text(self, cid, text, reply=None):
         try:
-            d = {"chat_id": cid, "text": text, "parse_mode": "HTML", "disable_web_page_preview": "true"}
-            if reply:
-                d.update(reply_to_message_id=reply, allow_sending_without_reply="true")
-            return self.api("sendMessage", d).get("result", {}).get("message_id")
+            return self.say(cid, text, reply)
         except Exception as e:                                   # noqa: BLE001
             log("텔레그램 전송 실패", cid, e)
 
@@ -722,7 +776,8 @@ class Telegram:
                 log("텔레그램 답장 실패", cid, e)
 
     def send_album(self, caption, pngs):
-        """-> {대화방: 첫 메시지 번호} — 답장을 달 자리."""
+        """-> {대화방: 첫 메시지 번호} — 답장을 달 자리. **못 간 대화방은 안 들어 있다**(다 못 갔으면 {} — `lost`).
+        번호가 None 인 대화방은 다 보냈는데 답만 못 받은 곳이다 — 간 것으로 친다."""
         ids = {}
         if not TG_TOKEN:
             return ids
@@ -751,10 +806,12 @@ class Telegram:
         for cid in self.targets():
             try:
                 if not pngs:
-                    ids[cid] = self.send_text(cid, caption)
+                    ids[cid] = self.say(cid, caption)
                     continue
                 try:
                     ids[cid], got = one(cid, fids)
+                except TimeoutError:
+                    raise
                 except Exception:                                # noqa: BLE001 — 번호 재사용이 안 먹으면 예전처럼 올린다
                     if not fids:
                         raise
@@ -762,9 +819,23 @@ class Telegram:
                     ids[cid], got = one(cid, None)
                 if not fids:
                     fids = got if len(got) == len(pngs) and all(got) else None
+            except TimeoutError as e:
+                log("텔레그램 답이 늦음 — 간 것으로 친다", cid, repr(e)[:80])
+                ids[cid] = None
             except Exception as e:                               # noqa: BLE001
                 log("텔레그램 앨범 실패", cid, e)
+                if pngs and "HTTP 400" in str(e):                # 그림을 안 받는 것(크기·꼴) — 다시 보내도 같다. 글이라도 보낸다
+                    try:
+                        ids[cid] = self.say(cid, caption)
+                    except TimeoutError:
+                        ids[cid] = None
+                    except Exception as e2:                      # noqa: BLE001
+                        log("텔레그램 전송 실패", cid, e2)
         return ids
+
+    def lost(self, ids):
+        """보낼 곳이 있는데 한 곳에도 못 갔나(send_album 이 준 ids 로 본다)."""
+        return bool(TG_TOKEN) and not ids and bool(self.targets())
 
 
 def tg_fid(msg):
@@ -974,10 +1045,9 @@ def tg_pick(ev, pts):
     boom = guide_boom(ev)
     if boom:
         return True, boom
-    if ev["mkt"] == "jp" and (ev.get("sector") or "") in TG_OUT_JP:
-        return False, "업종 제외"
-    if TG_OUT_IND.search(H.ind.get(ev["key"], "") or ""):
-        return False, "업종 제외"
+    if ev["key"] not in TG_KEEP and ((ev["mkt"] == "jp" and (ev.get("sector") or "") in TG_OUT_JP) or
+                                     TG_OUT_IND.search(H.ind.get(ev["key"], "") or "")):
+        return False, "업종 제외"                                  # 살린 회사(ATI·카펜터)는 여기서도 안 거른다 — 'steel' 에 다시 걸려 빠졌다(12/24)
     # 일본 TDnet 줄은 업종이 비어 오는 일이 많다 — 이름으로 한 번 더(은행·증권·보험·금융·화학·철강).
     if ev["mkt"] == "jp" and not ev.get("sector") and re.search(
             r"銀行|証券|保険|ファイナンス|クレジット|リース|信託|化学|化成|鉄鋼|製鉄|製鋼|ＲＥＩＴ|投資法人", ev.get("orig", "")):
@@ -1193,7 +1263,7 @@ PEND_LOCK = threading.Lock()
 def pend_add(ev):
     with PEND_LOCK:
         PEND[ev["id"]] = {k: v for k, v in ev.items() if not k.startswith("_") and not callable(v)}
-        PEND_PATH.write_text(json.dumps(PEND, ensure_ascii=False, default=str))
+        put_file(PEND_PATH, json.dumps(PEND, ensure_ascii=False, default=str))
 
 
 def gh_live_watch():
@@ -1228,7 +1298,7 @@ def gh_live_watch():
                     for eid, ev in pend:
                         with PEND_LOCK:
                             PEND.pop(eid, None)
-                            PEND_PATH.write_text(json.dumps(PEND, ensure_ascii=False, default=str))
+                            put_file(PEND_PATH, json.dumps(PEND, ensure_ascii=False, default=str))
                     log("GitHub 수집기 숫자로 대기 풀림", key, point["label"], point["rev"])
                     POOL.submit(safe, finish, dict(pend[0][1], _pend=True), point)
                     continue
@@ -1263,13 +1333,13 @@ def pending_loop():
                 if hit:
                     with PEND_LOCK:
                         PEND.pop(eid, None)
-                        PEND_PATH.write_text(json.dumps(PEND, ensure_ascii=False, default=str))
+                        put_file(PEND_PATH, json.dumps(PEND, ensure_ascii=False, default=str))
                     log("숫자 생김 — 이제 보낸다", key, lab, hit[1])
                     POOL.submit(safe, finish, dict(ev, _pend=True), {"label": lab, "rev": hit[1], "opi": hit[2] if len(hit) > 2 else None})
                 elif age > 24 * 10:                              # 열흘(회원님 11/03: "3Q 못 잡았으면 다시 잡아서 꼭 쏴줘") — 10-Q 는 보통 한 달 안
                     with PEND_LOCK:
                         PEND.pop(eid, None)
-                        PEND_PATH.write_text(json.dumps(PEND, ensure_ascii=False, default=str))
+                        put_file(PEND_PATH, json.dumps(PEND, ensure_ascii=False, default=str))
                     log("숫자를 열흘 동안 못 구함 — 안 보냄", key)
         except Exception:                                        # noqa: BLE001
             log("숫자 대기 확인 실패", traceback.format_exc(limit=2))
@@ -1284,6 +1354,36 @@ try:
 except (OSError, ValueError):
     TGDAY = set()
 TGDAY_LOCK = threading.Lock()
+SENDING = set()                                  # 지금 보내는 중 — 볼륨에는 다 보낸 뒤에 적는다(보내다 꺼지면 켤 때 다시 보내게, 12/24)
+
+
+def _tgday_save():
+    """보낸 기록을 볼륨에 — 날짜가 오래된 것부터 버려 5천 건만. TGDAY_LOCK 을 쥐고 부른다."""
+    keep = sorted(TGDAY, key=lambda x: x.rsplit("|", 1)[-1])
+    TGDAY.difference_update(keep[:-5000])
+    put_file(TGDAY_PATH, json.dumps([k for k in keep[-5000:] if k not in SENDING]))
+
+
+TG_AGAIN = (300, 900, 2700, 7200)                # 텔레그램에 한 곳도 못 갔을 때 다시 해 볼 때까지(초)
+
+
+def tg_again(ev, point, text, more):
+    """어느 대화방에도 못 갔다 — '보냄' 기록을 지우고 5분·15분·45분·2시간 뒤 처음부터 다시(12/24: 못 가도 「보냄」으로 적혀 그날 실적이 사라졌다).
+    그사이 서버가 다시 켜지면 tg_resume 이 잇는다."""
+    with TGDAY_LOCK:
+        SENDING.discard(_tgday_key(ev))
+        TGDAY.discard(_tgday_key(ev))
+        _tgday_save()
+    n = ev["tgTry"] = (ev.get("tgTry") or 0) + 1
+    ev["tg"] = ev["tgWhy"] = None
+    S.update(ev)
+    if n > len(TG_AGAIN):
+        log("텔레그램에 끝내 못 보냄", ev["key"], ev.get("name"))
+        return
+    log("텔레그램에 한 곳도 못 감 — 다시", ev["key"], f"{TG_AGAIN[n - 1] // 60}분 뒤")
+    t = threading.Timer(TG_AGAIN[n - 1], POOL.submit, (safe, finish, dict(ev, _pend=True, _text=text, _more=more), point))
+    t.daemon = True
+    t.start()
 
 
 def _tgday_key(ev):
@@ -1304,12 +1404,28 @@ def _tg_already(ev):
                    for e in S.events[-3000:])
 
 
+def _tg_settled(old):
+    """이미 보냈거나 안 보내기로 정한 사건인가. **보내기로 했는데(tg) 보낸 때(t_tg)가 없으면 보내다 꺼진 것** — 끝난 일로 치지 않는다(12/24)."""
+    return bool(old and (old.get("t_tg") or (old.get("tgWhy") and not old.get("tg"))))
+
+
+def tg_resume():
+    """켤 때 한 번 — 다시 보내기를 기다리거나 보내던 중에 서버가 꺼진 알림을 마저 보낸다. 겹침은 finish 의 보낸 기록이 막는다."""
+    cut = (datetime.now(timezone.utc) - timedelta(hours=LATE_MAX_H)).isoformat()      # 숫자를 며칠 기다리다 풀린 것도 있다
+    with S.lock:
+        left = [e for e in S.events[-3000:] if not e.get("t_tg") and e.get("detected", "") > cut
+                and (e.get("tg") or (not e.get("tgWhy") and 0 < (e.get("tgTry") or 0) <= len(TG_AGAIN)))]
+    for e in left:
+        log("못 보낸 채 꺼진 알림 — 마저 보낸다", e["key"], e.get("name"))
+        p = e.get("point")
+        POOL.submit(safe, finish, dict(e, _pend=True), dict(zip(("label", "rev", "opi", "ni", "eps"), p)) if p else None)
+
+
 def finish(ev, point=None):
     """숫자가 있으면 차트를 그리고 · 보관 · 사이트 · 텔레그램."""
     key = ev["key"]
     if not ev.get("replay"):                     # 이미 보낼지 정한 공시 — 다시 그리지도 않는다(켤 때 다시 훑는 몫)
-        old = S.get(ev["id"]) or {}
-        if old.get("tgWhy") or old.get("t_tg"):
+        if _tg_settled(S.get(ev["id"])):
             return
         if _tg_already(ev):                      # 같은 회사 같은 날 실적을 이미 텔레그램으로 보냈다(다른 경로·재시작 뒤)
             log("이미 보낸 실적 — 다시 안 보냄", _tgday_key(ev))
@@ -1342,7 +1458,7 @@ def finish(ev, point=None):
         got = brief.biz_lines({key: f"{ev['name']} ({ev.get('orig', '')}) | {(d or text)[:800]}"}, timeout=40)
         if got.get(key):
             BIZ[key] = got[key]
-            BIZ_PATH.write_text(json.dumps(BIZ, ensure_ascii=False))
+            put_file(BIZ_PATH, json.dumps(BIZ, ensure_ascii=False))
         log("비즈니스 즉석", key, got.get(key) or "못 만듦")
     # 회원님(10/30): "못 채울 거면 바로 쏘지 말고 다 완성해서 쏴 — 그렇다고 못 채웠다고 안 쏘지는 말고."
     # 이번 분기 가이던스나 사업부가 비면 AI 원문 판독(최대 80초)을 기다려 채운 다음 앨범을 보낸다. 못 채우면 그대로 보낸다.
@@ -1429,8 +1545,15 @@ def finish(ev, point=None):
         gh = dict(gh or {}, _q=GQ.get(ev["code"]))               # 분기 가이던스 vs 실제 그림(연간을 안 내는 회사)
     if ev["mkt"] == "jp" and gh and GD.revs(ev["code"]):
         gh = dict(gh, _r=GD.revs(ev["code"]))                    # 결산단신 사이의 업적예상 수정
-    pngs = None
-    if H.html:
+    # 보낼지부터 정한다 — 안 보낼 회사(소형주·제외 업종)도 그림을 다 그리고 볼륨에 쌓았다(12/24: 발표마다 크로미움·주가·SEC 요청이 헛돌았다).
+    try:
+        pick = (True, "시험") if ev.get("replay") else tg_pick(ev, pts)
+    except Exception:                                            # noqa: BLE001
+        log("보낼지 정하기 실패", key, traceback.format_exc(limit=2))
+        pick = None
+    draw = pick is None or pick[0]
+    pngs = [] if not draw else None
+    if draw and H.html:
         try:                                                     # 사이트 화면 그대로 찍는다
             ev_s = {k: v for k, v in ev.items() if not k.startswith("_")}
             try:
@@ -1440,7 +1563,7 @@ def finish(ev, point=None):
             pngs = shot.render(ev_s, gh)
         except Exception:                                        # noqa: BLE001
             log("사이트 그림 실패", key, traceback.format_exc(limit=2))
-    if not pngs:
+    if draw and not pngs:
         log("사이트 그림 없음 — matplotlib 로", key, (shot.LAST_ERR[0] or "시간 초과").replace("\n", " ")[-200:])
         try:
             import charts                                          # 예비 그림 — 처음 쓸 때만 불러온다
@@ -1459,15 +1582,12 @@ def finish(ev, point=None):
         # 이미 본 공시 — 다만 **텔레그램을 보낼지 정하기 전에** 서버가 꺼졌던 것(재배포)이면 다시 한다.
         # 아오이전자(6832, 10/30)가 그렇게 빠졌다: 앞 서버가 받아 적고 그리는 사이 재배포로 꺼졌고,
         # 새 서버는 '본 것'이라 건너뛰었다.
-        old = S.get(ev["id"]) or {}
-        if old.get("tgWhy") or old.get("t_tg"):
+        if _tg_settled(S.get(ev["id"])):
             return
     replay = ev.get("replay")
-    if replay:                                   # 시험 — 사이트·보관은 안 건드리고 텔레그램으로만
-        send, why = True, "시험"
-    else:
+    send, why = pick or tg_pick(ev, pts)
+    if not replay:                               # 시험은 사이트·보관을 안 건드리고 텔레그램으로만
         S.broadcast(ev)
-        send, why = tg_pick(ev, pts)
         # **이미 발표된 분기는 다시 안 보낸다.** 큰 회사를 늘 뉴스로 보다 보니 며칠 지난 분석 기사(「Microsoft … Q1 Earnings」)가 새 발표처럼
         # 잡혀 지난주 실적이 텔레그램으로 또 나갔다(11/03). 그 분기 숫자가 이 사건 전에 이미 사이트에 있었고, 캘린더상 발표일이 이틀 넘게
         # 지났으면(또는 캘린더 줄이 없으면) 지난 발표다. 숫자 대기에서 풀린 것(_pend)은 이 사건이 처음 잡은 것이므로 예외.
@@ -1504,17 +1624,18 @@ def finish(ev, point=None):
                 ev["tg"], ev["tgWhy"] = send, why
             else:
                 TGDAY.add(_tgday_key(ev))
-                TGDAY_PATH.write_text(json.dumps(sorted(TGDAY)[-5000:]), encoding="utf-8")
+                SENDING.add(_tgday_key(ev))
     if send:                                     # ① 그림·핵심 숫자 먼저 — 몇 초 안에
         ids = TG.send_album(("🧪 <i>지난 공시 다시 보내기(시험)</i>\n" if replay else "") + caption(ev), pngs)
+        if not replay and TG.lost(ids):
+            tg_again(ev, point, text, more)
+            return
         ev["t_tg"] = now_iso()
         if not replay:
-            late_note(ev, ids)
             with TGDAY_LOCK:
-                TGDAY.add(_tgday_key(ev))
-                keep = sorted(TGDAY, key=lambda x: x.rsplit("|", 1)[-1])[-5000:]
-                TGDAY.clear(); TGDAY.update(keep)
-                TGDAY_PATH.write_text(json.dumps(keep), encoding="utf-8")
+                SENDING.discard(_tgday_key(ev))
+                _tgday_save()
+            late_note(ev, ids)
     if not replay:
         S.update(ev)
     log(f"실적 {ev['mkt']}:{ev['code']} {ev['name']} · 공개 {ev.get('published')} 감지 {ev['detected']} "
@@ -1640,9 +1761,7 @@ def _ser_put(key, cur, items):
                 r["names"].append(n)
                 hit = n
             r["pts"].setdefault(lab, {})[hit] = v
-        tmp = SER_PATH.with_suffix(".tmp")
-        tmp.write_text(json.dumps(SER, ensure_ascii=False))
-        tmp.replace(SER_PATH)
+        put_file(SER_PATH, json.dumps(SER, ensure_ascii=False))
 
 
 def ser_add(key, label, b, cur):
@@ -1791,9 +1910,7 @@ def seg_ai_try(ev, b, seg, point=None):
         ser_add(ev["key"], p[0], b, rec["cur"])
     with SEGAI_LOCK:
         SEGAI[ev["key"]] = rec
-        tmp = SEGAI_PATH.with_suffix(".tmp")
-        tmp.write_text(json.dumps(SEGAI, ensure_ascii=False))
-        tmp.replace(SEGAI_PATH)
+        put_file(SEGAI_PATH, json.dumps(SEGAI, ensure_ascii=False))
     log("AI 부문 받음", ev["key"], p[0], len(names), "개", "(따로)" if alt else "")
     return None if alt else rec
 
@@ -2082,17 +2199,34 @@ def live_quote(mkt, code):
         return {}
 
 
-_PXC = {}
+_PXC = {}                                        # 종목 -> (받은 때, JSON 글)
+_PX_LOCK = threading.Lock()
+PX_WEB = threading.Lock()                        # 사이트 상세창(/api/px)이 부르는 몫은 한 번에 하나 — 속보와 같은 SEC 줄을 쓴다
 
 
-def price_history(key):
+def px_keep(key, out):
+    """받은 주가를 한 시간만, 많아야 50곳 — 안 지워서 96MB 까지 불어 있었다(12/24 /api/memx 1등)."""
+    now_ = time.time()
+    with _PX_LOCK:
+        _PXC[key] = (now_, json.dumps(out).encode())
+        for k in sorted(_PXC, key=lambda k: _PXC[k][0])[:-50] + [k for k, v in _PXC.items() if now_ - v[0] > 3600]:
+            _PXC.pop(k, None)
+
+
+def px_hit(key):
+    """한 시간 안에 받아 둔 주가 — 없으면 None."""
+    hit = _PXC.get(key)
+    return json.loads(hit[1]) if hit and time.time() - hit[0] < 3600 else None
+
+
+def price_history(key, sec=True):
     """상세창 주가 차트(회원님 11/01) — 10년치 일별 종가 + 실적 발표일과 그 시각(장전·장중·장후).
     주가는 야후 차트 API. 발표일: 미국 SEC 8-K Item 2.02 접수 시각 · 일본 TDnet 결산단신 공시 시각(yanoshin) ·
     그 밖은 우리 캘린더 줄. 반응은 사이트가 셈한다(장후 = 발표일 종가→다음 날 종가, 장전 = 전날→발표일, 장중 = 전날→다음 날).
-    한 시간 동안은 받아 둔 것을 쓴다."""
-    hit = _PXC.get(key)
-    if hit and time.time() - hit[0] < 3600:
-        return hit[1]
+    한 시간 동안은 받아 둔 것을 쓴다. sec=False 면 SEC 에 안 묻고 미국 발표일도 캘린더 줄로만."""
+    hit = px_hit(key)
+    if hit is not None:
+        return hit
     import scrape_pr_us as pr
     mkt, _, code = key.partition(":")
     sym = {"us": code.replace(".", "-"), "jp": code + ".T", "hk": code.lstrip("0").zfill(4) + ".HK"}.get(mkt)
@@ -2126,14 +2260,14 @@ def price_history(key):
             o, c = 9 * 60 + 30, 16 * 60
         ev[d] = "pre" if hm < o else "post" if hm >= c else "intra"
     try:
-        if mkt == "us":
+        if mkt == "us" and sec:
             cik = {v: k for k, v in cik_ticker().items()}.get(code.replace(".", "-"))
             if cik:
-                sub = json.loads(pr.get(pr.SUBS.format(cik=cik), binary=False))
+                sub = json.loads(pr.get(pr.SUBS.format(cik=cik), timeout=20, binary=False))      # 느리면 발표일 없이 주가만
                 recs = [sub["filings"]["recent"]]
                 for f in (sub["filings"].get("files") or [])[:2]:      # 오래된 공시(10년치)
                     try:
-                        recs.append(json.loads(pr.get("https://data.sec.gov/submissions/" + f["name"], binary=False)))
+                        recs.append(json.loads(pr.get("https://data.sec.gov/submissions/" + f["name"], timeout=20, binary=False)))
                     except Exception:                    # noqa: BLE001
                         pass
                 for rc in recs:
@@ -2169,7 +2303,8 @@ def price_history(key):
                 ev[row[0]] = {"장전": "pre", "장후": "post", "장중": "intra"}.get(row[10] or "", "post" if mkt == "us" else "intra")
     out = {"cur": (r.get("meta") or {}).get("currency"), "pts": pts,
            "ev": [[d, w] for d, w in sorted(ev.items()) if pts and d >= pts[0][0]]}
-    _PXC[key] = (time.time(), out)
+    if sec or mkt != "us":                                       # 발표일을 덜 채운 것은 안 받아 둔다 — 다음에 물으면 다시
+        px_keep(key, out)
     return out
 
 
@@ -2256,12 +2391,12 @@ def jphist(n, since="2017-01-01", only_rev=False, gp_only=False):
             JH.setdefault(dk, []).append(code)
             got[0] += 1
             if got[0] % 10 == 0:
-                JH_PATH.write_text(jh_dump())
+                put_file(JH_PATH, jh_dump())
                 log("옛 결산단신", got[0], "/", len(todo), "종목 · 문서", got[1], "· 가장 옛", got[2])
     with ThreadPoolExecutor(10) as ex:                           # 회원님(10/30): "빠릿빠릿하게" — 파일은 JPX, 목록만 yanoshin
         list(ex.map(one, todo))
     with JH_LOCK:
-        JH_PATH.write_text(jh_dump())
+        put_file(JH_PATH, jh_dump())
     log("일본 옛 결산단신 끝", got[0], "종목 · 문서", got[1])
 
 
@@ -2318,10 +2453,10 @@ def irhist(since="2018-01-01"):
                 JH.setdefault("done_ir", []).append(pn)
                 done.add(pn)
                 if n_doc % 10 == 0:
-                    JH_PATH.write_text(jh_dump())
+                    put_file(JH_PATH, jh_dump())
         log("IR 덱 옛 전망", code, name, "덱", len(items))
     with JH_LOCK:
-        JH_PATH.write_text(jh_dump())
+        put_file(JH_PATH, jh_dump())
     log("IR 덱 옛 전망 끝", len(todo), "종목 · 덱", n_doc, "· 분기 전망", n_got)
 
 
@@ -2342,10 +2477,7 @@ def sf_mark(keys, label):
     2시간마다·재시작마다 AI 를 헛불렀다(11/28: 300곳). 한 번 본 곳은 사흘 쉰다. 손으로 거는 segfill only= 는 상관없다."""
     now_ = time.time()
     SF_TRIED.update({f"{k}|{label}": now_ for k in keys})
-    try:
-        SF_PATH.write_text(json.dumps(SF_TRIED))
-    except OSError:
-        pass
+    put_file(SF_PATH, json.dumps(SF_TRIED))
 
 
 def segfill_jp(n):
@@ -2543,7 +2675,7 @@ def biz_loop():
             got = brief.biz_lines(items)
             if got:
                 BIZ.update(got)
-                BIZ_PATH.write_text(json.dumps(BIZ, ensure_ascii=False))
+                put_file(BIZ_PATH, json.dumps(BIZ, ensure_ascii=False))
         if keys:
             log("비즈니스 한 줄", len(BIZ), "곳")
         time.sleep(1800)
@@ -2662,6 +2794,8 @@ def cik_ticker():
             _TICK.update(ts=time.time(), map=m)
         except Exception as e:                                   # noqa: BLE001
             log("SEC 티커 목록 실패", e)
+            if _TICK["map"]:                                     # 옛 표로 가고 10분 뒤 다시 — 부를 때마다 받으려다 감시가 1분씩 멈춘다
+                _TICK["ts"] = time.time() - 12 * 3600 + 600
     return _TICK["map"]
 
 
@@ -2733,11 +2867,11 @@ def us_extra_text(cik, acc):
 # **8-K 첨부(보도자료)는 접수 직후 한동안 SEC 에 없다 — 없으면 다시 받는다(11/24).** 피드에 뜬 지 1분 안에 index.json 을 한 번
 # 받아 보고 없으면 그대로 「숫자 대기」로 넘겼다. 11/23 장 마감 뒤 8-K 13건이 전부 「원문 0」이었고, 뉴스와이어가 안 잡힌 HPE·CENT 는
 # Zacks 확인 기사가 뜰 때까지 76~87분 보류됐다(「77분 늦게 잡음」). 2분 남짓 다시 받아 보고, 그래도 없으면 예전처럼 숫자 대기로 간다.
-# 기다리는 동안 POOL(8줄)을 붙잡지 않게 타이머로 다시 건다. 그 사이 보도자료로 먼저 나갔으면 맨 위 PR_SENT 가 막는다.
+# 기다리는 동안 POOL(8줄)을 붙잡지 않게 타이머로 다시 건다. 그 사이 보도자료로 먼저 나갔으면 맨 위 `_tg_already` 가 막는다.
 EX99_WAITS = (10, 15, 20, 30, 45)
 
 
-def us_process(cik, acc, name, upd, replay=False, _try=0):
+def us_process(cik, acc, name, upd, replay=False, _try=0, _wait=0):
     tick = cik_ticker().get(cik)
     if not tick:
         return
@@ -2748,9 +2882,19 @@ def us_process(cik, acc, name, upd, replay=False, _try=0):
     url = f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/{acc}-index.htm"
     ev = base_event("us", code, name, pub_et, ET, "SEC 실적 공시(8-K·6-K) 보도자료", url)
     ev["replay"] = replay
-    if not replay and PR_SENT.get((ev["key"], pub_et[:10])):
-        log(f"8-K {ev['key']} — 보도자료로 이미 보냄")
-        return
+    if not replay:
+        # 보도자료를 먼저 잡았어도 **실제로 보냈을 때만** 접는다(12/24) — 기사에서 숫자를 못 읽어 보류 중인데도 숫자가 다 있는 8-K 를 버렸다.
+        if _tg_already(ev):
+            log(f"8-K {ev['key']} — 이미 보냄")
+            return
+        pid = PR_SENT.get((ev["key"], pub_et[:10]))
+        pr = S.get(pid) if pid else None
+        if pr and pr.get("tgWhy") and not pr["tgWhy"].startswith("이미 발표된"):
+            log(f"8-K {ev['key']} — 보도자료 때 안 보내기로 함({pr['tgWhy']})")
+            return
+        if pid and not pr and _wait < 4:                         # 보도자료를 아직 처리하는 중 — 결과를 보고 정한다
+            threading.Timer(30, POOL.submit, (safe, us_process, cik, acc, name, upd, replay, _try, _wait + 1)).start()
+            return
     point = None
     raw = None
     try:
@@ -2762,7 +2906,7 @@ def us_process(cik, acc, name, upd, replay=False, _try=0):
     if not raw and not replay and _try < len(EX99_WAITS):
         if _try == 0:
             log(f"8-K 첨부가 아직 없다 — 다시 받아 본다 {ev['key']}")
-        threading.Timer(EX99_WAITS[_try], POOL.submit, (safe, us_process, cik, acc, name, upd, replay, _try + 1)).start()
+        threading.Timer(EX99_WAITS[_try], POOL.submit, (safe, us_process, cik, acc, name, upd, replay, _try + 1, _wait)).start()
         return
     if _try:
         log(f"8-K 첨부 {'받음' if raw else '끝내 못 받음'} {ev['key']} · 다시 받기 {_try}번")
@@ -2813,17 +2957,31 @@ def us_watch():
     ② 8-K·6-K 를 따로 받는다(8-K 가 시간 초과여도 6-K 는 본다), ③ 기다리는 시간을 15초 → 25초로."""
     seen = set()
     primed = {"8-K": False, "6-K": False}
-    first = True
+    first = {"8-K": True, "6-K": True}                            # 켤 때 넓게 훑기가 남았나 — 세 쪽을 다 받으면 끝
+    since = {}                                                    # 첫 쪽을 처음 받은 때 — 뒤쪽만 거듭 실패하면 거기서 10분까지
     while True:
         t0 = time.time()
         hit429 = failed = False
+        if not cik_ticker():                                     # 회사 표가 없으면 공시를 봐도 어느 종목인지 몰라 그냥 버려진다 — 받을 때까지 안 본다(12/24)
+            time.sleep(30)
+            continue
         for form in ("8-K", "6-K"):
+            wide = first[form]
             try:
                 pages = []
-                if first:
+                if wide:
                     # 켤 때는 앞 몇 쪽을 넘겨 본다 — 꺼져 있던 사이 올라온 공시가 최신 40건 밖으로 밀렸을 수 있다.
-                    for st in range(0, 300, 100):
-                        pages.append(http_get(FEED.format(form=form).replace("start=0&count=40", f"start={st}&count=100"), timeout=25))
+                    # 첫 요청이 실패해도 '훑었다'고 쳐서 그 공시들을 영영 놓쳤다(12/24) — 다 받을 때까지 다음 바퀴에 다시 훑는다.
+                    try:
+                        for st in range(0, 300, 100):
+                            pages.append(http_get(FEED.format(form=form).replace("start=0&count=40", f"start={st}&count=100"), timeout=25))
+                        first[form] = False
+                    except Exception as e:                       # noqa: BLE001
+                        if not pages:
+                            raise
+                        first[form] = time.time() - since.setdefault(form, time.time()) < 600
+                        hit429 = hit429 or "429" in str(e)
+                        log(f"미국 피드 {form}: 켤 때 훑기 {len(pages)}쪽까지만 받음 — 다시 훑는다", repr(e)[:80])
                 else:
                     x = http_get(FEED.format(form=form), timeout=25)
                     pages.append(x)
@@ -2857,10 +3015,9 @@ def us_watch():
                         continue
                     if form == "6-K" and not fpi_due(int(m.group(2)), upd.group(1)):
                         continue                                 # 외국 기업 6-K 는 실적 일정이 가까운 회사만(그랩 11/03)
-                    if first and stale(datetime.fromisoformat(upd.group(1).replace("Z", "+00:00"))):
+                    if wide and stale(datetime.fromisoformat(upd.group(1).replace("Z", "+00:00"))):
                         continue                                 # 켤 때만 — 구멍 메우기로 찾은 것은 늦어도 보낸다(회원님 11/04)
                     POOL.submit(safe, us_process, int(m.group(2)), acc, html.unescape(m.group(1)), upd.group(1))
-        first = False
         if hit429:
             # 429 면 SEC 가 IP 를 잠근 것이다 — 두드릴수록 길어진다. 1분 쉰다(그 사이 것은 다음 바퀴의 구멍 메우기가 줍는다).
             time.sleep(60)
@@ -2880,7 +3037,7 @@ PR_FEEDS = ["https://www.prnewswire.com/rss/financial-services-latest-news/earni
 # 한데 모여 오므로 어느 와이어로 냈든 잡힌다(회원님 11/03: "공시 아니어도 뉴스로라도 실시간으로").
 YAHOO_RSS = "https://feeds.finance.yahoo.com/rss/2.0/headline?s={syms}&region=US&lang=en-US"
 PR_EVERY = float(os.environ.get("PR_EVERY", "15"))
-PR_SENT = {}                                     # (열쇠, 현지 날짜) -> 사건 id
+PR_SENT = {}                                     # (열쇠, 현지 날짜) -> 사건 id. 실적이 아니라고 보고 버렸으면 "" (다른 기사는 막고 8-K 는 안 막는다)
 PR_TITLE = re.compile(r"(report|announce|post|deliver|declare)s?\b.*\b(results|earnings)|\bresults\b.*\b(quarter|fiscal|year)|"
                       r"\b(first|second|third|fourth)[- ]quarter\b.*\b(results|earnings)|\bQ[1-4]\b.*\bresults", re.I)
 YAHOO_DONE = re.compile(r"earnings snapshot|^(?=.*\b(reports?|posts?|surpass(es)?|tops?|beats?|lags?|miss(es)?|meets?|matches|delivers?)\b)"
@@ -3037,6 +3194,8 @@ def pr_process(c, title, link, pt):
         log("보도자료 표 읽기 실패", code, traceback.format_exc(limit=2))
     log(f"보도자료로 먼저 잡음 {key} {title[:80]}")
     finish(ev, point)
+    if not S.get(ev["id"]):
+        PR_SENT[(key, pub_et[:10])] = ""
 
 
 # ── 일본 ────────────────────────────────────────────────────────────────
@@ -3102,7 +3261,7 @@ def _jp_ir_text(code, day):
     return ""
 
 
-def jp_seg_now(key, blob, label, seg):
+def jp_seg_now(key, blob, now, seg):
     """결산단신 XBRL 의 부문 누계 + 지난 누계(segments_jp.json raw) -> 이번 분기 단독 부문 값을 **AI 없이** 곧바로.
     이름은 전년 같은 분기 값이 사이트 막대와 원 단위까지 같은 것끼리 짝짓는다(그래서 표기가 달라도 안전하다).
     회원님(10/30): "실적 방금 쏴준 거 또 3분기 거 안 가져왔잖아." — 알림 그림에 이번 분기 사업부가 들어가게."""
@@ -3119,19 +3278,32 @@ def jp_seg_now(key, blob, label, seg):
             pts[(st, en)] = fj.seg_clean(row)
     for st, en, row in fj.read_segments(blob):
         pts[(st, en)] = fj.seg_clean(row)
-    q = fj.seg_quarters([(st, en, r) for (st, en), r in pts.items() if len(r) >= 2])
+    pts = {k: r for k, r in pts.items() if len(r) >= 2}
+    q = fj.seg_quarters([(st, en, r) for (st, en), r in pts.items()])
     if not q:
         return None
-    end = max(q)
+    label, end = now["label"], max(q)
     cur = q[end]
+    # **이번 분기 석 달 치일 때만**(12/24) — 아래 셋이 모두 이번 분기 값인 척 그림에 실렸다. ① 부문 표가 없는 단신이면 max(q) 는 지난 분기다.
+    # ② 앞 누계 하나가 빠졌으면 두 분기 합이다(세키스이하우스 3분기 단독주택 1,077억 엔 → 2,477억 엔). ③ 회사가 부문 이름을 여럿 바꾸면
+    # 앞 누계를 못 빼 누계가 그대로 남는다(닛산 3분기 합이 총매출의 1.95배) — 새 이름이 있고 합이 총매출을 15% 넘게 웃돌면 안 쓴다.
+    ok = False
+    for st in [s for s, e in pts if e == end] if end == now["end"] else []:
+        past = max([e for s, e in pts if s == st and e < end], default="")
+        new, gone = (set(pts[(st, end)]) - set(pts[(st, past)]), set(pts[(st, past)]) - set(pts[(st, end)])) if past else ((), ())
+        ok = ok or ((date.fromisoformat(end) - date.fromisoformat(past or st)).days <= 125
+                    and (not new or len(new) == len(gone) == 1 or sum(cur.values()) <= now["rev"] * 1.15))
+    if not ok:
+        log("XBRL 부문이 이번 분기 석 달 치가 아님", key, label, end)
+        return None
     rows = {p[0]: p for p in seg["pts"]}
     names = seg["names"]
     out = {}
     # 짝짓기 ① 같은 분기 값이 사이트 막대와 원 단위까지 같은 것 — 전년 같은 분기만 보던 시절에는 그 분기가
     # 사이트에서 비면(일본은 2024년부터 3·4분기 이력이 빈다) 통째로 못 맞췄다(9830, 10/30). 겹치는 분기 전부를 본다.
-    lab = lambda e: f"{(int(e[5:7]) + 2) // 3}Q{e[2:4]}"     # noqa: E731
+    # 분기 이름은 사이트와 같은 규칙(q_label_end)으로 — 끝난 달로 매기면 1·4·7·10월에 끝나는 회사가 한 칸 밀려 68곳 중 5곳만 맞았다(12/24)
     for e, row in q.items():
-        site = rows.get(lab(e)) if e != end else None
+        site = rows.get(q_label_end(e)) if e != end else None
         if not site:
             continue
         for n, v in row.items():
@@ -3164,7 +3336,7 @@ def mark_noguide(code, vals, got):
     """원문을 다 찾아봐도 연간 예상이 없는 회사 — 'none'(예상 자체를 안 냄)·'quarter'(다음 분기 예상만). 찾으면 지운다."""
     if got:
         if NOG.pop(code, None):
-            NOG_PATH.write_text(json.dumps(NOG))
+            put_file(NOG_PATH, json.dumps(NOG))
         return
     if not vals:
         return
@@ -3172,7 +3344,7 @@ def mark_noguide(code, vals, got):
     kind = "quarter" if any(re.search(r"Quarter|AccumulatedQ|Q[1-4]", c) for c in fc) else "none"
     if NOG.get(code) != kind:
         NOG[code] = kind
-        NOG_PATH.write_text(json.dumps(NOG))
+        put_file(NOG_PATH, json.dumps(NOG))
 
 
 def noguide_text(code):
@@ -3459,7 +3631,7 @@ def jp_process(row, day, replay=False):
                 with H.lock:
                     sg = H.D.get("seg", {}).get(f"jp:{code}")
                 try:
-                    sp = jp_seg_now(f"jp:{code}", blob, q["label"], sg)
+                    sp = jp_seg_now(f"jp:{code}", blob, q, sg)
                     if sp:
                         ev["segPoint"] = sp           # 그림(사이트 화면)에 이번 분기 사업부가 바로 들어간다
                 except Exception:                     # noqa: BLE001
@@ -3474,7 +3646,30 @@ def jp_process(row, day, replay=False):
 # 결산단신보다 먼저 실적을 알리는 공시 — 다카라토미 10/29 「上期業績予想と実績値との差異」(결산단신은 11/10).
 PRE_RE = re.compile(r"業績予想.{0,12}修正|予想.{0,6}実績.{0,6}差異|実績.{0,8}差異|決算速報|業績速報|業績.{0,4}(概要|概況)に関する")
 PRE_SKIP = re.compile(r"決算短信|訂正|取消|中止|延期|配当予想の修正に関するお知らせ$")
-MON_SENT = set()
+# 이미 다룬 월차 (코드, 달, 기준). 메모리에만 두니 서버를 다시 켤 때마다 그날 월차가 또 나갔다 — 볼륨에 남긴다(12/24).
+MON_PATH = DATA / "mon_sent.json"
+try:
+    MON_SENT = {tuple(x) for x in json.loads(MON_PATH.read_text(encoding="utf-8"))}
+except (OSError, ValueError, TypeError):
+    MON_SENT = set()
+MON_DONE = set(MON_SENT)                         # 볼륨에 적는 몫 — MON_SENT 는 지금 보내는 중인 것까지
+MON_LOCK = threading.Lock()
+
+
+def mon_new(key):
+    """처음 보는 월차(종목, 달)면 True — 같은 달을 TDnet 과 사이트 두 길로 잡아도 한 번만."""
+    with MON_LOCK:
+        if key in MON_SENT:
+            return False
+        MON_SENT.add(key)
+    return True
+
+
+def mon_done(ev):
+    """다 다룬 월차(보냈거나 안 보내기로 함)를 볼륨에. 보내다 꺼지거나 못 간 것은 안 적혀 있으니 켤 때 다시 줍는다."""
+    with MON_LOCK:
+        MON_DONE.add((ev["code"], ev["mon"]["period"]))
+        put_file(MON_PATH, json.dumps(sorted(MON_DONE, key=lambda k: k[1])[-5000:], ensure_ascii=False))
 
 
 def jp_pre_process(row, day, replay=False):
@@ -3532,7 +3727,7 @@ def monrt_put(code, name, day, url, rows, label):
             cur = rec["months"].get(r["period"])
             if not cur or cur.get("day", "") <= day:
                 rec["months"][r["period"]] = e
-        MONRT_PATH.write_text(json.dumps(MONRT, ensure_ascii=False), encoding="utf-8")
+        put_file(MONRT_PATH, json.dumps(MONRT, ensure_ascii=False))
 
 
 def mon_ai_rows(blob, code, name, day, title):
@@ -3589,7 +3784,7 @@ def mon_rows_ok(rows):
     return [r for r in out if (r.get("metric") or "") not in bad]
 
 
-def mon_send(ev, replay=False):
+def mon_send(ev, replay=False, _try=0):
     """월차 한 건을 텔레그램으로 — TDnet 월차·회사 IR 월차 공용. 업종·시총 거름(tg_pick)을 지나고 전년비 +15% 이상일 때만."""
     send, why = tg_pick(ev, [])
     if send and ev["mon"]["yoy"] < MON_TG_MIN and not replay:
@@ -3597,6 +3792,7 @@ def mon_send(ev, replay=False):
     log(f"월차 {ev['code']} {ev['name']} {ev['mon']['period']} {ev['mon']['base']} {pct(ev['mon']['yoy'])} · "
         f"텔레그램 {'보냄' if send or replay else '안 보냄'} ({why}) · {ev['src']}")
     if not (send or replay):
+        mon_done(ev)
         return
     pngs = []
     if H.html:
@@ -3604,7 +3800,16 @@ def mon_send(ev, replay=False):
             pngs = shot.render(dict({k: v for k, v in ev.items() if not k.startswith("_")}, onlySeg="mon")) or []
         except Exception:                                        # noqa: BLE001
             log("월차 그림 실패", ev["code"], traceback.format_exc(limit=2))
-    TG.send_album(("🧪 <i>지난 공시 다시 보내기(시험)</i>\n" if replay else "") + caption(ev), pngs)
+    ids = TG.send_album(("🧪 <i>지난 공시 다시 보내기(시험)</i>\n" if replay else "") + caption(ev), pngs)
+    if replay:
+        return
+    if not TG.lost(ids):
+        mon_done(ev)
+    elif _try < len(TG_AGAIN):                                   # 한 곳도 못 갔다 — 뒤에 다시(실적 알림의 tg_again 과 같은 간격)
+        log("월차가 텔레그램에 못 감 — 다시", ev["code"], f"{TG_AGAIN[_try] // 60}분 뒤")
+        t = threading.Timer(TG_AGAIN[_try], POOL.submit, (safe, mon_send, ev, replay, _try + 1))
+        t.daemon = True
+        t.start()
 
 
 def site_mon_alerts(old, new):
@@ -3624,19 +3829,14 @@ def site_mon_alerts(old, new):
         if last[2] is None or last[0] < cut or (prev and prev[-1][0] >= last[0]):
             continue
         base = v.get("historyBase") or v.get("base") or ""
-        key = (code, last[0], base)
-        if key in MON_SENT:
+        if not mon_new((code, last[0])):
             continue
-        MON_SENT.add(key)
         name = v.get("name") or names.get(code, "")
         ev = base_event("jp", code, name, datetime.now(JST).strftime("%Y-%m-%d %H:%M"), JST,
                         "회사 IR 월차" if "IR" in src else "월차(사이트)", v.get("doc") or "", f"{last[0]} 월차")
         ev["mon"] = {"period": last[0], "base": base, "yoy": last[2] - 100,
                      "rows": [list(r[:4]) for r in v["m"][-24:]], "other": ""}
-        try:
-            mon_send(ev)
-        except Exception:                                        # noqa: BLE001
-            log("사이트 월차 알림 실패", code, traceback.format_exc(limit=1))
+        safe(mon_send, ev)                                       # 끌 때 다 보내기를 기다려 준다(이 월차는 다시 켜면 못 줍는다)
 
 
 def mon_series_pick(code, series):
@@ -3699,10 +3899,8 @@ def jp_mon_process(row, day, replay=False):
     if got.get("_site"):
         base = ((H.D.get("monthlyNum") or {}).get(code) or {}).get("historyBase") or base
     other = next((r for r in now if r is not pick and "全店" in lab(r)), None)
-    key = (code, last, base)
-    if key in MON_SENT and not replay:
+    if not replay and not mon_new((code, last)):
         return
-    MON_SENT.add(key)
     ev = base_event("jp", code, row["name"], f"{day} {row['time']}", JST, "TDnet 월차", url, row["title"])
     ev["replay"] = replay
     series = [[r["period"], r.get("rev"), r["yoy"], 0] for r in rows if lab(r) == lab(pick)]
@@ -3820,7 +4018,8 @@ ALERTS = {"n": 0, "lock": threading.Lock()}             # 지금 처리 중인 �
 
 
 def safe(fn, *a):
-    alert = fn.__name__ in ("us_process", "jp_process", "jp_pre_process", "jp_mon_process", "hk_process")
+    alert = fn.__name__ in ("us_process", "jp_process", "jp_pre_process", "jp_mon_process", "hk_process",
+                            "pr_process", "finish", "mon_send")      # 보도자료·숫자 대기에서 풀린 알림이 빠져 보내는 중에 꺼졌다(12/24)
     if alert:
         with ALERTS["lock"]:
             ALERTS["n"] += 1
@@ -3838,12 +4037,12 @@ def on_term(*_):
     """새 판으로 바꿀 때(SIGTERM) — 처리 중인 알림을 다 보내고, 쌓던 것을 적어 두고 끈다(회원님 10/30: "교란 없게").
     새 서버는 켜지자마자 지난 20분 공시를 다시 보고(보내기 전에 끊긴 것은 다시 보낸다), 하던 큰 일은 이어 간다."""
     log("끄기 요청 — 처리 중 알림", ALERTS["n"], "건을 마치고 끈다")
-    t0 = time.time()
+    t0 = STOPPING[0] = time.time()
     while ALERTS["n"] > 0 and time.time() - t0 < 40:
         time.sleep(0.5)
     try:
         with JH_LOCK:
-            JH_PATH.write_text(jh_dump())
+            put_file(JH_PATH, jh_dump())
     except Exception:                                            # noqa: BLE001
         pass
     try:
@@ -4079,7 +4278,7 @@ def segko_loop():
             got = brief.translate_names(names[i:i + 40])
             if got:
                 SEGKO.update(got)
-                SEGKO_PATH.write_text(json.dumps(SEGKO, ensure_ascii=False))
+                put_file(SEGKO_PATH, json.dumps(SEGKO, ensure_ascii=False))
                 log("부문 이름 번역", len(got), "개")
         time.sleep(600)
 
@@ -4132,10 +4331,7 @@ def late_note(ev, ids):
         return
     LATE[key] = {"ids": ids, "lab": lab, "miss": miss, "t": now_iso(), "name": ev.get("name") or ev["code"],
                  "ev": {k: ev[k] for k in ("mkt", "code", "key", "name", "cur") if k in ev}}
-    try:
-        LATE_PATH.write_text(json.dumps(LATE, ensure_ascii=False))
-    except OSError:
-        pass
+    put_file(LATE_PATH, json.dumps(LATE, ensure_ascii=False))
 
 
 def late_check():
@@ -4166,10 +4362,7 @@ def late_check():
         if not rec["miss"]:
             LATE.pop(key, None)
     if changed:
-        try:
-            LATE_PATH.write_text(json.dumps(LATE, ensure_ascii=False))
-        except OSError:
-            pass
+        put_file(LATE_PATH, json.dumps(LATE, ensure_ascii=False))
 
 
 def fill_loop():
@@ -4496,11 +4689,18 @@ class Handler(BaseHTTPRequestHandler):
                 self.wfile.write(pack.dump_json({"x": JH["seg"]})[5:-1].encode())
         elif path == "/api/px":                                  # 상세창 주가 차트 — 10년 일별 종가 + 실적 발표일(장전·장중·장후)
             key = (urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query).get("key") or [""])[0]
-            try:
-                out = price_history(key)
-            except Exception as e:                               # noqa: BLE001
-                log("주가 차트 실패", key, repr(e)[:100])
-                out = {}
+            out = px_hit(key) or {}
+            # 사이트에 있는 종목만(발표일이 없는 회사도 — 앤트로픽). **SEC 를 부르는 미국 회사는 한 번에 하나** — 한꺼번에 부르면 SEC 줄이 밀려
+            # 8-K 감시가 20초까지 늦었다(12/24). 10초 안에 차례가 안 오면 SEC 에 안 묻고 주가만 준다(발표일은 캘린더 줄로).
+            if not out and (key in H.rows_by_key or key in H.D.get("fin", {})):
+                sec = key.startswith("us:") and PX_WEB.acquire(timeout=10)
+                try:
+                    out = price_history(key, sec)
+                except Exception as e:                           # noqa: BLE001
+                    log("주가 차트 실패", key, repr(e)[:100])
+                finally:
+                    if sec:
+                        PX_WEB.release()
             self.head()
             self.wfile.write(json.dumps(out).encode())
         elif path == "/api/co":                                  # 상세창을 열 때 사이트가 바로 묻는다 — 빌드를 기다리지 않게(회원님 10/30)
@@ -4638,13 +4838,25 @@ def disk_loop():
         time.sleep(6 * 3600)
 
 
+def watch_all():
+    """이력을 받고 감시를 시작한다. 이력 없이 시작하면 모든 회사가 「시총 모름」으로 적혀 이력이 돌아온 뒤에도 안 나간다(12/24) — 받을 때까지
+    미룬다. 늦게 시작해도 켤 때 훑기가 12시간 치를 줍는다."""
+    safe(H.refresh)
+    while not H.rows_by_key:
+        log("사이트 이력이 아직 없다 — 30초 뒤 다시 받고 감시를 시작한다")
+        time.sleep(30)
+        safe(H.refresh)
+    safe(tg_resume)
+    for fn in (us_watch, pr_watch, gh_live_watch, pending_loop, jp_watch, hk_watch, history_loop, replay_loop, segko_loop, fill_loop, biz_loop):
+        threading.Thread(target=fn, daemon=True, name=fn.__name__).start()
+
+
 def main():
     import signal
     signal.signal(signal.SIGTERM, on_term)
     log("시작 — 판", os.environ.get("RAILWAY_GIT_COMMIT_SHA", "")[:7], "· 텔레그램", "켜짐" if TG_TOKEN else "꺼짐(TG_BOT_TOKEN 없음)", "· 구독", len(TG.subs))
-    H.refresh()
     shot.start(lambda: (H.html, H.D))
-    for fn in (TG.poll, us_watch, pr_watch, gh_live_watch, pending_loop, jp_watch, hk_watch, history_loop, llm_selftest, replay_loop, segko_loop, fill_loop, biz_loop, disk_loop):
+    for fn in (TG.poll, llm_selftest, disk_loop, watch_all):     # 감시는 watch_all 이 — /health 는 이력을 기다리지 않고 바로 답한다
         threading.Thread(target=fn, daemon=True, name=fn.__name__).start()
     ThreadingHTTPServer(("0.0.0.0", PORT), Handler).serve_forever()
 

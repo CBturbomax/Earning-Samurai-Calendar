@@ -40,7 +40,9 @@ jobs:
       # 코덱스가 막히면(크레딧·한도·로그인) 클로드 1번 → 2번으로 넘어간다(ai_seg._switch, 회원님 12/17 "토큰 없으면 클로드로")
       TOK1: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       TOK2: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN_2 }}
-      AI_ENGINE: codex
+      AI_ENGINE: claude             # 12/22 회원님 "전부 다 바꿔" — 막히면 2번 → 코덱스(ai_seg._switch)
+      AI_MODEL: opus
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       CODEX_EFFORT: low
     steps:
       - uses: actions/cache/restore@v4      # 코덱스 로그인 — 주인은 codex_refresh.yml

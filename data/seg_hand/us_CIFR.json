@@ -1,0 +1,147 @@
+{
+ "key": "us:CIFR",
+ "cur": "USD",
+ "unit": "million",
+ "note": "공시에서 읽어 옮긴 값(2026-12-24 빈칸 채우기) — 사업부: 손익계산서 매출 줄. 2026년 2분기까지는 비트코인 채굴 매출만 있음",
+ "seg": {
+  "names": [
+   "비트코인 채굴",
+   "HPC 임대"
+  ],
+  "periods": [
+   {
+    "end": "2022-12-31",
+    "months": 3,
+    "v": {
+     "비트코인 채굴": 3.037
+    },
+    "src": "손익계산서 Revenue - bitcoin mining (10-Q·10-K)"
+   },
+   {
+    "end": "2023-03-31",
+    "months": 3,
+    "v": {
+     "비트코인 채굴": 21.895
+    },
+    "src": "손익계산서 Revenue - bitcoin mining (10-Q·10-K)"
+   },
+   {
+    "end": "2023-06-30",
+    "months": 3,
+    "v": {
+     "비트코인 채굴": 31.224
+    },
+    "src": "손익계산서 Revenue - bitcoin mining (10-Q·10-K)"
+   },
+   {
+    "end": "2023-09-30",
+    "months": 3,
+    "v": {
+     "비트코인 채굴": 30.304
+    },
+    "src": "손익계산서 Revenue - bitcoin mining (10-Q·10-K)"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 3,
+    "v": {
+     "비트코인 채굴": 43.419
+    },
+    "src": "손익계산서 Revenue - bitcoin mining (10-Q·10-K)"
+   },
+   {
+    "end": "2024-03-31",
+    "months": 3,
+    "v": {
+     "비트코인 채굴": 48.137
+    },
+    "src": "손익계산서 Revenue - bitcoin mining (10-Q·10-K)"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 3,
+    "v": {
+     "비트코인 채굴": 36.808
+    },
+    "src": "손익계산서 Revenue - bitcoin mining (10-Q·10-K)"
+   },
+   {
+    "end": "2024-09-30",
+    "months": 3,
+    "v": {
+     "비트코인 채굴": 24.102
+    },
+    "src": "손익계산서 Revenue - bitcoin mining (10-Q·10-K)"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 3,
+    "v": {
+     "비트코인 채굴": 42.223
+    },
+    "src": "손익계산서 Revenue - bitcoin mining (10-Q·10-K)"
+   },
+   {
+    "end": "2025-03-31",
+    "months": 3,
+    "v": {
+     "비트코인 채굴": 48.959
+    },
+    "src": "손익계산서 Revenue - bitcoin mining (10-Q·10-K)"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 3,
+    "v": {
+     "비트코인 채굴": 43.565
+    },
+    "src": "손익계산서 Revenue - bitcoin mining (10-Q·10-K)"
+   },
+   {
+    "end": "2025-09-30",
+    "months": 3,
+    "v": {
+     "비트코인 채굴": 71.707
+    },
+    "src": "손익계산서 Revenue - bitcoin mining (10-Q·10-K)"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 3,
+    "v": {
+     "비트코인 채굴": 59.711
+    },
+    "src": "손익계산서 Revenue - bitcoin mining (10-Q·10-K)"
+   },
+   {
+    "end": "2026-03-31",
+    "months": 3,
+    "v": {
+     "비트코인 채굴": 34.838
+    },
+    "src": "손익계산서 Revenue - bitcoin mining (10-Q·10-K)"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 3,
+    "v": {
+     "비트코인 채굴": 24.837
+    },
+    "src": "손익계산서 Revenue - bitcoin mining (10-Q·10-K)"
+   },
+   {
+    "end": "2026-09-30",
+    "months": 3,
+    "v": {
+     "비트코인 채굴": 20.849,
+     "HPC 임대": 5.852
+    },
+    "src": "10-Q 2026-11-02 손익계산서"
+   }
+  ],
+  "marks": []
+ },
+ "basis": {
+  "seg": "손익계산서 매출 줄. 2026년 2분기까지는 비트코인 채굴 매출만 있음"
+ }
+}

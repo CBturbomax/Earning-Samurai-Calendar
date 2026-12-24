@@ -24,14 +24,16 @@ concurrency:
 jobs:
   ai:
     runs-on: ubuntu-latest
-    if: github.ref_name == 'main'   # 11/02 다시 켬 — Codex(ChatGPT 구독)로만 돈다. Claude 계정은 안 쓴다(추가 결제 걱정)
+    if: github.ref_name == 'main'   # 12/22 Claude 로 돈다(회원님) — 추가 결제 전에 계정을 넘기는 것은 ai_seg._guard
     timeout-minutes: 36
     env:
       CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
       EDINETDB_KEY: ${{ secrets.EDINETDB_KEY }}
       TOK1: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       TOK2: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN_2 }}
-      AI_ENGINE: codex
+      AI_ENGINE: claude             # 12/22 회원님 "전부 다 바꿔" — 막히면 2번 → 코덱스(ai_seg._switch)
+      AI_MODEL: opus
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       CODEX_EFFORT: low
       SEC_UA: 'Earning Samurai Calendar (cbpark@wisdomasset.co.kr)'
     steps:
@@ -53,9 +55,12 @@ jobs:
         run: |
           mkdir -p ~/.codex && bash "$GITHUB_WORKSPACE/.github/scripts/codex_auth.sh" > ~/.codex/auth.json && chmod 600 ~/.codex/auth.json
           npm install -g @openai/codex >/dev/null 2>&1 && codex --version
+      - name: Claude CLI
+        if: env.TOK1 != ''
+        run: npm install -g @anthropic-ai/claude-code >/dev/null 2>&1 && claude --version
       - name: 🤖 AI 사업부 판독
         id: ai
-        if: env.CODEX_AUTH_JSON != ''
+        if: env.TOK1 != ''
         continue-on-error: true
         timeout-minutes: 12
         env:
@@ -65,7 +70,7 @@ jobs:
           W=$PWD; (cd /tmp && python "$W/ai_seg.py") | tee ai.log     # 저장소 밖에서 — AGENTS.md·CLAUDE.md 가 프롬프트에 붙지 않게
           { echo '### AI 사업부 판독'; echo '```'; tail -40 ai.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: 저장소에 반영
-        if: env.CODEX_AUTH_JSON != ''
+        if: env.TOK1 != ''
         run: |
           set -u
           git config user.name  "github-actions[bot]"

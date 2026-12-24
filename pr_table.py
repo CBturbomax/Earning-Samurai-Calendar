@@ -92,7 +92,7 @@ def to_num(s):
         return None
     neg = t.startswith("(") or t.endswith(")") or t.startswith("-")
     t = t.strip("()-")
-    if not re.fullmatch(r"[\d,]+(?:\.\d+)?", t):
+    if not re.fullmatch(r"(?=.*\d)[\d,]+(?:\.\d+)?", t):       # 숫자가 하나는 있어야 한다 — 쉼표만 든 칸에 float('') 로 죽었다(12/24)
         return None
     v = float(t.replace(",", ""))
     return -v if neg else v

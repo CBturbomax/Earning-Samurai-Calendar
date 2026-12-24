@@ -24,6 +24,7 @@ from markets import excluded
 import os
 import re
 import sys
+import threading
 import time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -32,7 +33,8 @@ from zoneinfo import ZoneInfo
 import pr_table
 import scrape_seg_sec as ss
 from scrape_seg_edgar import get as sec_get
-from scrape_fin import get as nas_get, NAS_EPS, NAS_UA
+from scrape_fin import get as nas_get, NAS_EPS
+from markets import NASDAQ_UA
 
 HERE = Path(__file__).parent
 OUT = HERE / "data" / "live_us.json"
@@ -251,6 +253,7 @@ def _ex99_by_index(cik, acc):
 
 _FIN = None
 _INTL = None
+_INTL_LOCK = threading.Lock()
 
 
 def sec_prior(sym, period):
@@ -291,15 +294,17 @@ def sec_prior(sym, period):
         # 보도자료를 아예 안 읽었다. LHX·RKLB·DVN 도 같은 꼴). 전년 매출이 0.6% 안에 맞아야 싣는 건 같다.
         # stockanalysis 영업이익은 기준이 달라(오라클: 무형자산 상각을 더함) 안 맞으면 pr_table 이 영업이익을 뺀다.
         global _INTL
-        if _INTL is None:
-            try:
-                _INTL = json.loads((HERE / "data" / "financials_intl.json").read_text(encoding="utf-8"))["stocks"]
-            except (ValueError, OSError, KeyError):
-                _INTL = {}
-        alt = _INTL.get("us:" + sym) or {}
-        if alt.get("freq") != "Q" or (alt.get("cur") or "USD") != "USD":
-            return None
-        pts = alt.get("points") or []
+        with _INTL_LOCK:                         # 알림이 몰려도 푸는 것은 한 번 — 여덟 줄이 저마다 풀면 메모리가 잠깐 1GB 로 뛴다(12/24)
+            if _INTL is None:
+                try:
+                    from scrape_fin_intl import stocks_of
+                    # 쓸 수 있는 것(미국 · 분기 · 달러)만 회사별 글자로 든다 — 통째로 풀어 들면 실시간 서버 메모리 80MB(12/24 /api/memx)
+                    _INTL = {k[3:]: json.dumps(r["points"]) for k, r in stocks_of(HERE / "data" / "financials_intl.json").items()
+                             if k[:3] == "us:" and r.get("points") and r.get("freq") == "Q" and (r.get("cur") or "USD") == "USD"}
+                except (ValueError, OSError, KeyError):
+                    _INTL = {}
+            intl = _INTL
+        pts = json.loads(intl.get(sym) or "[]")
         pr, cur = near(year - 1), near(year)
         if not pr or not pr.get("rev"):
             return None
@@ -312,7 +317,7 @@ def sec_prior(sym, period):
 def eps_actual(sym, want_period):
     """나스닥 EPS 중 이번 분기 실제치. want_period 는 'Sep 2026' 꼴."""
     try:
-        d = nas_get(NAS_EPS.format(sym=sym), NAS_UA, timeout=15)
+        d = nas_get(NAS_EPS.format(sym=sym), NASDAQ_UA, timeout=15)
     except Exception:
         return None
     for e in (d.get("data") or {}).get("earningsPerShare") or []:

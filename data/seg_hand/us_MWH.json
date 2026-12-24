@@ -2,6 +2,7 @@
  "key": "us:MWH",
  "cur": "USD",
  "unit": "million",
+ "note": "SOLV Energy 작업 유형별 매출(New Construction·Existing Infrastructure(O&M)·Other) — 단일 보고부문이라 매출 분해 표를 씀. / 공시에서 읽어 옮긴 값(2026-12-24 빈칸 채우기)",
  "seg": {
   "names": [
    "신규 건설",
@@ -91,5 +92,62 @@
    }
   ]
  },
- "note": "SOLV Energy 작업 유형별 매출(New Construction·Existing Infrastructure(O&M)·Other) — 단일 보고부문이라 매출 분해 표를 씀."
+ "ord": {
+  "names": [
+   "수주잔고"
+  ],
+  "kind": {
+   "수주잔고": "stock"
+  },
+  "periods": [
+   {
+    "end": "2025-12-31",
+    "months": 3,
+    "v": {
+     "수주잔고": 8000.0
+    },
+    "src": "2026-03-19 보도자료"
+   },
+   {
+    "end": "2026-03-31",
+    "months": 3,
+    "v": {
+     "수주잔고": 8200.0
+    },
+    "src": "2026-05-12 보도자료"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 3,
+    "v": {
+     "수주잔고": 8900.0
+    },
+    "src": "2026-08-13 보도자료"
+   },
+   {
+    "end": "2026-09-30",
+    "months": 3,
+    "v": {
+     "수주잔고": 9200.0
+    },
+    "src": "2026-11-12 보도자료"
+   }
+  ],
+  "marks": [],
+  "basis": {
+   "수주잔고": "보도자료 어림수"
+  },
+  "find": {
+   "수주잔고": [
+    {
+     "re": "Total backlog as of \\w+ \\d+, \\d{4} (?:of|at) (?:approximately )?\\$([\\d.,]+) (billion|million)",
+     "mul": 1
+    },
+    {
+     "re": "Year-end \\d{4} backlog of \\$([\\d.,]+) (billion|million)",
+     "mul": 1
+    }
+   ]
+  }
+ }
 }
