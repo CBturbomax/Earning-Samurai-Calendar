@@ -16202,12 +16202,23 @@ function rtApply(ev) {
   return true;
 }
 const RTC = [];
+// 서버가 준 사업부 합이 그 분기 매출보다 터무니없이 크면 누계가 석 달 칸에 앉은 것이다(시마무라 12/24 — 아홉 달 누계라 매출의 2.9배) — 안 얹는다.
+// 부문끼리 주고받은 매출까지 싣는 회사가 있어, 그 회사 평소 비율(합 ÷ 매출, 최근 여섯 분기의 가운데 값)의 1.5배를 넘을 때만.
+function rtSegOver(key, sp, pt) {
+  if (!pt || pt[0] !== sp.label || !(pt[1] > 0)) return false;
+  const sum = a => a.reduce((t, v) => t + (v > 0 ? v : 0), 0), fin = ((D.fin[key] || {}).points) || [];
+  const past = ((D.seg[key] || {}).pts || []).filter(p => p[0] !== sp.label).slice(-6).map(p => {
+    const q = fin.find(x => x[0] === p[0]);
+    return q && q[1] > 0 ? sum(p.slice(1)) / q[1] : 0;
+  }).filter(x => x > 0).sort((x, y) => x - y);
+  return sum(sp.vals || []) > pt[1] * 1.5 * Math.max(1, past.length ? past[past.length >> 1] : 1);
+}
 function rtCo(ev) {                                       // 실적 차트·사업부·회사 예상에 얹기
   const m = ev.mkt, key = m + ':' + ev.code;
   if (ev.finAll && !(D.fin[key] && (D.fin[key].points || []).length >= 2)) D.fin[key] = ev.finAll;
   // 보도자료 부문 표(AI 판독) — 사업부별 막대에 이번 분기를 곧바로 얹는다.
   const sp = ev.segPoint;
-  if (sp && sp.label) {
+  if (sp && sp.label && !rtSegOver(key, sp, ev.point)) {
     const sg = D.seg[key], v = {};
     (sp.names || []).forEach((n, i) => { v[n] = sp.vals[i]; });
     if (sg && !sg.pts.some(p => p[0] === sp.label)) sg.pts.push([sp.label].concat(sg.names.map(n => v[n] == null ? null : v[n])));

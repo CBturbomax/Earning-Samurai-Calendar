@@ -870,3 +870,58 @@ JP_NOCAP_KEEP = set()       # 12/2 비움 — 오카야코키 7485 는 실적 �
 # 매출은 1,000억 엔을 넘지만 회원님이 빼라고 한 회사(12/1: "도매상 두 개도 빼줘" — 매출만 크고 이익이 얇다).
 # 호쿠야쿠·다케야마 3055(의약품 도매 · 영업이익률 0.5%) · 마루이치산쇼 8228(식품 도매 · 0.8%).
 JP_NOCAP_DROP = {"jp:3055", "jp:8228"}
+
+
+def unsplit(r):
+    """야후 차트 결과(chart.result[0])의 시세를 그 자리에서 바로잡는다 — **주식분할을 알면서(events.splits) 그 앞 시세를 안 나눠 준 회사만**(12/24).
+    시마무라(8227)는 2026-02-19 에 3대1 로 쪼갰는데 야후가 02-17 까지를 그대로 두어, 주가가 하루에 1/3 이 되고 알림 그림에 「2년 -62.9%」로
+    나갔다(엠브라에르 EMBJ 4대1 도 같다 — 스크리너 1년 수익률 -68.7%). 분할 기록이 있고 **그 며칠 안에 정말 그 비율만큼 끊긴 자리가 있을 때만**
+    고친다 — 야후가 이미 나눠 준 회사는 끊긴 자리가 없고, 진짜 폭락(브레톤 01333)은 분할 기록이 없다. 봉 하나만 앞뒤 둘 다와 30배 넘게
+    어긋나면 잘못 온 값이라 뺀다(퓨처 4722: 2,434 → 243억 → 2,435엔). 돌려주는 것 = 고친 분할 [(날짜, 비율)]. 부를 때 주소에 events=div%2Csplits."""
+    import math
+    from datetime import datetime, timezone
+    q = ((r.get("indicators") or {}).get("quote") or [{}])[0]
+    ts, cl = r.get("timestamp") or [], q.get("close") or []
+    if len(ts) != len(cl):
+        return []
+    at = [i for i, c in enumerate(cl) if c and c > 0]
+    odd = [i for a, i, b in zip(at, at[1:], at[2:]) if all(not 1 / 30 < cl[i] / cl[j] < 30 for j in (a, b))]
+    if len(at) > 1 and not 1e-3 < cl[at[-1]] / cl[at[-2]] < 1e3 and at[-2] not in odd:
+        odd.append(at[-1])
+    for i in odd:
+        cl[i] = None
+    done = []
+    for s in sorted(((r.get("events") or {}).get("splits") or {}).values(), key=lambda s: -(s.get("date") or 0)):
+        try:
+            day, n = s["date"], float(s["numerator"]) / float(s["denominator"])
+        except (KeyError, TypeError, ValueError, ZeroDivisionError):
+            continue
+        if not n > 0 or 1 / 1.4 < n < 1.4:                       # 작은 주식배당은 하루 등락과 구별이 안 된다
+            continue
+        want, best = math.log(n), None
+        at = [i for i, c in enumerate(cl) if c and c > 0]
+        for a, b in zip(at, at[1:]):
+            step = (ts[b] - ts[a]) / 86400
+            if ts[a] > day + 3 * 86400 or ts[b] < day - (step + 10) * 86400:
+                continue
+            off = abs(math.log(cl[b] / cl[a]) + want)            # 끊긴 폭이 분할 비율에서 얼마나 벗어났나
+            if off < min(abs(want) / 2, 0.2 if step < 6 else 0.35 if step < 15 else 9) and (best is None or off < best[0]):
+                best = (off, b)
+        if not best:
+            continue
+        i = best[1]
+        for k in ("open", "high", "low", "close"):
+            v = q.get(k) or []
+            for j in range(min(i, len(v))):
+                if v[j]:
+                    v[j] /= n
+            if k != "close" and i < len(v) and v[i] and v[i] > 0:   # 끊긴 봉 안에 나누기 전 값이 섞여 온다(주봉의 그 주 고가)
+                x = math.log(v[i] / cl[i])
+                if abs(x - want) < abs(x):
+                    v[i] /= n
+        v = q.get("volume") or []
+        for j in range(min(i, len(v))):
+            if v[j]:
+                v[j] = int(v[j] * n)
+        done.append((datetime.fromtimestamp(day, timezone.utc).date().isoformat(), round(n, 4)))
+    return done

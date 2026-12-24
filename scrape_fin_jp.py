@@ -522,6 +522,11 @@ def read_segments(blob):
             for (st, en), segs in sorted(out.items()) if len(segs) >= 2]
 
 
+# 부문 이름 끝 번호 — 반기보고서 양식에서만 「Japan001」「Overseas002」로 붙는다(시마무라 8227 · 지치부철도 · 와카모토). 같은 부문인데 이름이
+# 달라 앞 누계를 못 빼 **아홉 달 누계가 석 달 칸에 앉았다**(12/24 알림 그림에 일본 5,375억 엔 — 실제 1,856억 엔).
+SEG_NUM = re.compile(r"(?<=[A-Za-z])0\d\d$")
+
+
 def seg_clean(row):
     """원자료 한 줄(XBRL 이름) -> 화면에 쓸 {부문: 값}. 합계·조정 줄을 뺀다.
 
@@ -535,7 +540,9 @@ def seg_clean(row):
             continue
         n = seg_name(m)
         out[n] = out.get(n, 0) + v          # 다듬은 이름이 겹치면 '기타'끼리다
-    return out
+    # 끝 번호는 떼도 겹치지 않을 때만 뗀다(「Element001」「Element002」, 「JAPAN001」「JAPAN002」 는 서로 다른 부문이다)
+    base = [SEG_NUM.sub("", n) for n in out]
+    return {b if base.count(b) == 1 else n: v for b, (n, v) in zip(base, out.items())}
 
 
 def seg_quarters(points):
