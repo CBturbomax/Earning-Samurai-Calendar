@@ -32,7 +32,8 @@ from zoneinfo import ZoneInfo
 import pr_table
 import scrape_seg_sec as ss
 from scrape_seg_edgar import get as sec_get
-from scrape_fin import get as nas_get, NAS_EPS, NAS_UA
+from scrape_fin import get as nas_get, NAS_EPS
+from markets import NASDAQ_UA
 
 HERE = Path(__file__).parent
 OUT = HERE / "data" / "live_us.json"
@@ -313,7 +314,7 @@ def sec_prior(sym, period):
 def eps_actual(sym, want_period):
     """나스닥 EPS 중 이번 분기 실제치. want_period 는 'Sep 2026' 꼴."""
     try:
-        d = nas_get(NAS_EPS.format(sym=sym), NAS_UA, timeout=15)
+        d = nas_get(NAS_EPS.format(sym=sym), NASDAQ_UA, timeout=15)
     except Exception:
         return None
     for e in (d.get("data") or {}).get("earningsPerShare") or []:
