@@ -27,6 +27,8 @@ import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+from markets import NASDAQ_UA
+
 BASE = "https://api.nasdaq.com/api/calendar/earnings"
 SYMDIR = "https://www.nasdaqtrader.com/dynamic/SymDir/"
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -61,12 +63,8 @@ class Throttled(Exception):
 
 
 def get(url: str, retries: int = 3) -> bytes:
-    req = urllib.request.Request(url, headers={
-        "User-Agent": UA,
-        "Accept": "application/json, text/plain, */*",
-        "Accept-Language": "en-US,en;q=0.9",
-        "Referer": "https://www.nasdaq.com/market-activity/earnings",
-    })
+    req = urllib.request.Request(url, headers={"User-Agent": NASDAQ_UA, "Accept": "application/json"}
+                                 if url.startswith(BASE) else {"User-Agent": UA, "Accept": "*/*"})
     for attempt in range(retries):
         try:
             with urllib.request.urlopen(req, timeout=40) as r:

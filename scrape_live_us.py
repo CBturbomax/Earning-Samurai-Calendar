@@ -293,7 +293,8 @@ def sec_prior(sym, period):
         global _INTL
         if _INTL is None:
             try:
-                _INTL = json.loads((HERE / "data" / "financials_intl.json").read_text(encoding="utf-8"))["stocks"]
+                from scrape_fin_intl import stocks_of
+                _INTL = stocks_of(HERE / "data" / "financials_intl.json")
             except (ValueError, OSError, KeyError):
                 _INTL = {}
         alt = _INTL.get("us:" + sym) or {}

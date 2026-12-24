@@ -1002,13 +1002,14 @@ def q_label(mid):
 
 def base_series():
     """이미 가진 일본 분기 시계열. 누적값을 분기로 되돌릴 때 밑절미가 된다."""
+    from scrape_fin_intl import stocks_of
     out = {}
     for name in ("financials_intl.json", "financials_jp.json"):
         p = HERE / "data" / name
         if not p.exists():
             continue
         try:
-            got = json.loads(p.read_text(encoding="utf-8")).get("stocks", {})
+            got = stocks_of(p)
         except (ValueError, OSError):
             continue
         for k, rec in got.items():

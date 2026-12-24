@@ -919,6 +919,7 @@ def load_fin():
     받는다(financials_jp.json). 열쇠는 `시장:코드` 로 맞춘다 — 일본 8035 와
     홍콩 08035 는 다른 회사이므로 코드만으로는 가를 수 없다.
     """
+    from scrape_fin_intl import stocks_of
     out = {}
     # financials_fpi.json 은 미국 상장 **외국 기업**(아메르스포츠·HSBC…)의
     # 6-K·20-F 에서 뽑은 수치다. 그들은 10-Q 를 안 내 SEC 쪽이 비고
@@ -935,7 +936,7 @@ def load_fin():
         if not p.exists():
             continue
         try:
-            got = json.loads(p.read_text(encoding="utf-8")).get("stocks", {})
+            got = stocks_of(p)                    # 해외 실적은 그날 바뀐 회사(financials_intl_new.json)까지 얹어 준다
         except (ValueError, OSError) as e:
             print(f"  ! {name} 읽기 실패: {e}")
             continue
@@ -5213,7 +5214,11 @@ def fin_rev_by_seg():
     바꾸는 조건: stockanalysis 와 3% 넘게 다르고, 같은 분기 부문 줄(SEG·GEO·옛 이력) 하나가 '평소 비율 × stockanalysis' 의 2% 안이며
     '평소 비율 × SEC' 와는 5% 넘게 어긋날 때. 두 소스 + 사업부 합이 한쪽을 가리키는 셈이라 지어낸 값이 아니다.
     정의가 늘 다른 회사(셰브런 — 소비세 포함)는 평소 비율이 SEC 기준으로 잡혀 이 조건에 안 걸린다."""
-    intl = _read_stocks("financials_intl.json").get("stocks") or {}
+    from scrape_fin_intl import stocks_of
+    try:
+        intl = stocks_of(HERE / "data" / "financials_intl.json")
+    except (ValueError, OSError):
+        intl = {}
     hist = {}
     for name in sorted(p.name for p in (HERE / "data").glob("segments_hist_us_s*.json")):
         for k0, v in (_read_stocks(name).get("stocks") or {}).items():

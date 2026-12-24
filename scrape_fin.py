@@ -29,6 +29,8 @@ import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+from markets import NASDAQ_UA
+
 HERE = Path(__file__).parent
 OUT = HERE / "data" / "financials.json"
 # 한꺼번에 다시 받을 때(backfill_us.yml) 갈래마다 따로 쓴다 — 읽기는 늘 OUT 에서.
@@ -38,8 +40,6 @@ OUT_W = Path(os.environ["FIN_OUT"]) if os.environ.get("FIN_OUT") else OUT
 
 # SEC 는 연락처가 담긴 User-Agent 를 요구한다(그쪽 이용약관).
 SEC_UA = os.environ.get("SEC_UA", "Earning Samurai Calendar (cbpark@wisdomasset.co.kr)")
-NAS_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-          "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
 
 TICKERS = "https://www.sec.gov/files/company_tickers.json"
 CONCEPT = "https://data.sec.gov/api/xbrl/companyconcept/CIK{cik:010d}/{ns}/{tag}.json"
@@ -876,7 +876,7 @@ def _gp_ok(gp, rev):
 def reported(sym):
     """발표 완료 여부와 최근 EPS. UpcomingQuarter 는 아직 안 나온 분기다."""
     try:
-        d = get(NAS_EPS.format(sym=sym), NAS_UA)
+        d = get(NAS_EPS.format(sym=sym), NASDAQ_UA)
     except Exception:
         return None
     eps = (d.get("data") or {}).get("earningsPerShare") or []

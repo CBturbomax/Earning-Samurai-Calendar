@@ -105,6 +105,10 @@ results'·trading update 꼴을 찾는다(보도자료 꼬리의 "actual results
 - **EPS 이력이 지워졌다**(3,580곳 → 222곳). 못 받은 것을 '없음'으로 덮은 탓이다. 이제 있던 것을 두고, 지워진 3,511곳은 12/16~20 저장본에서
   `data/eps_keep_us.json` 으로 옮겨 `scrape_fin.py` 가 빈 곳에만 넣는다.
 
+**까닭은 우리가 대는 이름이었다**(같은 날 GitHub 러너에서 확인). 브라우저인 척하는 User-Agent 로는 20초 넘게 붙들다 끊기고, 제 이름
+(`markets.NASDAQ_UA` = `earnings-calendar/1.0`)을 대면 일정 40일치·EPS·스크리너 7,049종목·회사 소개·연간 추정이 모두 0.1~0.4초에 온다.
+나스닥을 부르는 여섯 곳(scrape_us·fin·us_fpi·caps·desc·fcst)이 이 이름을 쓴다. 다시 막히면 헤더부터 의심할 것.
+
 **규칙: 못 받은 것은 '없어진 것'이 아니다. 받은 뒤에 '봤다'고 적는다**(`scrape_fin_jp.py`·`scrape_seg_fpi.py`·`scrape_seg_pr.py` 도 받기 전에 적어서
 한 번 막힌 공시를 다시 안 받았다). 검사는 `test_source_down.py`.
 

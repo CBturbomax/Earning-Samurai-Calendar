@@ -159,6 +159,7 @@ def announced_recently(days=12):
 
 def newest_points():
     """티커 -> 우리가 가진 가장 새 분기의 종료일. 소스를 가리지 않는다."""
+    from scrape_fin_intl import stocks_of
     out = {}
     for name in ("financials.json", "financials_intl.json",
                  "financials_fpi.json"):
@@ -166,7 +167,7 @@ def newest_points():
         if not p.exists():
             continue
         try:
-            st = json.loads(p.read_text(encoding="utf-8")).get("stocks", {})
+            st = stocks_of(p)
         except (ValueError, OSError):
             continue
         for k, v in (st or {}).items():

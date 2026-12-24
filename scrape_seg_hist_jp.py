@@ -30,7 +30,8 @@ SECS = int(os.environ.get("HIST_SECS", "1300"))
 
 def stocks(name):
     try:
-        return json.loads((HERE / "data" / name).read_text(encoding="utf-8")).get("stocks", {})
+        from scrape_fin_intl import stocks_of
+        return stocks_of(HERE / "data" / name)
     except (OSError, ValueError):
         return {}
 

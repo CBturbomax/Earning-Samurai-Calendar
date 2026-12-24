@@ -17,7 +17,7 @@
 | `fresh.yml` | **3분 루프** | `data/earnings_jp_past.json` · `data/monthly_jp.json` · `data/financials_jp.json` · `data/segments_jp.json` · `data/briefs_jp.json` · `data/briefs_us.json` · `data/adpq_us.json` · `data/live_us.json` · `data/earnings_us_fpi.json`(scrape_live_us 끝에서 남은 시간만큼) |
 | `gp_us.yml` · `gp_jp.yml` | 하루 1번 · 4번 | `data/gp_us.json` · `data/gp_jp.json`(GPM) |
 | `collect.yml` | **5분**(크론 하한) | `data/earnings.json` · `data/earnings_jp_sched.json` · `data/earnings_us.json` · `data/earnings_hk.json` · `data/caps.json` · `data/fx_q.json`(하루 한 번) |
-| `numbers.yml` | **5분**(크론 하한) | `data/financials.json` · `data/financials_intl.json` · `data/gp_q.json`(비교 탭 GP) · `data/segments.json` · `data/segments_hk.json` · `data/desc.json` |
+| `numbers.yml` | **5분**(크론 하한) | `data/financials.json` · `data/financials_intl.json`(하루 한 번) · `data/financials_intl_new.json` · `data/gp_q.json`(비교 탭 GP) · `data/segments.json` · `data/segments_hk.json` · `data/desc.json` |
 | `backfill_us.yml` | 손으로만 | `data/financials_backfill.json` — financials.json 에 직접 쓰면 numbers.yml 이 옛 판으로 덮는다(12/21 2,043곳 날아감). scrape_fin.py 가 시작할 때 같은 판(FIN_VER)·더 새것만 받아들인다. |
 | `fcst.yml` | 25분 루프 | `data/forecast.json` (연간 표 컨센서스) |
 | `cons.yml` | 하루 세 번(06:23·18:23·00:53 KST) 20분 | `data/nq_cons_auto.json` (다음 분기 매출 컨센서스 — 야후) |
