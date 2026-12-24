@@ -1271,10 +1271,6 @@ def collect():
             fresh = r["zip"] not in done
             fresh_fc = r["zip"] not in fcst_done
             fresh_nr = r["zip"] not in narr_done
-            done.add(r["zip"])
-            seg_done.add(r["zip"])
-            fcst_done.add(r["zip"])
-            narr_done.add(r["zip"])
             try:
                 blob = get("https://www.release.tdnet.info/inbs/" + r["zip"], binary=True)
                 streak = 0
@@ -1285,6 +1281,9 @@ def collect():
                     print("  연속으로 막혔다. 여기서 접는다.", file=sys.stderr, flush=True)
                     return save(stocks, done, got, skipped, segs, seg_done, fcst_done, narrs, narr_done)
                 continue
+            # **받은 뒤에 '봤다'고 적는다**(12/24) — 먼저 적었더니 한 번 막힌 공시를 다시는 안 받았다.
+            for book in (done, seg_done, fcst_done, narr_done):
+                book.add(r["zip"])
             time.sleep(PAUSE)
             if not blob:
                 continue

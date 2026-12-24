@@ -115,6 +115,7 @@ jobs:
         timeout-minutes: 20
         env:
           EARNINGS_GIVE_UP: '1'
+          EARNINGS_BACKOFF: '0,15'
         run: python scrape.py "${{ steps.range.outputs.from }}" "${{ steps.range.outputs.to }}"
 
       # TDnet 발표 완료분은 fresh.yml(10분)로 옮겼다 — 발표 속보는 한 시간도 늦다.

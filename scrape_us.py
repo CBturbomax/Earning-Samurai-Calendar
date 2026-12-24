@@ -44,6 +44,9 @@ BACKOFF = (0, 15, 45, 120)
 # 받아둔 만큼은 저장돼 있으니, 다시 돌리면 못 받은 날부터 이어서 받는다.
 GIVE_UP_AFTER = 3
 
+# 나스닥이 이만큼(시간) 한 번도 답하지 않았으면 '잠깐 막힌 것'이 아니다. 그때는 한 번만 두드려 보고 접는다(main).
+DEAD_HOURS = 3
+
 # otherlisted.txt 의 Exchange 열 코드.
 EXCH = {"N": "NYSE", "A": "NYSE American", "P": "NYSE Arca",
         "Z": "Cboe BZX", "V": "IEX"}
@@ -76,7 +79,7 @@ def get(url: str, retries: int = 3) -> bytes:
     return b""
 
 
-def fetch_valid(day: date):
+def fetch_valid(day: date, quick: bool = False):
     """정상 응답이라는 증거가 있어야 한다. 없으면 물러섰다 다시 온다.
 
     판정 기준은 **응답 봉투**다. status.rCode 가 200 으로 온 JSON 이면
@@ -89,12 +92,12 @@ def fetch_valid(day: date):
     발표가 없는 날을 못 받은 날로 적는 것도 캘린더가 거짓말을 하는 것이다.
     """
     url = BASE + "?" + urllib.parse.urlencode({"date": day.isoformat()})
-    for wait in BACKOFF:
+    for wait in BACKOFF[:1] if quick else BACKOFF:
         if wait:
             print(f"    throttled, {wait}s 대기 후 재시도", file=sys.stderr, flush=True)
             time.sleep(wait)
         try:
-            body = json.loads(get(url).decode("utf-8", "replace"))
+            body = json.loads(get(url, 1 if quick else 3).decode("utf-8", "replace"))
         except (ValueError, urllib.error.HTTPError, urllib.error.URLError, OSError) as e:
             print(f"    응답 이상 ({e})", file=sys.stderr, flush=True)
             continue
@@ -156,9 +159,9 @@ def load_exchanges() -> dict:
     return out
 
 
-def scrape_day(day: date, exch: dict):
+def scrape_day(day: date, exch: dict, quick: bool = False):
     out, seen = [], set()
-    for r in fetch_valid(day):
+    for r in fetch_valid(day, quick):
         sym = (r.get("symbol") or "").strip().upper()
         if not sym or sym in seen:
             continue
@@ -212,10 +215,12 @@ def load_cache():
 
 
 def stale(key: str, seen: dict, today: date) -> bool:
-    """이 날을 다시 받아야 하나. 지난 날은 안 받는다."""
-    if key < (today - timedelta(days=1)).isoformat():
-        return False
+    """이 날을 다시 받아야 하나. 지난 날은 **그날이 지난 뒤에 한 번 받았으면** 안 받는다."""
     ts = seen.get(key)
+    if key < (today - timedelta(days=1)).isoformat():
+        # 발표 전에 받아 둔 채 지나가 버린 날은 한 번 더 받는다(12/24) — 나스닥이 12/17 부터 이레 넘게 답을 안 줘
+        # 12/18~22 가 발표 전 예상 그대로 굳을 뻔했다. 언제 받았는지 모르는 옛날 것은 그대로 둔다.
+        return bool(ts) and ts[:10] <= key
     if not ts:
         return True
     try:
@@ -256,7 +261,12 @@ def main(start: date, end: date):
     pending = [i for i in range((end - start).days + 1)
                for k in [(start + timedelta(days=i)).isoformat()]
                if k not in by_day or stale(k, seen, today)]
-    exch = load_exchanges() if pending else {}
+    # 오래 답이 없던 소스인가 — 첫 날부터 백오프를 다 채우면 하루에 11분, 사흘이면 단계 제한(25분)을 넘겨
+    # 수집 한 바퀴가 18분에서 44분이 됐다(12/17~24). 살아나면 첫 요청이 바로 되므로 한 번만 두드려도 놓치지 않는다.
+    last = max(seen.values(), default="")
+    age = (datetime.now(timezone.utc) - datetime.fromisoformat(last)).total_seconds() / 3600 if last else 0
+    dead = bool(pending) and age > DEAD_HOURS
+    exch = None                                              # 받을 때가 되면 한 번 받는다
     failed = []
 
     day, streak = start, 0
@@ -267,10 +277,17 @@ def main(start: date, end: date):
         else:
             was = {r["code"] for r in by_day.get(key, [])}
             try:
-                got = scrape_day(day, exch)
+                if exch is None and not dead:
+                    exch = load_exchanges()
+                got = scrape_day(day, exch or {}, quick=dead)
+                if dead:                    # 살아났다 — 거래소 표를 받아 이 날부터 제대로 받는다
+                    dead, exch = False, load_exchanges()
+                    got = scrape_day(day, exch)
             except Exception as e:
                 failed.append(key)
                 streak += 1
+                if dead:
+                    streak = GIVE_UP_AFTER
                 print(f"{key} 실패: {e}", file=sys.stderr, flush=True)
                 if streak >= GIVE_UP_AFTER:
                     print(f"연속 {streak}일 실패 — 여기서 멈춘다. 받아둔 만큼은 저장돼 있고, "
@@ -314,6 +331,10 @@ def main(start: date, end: date):
     print(f"\n총 {n}건 / {days}일 -> {OUT}")
     if failed:
         print(f"미수집 {len(failed)}일: {', '.join(failed)} (재실행하면 이어서 받는다)")
+    # **조용히 멈추지 않는다**(12/24) — 12/17 부터 이레 동안 한 날도 못 받았는데 단계가 초록이라 아무도 몰랐다.
+    if failed and age > DEAD_HOURS and max(seen.values()) == last:
+        print(f"::error::미국 일정(나스닥)이 {age:.0f}시간째 답이 없다 — 화면의 미국 발표 예정일은 {last[:16]} 에 받은 것이다", flush=True)
+        sys.exit(1)
 
 
 if __name__ == "__main__":

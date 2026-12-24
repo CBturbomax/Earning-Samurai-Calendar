@@ -33,6 +33,7 @@ HERE = Path(__file__).parent
 OUT = HERE / "data" / "financials.json"
 # 한꺼번에 다시 받을 때(backfill_us.yml) 갈래마다 따로 쓴다 — 읽기는 늘 OUT 에서.
 BACKFILL = HERE / "data" / "financials_backfill.json"   # backfill_us.yml 의 제 파일(12/21)
+EPS_KEEP = HERE / "data" / "eps_keep_us.json"           # 지워졌던 EPS 이력(12/24, 손으로 한 번 만든 것 — 아무 워크플로도 안 쓴다)
 OUT_W = Path(os.environ["FIN_OUT"]) if os.environ.get("FIN_OUT") else OUT
 
 # SEC 는 연락처가 담긴 User-Agent 를 요구한다(그쪽 이용약관).
@@ -1072,9 +1073,17 @@ def main():
         for k, v in bf.items():
             o = old.get(k)
             if v.get("v") == FIN_VER and (not o or o.get("v") != FIN_VER or (v.get("ts") or "") > (o.get("ts") or "")):
-                old[k] = v
+                old[k] = dict(v, eps=o["eps"]) if o and o.get("eps") and not v.get("eps") else v
                 took += 1
         print(f"  한꺼번에 받은 것 {took:,}종목 받아들임")
+    # 12/17~24 나스닥이 답을 안 주는 동안 지워진 EPS 이력(3,580곳 → 222곳)을 12/16~20 저장본에서 되살린다.
+    # 값은 그때 나스닥에서 받은 그대로다. 비어 있는 종목에만 넣고, 새로 받으면 그것이 이긴다.
+    if EPS_KEEP.exists():
+        keep = json.loads(EPS_KEEP.read_text(encoding="utf-8"))["stocks"]
+        back = [k for k, e in keep.items() if k in old and not old[k].get("eps")]
+        for k in back:
+            old[k] = dict(old[k], eps={"done": keep[k], "upcoming": None})
+        print(f"  지워졌던 EPS 이력 {len(back):,}종목 되살림")
 
     print("  티커→CIK 목록 받는 중")
     cikmap = {}
@@ -1130,6 +1139,8 @@ def main():
         r = reported(sym)
         if r:
             rec["eps"] = r
+        elif rec and (stocks.get(sym) or {}).get("eps"):
+            rec["eps"] = stocks[sym]["eps"]          # 못 받은 것은 '없어진 것'이 아니다 — 있던 이력을 둔다(12/24)
         if rec:
             got += 1
         else:
