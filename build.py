@@ -21,6 +21,7 @@ import urllib.request
 from difflib import SequenceMatcher
 from collections import Counter
 from datetime import date, datetime, timedelta, timezone
+from html import unescape
 from pathlib import Path
 
 import companies
@@ -2530,6 +2531,12 @@ def hk_seg_records():
         # 스냅샷마다: 그 기간까지의 회계연도 누계 총매출 × 비중 = 누계 부문값
         cums = {}                            # fin 색인 -> {부문: 누계값}
         for day, mix in snaps.items():
+            # 들여쓴 줄('&nbsp; &nbsp; (IT服务)')은 **바로 위 부문의 세부 내역**이다 — 같이 쌓으면 두 번 센다(12/24, 62곳).
+            # 빼고도 합이 100% 일 때만 뺀다. 위 부문 없이 세부만 온 스냅샷은 그대로 둔다.
+            top = [x for x in mix if not x[0].startswith("&nbsp;")]
+            if 97 <= sum(pct for _n, pct in top) <= 103:
+                mix = top
+            mix = [(unescape(n).strip(), pct) for n, pct in mix]
             i = near(day)
             if i is None:
                 continue
@@ -4557,7 +4564,7 @@ def load_desc():
                 or '">' in t[:120]):
             dropped += 1
             continue
-        out[k] = v
+        out[k] = dict(v, t=unescape(t))                       # 'M&amp;A' 가 그대로 보이던 50곳(12/24)
     if dropped:
         print(f"  사업 설명 원문 중 껍데기 {dropped}건은 싣지 않는다")
     return out
