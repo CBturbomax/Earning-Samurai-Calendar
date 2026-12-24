@@ -1,0 +1,16 @@
+{
+ "key": "us:IP",
+ "cur": "USD",
+ "unit": "million",
+ "fin": {
+  "periods": [
+   {
+    "end": "2024-03-31",
+    "months": 3,
+    "rev": 3915.0,
+    "src": "새 기준(글로벌 셀룰로오스 섬유 제외) — 2025 10-Q 비교 분기",
+    "win": true
+   }
+  ]
+ }
+}

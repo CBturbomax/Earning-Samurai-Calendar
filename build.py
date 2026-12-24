@@ -526,8 +526,25 @@ def hk_weak(key, cap_usd_bn):
     예외: markets.HK_WEAK_KEEP · 사업 설명이 미용(HK_BEAUTY)."""
     if key in _HK_WEAK:
         return _HK_WEAK[key]
+    out = _hk_weak(key, HK_SHORT[key] if key in HK_SHORT and not HK_WEAK_LONG else FIN.get(key), cap_usd_bn)
+    if key in HK_SHORT:                                  # 긴 이력으로 재면 달라지는 회사 — 기록에 남겨 회원님이 정하시게 한다
+        other = _hk_weak(key, FIN.get(key) if not HK_WEAK_LONG else HK_SHORT[key], cap_usd_bn)
+        if bool(other) != bool(out):
+            HK_WEAK_DIFF[key] = other or "풀림"
+    _HK_WEAK[key] = out
+    return out
+
+
+# 12/24 옛 반기를 1H17~1H18 까지 붙이자 위 규칙에 21곳이 새로 걸리고(퉁런탕 3613 · 탑스포츠 6110 · 넷드래곤 777 …) 4곳이 풀렸다. 이력을 채우는
+# 일로 화면의 회사가 바뀌면 안 되므로, 이번에 새로 이은 회사는 잇기 전 점(HK_SHORT)으로 판단한다. 회원님이 긴 이력으로 재라고 하시면 True 로.
+HK_WEAK_LONG = False
+HK_SHORT = {}             # 시장:코드 -> 긴 이력을 잇기 전 기록(없던 회사는 None) — hk_long_fin 이 채운다
+HK_WEAK_DIFF = {}         # 긴 이력으로 재면 판정이 달라지는 회사
+
+
+def _hk_weak(key, rec, cap_usd_bn):
+    """위 규칙으로 한 기록을 판단한다."""
     out = None
-    rec = FIN.get(key)
     if key not in HK_WEAK_KEEP and rec and rec.get("points"):
         if "ai" not in _HK_DESC:
             _HK_DESC["ai"] = _desc_ai()                  # 파일 여러 개를 읽는다 — 한 번만
@@ -546,7 +563,6 @@ def hk_weak(key, cap_usd_bn):
             big = (cap_usd_bn or 0) * 1e9 * KRW_NOW >= 1e12
             if (loss and flat) or (not big and (loss or flat)):
                 out = "정체·적자" if loss and flat else "적자" if loss else "정체"
-    _HK_WEAK[key] = out
     return out
 
 
@@ -620,6 +636,9 @@ def drop_banks_reits(m, rows):
         print(f"  {m}: 작은 광산 {len(miner):,}종목 뺌 — {' '.join(sorted(map(str, miner))[:20])}")
     if weak:
         print(f"  {m}: 매출 정체·적자 지속 {len(weak):,}종목 뺌 — {' '.join(sorted(weak)[:15])}")
+    if m == "hk" and HK_WEAK_DIFF:
+        print(f"  hk: 옛 이력까지 넣어 재면 판정이 바뀌는 회사 {len(HK_WEAK_DIFF)}곳(지금은 안 바꿈) — "
+              f"{' '.join(k[3:] + '(' + v + ')' for k, v in sorted(HK_WEAK_DIFF.items()))}")
     return [r for r in rows if r.get("code") not in bad], len(bad)
 
 
@@ -653,7 +672,7 @@ def q_label(end, mid="", q=""):
     return f"{(d.month - 1) // 3 + 1}Q{d.year % 100:02d}"
 
 
-def h_label(end, mid=""):
+def h_label(end, mid="", back=85):
     """'1H26'. **반기만 내는 회사는 반기답게 적는다.**
 
     홍콩에는 분기를 안 내고 반기만 내는 회사가 많다(695종목 중 215). 그걸
@@ -661,9 +680,11 @@ def h_label(end, mid=""):
 
     한가운데를 담아 준 소스는 그걸 쓰고, 없으면 종료일에서 석 달을 되짚는다
     (반기의 한가운데다). stockanalysis 는 종료일만 준다.
+    10~3월 반기는 한가운데가 꼭 12/31 이라 90일을 되짚으면 앞 해 하반기가 됐다 — 줄 안에서는 `unstack` 이 1H 로 밀어 주지만
+    **맨 앞 칸**만 '2H21' 로 남아 1H22 가 비었다(12/24 홍콩 3월 결산 38곳). 며칠 덜 되짚는다.
     """
     d = (date.fromisoformat(mid) if mid
-         else date.fromisoformat(end) - timedelta(days=90))
+         else date.fromisoformat(end) - timedelta(days=back))
     return f"{1 if d.month <= 6 else 2}H{d.year % 100:02d}"
 
 
@@ -725,7 +746,7 @@ def pack_fin(rec, key=""):
     # marks·yoyo: 사업을 팔아 회사가 기준을 바꾼 자리(점선)와 같은 기준끼리 견준 전년비(data/eu_hand 의 론자, 12/22)
     out = {k: rec[k] for k in ("freq", "eps", "cur", "src", "prLast", "marks", "yoyo") if rec.get(k)}
     if rec.get("freq") in ("Q", "H"):
-        pts = dedup_points(rec.get("points") or [])
+        pts = drop_midpoints(dedup_points(rec.get("points") or []))
         two_half = False
         if key.startswith("hk:"):   # 일본·미국의 같은 값 두 분기는 다른 탈(분기 하나가 겹쳐 들어옴)이다 — 반기 회사가 아니다
             folded = fold_fake_quarters(pts)
@@ -738,11 +759,13 @@ def pack_fin(rec, key=""):
         # 보여 헷갈린다. 화면 쪽은 이미 freq 가 'H' 면 「반기」로 쓰고 전년
         # 대비도 두 기간 전과 견준다.
         kind = "H" if half_yearly(pts) or two_half else "Q"
+        if kind == "H":
+            pts = join_quarters(pts)
         out["freq"] = kind
         natural = [(h_label(p["end"], p.get("mid", "")) if kind == "H"
                     else q_label(p["end"], p.get("mid", ""), p.get("q", "")))
                    if p.get("end") else p["label"] for p in pts]
-        labs = unstack(natural, kind)
+        labs = (run_labels(pts, natural) if kind == "Q" else None) or unstack(natural, kind)
         # **밀린 이름이 제 날짜보다 한 칸 넘게 앞서면 밀기를 그만둔다**(11/03 — 회계연도를 바꾼 퍼거슨, 반기→분기로 바꾼 일본 회사가
         # 겹친 점 때문에 줄줄이 밀려 '2Q28' 같은 미래 분기가 섰다). 그때는 날짜대로의 이름을 쓰고, 같은 이름이 둘이면 뒤엣것을 남긴다.
         now_i = per_index(h_label(date.today().isoformat()) if kind == "H" else q_label(date.today().isoformat()))
@@ -839,6 +862,62 @@ def dedup_points(pts):
 
 DEDUP_N = [0]
 UNSTACK_OFF = [0]
+MID_N = [0]
+
+
+def drop_midpoints(pts):
+    """**분기 끝과 분기 끝 사이에 낀 날의 점을 뺀다**(12/24). 합병·법정관리를 벗어난 날(발라리스 2021-04-30 · 아이하트 2019-05-01 ·
+    매그놀리아 2018-07-30)에 끊긴 점이 하나 끼면 그 뒤 분기 이름이 모두 한 칸씩 밀려 9월 분기가 「4Q26」으로 섰다. 앞뒤 두 점이
+    스스로 석 달 간격이면 사이의 점은 분기가 아니다. **끝날이 열흘 안인데 값이 다른 두 점**도 한 분기다(테라다인 2020-03-31 에 전년 값을 단
+    공시 · 웨이트와처스 6/24 까지의 토막과 6/30 까지의 온 분기 · 리페이 6/30 과 합병한 7/10) — `truer_point`(영업이익이 붙은 쪽, 둘 다
+    있으면 월말에 가까운 쪽)를 남긴다."""
+    q = sorted((p for p in pts if p.get("end")), key=lambda p: p["end"])
+    e = [date.fromisoformat(p["end"]) for p in q]
+    bad = set()
+    for i in range(1, len(q)):
+        if (e[i] - e[i - 1]).days <= 10 and i - 1 not in bad:
+            bad.add(i if truer_point(q[i - 1], q[i]) else i - 1)
+    for i in range(1, len(q) - 1):
+        if i in bad:
+            continue
+        a = i - 1
+        while a > 0 and a in bad:
+            a -= 1
+        # 낀 점도 제 줄이 있으면(석 달 앞이나 뒤에 이웃) 결산 달을 바꾼 회사의 두 줄이 겹친 것이다(이머전·오라메드) — 건드리지 않는다
+        if 84 <= (e[i + 1] - e[a]).days <= 98 and (e[i] - e[a]).days >= 7 and (e[i + 1] - e[i]).days >= 7 and \
+                not any(84 <= abs((d - e[i]).days) <= 98 for d in e):
+            bad.add(i)
+    if not bad:
+        return pts
+    MID_N[0] += len(bad)
+    gone = {id(q[i]) for i in bad}
+    return [p for p in pts if id(p) not in gone]
+
+
+def run_labels(pts, natural):
+    """**석 달쯤씩 이어진 분기는 이름도 한 칸씩 이어지게 붙인다**(12/24). 날짜 하나하나로 따로 지으면 16·12·12·12주 회사는 두 분기가 같은
+    이름이 되고, `unstack` 이 뒤로 민 뒤로는 줄줄이 한 칸씩 앞섰다(크로거 8~11월 분기가 「4Q26」 — 3Q26 이 맞다). 이어진 줄을 통째로
+    놓되, 날짜로 지은 이름과 가장 많이 맞는 자리에 놓는다. 결산 달을 바꿔(또는 옛 소스가 끝날을 한 달 늦게 적어) 두 줄이 한 칸 겹치면
+    **앞줄을 한 칸 당긴다** — 뒷줄을 밀면 지금 분기 이름이 틀린다(가키야스 8~10월이 「4Q26」). 이을 수 없으면 None(예전 방식)."""
+    idx = [per_index(x) for x in natural]
+    if any(i is None for i in idx) or not all(p.get("end") for p in pts):
+        return None
+    e = [date.fromisoformat(p["end"]) for p in pts]
+    runs, s = [], 0
+    for i in range(1, len(e) + 1):
+        if i == len(e) or not 70 <= (e[i] - e[i - 1]).days <= 125:
+            off = sorted(idx[j] - j for j in range(s, i))
+            base = off[len(off) // 2] if len(off) % 2 else off[len(off) // 2 - 1]
+            runs.append([base + j for j in range(s, i)])
+            s = i
+    for i in range(len(runs) - 2, -1, -1):
+        k = sum(len(r) for r in runs[:i + 1])                      # 뒷줄의 첫 점
+        if runs[i][-1] == runs[i + 1][0] and (e[k] - e[k - 1]).days >= 45:
+            runs[i] = [x - 1 for x in runs[i]]
+    out = [x for r in runs for x in r]
+    if any(b <= a for a, b in zip(out, out[1:])) or any(abs(a - b) > 1 for a, b in zip(out, idx)):
+        return None
+    return [per_name(i, "Q") for i in out]
 
 
 FAKE_Q = [0]
@@ -875,8 +954,17 @@ def fold_fake_quarters(pts):
         if len(g) != 2:
             continue
         a, b = sorted(g, key=lambda p: p["end"])
-        op = (a.get("opi") + b.get("opi")) if a.get("opi") is not None and b.get("opi") is not None else None
-        out.append({**b, "rev": a["rev"] + b["rev"], "opi": op, "label": "", "mid": "", "q": ""})
+        # 매출총이익·순이익도 같이 더한다 — 뒤 분기 것만 남아 GPM 이 반 토막이었다(12/24, 즈푸 1H26 6% → 11.5%. 17곳)
+        both = lambda k: a[k] + b[k] if a.get(k) is not None and b.get(k) is not None else None
+        # 두 분기의 GPM 이 30%p 넘게 다르면 소스가 한쪽에 매출을 그대로 넣은 것이다(스무얼 3Q 100% · 4Q -106%) — 비워 두면 동방재부 반기 값이 든다.
+        # 그 칸의 영업이익까지 매출총이익 그대로면(비용이 하나도 없다) 영업이익도 비운다(스무얼 2H25 -60% 로 섰다. 반기 보고서로는 9%)
+        gp, op = both("gp"), both("opi")
+        if gp is not None and abs(a["gp"] / a["rev"] - b["gp"] / b["rev"]) > 0.3:
+            gp = None
+            if any(x["gp"] > 0.9 * x["rev"] and x.get("opi") is not None and abs(x["opi"] - x["gp"]) < 0.01 * x["rev"] for x in (a, b)):
+                op = None
+        out.append({**{k: v for k, v in b.items() if k != "gpr"}, "rev": a["rev"] + b["rev"], "opi": op, "gp": gp,
+                    "ni": both("ni"), "label": "", "mid": "", "q": ""})
     FAKE_Q[0] += 1
     return out
 
@@ -893,6 +981,27 @@ def half_yearly(pts):
     gaps = sorted((date.fromisoformat(b) - date.fromisoformat(a)).days
                   for a, b in zip(ends, ends[1:]))
     return 150 <= gaps[len(gaps) // 2] <= 220
+
+
+def join_quarters(pts):
+    """반기 회사 줄에 섞인 진짜 분기를 둘씩 더해 반기로(12/24 허치메드 HCM: SEC 가 준 2018~19 분기 여덟 칸이 반기 이름을 달고 뒤 분기
+    값만 남아 1H18 이 반 토막이었다 — 49.9 → 102.2백만 달러). 분기인지는 기간 가운데 날(mid)로 안다. 짝이 없으면 버린다."""
+    d = date.fromisoformat
+    is_q = lambda p: p.get("end") and p.get("mid") and 30 <= (d(p["end"]) - d(p["mid"])).days <= 60
+    qs = {}
+    for p in pts:
+        if is_q(p):
+            m = d(p["mid"])
+            qs.setdefault((m.year, m.month > 6), []).append(p)
+    if not any(len(g) == 2 for g in qs.values()):
+        return pts
+    out = [p for p in pts if not is_q(p)]
+    for g in qs.values():
+        if len(g) == 2:
+            a, b = sorted(g, key=lambda p: p["end"])
+            both = lambda k: a[k] + b[k] if a.get(k) is not None and b.get(k) is not None else None
+            out.append({"end": b["end"], "label": "", "rev": both("rev"), "opi": both("opi"), "gp": both("gp"), "ni": both("ni")})
+    return sorted(out, key=lambda p: p.get("end") or "")
 
 
 FPI_HALF_SKIP = [0]
@@ -961,8 +1070,13 @@ def load_fin():
         if v.get("opmFix"):
             got = dict(got, opmFix=v["opmFix"], opmNote=v.get("opmNote", ""))
         out[key] = got
+    halved, jpfix = [0, 0, 0], jp_fin_fix()
     for key, v in jp_old_fin().items():          # 1Q18 부터 — 비어 있는 옛 분기만 메운다(rank 가 가장 낮다)
-        out[key] = merge_fin(out.get(key), v)
+        out[key] = merge_fin(jp_unhalf(out.get(key), v, halved, set((jpfix.get("win") or {}).get(key) or ())), v)
+    for key, ends in (jpfix.get("drop") or {}).items():       # 결산월을 바꾸며 겹치거나 다섯 달짜리가 된 점
+        if out.get(key):
+            out[key] = dict(out[key], points=[p for p in out[key]["points"] if p.get("end") not in ends])
+    print(f"  반기를 둘로 나눈 가짜 분기 → 결산단신 값(일본): {halved[0]:,}종목 · {halved[1]:,}칸 · 결산단신이 이기는 칸 {halved[2]:,}")
     for key, v in jp_wiki_fin().items():         # 분기가 아예 끊긴 회사(만다라케 2652) — 손으로 뜬 스냅샷, 빈 분기만
         cur = out.get(key)
         # 가진 것이 몇 년 전에 끝났으면(stockanalysis 가 2006~2010 만 준 2652) 그 옛 줄은 버리고 새로 세운다.
@@ -1016,18 +1130,33 @@ def load_fin():
                 fill(out[k]["points"], q)
     except Exception as e:                        # noqa: BLE001
         print(f"  ! GPM 옛 분기 붙이기 실패: {e!r}")
+    try:                                          # 미국 빈 GPM — SEC 공시 원자료·보도자료·상장 서류에서 찾은 것(12/24, data/gp_notes_us.json) — 빈 분기만
+        import gp_clean
+        from scrape_gp_us import fill_notes
+        n = 0
+        for sym, r in json.loads((HERE / "data" / "gp_notes_us.json").read_text(encoding="utf-8"))["stocks"].items():
+            pts = (out.get("us:" + sym) or {}).get("points")
+            if pts and out["us:" + sym].get("freq") == "Q":
+                pts = out["us:" + sym]["points"] = [dict(p) for p in pts]
+                gp_clean.clean(pts)                   # 위에서 붙은 값 가운데 말이 안 되는 칸(니소스 4Q18 100%)부터 비워야 바른 값이 앉는다
+                n0 = sum(p.get("gpr") is not None for p in pts)
+                fill_notes(pts, r)
+                n += sum(p.get("gpr") is not None for p in pts) - n0
+        print(f"  미국 빈 GPM(공시 원자료): {n:,}칸")
+    except Exception as e:                        # noqa: BLE001
+        print(f"  ! 미국 빈 GPM(공시 원자료) 붙이기 실패: {e!r}")
     try:                                          # 홍콩 빈 GPM — 받아 둔 동방재부 毛利 누계(12/22, gp_hk.py)
         import gp_hk
         n = 0
         for k, r in json.loads((HERE / "data" / "financials_hk_em.json").read_text(encoding="utf-8"))["stocks"].items():
             pts = (out.get(k) or {}).get("points")
-            if pts and r.get("cum") and any(p.get("rev") and p.get("gp") is None and p.get("gpr") is None for p in pts):
+            if k not in HK_CN_LINE and pts and r.get("cum") and any(p.get("rev") and p.get("gp") is None and p.get("gpr") is None for p in pts):
                 out[k]["points"] = [dict(p) for p in pts]
                 n += gp_hk.fill(out[k]["points"], r["cum"])
         import gp_clean
         mx = 0
         for k, r in json.loads((HERE / "data" / "financials_hk_em.json").read_text(encoding="utf-8"))["stocks"].items():
-            if r.get("cum") and (out.get(k) or {}).get("points"):
+            if k not in HK_CN_LINE and r.get("cum") and (out.get(k) or {}).get("points"):
                 out[k]["points"] = [dict(p) for p in out[k]["points"]]
                 mx += gp_clean.mixed(out[k]["points"], r["cum"])
         print(f"  홍콩 빈 GPM: {n:,}칸 · 보고 기준이 섞여 비운 칸 {mx:,}")
@@ -1178,24 +1307,50 @@ def load_fpi_pr(out):
 
 
 CN_A_ADDED = {}
+HK_LONG_WHY = {}                # 열쇠 -> 옛 기간을 못 채운 까닭(빌드 기록·진단용)
+HK_WHOLE = {}                   # 열쇠 -> 한 줄을 통째로 새로 세운 까닭(빌드 기록·진단용)
+HK_FY_END = {}                  # 시장:코드 -> 결산 달(동방재부 열두 달 누계의 끝 달) — 동화순 비중을 금액으로 바꿀 때 회계연도를 가른다
+HK_ZERO = {}                    # 시장:코드 -> 매출이 0 이라고 공시한 누계의 끝 날
+HK_CN_LINE = set()              # 본토 손익으로 세우거나 채운 회사 — 홍콩 F10 누계로 GPM 을 메우거나 지우는 뒤 단계(gp_hk·gp_clean.mixed)가 건너뛴다
+HK_SAME_JP = {"hk:06288": "jp:9983"}    # 홍콩 예탁증서 = 도쿄 상장본(패스트리테일링) — 엔 매출이 겹치는 20분기에서 똑같다. 홍콩 쪽엔 연간만 온다
+# stockanalysis 가 **위안으로 바꿔 준** 회사. 실제 보고 통화는 이것이다 — 동방재부 누계 ÷ 고시환율이 모든 기간에서 천 단위로 떨어진다.
+# 바꾼 환율이 분기마다 들쭉날쭉해(SMIC 3Q26 7.41 · 그 분기 실제 6.74) 분기 비교가 틀렸고, 선전국제는 반기를 반으로 가른 가짜 분기였다.
+HK_REAL_CUR = {"hk:00981": "USD", "hk:00152": "HKD"}
+# 위안으로 안 내는 회사 가운데 고시환율을 알아낸 뒤(12/24) 처음 이어 붙은 곳 — 이익 정의·다른 통화 누계를 새 규칙으로 본다(아래 was)
+HK_NEW_FX = {"hk:00992", "hk:01347", "hk:01876", "hk:00522", "hk:09688", "hk:00551", "hk:01910", "hk:09898", "hk:02391", "hk:01475",
+             "hk:09658", "hk:03839", "hk:01003"}
+HK_A_FROM = {"hk:02601": "2021"}        # 본토 자료를 이 해 **다음**부터만 쓴다: CPIC 은 새 보험 회계기준으로 2022년부터 매출이 다시 쓰였다(1Q21 1,513억 → 1Q22 791억)
 
 
 def hk_long_fin(out):
     """홍콩 옛 분기·반기(2017~) — 동방재부 F10 누계(scrape_fin_hk_em.py). 회원님(11/01): "홍콩 회사들이 너무
     엉망 — 분기 회사는 1Q18 부터, 아니면 반기로라도." stockanalysis 는 20기간뿐이라 반기 회사는 2021년부터였다.
 
-    동방재부는 **모든 숫자를 위안으로** 준다(CK허치슨 홍콩달러·레노버 달러도). 그래서
-      1. 누계마다 그 누계 기간의 환율(달 평균 또는 끝 달, ECB)로 stockanalysis 통화에 되돌리고
-      2. 같은 시작일의 앞 누계를 빼서 분기(1분기·9개월 누계를 낸 회사)·반기로 만든 뒤
-      3. stockanalysis 와 겹치는 기간의 매출이 2% 안에서 맞을 때만(80% 이상) 쓴다 — 매출 항목(营业额·营运收入)과
-         환율 기준도 여기서 맞는 쪽을 고른다. 안 맞으면 안 쓴다(레노버처럼).
-    stockanalysis 에 있는 기간은 그대로 두고 **없는 기간만**(앞·가운데·최근) 채운다. 영업이익 정의가 다르면(BYD 经营溢利 ≠ opinc)
-    채운 기간의 영업이익은 비운다 — 이익률 선이 꺾여 거짓말을 하지 않게."""
+    1. **통화** — 동방재부는 모든 숫자를 위안으로 준다. 값 = 회사가 낸 값(천 단위) x **누계가 끝나는 날의 인민은행 고시환율**이다
+       (12/24, 끝자리로 풀었다 — data/hk_em_fix.json). 그 환율로 나누면 회사가 낸 숫자가 그대로 나온다(레노버 2018년 4~6월
+       11,912,725천 달러). 전에는 ECB 달 평균·달 끝을 썼는데 고시환율과 2%까지 어긋났고, 누계끼리 빼면 그 차이가 커져 떨어졌다.
+    2. **주기** — 회사마다 하나로 정한다: stockanalysis 점(가짜 분기는 접은 뒤)이 석 달 값인지 여섯 달 값인지 동방재부와 맞춰 보고 정한다.
+       상장 서류의 토막 누계(3·9개월)가 한 해에 섞여 있다고 회사 전체를 분기로 보지 않는다 — 반기 회사면 6·12개월 누계만 쓴다.
+       분기 회사의 옛 해가 반기뿐이면 비워 둔다(한 줄에 여섯 달 막대와 석 달 막대를 섞지 않는다).
+    3. **검산** — 겹치는 기간 매출이 2% 안에서 80% 넘게 맞으면 없는 기간을 모두 채운다. 최근 값이 다시 쓰여(사업 매각·합병) 그만큼
+       안 맞으면 **옛 기간과 맞닿은 칸**(분기 셋·반기 둘)이 1% 안일 때만 그 앞을 붙인다. A+H 회사는 홍콩 F10 이 안 맞거나 매출이 없으면
+       본토 손익만으로 같은 검사를 한 번 더 한다. 그 밖에는 안 쓴다.
+    4. **대볼 분기가 없는 회사** — 막 상장한 A+H 는 본토 손익이 홍콩 F10 과(따로 온 두 소스) 맞을 때, 연간만 온 회사는 동방재부 연간이
+       야후 연간과 맞을 때, 분기가 아예 없는 회사는 동방재부 연간이 야후 연간 실적(forecast.json) 두 해 넘게와 천 단위까지 같을 때만 그
+       누계로 한 줄을 세운다.
+    5. **연간만 나중에 다시 쓴 해** — 연간 − 옛 상반기는 두 기준이 섞여 틀린다. 겹치는 구간에서는 드물지만(반기 0.5% · 분기 2%) 옛 기간은
+       댈 것이 없다. 공시에서 손으로 읽은 사업부 합(data/seg_hand)과 다르면 그 값으로 고치고, 음수가 된 칸은 버린다.
+    stockanalysis 에 있는 기간은 그대로 두고 **없는 기간만** 채운다. 영업이익 정의가 다르면 한 줄에서 섞지 않는다."""
     try:
         emf = json.loads((HERE / "data" / "financials_hk_em.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return
-    em, fx = emf.get("stocks", {}), emf.get("fx", {})
+    em = emf.get("stocks", {})
+    try:
+        fix = json.loads((HERE / "data" / "hk_em_fix.json").read_text(encoding="utf-8"))["rate"]
+    except (OSError, ValueError, KeyError) as e:
+        print(f"  ! 홍콩 고시환율 표(hk_em_fix.json)를 못 읽음 — 위안으로 안 내는 회사의 옛 기간은 못 채운다: {e!r}")
+        fix = {}
     # 본토(A주) 손익계산서(scrape_fin_cn_a.py) — 홍콩 상장이 늦어 홍콩 F10 이 짧은 A+H 회사(CATL·헝루이·싼화 4Q23~)의 옛 해.
     # **홍콩 F10 에 그 해 누계가 하나도 없는 해만** 넣는다(한 해 안에서 IFRS·중국 회계기준 누계를 섞어 빼지 않게).
     # 아래 검사(겹치는 기간 매출이 stockanalysis 와 2% 안 · 80% 이상)를 그대로 거친다(회원님 12/21 "중국 상장 쪽도 체크 중이지?").
@@ -1203,34 +1358,111 @@ def hk_long_fin(out):
         cna = json.loads((HERE / "data" / "financials_cn_a.json").read_text(encoding="utf-8")).get("stocks", {})
     except (OSError, ValueError):
         cna = {}
+    # 손으로 공시와 맞춰 본 총매출 칸(뒤에서 _fin_cells 가 덮는다) — 대볼 때도 그 값으로 본다(ASMPT 1Q25·3Q25 는 야후가 사업 매각 전 기준)
+    try:
+        hand = {k: {a: c["rev"] for a, c in v.items() if (c or {}).get("rev")} for k, v in
+                json.loads((HERE / "data" / "fin_cells.json").read_text(encoding="utf-8"))["stocks"].items() if k.startswith("hk:")}
+    except (OSError, ValueError, KeyError, AttributeError):
+        hand = {}
     CN_A_ADDED.clear()
+    HK_LONG_WHY.clear()
+    HK_WHOLE.clear()
+    HK_CN_LINE.clear()
+    # 총매출은 营运收入 다 — 营业额 은 이자·기타 매출을 뺀 값일 때가 있다(12/24 메이투안 3Q18~3Q20 이 14~18% 작게 서 있었다). 둘이 다른 칸
+    # 157개 가운데 156개에서 stockanalysis 매출이 营运收入 와 같고, A+H 112개 누계 가운데 109개에서 본토 매출이 营运收入 와 같다.
+    ITEMS = ("营运收入", "营业额")
+    tot = lambda v: v.get("营运收入") if v.get("营运收入") is not None else v.get("营业额")
+    mon = lambda k: (int(k[-10:-6]) - int(k[:4])) * 12 + int(k[-5:-3]) - int(k[5:7]) + 1
+    for key, r in em.items():
+        full = [k for k in r.get("cum") or {} if mon(k) == 12]
+        if full:
+            HK_FY_END[key] = int(max(full, key=lambda k: k[-10:])[-5:-3])
+        zero = {k[-10:] for k, v in (r.get("cum") or {}).items() if v.get("营运收入") == 0}
+        if zero:
+            HK_ZERO[key] = zero
+    yr = lambda d, y: [k for k in d if k.split("/")[1][:4] == y]
+    days = lambda a, b: abs((date.fromisoformat(a) - date.fromisoformat(b)).days)
+    mid_of = lambda xs: sorted(xs)[len(xs) // 2]
+    has_rev = lambda v: any(v.get(i) is not None for i in ITEMS)
+
+    def near(e, ends, tol=10):
+        b = min(ends, key=lambda x: days(x, e), default=None)
+        return b if b and days(b, e) <= tol else None
+
+    # 한 해 안에서 분기 매출이 2.5배 넘게 튀면(2억 위안 넘는 칸) 그 해는 안 쓴다 — 본토 쪽 누계가 기간마다 다른 기준일 때
+    # (윌세미 2018: 9개월 누계만 옴니비전 합병 뒤 기준 → 3Q18 이 2Q18 의 4.5배. CATL 2017 상장 전 숫자도 1Q 15억 → 2Q 48억).
+    # 진짜로 튄 것은 남긴다(12/24). 셋 가운데 하나면 진짜다:
+    #  · 따로 온 소스(홍콩 F10·stockanalysis)도 그 분기가 같다(10% 안) — CMOC 3Q19 원자재 상사 인수, 이퉈 4분기
+    #  · 같은 자리가 해마다 튀는 계절 회사(트랜스워프 4분기)
+    #  · 튄 뒤 두 분기가 새 수준을 이어 간다(세레스 4Q23 192억 → 266억 → 385억). 다시 쓴 누계에서 옛 누계를 뺀 칸이면 앞 분기 몫까지
+    #    한 칸에 몰려 다음 분기보다 1.4배 넘게 높다(윌세미 48억 → 30억 · 26억 = 1.7배).
+    def cut_year(key, hk, a):
+        """본토 손익에서 기준이 튄 가장 늦은 해('' = 없음) — 그 해와 그 앞은 안 쓴다. 둘째 값 = 진짜로 튄 것까지 다 친 해(전에 안 쓰던 해)."""
+        def quarters(cum):
+            q = {}
+            for k, v in cum.items():
+                n, x = mon(k), tot(v)
+                p = next((w for w in cum if w[:10] == k[:10] and mon(w) == n - 3), None)
+                y = 0 if n == 3 else tot(cum[p]) if p else None
+                if k[5:7] == "01" and n in (3, 6, 9, 12) and x is not None and y is not None:
+                    q[int(k[-10:-6]) * 4 + n // 3 - 1] = x - y
+            return q
+        q, h = quarters(a), quarters(hk)
+        sp = {int(p["end"][:4]) * 4 + int(p["end"][5:7]) // 3 - 1: p["rev"] for p in (out.get(key) or {}).get("points") or []
+              if p.get("end") and p["end"][5:7] in ("03", "06", "09", "12") and p.get("rev")}
+        jump, both = {}, {}
+        for i, y in q.items():
+            if i % 4 and i - 1 in q:
+                x = q[i - 1]
+                both.setdefault(i % 4, []).append(i)
+                if x and y and max(x, y) >= 2e8 and (x <= 0 or y <= 0 or not 0.4 <= y / x <= 2.5):
+                    jump.setdefault(i % 4, []).append(i)
+
+        def real(i):
+            if any(d.get(i) and abs(d[i] / q[i] - 1) <= 0.1 for d in (h, sp)):
+                return True
+            nx = (q[i + 1] + q[i + 2]) / 2 if i + 1 in q and i + 2 in q else None
+            return bool(nx) and nx > 0 and q[i] > 0 and (q[i] <= 1.4 * nx if q[i] > q[i - 1] else q[i] >= 0.7 * nx)
+        return (max((str(i // 4) for n, js in jump.items() for i in js if not (len(js) >= 3 and len(js) >= 0.5 * len(both[n])) and not real(i)),
+                    default=""), max((str(i // 4) for js in jump.values() for i in js), default=""))
+
+    def mixed(hk, a):
+        """홍콩 F10 의 한 해 안에 두 회계기준이 섞였나 — 1·3분기 누계는 본토 손익과 같은데 반기·연간만 다르면(국제 기준) 빼서 만든
+        2·3·4분기가 틀린다(12/24 BYD 4Q18 매출이 20%, 남방항공 16% 모자랐다. 본토 누계끼리 빼면 stockanalysis 와 똑같다)."""
+        for y in {k.split("/")[1][:4] for k in hk if k.split("/")[1] >= "2017"}:
+            for it in (tot, lambda v: v.get("经营溢利")):
+                d = {mon(k): abs(it(hk[k]) - it(a[k])) / abs(a[k]["营业额"]) for k in yr(hk, y)
+                     if k in a and it(hk[k]) is not None and it(a[k]) is not None and a[k].get("营业额")}
+                q, h = [d[n] for n in (3, 9) if n in d], [d[n] for n in (6, 12) if n in d]
+                if q and h and max(q) <= 0.002 and max(h) > 0.005:
+                    return True
+        return False
+    own, acum, fresh = {}, {}, {}                 # 홍콩 F10 만(본토 해를 보태기 전) · 본토 누계만(기준이 튄 해는 뺀 것) · 이번에 새로 쓰는 본토 해의 끝
     for key, ra in cna.items():
         if not ra.get("cum"):
             continue
         rec = em.setdefault(key, {})
         cum = dict(rec.get("cum") or {})
-        # 홍콩에선 반기만 내는 회사(본토는 분기)는 안 섞는다 — 한 줄이 분기로 바뀌면 옛 반기 해가 다 빠진다.
-        mon = lambda k: (int(k[-10:-6]) - int(k[:4])) * 12 + int(k[-5:-3]) - int(k[5:7]) + 1
-        if cum and not any(mon(k) in (3, 9) for k in cum):
-            continue
-        yr = lambda d, y: [k for k in d if k.split("/")[1][:4] == y]
-        # 한 해 안에서 분기 매출이 2.5배 넘게 튀면(2억 위안 넘는 칸) 그 해는 안 쓴다 — 본토 쪽 누계가 기간마다 다른 기준일 때
-        # (윌세미 2018: 9개월 누계만 옴니비전 합병 뒤 기준 → 3Q18 이 2Q18 의 4.5배. CATL 2017 상장 전 숫자도 1Q 15억 → 2Q 48억).
-        def jumpy(y):
-            c = {mon(k): ra["cum"][k].get("营业额") for k in yr(ra["cum"], y)}
-            q = [c.get(3)] + [(c[m] - c[m - 3]) if c.get(m) is not None and c.get(m - 3) is not None else None for m in (6, 9, 12)]
-            for a_, b_ in zip(q, q[1:]):
-                if a_ and b_ and max(a_, b_) >= 2e8 and (a_ <= 0 or b_ <= 0 or not 0.4 <= b_ / a_ <= 2.5):
-                    return True
-            return False
-        add = {}
+        for k, v in cum.items():                  # 드물게 营运收入 쪽이 틀렸다(다탕발전 1H19 378억 · 본토 보고서와 营业额 는 450억)
+            t, o, w = v.get("营业额"), v.get("营运收入"), (ra["cum"].get(k) or {}).get("营业额")
+            if t and o and w and abs(t / w - 1) <= 0.005 < abs(o / w - 1):
+                cum[k] = dict(v, 营运收入=t)
+        if cum:
+            em[key] = rec = dict(rec, cum=cum)
+        own[key] = cum = dict(cum)
+        cum = dict(cum)
         ys_a = sorted({k.split("/")[1][:4] for k in ra["cum"]})
-        cut = max((y for y in ys_a if jumpy(y)), default="")    # 튄 해와 그 앞 해들은 기준이 다를 수 있어 통째로 안 쓴다
+        cut, fresh[key] = cut_year(key, cum, ra["cum"])
+        cut = max(cut, HK_A_FROM.get(key, ""))    # 튄 해와 그 앞 해들은 기준이 다를 수 있어 통째로 안 쓴다
+        acum[key] = {k: v for k, v in ra["cum"].items() if k.split("/")[1][:4] > cut}
+        if cum and not any(mon(k) in (3, 9) for k in cum):
+            continue                              # 홍콩에선 반기만 내는 회사(본토는 분기) — 안 섞는다. 아래에서 본토 분기로 통째로 세운다
+        add = {}
         for y in ys_a:
             if y <= cut:
                 continue
             # 홍콩 F10 이 그 해를 빠짐없이(누계 넷, 반기 회사면 둘) 가졌으면 그대로. 모자라면 그 해를 통째로 본토 값으로.
-            if len(yr(cum, y)) >= len(yr(ra["cum"], y)):
+            if sum(has_rev(cum[k]) for k in yr(cum, y)) >= sum(has_rev(ra["cum"][k]) for k in yr(ra["cum"], y)):
                 continue
             for k in yr(cum, y):
                 cum.pop(k)
@@ -1240,143 +1472,555 @@ def hk_long_fin(out):
             em[key] = dict(rec, cum=cum)
             CN_A_ADDED[key] = sorted(k.split("/")[1] for k in add)
 
-    def mlist(st, en):
-        y, m = int(en[:4]), int(en[5:7])
-        n = (int(en[:4]) - int(st[:4])) * 12 + int(en[5:7]) - int(st[5:7]) + 1
-        out_ = []
-        for _ in range(n):
-            out_.append(f"{y}-{m:02d}")
-            m -= 1
-            if m == 0:
-                y, m = y - 1, 12
-        return n, out_
+    learned = {}                                  # (통화, 달) -> 환율. 표에 없는 새 달은 겹치는 회사들의 비율에서 구한다
 
-    def rate(cur, st, en, how):
+    def rate(cur, en):
         if cur == "CNY":
             return 1.0
-        tab = fx.get(cur) or {}
-        n, yms = mlist(st, en)
-        if how == "end":
-            return (tab.get(yms[0]) or [None, None])[1]
-        got = [tab[x][0] for x in yms if x in tab]
-        return sum(got) / len(got) if len(got) == n else None
+        return (fix.get(cur) or {}).get(en[:7]) or learned.get((cur, en[:7]))
 
-    def derive(cum, cur, how, item):
-        """누계 {"시작/끝": {항목: 위안}} -> [{end, rev, opi, ni}] (환율을 누계마다 걸고 나서 뺀다)."""
-        c = {}
+    def whole_k(x, r):
+        """위안 값 ÷ 환율이 천 단위에 떨어지나 -> (그 정수, 떨어졌나)."""
+        v = x / r
+        k = round(v / 1e3) * 1e3
+        return k, abs(v - k) <= 2 + abs(v) * 1e-12
+
+    def orig(x, r):
+        """위안 값 -> 회사가 낸 값. 천 단위에 떨어지면 그 정수로 — 환율 반올림 찌꺼기를 남기지 않는다."""
+        k, ok = whole_k(x, r)
+        return k if r != 1.0 and ok else x / r
+
+    COST = ("销售及分销费用", "研发费用")
+
+    def periods(cum, cur, item):
+        """누계 {"시작/끝": {항목: 위안}} -> {끝: {달수: {end, rev, opi, opc, gp, ni}}} (환율을 누계마다 걸고 나서 뺀다).
+        3 = 분기, 6 = 회계연도 앞·뒤 반기(4~9월 토막은 아니다), 9·12 = 누계 그대로(잘못 앉은 칸을 알아보는 데만 쓴다).
+        cost = 그 기간을 만든 누계들에 판매비·연구개발비 칸이 있었나 — 두 누계의 비용 칸 짜임이 다르면 본업 영업이익을 못 믿는다."""
+        by = {}
+        # 총매출 칸이 없는 누계가 낀 해(본토 해를 보탠 해)는 그 해를 통째로 营业额 로 — 한 해 안에서 두 항목을 섞어 빼지 않는다
+        lack = {k[:10] for k, v in cum.items() if v.get("营运收入") is None and v.get("营业额") is not None} if item == "营运收入" else ()
         for k, v in cum.items():
             st, en = k.split("/")
-            r = rate(cur, st, en, how)
-            n, _ = mlist(st, en)
-            if r and v.get(item) is not None:
-                # opc: 본업 영업이익(毛利 − 판매비 − 관리비 − 연구개발비). 经营溢利 에는 투자 처분익·공정가치 평가익이 섞인다
-                # (우시앱텍 4Q25 70% · 2Q18 46% — 회원님 12/17 "OPM 맞아?"). 아래에서 stockanalysis 영업이익과 더 잘 맞는 쪽을 쓴다.
-                opc = (v["毛利"] - v["行政开支"] - (v.get("销售及分销费用") or 0) - (v.get("研发费用") or 0)) * r \
-                    if v.get("毛利") is not None and v.get("行政开支") is not None else None
-                c[(st, en)] = (n, {"rev": v[item] * r,
-                                   "gp": v["毛利"] * r if v.get("毛利") is not None else None,   # 실적 차트 GPM(12/21)
-                                   "opi": v["经营溢利"] * r if v.get("经营溢利") is not None else None,
-                                   "opc": opc,
-                                   "ni": v["股东应占溢利"] * r if v.get("股东应占溢利") is not None else None})
-        q = any(n in (3, 9) for n, _ in c.values())
-        step = 3 if q else 6
-        pts = []
-        for (st, en), (n, v) in c.items():
-            if n % step or n > 12 or en < "2017-01-01":
+            n, r = mon(k), rate(cur, en)
+            rev = v.get("营业额" if st in lack else item)
+            if rev is None and v.get("营运收入") == 0:
+                rev = 0.0                         # 매출이 없던 누계(신약 개발 회사의 첫해 상반기) — 0 으로 두어야 그 뒤 반기를 뺄 수 있다
+            if n not in (3, 6, 9, 12) or not r or rev is None:
                 continue
-            if n != step:
-                prev = next((pv for (s2, _), (n2, pv) in c.items() if s2 == st and n2 == n - step), None)
-                if not prev:
-                    continue
-                v = {k: (v[k] - prev[k]) if v[k] is not None and prev[k] is not None else None for k in v}
-            if v["rev"]:
-                e = date.fromisoformat(en)
-                pts.append(dict(v, end=en, mid=(e - timedelta(days=45 if q else 90)).isoformat()))
-        return ("Q" if q else "H"), sorted(pts, key=lambda p: p["end"])
+            # opc: 본업 영업이익(毛利 − 판매비 − 관리비 − 연구개발비). 经营溢利 에는 투자 처분익·공정가치 평가익이 섞인다
+            # (우시앱텍 4Q25 70% · 2Q18 46% — 회원님 12/17 "OPM 맞아?"). 아래에서 stockanalysis 영업이익과 더 잘 맞는 쪽을 쓴다.
+            opc = v["毛利"] - v["行政开支"] - (v.get("销售及分销费用") or 0) - (v.get("研发费用") or 0) \
+                if v.get("毛利") is not None and v.get("行政开支") is not None else None
+            by.setdefault(st, {})[n] = (en, {a: None if x is None else orig(x, r) for a, x in (
+                ("rev", rev), ("gp", v.get("毛利")), ("opi", v.get("经营溢利")), ("opc", opc), ("ni", v.get("股东应占溢利")))},
+                tuple(v.get(c) is not None for c in COST))
+        got = {}
+        for g in by.values():
+            for n, (en, v, cs) in g.items():
+                for p in (0, 3, 6, 9):
+                    if p >= n or (p and p not in g) or (n, p) == (9, 3) or en < "2017-01-01":
+                        continue
+                    w = v if not p else {a: (v[a] - g[p][1][a]) if v[a] is not None and g[p][1][a] is not None else None for a in v}
+                    if w["rev"]:
+                        e = date.fromisoformat(en)
+                        got.setdefault(en, {}).setdefault(n - p, dict(
+                            w, end=en, mid=(e - timedelta(days=45 if n - p == 3 else 85)).isoformat(),
+                            cost=cs if not p or cs == g[p][2] else None, use=(en,) if not p else (en, g[p][0]),
+                            base0=g[p][0] if p and g[p][1]["rev"] == 0 else None))
+        return got
 
-    used = skip = core = 0
-    rst = []
+    # 표에 없는 새 달(다음 분기부터) — 그 달에 끝난 누계 ÷ stockanalysis 의 같은 기간 합. 다섯 곳 넘게, 60% 넘게 0.05% 안에 모일 때만 쓴다.
+    miss = {}
     for key, rec in em.items():
-        sa = out.get(key)
-        if not sa or not sa.get("points") or not rec.get("cum"):
+        sa = out.get(key) or {}
+        cur = sa.get("cur") or ""
+        if cur in ("", "CNY") or sa.get("freq") not in ("Q", "H"):
+            continue
+        new = [k for k in rec.get("cum") or {} if not rate(cur, k[-10:]) and mon(k) in (3, 6, 9, 12) and tot(rec["cum"][k])]
+        if not new:
+            continue
+        sp = {p["end"]: p["rev"] for p in fold_fake_quarters(dedup_points(sa["points"])) if p.get("end") and p.get("rev")}
+        for k in new:
+            st, en = k.split("/")
+            for step in (3, 6):                   # 누계를 빈틈없이 덮는 점들의 합
+                es = [near((date.fromisoformat(en) - timedelta(days=round(30.44 * step * i))).isoformat(), sp) for i in range(mon(k) // step)]
+                if es and all(es) and len(set(es)) == len(es) and min(es) > st:
+                    miss.setdefault((cur, en[:7]), []).append(tot(rec["cum"][k]) / sum(sp[e] for e in es))
+                    break
+    for ck, rs in miss.items():
+        m_ = mid_of(rs)
+        if len(rs) >= 5 and sum(abs(r / m_ - 1) <= 5e-4 for r in rs) >= 0.6 * len(rs):
+            learned[ck] = m_
+    if learned:
+        print("  홍콩 고시환율 표에 없는 달 — 겹치는 회사 비율로 구함: " + " ".join(f"{c} {m_} {r:.5g}" for (c, m_), r in sorted(learned.items())))
+
+    def fit(cum, cur, base, folded, raw=()):
+        """겹치는 기간 매출로 주기(석 달·여섯 달)·매출 항목·붙이는 방식을 정한다. 못 붙이면 까닭(글자)."""
+        sp = {p["end"]: p for p in base if p.get("end") and p.get("rev")}
+        recent = set(sorted(sp)[-6:])
+        cand = {}                                 # stockanalysis 의 최근 점들이 석 달 값과 맞나, 여섯 달 값과 맞나
+        for item in ITEMS:
+            got = periods(cum, cur, item)
+            for step in (3, 6):
+                prs = [(got[e][step], sp[near(e, sp)]) for e in sorted(got) if step in got[e] and near(e, sp)]
+                er = [abs(p["rev"] / q["rev"] - 1) for p, q in prs]
+                share = sum(x <= 0.02 for x in er) / len(er) if er else 0
+                # 두 매출 항목이 다 맞으면 더 긴 쪽(본토 해를 보탠 회사는 '营运收入' 칸이 그 해에 없다)
+                sc = (sum(x <= 0.01 for x, (p, q) in zip(er, prs) if q["end"] in recent), share >= 0.8,
+                      sum(step in g for g in got.values()), share, -mid_of(er) if er else 0)
+                if step not in cand or sc > cand[step][0]:
+                    cand[step] = (sc, got, prs, er)
+        step = 6 if folded or half_yearly(base) else 3
+        if not folded and cand[3][0][0] != cand[6][0][0]:
+            step = 3 if cand[3][0][0] > cand[6][0][0] else 6
+        _, got, prs, er = cand[step]
+        # 잘못 앉은 칸 — 길이가 다른 값이 한 칸에 들어온 것: 첫 칸이 연간 값인 상장 초기 회사, 반기 줄에 앉은 석 달 값(FS 2H25 791 = 4분기만,
+        # 여섯 달은 1,566). 짝에서 빼고 화면에서도 뺀다.
+        wrong = set()
+        for e, q in sp.items():
+            g = got.get(near(e, got) or "") or {}
+            if step in g and abs(g[step]["rev"] / q["rev"] - 1) <= 0.02:
+                continue
+            # 같은 해의 짧은 누계에 매출 칸이 아예 없으면(그때까지 매출 0) 연간 값이 곧 하반기 값이다 — 잘못 앉은 것이 아니다
+            none_yet = any(k.split("/")[1] < e and days(k.split("/")[1], e) < 300 and k[:10] > "%d%s" % (int(e[:4]) - 1, e[4:]) and
+                           not any(v.get(i) for i in ITEMS) for k, v in cum.items())
+            if any(n != step and abs(w["rev"] / q["rev"] - 1) <= 1e-3 for n, w in g.items()) and not none_yet:
+                wrong.add(e)
+        # 접으면서 버린 짝 없는 분기(FS 4Q24·4Q25)가 동방재부의 석 달 값과 천 단위까지 같은 것도 같은 증거다
+        lone = [(p, got.get(near(p["end"], got) or "") or {}) for p in raw if folded and p.get("end") and p.get("rev") and not near(p["end"], sp, 100)]
+        same = len(wrong) + sum(3 in g and abs(g[3]["rev"] / p["rev"] - 1) <= 1e-4 for p, g in lone)
+        if not prs and same < 2:                  # 둘 넘게 천 단위까지 같으면(길이만 다르다) 같은 숫자를 쓰는 소스다
+            return "매출 항목 없음" if not any(v.get(i) for v in cum.values() for i in ITEMS) else "환율 없음" if not got else "겹치는 기간 없음"
+        er = [x for x, t in zip(er, prs) if t[1]["end"] not in wrong]
+        prs = [t for t in prs if t[1]["end"] not in wrong]
+        k = 3 if step == 3 else 2
+        if (prs and (max(er) <= 1e-4 or (len(prs) >= 2 and sum(x <= 0.02 for x in er) >= 0.8 * len(er)))) or (not prs and same >= 2):
+            mode = "맞음"                          # 하나뿐이어도 천 단위까지 똑같으면 우연이 아니다
+        elif len(prs) >= 3 and all(x <= 0.005 for x in er[-2:]) and \
+                all(0.85 <= p["rev"] / q["rev"] < 1 for (p, q), x in zip(prs, er) if x > 0.02):
+            # 회사가 매각 사업을 빼고 최근 분기를 다시 써서(우시앱텍 2025 — 동방재부는 다시 쓴 값, 야후는 처음 값) 맞는 칸이 80% 밑이면:
+            # 가장 최근 두 칸이 0.5% 안에서 맞고 안 맞는 칸이 모두 동방재부 쪽이 85~100%(뺀 만큼 작다)일 때만 받아들인다.
+            mode = "다시 쓴 기준"
+        elif len(er) >= k and all(x <= 0.01 for x in er[:k]):
+            mode = "경계"
+        else:
+            return "매출이 안 맞음"
+        return {"step": step, "got": got, "prs": prs, "er": er, "wrong": wrong, "mode": mode}
+
+    def closer(prs, keys=("opc", "opi"), ref="opi"):
+        """이익 정의 고르기 — 겹치는 기간의 이익률이 상대 쪽(ref)에 가장 가까운 것 -> (이름, 같은 정의인가, 이익률 차이, 이어도 되나).
+        이익률끼리 견주므로 통화가 달라도 된다. 차이 = 칸마다의 차이를 10%p 에서 자른 평균(한 칸만 크게 튀는 정의보다 고르게 가까운 정의를).
+        같은 정의 = 열에 여덟 칸이 5% 안(비율) 또는 1%p 안 · 또는 절반 넘게 1%p 안 · 또는 옛 칸과 맞닿은 세 칸이 1%p 안.
+        이어도 되나 = 차이 가운뎃값이 3%p 안이고, 크게(10%p · 2할 넘게) 다른 칸이 열에 하나도 안 된다(일회성 손익이 섞인 정의가 아니다)."""
+        best = (keys[0], False, None, False)
+        for k in keys:
+            d = [(p[k] / p["rev"], q[ref] / q["rev"]) for p, q in prs if p.get(k) is not None and q.get(ref) and q.get("rev")]
+            if d:
+                e = [abs(x - y) for x, y in d]
+                g, m_ = sum(min(x, 0.1) for x in e) / len(e), mid_of(e)
+                same = sum(x <= 0.01 or abs(a / b - 1) <= 0.05 for x, (a, b) in zip(e, d)) >= 0.8 * len(d) or \
+                    (len(d) >= 3 and (m_ <= 0.01 or max(e[:3]) <= 0.01))
+                near_ = m_ <= 0.03 and sum(x > 0.1 and abs(a / b - 1) > 0.2 for x, (a, b) in zip(e, d)) < 0.1 * len(d)
+                if best[2] is None or (same, -g) > (best[1], -best[2]):
+                    best = (k, same, g, near_)
+        return best
+
+    def trust(pts, seen=None):
+        """본업 영업이익을 못 믿을 칸은 비운다 — 빼는 두 누계의 비용 칸 짜임이 다르거나, 요즘은 따로 내는 연구개발비 칸이 옛 기간에만 비었을 때.
+        홍콩 F10 에만 쓴다 — 본토 손익계산서는 연구개발비 칸이 없던 때(~2018) 관리비가 그것을 품고 있어 빼는 합이 같다."""
+        rd = [p for p in (seen or pts)[-6:] if p.get("cost")]
+        rd = bool(rd) and sum(p["cost"][1] for p in rd) >= 0.8 * len(rd)
+        return [dict(p, opc=None) if p.get("opc") is not None and (p["cost"] is None or (rd and not p["cost"][1])) else p for p in pts]
+
+    def points(pts, k, step):
+        lab = h_label if step == 6 else q_label
+        return [dict({a: p.get(a) for a in ("rev", "gp", "ni", "end", "mid")}, opi=p.get(k), label=lab(p["end"], p["mid"])) for p in pts]
+
+    def cadence(cum):
+        """요즘(가장 최근 두 회계연도) 분기를 다 내나, 반기만 내나."""
+        g = {}
+        for k in cum:
+            g.setdefault(k[:10], set()).add(mon(k))
+        full = [g[s] for s in sorted(g) if 12 in g[s]][-2:]
+        return 3 if full and all({3, 6, 9, 12} <= x for x in full) else 6
+
+    def whole(key, sa, cum, cur, item, step, k, why):
+        """대볼 분기가 없거나 바꿔 세워야 하는 회사 — 한 소스의 누계로 한 줄을 통째로."""
+        got = periods(cum, cur, item)
+        pts = [got[e][step] for e in sorted(got) if step in got[e]]
+        pts = pts if key in HK_CN_LINE else trust(pts)
+        if item == "毛利":
+            pts = [dict(p, gp=None) for p in pts]
+        if len(pts) < 2:
+            return False
+        HK_SHORT[key] = dict(sa)                         # '정체·적자' 규칙은 잇기 전 점으로(hk_weak)
+        out[key] = dict(sa, freq="Q" if step == 3 else "H", cur=cur, points=points(pts, k, step), src="em")
+        HK_WHOLE[key] = why
+        return True
+
+    # --- 대볼 분기가 없거나 바꿔 세울 회사 먼저
+    for key in list(em):
+        sa, cum = out.get(key) or {}, em[key].get("cum") or {}
+        have = sa.get("points") if sa.get("freq") in ("Q", "H") else None
+        cur = sa.get("cur") or "CNY"
+        if key in HK_SAME_JP and not have and (out.get(HK_SAME_JP[key]) or {}).get("points"):
+            jp, HK_SHORT[key] = out[HK_SAME_JP[key]], dict(sa)
+            out[key] = dict(sa, **{a: b for a, b in jp.items() if a in ("freq", "cur", "src")}, points=[dict(p) for p in jp["points"]])
+            HK_WHOLE[key] = "도쿄 상장본"
+        elif key in HK_REAL_CUR and have:
+            c, hk = HK_REAL_CUR[key], own.get(key, cum)
+            # 천 단위에 떨어지는 누계만 — 선전국제의 9개월 누계는 자회사(선전고속도로)가 위안으로 낸 숫자다
+            fits = {k: v for k, v in hk.items() if rate(c, k[-10:]) and all(whole_k(x, rate(c, k[-10:]))[1] for x in v.values() if x)}
+            if len(fits) < 0.85 * len(hk) or days(max(k[-10:] for k in fits), max(p["end"] for p in have if p.get("end"))) > 100:
+                print(f"  ! {key} 이제 {c} 로 안 내는 듯 — HK_REAL_CUR 를 다시 볼 것(천 단위에 떨어지는 누계 {len(fits)}/{len(hk)})")
+                continue
+            hk, step = fits, cadence(fits)
+            got = periods(hk, c, "营运收入")
+            base = fold_fake_quarters(dedup_points(have))
+            ends = [p["end"] for p in base if p.get("rev") and p.get("opi")]
+            k = closer([(got[e][step], next(p for p in base if p["end"] == near(e, ends))) for e in got if step in got[e] and near(e, ends)])[0]
+            whole(key, {a: b for a, b in sa.items() if a != "eps"}, hk, c, "营运收入", step, k, "실제 보고 통화")
+        elif key in acum and acum[key] and cur == "CNY" and \
+                (not have or (own[key] and not any(mon(k) in (3, 9) for k in own[key]) and half_yearly(dedup_points(have)))):
+            # A+H — 본토 손익(따로 온 소스)이 홍콩 F10 과 같은 기간에서 맞을 때 본토 분기로 통째로 세운다(회원님 — A+H 는 분기로).
+            # 대볼 점이 없으면 2% 안 80% 이상(네 기간 넘게) + 야후 연간이 있으면 그것과도 2% 안. 반기 화면을 바꿀 때는 1% 안이어야 하고 최근 둘은 꼭.
+            a, tol = acum[key], 0.01 if have else 0.02
+            both = sorted((k for k in own[key] if k in a and tot(own[key][k]) and a[k].get("营业额")), key=lambda k: k[-10:])
+            hit = [abs(tot(own[key][k]) / a[k]["营业额"] - 1) <= tol for k in both]
+            year = {k[-10:]: v["营业额"] for k, v in a.items() if mon(k) == 12 and v.get("营业额")}
+            ann = [abs(year[near(p["end"], year)] / p["rev"] - 1) <= 0.02 for p in (sa.get("points") or []) if not have and p.get("rev") and near(p["end"], year)]
+            # 매출 정의만 다른 회사(징허집적 02249 · 딩타이 01377 — 홍콩 쪽은 기타 매출을 뺀 값이라 1~7% 작다): 귀속 순이익이 모든 기간(넷 넘게)
+            # 0.1% 안으로 똑같으면 같은 회사 같은 기간이다. 본토 보고서 매출로 세운다(홍콩 3·9개월 칸은 본토 값이라 홍콩끼리는 못 뺀다).
+            ni = [(own[key][k].get("股东应占溢利"), a[k].get("股东应占溢利")) for k in both]
+            twin = not have and len(ni) >= 4 and all(x and y and abs(x / y - 1) <= 1e-3 for x, y in ni) and \
+                all(abs(tot(own[key][k]) / a[k]["营业额"] - 1) <= 0.1 for k in both)
+            if (len(hit) >= (3 if have else 4) and sum(hit) >= 0.8 * len(hit) and all(hit[-2:]) or twin) and all(ann):
+                HK_CN_LINE.add(key)
+                whole(key, sa, a, "CNY", "营业额", 3, "opc" if any(v.get("毛利") for v in a.values()) else "opi",
+                      "본토 분기로 바꿈" if have else "본토 손익(대볼 점 없음)")
+            elif not have:
+                HK_LONG_WHY[key] = "본토·홍콩 매출이 다름"
+        elif not have and sa.get("points") and cum:
+            # 연간만 온 회사(허치메드·페레티) — 동방재부 연간 누계가 야후 연매출과 모두 1% 안(두 해 넘게)인 항목을 매출로
+            ys = {k[-10:]: v for k, v in cum.items() if mon(k) == 12 and rate(cur, k[-10:])}
+            for item in ITEMS + ("毛利",):
+                prs = [(ys[near(p["end"], ys)].get(item), p) for p in sa["points"] if p.get("rev") and near(p["end"], ys)]
+                if len(prs) >= 2 and all(x and abs(x / rate(cur, near(p["end"], ys)) / p["rev"] - 1) <= 0.01 for x, p in prs):
+                    got = periods(cum, cur, item)
+                    k = closer([(got[near(p["end"], ys)][12], p) for _, p in prs if 12 in (got.get(near(p["end"], ys)) or {})])[0]
+                    whole(key, sa, cum, cur, item, cadence(cum), k, "야후 연간으로 검산")
+                    break
+
+    # --- stockanalysis 분기·반기가 있는 회사 — 없는 기간만 채운다
+    def foreign(k, v, cur):
+        """이 누계를 낸 통화가 지금 줄의 통화와 다른가 — 다른 통화의 고시환율로만 모든 값이 천 단위에 떨어지면(화룬가스는 2023년 상반기까지
+        홍콩 달러, 지금은 위안). 그런 기간은 새로 붙이지 않는다(통화를 환산하지 않는다)."""
+        xs = [x for x in v.values() if x]
+        whole_in = lambda c: bool(rate(c, k[-10:])) and all(whole_k(x, rate(c, k[-10:]))[1] for x in xs)
+        return len(xs) >= 3 and not whole_in(cur) and any(whole_in(c) for c in ("HKD", "USD", "CNY") if c != cur)
+
+    def hand_rev(key, cur, step, base):
+        """공시에서 손으로 읽은 사업부 합(data/seg_hand/hk_*.json) -> {끝날: 총매출}. 지금 화면 칸과 열에 여덟 넘게 1% 안일 때만(네 칸 넘게)."""
+        try:
+            d = json.loads((HERE / "data" / "seg_hand" / (key.replace(":", "_") + ".json")).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return {}
+        if (d.get("cur") or cur) != cur or d.get("unit") not in (None, "million"):
+            return {}
+        h = {r["end"]: 1e6 * sum(x for x in (r.get("v") or {}).values() if x) for r in ((d.get("seg") or {}).get("periods") or [])
+             if r.get("months") == step and r.get("end")}
+        sp = {p["end"]: p["rev"] for p in base if p.get("end") and p.get("rev")}
+        ok = [abs(h[e] / sp[near(e, sp)] - 1) <= 0.01 for e in h if near(e, sp)]
+        return {e: x for e, x in h.items() if x} if len(ok) >= 4 and sum(ok) >= 0.8 * len(ok) else {}
+
+    n_used, core, edge, cn_only, rst, moved, byhand = {}, 0, [], [], [], {}, []
+    for key, rec in em.items():
+        sa, cum = out.get(key), rec.get("cum")
+        if key in HK_WHOLE or not sa or not sa.get("points") or not cum or sa.get("freq") not in ("Q", "H"):
             continue
         cur = sa.get("cur") or ""
-        sp = {p["end"]: p for p in sa["points"] if p.get("end") and p.get("rev")}
-        sa_h = half_yearly(sa["points"]) if len(sp) >= 3 else None
+        raw = dedup_points(sa["points"])
+        hc = hand.get(key) if key in HK_NEW_FX else None
+        if hc:
+            raw = [dict(p, rev=hc[q_label(p["end"])]) if p.get("end") and p.get("rev") and q_label(p["end"]) in hc else p for p in raw]
+        base = fold_fake_quarters(raw)
+        folded = len(base) < len(raw)
+        if not any(p.get("end") and p.get("rev") for p in base):
+            continue
+        f = fit(cum, cur, base, folded, raw)
+        # was: 전부터 이어 붙던 회사(접지 않은 원래 점과 그대로 견줘도 매출이 맞는 곳) — 화면에 있던 영업이익을 비우지 않는다.
+        # plain: 그 가운데 주기도 그대로인 곳 — 화면 값이 안 바뀌게 영업이익·GPM 을 하던 대로 고른다. cn: 본토 손익만으로 채우나.
+        was = isinstance(f, dict) and f["mode"] != "경계" and key not in HK_NEW_FX and any(map(has_rev, own.get(key, cum).values()))
+        plain = cn = False
+        if was:
+            sp0 = {p["end"]: p["rev"] for p in raw if p.get("end") and p.get("rev")}
+            n0 = 3 if any(mon(k) in (3, 9) and v.get("营业额") is not None for k, v in cum.items()) else 6
+            e0 = [abs(g[n0]["rev"] / sp0[near(e, sp0)] - 1) <= 0.02 for e, g in f["got"].items() if n0 in g and near(e, sp0)]
+            was = (len(sp0) < 3 or half_yearly(raw) == (n0 == 6)) and \
+                (f["mode"] == "다시 쓴 기준" or (len(e0) >= 2 and sum(e0) >= 0.8 * len(e0))) and \
+                any(n0 in g and g[n0]["base0"] is None and not near(e, sp0) for e, g in f["got"].items())      # 채울 칸이 있었나
+            plain = was and f["step"] == n0
+        if acum.get(key) and cur == "CNY" and not (isinstance(f, dict) and f["mode"] == "다시 쓴 기준"):
+            # A+H — 홍콩 F10 이 안 맞거나, 본토 손익이 stockanalysis 와 더 똑같거나, 홍콩 F10 에 두 회계기준이 섞였으면 본토 손익만으로.
+            # stockanalysis 점의 80% 넘게를 덮고 '맞음'이어야 한다.
+            g = fit(acum[key], cur, base, folded)
+            tight = lambda h: sum(x <= 1e-3 for x in h["er"]) / max(1, len(h["er"]))
+            cn = isinstance(g, dict) and g["mode"] == "맞음" and len(g["prs"]) >= max(3, 0.8 * sum(1 for p in base if p.get("rev"))) and \
+                (isinstance(f, str) or f["mode"] == "경계" or tight(g) >= tight(f) + 0.1 or mixed(own[key], cna[key]["cum"]))
+            if cn:
+                hk = f["got"] if isinstance(f, dict) else periods(cum, cur, "营运收入")
+                if isinstance(f, dict) and f["mode"] == "맞음":    # 본토에서 잘린 해는 홍콩 F10 값 그대로 둔다
+                    ys = {e[:4] for e in g["got"]}
+                    g["got"] = dict({e: v for e, v in hk.items() if e[:4] not in ys}, **g["got"])
+                f, plain = g, False
+                cn_only.append(key)
+                HK_CN_LINE.add(key)
+            elif isinstance(f, str) and isinstance(g, str):
+                f = "본토 매출과도 다름"
+                # 따로 온 두 소스(본토 보고서·홍콩 F10)가 모든 기간에서 같은데(1% 안 · 네 기간 넘게) 야후 분기만 한 칸도 안 맞으면 야후가 틀린 것이다
+                # (에스턴 02715 1Q25 매출: 야후 997 · 두 보고서 1,244백만 위안) — 본토 분기로 통째로 세운다.
+                a, h = acum[key], own[key]
+                two = [abs(tot(h[k]) / a[k]["营业额"] - 1) for k in h if k in a and tot(h[k]) and a[k].get("营业额")]
+                aq = {e: x[3]["rev"] for e, x in periods(a, cur, "营业额").items() if 3 in x}
+                off = [abs(p["rev"] / aq[near(p["end"], aq)] - 1) for p in base if p.get("end") and p.get("rev") and near(p["end"], aq)]
+                if len(two) >= 4 and max(two) <= 0.01 and len(off) >= 3 and min(off) > 0.02:
+                    HK_CN_LINE.add(key)
+                    if whole(key, sa, a, "CNY", "营业额", 3, "opc" if any(v.get("毛利") for v in a.values()) else "opi", "본토 손익(야후 분기가 틀림)"):
+                        continue
+        if isinstance(f, str):
+            HK_LONG_WHY[key] = f
+            continue
+        step, got, prs, er, wrong, mode = (f[a] for a in ("step", "got", "prs", "er", "wrong", "mode"))
+        if plain and key in CN_A_ADDED:
+            # 전에는 튀었다고 안 쓰던 본토 해 — 홍콩 F10 끼리 빼서 나오는 칸은 그 값 그대로 둔다(이노케어 2021: 1·2분기만 본토, 3·4분기는 전부터 홍콩 값)
+            hk = periods(own[key], cur, "营运收入")
+            for e in got:
+                w = (hk.get(e) or {}).get(step) if e[:4] <= fresh[key] else None
+                if w and step in got[e] and abs(w["rev"] / got[e][step]["rev"] - 1) <= 0.002:
+                    got[e][step] = w
+        good = [t for t, x in zip(prs, er) if x <= 0.02]
+        pts = [got[e][step] for e in sorted(got) if step in got[e]]
+        gk = "gp"
+        if plain:
+            # 영업이익 정의 — 본업(opc)이 stockanalysis 와 맞고 모든 기간에 있으면 본업, 아니면 经营溢利(12/17). 经营溢利 가 stockanalysis 와
+            # 안 맞으면 겹치는 칸도 고른 것으로 맞춘다(한 줄 한 정의).
+            def agree(k):
+                ok = [abs(p[k] / q["opi"] - 1) <= 0.05 for p, q in (good if mode != "맞음" else prs) if p.get(k) and q.get("opi")]
+                return bool(ok) and sum(ok) / len(ok) >= 0.8
+            # (매출 0 인 누계를 뺀 칸은 毛利 칸이 없어 본업을 못 셈한다 — 그 칸 하나 때문에 줄 전체의 정의가 바뀌지 않게 여기서는 안 본다)
+            k = "opc" if all(p.get("opc") is not None for p in pts if p.get("opi") is not None and p["base0"] is None) and agree("opc") else "opi"
+            same, blank = agree("opi"), False
+        else:
+            # 새로 붙는 회사 — 이익률이 stockanalysis 와 가장 가까운 정의. 3%p 넘게 벌어지면 옛 칸을 비운다(정의가 다른 값을 이어 붙이지 않는다).
+            if cn:                                # 본토 정의가 멀면 홍콩 F10 의 이익을 본다(매출은 본토 그대로)
+                h = {p["end"]: p for p in trust([hk[e][step] for e in sorted(hk) if step in hk[e]])}
+                for i, p in enumerate(pts):
+                    w = h.get(near(p["end"], h) or "")
+                    pts[i] = dict(p, opc2=w["opc"], opi2=w["opi"], gp2=w["gp"] / w["rev"] * p["rev"] if w["gp"] is not None else None) if w else p
+                by = {p["end"]: p for p in pts}
+                good = [(by[p["end"]], q) for p, q in good]
+            else:
+                pts = trust(pts, [p for p, _ in prs])
+            k, same, gap, ok = closer(good)
+            gk, g_same, gg, g_ok = closer(good, ("gp",), "gp")
+            if cn:
+                full = [a for a in ("opc2", "opi2") if sum(p.get(a) is not None for p in pts) >= 0.9 * sum(p.get(k) is not None for p in pts)]
+                k2, same2, gap2, ok2 = closer(good, full) if full else (k, False, None, False)
+                if gap2 is not None and not same and (gap is None or same2 or gap2 < gap - 0.003):
+                    k, same, gap, ok = k2, same2, gap2, ok2
+                _, g_same2, gg2, g_ok2 = closer(good, ("gp2",), "gp")
+                if gg2 is not None and (gg is None or gg2 < gg - 0.003):
+                    gk, g_same, gg, g_ok = "gp2", g_same2, gg2, g_ok2
+            same = same or (was and len(good) < 3)            # 막 상장해 겹치는 칸이 둘뿐 — 정의를 못 가린다. 빈칸만 채우고 있던 칸은 그대로
+            blank = not same and not was and (mode == "경계" or not ok)
+            if gap is None and mode != "경계" and not any(q.get("opi") is not None for q in base):
+                # stockanalysis 에 영업이익이 아예 없는 회사 — 섞일 것이 없으니 한 줄을 모두 이 소스로
+                k, blank = "opc" if sum(p.get("opc") is not None for p in pts) >= 0.8 * len(pts) else "opi", False
+            if gg is not None and not g_same and not g_ok:
+                gk = None
+        core += k in ("opc", "opc2")
+        pts = points([dict(p, gp=p.get(gk) if gk else None) for p in pts], k, step)
+        have = [p["end"] for p in base if p.get("end") and p.get("rev") and p["end"] not in wrong]
+        add = [dict(p, opi=None) if blank else p for p in pts if not near(p["end"], have)]
+        if not plain:
+            alien = {k_[-10:] for k_, v in cum.items() if foreign(k_, v, cur)}
+            out_ = {p["end"] for p in add} & {e for e, g in got.items() if step in g and alien & set(g[step]["use"])}
+            if out_:
+                add = [p for p in add if p["end"] not in out_]
+                moved[key] = len(out_)
+        if not was and prs:                       # 맞닿은 칸이 맞는(2% 안) 곳에서만 — 맨 앞 겹침보다 앞, 그리고 앞뒤 이웃이 다 맞는 빈칸
+            off = {t[0]["end"]: x for t, x in zip(prs, er)}
+            es = sorted(off)
 
-        def near(e):
-            d = date.fromisoformat(e)
-            best = min(sp, key=lambda x: abs((date.fromisoformat(x) - d).days), default=None)
-            return sp[best] if best and abs((date.fromisoformat(best) - d).days) <= 10 else None
-        best = None
-        for item in ("营业额", "营运收入"):
-            for how in ("avg", "end"):
-                fq, pts = derive(rec["cum"], cur, how, item)
-                pairs = [(p, near(p["end"])) for p in pts]
-                pairs = [(p, q) for p, q in pairs if q]
-                if len(pairs) < 2 or (sa_h is not None and sa_h != (fq == "H")):
-                    continue
-                errs = sorted(abs(p["rev"] / q["rev"] - 1) for p, q in pairs)
-                sc = (sum(x <= 0.02 for x in errs) / len(errs), -errs[len(errs) // 2])
-                if not best or sc > best[0]:
-                    best = (sc, pts, pairs)
-        # 회사가 매각 사업을 빼고 최근 분기를 다시 써서(우시앱텍 2025 — 동방재부는 다시 쓴 값, 야후는 처음 값) 맞는 칸이 80% 밑이면:
-        # 가장 최근 두 칸이 0.5% 안에서 맞고 안 맞는 칸이 모두 동방재부 쪽이 85~100%(뺀 만큼 작다)일 때만 받아들인다.
-        # 이때 안 맞는 칸은 짝에서 뺀다(영업이익 비교도 맞는 칸으로만).
-        if best and best[0][0] < 0.8:
-            _, pts_, pairs_ = best
-            pr = sorted(pairs_, key=lambda t: t[0]["end"])
-            ok_ = lambda t: abs(t[0]["rev"] / t[1]["rev"] - 1) <= 0.02
-            if len(pr) >= 3 and all(abs(p["rev"] / q["rev"] - 1) <= 0.005 for p, q in pr[-2:]) and \
-                    all(0.85 <= p["rev"] / q["rev"] < 1 for p, q in pr if not ok_((p, q))):
-                best = ((1.0, 0), pts_, [t for t in pr if ok_(t)], True)
-        if not best or best[0][0] < 0.8:
-            skip += 1
+            def open_(e):
+                b, a = [x for x in es if x < e], [x for x in es if x > e]
+                lim = 0.01 if mode == "경계" else 0.02
+                return (not b or off[b[-1]] <= lim) and (not a or off[a[0]] <= lim) and (a or (len(b) > 1 and off[b[-2]] <= lim))
+            add = [p for p in add if open_(p["end"]) and (not hc or abs(p["rev"] / hc.get(p["label"], p["rev"]) - 1) <= 0.02)]
+        if not any(p["rev"] < 0 for p in base if p.get("rev")):
+            add = [p for p in add if p["rev"] > 0]          # 연간만 다시 써서 빼면 음수가 되는 칸(BC테크놀로지 2H21)
+        # 연간만 나중에 다시 쓴 해는 빼서 만든 칸이 틀린다(시노바이오팜 2H22: 다시 쓴 연간 260억 − 옛 상반기 152억 = 108억, 공시는 136억) —
+        # 공시에서 손으로 읽은 사업부 합이 있으면 매출을 그것으로 고치고, 기준이 섞인 이익은 비운다. 새로 붙는 회사는 비어 있던 칸도 그것으로 채운다.
+        ht = hand_rev(key, cur, step, base) if mode != "다시 쓴 기준" else {}
+        for e in sorted(ht):
+            i = next((i for i, p in enumerate(add) if days(p["end"], e) <= 10), None)
+            if (i is None and not was and not any(p.get("end") and days(p["end"], e) <= 10 for p in base)) or \
+                    (i is not None and abs(ht[e] / add[i]["rev"] - 1) > 0.03):
+                p = {"end": e, "rev": ht[e], "opi": None, "gp": None, "ni": None, "label": (h_label if step == 6 else q_label)(e)}
+                add = [x for j, x in enumerate(add) if j != i] + [p]
+                byhand.append(f"{key} {p['label']}")
+        if not add and not wrong and not folded:
             continue
-        pts, pairs, restated = best[1], best[2], len(best) > 3
-        def agree(k):
-            ok = [abs(p[k] / q["opi"] - 1) <= 0.05 for p, q in pairs if p.get(k) and q.get("opi")]
-            return bool(ok) and sum(ok) / len(ok) >= 0.8
-        # 본업 영업이익(opc)이 stockanalysis 와 맞고 모든 기간에 있으면 그것으로 — 经营溢利 보다 먼저(12/17)
-        if all(p.get("opc") is not None for p in pts if p.get("opi") is not None) and agree("opc"):
-            pts = [dict(p, opi=p["opc"]) for p in pts]
-            core += 1
-        pts = [{k: x for k, x in p.items() if k != "opc"} for p in pts]
-        opi_same = agree("opi")
-        # stockanalysis 에 없는 기간은 **앞·가운데·뒤 어디든** 채운다(CATL 3Q25 처럼 가운데가 빈 회사, 11/01).
-        add = [dict(p, label=q_label(p["end"])) for p in pts if not near(p["end"])]
-        if not add:
-            continue
-        base = list(sa["points"])
-        # GPM(12/21): stockanalysis 칸에 매출총이익이 없으면 같은 기간 동방재부 GP÷매출(위안끼리)로
-        epg = {p["end"]: p for p in pts if p.get("gp") is not None and p.get("rev")}
+        base = [dict(p, label=h_label(p["end"])) if folded else p for p in base if p.get("end") not in wrong]
+        ep = {p["end"]: p for p in pts}
         for i, q in enumerate(base):
-            if q.get("gp") is None and q.get("gpr") is None and q.get("end") and epg:
-                e = min(epg, key=lambda x: abs((date.fromisoformat(x) - date.fromisoformat(q["end"])).days))
-                if abs((date.fromisoformat(e) - date.fromisoformat(q["end"])).days) <= 10:
-                    base[i] = dict(q, gpr=epg[e]["gp"] / epg[e]["rev"])
-        if restated:
+            e = q.get("end") and near(q["end"], ep)
+            if not e:
+                continue
+            p = ep[e]
+            # GPM(12/21): stockanalysis 칸에 매출총이익이 없으면 같은 기간 동방재부 GP÷매출(위안끼리)로
+            if q.get("gp") is None and q.get("gpr") is None and p.get("gp") is not None:
+                q = dict(q, gpr=p["gp"] / p["rev"])
+            if mode == "다시 쓴 기준":
+                # 다시 쓴 기준으로 한 줄을 맞춘다 — 야후의 처음 값(매각 사업 포함)을 동방재부의 다시 쓴 값으로 바꾼다(전년비가 안 부풀게).
+                q = dict(q, rev=p["rev"], opi=p.get("opi"), ni=p.get("ni"))
+            elif not blank and p.get("opi") is not None and (not same or q.get("opi") is None) and \
+                    abs(p["rev"] / ((hand.get(key) or {}).get(p["label"]) or q.get("rev") or p["rev"]) - 1) <= (0.02 if same else 0.1):
+                # 영업이익 정의가 다르면(텐센트·BYD — stockanalysis opinc ≠ 经营溢利) 한 줄 안에서 섞지 않는다:
+                # 동방재부에 있는 기간은 전부 동방재부 영업이익으로. 동방재부에 아직 없는 최근 기간만 원래 값.
+                # 매출이 안 맞는 칸은 안 바꾼다(12/24 선화 01088 4Q25: 9개월 누계만 다시 쓰여 이익률이 18% → 6% 로 섰다).
+                # 정의가 같으면 비어 있던 칸만 메운다.
+                q = dict(q, opi=p["opi"])
+            base[i] = q
+        if mode == "경계":
+            edge.append(key)
+        if mode == "다시 쓴 기준":
             rst.append(key)
-            # 다시 쓴 기준으로 한 줄을 맞춘다 — 야후의 처음 값(매각 사업 포함)을 동방재부의 다시 쓴 값으로 바꾼다(전년비가 안 부풀게).
-            ep = {p["end"]: p for p in pts}
-            for i, q in enumerate(base):
-                e = q.get("end") and min(ep, key=lambda x: abs((date.fromisoformat(x) - date.fromisoformat(q["end"])).days))
-                if e and abs((date.fromisoformat(e) - date.fromisoformat(q["end"])).days) <= 10:
-                    base[i] = dict(q, rev=ep[e]["rev"], opi=ep[e].get("opi"), ni=ep[e].get("ni"))
-        if not opi_same:
-            # 영업이익 정의가 다르면(텐센트·BYD — stockanalysis opinc ≠ 经营溢利) 한 줄 안에서 섞지 않는다:
-            # 동방재부에 있는 기간은 전부 동방재부 영업이익으로. 동방재부에 아직 없는 최근 기간만 원래 값.
-            ep = {p["end"]: p for p in pts}
-            for i, q in enumerate(base):
-                e = q.get("end") and min(ep, key=lambda x: abs((date.fromisoformat(x) - date.fromisoformat(q["end"])).days))
-                if e and abs((date.fromisoformat(e) - date.fromisoformat(q["end"])).days) <= 10:
-                    base[i] = dict(q, opi=ep[e]["opi"])
         out[key] = dict(sa, points=sorted(add + base, key=lambda p: p.get("end", "")), src="em")
-        used += 1
+        # '정체·적자' 규칙(hk_weak)이 잴 줄 — 이번에 새로 이은 곳은 잇기 전 점, 주기가 바뀐 곳은 전에 화면에 있던 줄, 튀었다고 안 쓰던 본토 해를
+        # 이번에 쓰는 곳은 그 해들을 뺀 줄
+        if not (plain or cn):
+            old = [g[n0] for e, g in got.items() if n0 in g and not near(e, sp0)] if was else []
+            HK_SHORT[key] = dict(sa, points=sorted(raw + points(old, "opi", n0), key=lambda p: p.get("end", "")))
+        elif any(e[:4] <= fresh.get(key, "") for e in got):
+            hk = [e for e, g in periods(own[key], cur, "营运收入").items() if step in g]
+            HK_SHORT[key] = dict(out[key], points=[p for p in out[key]["points"] if p.get("end", "")[:4] > fresh[key] or near(p["end"], hk)])
+        n_used[mode] = n_used.get(mode, 0) + 1
+
+    # --- 끝까지 못 붙인 회사 — 분기가 아예 없거나(모멘타) 상장 서류의 옛 칸 두셋뿐인(매니코어 1Q20·1Q21) 곳. 야후 연간 실적(forecast.json, 추정이
+    # 아닌 해)이 동방재부 연간 누계와 두 해 넘게 모두 천 단위까지 같으면 그 누계로 세운다. 옛 칸은 석 달 값이라 반기 줄에 섞지 않는다.
+    try:
+        actual = json.loads((HERE / "data" / "forecast.json").read_text(encoding="utf-8")).get("stocks", {})
+    except (OSError, ValueError):
+        actual = {}
+    for key, rec in em.items():
+        sa, cum, yh = out.get(key) or {}, rec.get("cum") or {}, actual.get(key) or {}
+        old = [p["end"] for p in sa.get("points") or [] if p.get("end")]
+        if key in HK_WHOLE or sa.get("src") == "em" or len(old) > 3 or not cum or not yh.get("years"):
+            continue
+        cur = sa.get("cur") or yh.get("curFin") or ""
+        ys = {k[-10:]: tot(v) / rate(cur, k[-10:]) for k, v in cum.items() if mon(k) == 12 and tot(v) and rate(cur, k[-10:])}
+        prs = [(near(p["end"], ys), p) for p in yh["years"] if p.get("rev") and not p.get("est") and near(p["end"], ys)]
+        step = cadence(cum)
+        got = periods(cum, cur, "营运收入")
+        if len(prs) >= 2 and all(abs(ys[e] / p["rev"] - 1) <= 1e-4 for e, p in prs) and \
+                all(x < min((e for e, g in got.items() if step in g), default="") for x in old):
+            k = closer([(got[e][12], p) for e, p in prs if 12 in got.get(e, {})])[0]
+            if whole(key, sa, cum, cur, "营运收入", step, k, "야후 연간 실적으로 검산"):
+                HK_LONG_WHY.pop(key, None)
+
+    # --- 분기 회사의 가운데 빈 분기 하나 — 반기 누계에서 아는 분기를 빼면 남은 분기다(쯔진골드 4Q25 = 하반기 3,386.6 − 3분기 1,418.1).
+    # 두 분기를 다 아는 반기가 둘 넘게 있고 그 합이 모두 0.5% 안이며, 나온 값이 앞뒤 분기 평균의 75~135% 일 때만 — 사업을 떼어 반기만
+    # 다시 쓴 해(웨강인베스트먼트 2024)는 남은 분기가 반 토막으로 서므로 여기서 걸러진다.
+    left = []
+    for key, rec in em.items():
+        sa = out.get(key) or {}
+        ps = {p["end"]: p for p in sa.get("points") or [] if p.get("end") and p.get("rev")}
+        if key in HK_WHOLE or sa.get("freq") != "Q" or not rec.get("cum") or len(ps) < 4 or half_yearly(list(ps.values())):
+            continue
+        q_of = lambda e, n: ps.get(near((date.fromisoformat(e) + timedelta(days=round(91.3 * n))).isoformat(), ps, 12))
+        cur = sa.get("cur") or ""
+        alien = {k[-10:] for k, v in rec["cum"].items() if foreign(k, v, cur)}
+        got = periods(rec["cum"], cur, "营运收入")
+        halves = [(g[6], q_of(e, -1), q_of(e, 0), e) for e, g in sorted(got.items()) if 6 in g and not alien & set(g[6]["use"])]
+        know = [(w, a, b) for w, a, b, _ in halves if a and b and a["rev"] != b["rev"]]      # 반으로 가른 가짜 분기는 증거가 아니다
+        if len(know) < 2 or any(abs((a["rev"] + b["rev"]) / w["rev"] - 1) > 0.005 for w, a, b in know):
+            continue
+        for w, a, b, e in halves:
+            if bool(a) == bool(b):
+                continue
+            q, y, m = a or b, *divmod(int(e[:4]) * 12 + int(e[5:7]) - 3, 12)
+            en = e if a else (date(y, m + 1, 1) - timedelta(days=1)).isoformat()             # 반기의 뒤 분기 · 앞 분기가 끝난 날
+            rev, nb = w["rev"] - q["rev"], [q_of(en, -1), q_of(en, 1)]
+            if rev <= 0 or not all(nb) or not 0.75 <= 2 * rev / (nb[0]["rev"] + nb[1]["rev"]) <= 1.35 or abs(rev / q["rev"] - 1) < 1e-4 or \
+                    3 in got.get(near(en, got) or "", {}):                                     # 누계로 이미 나온 분기는 위에서 일부러 안 붙인 것이다
+                continue
+            mid = (date.fromisoformat(en) - timedelta(days=45)).isoformat()                   # 매출만 — 이익은 두 소스의 정의가 달라 못 뺀다
+            new = {"end": en, "mid": mid, "label": q_label(en, mid), "rev": rev, "opi": None, "ni": None, "gp": None}
+            out[key] = dict(out[key], points=sorted(out[key]["points"] + [new], key=lambda p: p.get("end") or ""))
+            left.append(f"{key} {new['label']}")
     _cn_used = [k for k, ends in CN_A_ADDED.items()
                 if any(p.get("end") in ends for p in (out.get(k) or {}).get("points") or [])]
     print(f"  홍콩 긴 이력에 본토(A주) 해를 보탬: {len(_cn_used):,}종목 {' '.join(_cn_used[:15])}")
-    print(f"  홍콩 긴 이력(동방재부): {used:,}종목 앞 기간을 채움 · 값이 안 맞아 뺀 {skip:,}종목 · 본업 영업이익 {core:,}종목 · 다시 쓴 기준으로 맞춤 {len(rst):,}종목 {' '.join(rst[:12])}")
+    count = lambda ws: " · ".join(f"{a} {ws.count(a):,}" for a in sorted(set(ws), key=lambda a: -ws.count(a)))
+    print(f"  홍콩 긴 이력(동방재부): {sum(n_used.values()):,}종목 앞 기간을 채움({' · '.join(f'{a} {b:,}' for a, b in n_used.items())}) · 본업 영업이익 {core:,}종목 · "
+          f"못 쓴 {len(HK_LONG_WHY):,}종목({count(list(HK_LONG_WHY.values()))})")
+    if HK_WHOLE:
+        print(f"    한 줄을 통째로 세움 {len(HK_WHOLE):,}종목({count(list(HK_WHOLE.values()))}) {' '.join(HK_WHOLE)}")
+    if cn_only:
+        print(f"    본토 손익만으로 채움 {len(cn_only):,}종목 {' '.join(cn_only)}")
+    if left:
+        print(f"    반기 누계에서 아는 분기를 빼 채운 가운데 빈 분기 {len(left)}칸 {' '.join(left)}")
+    if byhand:
+        print(f"    공시에서 손으로 읽은 사업부 합으로 고치거나 채운 칸 {len(byhand)}칸 {' '.join(byhand)}")
+    if moved:
+        print(f"    그때는 다른 통화로 보고해 안 붙인 기간: {' '.join(f'{k}({n})' for k, n in moved.items())}")
+    if rst or edge:
+        print(f"    다시 쓴 기준으로 맞춤 {len(rst):,}종목 {' '.join(rst[:12])} · 맞닿은 칸만 맞음 {len(edge):,}종목 {' '.join(edge[:12])}")
+
+
+def jp_fin_fix():
+    """일본 분기 매출 가운데 stockanalysis 값이 **회사의 결산단신 누계와 어긋나는 칸**(data/jp_fin_fix.json, 12/24).
+    win = 그 분기는 결산단신 누계에서 셈한 값을 쓴다(소지쓰 3Q24 가 −6,238억 엔, 가네마쓰 4분기가 한 해치였다).
+    drop = 결산월을 바꾸며 생긴 겹친 점·다섯 달짜리 점. 숫자는 이 파일에 적지 않는다 — 값은 늘 financials_jp_old.json 에서 온다."""
+    try:
+        return json.loads((HERE / "data" / "jp_fin_fix.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def jp_unhalf(rec, old, n, win=()):
+    """stockanalysis 는 일본 회사의 어떤 분기를 **반기를 둘로 나눈 값**으로 준다 — 쓰키시마 HD 2Q25 매출 283.2억 엔 = (248.2 + 318.2) ÷ 2.
+    일본이 반기보고서로 바꾼 2024년 뒤에 많다(12/24 실측 298종목 · 488분기의 매출이 이랬다). 결산단신 누계에서 셈한 석 달치(old)가 있고,
+    받은 값이 그 분기와 바로 옆 분기의 **평균과 백만 엔 안에서 같으면** 나눈 값이므로 공시 값으로 바꾼다. 매출·영업이익·순이익·총이익을 따로 본다."""
+    if not rec or rec.get("freq") != "Q" or (rec.get("cur") or "JPY") != "JPY":
+        return rec
+    from datetime import date as _d
+    q = {p["end"]: p for p in old["points"]}
+    es, pts, hit = sorted(q), [], 0
+    for p in rec.get("points") or []:
+        new = None
+        if p.get("end") in q:
+            o, j = q[p["end"]], es.index(p["end"])
+            side = [q[z] for z in es[max(j - 1, 0):j] + es[j + 1:j + 2]
+                    if abs((_d.fromisoformat(z) - _d.fromisoformat(p["end"])).days) <= 100]
+            for f in ("rev", "opi", "ni", "gp"):
+                a, b = p.get(f), o.get(f)
+                if a is not None and b is not None and abs(a - b) > 1.5e6 and any(
+                        z.get(f) is not None and abs(b - z[f]) > 4e6 and abs(a - (b + z[f]) / 2) <= 1.1e6 for z in side):
+                    new = dict(new or p)
+                    new[f] = b
+            if p["end"] in win and o.get("rev"):              # 원문 누계로 확인한 칸(jp_fin_fix.json)
+                if any(p.get(f) != o.get(f) for f in ("rev", "opi")):
+                    new = dict(p, **{f: o.get(f) for f in ("rev", "opi", "ni", "gp")})
+                    n[2] += 1
+        hit += new is not None
+        pts.append(new or p)
+    if not hit:
+        return rec
+    n[0] += 1
+    n[1] += hit
+    return dict(rec, points=pts)
 
 
 def jp_old_fin():
@@ -1540,6 +2184,7 @@ def fin_from_seg_hand(out):
         if cur.get("points") and cur.get("cur") and rec.get("cur") and cur["cur"] != rec["cur"]:
             skip.append(f"{k} 통화 {cur['cur']}≠{rec['cur']}")
             continue
+        short = (dict(cur) if cur.get("points") else None) if k.startswith("hk:") else ""      # '정체·적자' 규칙은 채우기 전 점으로(hk_weak)
         pts = [dict(p) for p in dedup_points(cur.get("points") or [])] if cur.get("freq") in ("Q", "H") else []
         if k.startswith("hk:"):
             pts = [dict(p) for p in fold_fake_quarters(pts)]
@@ -1587,6 +2232,8 @@ def fin_from_seg_hand(out):
         if not mine:
             if nfix:
                 out[k] = dict(cur, points=pts)
+                if short != "":
+                    HK_SHORT.setdefault(k, short)
             else:
                 skip.append(f"{k} {'분기' if kind == 3 else '반기'} 회사인데 손값은 {'반기' if kind == 3 else '분기'}뿐")
             continue
@@ -1647,6 +2294,8 @@ def fin_from_seg_hand(out):
             continue
         if not cur.get("points") or cur.get("freq") not in ("Q", "H"):
             who["born"].append(k)
+        if short != "":
+            HK_SHORT.setdefault(k, short)
         out[k] = dict({a: b for a, b in cur.items() if a not in ("points", "none")}, **extra, freq="Q", cur=cur.get("cur") or rec.get("cur"),
                       src=cur.get("src") if cur.get("points") and not whole else "hand",
                       points=sorted(pts + add, key=lambda p: p["end"]))
@@ -1820,6 +2469,55 @@ def _fin_from_seg_ai():
             fp["points"] = sorted(fp["points"] + add, key=lambda p: _lab_key(p[0]))
             n += len(add)
     print(f"  사업부 합으로 채운 총매출 칸(AI 옛 공고): {n:,}칸")
+
+
+def _gp_late():
+    """pack 뒤에 붙은 분기(위 두 함수 — JD·니오 3Q21, dual_fill — 트립닷컴 2020)의 GPM. load_fin 때는 그 분기가 없어 못 붙인다.
+    gp_notes_us.json 의 late({분기 이름: 비율}) — 화면에 있는 분기의 빈칸에만 넣는다(12/24)."""
+    try:
+        st = json.loads((HERE / "data" / "gp_notes_us.json").read_text(encoding="utf-8"))["stocks"]
+    except (OSError, ValueError, KeyError):
+        return
+    n = 0
+    for sym, r in st.items():
+        fp = FIN_PK.get("us:" + sym)
+        if not fp or fp.get("freq") != "Q" or not r.get("late"):
+            continue
+        name = {per_index(p[0]): p[0] for p in fp["points"]}
+        g = fp.get("gpm")
+        cell = {per_index(g[0]) + i: c for i, c in enumerate(g[1]) if c != "."} if g else {}
+        add = {per_index(lab): chr(0x400 + round(v * 200)) for lab, v in r["late"].items() if -1 <= v <= 1}
+        add = {i: c for i, c in add.items() if i in name and i not in cell}
+        cell.update(add)
+        if add and len(cell) >= 2:
+            a, b = min(cell), max(cell)
+            fp["gpm"] = [name[a], "".join(cell.get(i, ".") for i in range(a, b + 1))]
+            n += len(add)
+    print(f"  뒤에 붙은 분기의 GPM: {n:,}칸")
+
+
+def _gp_cells():
+    """이미 실려 있던 틀린 GPM 칸을 공시 값으로 덮는다(data/gp_cells.json — 12/24). 있는 칸만 바꾸고, "new" 표시가 있는 것만 빈칸에도 넣는다."""
+    try:
+        cells = json.loads((HERE / "data" / "gp_cells.json").read_text(encoding="utf-8"))["stocks"]
+    except (OSError, ValueError, KeyError):
+        return
+    n = 0
+    for key, by in cells.items():
+        fp = FIN_PK.get(key)
+        g = (fp or {}).get("gpm")
+        if not g or fp.get("freq") not in ("Q", "H"):
+            continue
+        name = {per_index(p[0]): p[0] for p in fp["points"]}
+        cell = {per_index(g[0]) + i: c for i, c in enumerate(g[1]) if c != "."}
+        for lab, c in by.items():
+            i = per_index(lab) if lab[1:2] == fp["freq"] else None
+            if i in name and (i in cell or c.get("new")) and -1 <= c["gpm"] <= 1:
+                cell[i] = chr(0x400 + round(c["gpm"] * 200))
+                n += 1
+        a, b = min(cell), max(cell)
+        fp["gpm"] = [name[a], "".join(cell.get(i, ".") for i in range(a, b + 1))]
+    print(f"  틀린 GPM 칸 고침(gp_cells.json): {n:,}칸")
 
 
 def _fin_cells():
@@ -2681,6 +3379,12 @@ def hk_fiscal_years():
     return out
 
 
+SEG_HK_BAD = []
+# 연말 비중표와 반기 비중표가 다른 기준인 회사 — 연간에서 상반기를 빼면 하반기가 거꾸로 튄다. 중국알루미늄 2600: 1차 알루미늄이 반기표 40 · 38%, 연말표
+# 57% 라 2H25 가 74%(무역은 52 → 21 → 56%)로 선다. 12/24
+SEG_HK_SKIP = {"02600"}
+
+
 def hk_seg_records():
     """동화순 비중 스냅샷 -> 부문 금액 기록. {hk:코드: {axis, names, pts}}
 
@@ -2712,34 +3416,40 @@ def hk_seg_records():
     years = hk_fiscal_years()
     for code, rec in raw.items():
         snaps = rec.get("snaps") or {}
-        if len(snaps) < 2 or code not in years:                   # 회계연도를 모르면 누계를 못 푼다 — 지어내지 않는다
+        if len(snaps) < 2 or code not in years or code in SEG_HK_SKIP:                   # 회계연도를 모르면 누계를 못 푼다 — 지어내지 않는다
             continue
         fin = FIN.get("hk:" + code)
         pts_fin = (fin or {}).get("points") or []
         if not pts_fin:
             continue
 
-        # 총매출 점: 종료일 -> (라벨, 값, 회계연도)
+        # 총매출 점: (종료일, 값, 회계연도, 그 해의 몇째 달까지). 회계연도는 그 회사 결산 달로 가른다 — 이름의 연도로 묶었더니 3월 결산 회사의
+        # 4~9월 누계에서 앞 해 10~3월 반기를 뺐다(저우다푸 1929 · 보시덩 3998: 공시와 평균 8% · 최대 24% 어긋남 → 고친 뒤 0.0%, 12/24).
         fpts = []
-        for q in pts_fin:
-            lab, end, rev = q.get("label", ""), q.get("end", ""), q.get("rev")
-            if not (end and rev):
-                continue
-            fpts.append((end, lab, float(rev), years[code](end)))
+        have = fold_fake_quarters(dedup_points(pts_fin))
+        # 매출이 0 이었다고 공시한 기간(라이카바이오 2105 1H25)은 소스에 칸이 없다 — 누계를 셀 때는 0 으로 있는 것이다
+        have += [{"end": e, "rev": 0} for e in HK_ZERO.get("hk:" + code, ()) if all(q.get("end", "")[:7] != e[:7] for q in have)]
+        for q in have:
+            if q.get("end") and q.get("rev") is not None:
+                d = date.fromisoformat(q["end"]) - timedelta(days=10)      # 52주 회사·'1월 1일 끝'으로 온 점(하얼빈전기 1133)도 제 달로
+                fy, fm = years[code](q["end"])                              # 결산월을 바꾼 회사도 그 해의 결산 달로
+                fpts.append((q["end"], float(q["rev"]), fy, (d.month - fm - 1) % 12 + 1))
         fpts.sort()
-        if not fpts:
+        if len(fpts) < 2:
             continue
+        gaps = sorted((date.fromisoformat(y[0]) - date.fromisoformat(x[0])).days for x, y in zip(fpts, fpts[1:]))
+        step = 3 if gaps[len(gaps) // 2] <= 120 else 6
 
         def near(snap_day):
             sd = date.fromisoformat(snap_day)
             best = None
-            for i, (end, _lab, _rev, _fy) in enumerate(fpts):
-                gap = abs((date.fromisoformat(end) - sd).days)
+            for i, fp in enumerate(fpts):
+                gap = abs((date.fromisoformat(fp[0]) - sd).days)
                 if gap <= SEG_HK_SNAP and (best is None or gap < best[0]):
                     best = (gap, i)
             return best[1] if best else None
 
-        # 스냅샷마다: 그 기간까지의 회계연도 누계 총매출 × 비중 = 누계 부문값
+        # 스냅샷마다: 그 기간까지의 회계연도 누계 총매출 × 비중 = 누계 부문값. 그 해 앞 기간이 하나라도 비면 누계를 모른다.
         cums = {}                            # fin 색인 -> {부문: 누계값}
         for day, mix in snaps.items():
             # 들여쓴 줄('&nbsp; &nbsp; (IT服务)')은 **바로 위 부문의 세부 내역**이다 — 같이 쌓으면 두 번 센다(12/24, 62곳).
@@ -2749,28 +3459,34 @@ def hk_seg_records():
                 mix = top
             mix = [(unescape(n).strip(), pct) for n, pct in mix]
             i = near(day)
-            if i is None:
-                continue
-            end, _lab, _rev, fy = fpts[i]
-            cum_total = sum(r for e, _l, r, f in fpts[:i + 1] if f == fy)
-            cums[i] = {n: pct / 100.0 * cum_total for n, pct in mix}
+            ix = [j for j in range((-1 if i is None else i) + 1) if fpts[j][2] == fpts[i][2]]
+            if ix and len(ix) * step == fpts[i][3]:
+                cums[i] = {n: pct / 100.0 * sum(fpts[j][1] for j in ix) for n, pct in mix}
 
-        rows = {}                            # fin 색인 -> {부문: 기간값}
-        for i, seg_cum in sorted(cums.items()):
-            fy = fpts[i][3]
-            first = min(j for j, fp in enumerate(fpts) if fp[3] == fy)
-            if i == first:
-                rows[i] = dict(seg_cum)
-                continue
-            if (i - 1) not in cums or fpts[i - 1][3] != fy:
-                continue                     # 앞 기간 스냅샷이 없다. 지어내지 않는다.
-            prev = cums[i - 1]
-            vals = {}
-            for n, v in seg_cum.items():
-                d = v - prev.get(n, 0.0)
-                vals[n] = d if d > 0 else None
-            rows[i] = vals
-        if len(rows) < 2:
+        # 분기 회사라도 부문은 반기 보고서에만 싣는 곳이 많다(A+H — 쯔진골드·에어차이나 …). 석 달짜리가 두 칸이 안 되면 여섯 달짜리로.
+        for span in ((3, 6) if step == 3 else (6,)):
+            rows = {}                        # fin 색인 -> {부문: 기간값}
+            for i, seg_cum in sorted(cums.items()):
+                k = i - span // step
+                if fpts[i][3] % span:
+                    continue
+                if not any(fpts[j][1] for j in range(k + 1) if fpts[j][2] == fpts[i][2]):
+                    vals = dict(seg_cum)     # 그 해의 첫 기간(앞 기간 매출이 0 인 해도)
+                elif k in cums and fpts[k][2] == fpts[i][2] and fpts[k][3] == fpts[i][3] - span:
+                    vals = {n: (v - cums[k].get(n, 0.0) if v - cums[k].get(n, 0.0) > 0 else None) for n, v in seg_cum.items()}
+                else:
+                    continue                 # 앞 기간 스냅샷이 없다. 지어내지 않는다.
+                # 상반기와 연간의 부문 이름이 바뀌면 뺄 것이 없어 한 해 값이 하반기 칸에 앉는다(안둥오일 3337 2H25 가 총매출의 1.9배 · 1697 은
+                # 6.2배, 12/24). 비중 합은 늘 100% 라 제대로 뺐으면 합이 그 기간 총매출이다 — 10% 넘게 다르면 그 칸은 모르는 것이다.
+                rev = sum(fp[1] for fp in fpts[k + 1:i + 1])
+                if not rev or abs(sum(v for v in vals.values() if v) / rev - 1) > 0.1:
+                    SEG_HK_BAD.append(f"hk:{code} {fpts[i][0]}")
+                    continue
+                rows[i] = vals
+            if len(rows) >= 2:
+                break
+        halves = [{"end": y[0], "rev": x[1] + y[1]} for x, y in zip(fpts, fpts[1:]) if y[3] % 6 == 0 and y[2] == x[2] and y[3] - x[3] == 3]
+        if len(rows) < 2 or span > step and len(halves) < 3:
             continue
 
         names = []
@@ -2782,6 +3498,10 @@ def hk_seg_records():
         names.sort(key=lambda n: -(last.get(n) or 0))
         pts = [[fpts[i][0]] + [rows[i].get(n) for n in names] for i in sorted(rows)]
         out["hk:" + code] = {"axis": "사업부문", "names": names, "pts": pts}
+        if span > step:                      # 분기 회사의 반기 부문 — 견줄 총매출도 반기로(pack_seg)
+            out["hk:" + code]["half_fin"] = {"freq": "H", "points": halves}
+        elif span == 3:
+            out["hk:" + code]["fpiq"] = 1    # 석 달 값인 것이 확실하다 — 1Q25·1Q26·2Q26 처럼 띄엄띄엄 와도 연간·반기로 오해하지 않게(pack_seg)
     return out
 
 
@@ -3022,7 +3742,7 @@ def load_seg():
             out[k] = v
             added_hk += 1
     if hk:
-        print(f"  segments_hk.json: 비중×총매출로 만든 홍콩 종목 {added_hk:,}")
+        print(f"  segments_hk.json: 비중×총매출로 만든 홍콩 종목 {added_hk:,} · 부문 이름이 바뀌어 하반기를 못 빼는 칸 {len(SEG_HK_BAD)} 뺌")
 
     # 기준이 바뀐 회사는 **지금 쓰는 기준만** 남긴다. 이어 붙인 뒤에 걸어야
     # '최근 두 분기'가 실제 최근이 된다.
@@ -3372,6 +4092,29 @@ def _seg_ai_join_renamed(stocks):
 _seg_ai_join_renamed(_SEG_HAND_AI)
 
 
+_HAND_NEXT = None
+
+
+def hand_next_join(rec):
+    """손값 한 회사(data/seg_hand/*.json)에 **그 뒤 새 기간**을 잇는다 — data/hand_next.json(hand_next.py 가 새 공시에서 작년 숫자를
+    열쇠로 읽은 것, AI 없음 12/24). 축(seg·geo·ord)마다 손값의 마지막 기간보다 뒤의 것만 — 손값이 늘 이긴다. 자동 값의 끝날은 석 달씩
+    셈한 날이라 52·53주 회사는 진짜 끝날과 며칠 어긋난다(AMD 9/26 뒤에 9/27) — 한 기간의 절반(분기 45일·반기 100일)은 지나야 새 기간이다."""
+    global _HAND_NEXT
+    if _HAND_NEXT is None:
+        try:
+            _HAND_NEXT = json.loads((HERE / "data" / "hand_next.json").read_text(encoding="utf-8")).get("stocks") or {}
+        except (OSError, ValueError):
+            _HAND_NEXT = {}
+    for ax, m in (_HAND_NEXT.get(rec.get("key")) or {}).items():
+        ps = (rec.get(ax) or {}).get("periods")
+        if not ps:
+            continue
+        last = max(ps, key=lambda r: r.get("end") or "")
+        d0, gap = date.fromisoformat(last["end"]), 100 if last.get("months") == 6 else 45
+        ps += [r for r in m.get("periods") or [] if (date.fromisoformat(r["end"]) - d0).days > gap and r.get("months") == last.get("months")]
+    return rec
+
+
 def eu_seg_hand(sub="eu_seg", prefix="eu:"):
     """data/eu_seg/<코드>.json → {eu:코드: {seg:{names,pts}, geo:{names,pts}}} — 한국 segments_kr.json 과 같은 모양.
     값은 백만 단위로 적혀 있어 1e6 을 곱한다. 분기(months 3)로 그리고, 분기가 없는 축만 반기(1H·2H)로 — 둘을 섞지 않는다."""
@@ -3392,6 +4135,7 @@ def eu_seg_hand(sub="eu_seg", prefix="eu:"):
           except Exception as e:
             print(f"  유럽 사업부 파일 못 읽음 {p.name}: {e}")
             continue
+        rec = hand_next_join(rec) if sub == "seg_hand" else rec   # 새 공시에서 저절로 이은 기간(AI 보다 먼저 — 숫자 열쇠가 더 단단하다)
         # 손값 뒤 새 반기를 AI 가 공고에서 우리 이름으로 읽은 것(data/seg_hand_ai.json — ai_seg_hand.py, 회원님 12/17
         # "수집기 이름이 달라도 AI 가 알아서 채워 넣어야지"). 손값과 같은 기간이면 손값이 이긴다.
         if sub == "seg_hand" and (rec.get("seg") or {}).get("names"):
@@ -3531,6 +4275,20 @@ def _half_side(was, new, key):
     hn, hp = [was["names"][j] for j in js], [[r[0]] + [r[j + 1] for j in js] for r in hp]
     HALF_KEPT.append(key)
     return {"names": hn, "pts": hp, "marks": _half_marks(hn, hp) or [[hp[0][0], ""]]}
+
+
+def _seg_tail(h, old):
+    """손 값(AI 판독) 줄 뒤에 이을 수집기 줄의 이름을 손 값 이름으로 — {수집기 이름: 손 값 이름}. 이름이 같거나, 겹치는 두 칸 넘게 값이 모두 1% 안으로 같으면
+    같은 부문이다(자금광업 2899 '제련제품'·'광산물' ↔ '제련 제품'·'광산 제품'). 이름이 맞는 줄만 옮겼더니 1H26 막대에 총매출의 17% 만 섰다(12/24)."""
+    A, B = ({r[0]: r[1:] for r in g.get("pts") or []} for g in (h, old))
+    out = {n: n for n in old.get("names") or [] if n in h["names"]}
+    for j, n in enumerate(old.get("names") or []):
+        for i, w in enumerate(h["names"] if n not in out else []):
+            v = [(A[lab][i], B[lab][j]) for lab in A if lab in B and (A[lab][i] or B[lab][j])]
+            if w not in out.values() and len(v) >= 2 and all(x and y and abs(x / y - 1) <= 0.01 for x, y in v):
+                out[n] = w
+                break
+    return out
 
 
 def _lab_key(lab):
@@ -3763,6 +4521,7 @@ def hand_ord(out):
     """**회사가 직접 발표하는 수주·수주잔고**(보도자료의 backlog·orders·bookings)와 주석의 남은 계약(RPO)을 읽어 옮긴 것(12/24 — 회원님
     "미국은 수주, 수주잔고로 나중에 줄세우기도 하고싶으니까"). 손값 파일(data/seg_hand/<시장_코드>.json)의
     "ord": {"names", "kind": {이름: stock|flow}, "periods": [{end, months, v, src}]} — 백만 단위.
+    "only": true 는 수집기 줄을 버리고 손값만, "fix": true 는 겹치는 칸만 손값으로 고친다.
     이름 끝의 (척)·(대)·(달러)는 매출과 단위가 다르다는 표시 — 수주 그림에 섞지 않고 운영 지표 그림으로 보낸다.
     이미 있는 줄(SEC RPO·일본 결산단신)과 같은 이름이면 **빈 칸만** 채우고 새 이름은 줄로 더한다. 흐름값(신규 수주)은 회사 주기와
     같은 길이만 쓴다(분기 회사에 반기·연간 수주를 얹으면 두 배로 솟는다). 잔고는 그날 값이라 길이를 안 따진다."""
@@ -3771,6 +4530,8 @@ def hand_ord(out):
     drop = []
     for k, rec in seg_hand_raw().items():
         o = rec.get("ord") or {}
+        if rec.get("ord_drop"):                            # 금액이 아닌 것(결혼식 건수)을 수주로 읽은 회사 — 수집기 줄을 뺀다(쓰카다 2418, 12/24)
+            out.pop(k, None)
         if not o.get("names") or not o.get("periods"):
             continue
         fp = [p for p in (FIN.get(k) or {}).get("points") or [] if p.get("end")]
@@ -3829,7 +4590,7 @@ def hand_ord(out):
                 if r is None:
                     r = [e] + [None] * len(base["names"])
                     base["pts"].append(r)
-                if r[j] is None:
+                if r[j] is None or (o.get("fix") and r[j] != x):   # "fix": 몇 칸만 잘못 읽힌 회사 — 겹치는 칸은 손값으로 고치고 새 분기는 수집기가 잇는다
                     r[j] = x
                     n += 1
         base["pts"].sort(key=lambda r: r[0])
@@ -4400,6 +5161,11 @@ try:                                                             # 사업부 채
         SEG_KO_FILE.setdefault(_k, _v)
 except (OSError, ValueError):
     pass
+try:                                                             # 홍콩 사업부 이름(동화순 중국어) — hk_seg_records 를 고치며 새로 뜬 이름을 한 번에 옮긴 것(12/24)
+    for _k, _v in json.loads((HERE / "data" / "seg_ko_hk.json").read_text(encoding="utf-8")).items():
+        SEG_KO_FILE.setdefault(_k, _v)
+except (OSError, ValueError):
+    pass
 
 
 ISO_KO = {   # 지역 축 나라 코드 -> 한글(미국 주 약자 CO·CA·PA·IN·ID·MT·AR·LA·GA·DE·MA 등과 겹치는 것은 일부러 뺐다)
@@ -4959,6 +5725,7 @@ def seg_repair():
     지금 칸이 멀쩡하면(평소 비율 ±5%) 손대지 않는다. 평소 비율을 못 잡는 회사(멀쩡한 칸 6개 미만)는 건드리지 않는다."""
     from itertools import combinations
     hist = {}
+    sa_all = _read_stocks("financials_intl.json").get("stocks") or {}
     for name in sorted(p.name for p in (HERE / "data").glob("segments_hist_*_s*.json")):
         hj = _read_stocks(name)
         for k0, v in list((hj.get("stocks") or {}).items()) + [(k0, v) for k0, lst in (hj.get("more") or {}).items() for v in lst]:
@@ -5034,6 +5801,7 @@ def seg_repair():
         recent, revfix = [], 0
         # q 프레임은 SEC 자료에만 있다 — 일본·홍콩·stockanalysis 점에는 아예 없어 전부 '되살린 분기'로 보였다(시험 빌드에서 일본 빈칸이 늘었다)
         us_q = k.startswith("us:") and sum(1 for p in f.get("points") or [] if p.get("q")) >= 6
+        sa_pts = [p for p in (sa_all.get(k) or {}).get("points") or [] if p.get("end") and p.get("rev")] if us_q else []
         for _d, e, rev in sorted(fin):
             if e < "2017-01-01":
                 continue
@@ -5045,7 +5813,10 @@ def seg_repair():
             # 한해, 앞 분기와 **부문 이름이 똑같은** 줄이 있으면 그 합 ÷ 평소 비율을 4분기 총매출로 쓴다(매출·사업부 두 그림을 같이 고친다).
             po = pobj.get(e)
             med3 = sorted(recent[-3:])[1] if len(recent) >= 3 else None
-            if us_q and po is not None and not po.get("q") and med3 and prev_names and (rev <= 0 or rev / med3 < 0.6 or rev / med3 > 1.7):
+            # 따로 온 stockanalysis 값과 3% 안에서 같으면 맞는 총매출이다 — 건드리지 않는다(제리스 4Q21: 회사 인수로 11 → 21.4백만 달러가 됐는데
+            # 사들인 약이 빠진 옛 사업부 줄에 맞춰 11.1 로 되돌려 놓았다, 12/24).
+            same = any(abs((date.fromisoformat(p["end"]) - _d).days) <= 10 and abs(rev / p["rev"] - 1) <= 0.03 for p in sa_pts)
+            if us_q and po is not None and not po.get("q") and med3 and prev_names and not same and (rev <= 0 or rev / med3 < 0.6 or rev / med3 > 1.7):
                 pk = {seg_key(n) for n in prev_names}
                 fixrow = None
                 for c in cand_rows(_d, cur_d):
@@ -5251,6 +6022,12 @@ def fin_rev_by_seg():
             iv = next((x[1] for x in wi if abs((x[0] - d).days) <= 10), None)
             if not iv or iv <= 0 or abs(rv / iv - 1) <= 0.03:
                 continue
+            # 부문 줄 하나라도 SEC 값과 맞으면 SEC 가 맞다 — 다시 쓴 기준이 이 분기부터 시작했는데 옛 이력의 옛 부문 합이 옛 매출을 가리킨 것이다
+            # (인터내셔널페이퍼 1Q24: 다시 쓴 3,915 와 새 부문 3,834 가 있는데 옛 부문 합을 보고 4,619 로 되돌렸다. 12/24)
+            if any(re.match(r"\d{4}-\d\d-\d\d$", str(r[0])) and abs((date.fromisoformat(r[0]) - d).days) <= 20
+                   and abs(sum(v for v in r[1:] if v and v > 0) / (m * rv) - 1) <= 0.02
+                   for m, srcs in recs for s in srcs for r in s.get("pts") or [] if m * rv > 0):
+                continue
             hit = False
             for m, srcs in recs:
                 for s in srcs:
@@ -5276,7 +6053,7 @@ def fin_rev_by_seg():
                 refs = ([sum(nb) / len(nb)] if nb else []) + ([ya] if ya else [])
                 if not nb or not all(abs(iv / r - 1) < abs(rv / r - 1) for r in refs) or abs(iv / refs[0] - 1) > 0.20:
                     continue
-                if len(Q4FIX["ex"]) < 10:
+                if len(Q4FIX["ex"]) < 60:
                     Q4FIX["ex"].append(f"{k} {e} {rv / 1e6:,.0f}→{iv / 1e6:,.0f}M")
                 p["rev0"] = rv                     # 바꾸기 전 값 — 뒷단속이 '원래 보이던 칸'을 가린다
                 p["rev"] = iv
@@ -6045,6 +6822,7 @@ SPARSE_Q = [True]
 
 def pack_seg(rec, fin_rec):
     """[분기 라벨, 부문1, 부문2, …]. 라벨은 총매출 쪽 것을 빌려 온다."""
+    fin_rec = rec.get("half_fin") or fin_rec                 # 분기 회사가 부문은 반기로만 내는 곳(홍콩 — hk_seg_records)
     rec = merge_same_key(rec)
     rec = drop_part_totals(rec)
     fit = seg_fit(rec, fin_rec)
@@ -6073,7 +6851,9 @@ def pack_seg(rec, fin_rec):
         if len(gaps) >= 2 and gaps[len(gaps) // 2] > 250:
             return None
         if len(gaps) >= 2 and 150 <= gaps[len(gaps) // 2] <= 220 and not all(re.search("H", l or "") for l, _ in aligned):
-            aligned = [(h_label(r[0]) if re.match(r"\d{4}-\d\d-\d\d$", str(r[0])) else lab, rev)
+            # 3월 끝 줄을 1H 로 부르는 것(h_label 의 85일)은 총매출도 반기인 회사만 — 분기 회사면 석 달 값일 수 있다(브리지스톤 1분기 지역 매출)
+            back = 85 if half_yearly((fin_rec or {}).get("points") or []) else 90
+            aligned = [(h_label(r[0], back=back) if re.match(r"\d{4}-\d\d-\d\d$", str(r[0])) else lab, rev)
                        for r, (lab, rev) in zip(pts, aligned)]
     except ValueError:
         pass
@@ -8084,13 +8864,24 @@ def dual_fill(seg, geo, seg_now, ord_=None):
         _FX_Q = json.loads((HERE / "data" / "fx_q.json").read_text(encoding="utf-8")).get("rates") or {}
     except (OSError, ValueError):
         _FX_Q = {}
-    n_fin, n_seg, done = 0, 0, []
+    n_fin, n_seg, n_opi, done = 0, 0, 0, []
     for a, b in HK_US_DUAL.items():
         A, B = FIN_PK.get(a), FIN_PK.get(b)
         if not A or not B or not A.get("points") or not B.get("points"):
             continue
         if A.get("freq") != B.get("freq"):
             continue
+        if (A.get("cur") or "") == (B.get("cur") or ""):
+            # 한쪽에만 영업이익이 있는 칸 — 겹치는 칸의 영업이익이 열에 여덟 넘게 1% 안(같은 정의)이고 그 칸 매출이 같으면 서로 메운다
+            # (웨이보 3Q20·4Q20: 홍콩 F10 으로 먼저 이은 칸은 이익 정의가 달라 비어 있다. 바이두·빌리빌리는 거꾸로 미국 줄이 비었다, 12/24)
+            for me, you in ((A, B), (B, A)):
+                yo = {p[0]: p for p in you["points"] if p[1] and p[2] is not None}
+                eq = [abs(p[2] / yo[p[0]][2] - 1) <= 0.01 for p in me["points"] if p[2] and (yo.get(p[0]) or (0, 0, 0))[2]]
+                if len(eq) >= 4 and sum(eq) >= 0.8 * len(eq):
+                    for p in me["points"]:
+                        if p[2] is None and p[1] and p[0] in yo and abs(p[1] / yo[p[0]][1] - 1) <= 0.005:
+                            p[2] = yo[p[0]][2]
+                            n_opi += 1
         first = lambda R: min(lab_key(p[0]) for p in R["points"] if p[1])
         long_, short_ = (b, a) if first(B) < first(A) else (a, b)
         L, S = FIN_PK[long_], FIN_PK[short_]
@@ -8148,7 +8939,7 @@ def dual_fill(seg, geo, seg_now, ord_=None):
         if not same and short_ in seg_now:
             del seg_now[short_]
         n_seg += _dual_pics(a, b, [seg, geo] + ([ord_] if ord_ is not None else []))
-    print(f"  홍콩·미국 동시 상장 같은 회사: 실적 {n_fin}곳 · 사업부·지역 그림 {n_seg}개 메움 — {' '.join(done)}")
+    print(f"  홍콩·미국 동시 상장 같은 회사: 실적 {n_fin}곳 · 사업부·지역 그림 {n_seg}개 · 빈 영업이익 {n_opi}칸 메움 — {' '.join(done)}")
 
 
 def ann_siblings(ann, packed):
@@ -8269,7 +9060,14 @@ def ann_fallback(ann, packed, fcst):
         if not rec:
             continue
         f = pack_fin(rec)
-        if f.get("freq") != "Q":
+        # 홍콩은 반기만 내는 회사가 많다 — 반기 둘의 합이 한 해다. 예전엔 소스가 반으로 가른 가짜 분기 네 칸이 다 있는 7곳만 표가 떴다(12/24).
+        # 다른 출처(stockanalysis 연간)가 있는 284곳에서 대 보니 280곳이 1% 안으로 같다.
+        half = None
+        if k.startswith("hk:"):
+            hp = fold_fake_quarters(dedup_points(rec.get("points") or []))
+            if half_yearly(hp):
+                half = {p["end"][:7]: p for p in join_quarters(hp) if p.get("end") and p.get("rev") is not None}
+        if half is None and f.get("freq") != "Q":
             continue
         rate = RATES.get(f.get("cur") or ("JPY" if k.startswith("jp:") else "HKD"))
         if not rate:
@@ -8277,6 +9075,11 @@ def ann_fallback(ann, packed, fcst):
         pts = {p[0]: p for p in f.get("points") or []}
         last = (f.get("points") or [[None]])[-1][0]
         for y in range(date.today().year, date.today().year - 2, -1):
+            if half is not None:
+                two = [half.get(f"{y - (mo <= 6)}-{(mo + 5) % 12 + 1:02d}"), half.get(f"{y}-{mo:02d}")]
+                if all(two):
+                    break
+                continue
             q = (mo - 1) // 3 + 1
             labs, qq, yy = [], q, y
             for _ in range(4):
@@ -8286,11 +9089,14 @@ def ann_fallback(ann, packed, fcst):
                 break
         else:
             continue
-        rev = sum(pts[l][1] for l in labs)
-        opi = sum(pts[l][2] for l in labs) if all(pts[l][2] is not None for l in labs) else None
-        # 순이익도 네 분기 합(넷 다 있을 때만) — 없으면 PER 이 늘 빈칸이었다(회원님 12/21 우시앱텍)
-        raw_ni = {p.get("label"): p.get("ni") for p in rec.get("points") or []}
-        ni = sum(raw_ni[l] for l in labs) if all(raw_ni.get(l) is not None for l in labs) else None
+        if half is not None:
+            rev, opi, ni = (sum(p[c] for p in two) if all(p.get(c) is not None for p in two) else None for c in ("rev", "opi", "ni"))
+        else:
+            rev = sum(pts[l][1] for l in labs)
+            opi = sum(pts[l][2] for l in labs) if all(pts[l][2] is not None for l in labs) else None
+            # 순이익도 네 분기 합(넷 다 있을 때만) — 없으면 PER 이 늘 빈칸이었다(회원님 12/21 우시앱텍)
+            raw_ni = {p.get("label"): p.get("ni") for p in rec.get("points") or []}
+            ni = sum(raw_ni[l] for l in labs) if all(raw_ni.get(l) is not None for l in labs) else None
         ann[k] = {"y": [[f"{y}-{mo:02d}-28", rev, opi, ni, None, 0]],
                   "n": [None, None], "m": cap[k] * 1e9 * rate, "e": None, "p": None, "q": [], "b": [],
                   "k": KRW_NOW / rate, "ts": "", "own": 1}
@@ -8578,6 +9384,7 @@ def build():
     print(f"  반을 갈라 만든 가짜 분기 → 반기로: {FAKE_Q[0]}곳")
     _fin_cells()
     _fin_from_seg_ai()
+    _gp_late()
     attach_nq()
     attach_mg()
     names_of = {}
@@ -8605,6 +9412,7 @@ def build():
     # 수집기가 빵꾸 낸 회사를 공시 원문으로 통째로 채운 것(data/seg_hand/<시장_코드>.json · 스시 체인, 회원님 12/9).
     # 손 값이 이기고, 손 값 마지막 분기보다 **뒤** 분기는 수집기 값을 같은 이름 칸에 이어 붙인다(새 분기는 저절로 들어오게).
     SEG_HAND_KEYS = set()
+    SEG_TAIL_CUT = []
     SEG_HAND_AX = {}     # 열쇠 -> 손값 파일에 든 축({"seg", "geo"}) — 같은 그림 두 벌일 때 손으로 옮긴 쪽을 남긴다
     for k_, v_ in eu_seg_hand("seg_hand", "").items():
         SEG_HAND_AX[k_] = {a_ for a_ in ("seg", "geo") if v_.get(a_)}
@@ -8616,18 +9424,25 @@ def build():
                 continue
             old_ = (seg if ax_ == "seg" else {}).get(k_) or (KR_SEG.get(k_) or {}).get(ax_) or {}
             last_ = _lab_key(h_["pts"][-1][0])
+            tail_ = _seg_tail(h_, old_) if k_[:3] == "hk:" else {}
             for r_ in old_.get("pts") or []:
                 if r_[0] in FIN_DROP.get(k_, ()):
                     continue
                 if _lab_key(r_[0]) > last_:
                     row_ = [r_[0]] + [None] * len(h_["names"])
                     for j_, nm_ in enumerate(old_.get("names") or []):
+                        nm_ = tail_.get(nm_, nm_)
                         if nm_ in h_["names"]:
                             row_[h_["names"].index(nm_) + 1] = r_[j_ + 1]
+                    if k_[:3] == "hk:" and sum(x_ or 0 for x_ in row_[1:]) < 0.9 * sum(x_ or 0 for x_ in r_[1:]):
+                        SEG_TAIL_CUT.append(f"{k_} {r_[0]}")     # 이름이 안 맞는 부문이 10% 넘게 빠지면 막대가 거짓말을 한다 — 그 칸은 잇지 않는다
+                        continue
                     if any(x_ is not None for x_ in row_[1:]):
                         h_["pts"].append(row_)
         KR_SEG[k_] = v_
     REGION_WAS = {}      # 손값 사업부가 들어오며 자리를 내준 지역 그림(수집기가 지역을 사업부 자리에 넣어 둔 회사) — 지역 그림이 없으면 거기로 보낸다
+    if SEG_TAIL_CUT:
+        print(f"  홍콩 손 값 사업부 뒤에 안 이은 수집기 칸(이름이 안 맞음): {len(SEG_TAIL_CUT)}칸 {' '.join(SEG_TAIL_CUT[:12])}")
     for k_, v_ in KR_SEG.items():
         if k_ in on_screen and (v_.get("seg") or {}).get("pts"):
             if k_ in SEG_HAND_KEYS and _is_region(seg.get(k_)) and not _is_region(v_["seg"]):
@@ -8848,6 +9663,7 @@ def build():
         sg_["names"] = [sg_["names"][j_] for j_ in left_]
         sg_["pts"] = [r_ for r_ in rows_ if any(x_ is not None for x_ in r_[1:])]
         seg_geo_dup[1] += 1
+    geo_gone_ = 0
     # 손값 파일에 "seg_drop": true — 수집기가 지역을 사업부 칸에 넣은 회사(넥스테이지·팩트셋, 12/10). 사업부 그림을 뺀다.
     for p_ in (HERE / "data" / "seg_hand").glob("*.json"):
         try:
@@ -8857,6 +9673,20 @@ def build():
         if r_.get("seg_drop") and not r_.get("seg") and r_.get("key") in seg:   # 손값에 사업부가 있으면 그게 이미 이긴다
             del seg[r_["key"]]
             seg_geo_dup[0] += 1
+        # "geo_drop": [분기…] — 수집기가 지역 칸에 다른 표(유형자산·점포 수·부문 합계)를 넣은 분기(에이조·아오야마상사·브리지스톤, 12/24).
+        # 분기를 적어 두는 것은 수집기를 고친 뒤 새 분기는 그대로 서게 하려는 것이다. 손값에 지역이 있으면 그게 이미 이긴다.
+        if r_.get("geo_drop") and not r_.get("geo") and r_.get("key") in geo_out:
+            g_ = geo_out[r_["key"]]
+            g_["pts"] = [x_ for x_ in g_["pts"] if x_[0] not in r_["geo_drop"]]
+            geo_gone_ += 1
+            if not g_["pts"]:
+                del geo_out[r_["key"]]
+    for k_, g_ in geo_out.items():        # 지역 표의 '부문 간 내부매출' 줄은 지역이 아니다(무라타·닛토보, 12/24)
+        in_ = [j_ for j_, n_ in enumerate(g_["names"]) if not re.search(r"내부 ?매출|부문 ?간", n_)]
+        if len(in_) < len(g_["names"]) and len(in_) >= 2 and k_ not in SEG_HAND_AX:
+            g_["names"] = [g_["names"][j_] for j_ in in_]
+            g_["pts"] = [[r_[0]] + [r_[j_ + 1] for j_ in in_] for r_ in g_["pts"]]
+    print(f"  지역 칸에 다른 표가 들어간 분기를 뺀 회사(geo_drop): {geo_gone_}곳")
     for k_, dr_ in FIN_DROP.items():   # fin_cells 의 drop 분기는 사업부·지역 그림에서도 뺀다(ATI '3Q28' 같은 가짜 분기)
         for G_ in (seg, geo_out):
             if G_.get(k_):
@@ -9072,6 +9902,8 @@ def build():
         dual_fill(seg, geo_out, seg_now, ord_out)
     except Exception as e:                        # noqa: BLE001
         print(f"  ! 홍콩·미국 동시 상장 메우기 실패: {e!r}")
+    _gp_late()   # 동시 상장 짝에서 옮겨 온 분기(트립닷컴 2020·미니소 2021)에도 붙인다 — 빈칸에만 넣으니 두 번 불러도 같다(12/24)
+    _gp_cells()  # 이미 있던 틀린 GPM(엑셀에너지·메르카도리브레·ITW …)을 공시 값으로
     kpi_out = ord_kpi_tidy(ord_out, load_kpi(on_screen))
     fcst = {k: v for k, v in load_fcst().items() if k in on_screen}
     briefs = {k: v for k, v in BRIEFS.items() if k in on_screen}
@@ -15370,12 +16202,23 @@ function rtApply(ev) {
   return true;
 }
 const RTC = [];
+// 서버가 준 사업부 합이 그 분기 매출보다 터무니없이 크면 누계가 석 달 칸에 앉은 것이다(시마무라 12/24 — 아홉 달 누계라 매출의 2.9배) — 안 얹는다.
+// 부문끼리 주고받은 매출까지 싣는 회사가 있어, 그 회사 평소 비율(합 ÷ 매출, 최근 여섯 분기의 가운데 값)의 1.5배를 넘을 때만.
+function rtSegOver(key, sp, pt) {
+  if (!pt || pt[0] !== sp.label || !(pt[1] > 0)) return false;
+  const sum = a => a.reduce((t, v) => t + (v > 0 ? v : 0), 0), fin = ((D.fin[key] || {}).points) || [];
+  const past = ((D.seg[key] || {}).pts || []).filter(p => p[0] !== sp.label).slice(-6).map(p => {
+    const q = fin.find(x => x[0] === p[0]);
+    return q && q[1] > 0 ? sum(p.slice(1)) / q[1] : 0;
+  }).filter(x => x > 0).sort((x, y) => x - y);
+  return sum(sp.vals || []) > pt[1] * 1.5 * Math.max(1, past.length ? past[past.length >> 1] : 1);
+}
 function rtCo(ev) {                                       // 실적 차트·사업부·회사 예상에 얹기
   const m = ev.mkt, key = m + ':' + ev.code;
   if (ev.finAll && !(D.fin[key] && (D.fin[key].points || []).length >= 2)) D.fin[key] = ev.finAll;
   // 보도자료 부문 표(AI 판독) — 사업부별 막대에 이번 분기를 곧바로 얹는다.
   const sp = ev.segPoint;
-  if (sp && sp.label) {
+  if (sp && sp.label && !rtSegOver(key, sp, ev.point)) {
     const sg = D.seg[key], v = {};
     (sp.names || []).forEach((n, i) => { v[n] = sp.vals[i]; });
     if (sg && !sg.pts.some(p => p[0] === sp.label)) sg.pts.push([sp.label].concat(sg.names.map(n => v[n] == null ? null : v[n])));
