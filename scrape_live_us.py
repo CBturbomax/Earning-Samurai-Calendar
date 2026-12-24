@@ -24,6 +24,7 @@ from markets import excluded
 import os
 import re
 import sys
+import threading
 import time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -252,6 +253,7 @@ def _ex99_by_index(cik, acc):
 
 _FIN = None
 _INTL = None
+_INTL_LOCK = threading.Lock()
 
 
 def sec_prior(sym, period):
@@ -292,15 +294,17 @@ def sec_prior(sym, period):
         # 보도자료를 아예 안 읽었다. LHX·RKLB·DVN 도 같은 꼴). 전년 매출이 0.6% 안에 맞아야 싣는 건 같다.
         # stockanalysis 영업이익은 기준이 달라(오라클: 무형자산 상각을 더함) 안 맞으면 pr_table 이 영업이익을 뺀다.
         global _INTL
-        if _INTL is None:
-            try:
-                from scrape_fin_intl import stocks_of
-                # 쓸 수 있는 것(미국 · 분기 · 달러)만 회사별 글자로 든다 — 통째로 풀어 들면 실시간 서버 메모리 80MB(12/24 /api/memx)
-                _INTL = {k[3:]: json.dumps(r["points"]) for k, r in stocks_of(HERE / "data" / "financials_intl.json").items()
-                         if k[:3] == "us:" and r.get("points") and r.get("freq") == "Q" and (r.get("cur") or "USD") == "USD"}
-            except (ValueError, OSError, KeyError):
-                _INTL = {}
-        pts = json.loads(_INTL.get(sym) or "[]")
+        with _INTL_LOCK:                         # 알림이 몰려도 푸는 것은 한 번 — 여덟 줄이 저마다 풀면 메모리가 잠깐 1GB 로 뛴다(12/24)
+            if _INTL is None:
+                try:
+                    from scrape_fin_intl import stocks_of
+                    # 쓸 수 있는 것(미국 · 분기 · 달러)만 회사별 글자로 든다 — 통째로 풀어 들면 실시간 서버 메모리 80MB(12/24 /api/memx)
+                    _INTL = {k[3:]: json.dumps(r["points"]) for k, r in stocks_of(HERE / "data" / "financials_intl.json").items()
+                             if k[:3] == "us:" and r.get("points") and r.get("freq") == "Q" and (r.get("cur") or "USD") == "USD"}
+                except (ValueError, OSError, KeyError):
+                    _INTL = {}
+            intl = _INTL
+        pts = json.loads(intl.get(sym) or "[]")
         pr, cur = near(year - 1), near(year)
         if not pr or not pr.get("rev"):
             return None

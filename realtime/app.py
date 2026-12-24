@@ -2957,7 +2957,8 @@ def us_watch():
     ② 8-K·6-K 를 따로 받는다(8-K 가 시간 초과여도 6-K 는 본다), ③ 기다리는 시간을 15초 → 25초로."""
     seen = set()
     primed = {"8-K": False, "6-K": False}
-    first = {"8-K": 5, "6-K": 5}                                  # 켤 때 넓게 훑기 — 세 쪽을 다 받으면 0. 뒤쪽만 거듭 실패하면 다섯 번에서 접는다
+    first = {"8-K": True, "6-K": True}                            # 켤 때 넓게 훑기가 남았나 — 세 쪽을 다 받으면 끝
+    since = {}                                                    # 첫 쪽을 처음 받은 때 — 뒤쪽만 거듭 실패하면 거기서 10분까지
     while True:
         t0 = time.time()
         hit429 = failed = False
@@ -2974,11 +2975,11 @@ def us_watch():
                     try:
                         for st in range(0, 300, 100):
                             pages.append(http_get(FEED.format(form=form).replace("start=0&count=40", f"start={st}&count=100"), timeout=25))
-                        first[form] = 0
+                        first[form] = False
                     except Exception as e:                       # noqa: BLE001
                         if not pages:
                             raise
-                        first[form] = wide - 1
+                        first[form] = time.time() - since.setdefault(form, time.time()) < 600
                         hit429 = hit429 or "429" in str(e)
                         log(f"미국 피드 {form}: 켤 때 훑기 {len(pages)}쪽까지만 받음 — 다시 훑는다", repr(e)[:80])
                 else:
@@ -3835,10 +3836,7 @@ def site_mon_alerts(old, new):
                         "회사 IR 월차" if "IR" in src else "월차(사이트)", v.get("doc") or "", f"{last[0]} 월차")
         ev["mon"] = {"period": last[0], "base": base, "yoy": last[2] - 100,
                      "rows": [list(r[:4]) for r in v["m"][-24:]], "other": ""}
-        try:
-            mon_send(ev)
-        except Exception:                                        # noqa: BLE001
-            log("사이트 월차 알림 실패", code, traceback.format_exc(limit=1))
+        safe(mon_send, ev)                                       # 끌 때 다 보내기를 기다려 준다(이 월차는 다시 켜면 못 줍는다)
 
 
 def mon_series_pick(code, series):
@@ -4841,11 +4839,10 @@ def disk_loop():
 
 
 def watch_all():
-    """이력을 받고 감시를 시작한다. 이력 없이 시작하면 모든 회사가 「시총 모름」으로 버려진다(12/24) — 받을 때까지, 스무 번까지 미룬다."""
+    """이력을 받고 감시를 시작한다. 이력 없이 시작하면 모든 회사가 「시총 모름」으로 적혀 이력이 돌아온 뒤에도 안 나간다(12/24) — 받을 때까지
+    미룬다. 늦게 시작해도 켤 때 훑기가 12시간 치를 줍는다."""
     safe(H.refresh)
-    for _ in range(20):
-        if H.rows_by_key:
-            break
+    while not H.rows_by_key:
         log("사이트 이력이 아직 없다 — 30초 뒤 다시 받고 감시를 시작한다")
         time.sleep(30)
         safe(H.refresh)
