@@ -9572,28 +9572,21 @@ button, select, input { font-family:inherit; }   /* 폰 「닫기」·주가 기
 .md dd { font-size:18px; font-weight:700; }
 .md .biz { background:none; border:0; padding:0; margin:0 0 20px; font-size:20px; font-weight:600; }
 #mdFin, #mdCC { margin-top:0; }
-/* 회사 소개 시안(12/24) — body.sian 일 때만 */
-body.sian .md #mdList { display:block; border:0; margin:0 0 22px; }
-body.sian .md #mdList[hidden] { display:none; }
-body.sian #mdFin > .biz { display:none; }
-.md #mdList .cohd, .md #mdList .cohd > div { flex:none; padding:0; border:0; }
+/* 회사 소개(회원님 12/24 시안 「나」, "글씨체는 저거보단 좀 작게.. 너무 부담스럽게 큼") — 노란 띠 상자, 왼쪽 하는 일 · 오른쪽 업종·시장 */
+.md #mdList { display:block; border:0; margin:0 0 20px; }
+.md #mdList[hidden] { display:none; }
+#mdFin > .biz { display:none; }
+.md #mdList .cohd { display:flex; align-items:stretch; padding:0; border:0; background:#18212a; border-left:5px solid var(--a3); }
+.md #mdList .cohd .cob { order:1; flex:1 1 0; min-width:0; padding:13px 18px 14px; border:0; align-self:center; }
+.md #mdList .cohd .cot { order:2; flex:0 0 auto; min-width:160px; max-width:290px; box-sizing:border-box; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:4px; padding:11px 16px 12px; border:0; border-left:1px solid #33414d; }
 .cohd p { margin:0; word-break:keep-all; overflow-wrap:anywhere; text-wrap:balance; }
-.md #mdList .cohd .cot { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
-.cohd .cos { background:var(--a3); color:#0f1419; font-size:19px; font-weight:800; line-height:1; padding:8px 12px 9px; }
-.cohd .com { color:#fff; font-size:19px; font-weight:700; line-height:1; padding:7px 11px 8px; border:1px solid #4a5b69; }
-.cohd .cor { color:#fff; font-size:17px; font-weight:600; margin-left:8px; } .cohd .cor b { margin-left:7px; font-weight:800; }
-.cohd .co1 { color:#fff; font-size:34px; font-weight:800; line-height:1.32; letter-spacing:-.03em; }
-.cohd .co1.s2 { font-size:28px; } .cohd .co1.s3 { font-size:24px; } .cohd .co1.raw { font-size:20px; font-weight:600; letter-spacing:0; line-height:1.45; text-wrap:wrap; }
-.cohd .co2 { color:#fff; font-size:20px; font-weight:600; line-height:1.45; }
-.cohd .co1 + .co2 { margin-top:6px; }
-body.sian-a .cohd .cot + .cob { margin-top:14px; }
-body.sian-b .md #mdList .cohd { display:flex; align-items:stretch; background:#18212a; border-left:7px solid var(--a3); }
-body.sian-b .md #mdList .cohd .cob { order:1; flex:1 1 0; min-width:0; padding:18px 22px 20px; align-self:center; }
-body.sian-b .md #mdList .cohd .cot { order:2; flex:0 0 auto; min-width:190px; max-width:300px; box-sizing:border-box; flex-direction:column; flex-wrap:nowrap; align-items:flex-start; justify-content:center; gap:7px; padding:16px 18px; border-left:1px solid #33414d; }
-body.sian-b .cohd .cos { background:none; color:var(--a3); font-size:22px; padding:0; line-height:1.2; }
-body.sian-b .cohd .com { border:0; padding:0; font-size:18px; line-height:1.2; }
-body.sian-b .cohd .cor { margin:0; font-size:16px; line-height:1.35; }
-.cohd .com, .cohd .cos, .cohd .cor { word-break:keep-all; }
+.cohd .co1 { color:#fff; font-size:24px; font-weight:700; line-height:1.36; letter-spacing:-.02em; }
+.cohd .co1.s2 { font-size:21px; } .cohd .co1.s3 { font-size:19px; } .cohd .co1.raw { font-size:17px; font-weight:600; letter-spacing:0; line-height:1.45; text-wrap:wrap; }
+.cohd .co2 { color:#fff; font-size:17px; font-weight:500; line-height:1.45; }
+.cohd .co1 + .co2 { margin-top:4px; }
+.cohd .cos, .cohd .com, .cohd .cor { color:#fff; font-size:16px; font-weight:600; line-height:1.3; word-break:keep-all; }
+.cohd .cos { color:var(--a3); font-size:18px; font-weight:700; }
+.cohd .cor { font-size:15px; } .cohd .cor b { margin-left:6px; font-weight:700; } .cohd .cor .dim { display:none; }
 body.ph .md { padding:0 14px 40px; scroll-padding-top:120px; }
 body.ph .mdhd { flex-wrap:wrap; gap:0 10px; margin:0 -14px 14px; padding:10px 14px 0; min-height:0; }
 body.ph .md .mdhd .mt { flex:1 1 calc(100% - 90px); width:0; font-size:22px; gap:9px; min-height:42px; }
@@ -9611,16 +9604,13 @@ body.ph .cctone { width:100% !important; table-layout:fixed; }
 body.ph .cctone th, body.ph .cctone td, body.ph .cctone th *, body.ph .cctone td * { font-size:12.5px !important; letter-spacing:-.04em; }
 body.ph .cctone th, body.ph .cctone td { padding-left:3px !important; padding-right:3px !important; }
 body.ph .cctone thead th .now { display:none; }
-body.ph.sian .md #mdList { margin-bottom:16px; }
-body.ph .cohd .cos, body.ph .cohd .com { font-size:15.5px; padding:6px 9px 7px; }
-body.ph .cohd .cor { font-size:14.5px; margin-left:2px; }
-body.ph .cohd .co1 { font-size:25px; } body.ph .cohd .co1.s2 { font-size:22px; } body.ph .cohd .co1.s3 { font-size:19px; } body.ph .cohd .co1.raw { font-size:16px; }
-body.ph .cohd .co2 { font-size:16.5px; }
-body.ph.sian-a .cohd .cot + .cob { margin-top:10px; }
-body.ph.sian-b .md #mdList .cohd .cob { padding:13px 13px 14px; }
-body.ph.sian-b .md #mdList .cohd { flex-direction:column; }
-body.ph.sian-b .md #mdList .cohd .cot { flex:none; min-width:0; max-width:none; flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:flex-start; gap:4px 12px; padding:9px 13px 10px; border-left:0; border-top:1px solid #33414d; }
-body.ph.sian-b .cohd .cos { font-size:17px; padding:0; } body.ph.sian-b .cohd .com { font-size:14.5px; padding:0; }
+body.ph .md #mdList { margin-bottom:14px; }
+body.ph .md #mdList .cohd { flex-direction:column; }
+body.ph .md #mdList .cohd .cob { flex:none; align-self:stretch; padding:10px 12px 11px; }
+body.ph .md #mdList .cohd .cot { flex:none; min-width:0; max-width:none; flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:flex-start; gap:3px 11px; padding:7px 12px 8px; border-left:0; border-top:1px solid #33414d; }
+body.ph .cohd .co1 { font-size:19px; } body.ph .cohd .co1.s2 { font-size:17.5px; } body.ph .cohd .co1.s3 { font-size:16.5px; } body.ph .cohd .co1.raw { font-size:15px; }
+body.ph .cohd .co2 { font-size:15px; }
+body.ph .cohd .cos { font-size:15.5px; } body.ph .cohd .com, body.ph .cohd .cor { font-size:14px; }
 body.ph .md dt { font-size:13px; } body.ph .md dd { font-size:15px; }
 /* 아래쪽 구역까지 같은 각진 표로(회원님 12/23) */
 /* 표·상자 공통 */
@@ -11260,8 +11250,7 @@ function mdHead(m, name, code, sub) {
   t.innerHTML = FL(m) + '<span>' + esc(name) + '</span><span class="cd m-' + m + '">' + esc(code) + '</span>';
   s.textContent = s.title = sub;
 }
-/* 회사 소개 시안(12/24) — 주소에 ?sian=a 또는 b 를 붙였을 때만. 회원님이 고르시면 그것만 남기고 sian 갈래는 지운다. */
-const SIAN = (/[?&]sian=([ab])/.exec(location.search) || [])[1] || '';
+/* 회사 소개 상자 — 하는 일이 크게, 업종·시장이 옆에(회원님 12/24 시안 「나」) */
 function coHero(rows, k) {
   const get = n => (rows.find(x => x[0] === n) || [])[1] || '';
   const sec = get('업종'), mk = get('시장'), rest = rows.filter(x => x[0] !== '업종' && x[0] !== '시장');
@@ -11275,8 +11264,7 @@ function coHero(rows, k) {
       (more ? '<p class="co2">' + esc(more) + '</p>' : '') + '</div>' : '') + '</div>';
 }
 function mdInfo(rows, k) {
-  if (SIAN) { document.getElementById('mdList').innerHTML = coHero(rows.filter(Boolean), k); return; }
-  document.getElementById('mdList').innerHTML = rows.filter(Boolean).map(x => '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>').join('');
+  document.getElementById('mdList').innerHTML = coHero(rows.filter(Boolean), k);
 }
 
 function openModal(k, dt) {
@@ -14142,8 +14130,7 @@ function openHit(x) {
 /* ── 폰 모드 — 돋보기 → 폰 크기 검색 → 폰 크기 상세창(회원님 11/28) ──────────
    손으로 확대해 검색하고 다시 줄여 실적을 보던 것을, 줄인 PC 화면 그대로 둔 채 바로 하게 한다.
    상세창 내용은 PC 와 같다(openModal 그대로). 크기만 보이는 화면 한 장에 맞춘다. */
-const PH = (matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) <= 820) || (SIAN && /[?&]ph=1/.test(location.search));
-if (SIAN) document.body.classList.add('sian', 'sian-' + SIAN);
+const PH = (matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) <= 820) || /[?&]ph=1/.test(location.search);
 const phFindL = document.getElementById('phFindL'), phq = document.getElementById('phq'),
       phRes = document.getElementById('phRes');
 let phHits = [];
@@ -14470,7 +14457,7 @@ function esFull(h) {
   esNav = null;
 }
 reslice(); fillFilters(); fillWeeks(); renderFoot(); renderAll();
-if (SIAN) { const c = (/[?&]co=([a-z]{2}:[\w.-]+)/.exec(decodeURIComponent(location.search)) || [])[1], r = c && rowOfKey(c); if (r) openModal(c, r[0]); }   // 시안 보기용
+{ const c = new URLSearchParams(location.search).get('co'), r = c && rowOfKey(c); if (r) openModal(c, r[0]); }   // 주소에 ?co=jp:3360 → 그 회사 창을 바로 연다(점검용 · &ph=1 은 폰 모양)
 /* 위 메뉴(시장 현황판·일본 월매출)는 주소에 「#…」 를 남기지 않고 내려간다(11/19 회원님: "들어가면 자꾸 일본 월차로 넘어간다").
    한 번 누른 「#mnMeta」 가 주소에 남아, 다시 들어오거나 2분마다 새 빌드를 받을 때마다 월매출로 뛰었다. */
 document.querySelectorAll('.samurai-nav a[href^="#"]').forEach(a => a.addEventListener('click', e => {
