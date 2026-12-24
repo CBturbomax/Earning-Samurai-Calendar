@@ -12,14 +12,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {n: earn-before-m, tool: run, prof: 폰, N: 3, jobs: "before/earn:/before/earn/"}
-          - {n: earn-before-p, tool: run, prof: PC, N: 3, jobs: "before/earn:/before/earn/"}
-          - {n: earn-after, tool: run, prof: "", N: 5, jobs: "after/earn:/after/earn/"}
-          - {n: tw, tool: run, prof: "", N: 5, jobs: "before/tw:/before/tw/ after/tw:/after/tw/"}
-          - {n: beauty, tool: run, prof: "", N: 5, jobs: "before/beauty:/before/beauty/ after/beauty:/after/beauty/"}
-          - {n: light, tool: run, prof: "", N: 3, jobs: "before/tech:/before/hub/tech-samurai/ before/hub:/before/hub/ before/exps:/before/exp/samyang/ before/screen:/before/screen/"}
-          - {n: look-tw, tool: look, prof: "", N: 1, jobs: "tw"}
-          - {n: look-beauty, tool: look, prof: "", N: 1, jobs: "beauty"}
+          - {id: earn-before-m, tool: run, prof: 폰, runs: 3, jobs: "before/earn:/before/earn/"}
+          - {id: earn-before-p, tool: run, prof: PC, runs: 3, jobs: "before/earn:/before/earn/"}
+          - {id: earn-after, tool: run, prof: "", runs: 5, jobs: "after/earn:/after/earn/"}
+          - {id: tw, tool: run, prof: "", runs: 5, jobs: "before/tw:/before/tw/ after/tw:/after/tw/"}
+          - {id: beauty, tool: run, prof: "", runs: 5, jobs: "before/beauty:/before/beauty/ after/beauty:/after/beauty/"}
+          - {id: light, tool: run, prof: "", runs: 3, jobs: "before/tech:/before/hub/tech-samurai/ before/hub:/before/hub/ before/exps:/before/exp/samyang/ before/screen:/before/screen/"}
+          - {id: look-tw, tool: look, prof: "", runs: 1, jobs: "tw"}
+          - {id: look-beauty, tool: look, prof: "", runs: 1, jobs: "beauty"}
     steps:
       - uses: actions/checkout@v4
       - name: 준비
@@ -29,8 +29,8 @@ jobs:
           openssl req -x509 -newkey rsa:2048 -nodes -keyout /tmp/k.pem -out /tmp/c.pem -days 2 -subj /CN=localhost 2>/dev/null
           bash bench/setup.sh > /dev/null
       - name: 재기
-        env: {NODE_PATH: /tmp/pw/node_modules, NAME: "${{ matrix.n }}", TOOL: "${{ matrix.tool }}", PROF: "${{ matrix.prof }}", N: "${{ matrix.N }}", JOBS: "${{ matrix.jobs }}"}
+        env: {NODE_PATH: /tmp/pw/node_modules, NAME: "${{ matrix.id }}", TOOL: "${{ matrix.tool }}", PROF: "${{ matrix.prof }}", N: "${{ matrix.runs }}", JOBS: "${{ matrix.jobs }}"}
         run: bash bench/go.sh
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: "out-${{ matrix.n }}", path: /tmp/out, retention-days: 7, if-no-files-found: ignore}
+        with: {name: "out-${{ matrix.id }}", path: /tmp/out, retention-days: 7, if-no-files-found: ignore}
