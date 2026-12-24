@@ -8,4 +8,9 @@ export const L={
   ['의료관광 분기',null,()=>{[...document.querySelectorAll('.seg-option')].find(x=>x.textContent.trim()==='분기').querySelector('button').click();}]]),
  tw:[['처음','tw/',null],['표로 가기',null,()=>{document.querySelector('#menu a[href="#s3"]').click();}],['종목 창',null,()=>{document.querySelector('.cbox[data-code]').click();}],
   ['주소로 바로','tw/#s2',null]],
+ earn:[['처음','earn/',()=>new Promise(r=>{const t=()=>typeof D_FULL!=='undefined'&&D_FULL?setTimeout(r,800):setTimeout(t,50);t()})],
+  ['엔비디아 창',null,()=>{openHit(fqSearch('NVDA')[0]);}],['미쓰비시중공업 창',null,()=>{closeModal();openHit(fqSearch('7011')[0]);}],['텐센트 창',null,()=>{closeModal();openHit(fqSearch('00700')[0]);}],
+  ['닫고 다음 주',null,()=>{closeModal();document.getElementById('wNext').click();}],['월매출 오른쪽 끝',null,()=>{closeModal();document.getElementById('mnMeta').scrollIntoView();}],
+  ['월매출 많이 는 순',null,()=>{document.querySelector('[data-mnquick="up"]').click();}],
+  ['주소로 회사','earn/?co=jp:3360',()=>new Promise(r=>{const t=()=>document.querySelector('#mdFin svg')?setTimeout(r,800):setTimeout(t,50);t()})]],
 };

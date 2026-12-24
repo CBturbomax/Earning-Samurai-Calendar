@@ -3,7 +3,7 @@ import http2 from 'http2';import fs from 'fs';import path from 'path';import zli
 const [,,root,port]=process.argv,cache=new Map();
 const T={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.mjs':'application/javascript','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.woff2':'font/woff2','.txt':'text/plain; charset=utf-8'};
 function get(p){let f=path.join(root,p);if(cache.has(f))return cache.get(f);if(!fs.existsSync(f))return null;if(fs.statSync(f).isDirectory())f=path.join(f,'index.html');if(!fs.existsSync(f))return null;
- const b=fs.readFileSync(f),ext=path.extname(f),z=/html|js|css|json|svg|text/.test(T[ext]||'');const r={type:T[ext]||'application/octet-stream',body:z?zlib.gzipSync(b,{level:6}):b,gz:z,etag:'"'+crypto.createHash('md5').update(b).digest('hex')+'"'};cache.set(f,r);cache.set(path.join(root,p),r);return r;}
+ const b=fs.readFileSync(f),ext=path.extname(f),z=/html|javascript|css|json|svg|text/.test(T[ext]||'');const r={type:T[ext]||'application/octet-stream',body:z?zlib.gzipSync(b,{level:6}):b,gz:z,etag:'"'+crypto.createHash('md5').update(b).digest('hex')+'"'};cache.set(f,r);cache.set(path.join(root,p),r);return r;}
 http2.createSecureServer({key:fs.readFileSync('/tmp/k.pem'),cert:fs.readFileSync('/tmp/c.pem'),allowHTTP1:true},(q,s)=>{
  const u=new URL(q.url,'https://x');const r=get(decodeURIComponent(u.pathname));if(!r){s.writeHead(404);return s.end('no');}
  const h={'content-type':r.type,etag:r.etag,'cache-control':'max-age='+(process.env.MAXAGE||'600'),'access-control-allow-origin':'*'};
