@@ -46,6 +46,9 @@ build.py 가 그 분기를 차트에 얹고(SEC 에 이미 있으면 SEC 가 이
 stockanalysis 영업이익은 기준이 다를 수 있어(오라클은 무형자산 상각을 더함) 안 맞으면 영업이익만 빠진다. 판을 올리면
 못 읽었던 종목(pr 없음)도 다시 본다. 10-Q 전에 급히 넣은 오라클 4Q26 은 손값(financials_hand · seg_hand_cells 의
 cells·geo_cells·rpo)이고, 공시·stockanalysis 값이 오면 그쪽이 이긴다.
+**쉼표만 든 칸 하나가 수집을 사흘 세웠다(12/24).** `to_num` 이 「,」 를 숫자로 보고 `float('')` 로 죽어, 보도자료 사업부 표
+(`scrape_seg_pr.py`)가 12/21 부터 날마다 첫 회사에서 멈췄다(`segments_pr.json` 이 안 바뀜). 실시간 서버와 3분 속보도 같은 함수를
+쓴다 — 거기서는 그 회사 숫자를 못 읽어 알림이 숫자 대기로 넘어간다. 숫자가 하나는 든 칸만 숫자로 본다(`test_pr_table.py`).
 
 **일본 미국 기준(米国基準) 회사는 XBRL 이름 끝에 `US` 가 붙는다**(`NetSalesUS`·
 `OperatingIncomeUS`·`NetIncomeUS`·노무라 `TotalRevenuesAfterDeductingFinancialExpenseUS`).
