@@ -1693,6 +1693,9 @@ def finish(ev, point=None):
         # 톰슨로이터가 같은 순간 세 번 나갔다(11/03). 셋 다 '아직 안 보냄'을 본 뒤 보냈기 때문이다.
         with TGDAY_LOCK:
             if _tg_already(ev):
+                old = S.get(ev["id"]) or {}
+                if old is not ev and (old.get("tg") or old.get("tgTry")):
+                    return                       # 같은 공시를 다른 갈래(켤 때의 tg_resume)가 보내는 중 — 그 기록을 덮으면 다시 보내기가 막힌다
                 send, why = False, "이미 보냄"
                 ev["tg"], ev["tgWhy"] = send, why
             else:

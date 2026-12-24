@@ -198,6 +198,18 @@ class RevisionAlertTest(unittest.TestCase):
         app.finish(dict(ev, _pend=True, tgTry=1), None)
         self.assertEqual(len(self.sent), 1, self.log)
 
+    def test_second_copy_leaves_the_record_alone(self):
+        """켤 때 「마저 보내기」와 「목록 첫 훑기」가 같은 공시를 함께 다룬다 — 늦은 쪽이 '이미 보냄'으로 덮으면 텔레그램이 죽은 동안의 다시 보내기가 막힌다."""
+        ev = self.event(rows(op=(2e9, 3e9)))
+        self.swap(app.shot, "render", lambda *a: (app.TGDAY.add(app._tgday_key(ev)), [b"png"])[1])      # 그림을 그리는 사이 다른 갈래가 보내기 시작했다
+        app.S.add(dict(ev, tg=True, tgWhy="2.8조 원"))
+        app.finish(dict(ev), None)
+        self.assertEqual((app.S.get(ev["id"])["tg"], self.sent), (True, []))
+        app.TGDAY.clear()
+        app.S.events = [dict(ev, hold=True)]                                         # 숫자를 기다리다 풀린 것은 예전처럼 사유를 적는다
+        app.finish(dict(ev, _pend=True), None)
+        self.assertEqual((app.S.get(ev["id"])["tgWhy"], self.sent), ("이미 보냄", []))
+
     def test_sector_from_an_earlier_event(self):
         """결산을 낸 뒤 달력 줄에 업종이 비는 회사(4465 화학) — 앞서 본 사건의 업종으로 거른다."""
         app.H.rows_by_key["jp:1111"][0][5] = ""
