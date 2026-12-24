@@ -14,7 +14,11 @@ Company sources are linked per catalog entry; impact notes are conditional analy
 
 Current limitations: no partner-country breakdown; LNG-only, AI-server-only, transformer-only, semiconductor-equipment-only and Korea-cosmetics-only values cannot be isolated in these public End-use files. Detailed HS expansion requires Census API access. Do not substitute broad categories under narrow labels.
 
-## UI consistency
-US views reuse the Japan export tracker stylesheet and its monthly/seasonal chart design: item panels, company impact notes, 4 KPIs, horizontally scrolling monthly tables, CSV, categories and favorites. The only source-specific restrictions are world-only End-use/SA values and no quantity or unit-price controls. Import/export switch resets the category so a filter unique to the previous flow cannot hide every item.
+## 화면
+일본 수출과 같은 틀(`../trade-shared/`)을 쓴다. 파일별 하는 일과 꼬리표(`?v=`) 규칙은 `../japan-exports/README.md` 의 「화면」을 본다.
+이 페이지만의 것: 방향은 주소(`#export` · `#import`)로 고른다, 세계 전체 금액만 있어 나라·수량·단가 단추가 없다, 단위는 mil USD.
+같은 코드라도 수출과 수입은 다른 품목이라 언제나 방향과 코드를 같이 본다.
 
-`node us-trade/tests/japan-layout.mjs` and `node us-trade/tests/app.mjs` verify charts, source units, both flows and controls.
+한글 품목 이름은 `enduse-ko.json`(영문 원이름 → 한글)이고, 수집(`scripts/discover.py`)이 이름을 붙인다. 코드로 붙이지 않는다 — 수출과 수입이 같은 번호를 다른 뜻으로 쓴다.
+
+`node us-trade/tests/japan-layout.mjs` 는 두 페이지의 뼈대·그림·표를, `node us-trade/tests/app.mjs` 는 두 페이지를 실제로 돌려 본다.

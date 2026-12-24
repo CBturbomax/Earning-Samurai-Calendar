@@ -1,4 +1,4 @@
-import {companyCoverage} from './company-coverage.mjs?v=20261012-companies';
+import {companyCoverage} from './company-coverage.mjs?v=20261224';
 // Company/product relationships are editorial research, not measured earnings correlations.
 export const themes={
  semi_testers:{companies:'어드반테스트 6857',precision:'제품군 추적',why:'AI 반도체 테스트 투자와 함께 볼 지표. 회사는 2026년 4~6월 AI용 고성능 반도체 테스터 수요 확대를 설명했습니다.',limit:'웨이퍼 검사 등도 포함. 특정 회사·AI용 매출을 분리하지 못합니다.',url:'https://www.advantest.com/en/investors/financial-highlights/review/'},

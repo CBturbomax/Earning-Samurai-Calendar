@@ -6,28 +6,18 @@ import math
 import re
 import urllib.request
 from pathlib import Path
-from collect import SOURCE, months_ending, month_key, xlsx_rows
+from collect import SOURCE, months_ending, month_key, same_data, xlsx_rows
 
 ROOT = Path(__file__).resolve().parents[1]
-KOREAN_NAMES = {
-    '21400':'통신장비', '21320':'반도체', '20005':'전기기기',
-    '21180':'기타 산업기계', '21100':'산업용 엔진', '21160':'측정·시험·제어 기기',
-    '00100':'육류 제품', '22010':'민간 항공기 부품', '12070':'담배 원료·왁스 등',
-    '21120':'금속가공 공작기계', '00340':'견과류', '12290':'기타 비철금속',
-    '12200':'알루미늄·알루미나', '16040':'황·비금속 광물', '22220':'선박 엔진·부품',
-    '40130':'담배 제품', '22020':'민간 항공기 엔진', '41310':'보석류 등',
-    '42000':'묘목 등', '11110':'연료유', '21301':'컴퓨터 부속품',
-    '12770':'기타 산업용 원부자재', '14220':'구리', '20000':'발전기·부속품',
-    '12210':'구리', '12110':'기타 철강 제품', '14290':'기타 비철금속',
-    '01010':'주류(와인 제외)', '22210':'기타 상선', '21610':'의료장비',
-    '00310':'유제품·달걀', '41050':'휴대전화·기타 가정용품', '12750':'산업용 고무 제품',
-    '10150':'기타 농업 가공품', '00320':'과일·냉동 주스', '12760':'가공 광물 원자재',
-    '00360':'기타 식품', '21150':'펄프·제지 기계', '00220':'기타 동물 사료',
-    '12700':'일차 형태 합성고무', '40120':'세면용품·화장품', '21300':'컴퓨터',
-    '00150':'식용유·유지종자', '16120':'기타 산업용 원부자재',
-    '21190':'사진·서비스업용 기계', '30200':'차량 엔진·엔진 부품',
-    '22000':'민간 항공기', '12550':'기타 화학제품', '40140':'기타 비내구 소비재',
-}
+# 한글 이름은 **영어 원이름**으로 찾는다. End-use 코드는 수입과 수출이 서로 다른 분류라,
+# 코드로 찾으면 수입 11110(종이)이 수출 11110(연료유) 이름을 달았다(2026-12-24 에 고침).
+KOREAN_NAMES = json.loads((ROOT/'enduse-ko.json').read_text(encoding='utf-8'))
+
+
+def korean_name(source_name):
+    """'FRUITS,  FROZEN JUICES' 처럼 빈칸이 겹친 원이름도 같은 이름으로 본다. 모르는 이름은 원문 그대로."""
+    return KOREAN_NAMES.get(' '.join(source_name.upper().split()), source_name)
+
 
 def parse_discovery_rows(rows):
     rows = iter(rows)
@@ -83,7 +73,7 @@ def build_from_rows(rows_by_flow):
                 continue
             prior = sum(ordered[-15:-12])/3
             items.append({'id':f'us-{flow}-{code}', 'flow':flow, 'code':code,
-                          'name':KOREAN_NAMES.get((flow,code), KOREAN_NAMES.get(code,source['name'])),
+                          'name':korean_name(source['name']),
                           'originalName':source['name'], 'sourceName':source['name'],
                           'values':{month:int(value) if value.is_integer() else value for month,value in zip(months,ordered)},
                           'record':record,'ratio':ratio*100,
@@ -118,11 +108,16 @@ def main():
             rows[flow]=xlsx_rows(content)
         data=build_from_rows(rows)
         path=ROOT/'data/discovery.json'
-        if path.exists() and json.loads(path.read_text())['latestMonth'] > data['latestMonth']:
+        old=json.loads(path.read_text()) if path.exists() else None
+        if old and old['latestMonth'] > data['latestMonth']:
             raise ValueError('Source month moved backward')
-        temp=path.with_suffix('.tmp')
-        temp.write_text(json.dumps(data,ensure_ascii=False,separators=(',',':'),allow_nan=False)+'\n')
-        temp.replace(path)
+        text=json.dumps(data,ensure_ascii=False,separators=(',',':'),allow_nan=False)+'\n'
+        # 확인 시각만 달라졌으면 파일을 다시 쓰지 않는다 — 15분마다 같은 자료가 커밋으로 쌓였다.
+        # 확인 시각은 discovery-status.json 에 있다.
+        if not old or not same_data(old,json.loads(text)):
+            temp=path.with_suffix('.tmp')
+            temp.write_text(text)
+            temp.replace(path)
         status={'ok':True,'checkedAt':data['checkedAt'],'latestMonth':data['latestMonth']}
     except Exception as error:
         status={'ok':False,'checkedAt':dt.datetime.now(dt.timezone.utc).isoformat(),'error':type(error).__name__}

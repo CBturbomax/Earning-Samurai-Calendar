@@ -1,31 +1,51 @@
+/* 두 페이지의 app.js 를 흉내 낸 화면에서 실제로 돌린다 — 첫 화면, 목록·방향 바꾸기, 검색, 상세 창, 관심, 자료 실패. */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-const elements=new Map(),listeners={};
-function element(id){if(!elements.has(id))elements.set(id,{value:'',textContent:'',innerHTML:'',hidden:false,style:{},selectedOptions:[{text:'금액 · 억 달러'}],classList:{remove(){},add(){}},addEventListener(event,fn){this[event]=fn},setAttribute(){},removeAttribute(){}});return elements.get(id)}
-globalThis.document={querySelector:element,querySelectorAll:()=>[],createElement:()=>element('tooltip'),body:{append(){}}};
-globalThis.location={hash:'#import',pathname:'/us-trade/'};globalThis.localStorage={getItem:()=>null,setItem(){}};
-globalThis.window={addEventListener:(e,fn)=>listeners[e]=fn};globalThis.requestAnimationFrame=fn=>fn();
-element('#country').value='WORLD';element('#range').value='60';element('#metric').value='value';element('#mode').value='trend';element('#sort').value='default';
-globalThis.document.addEventListener=()=>{};
-globalThis.fetch=async path=>({ok:true,json:async()=>JSON.parse(fs.readFileSync(new URL('../'+path,import.meta.url),'utf8'))});
-await import('../app.js'); await new Promise(r=>setTimeout(r,0));
-let cards=element('#cards').innerHTML;
-assert.equal((cards.match(/<article/g)||[]).length,8);assert.equal((cards.match(/<svg/g)||[]).length,8);assert.equal((cards.match(/<table/g)||[]).length,8);
-assert.ok(cards.includes('세면용품·화장품'));assert.ok(!cards.includes('민간 항공기'));
-assert.ok(cards.includes('억 달러'));assert.ok(!cards.includes('억 엔'));assert.ok(!cards.includes('/ HS '));
-location.hash='#export';listeners.hashchange();cards=element('#cards').innerHTML;
-assert.equal((cards.match(/<article/g)||[]).length,8);assert.ok(cards.includes('민간 항공기'));assert.ok(cards.includes('셰니어'));assert.equal(element('#page-title').textContent,'미국 수출 트래커');
-element('#mode').value='season';element('.controls').change();assert.ok(element('#cards').innerHTML.includes('class="legend"'));
-element('#search').value='LNG';element('#search').input();assert.equal((element('#cards').innerHTML.match(/<article/g)||[]).length,1);
-element('#search').value='not-matched';element('#search').input();assert.ok(element('#cards').innerHTML.includes('해당하는 품목이 없습니다'));
-console.log('US tracker runtime: import/export, 8 charts/tables, USD, season view and company search passed');
+let base,elements=new Map(),broken=()=>false;const on={},saved={};
+function element(id){
+ if(!elements.has(id))elements.set(id,{innerHTML:'',value:'',hidden:false,clientWidth:1428,handlers:{},attributes:{},classList:{add(){},remove(){}},
+  addEventListener(e,f){(this.handlers[e]||=[]).push(f)},setAttribute(k,v){this.attributes[k]=v},removeAttribute(k){delete this.attributes[k]},contains:()=>false,querySelector:()=>null,querySelectorAll:()=>[],focus(){},blur(){}});
+ return elements.get(id);
+}
+Object.assign(globalThis,{
+ document:{querySelector:element,querySelectorAll:()=>[],body:{children:[]},documentElement:element('html'),addEventListener(){},activeElement:null},
+ addEventListener:(e,f)=>(on[e]||=[]).push(f),scrollTo(){},innerWidth:1791,CSS:{escape:s=>s},location:{hash:''},
+ history:{state:null,pushState(s,_,url){this.state=s;if(url)location.hash=url},replaceState(s){this.state=s},back(){this.state=null;on.popstate.forEach(f=>f())}},
+ fetch:async path=>{if(broken(path))throw Error('막힘');return {ok:true,json:async()=>JSON.parse(fs.readFileSync(new URL(path,base),'utf8'))}}});
+Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{getItem:k=>saved[k]??null,setItem:(k,v)=>{saved[k]=v}}});
+let turn=0;
+async function start(folder,hash='',fail=()=>false){
+ elements=new Map();for(const k in on)delete on[k];document.documentElement=element('html');history.state=null;location.hash=hash;broken=fail;base=new URL(`../../${folder}/`,import.meta.url);
+ await import(`../../${folder}/app.js?run=${++turn}`);
+ for(let i=0;i<200&&board().includes('불러오는 중');i++)await new Promise(r=>setTimeout(r,10));
+ assert.ok(!board().includes('불러오는 중'));
+}
+const board=()=>element('#board').innerHTML,plot=()=>element('#mdPlot').innerHTML,cards=()=>(board().match(/class="zc"/g)||[]).length;
+const filled=()=>cards()>0||board().includes('품목이 없습니다');        // 신고가가 하나도 없는 달도 있을 수 있다
+const press=(where,dataset)=>{const b={dataset,setAttribute(){},textContent:''};element(where).handlers.click.forEach(f=>f({target:{closest:s=>s==='button'||dataset.open&&s==='[data-open]'?b:null}}));return b};
+const type=q=>{element('#q').value=q;element('#q').handlers.input.forEach(f=>f());return element('#qlist').innerHTML};
+const go=hash=>{location.hash=hash;on.hashchange.forEach(f=>f())};
 
-element('#search').value='';element('.tabs').click({target:{closest:()=>({dataset:{group:'항공·에너지'},classList:{add(){}}})}});location.hash='#import';listeners.hashchange();assert.equal((element('#cards').innerHTML.match(/<article/g)||[]).length,8,'Switching flow resets incompatible category');
-assert.ok(element('#trade-highlights').innerHTML.includes('지금 볼 품목·기업'));
-assert.ok(element('#trade-highlights').innerHTML.includes('미국 수입'));
-assert.ok(element('#trade-highlights').innerHTML.includes('TSMC'));
-assert.ok(!element('#trade-highlights').innerHTML.includes('보잉'));
-location.hash='#export';listeners.hashchange();
-assert.ok(element('#trade-highlights').innerHTML.includes('미국 수출'));
-assert.ok(!element('#trade-highlights').innerHTML.includes('TSMC'));
-console.log('Highlight flow isolation and related company rendering passed');
+await start('us-trade','#import');
+assert.ok(board().includes('<h1>미국 수입</h1>')&&board().includes('단위: mil USD')&&filled());assert.equal(document.title,'미국 수입 · 어닝사무라이');
+press('#board',{tab:'main'});assert.equal(cards(),8);assert.ok(board().includes('세면용품·화장품')&&board().includes('TSMC')&&!board().includes('보잉'));
+go('#export');assert.ok(board().includes('<h1>미국 수출</h1>')&&board().includes('민간 항공기')&&board().includes('셰니어')&&!board().includes('TSMC'));assert.equal(cards(),8,'방향을 바꿔도 고른 목록이 남는다');
+assert.ok(type('LNG').includes('data-open'));assert.ok(type('not-matched').includes('찾는 품목이 없습니다'));type('');assert.equal(element('#qlist').hidden,true);
+
+const id=board().match(/data-open="([^"]+)"/)[1];press('#board',{open:id});
+assert.equal(element('#md').hidden,false);assert.equal((plot().match(/<svg/g)||[]).length,2);assert.ok(plot().includes('<table')&&plot().includes('mil USD'));assert.ok(!element('#mdBox').innerHTML.includes('data-metric'),'수량이 없는 자료에 수량·단가 단추를 두지 않는다');
+press('#md',{view:'year'});assert.equal((plot().match(/<svg/g)||[]).length,1);
+press('#md',{fav:''});assert.deepEqual(JSON.parse(saved['us-trade-favorites']),[id]);
+press('#md',{close:''});assert.equal(element('#md').hidden,true);press('#board',{tab:'fav'});assert.equal(cards(),1);
+go('#import');assert.ok(!board().includes('data-tab="fav" aria-pressed="true"')&&filled(),'다른 방향에 없는 관심 목록에 갇히지 않는다');
+
+await start('us-trade','#import',path=>path.includes('discovery'));
+assert.ok(board().includes('5년 최고 목록 자료를 불러오지 못했습니다')&&board().includes('5년 최고 <b>—</b>'));press('#board',{tab:'main'});assert.equal(cards(),8,'한쪽 자료가 막혀도 다른 쪽은 보인다');
+await start('us-trade','#import',path=>path.endsWith('status.json'));assert.ok(board().includes('확인하지 못했습니다')&&filled());
+
+await start('japan-exports');
+assert.ok(board().includes('<h1>일본 수출</h1>')&&board().includes('단위: bil JPY')&&filled());
+press('#board',{tab:'main'});assert.equal(cards(),12);press('#board',{more:''});assert.equal(cards(),49);press('#board',{group:'소비재'});assert.ok(cards()<49&&cards()>0);
+press('#board',{open:'memory'});assert.ok(element('#mdBox').innerHTML.includes('data-metric="price"')&&plot().includes('bil JPY'));press('#md',{metric:'price'});assert.ok(plot().includes('평균 단가')&&plot().includes('엔/개'));
+press('#md',{nation:'106'});for(let i=0;i<100&&plot().includes('불러오는 중');i++)await new Promise(r=>setTimeout(r,10));assert.ok(element('#mdNow').innerHTML.includes('대만')&&plot().includes('<svg'));
+console.log('두 페이지 실행: 첫 화면 · 방향 · 검색 · 상세 · 관심 · 나라 · 자료 실패 통과');
