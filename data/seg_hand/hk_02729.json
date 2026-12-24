@@ -2,7 +2,7 @@
  "key": "hk:02729",
  "cur": "CNY",
  "unit": "million",
- "note": "공시에서 읽어 옮긴 값(2026-12-24 빈칸 채우기)",
+ "note": "공시에서 읽어 옮긴 값(2026-12-24 빈칸 채우기) / 공시에서 읽어 옮긴 값(2026-12-24 빈칸 채우기)",
  "seg": {
   "names": [
    "로봇·시스템 판매",
@@ -103,5 +103,66 @@
  },
  "none": {
   "fin": "2026년 3월 상장. 2022~2024년은 연간과 9개월 숫자만 있고 반기가 없음"
+ },
+ "ord": {
+  "names": [
+   "수주잔고"
+  ],
+  "kind": {
+   "수주잔고": "stock"
+  },
+  "periods": [
+   {
+    "end": "2021-12-31",
+    "months": 6,
+    "v": {
+     "수주잔고": 1325.6
+    },
+    "src": "2026-03-16 투자설명서 KEY OPERATING METRICS — Robots and Systems Opening Backlog 2022 RMB1,325.6 million"
+   },
+   {
+    "end": "2022-12-31",
+    "months": 6,
+    "v": {
+     "수주잔고": 1889.7
+    },
+    "src": "2026-03-16 투자설명서 KEY OPERATING METRICS — Robots and Systems Closing Backlog 2022 RMB1,889.7 million"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 6,
+    "v": {
+     "수주잔고": 2332.2
+    },
+    "src": "2026-03-16 투자설명서 KEY OPERATING METRICS — Robots and Systems Closing Backlog 2023 RMB2,332.2 million"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 6,
+    "v": {
+     "수주잔고": 2220.9
+    },
+    "src": "2026-03-16 투자설명서 KEY OPERATING METRICS — Robots and Systems Closing Backlog 2024 RMB2,220.9 million"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 6,
+    "v": {
+     "수주잔고": 2200.0
+    },
+    "src": "2026-04-27 연간보고서 — aggregate backlog value approximately RMB2.2 billion"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 6,
+    "v": {
+     "수주잔고": 2200.0
+    },
+    "src": "2026-08-28 중간공고 — aggregate backlog value approximately RMB2.2 billion"
+   }
+  ],
+  "marks": [],
+  "basis": "회사 발표 로봇·시스템 전체(애프터서비스·기타 제외, 매출의 2~3%). 2025년 말부터는 회사가 낸 둥근 수",
+  "find": "aggregate backlog value"
  }
 }

@@ -2,7 +2,7 @@
  "key": "hk:00771",
  "cur": "HKD",
  "unit": "million",
- "note": "공시에서 읽어 옮긴 값(2026-12-24 빈칸 채우기) — 사업부: 보고 부문 외부 고객 매출(계속영업) · 지역: 외부 고객 매출, 서비스를 제공한 곳",
+ "note": "공시에서 읽어 옮긴 값(2026-12-24 빈칸 채우기) — 사업부: 보고 부문 외부 고객 매출(계속영업) · 지역: 외부 고객 매출, 서비스를 제공한 곳 / 공시에서 읽어 옮긴 값(2026-12-24 빈칸 채우기)",
  "seg": {
   "names": [
    "IT 제품",
@@ -402,5 +402,182 @@
  "basis": {
   "seg": "보고 부문 외부 고객 매출(계속영업)",
   "geo": "외부 고객 매출, 서비스를 제공한 곳"
+ },
+ "ord": {
+  "names": [
+   "신규 수주",
+   "수주잔고"
+  ],
+  "kind": {
+   "신규 수주": "flow",
+   "수주잔고": "stock"
+  },
+  "periods": [
+   {
+    "end": "2018-06-30",
+    "months": 6,
+    "v": {
+     "신규 수주": 1014.2,
+     "수주잔고": 1016.0
+    },
+    "src": "2018-08-15 중간공고 — orders newly secured HK$1,014.2 million · order book balance HK$1,016.0 million"
+   },
+   {
+    "end": "2018-12-31",
+    "months": 6,
+    "v": {
+     "신규 수주": 1362.1,
+     "수주잔고": 1128.2
+    },
+    "src": "2019-03-20 연간공고 — orders newly secured 연간 HK$2,376.3 − 상반기 1,014.2 million · order book balance HK$1,128.2 million"
+   },
+   {
+    "end": "2019-06-30",
+    "months": 6,
+    "v": {
+     "신규 수주": 939.5,
+     "수주잔고": 1119.5
+    },
+    "src": "수주 2020-08-26 중간공고 표의 작년 값(계속사업) HK$939.5 million · 잔고 2019-08-27 중간공고 HK$1,119.5 million(그리드 다이내믹스 포함)"
+   },
+   {
+    "end": "2019-12-31",
+    "months": 6,
+    "v": {
+     "신규 수주": 1214.1,
+     "수주잔고": 1322.7
+    },
+    "src": "수주 2021-04-01 연간공고 표의 작년 값(계속사업, Restated) 2,153.6 − 상반기 939.5 · 잔고 2020-03-25 연간공고 HK$1,322.7 million(그리드 다이내믹스 포함)"
+   },
+   {
+    "end": "2020-06-30",
+    "months": 6,
+    "v": {
+     "신규 수주": 973.0,
+     "수주잔고": 1073.5
+    },
+    "src": "2020-08-26 중간공고 — orders newly secured HK$973.0 million · order book balance HK$1,073.5 million"
+   },
+   {
+    "end": "2020-12-31",
+    "months": 6,
+    "v": {
+     "신규 수주": 957.3,
+     "수주잔고": 1043.0
+    },
+    "src": "2021-04-01 연간공고 — orders newly secured 연간 HK$1,930.3 − 상반기 973.0 million · order book balance HK$1,043.0 million"
+   },
+   {
+    "end": "2021-06-30",
+    "months": 6,
+    "v": {
+     "신규 수주": 1204.5,
+     "수주잔고": 1139.0
+    },
+    "src": "2021-08-25 중간공고 — orders newly secured HK$1,204.5 million · order book balance HK$1,139.0 million"
+   },
+   {
+    "end": "2021-12-31",
+    "months": 6,
+    "v": {
+     "신규 수주": 1061.7,
+     "수주잔고": 1214.3
+    },
+    "src": "2022-03-30 연간공고 — orders newly secured 연간 HK$2,266.2 − 상반기 1,204.5 million · order book balance HK$1,214.3 million"
+   },
+   {
+    "end": "2022-06-30",
+    "months": 6,
+    "v": {
+     "신규 수주": 1295.4,
+     "수주잔고": 1399.6
+    },
+    "src": "2022-08-24 중간공고 — orders newly secured HK$1,295.4 million · order book balance HK$1,399.6 million"
+   },
+   {
+    "end": "2022-12-31",
+    "months": 6,
+    "v": {
+     "신규 수주": 1127.3,
+     "수주잔고": 1395.6
+    },
+    "src": "2023-03-29 연간공고 — orders newly secured 연간 HK$2,422.7 − 상반기 1,295.4 million · order book balance HK$1,395.6 million"
+   },
+   {
+    "end": "2023-06-30",
+    "months": 6,
+    "v": {
+     "신규 수주": 1313.9,
+     "수주잔고": 1437.5
+    },
+    "src": "2023-08-23 중간공고 — orders newly secured HK$1,313.9 million · order book balance HK$1,437.5 million"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 6,
+    "v": {
+     "신규 수주": 1182.5,
+     "수주잔고": 1508.6
+    },
+    "src": "2024-03-27 연간공고 — orders newly secured 연간 HK$2,496.4 − 상반기 1,313.9 million · order book balance HK$1,508.6 million"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 6,
+    "v": {
+     "신규 수주": 1295.0,
+     "수주잔고": 1569.3
+    },
+    "src": "2024-08-21 중간공고 — orders newly secured HK$1,295.0 million · order book balance HK$1,569.3 million"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 6,
+    "v": {
+     "신규 수주": 1245.3,
+     "수주잔고": 1649.8
+    },
+    "src": "2025-03-26 연간공고 — orders newly secured 연간 HK$2,540.3 − 상반기 1,295.0 million · order book balance HK$1,649.8 million"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 6,
+    "v": {
+     "신규 수주": 1519.3,
+     "수주잔고": 1849.0
+    },
+    "src": "2025-08-20 중간공고 — orders newly secured HK$1,519.3 million · order book balance HK$1,849.0 million"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 6,
+    "v": {
+     "신규 수주": 971.4,
+     "수주잔고": 1536.8
+    },
+    "src": "2026-03-25 연간공고 — orders newly secured 연간 HK$2,490.7 − 상반기 1,519.3 million · order book balance HK$1,536.8 million"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 6,
+    "v": {
+     "신규 수주": 1366.1,
+     "수주잔고": 1586.7
+    },
+    "src": "2026-08-26 중간공고 — orders newly secured HK$1,366.1 million · order book balance HK$1,586.7 million"
+   }
+  ],
+  "marks": [
+   [
+    "1H19",
+    "신규 수주 기준 바뀜(판 회사 그리드 다이내믹스 제외)"
+   ],
+   [
+    "1H20",
+    "수주잔고 기준 바뀜(판 회사 그리드 다이내믹스 제외)"
+   ]
+  ],
+  "basis": "회사 발표 전체(2018년은 미국 자회사 그리드 다이내믹스 포함)",
+  "find": "orders newly secured"
  }
 }

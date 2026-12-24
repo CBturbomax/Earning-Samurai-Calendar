@@ -2,7 +2,7 @@
  "key": "hk:03277",
  "cur": "CNY",
  "unit": "million",
- "note": "공시에서 읽어 옮긴 값(2026-12-24 빈칸 채우기)",
+ "note": "공시에서 읽어 옮긴 값(2026-12-24 빈칸 채우기) / 공시에서 읽어 옮긴 값(2026-12-24 빈칸 채우기)",
  "seg": {
   "names": [
    "산업용 이미징",
@@ -105,5 +105,50 @@
     "src": "2026-08-21 중간공고"
    }
   ]
+ },
+ "ord": {
+  "names": [
+   "수주잔고(맞춤형 센서 솔루션)"
+  ],
+  "kind": {
+   "수주잔고(맞춤형 센서 솔루션)": "stock"
+  },
+  "periods": [
+   {
+    "end": "2022-12-31",
+    "months": 6,
+    "v": {
+     "수주잔고(맞춤형 센서 솔루션)": 178.737
+    },
+    "src": "2026-04-09 투자설명서 — 2023 opening aggregate contract sum of backlog"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 6,
+    "v": {
+     "수주잔고(맞춤형 센서 솔루션)": 233.298
+    },
+    "src": "2026-04-09 투자설명서 — closing aggregate contract sum of backlog"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 6,
+    "v": {
+     "수주잔고(맞춤형 센서 솔루션)": 141.882
+    },
+    "src": "2026-04-09 투자설명서 — closing aggregate contract sum of backlog"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 6,
+    "v": {
+     "수주잔고(맞춤형 센서 솔루션)": 270.757
+    },
+    "src": "2026-04-09 투자설명서 — closing aggregate contract sum of backlog"
+   }
+  ],
+  "marks": [],
+  "basis": "맞춤형 센서 솔루션 사업만(회사 전체 아님 — 2025년 매출의 약 7%). 연말 값만 공개",
+  "find": "aggregate contract sum of backlog"
  }
 }

@@ -2,7 +2,7 @@
  "key": "hk:00196",
  "cur": "CNY",
  "unit": "million",
- "note": "공시에서 읽어 옮긴 값(2026-12-24 빈칸 채우기) — 사업부: 보고 부문 외부 고객 매출(2018년은 중단사업 해양 리그 제외) · 지역: 고객 소재지(2018년은 중단사업 포함)",
+ "note": "공시에서 읽어 옮긴 값(2026-12-24 빈칸 채우기) — 사업부: 보고 부문 외부 고객 매출(2018년은 중단사업 해양 리그 제외) · 지역: 고객 소재지(2018년은 중단사업 포함) / 공시에서 읽어 옮긴 값(2026-12-24 빈칸 채우기)",
  "seg": {
   "names": [
    "육상 시추 리그",
@@ -451,5 +451,102 @@
  "basis": {
   "seg": "보고 부문 외부 고객 매출(2018년은 중단사업 해양 리그 제외)",
   "geo": "고객 소재지(2018년은 중단사업 포함)"
+ },
+ "ord": {
+  "names": [
+   "신규 수주",
+   "수주잔고"
+  ],
+  "kind": {
+   "신규 수주": "flow",
+   "수주잔고": "stock"
+  },
+  "periods": [
+   {
+    "end": "2019-12-31",
+    "months": 6,
+    "v": {
+     "수주잔고": 1476.446
+    },
+    "src": "2020-03-30 연간공고 주석 — transaction price allocated to contracts partially or fully unsatisfied RMB1,476,446,000"
+   },
+   {
+    "end": "2020-12-31",
+    "months": 6,
+    "v": {
+     "수주잔고": 1718.72
+    },
+    "src": "2021-03-29 연간공고 주석 — transaction price allocated to contracts partially or fully unsatisfied RMB1,718,720,000 (사업별 잔고 1,362+236+121 합과 같음)"
+   },
+   {
+    "end": "2021-06-30",
+    "months": 6,
+    "v": {
+     "수주잔고": 2140.0
+    },
+    "src": "2021-08-30 중간공고 — backlog order 사업별 합: 시추 장비 1,170 + 압력파쇄 190 + 시추 서비스 780 (회사가 합계는 안 적음)"
+   },
+   {
+    "end": "2021-12-31",
+    "months": 6,
+    "v": {
+     "수주잔고": 2931.877
+    },
+    "src": "2022-03-30 연간공고 주석 — transaction price allocated to contracts partially or fully unsatisfied RMB2,931,877,000"
+   },
+   {
+    "end": "2022-12-31",
+    "months": 6,
+    "v": {
+     "신규 수주": 3500.0,
+     "수주잔고": 3504.564
+    },
+    "src": "2023-04-28 연간보고서 회장 글 — second half of the year with new orders of approximately RMB3,500 million / 2023-03-29 연간공고 주석 — transaction price allocated to contracts partially or fully unsatisfied RMB3,504,564,000"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 6,
+    "v": {
+     "수주잔고": 2944.164
+    },
+    "src": "2024-03-26 연간공고 주석 — transaction price allocated to contracts partially or fully unsatisfied RMB2,944,164,000"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 6,
+    "v": {
+     "수주잔고": 2943.568
+    },
+    "src": "2025-03-25 연간공고 주석 — transaction price allocated to contracts partially or fully unsatisfied RMB2,943,568,000"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 6,
+    "v": {
+     "신규 수주": 4578.0
+    },
+    "src": "2025-08-26 중간공고 — new orders totaling RMB4,578 million"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 6,
+    "v": {
+     "신규 수주": 3656.6,
+     "수주잔고": 5924.576
+    },
+    "src": "2026-03-25 연간공고 new orders RMB8,234.6 million − 상반기 4,578 / 연간공고 주석 — transaction price allocated to contracts partially or fully unsatisfied RMB5,924,576,000"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 6,
+    "v": {
+     "신규 수주": 4281.72
+    },
+    "src": "2026-08-28 중간공고 — new orders totalling RMB4,281.72 million"
+   }
+  ],
+  "marks": [],
+  "basis": "회사 발표 전체. 수주잔고는 연말은 재무제표 주석의 미이행 계약금액, 1H21은 사업별 잔고 합",
+  "find": "new orders totalling · partially or fully unsatisfied"
  }
 }

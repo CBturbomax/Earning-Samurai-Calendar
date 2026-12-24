@@ -2,7 +2,7 @@
  "key": "hk:02507",
  "cur": "USD",
  "unit": "million",
- "note": "공시에서 읽어 옮긴 값(2026-12-24 빈칸 채우기)",
+ "note": "공시에서 읽어 옮긴 값(2026-12-24 빈칸 채우기) / 공시에서 읽어 옮긴 값(2026-12-24 빈칸 채우기)",
  "seg": {
   "names": [
    "항공기",
@@ -84,5 +84,58 @@
  "none": {
   "geo": "매출 90% 이상이 미국 안 거래라 지역 정보를 싣지 않는다고 회사가 적음(중간·연간공고)",
   "fin": "2024년 7월 상장 — 공고에 있는 가장 이른 반기 1H23부터 이미 다 차 있음"
+ },
+ "ord": {
+  "names": [
+   "수주잔고"
+  ],
+  "kind": {
+   "수주잔고": "stock"
+  },
+  "periods": [
+   {
+    "end": "2021-12-31",
+    "months": 6,
+    "v": {
+     "수주잔고": 1392.01
+    },
+    "src": "2024-06-28 투자설명서 — transaction price allocated to unsatisfied performance obligations 1,392,010천"
+   },
+   {
+    "end": "2022-12-31",
+    "months": 6,
+    "v": {
+     "수주잔고": 1813.819
+    },
+    "src": "2024-06-28 투자설명서 — transaction price allocated to unsatisfied performance obligations 1,813,819천"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 6,
+    "v": {
+     "수주잔고": 1729.047
+    },
+    "src": "2025-03-24 연간공고 작년 값 — transaction price allocated to unsatisfied performance obligations 1,729,047천"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 6,
+    "v": {
+     "수주잔고": 1670.737
+    },
+    "src": "2025-03-24 연간공고 — transaction price allocated to unsatisfied performance obligations 1,670,737천"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 6,
+    "v": {
+     "수주잔고": 1683.646
+    },
+    "src": "2026-03-24 연간공고 — transaction price allocated to unsatisfied performance obligations 1,683,646천"
+   }
+  ],
+  "marks": [],
+  "basis": "회사 발표 전체 — 항공기와 서비스의 미이행 계약 금액. 연말에만 냄",
+  "find": "unsatisfied performance obligations"
  }
 }

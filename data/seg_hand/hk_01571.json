@@ -2,7 +2,7 @@
  "key": "hk:01571",
  "cur": "CNY",
  "unit": "million",
- "note": "공시에서 읽어 옮긴 값(2026-12-24 빈칸 채우기)",
+ "note": "공시에서 읽어 옮긴 값(2026-12-24 빈칸 채우기) / 공시에서 읽어 옮긴 값(2026-12-24 빈칸 채우기)",
  "geo": {
   "names": [
    "중국 본토",
@@ -224,5 +224,163 @@
  },
  "none": {
   "seg": "자동차 장식부품 단일 사업(2020년부터 100%, 그 전에도 비자동차 1% 미만) — 제품별 매출 없음"
+ },
+ "ord": {
+  "names": [
+   "수주잔고"
+  ],
+  "kind": {
+   "수주잔고": "stock"
+  },
+  "periods": [
+   {
+    "end": "2017-12-31",
+    "months": 6,
+    "v": {
+     "수주잔고": 9700.0
+    },
+    "src": "2018-03-12 연간공고 — total backlog orders approximately RMB9.7 billion (2018~2022년분)"
+   },
+   {
+    "end": "2018-06-30",
+    "months": 6,
+    "v": {
+     "수주잔고": 9100.0
+    },
+    "src": "2018-08-06 중간공고 — total backlog orders approximately RMB9.1 billion (2022년까지)"
+   },
+   {
+    "end": "2018-12-31",
+    "months": 6,
+    "v": {
+     "수주잔고": 8600.0
+    },
+    "src": "2019-03-25 연간공고 — total backlog orders approximately RMB8.6 billion (2019~2023년분)"
+   },
+   {
+    "end": "2019-06-30",
+    "months": 6,
+    "v": {
+     "수주잔고": 8600.0
+    },
+    "src": "2019-08-27 중간공고 — total backlog orders approximately RMB8.6 billion (2023년까지)"
+   },
+   {
+    "end": "2019-12-31",
+    "months": 6,
+    "v": {
+     "수주잔고": 9500.0
+    },
+    "src": "2020-03-26 연간공고 — total backlog orders approximately RMB9.5 billion (2020~2024년분, 2020년 중국분 10% 깎은 회사 추정)"
+   },
+   {
+    "end": "2020-06-30",
+    "months": 6,
+    "v": {
+     "수주잔고": 9400.0
+    },
+    "src": "2020-08-27 중간공고 — total backlog orders approximately RMB9.4 billion"
+   },
+   {
+    "end": "2020-12-31",
+    "months": 6,
+    "v": {
+     "수주잔고": 10500.0
+    },
+    "src": "2021-03-25 연간공고 — outstanding order book approximately RMB10.5 billion (2021~2025년분)"
+   },
+   {
+    "end": "2021-06-30",
+    "months": 6,
+    "v": {
+     "수주잔고": 10400.0
+    },
+    "src": "2021-08-26 중간공고 — total backlog orders approximately RMB10.4 billion"
+   },
+   {
+    "end": "2021-12-31",
+    "months": 6,
+    "v": {
+     "수주잔고": 10500.0
+    },
+    "src": "2022-03-24 연간공고 — outstanding order book approximately RMB10.5 billion (2022~2026년분, 충당 뒤)"
+   },
+   {
+    "end": "2022-06-30",
+    "months": 6,
+    "v": {
+     "수주잔고": 10400.0
+    },
+    "src": "2022-08-25 중간공고 — total backlog orders approximately RMB10.4 billion"
+   },
+   {
+    "end": "2022-12-31",
+    "months": 6,
+    "v": {
+     "수주잔고": 10600.0
+    },
+    "src": "2023-03-28 연간공고 — outstanding order book approximately RMB10.6 billion (2023~2027년분)"
+   },
+   {
+    "end": "2023-06-30",
+    "months": 6,
+    "v": {
+     "수주잔고": 11000.0
+    },
+    "src": "2023-08-17 중간공고 — total backlog orders approximately RMB11.0 billion"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 6,
+    "v": {
+     "수주잔고": 10600.0
+    },
+    "src": "2024-03-26 연간공고 — pipeline of orders approximately RMB10.6 billion (2024~2028년분)"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 6,
+    "v": {
+     "수주잔고": 10500.0
+    },
+    "src": "2024-08-22 중간공고 — total backlog orders approximately RMB10.5 billion (2028년까지)"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 6,
+    "v": {
+     "수주잔고": 10100.0
+    },
+    "src": "2025-08-28 중간공고 — as at the end of 2024, backlog approximately RMB10.1 billion"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 6,
+    "v": {
+     "수주잔고": 9700.0
+    },
+    "src": "2025-08-28 중간공고 — backlog orders in aggregate approximately RMB9.7 billion (2029년까지)"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 6,
+    "v": {
+     "수주잔고": 9950.0
+    },
+    "src": "2026-03-26 연간공고 — order book and pipeline approximately RMB9.95 billion (2026~2030년분, 회사의 보수적 추정)"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 6,
+    "v": {
+     "수주잔고": 10260.0
+    },
+    "src": "2026-08-27 중간공고 — backlog orders in aggregate approximately RMB10.26 billion (2030년까지)"
+   }
+  ],
+  "marks": [],
+  "basis": "회사 발표 전체",
+  "find": "backlog orders",
+  "note": "앞으로 약 5년치 납품 예정 수주를 회사가 둥근 수로 발표. 연말 값은 다음 5년분이라 6월 말 값(약 4.5년분)과 기간 폭이 다름. 신규 수주는 연간 값만 가끔(2019년·2021년 각 약 32억) 있어 싣지 않음."
  }
 }
