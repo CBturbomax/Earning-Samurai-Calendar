@@ -16,7 +16,7 @@ import zlib
 from datetime import datetime, timezone
 from pathlib import Path
 
-from markets import unsplit
+from markets import cut_prices, drop_odd, split_breaks
 from realtime import pack
 
 HERE = Path(__file__).parent
@@ -32,9 +32,36 @@ def sym(k):
     return {"us": code.replace(".", "-"), "jp": code + ".T", "hk": code.lstrip("0").zfill(4) + ".HK"}.get(mkt)
 
 
+def get(url):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20) as r:
+        return json.loads(r.read())
+
+
+def res(j):
+    return ((j.get("chart") or {}).get("result") or [{}])[0]
+
+
+def repair(k, base, j, jmax):
+    """야후가 주식분할을 안 나눠 준 옛 시세를 바로잡는다(12/24, 시마무라 3대1 이 1년 수익률 -67%). 주봉에서는 후보만 고르고 **그 둘레 일봉이
+    정말 끊겼을 때만** 고친다 — 처음에 주봉·3개월봉만 보고 나눴다가 멀쩡한 회사 스무 곳 남짓을 망가뜨렸다(레지디오 1년 -16% → +20%)."""
+    w, m, cuts = res(j), res(jmax), []
+    drop_odd(w)
+    drop_odd(m)
+    for day, n, _, _ in split_breaks(w, wide=True):
+        try:
+            d = res(get(f"{base}?period1={day - 40 * 86400}&period2={day + 15 * 86400}&interval=1d&events=div%2Csplits"))
+        except Exception as e:                                  # noqa: BLE001
+            print(f"  ! {k} 분할 확인 못 함 {e!r}"[:120])
+            continue
+        hit = [c for c in split_breaks(d) if abs(c[0] - day) < 4 * 86400 and c[3] not in {x[3] for x in cuts}]
+        cuts += hit
+        print("  분할", k, datetime.fromtimestamp(day, timezone.utc).date(), round(n, 4), "안 나눠 준 옛 시세를 고침" if hit else "이미 나눠 준 시세 — 그대로")
+    cut_prices(w, cuts)
+    cut_prices(m, cuts)
+
+
 def bars(j):
-    r = ((j.get("chart") or {}).get("result") or [{}])[0]
-    unsplit(r)                                               # 야후가 주식분할을 안 고친 옛 시세(여러 번 불러도 한 번만 고쳐진다)
+    r = res(j)
     q = ((r.get("indicators") or {}).get("quote") or [{}])[0]
     ts, cl, hi = r.get("timestamp") or [], q.get("close") or [], q.get("high") or []
     return [(t, c, h if h is not None else c) for t, c, h in zip(ts, cl, hi) if c is not None]
@@ -52,7 +79,7 @@ def summary(j, jmax=None):
         return round((last / rows[-1 - weeks][1] - 1) * 100, 1) if len(rows) > weeks and rows[-1 - weeks][1] else None
 
     def dist(weeks):
-        hs = [h for _, _, h in rows[-weeks:]] if weeks else [h for _, _, h in (bars(jmax) if jmax else rows)] + [rows[-1][2]]
+        hs = [h for _, _, h in rows[-weeks:]] if weeks else [h for _, _, h in (bars(jmax) if jmax else []) + rows]
         top = max(hs)
         if hs[-1] >= top:
             return 0                                         # 이번 주 고가가 그 기간 최고 — 신고가
@@ -97,8 +124,8 @@ def main():
     now = datetime.now(timezone.utc)
     today = now.date().isoformat() + ("a" if now.hour < 12 else "p")      # 하루 두 번(아시아 장 마감 뒤 · 미국 장 마감 뒤)
     seen = db.setdefault("seen", {})
-    if db.get("v") != 4:                                     # 1: 3개월봉을 주봉으로 읽음 · 2: 업종 지수용 주봉(w)이 없음 · 3: 주식분할을 안 고침 — 통째로 다시 받는다
-        seen.clear(); db["v"] = 4
+    if db.get("v") != 5:                                     # 1: 3개월봉을 주봉으로 읽음 · 2: 업종 지수용 주봉(w)이 없음 · 3: 주식분할을 안 고침 · 4: 엉뚱한 회사까지 고침 — 통째로 다시 받는다
+        seen.clear(); db["v"] = 5
     todo = [k for k in todo if seen.get(k) != today]          
     print(f"주가: 오늘 볼 것 {len(todo):,}")
     t0, n, fails = time.time(), 0, 0
@@ -110,14 +137,10 @@ def main():
             continue
         try:
             base = f"https://query1.finance.yahoo.com/v8/finance/chart/{s}"
-            with urllib.request.urlopen(urllib.request.Request(base + "?range=2y&interval=1wk&events=div%2Csplits", headers=UA), timeout=20) as r:
-                j = json.loads(r.read())
-            with urllib.request.urlopen(urllib.request.Request(base + "?range=max&interval=3mo&events=div%2Csplits", headers=UA), timeout=20) as r:
-                jmax = json.loads(r.read())
+            j = get(base + "?range=2y&interval=1wk&events=div%2Csplits")
+            jmax = get(base + "?range=max&interval=3mo&events=div%2Csplits")
             fails = 0
-            cut = unsplit(((j.get("chart") or {}).get("result") or [{}])[0])
-            if cut:
-                print("  분할 앞 시세를 고침", k, cut)
+            repair(k, base, j, jmax)
         except urllib.error.HTTPError as e:
             if e.code in (401, 403, 429):
                 fails += 1
@@ -150,8 +173,7 @@ def main():
             for s, _ in lst:
                 try:
                     u = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(s)}?range=2y&interval=1d"
-                    with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=20) as r:
-                        b = bars(json.loads(r.read()))
+                    b = bars(get(u))
                     if len(b) > 200:
                         etf[s] = [[datetime.fromtimestamp(t, timezone.utc).date().isoformat(), sig(c)] for t, c, _ in b]
                 except Exception as e:                          # noqa: BLE001
