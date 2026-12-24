@@ -23,6 +23,7 @@ import zlib
 from pathlib import Path
 
 import ai_seg
+from realtime import pack
 
 HERE = Path(__file__).parent
 SHARD = os.environ.get("AINAME_SHARD", "")
@@ -63,8 +64,7 @@ def targets():
     import companies
     import companies_hk
     import companies_us
-    h = (HERE / "index.html").read_text(encoding="utf-8")
-    D = json.loads(re.search(r'<script[^>]*id="payload"[^>]*>(.*?)</script>', h, re.S).group(1))
+    D = pack.load_site(HERE)
     hand = {"jp": companies.NOTABLE, "us": companies_us.NOTABLE,
             "hk": {**companies_hk.NOTABLE, **getattr(companies_hk, "NAMES", {})}}
     import name_moves

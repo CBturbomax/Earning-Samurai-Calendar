@@ -206,6 +206,7 @@ class History:
     def refresh(self):
         newH = None
         try:
+            where = str(ROOT) if os.environ.get("HISTORY_LOCAL") else SITE   # 회사별 조각(data/co/)을 받을 곳 — pack.unlite
             if os.environ.get("HISTORY_LOCAL"):                 # 시험용 — 저장소의 index.html
                 t = (ROOT / "index.html").read_text(encoding="utf-8")
             else:
@@ -215,16 +216,14 @@ class History:
                 oldD = self.D if (self.ts and getattr(self, "_hash", None)) else {}
                 oldH = self._hash if oldD else {}
                 hb = pickle.dumps(oldH, protocol=4) if oldH else b""
-                r = subprocess.run([sys.executable, str(Path(__file__).with_name("pack.py")), "diff"],
+                r = subprocess.run([sys.executable, str(Path(__file__).with_name("pack.py")), "diff", where],
                                    input=len(hb).to_bytes(8, "big") + hb + t.encode("utf-8"), capture_output=True, timeout=180)
                 if r.returncode:
                     raise RuntimeError("pack.py " + r.stderr.decode("utf-8", "replace")[-300:])
                 D, newH = pack.apply_diff(r.stdout, oldD, oldH)     # 지문은 self.D 를 바꿀 때 같이 바꾼다(어긋나면 바뀐 것을 놓친다)
                 del r, hb, oldD, oldH
             else:
-                i = t.index('<script id="payload" type="application/json">')
-                i = t.index(">", i) + 1
-                D = json.loads(t[i:t.index("</script>", i)])
+                D = pack.load_payload(t, pack.getter(where))
             self.html = shot.split_html(t)
             del t
         except Exception as e:                                   # noqa: BLE001
