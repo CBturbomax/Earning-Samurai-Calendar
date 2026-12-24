@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-data/earnings*.json  ->  index.html (단일 파일, 외부 의존 없음)
+data/earnings*.json  ->  index.html + data/co/*.json (회사별 자료 조각 — lite_page.py, 외부 의존 없음)
 
 일본·미국·홍콩 세 시장을 한 페이지에 합친다. 시장마다 수집 소스도 원본 언어도
 다르지만, 화면에 올라가는 행의 모양은 하나로 맞춘다 — pack_* 가 그 일을 한다.
@@ -13,6 +13,7 @@ data/earnings*.json  ->  index.html (단일 파일, 외부 의존 없음)
 """
 import base64
 import calendar
+import hashlib
 import json
 import os
 import re
@@ -27,6 +28,7 @@ import companies_hk
 import companies_kr
 import companies_eu
 import companies_us
+import lite_page
 import rtget
 from descriptions import DESC_KO
 from markets import (CAP_STEPS, HK_TYPICAL, HKT, HOLIDAYS, JP_TYPICAL, KST, ETF_TITLE,
@@ -173,9 +175,7 @@ LOGO_TYPES = {".png": "image/png", ".svg": "image/svg+xml",
 def logo_uri() -> str:
     """올려 둔 그림이 있으면 그것, 없으면 SVG 로 그린 것.
 
-    **그림도 index.html 안에 통째로 담는다.** 파일을 따로 두고 주소로 부르면
-    산출물이 한 장이 아니게 되고, 캐시가 어긋났을 때 아이콘만 빈칸으로 뜬다.
-    파비콘·제목 옆·홈화면 아이콘이 모두 이 한 곳에서 나온다.
+    파비콘·제목 옆·홈화면 아이콘이 모두 이 한 곳에서 나온다(페이지에 적는 주소는 logo_href).
     """
     for ext, mime in LOGO_TYPES.items():
         p = HERE / ("logo" + ext)
@@ -191,6 +191,17 @@ def logo_uri() -> str:
         print(f"  로고: {p.name} ({len(raw)/1024:,.0f}KB)")
         return f"data:{mime};base64," + base64.b64encode(raw).decode()
     return data_uri(LOGO_SVG)
+
+
+def logo_href() -> str:
+    """페이지에 적는 로고 주소. 84KB 그림을 글로 두 번 심어 열 때마다 130KB 를 더 받았다(12/24) — 이제 옆에 있는
+    logo.* 파일을 부른다. ?v= 는 그림이 바뀌면 달라져 옛 그림이 남지 않는다. 올린 그림이 없으면 예전처럼 SVG 를 심는다."""
+    uri = logo_uri()
+    for ext in LOGO_TYPES:
+        p = HERE / ("logo" + ext)
+        if p.exists():
+            return f"logo{ext}?v={hashlib.md5(p.read_bytes()).hexdigest()[:8]}"
+    return uri
 
 
 
@@ -8356,14 +8367,23 @@ def build():
     if _kbad:
         raise SystemExit(f"build.py: k(천) 단위가 화면 코드에 있다 — mil 아래 눈금은 쓰지 않는다: {_kbad[:5]}")
 
-    html = TEMPLATE.replace("__ICON__", logo_uri()) \
+    html = TEMPLATE.replace("__ICON__", logo_href()) \
                    .replace("__FLAGCSS__", flag_css()) \
                    .replace("__HEAD__", head) \
                    .replace("__TLNOTE__", tl_note) \
                    .replace("__MKTCSS__", mkt_css) \
-                   .replace("__BUILDVER__", build_ver) \
-                   .replace("__DATA__", json.dumps(split_payload(payload), ensure_ascii=False,
-                                                   separators=(",", ":")))
+                   .replace("__BUILDVER__", build_ver)
+    # 가벼운 판(12/24, lite_page.py) — 회사별 자료는 data/co/ 조각으로. 되돌려 견줘서 다르면 예전처럼 통짜로 싣는다.
+    full = split_payload(payload)
+    lite, shards = lite_page.split(full) if lite_page.ON else (full, None)
+    if not lite_page.ON:
+        pass
+    elif lite_page.check(full, lite, shards):
+        print(f"  회사별 자료 조각 {lite_page.write(HERE, shards)}/{len(shards)}개 새로 씀")
+    else:
+        print("  ! 가벼운 판이 원본과 달라 통짜로 싣는다 — lite_page.py 를 볼 것")
+        lite = full
+    html = html.replace("__DATA__", lite_page.dumps(lite))
     write_guide_site()
     OUT.write_text(html, encoding="utf-8")
     VERSION.write_text(build_ver + "\n", encoding="utf-8")
@@ -8450,8 +8470,6 @@ const ES_BUILD = "__BUILDVER__";
 <title>Earning Samurai</title>
 <!-- 대표 아이콘. 그림 파일을 따로 두지 않고 SVG 를 그대로 심는다.
      제목 옆 로고와 **같은 곳(build.py 의 LOGO_SVG)** 에서 온다. -->
-<!-- rel 을 둘로 나누지 않고 한 줄에 적는다. 그림을 그대로 심으므로 link 를
-     따로 두면 같은 84KB 가 한 벌 더 들어간다. -->
 <link rel="icon apple-touch-icon" href="__ICON__">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -9675,6 +9693,7 @@ body.ph .md dt { font-size:13px; } body.ph .md dd { font-size:15px; }
 #mnTop { margin-bottom:34px; }
 #mnTop .mnnews { margin:0 0 6px; }
 .mnboard { border:0; max-height:900px; }
+.mnmatrix .mnrest td { padding:0; border:0; }
 .mnmatrix { min-width:1180px; border-collapse:separate; border-spacing:0; }
 .mnmatrix th,.mnmatrix td { height:46px; border:0; border-right:1px solid #0f1419; border-bottom:1px solid #0f1419; }
 .mnmatrix thead th,.mnmatrix thead th:first-child,.mnmatrix thead .mncaphead { background:#18212a; border:0; height:36px; line-height:1; }
@@ -9941,8 +9960,33 @@ h2 .meta { font-size:18px; letter-spacing:0; line-height:1.5; color:var(--sub); 
    일본 8035 와 홍콩 08035 는 다른 회사다.
    ══════════════════════════════════════════════════════════════ */
 const D = ES_D;
-let D_FULL = false;                       // 상세창 자료(fin·seg·…)까지 다 왔나 — esFull 이 켠다
-if (!D.fin) D.fin = D.fin0 || {};         // 그전에는 이번 주 앞뒤 회사의 「발표됨」 표시에 쓸 것만 있다
+let D_FULL = false;                       // 뒤쪽 자료까지 다 왔나 — esFull 이 켠다
+/* ── 회사별 자료는 누를 때 받는다(12/24 — docs/notes/screen.md 「빨리 열기」) ──
+   D.lz 가 있으면 가벼운 판이다: fin·seg·geo… 는 data/co/<번호>.json 조각에 있고(lite_page.py), 처음엔 회사마다 마지막 분기만 안다.
+   **회사 자료(D.fin[k].points·D.seg[k]…)를 쓰는 새 코드는 coReady(k) 를 보고 아니면 coNeed(k).then(…) 으로 받은 뒤 그린다.**
+   서버가 그림 찍는 페이지처럼 통짜로 실려 온 판(lz 없음)에서는 coReady 가 늘 참이다. */
+const LZ = D.lz || null, LZ_ST = {};      // 조각 번호 → 1(받음) · Promise(받는 중)
+const lzNo = k => { let h = 0; for (let i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) % 65521; return h % LZ.v.length; };
+const coReady = k => !LZ || LZ_ST[lzNo(k)] === 1;
+function coNeed(k) {
+  if (coReady(k)) return Promise.resolve();
+  const n = lzNo(k), get = again => fetch('./data/co/' + (n < 16 ? '0' : '') + n.toString(16) + '.json?v=' + LZ.v[n])
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .catch(e => again ? new Promise(ok => setTimeout(ok, 700)).then(() => get(0)) : Promise.reject(e));
+  return LZ_ST[n] = LZ_ST[n] || get(1).then(j => {
+    for (const c in j) for (const x in j[c]) (D[x] = D[x] || {})[c] = j[c][x];
+    LZ_ST[n] = 1;
+    RTC.splice(0).forEach(e => { if (coReady(e.mkt + ':' + e.code)) { try { rtCo(e); } catch (_) {} } else RTC.push(e); });   // 자료보다 먼저 온 실시간 실적
+  }).catch(e => { LZ_ST[n] = 0; throw e; });
+}
+const coHint = k => { if (k && !coReady(k)) coNeed(k).catch(() => {}); };      // 누를 것 같으면 미리
+if (LZ) {
+  LZ.per.forEach(x => { D[x] = {}; });
+  const put = (k, v) => { D.fin[k] = { last: LZ.days[v[0]], lab: LZ.labs[v[1]] }; if (LZ.done[k]) D.fin[k].eps = { done: LZ.done[k] }; };
+  LZ.at.forEach((v, i) => { if (v) put(D.rowz.co[0][i] + ':' + D.rowz.co[1][i], v); });
+  for (const k in LZ.more) put(k, LZ.more[k]);
+}
+if (!D.fin) D.fin = D.fin0 || {};         // 통짜 판이 다 오기 전 — 이번 주 앞뒤 회사의 「발표됨」 표시에 쓸 것만 있다
 const ROWS = D.rows, NOTE = D.notable;
 /* 상장은 했는데 실적 발표일이 아직 없는 회사(회원님 12/1) — 달력에는 없고 검색·상세창에만 있다. 날짜 칸이 비어 있다. */
 const NODATE = D.nodate || [];
@@ -10826,7 +10870,7 @@ function mnRecentNews(byCode) {
 /* 알리미에서 누르면 표의 그 회사 줄로 간다. 필터에 가려져 있으면 필터를 풀고 간다. */
 function mnGoTo(code) {
   const host = document.getElementById('mnList');
-  const find = () => host.querySelector('.mnmatrix tr[data-mrow="' + CSS.escape(code) + '"]');
+  const find = () => { if (mnMore) mnMore(1e9); return host.querySelector('.mnmatrix tr[data-mrow="' + CSS.escape(code) + '"]'); };
   let tr = mnView === 'compare' ? find() : null;
   if (!tr) {
     mnView = 'compare';
@@ -10844,6 +10888,25 @@ function mnGoTo(code) {
   tr.classList.remove('mnflash'); void tr.offsetWidth; tr.classList.add('mnflash');
 }
 
+let mnMore = null;                               // 월매출 표에 줄을 몇 째까지 더 넣기 — 다 넣었으면 null
+/* 월매출 표는 칸이 2만 개라 통째로 두면 폰이 종목창 하나 여는 데도 다 다시 셈했다(12/24). 앞의 몇 줄만 넣고 표를 내리면 이어 넣는다.
+   아직 안 넣은 줄의 자리는 빈 줄(.mnrest) 하나가 높이로 지켜서 스크롤 막대는 전과 같다. */
+const MN_FIRST = 40;
+function mnFill(board, rest, list, row) {
+  const h = rest.previousElementSibling.offsetHeight || 46;
+  let at = MN_FIRST;
+  const more = to => {
+    to = Math.min(list.length, to);
+    if (to > at) { rest.insertAdjacentHTML('beforebegin', list.slice(at, to).map(row).join('')); at = to; }
+    if (at < list.length) rest.firstChild.style.height = (list.length - at) * h + 'px';
+    else { rest.remove(); if (mnMore === more) mnMore = null; }
+  };
+  const near = top => { const need = Math.ceil((top + board.clientHeight) / h) + 20; if (need > at) more(need + 40); };
+  mnMore = more;
+  more(0);
+  if (mnCompareScroll) near(mnCompareScroll.top);
+  board.addEventListener('scroll', () => { if (rest.isConnected) near(board.scrollTop); }, {passive:true});
+}
 function renderMonthly() {
   const host = document.getElementById('mnList');
   if (!host) return;
@@ -10876,7 +10939,7 @@ function renderMonthly() {
     if (top._h !== t) { top._h = t; top.innerHTML = t; }
   }
   document.getElementById('mnSort').hidden = mnView !== 'audit';
-  let html = '';
+  let html = '', row = null;
   if (!list.length) { host.innerHTML = html + '<div class="mnempty">조건에 맞는 월매출 종목이 없습니다.</div>'; return; }
   if (mnView === 'audit') {
     html += '<div class="mnboard"><table class="mnaudit"><thead><tr><th>기업</th><th>수집 개월</th><th>비교 기준</th><th>수치 출처</th><th>미수집 월</th><th>최근 원자료</th></tr></thead><tbody>';
@@ -10899,7 +10962,7 @@ function renderMonthly() {
       years.map(y => '<th class="mnyy" colspan="' + y[1] + '">' + (y[1] < 2 ? y[0].slice(2) : y[0]) + '년</th>').join('') +
       th(months[23], 'mnlatestcol', (+months[23].slice(5)) + '월', 1) + '</tr><tr class="mnm">' +
       months.slice(0, 23).map(p => th(p, p.endsWith('-01') ? 'mnyear' : '', (+p.slice(5)) + '월')).join('') + '</tr></thead><tbody>';
-    html += list.map(x => {
+    row = x => {
       const n = MNUM[x.code] || {}, basis = n.historyBase || n.base || '월매출';
       return '<tr data-mrow="' + esc(x.code) + '"><th scope="row"><button class="mncompany" data-mcode="' + esc(x.code) + '" title="' + esc(x.orig + ' · ' + (n.scope || basis)) + '"><i>' + esc(x.code) + '</i><span>' + esc(x.ko) + '</span></button></th><td class="mncapcell">' + mnWon(x.cap) + '</td>' + months.map((p,i) => {
         const value = mnHeatValue(x.series.get(p));
@@ -10913,11 +10976,15 @@ function renderMonthly() {
         const tip = x.ko + ' · ' + p + ' · ' + basis + ' · ' + (n.scope || '') + ' · ' + (value === null ? (none ? '이 달은 월차 공시가 없음(TDnet·JPX 공시 목록 확인)' : mnHeatReason(x.code,p)) : '전년동월비 ' + (Math.round(value*10)/10) + '%');
         return '<td class="' + (value === null ? 'no ' : '') + (i === 23 ? 'mnlatestcol ' : '') + (p.endsWith('-01') ? 'mnyear' : '') + '" style="color:' + color + ';background:' + bg + '"><button class="mncell" data-mcode="' + esc(x.code) + '" data-mperiod="' + p + '" title="' + esc(tip) + '" aria-label="' + esc(tip) + '">' + label + '</button></td>';
       }).join('') + '</tr>';
-    }).join('') + '</tbody></table></div>';
+    };
+    html += list.slice(0, MN_FIRST).map(row).join('') + (list.length > MN_FIRST ? '<tr class="mnrest"><td colspan="26"></td></tr>' : '') + '</tbody></table></div>';
   }
   host.innerHTML = html;
   const board = host.querySelector('.mnboard:has(.mnmatrix)');
+  const rest = list.length > MN_FIRST ? host.querySelector('.mnrest') : null;
+  mnMore = null;
   if (board) {
+    if (rest) mnFill(board, rest, list, row);
     board.scrollLeft = mnCompareScroll ? mnCompareScroll.left : board.scrollWidth;
     board.scrollTop = mnCompareScroll ? mnCompareScroll.top : 0;
     board.addEventListener('scroll', () => { mnCompareScroll = {left:board.scrollLeft, top:board.scrollTop}; }, {passive:true});
@@ -10930,6 +10997,8 @@ function mnPctText(v) {
   const n = Math.round(d);
   return {txt:(n >= 0 ? '+' : '') + n + '%', cls:n >= 0 ? 'up' : 'dn'};
 }
+
+addEventListener('keydown', e => { if (mnMore && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') mnMore(1e9); });      // 월매출 표 — 브라우저 찾기에는 다 있게
 
 function mnLatestSnapshot(num, target) {
   if (!num || !num.verified || !num.latest) return '';
@@ -11032,6 +11101,7 @@ function openMonthly(code) {
   // 실적 캘린더 범위 밖이라 ROWS 에 없는 회사도 월차 목록에서는 열려야 한다.
   const rows = MN.filter(r => r[2] === code).sort((a,b) => a[0].localeCompare(b[0]));
   if (!rows.length) return;
+  if (!coReady(key)) { coNeed(key).then(() => openMonthly(code), () => {}); return; }      // 회사 소개 한 줄
   const r = rows[rows.length - 1];
   mdKey = key;
   mdHead('jp', r[3], code, r[4] && r[4] !== r[3] ? r[4] : '');
@@ -11042,6 +11112,7 @@ function openMonthly(code) {
   a1.textContent = L[0]; a1.href = L[1];
   a2.textContent = L[2]; a2.href = L[3];
   document.getElementById('mdFin').innerHTML = monthlyBlock(code);
+  mdTopUp(key);
   ccReset(null);
   document.getElementById('mdBack').hidden = false;
 }
@@ -11259,6 +11330,14 @@ function coLoad(k) {
   }).catch(() => { CO[k] = 0; });
 }
 let mdWait = null;
+function mdGo() {                                // 기다리던 상세창의 자료가 왔다 — 아직 그 창이 열려 있으면 그린다
+  const w = mdWait;
+  if (!w || !D_FULL || !coReady(w[0])) return;
+  mdWait = null;
+  if (mdKey === w[0]) openModal(w[0], w[1]);      // 닫으면 mdKey 가 비므로 다시 뜨지 않는다
+}
+let mdTop = null;                                // 창이 다 그려지면 맨 위에 붙일 한 줄(월매출 칸을 눌렀을 때) — [종목, 줄]
+function mdTopUp(k) { const t = mdTop; if (t && t[0] === k) { mdTop = null; document.getElementById('mdFin').prepend(t[1]); } }
 /* 상세창 위 한 줄(이름·코드)과 정보 칸 — openModal·openMonthly 가 같이 쓴다 */
 function mdHead(m, name, code, sub) {
   const t = document.getElementById('mdTitle'), s = document.getElementById('mdSub');
@@ -11286,12 +11365,22 @@ function openModal(k, dt) {
   const r = (byDate.get(dt) || []).find(x => keyOf(x) === k) || rowOfKey(k);
   if (!r) return;
   mdKey = k;
-  if (!D_FULL) {                              // 자료가 아직 오는 중 — 창만 먼저 열고, 다 오면 esFull 이 다시 연다
+  if (!D_FULL || !coReady(k)) {               // 자료가 아직 오는 중 — 창만 먼저 열고, 다 오면(esFull·mdGo) 다시 연다
     mdWait = [k, dt];
-    mdHead(r[9], r[2], r[1], '불러오는 중…');
-    for (const id of ['mdList', 'mdFin']) document.getElementById(id).innerHTML = '';
-    document.getElementById('mdTabs').hidden = true;
-    document.getElementById('mdBack').hidden = false;
+    const shell = () => {
+      if (mdKey !== k || !mdWait || mdWait[0] !== k) return;
+      mdHead(r[9], r[2], r[1], '불러오는 중…');
+      for (const id of ['mdList', 'mdFin']) document.getElementById(id).innerHTML = '';
+      document.getElementById('mdTabs').hidden = true;
+      document.getElementById('mdBack').hidden = false;
+    };
+    // 닫힌 창에 남은 앞 회사 그림은 먼저 비운다 — 텔레그램 그림을 찍는 서버가 앞 회사 것을 찍지 않게
+    if (document.getElementById('mdBack').hidden) for (const id of ['mdList', 'mdFin']) document.getElementById(id).innerHTML = '';
+    if (D_FULL) setTimeout(shell, 150); else shell();      // 조각은 대개 이 안에 온다 — 빈 창을 먼저 그렸다 다시 그리면 두 번 일이다
+    coNeed(k).then(mdGo, () => {
+      shell();
+      if (mdWait && mdWait[0] === k && mdKey === k) document.getElementById('mdFin').innerHTML = '<p class="finnote">자료를 못 불러왔습니다. 창을 닫고 다시 눌러 주세요.</p>';
+    });
     return;
   }
   try { coLoad(k); } catch (e) {}
@@ -11315,6 +11404,7 @@ function openModal(k, dt) {
   MD_FIN = [m, code];
   document.getElementById('mdFin').innerHTML =
     finBlock(m, code) + (m === 'jp' ? monthlyBlock(code) : '');
+  mdTopUp(k);
   if (CC.k !== k || document.getElementById('mdBack').hidden) ccReset(k);
   document.getElementById('mdBack').hidden = false;
   // 새 회사는 늘 맨 위에서 — 앞 회사를 내려 보던 자리에서 시작하던 것(회원님 11/29). 그림이 늦게 차도 한 번 더.
@@ -13423,7 +13513,7 @@ function finChart(f, rg) {
     '<div class="finlegend"><span class="lg yoy">매출 성장률 (YoY)</span>' +
     '<span class="src">' + (f.opmNote ? esc(f.opmNote) + ' · ' : '') + '출처 ' + (SRC_KO[f.src || 'sec'] || '회사 공시') + '</span></div></div>';
 }
-function closeModal() { document.getElementById('mdBack').hidden = true; mdKey = null; }
+function closeModal() { document.getElementById('mdBack').hidden = true; mdKey = mdTop = null; }
 document.getElementById('mdClose').onclick = closeModal;
 document.getElementById('mdX').onclick = () => closeModal();
 document.getElementById('mdBack').onclick = e => {
@@ -13496,7 +13586,9 @@ document.addEventListener('click', e => {
         link.className = 'mpdf'; link.textContent = ' · 이 달 원자료 ↗';
         note.append(link);
       }
-      document.getElementById('mdFin').prepend(note);
+      const k = 'jp:' + mrow.dataset.mcode;
+      mdTop = [k, note];
+      if (D_FULL && coReady(k)) mdTopUp(k);            // 아니면 자료가 와서 창이 그려질 때 붙는다
     }
     return;
   }
@@ -13973,9 +14065,15 @@ function cmpAx(o) {
   cmpDraw();
 }
 
+const CMP_BAD = new Set();
 function cmpDraw() {
   const box = document.getElementById('cmpCards'), out = document.getElementById('cmpOut'), ctl = document.getElementById('cmpCtl'), tabs = document.getElementById('cmpTabs');
   if (!box || !out) return;
+  if (LZ && CS.cos.length) {                       // 담은 회사 자료를 받은 뒤 그린다. 못 받은 회사는 빈 채로 그린다(다시 담으면 다시 받는다)
+    if (!D_FULL) return;                           // esFull 이 다시 부른다
+    const miss = CS.cos.filter(c => !coReady(c.k) && !CMP_BAD.has(c.k));
+    if (miss.length) { Promise.all(miss.map(c => coNeed(c.k).catch(() => CMP_BAD.add(c.k)))).then(cmpDraw); return; }
+  }
   document.getElementById('cmpSec').classList.toggle('on', CS.cos.length > 0);
   // 선 목록과 색 — 켜진 단추 순서대로 색을 준다
   const lines = [];
@@ -14081,6 +14179,7 @@ function cmpDraw() {
 }
 
 function cmpAddCo(k, it) {
+  CMP_BAD.delete(k);
   let c = CS.cos.find(x => x.k === k);
   if (!c) { CS.cos.push(c = { k, on: [] }); if (CS.cos.length > 8) CS.cos.shift(); }
   if (it && !c.on.includes(it)) c.on.push(it);
@@ -14232,7 +14331,18 @@ if (PH) {
     .observe(document.getElementById('mdBack'), { attributes: true, attributeFilter: ['hidden'] });
 }
 
-fq.oninput = () => { fqHits = fqSearch(fq.value); fqAt = fqHits.length ? 0 : -1; fqDraw(); };
+let fqHint = 0;
+fq.oninput = () => {
+  fqHits = fqSearch(fq.value); fqAt = fqHits.length ? 0 : -1; fqDraw();
+  clearTimeout(fqHint); fqHint = setTimeout(() => { if (fqHits[0]) coHint(fqHits[0].k); }, 250);      // 맨 위 회사 자료를 미리
+};
+/* 회사 칸에 마우스를 올리거나 손가락이 닿으면 그 회사 자료를 미리 받는다 — 누르는 순간 바로 뜨게(12/24) */
+if (LZ) {
+  const at = e => { const t = e.target.closest && e.target.closest('[data-key], [data-mcode]'), k = t && (t.dataset.key || 'jp:' + t.dataset.mcode); return k && MKT[k.split(':')[0]] ? k : ''; };
+  let wait = 0;
+  document.addEventListener('pointerover', e => { clearTimeout(wait); const k = at(e); if (k && e.pointerType !== 'touch') wait = setTimeout(coHint, 90, k); }, { passive: true });
+  document.addEventListener('pointerdown', e => coHint(at(e)), { passive: true });
+}
 fq.onfocus = () => { if (fq.value.trim()) { fqHits = fqSearch(fq.value); fqDraw(); } };
 fq.onkeydown = e => {
   if (e.key === 'Escape') { fq.value = ''; fqClose(); fq.blur(); return; }
@@ -14370,8 +14480,12 @@ function rtApply(ev) {
   // 캘린더 예정일(±4일)에 없는 공시·기사는 **새 분기 숫자가 있을 때만** 발표로 싣는다(회원님 12/17: "앱러빈 오늘 실적발표 아니잖아").
   // 12/16 앱러빈은 6주 지난 3분기 기사, 스틸다이내믹스는 분기 중간 가이던스 — 둘 다 이미 가진 3Q26 숫자였는데 새 줄(✓)을 만들었다.
   if (!r) {
-    const lab = ev.point && ev.point[0];
-    const have = lab && ((D.fin[key] || {}).points || []).some(p => p[0] === lab && p[1] != null);
+    const lab = ev.point && ev.point[0], F = D.fin[key] || {};
+    if (lab && D.fin[key] && !coReady(key) && F.lab !== lab && !(qkey(F.lab) && qkey(lab) > qkey(F.lab))) {   // 마지막 분기보다 옛 분기 — 가졌는지는 자료를 받아 봐야 안다
+      coNeed(key).then(() => rtTake([ev], key), () => {});
+      return false;
+    }
+    const have = lab && (F.lab === lab || (F.points || []).some(p => p[0] === lab && p[1] != null));
     if (have || /이미 발표된 분기|실적 아님/.test(ev.tgWhy || '') || (m === 'us' && !lab)) return false;
   }
   if (r && lateFile) {}                                   // 다음 날 아침 서류 — 날짜도 안 옮기고 줄도 새로 만들지 않는다
@@ -14394,6 +14508,12 @@ function rtApply(ev) {
   }
   if (m === 'us') { D.live = D.live || {}; D.live[code] = [ev.date, ev.url || '']; }
   if (ev.brief && (ev.brief.segs || []).length) RTSEG[key] = Object.assign({ src: ev.src }, ev.brief);
+  if (coReady(key)) rtCo(ev); else RTC.push(ev);          // 회사 자료를 아직 안 받았으면 받을 때 얹는다(coNeed)
+  return true;
+}
+const RTC = [];
+function rtCo(ev) {                                       // 실적 차트·사업부·회사 예상에 얹기
+  const m = ev.mkt, key = m + ':' + ev.code;
   if (ev.finAll && !(D.fin[key] && (D.fin[key].points || []).length >= 2)) D.fin[key] = ev.finAll;
   // 보도자료 부문 표(AI 판독) — 사업부별 막대에 이번 분기를 곧바로 얹는다.
   const sp = ev.segPoint;
@@ -14419,7 +14539,6 @@ function rtApply(ev) {
     const i = (f.points || []).findIndex(p => p[0] === pt[0]);
     if (same) {} else if (i >= 0) f.points[i] = pt; else (f.points = f.points || []).push(pt);
   }
-  return true;
 }
 function rtRepaint(key) {
   reslice(); renderAll();
@@ -14461,8 +14580,8 @@ let esNav = null;
 function esFull(h) {
   Object.assign(D, h);
   D_FULL = true;
-  if (mdWait && mdKey === mdWait[0] && !document.getElementById('mdBack').hidden) openModal(mdWait[0], mdWait[1]);
-  mdWait = null;
+  if (D.monthlyNum !== MNUM) Object.assign(MNUM, D.monthlyNum || {});      // 가벼운 판은 월매출 숫자가 뒤에 온다
+  mdGo();
   renderCal();
   renderMonthly(); bdDraw(); cmpDraw(); renderLow(); renderFoot();
   const q = RTQ; RTQ = [];
@@ -14495,9 +14614,20 @@ document.querySelectorAll('.samurai-nav a[href^="#"]').forEach(a => a.addEventLi
 </script>
 <script>
 /* ── 빨리 열기(12/24 회원님 "사이트 켤 때 느려진 거 같다") — 까닭은 docs/notes/screen.md 「빨리 열기」 ──
-   payload 는 한 덩어리(약 30MB) 그대로인데 차례가 「캘린더·검색에 쓰는 것 → "split":1 → 상세창 자료」다.
-   앞부분이 도착하면 바로 화면을 띄우고(esStart), 나머지는 다 온 뒤에 채운다(esRest → 화면 코드의 esFull). */
+   payload 차례가 「캘린더·검색에 쓰는 것 → "split":1 → 나머지」다. 앞부분이 도착하면 바로 화면을 띄우고(esStart),
+   나머지는 다 온 뒤에 채운다(esRest → 화면 코드의 esFull). 회사별 자료는 누를 때 따로 받는다(화면 코드의 coNeed). */
 var ES_D = null, ES_TXT = '', ES_AT = -1;
+/* 캘린더 줄 풀기 — 회사 이름·업종은 회사 표(co)에 한 번만 있다(lite_page.pack_rows) */
+function esRows(z) {
+  const w = z.r.length, own = [], col = [];
+  z.r.forEach((c, j) => { if (c) { own.push(j); col.push(c.u ? c.i.map(x => c.u[x]) : c); } });
+  return z.ref.map((x, i) => {
+    const r = new Array(w);
+    for (let n = 0; n < own.length; n++) r[own[n]] = col[n][i];
+    for (let n = 0; n < z.k.length; n++) r[z.k[n]] = z.co[n][x];
+    return r;
+  });
+}
 function esStart(end) {
   if (ES_D) return;
   const p = document.getElementById('payload');
@@ -14506,6 +14636,7 @@ function esStart(end) {
   if (i < 0 && !end) return;
   ES_AT = i < 0 ? -1 : i + cut.length;
   ES_D = JSON.parse(i < 0 ? t : t.slice(0, i) + '}');
+  if (ES_D.rowz) ES_D.rows = esRows(ES_D.rowz);
   clearInterval(ES_TICK);
   const s = document.createElement('script');
   s.textContent = document.getElementById('app').textContent + '\n//# sourceURL=app.js';
@@ -14516,7 +14647,7 @@ function esRest() {
   const p = document.getElementById('payload'), t = p.textContent;
   const go = () => { const h = ES_AT < 0 ? {} : JSON.parse('{' + t.slice(ES_AT)); p.textContent = ''; esFull(h); };
   // 서버가 그림 찍을 때 쓰는 작은 페이지(realtime/shot.py)는 그 자리에서 끝낸다. 사람이 보는 화면은 캘린더를 먼저 그린 뒤에.
-  if (t.length < 5e6) go(); else setTimeout(go, 60);
+  if (t.length < 5e6 && !ES_D.lz) go(); else setTimeout(go, 60);
 }
 var ES_TICK = setInterval(esStart, 40);
 </script>
