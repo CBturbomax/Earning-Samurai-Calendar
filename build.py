@@ -740,11 +740,17 @@ def pack_fin(rec, key=""):
         # **밀린 이름이 제 날짜보다 한 칸 넘게 앞서면 밀기를 그만둔다**(11/03 — 회계연도를 바꾼 퍼거슨, 반기→분기로 바꾼 일본 회사가
         # 겹친 점 때문에 줄줄이 밀려 '2Q28' 같은 미래 분기가 섰다). 그때는 날짜대로의 이름을 쓰고, 같은 이름이 둘이면 뒤엣것을 남긴다.
         now_i = per_index(h_label(date.today().isoformat()) if kind == "H" else q_label(date.today().isoformat()))
-        if any(per_index(a) is not None and per_index(b) is not None and
-               (per_index(a) - per_index(b) > 1 or (now_i is not None and per_index(a) > now_i))
-               for a, b in zip(labs, natural)):
+        far = any(per_index(a) is not None and per_index(b) is not None and
+                  (per_index(a) - per_index(b) > 1 or (now_i is not None and per_index(a) > now_i))
+                  for a, b in zip(labs, natural))
+        # **한 칸만 밀린 것도 겹친 점 탓이면 그만둔다**(12/24) — 테라다인·럭스퍼·리페이 등 9곳은 몇 해 전 겹친 점 하나 때문에 그 뒤가 모두
+        # 밀려 9월 분기가 「4Q26」으로 섰다. 이때 겹친 둘은 뒤엣것이 아니라 truer_point 로 고른다.
+        one = not far and labs[-1:] != natural[-1:] and overlapped(pts)
+        if far or one:
             keep = {}
             for i, lab in enumerate(natural):
+                if one and lab in keep and truer_point(pts[keep[lab]], pts[i]):
+                    continue
                 keep[lab] = i
             idx = sorted(keep.values())
             pts = [pts[i] for i in idx]
@@ -782,6 +788,25 @@ def pack_fin(rec, key=""):
         hp = dedup_points(rec["half"])
         out["half"] = {"freq": "H", "cur": rec.get("cur"), "points": [[h_label(p["end"], p.get("mid", "")), p["rev"], p.get("opi")] for p in hp]}
     return out
+
+
+def overlapped(pts):
+    """종료일이 20일 안으로 붙은 두 점이 남아 있나(값이 달라 dedup_points 가 둘 다 둔 것)."""
+    ends = sorted(date.fromisoformat(p["end"]) for p in pts if p.get("end"))
+    return any((b - a).days <= 20 for a, b in zip(ends, ends[1:]))
+
+
+def truer_point(a, b):
+    """같은 분기의 두 점 중 앞엣것(a)이 진짜인가. 영업이익이 있는 쪽 → 월말에 가까운 쪽 → 뒤엣것.
+    테라다인 2020-03-31 의 494.1(영업이익 없음)은 1Q19 값이 잘못 온 것이고, 리페이 2019-07-10 은 합병한 날이다."""
+    if (a.get("opi") is None) != (b.get("opi") is None):
+        return b.get("opi") is None
+
+    def off(p):                                                  # 가장 가까운 월말까지 며칠
+        d = date.fromisoformat(p["end"])
+        nxt = (d.replace(day=28) + timedelta(days=4)).replace(day=1)
+        return min((nxt - d).days - 1, d.day)
+    return off(a) < off(b)
 
 
 def dedup_points(pts):
@@ -2408,6 +2433,42 @@ def jp_hist_endmon(per, fin):
     return (best[2], best[0]) if best else (None, None)
 
 
+def hk_fiscal_years():
+    """홍콩 회사의 회계연도 — {코드: 종료일 → 회계연도(끝난 해, 끝난 달)}.
+
+    이스트머니 원자료의 누계 기간(cum 의 "2025-04-01/2026-03-31")에서 읽는다. 회사가 적은 기간 그대로라 짐작이 아니다.
+    결산월을 바꾼 회사가 있어 그 날짜가 든 한 해를 먼저 찾고, 아직 안 끝난 해만 가장 최근 결산월로 매긴다."""
+    p = HERE / "data" / "financials_hk_em.json"
+    try:
+        raw = json.loads(p.read_text(encoding="utf-8")).get("stocks", {})
+    except (ValueError, OSError) as e:
+        print(f"  ! financials_hk_em.json 읽기 실패(홍콩 회계연도): {e}")
+        return {}
+    out = {}
+    for key, rec in raw.items():
+        years = []
+        for span in rec.get("cum") or {}:
+            try:
+                a, b = (date.fromisoformat(x) for x in span.split("/"))
+            except ValueError:
+                continue
+            if 350 <= (b - a).days <= 380:
+                years.append((b, a))
+        if not years:
+            continue
+        years.sort(reverse=True)
+
+        def fiscal(end, years=years):
+            d = date.fromisoformat(end) - timedelta(days=10)      # 52·53주 결산이 다음 달로 며칠 넘어가도 제 달로
+            for b, a in years:
+                if a <= d <= b:
+                    return b.year, b.month
+            m = years[0][0].month
+            return d.year + (d.month > m), m
+        out[key.split(":")[-1]] = fiscal
+    return out
+
+
 def hk_seg_records():
     """동화순 비중 스냅샷 -> 부문 금액 기록. {hk:코드: {axis, names, pts}}
 
@@ -2417,7 +2478,9 @@ def hk_seg_records():
 
     누계를 기간값으로 되돌리는 규칙:
       * 스냅샷 날짜를 총매출 점(FIN)의 종료일에 붙인다(20일 안).
-      * 같은 회계연도(총매출 라벨의 연도가 같은 것)의 누계 총매출을 만든다.
+      * 같은 회계연도의 누계 총매출을 만든다. **라벨의 연도(1H26)가 아니라 회사의 실제 회계연도로 묶는다**(12/24) —
+        3월 결산은 4~9월이 첫 반기인데 라벨로는 둘째라 사업부 금액이 틀렸다(왕왕 쌀과자 2026-09 1,308M ← 1,953M).
+        합은 총매출과 늘 맞아서 검산이 못 잡는다.
       * 그 회계연도 **첫 기간**의 스냅샷이면 비중 × 누계가 곧 그 기간 값이다.
       * 아니면 앞 스냅샷과의 차 — 연간 누계×연간 비중 − 상반기 누계×상반기 비중.
         **앞 기간 스냅샷이 없으면 그 기간은 버린다.** 두 기간에 걸친 값을 한
@@ -2434,24 +2497,23 @@ def hk_seg_records():
         return {}
 
     out = {}
+    years = hk_fiscal_years()
     for code, rec in raw.items():
         snaps = rec.get("snaps") or {}
-        if len(snaps) < 2:
+        if len(snaps) < 2 or code not in years:                   # 회계연도를 모르면 누계를 못 푼다 — 지어내지 않는다
             continue
         fin = FIN.get("hk:" + code)
         pts_fin = (fin or {}).get("points") or []
         if not pts_fin:
             continue
 
-        # 총매출 점: 종료일 -> (라벨, 값, 회계연도). 라벨 끝 두 자리가 연도다
-        # ('1H25'·'2H25'·'1Q26'). 연도를 못 읽는 라벨은 안 쓴다.
+        # 총매출 점: 종료일 -> (라벨, 값, 회계연도)
         fpts = []
         for q in pts_fin:
             lab, end, rev = q.get("label", ""), q.get("end", ""), q.get("rev")
-            m = re.search(r"(\d{2})$", lab)
-            if not (m and end and rev):
+            if not (end and rev):
                 continue
-            fpts.append((end, lab, float(rev), m.group(1)))
+            fpts.append((end, lab, float(rev), years[code](end)))
         fpts.sort()
         if not fpts:
             continue
@@ -4120,12 +4182,12 @@ def load_board(packed):
     # 필수소비재에 소니) 못 쓴다. 비중 = 이 명단 안의 시총 비중(ETF 공식 비중 아님 — 운용사 보유 파일은 이 환경에서 못 받음, 11/22).
     US_SET = {k: v.split() for k, v in {
         "XLK": "NVDA AAPL MSFT AVGO ORCL PLTR AMD CSCO IBM CRM MU INTU NOW QCOM TXN AMAT LRCX KLAC ADBE ANET ADI PANW APH",
-        "XLC": "GOOGL META NFLX TMUS DIS T VZ CMCSA EA TTWO CHTR WBD OMC LYV",
+        "XLC": "GOOGL META NFLX TMUS DIS T VZ CMCSA TTWO CHTR WBD OMC LYV",
         "XLY": "AMZN TSLA HD MCD BKNG TJX LOW SBUX NKE ORLY MAR CMG ABNB GM F HLT RCL AZO ROST DHI",
         "XLP": "WMT COST PG KO PM PEP MO MDLZ CL MNST TGT KMB KDP KR GIS STZ HSY KHC SYY ADM",
         "XLV": "LLY JNJ ABBV UNH MRK ABT TMO ISRG AMGN BSX GILD DHR PFE SYK VRTX MDT BMY CVS ELV CI MCK HCA REGN ZTS",
         "IBB": "GILD AMGN VRTX REGN ALNY INSM BIIB MRNA NTRA ILMN BMRN INCY UTHR EXEL ARGX BNTX",
-        "XLF": "BRK-B JPM V MA BAC WFC GS MS AXP SCHW C SPGI BLK PGR CB MMC ICE CME COF PYPL",
+        "XLF": "BRK.B JPM V MA BAC WFC GS MS AXP SCHW C SPGI BLK PGR CB MRSH ICE CME COF PYPL",
         "XLI": "GE CAT RTX UBER GEV BA HON UNP ETN DE LMT ADP PH TT WM GD MMM NOC UPS CTAS EMR CSX ITW FDX",
         "ITA": "GE RTX BA LMT GD NOC HWM TDG AXON LHX TXT HEI CW",
         "XLE": "XOM CVX COP WMB EOG KMI PSX MPC SLB OKE VLO OXY BKR FANG TRGP EQT",
@@ -5154,13 +5216,18 @@ def seg_align(pts, fin_rec):
     # 이름은 **화면 실적 차트가 쓰는 이름**(pack_fin)으로 — 반기 회사는 1H25·2H25 다. 소스의 원래 이름(2Q25·4Q25)을
     # 쓰면 부문 차트만 분기 이름이 되어 사이가 빈 것처럼 보이고 YoY 도 못 짝짓는다(홍콩 1,248곳, 11/01).
     raw = (fin_rec or {}).get("points") or []
-    packed = [x[0] for x in (pack_fin(fin_rec).get("points") or [])] if fin_rec else []
+    # **짝은 종료일로 짓는다, 순번이 아니라**(12/24) — pack_fin 은 겹친 점을 지우므로(dedup_points) 순번으로 지으면 그 뒤 이름이 모두
+    # 한 분기씩 앞섰다. 소노스 사업부 「3Q26」 칸에 2Q26 값이 섰고, 그런 사업부·지역 차트가 55곳이었다.
+    e2l = (pack_fin(fin_rec).get("_e2l") or {}) if fin_rec else {}
+    e2l = {date.fromisoformat(e): lab for e, lab in e2l.items()}
     fp = []
-    for k, p in enumerate(raw):
+    for p in raw:
         if not p.get("end"):
             continue
         try:
-            fp.append((date.fromisoformat(p["end"]), dict(p, label=packed[k] if k < len(packed) else p.get("label"))))
+            d = date.fromisoformat(p["end"])
+            near = min(e2l, key=lambda e: abs((e - d).days), default=None)     # 지워진 점은 가장 가까운 남은 점의 이름
+            fp.append((d, dict(p, label=e2l[near] if near else p.get("label"))))
         except ValueError:
             pass
     fp.sort(key=lambda x: x[0])
@@ -5505,17 +5572,25 @@ def drop_part_totals(rec):
     for _ in range(2):
         drop = None
         for j in range(len(names)):
-            cj = col(j)
-            others = [o for o in range(len(names)) if o != j]
-            for size in range(2, len(others)):
+            # 이 함수가 빌드 시간의 절반이었다(12/24). 결과는 그대로 두고 **떨어질 게 정해진 조합만** 일찍 버린다:
+            # 값이 있는 줄만 보고, 겹치는 칸이 넷 미만인 부문은 빼고, 어긋난 칸이 40%를 넘으면 그만 센다.
+            rows = [(v, r) for v, r in zip(col(j), pts) if v]
+            if len(rows) < 4:
+                continue
+            others = [o for o in range(len(names)) if o != j
+                      and sum(1 for _v, r in rows if o + 1 < len(r) and r[o + 1] is not None) >= 4]
+            most = 0.4 * len(rows) + 1e-6
+            for size in range(2, min(len(names) - 1, len(others) + 1)):
                 for sub in combinations(others, size):
                     hit = tot = 0
-                    for i, v in enumerate(cj):
-                        parts = [pts[i][o + 1] if o + 1 < len(pts[i]) else None for o in sub]
-                        if not v or any(x is None for x in parts):
+                    for v, r in rows:
+                        parts = [r[o + 1] if o + 1 < len(r) else None for o in sub]
+                        if None in parts:
                             continue
                         tot += 1
                         hit += abs(sum(parts) - v) <= abs(v) * 0.005
+                        if tot - hit > most:
+                            break
                     if tot >= 4 and hit / tot >= 0.6:
                         drop = j
                         dsub = sub
