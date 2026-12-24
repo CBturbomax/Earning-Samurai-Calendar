@@ -39,6 +39,7 @@ import os
 import re
 import sys
 import time
+import http.client
 import urllib.error
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
@@ -96,7 +97,7 @@ def get(url, timeout=30, ua=UA):
         if e.code in (404, 410):
             return None
         raise Throttled(f"HTTP {e.code}")
-    except (urllib.error.URLError, TimeoutError, OSError, ValueError) as e:
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError, http.client.HTTPException) as e:
         raise Throttled(str(e))
 
 

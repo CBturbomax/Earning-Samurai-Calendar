@@ -45,6 +45,7 @@ import shutil
 import sys
 import threading
 import time
+import http.client
 import urllib.error
 import urllib.request
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
@@ -86,7 +87,7 @@ def get(url, binary=True, timeout=40):
         if e.code == 404:
             return None
         raise F.Throttled(f"HTTP {e.code}")
-    except (urllib.error.URLError, TimeoutError, OSError, ValueError) as e:
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError, http.client.HTTPException) as e:
         raise F.Throttled(str(e))
 
 
