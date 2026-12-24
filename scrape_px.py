@@ -8,7 +8,6 @@ data/px_s{i}.json  {"px": {열쇠: [기준일, 종가, r1, r3, r6, r12, d13, d52
 """
 import json
 import os
-import re
 import time
 import urllib.error
 import urllib.parse
@@ -16,6 +15,8 @@ import urllib.request
 import zlib
 from datetime import datetime, timezone
 from pathlib import Path
+
+from realtime import pack
 
 HERE = Path(__file__).parent
 SHARD = os.environ.get("PX_SHARD", "")
@@ -59,8 +60,7 @@ def summary(j, jmax=None):
 
 
 def universe():
-    h = (HERE / "index.html").read_text(encoding="utf-8")
-    D = json.loads(re.search(r'<script[^>]*id="payload"[^>]*>(.*?)</script>', h, re.S).group(1))
+    D = pack.load_site(HERE)
     cap = {}
     for r in D["rows"] + (D.get("nodate") or []):         # nodate = 실적 발표일이 아직 없는 상장 회사(검색·상세창에만)
         k = r[9] + ":" + r[1]

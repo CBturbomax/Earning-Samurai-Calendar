@@ -13,6 +13,8 @@
 # 사용: bash .github/scripts/save_owned.sh "커밋 메시지" 파일1 파일2 ...
 set -uo pipefail
 msg="$1"; shift
+# 페이지는 index.html 과 회사별 자료 조각(data/co/)이 한 벌이다 — 늘 같이 올린다(12/24, lite_page.py)
+for f in "$@"; do [ "$f" = index.html ] && { set -- "$@" data/co/*.json; break; }; done
 tmp="${RUNNER_TEMP:-/tmp}/owned.$$"
 rm -rf "$tmp"; mkdir -p "$tmp"
 have=()
