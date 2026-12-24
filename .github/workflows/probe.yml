@@ -17,41 +17,36 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: 🔎 GPM 빈 회사 원가 태그 2(12/21)
+      - name: 🔎 나스닥 응답 확인(12/24)
         continue-on-error: true
+        timeout-minutes: 6
         run: |
-          python3 - > /tmp/probe.txt 2>&1 <<'PY'
-          import json, os, re, time, urllib.request
-          UA = {"User-Agent": os.environ["SEC_UA"]}
-          def get(u):
-              time.sleep(0.15)
-              return json.loads(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read())
-          tick = {v["ticker"]: v["cik_str"] for v in get("https://www.sec.gov/files/company_tickers.json").values()}
-          pat = re.compile(r"Cost|Gross", re.I); no = re.compile(r"Amortized|Lease|Treasury|Debt|Benefit|Restructur|Capitaliz|Severance|Pension|Acquisition|Investment|Issuance|Integration|Inventory|Contract", re.I)
-          for s in "SYY KVUE WDAY CDNS QRVO CARR CMG ALC NOMD PYPL TECH HUM CHTR ROKU FOX".split():
-              cik = tick.get(s)
-              if not cik:
-                  print(s, "no cik"); continue
+          {
+          U='https://api.nasdaq.com/api/calendar/earnings?date=2026-12-28'
+          A='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
+          python3 - <<'PY'
+          import time, urllib.request
+          A="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+          def t(n,u,h):
+              s=time.time()
               try:
-                  facts = get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json")["facts"]
-              except Exception as e:
-                  print(s, "fail", e); continue
-              rows = []
-              for ns, f in facts.items():
-                  for name, node in f.items():
-                      if not pat.search(name) or no.search(name):
-                          continue
-                      for u, usd in (node.get("units") or {}).items():
-                          q = [x for x in usd if "Q" in (x.get("frame") or "")]
-                          if len(q) >= 4:
-                              yrs = sorted({x["frame"][2:6] for x in q})
-                              rows.append((len(q), f"{ns}:{name}[{u}]", yrs[0] + "-" + yrs[-1]))
-              rows.sort(reverse=True)
-              print(s, " | ".join(f"{n}:{c}({y})" for c, n, y in rows[:10]))
+                  r=urllib.request.urlopen(urllib.request.Request(u,headers=h),timeout=20); b=r.read(); print(n,r.status,len(b),round(time.time()-s,1),b[:80])
+              except Exception as e: print(n,'fail',type(e).__name__,str(e)[:90],round(time.time()-s,1))
+          B='https://api.nasdaq.com/api/'
+          H={"User-Agent":A,"Accept":"application/json, text/plain, */*","Accept-Language":"en-US,en;q=0.9","Referer":"https://www.nasdaq.com/market-activity/earnings"}
+          t('지금코드',B+'calendar/earnings?date=2026-12-28',H)
+          t('지난날',B+'calendar/earnings?date=2026-12-18',H)
+          t('EPS',B+'quote/AAPL/eps',H)
+          t('정직한UA',B+'calendar/earnings?date=2026-12-28',{"User-Agent":"earnings-calendar/1.0","Accept":"application/json"})
+          t('심볼목록','https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqlisted.txt',{"User-Agent":A})
           PY
+          for v in --http1.1 --http2; do curl -s $v -m 20 --compressed -A "$A" -H 'Accept: application/json, text/plain, */*' -o /tmp/o -w "curl $v %{http_code} %{http_version} %{size_download} %{time_total}\n" "$U"; head -c 80 /tmp/o; echo; done
+          curl -s -m 20 -o /tmp/o -w "curl 기본 %{http_code} %{http_version} %{size_download} %{time_total}\n" "$U"
+          curl -sIL -m 15 https://www.nasdaq.com/robots.txt | head -3
+          } > /tmp/probe.txt 2>&1; cat /tmp/probe.txt
       - name: 결과를 probe-out 가지에
         if: always()
         run: |
           cd /tmp && rm -rf po && mkdir po && cd po && git init -q
           cp /tmp/probe.txt . ; git add . && git -c user.name=bot -c user.email=b@b commit -qm probe
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/probe-out
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/probe-out-nasdaq
