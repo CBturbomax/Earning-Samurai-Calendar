@@ -488,14 +488,31 @@ class Guide:
             known = list(self.get(code).get(fy, {}).values()) + [v for _, v in self.rev.get(code, {}).get(fy, [])]
             cur = self.rev.get(code) or {}
             lst = cur.setdefault(fy, [])
-            if any(d == published for d, _ in lst) or any(fc_same(now, k) for k in known[-2:]):
+            i = next((i for i, (d, _) in enumerate(lst) if d == published), None)
+            if i is not None and fc_same(now, lst[i][1]):         # 적어 둔 공시를 다시 읽었다(서버가 다시 켜짐·되훑기) — 처음과 같은 답을 준다
+                if any(a is None and b is not None for a, b in zip(lst[i][1], now)):      # AI 가 읽어 비었던 칸(거의 순이익)은 원문 값으로 채운다
+                    lst[i][1] = [b if a is None else a for a, b in zip(lst[i][1], now)]
+                    self.rev[code] = cur
+                    put_file(DATA / "guide_rev_jp.json", dump_map(self.rev))
+                return {"stage": "수정", "prev": lst[i - 1][1] if i else self.last(code, fy), "now": lst[i][1], "end": fc["end"]}
+            if i is not None or any(fc_same(now, k) for k in known[-2:]):
                 return None
-            prev = (lst[-1][1] if lst else None) or next((v for v in reversed(list(self.get(code).get(fy, {}).values())) if v), None)
+            prev = (lst[-1][1] if lst else None) or self.last(code, fy)
             lst.append([published, now])
             lst.sort()
             self.rev[code] = cur
             put_file(DATA / "guide_rev_jp.json", dump_map(self.rev))
         return {"stage": "수정", "prev": prev, "now": now, "end": fc["end"]}
+
+    def last(self, code, fy):
+        return next((v for v in reversed(list(self.get(code).get(fy, {}).values())) if v), None)
+
+    def knows(self, code, r):
+        """수정 공시의 '직전 예상'이 우리가 아는 그 회사 예상인가. 개별 칸만 든 XBRL 은 이것이 맞을 때만 쓴다 — 연결 예상은 글에만 적고 XBRL 에는
+        개별만 넣는 회사가 있다(중국전력·요코레이)."""
+        fy, was = r["end"][:7], [r["prev"].get(k) for k in ("rev", "opi", "ni")]
+        return any(v and sum(a is not None and b is not None for a, b in zip(was, v)) > 1 and fc_same(was, v)
+                   for v in list(self.get(code).get(fy, {}).values()) + [v for _, v in self.revs(code).get(fy, [])])
 
     def revs(self, code):
         if not hasattr(self, "rev"):
@@ -3852,6 +3869,47 @@ def jp_pre_process(row, day, replay=False, _try=0):
     finish(ev, None)
 
 
+def rev_catch(days=31):
+    """지난 한 달의 수정 공시 원문(XBRL)을 한 번씩 읽어 가이던스 이력에 빠진 것·순이익이 빈 것을 채운다. 켤 때 한 번, **알림은 안 보낸다.**
+    12/24 에 사이트의 회사 예상을 원문과 견주니 76곳 중 3곳(테크노플렉스 3449·메이지전기공업 3388·로열호텔 9713)이 고치기 전 값이고 4곳은 순이익이
+    비었다 — 예전 판이 제목을 놓쳤거나, AI 가 매출·영업이익만 적어 순이익만 바뀐 수정은 '같은 값'으로 버렸다. 본 공시는 적어 두고 다시 안 받는다."""
+    path = DATA / "rev_docs.json"
+    try:
+        seen = set(json.loads(path.read_text()))
+    except (OSError, ValueError):
+        seen = set()
+    read = new = 0
+    for back in range(days, -1, -1):                             # 옛것부터 — 앞 수정의 빈 칸이 먼저 차야 뒤엣것이 새 값인지 안다
+        day = f"{datetime.now(JST) - timedelta(days=back):%Y-%m-%d}"
+        for page in range(1, 40):
+            try:
+                got = fj.listing(day, page)
+            except Exception as e:                               # noqa: BLE001
+                log("수정 공시 되훑기 — 목록 실패", day, page, repr(e)[:80])
+                break
+            if not got:
+                break
+            for r in got:
+                if not r["zip"] or r["zip"] in seen or not REV_TITLE.search(r["title"]) or PRE_SKIP.search(r["title"]):
+                    continue
+                time.sleep(0.3)
+                try:
+                    recs = fj.revised_from(fj.read_summary(http_get("https://www.release.tdnet.info/inbs/" + r["zip"], ua=BROWSER_UA, timeout=30, binary=True)) or {})
+                except Exception as e:                           # noqa: BLE001
+                    log("수정 공시 되훑기 — 원문 실패", r["code"], repr(e)[:80])
+                    continue
+                seen.add(r["zip"])
+                read += 1
+                fy = next((x for x in recs if x["kind"] == "FY" and (x["cons"] or GD.knows(r["code"], x))), None)
+                if fy:
+                    was = json.dumps(GD.revs(r["code"]))
+                    GD.add_rev(r["code"], dict(fy["now"], end=fy["end"]), day)
+                    new += was != json.dumps(GD.revs(r["code"]))
+            time.sleep(0.3)
+        put_file(path, json.dumps(sorted(seen)[-3000:]))
+    log("수정 공시 되훑기 끝 — 새로 읽음", read, "· 이력에 더하거나 채움", new)
+
+
 def rev_unhold(ev):
     """12/24 전에 '분기 숫자 대기'로 묶인 수정 공시 — 이제 안 기다린다. 상향이면 보내고 아니면 접는다(켤 때 한 번, tg_resume 이 부른다).
     오늘 것은 켜자마자 jp_watch 가 목록에서 처음부터 다시 본다 — 여기서는 대기에서 빼기만 한다(둘이 겹치면 사유가 '이미 보냄'으로 덮인다)."""
@@ -5031,6 +5089,7 @@ def watch_all():
     safe(tg_resume)
     for fn in (us_watch, pr_watch, gh_live_watch, pending_loop, jp_watch, hk_watch, history_loop, replay_loop, segko_loop, fill_loop, biz_loop):
         threading.Thread(target=fn, daemon=True, name=fn.__name__).start()
+    threading.Timer(180, safe, (rev_catch,)).start()             # 켜자마자는 밀린 알림이 먼저다
 
 
 def main():

@@ -7088,10 +7088,10 @@ except Exception as _e:                      # noqa: BLE001
 DESC = load_desc()
 
 
-def load_fcst():
+def load_fcst(told=None):
     """회사가 공시한 통기 예상(가이던스). 일본 결산단신 요약의 예상란에서 온다
     (scrape_fin_jp.py 의 fcst) — 회사 자신이 공시한 수치지 우리의 추정이 아니다.
-    직전 예상(prev)이 같이 있으면 화면이 상향/하향 폭을 계산해 적는다."""
+    직전 예상(prev)이 같이 있으면 화면이 상향/하향 폭을 계산해 적는다. told = {시장:코드: 마지막 발표일(달력)}."""
     p = HERE / "data" / "financials_jp.json"
     if not p.exists():
         return {}
@@ -7148,10 +7148,13 @@ def load_fcst():
         print(f"  회사 예상: 상반기 예상이 들어 있던 것을 연간으로 바꾼 일본 종목 {n_h:,}")
     # 결산단신 **뒤에** 낸 업적예상 수정 공시가 있으면 그것이 지금의 회사 예상이다. 실시간 사건은 나흘이면 빠져서, 그 뒤로 사이트가
     # 고치기 전 예상으로 되돌아갔다(12/24 에 65곳). 이력의 _r = [낸 날짜, [매출, 영업이익, 순이익]] — 원문 XBRL 78건과 모두 같았다.
+    # 예상에 날짜가 없으면(이력에서 메운 289곳) 달력의 마지막 발표일로 가른다. 그날 함께 낸 수정이 이력과 다르면 수정이 새것이다(3823).
     n_r = 0
     for k, f in out.items():
-        rs = (((gs.get(k) or {}).get("_r") or {}).get((f.get("end") or "")[:7]) or []) if f.get("ts") else []
-        for day, (rev, opi, ni) in (r for r in rs if r[0] > f["ts"][:10]):
+        ts = (f.get("ts") or "")[:10]
+        since = ts or (told or {}).get(k, "9999")
+        rs = ((gs.get(k) or {}).get("_r") or {}).get((f.get("end") or "")[:7]) or []
+        for day, (rev, opi, ni) in (r for r in rs if r[0] > since or r[0] == since and not ts):
             g = out[k]
             rev = g.get("rev") if rev is None else rev
             out[k] = {**g, "rev": rev, "opi": opi, "ni": ni, "ts": day,
@@ -10766,7 +10769,11 @@ def build():
         sop_out = {}
         print(f"  !!!!! 사업부별 이익 만들기 실패: {e!r} !!!!!")
     kpi_out = ord_kpi_tidy(ord_out, load_kpi(on_screen))
-    fcst = {k: v for k, v in load_fcst().items() if k in on_screen}
+    told = {}
+    for r in packed:
+        if (r[14:] or [0])[0] == 1:
+            told[f"{r[9]}:{r[1]}"] = max(told.get(f"{r[9]}:{r[1]}", ""), r[0])
+    fcst = {k: v for k, v in load_fcst(told).items() if k in on_screen}
     briefs = {k: v for k, v in BRIEFS.items() if k in on_screen}
     if fcst:
         print(f"  회사 통기 예상(가이던스) {len(fcst):,}종목")

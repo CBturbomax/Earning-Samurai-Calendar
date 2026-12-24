@@ -45,7 +45,7 @@ class RevisionAlertTest(unittest.TestCase):
         app.S.events, app.S.seen = [], set()
         for d in (app.TGDAY, app.SENDING, app.PEND, app.TAN):
             d.clear()
-        app.GD.rev = {}
+        app.GD.rev, app.GD.own = {}, {}
         fake = {"log": lambda *a: self.log.append(" ".join(map(str, a))), "price_history": lambda k: None, "live_hist": lambda *a: None, "http_get": self.no_net}
         for k, v in fake.items():
             self.swap(app, k, v)
@@ -258,6 +258,38 @@ class RevisionAlertTest(unittest.TestCase):
         tan["guide"]["prev"] = [4e10, 2e9, 1e9]
         app.guide_told(tan)
         self.assertEqual(tan["guide"]["prev"], [4e10, 2e9, 2e9])                     # 없는 칸은 앞 결산 값과 견준다
+
+    def test_ledger_answers_the_same_twice(self):
+        """서버가 다시 켜지면 오늘 공시를 처음부터 다시 읽는다 — 이미 적은 것도 새 예상을 돌려줘야 사이트에 얹힌다. 빈 순이익은 원문 값으로 채운다."""
+        app.GD.own = {"1111": {"2027-03": {"2Q": [4e10, 2e9, 1e9]}}}
+        add = lambda ni, rev=4e10: app.GD.add_rev("1111", {"end": "2027-03-31", "rev": rev, "opi": 3e9, "ni": ni}, "2026-12-22")   # noqa: E731
+        first = add(None)
+        self.assertEqual((first["prev"], first["now"]), ([4e10, 2e9, 1e9], [4e10, 3e9, None]))
+        self.assertEqual(add(2e9), dict(first, now=[4e10, 3e9, 2e9]))                # AI 가 순이익을 빼먹은 것
+        self.assertEqual(add(None)["now"], [4e10, 3e9, 2e9])                         # 채운 것을 다시 비우지 않는다
+        self.assertIsNone(add(2e9, rev=5e10))                                        # 같은 날 다른 값은 안 덮는다
+        self.assertEqual(app.GD.rev["1111"]["2027-03"], [["2026-12-22", [4e10, 3e9, 2e9]]])
+
+    def test_catch_up_on_missed_filings(self):
+        """예전 판이 놓친 수정 공시를 원문으로 채운다 — 알림은 안 나가고, 한 번 본 공시는 다시 안 받는다."""
+        today = f"{app.datetime.now(app.JST):%Y-%m-%d}"
+        docs = {"순이익만.zip": ("1111", "業績予想の修正に関するお知らせ", xbrl(NetSales=(4e10, 4e10), OperatingIncome=(2e9, 2e9), NetIncome=(1e9, 3e9))),
+                "개별_모름.zip": ("2222", "業績予想の修正に関するお知らせ", xbrl(Non_NetSales=(9e9, 8e9), Non_OperatingIncome=(5e8, 4e8))),
+                "개별_아는값.zip": ("3333", "業績予想の修正に関するお知らせ", xbrl(Non_NetSales=(9e9, 9.9e9), Non_OperatingIncome=(5e8, 6e8))),
+                "배당만.zip": ("4444", "配当予想の修正に関するお知らせ", {})}
+        app.GD.own = {"1111": {"2027-03": {"2Q": [4e10, 2e9, 1e9]}}, "2222": {"2027-03": {"2Q": [3e10, 2e9, 1e9]}}, "3333": {"2027-03": {"2Q": [9e9, 5e8, 3e8]}}}
+        got = []
+        self.swap(fj, "listing", lambda day, page=1: [{"code": c, "title": t, "zip": z, "time": "15:30", "name": "", "pdf": ""} for z, (c, t, _) in docs.items()]
+                  if (day, page) == (today, 1) else [])
+        self.swap(app, "http_get", lambda url, **k: (got.append(url), url.rsplit("/", 1)[-1])[1])
+        self.swap(fj, "read_summary", lambda blob: docs[blob][2])
+        self.swap(app.time, "sleep", lambda s: None)
+        for _ in range(2):
+            app.rev_catch()
+        self.assertEqual((len(got), self.sent, app.S.events), (3, [], []))
+        self.assertEqual(app.GD.rev["1111"]["2027-03"], [[today, [4e10, 2e9, 3e9]]])
+        self.assertEqual(app.GD.rev["3333"]["2027-03"], [[today, [9.9e9, 6e8, None]]])
+        self.assertNotIn("2222", app.GD.rev)                                         # 연결 예상이 글에만 있는 회사일 수 있다
 
 
 if __name__ == "__main__":
