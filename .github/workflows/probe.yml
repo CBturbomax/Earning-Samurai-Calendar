@@ -22,27 +22,30 @@ jobs:
         timeout-minutes: 6
         run: |
           {
-          U='https://api.nasdaq.com/api/calendar/earnings?date=2026-12-28'
-          A='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
           python3 - <<'PY'
-          import time, urllib.request
-          A="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-          def t(n,u,h):
+          import json, time, urllib.request
+          H={"User-Agent":"earnings-calendar/1.0","Accept":"application/json"}
+          B='https://api.nasdaq.com/api/'
+          def t(n,u,h=H,show=True):
               s=time.time()
               try:
-                  r=urllib.request.urlopen(urllib.request.Request(u,headers=h),timeout=20); b=r.read(); print(n,r.status,len(b),round(time.time()-s,1),b[:80])
+                  r=urllib.request.urlopen(urllib.request.Request(u,headers=h),timeout=25); b=r.read(); d=json.loads(b)
+                  if show: print(n,r.status,len(b),round(time.time()-s,1),b[:110])
+                  return d
               except Exception as e: print(n,'fail',type(e).__name__,str(e)[:90],round(time.time()-s,1))
-          B='https://api.nasdaq.com/api/'
-          H={"User-Agent":A,"Accept":"application/json, text/plain, */*","Accept-Language":"en-US,en;q=0.9","Referer":"https://www.nasdaq.com/market-activity/earnings"}
-          t('지금코드',B+'calendar/earnings?date=2026-12-28',H)
-          t('지난날',B+'calendar/earnings?date=2026-12-18',H)
-          t('EPS',B+'quote/AAPL/eps',H)
-          t('정직한UA',B+'calendar/earnings?date=2026-12-28',{"User-Agent":"earnings-calendar/1.0","Accept":"application/json"})
-          t('심볼목록','https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqlisted.txt',{"User-Agent":A})
+          t('EPS',B+'quote/AAPL/eps'); t('소개',B+'company/AAPL/company-profile'); t('추정',B+'analyst/AAPL/earnings-forecast')
+          d=t('스크리너',B+'screener/stocks?tableonly=true&limit=10000&download=true')
+          if d: print('스크리너 줄',len(((d.get('data') or {}).get('rows')) or []))
+          import datetime
+          day=datetime.date(2026,12,18); ok=0
+          for i in range(40):
+              x=t('일정 '+str(day),B+'calendar/earnings?date='+str(day),show=False)
+              if x and (x.get('status') or {}).get('rCode')==200: ok+=1; print(day,len((x.get('data') or {}).get('rows') or []),end=' · ')
+              day+=datetime.timedelta(1); time.sleep(0.4)
+          print('일정 성공',ok,'/ 40')
+          for i,sym in enumerate('MSFT NVDA NKE MU FDX COST ORCL ADBE ACN GIS'.split()):
+              x=t('EPS '+sym,B+'quote/'+sym+'/eps',show=False); print(sym,len(((x or {}).get('data') or {}).get('earningsPerShare') or []),end=' '); time.sleep(0.3)
           PY
-          for v in --http1.1 --http2; do curl -s $v -m 20 --compressed -A "$A" -H 'Accept: application/json, text/plain, */*' -o /tmp/o -w "curl $v %{http_code} %{http_version} %{size_download} %{time_total}\n" "$U"; head -c 80 /tmp/o; echo; done
-          curl -s -m 20 -o /tmp/o -w "curl 기본 %{http_code} %{http_version} %{size_download} %{time_total}\n" "$U"
-          curl -sIL -m 15 https://www.nasdaq.com/robots.txt | head -3
           } > /tmp/probe.txt 2>&1; cat /tmp/probe.txt
       - name: 결과를 probe-out 가지에
         if: always()
