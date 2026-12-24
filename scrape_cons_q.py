@@ -8,7 +8,8 @@ fcst.yml 의 stockanalysis 는 **연간**만 무료라 분기 E칸에는 못 쓴
 
 대상: caps.json 의 미국·일본·홍콩 중 시총 CONS_MIN_CAP(십억 달러, 기본 2) 이상 — 큰 회사부터, CONS_SECS 초 안에서.
 결과: data/nq_cons_auto.json {"asof", "stocks": {key: {"cur", "src": "yahoo", "ts", "q": [{"end", "rev", "n"}, ...],
-                                                        "y": [{"end", "rev", "eps", "ago", "n"}, ...], "px", "pcur"}}}  ← y 는 연간 0y·+1y, px 는 주가(12/21)
+                                                        "y": [{"end", "rev", "eps", "ago", "n"}, ...], "px", "pcur"}},
+                               "none": {key: 물어본 시각}}  ← y 는 연간 0y·+1y, px 는 주가(12/21) · none 은 추정이 없던 종목(12/24)
       이 파일의 주인은 cons.yml 하나다. 손으로 모은 스냅샷(data/nq_cons.json — 한국 FnGuide 포함)은 건드리지 않는다.
 쓰는 곳: build.py attach_nq — 회사 가이던스가 없고, 우리 최신 분기 바로 다음 분기이고, 통화가 같고,
         직전 분기의 0.6~1.7배일 때만 붙인다. 애널리스트 2명 미만은 여기서 버린다.
@@ -123,6 +124,22 @@ def fetch(sym):
     return cur, q, y, ({"px": px, "pcur": pcur, **({"mc": mc} if mc else {})} if px and pcur else {})
 
 
+def order(keys, old, none, caps):
+    """물을 순서 — 받아 둔 종목 셋에 없던 종목 하나씩 섞는다. 각각 오래 안 물은 것부터(없던 쪽의 처음 묻는 종목은 시총 큰 순).
+
+    12/24 까지는 '아직 안 받은 종목'이 늘 맨 앞이었다. 추정이 없는 약 5,800곳은 받을 수가 없으니 **실행마다 그들만 다시 물었고**,
+    애플·엔비디아·도요타까지 12/21 값에 멈췄다(하루 세 번 2,900곳씩 물어 받은 것 4~5건, 0건이면 '실패'). 물은 시각을 none 에 적는다.
+    """
+    have = sorted((k for k in keys if k in old), key=lambda k: ("mc" in old[k], old[k].get("ts") or "", -(caps[k] or 0)))
+    rest = sorted((k for k in keys if k not in old), key=lambda k: (none.get(k) or "", -(caps[k] or 0)))
+    out, i, j = [], 0, 0
+    while i < len(have) or j < len(rest):
+        out += have[i:i + 3]
+        out += rest[j:j + 1]
+        i, j = i + 3, j + 1
+    return out
+
+
 def main():
     caps = dict(json.loads(CAPS.read_text(encoding="utf-8")).get("caps", {}))
     # 미국 시총은 caps.json 에 없다 — 나스닥 일정 줄(earnings_us.json 의 cap, 십억 달러)에서 가장 큰 값을 쓴다
@@ -142,13 +159,13 @@ def main():
     keys = sorted((k for k, v in caps.items() if k[:3] in ("us:", "jp:", "hk:", "eu:") and (v or 0) >= MIN_CAP),
                   key=lambda k: -caps[k])
     try:
-        old = json.loads(OUT.read_text(encoding="utf-8")).get("stocks", {})
+        prev = json.loads(OUT.read_text(encoding="utf-8"))
     except (OSError, ValueError):
-        old = {}
+        prev = {}
+    old, blank = prev.get("stocks") or {}, dict(prev.get("none") or {})
     now = datetime.now(timezone.utc)
-    # 오래 안 받은 것부터 — 한 번에 다 못 돌면 다음 실행이 이어 받는다.
-    # 연간 추정(y)·주가(px)를 아직 안 받은 종목이 먼저(12/21 더 받기 시작) — 그 안에선 시총 큰 순.
-    keys.sort(key=lambda k: (1, 0, (old.get(k) or {}).get("ts", "")) if "mc" in (old.get(k) or {}) else (0, -(caps[k] or 0), ""))
+    # 한 번에 다 못 돌면 다음 실행이 이어 받는다.
+    keys = order(keys, old, blank, caps)
     print(f"대상 {len(keys):,}종목(시총 {MIN_CAP:g}십억 달러 이상) · {SECS}초", flush=True)
     boot()
     t0, asked, got, none, err = time.time(), 0, 0, 0, 0
@@ -173,9 +190,11 @@ def main():
         if r:
             cur, q, y, px = r
             out[k] = {"cur": cur, "src": "yahoo", "ts": now.strftime("%Y-%m-%dT%H:%M"), "q": q, "y": y, **px}
+            blank.pop(k, None)
             got += 1
         else:
             none += 1
+            blank[k] = now.strftime("%Y-%m-%dT%H:%M")
             out.pop(k, None)                         # 추정이 사라졌으면 옛 값도 버린다
         time.sleep(PAUSE)
     print(f"물음 {asked:,} · 받음 {got:,} · 추정 없음 {none:,} · 오류 {err:,} · {time.time() - t0:.0f}초", flush=True)
@@ -186,7 +205,8 @@ def main():
     out = {k: v for k, v in out.items() if (v.get("ts") or "") >= cut}
     OUT.write_text(json.dumps({"asof": now.strftime("%Y-%m-%d %H:%M UTC"),
                                "note": "다음 분기 매출 애널리스트 평균(야후 earningsTrend 0q·+1q). build.py attach_nq 가 가이던스 없는 회사에 「컨센」으로 붙인다.",
-                               "stocks": out}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+                               "stocks": out,
+                               "none": {k: v for k, v in blank.items() if k in caps}}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"→ {OUT.name} {len(out):,}종목", flush=True)
 
 

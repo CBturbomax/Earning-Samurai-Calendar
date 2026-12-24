@@ -20,7 +20,7 @@
 | `numbers.yml` | **5분**(크론 하한) | `data/financials.json` · `data/financials_intl.json` · `data/gp_q.json`(비교 탭 GP) · `data/segments.json` · `data/segments_hk.json` · `data/desc.json` |
 | `backfill_us.yml` | 손으로만 | `data/financials_backfill.json` — financials.json 에 직접 쓰면 numbers.yml 이 옛 판으로 덮는다(12/21 2,043곳 날아감). scrape_fin.py 가 시작할 때 같은 판(FIN_VER)·더 새것만 받아들인다. |
 | `fcst.yml` | 25분 루프 | `data/forecast.json` (연간 표 컨센서스) |
-| `cons.yml` | 하루 두 번(06:23·18:23 KST) 20분 | `data/nq_cons_auto.json` (다음 분기 매출 컨센서스 — 야후) |
+| `cons.yml` | 하루 세 번(06:23·18:23·00:53 KST) 20분 | `data/nq_cons_auto.json` (다음 분기 매출 컨센서스 — 야후) |
 | `segments.yml` | 30분 | `data/segments_sec.json` · `data/segments_edgar.json` · `data/segments_fpi.json` · `data/financials_fpi.json` · `data/rpo_us.json` |
 | `monthly.yml` | 10분 | `data/monthly_nums_jp.json` (월매출 수치 — 첨부 PDF) · `data/monthly_web_jp.json` (월매출 — 流通ニュース) · `data/monthly_ir_jp.json` (월매출 — 회사 IR) |
 | `segments_edinet.yml` | 하루 1번 | `data/segments_jp_hist.json` (EDINETDB_KEY 있을 때만 · 12/11 전엔 돌리는 워크플로가 없어 10월에 멈춰 있었다) |
@@ -158,3 +158,14 @@ UTC 에 아홉 시간을 더한다.
 - 12/17: 로그인은 됐는데 코덱스 호출이 "Your workspace is out of credits" — 로그인한 챗GPT 작업공간에 코덱스 사용량이 없음.
 - Railway 는 따로(Railway 변수의 CODEX_AUTH_JSON). 같은 로그인을 나눠 쓰면 서로 갱신 토큰을 죽이니 섞지 않는다.
 - 다시 죽으면: probe.yml 의 기기 코드 로그인을 가지에서 돌려 회원님께 주소·코드를 드리고, codex_refresh.yml 의 「처음 한 번」 단계처럼 캐시에 넣는다(캐시가 비면 probe-out 의 codex_auth.enc 를 받는다 — 넣은 뒤엔 probe-out 에서 지운다).
+
+## 전체 점검에서 고친 것 (12/24)
+
+- **`cons.yml` — 추정 없는 종목만 되풀이해 물었다.** 「아직 안 받은 종목이 먼저」 규칙인데, 추정이 없는 약 5,800곳은 끝내 받을 수가 없으니
+  실행마다 맨 앞에 다시 섰다. 한 번에 2,900곳을 물어 4~5건을 받았고(0건이면 '실패'), 애플·엔비디아·도요타까지 12/21 값에 멈췄다.
+  21일 지나면 지우는 규칙(KEEP_DAYS)이 있어 1월 11일쯤이면 통째로 사라질 뻔했다. 지금은 받아 둔 종목 셋에 없던 종목 하나씩 섞어
+  각각 오래 안 물은 것부터 묻고, 없던 종목도 물은 시각(`none`)을 적는다. **차례를 정할 때 「못 받은 것」을 기록 없이 맨 앞에 세우지 말 것.**
+- **`build-page.yml` — 밀릴 때마다 화면을 처음부터 다시 만들었다.** 만드는 데 2~3분, 봇 커밋은 몇십 초마다 → 늘 또 밀려 최근 40번 중 21번이
+  15분 시간 초과. 지금은 한 번 만들고 `save_owned.sh` 로 얹는다.
+- **`ai_mon.yml` — 읽을 것이 0건이어도 1분 40초마다 다시 떴다**(4만 번 넘게). 읽은 것이 있으면 바로, 없거나 한도에 걸렸으면 10분 뒤에 잇는다.
+
