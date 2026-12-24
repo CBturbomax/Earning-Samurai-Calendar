@@ -12,3 +12,4 @@ for(const [pn,o] of [['폰',{viewport:{width:390,height:844},deviceScaleFactor:2
    const q=document.getElementById('fq');if(q){closeModal();q.value='삼성';q.oninput();await W(500);}o.version=(await (await fetch('version.txt')).text()).trim();o.logo=(await fetch(document.querySelector('img[src*="logo.png"]')?.src||'logo.png')).status;return JSON.stringify(o)}));}catch(e){console.log('LIVE '+pn+' 어닝 눌러 보기 실패 오류 '+String(e).slice(0,300))}}
  await c.close();}
 await b.close();
+for(const u of ['/health','/api/log'])try{const r=await fetch('https://earning-samurai-calendar-production.up.railway.app'+u);const t=await r.text();console.log('LIVE 서버 '+u+' '+r.status+' '+t.length+'자');if(u==='/api/log')for(const l of t.replace(/\\n/g,'\n').split(/\n|","/).filter(l=>/이력 새로|이력:|payload|그림/.test(l)).slice(-12))console.log('LIVE 서버 기록 '+l.slice(0,160));}catch(e){console.log('LIVE 서버 '+u+' 실패 '+e)}
