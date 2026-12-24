@@ -27,7 +27,7 @@ Estimates 표(5개 연도, 백만 단위)에서 받는다(`bi`). 미국은 티�
 결과: data/forecast.json  {"stocks": {"jp:2914": {...}}}
 """
 import json
-from markets import excluded, us_listed_only
+from markets import NASDAQ_UA, excluded, us_listed_only
 import os
 import re
 import sys
@@ -58,7 +58,7 @@ MONTHS = {m: i + 1 for i, m in enumerate(
 
 def nasdaq_years(code):
     """나스닥 연간 EPS 컨센서스 [[결산 YYYY-MM, EPS, 추정 수], ...]. 없으면 []."""
-    txt = get(NASDAQ_FC.format(code.replace("-", ".").upper()))
+    txt = get(NASDAQ_FC.format(code.replace("-", ".").upper()), ua=NASDAQ_UA)
     try:
         d = json.loads(txt or "")
     except ValueError:

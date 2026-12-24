@@ -30,6 +30,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 from descriptions import DESC_KO      # 한국어를 이미 써 둔 종목은 안 받는다
+from markets import NASDAQ_UA
 
 HERE = Path(__file__).parent
 OUT = HERE / "data" / "desc.json"
@@ -62,9 +63,9 @@ class Throttled(Exception):
     """막혔다. '설명이 없다'와 다른 일이다."""
 
 
-def get(url, timeout=25):
+def get(url, timeout=25, ua=UA):
     req = urllib.request.Request(url, headers={
-        "User-Agent": UA, "Accept": "*/*", "Accept-Language": "ja,ko,en;q=0.8"})
+        "User-Agent": ua, "Accept": "*/*", "Accept-Language": "ja,ko,en;q=0.8"})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return r.read().decode("utf-8", "replace")
@@ -109,7 +110,7 @@ def tidy(s, limit=220):
 
 def us_desc(sym):
     """나스닥이 싣는 회사 소개. 회사가 직접 쓴 글이라 광고문구도 섞인다."""
-    txt = get(NAS_PROFILE.format(sym=sym.upper()))
+    txt = get(NAS_PROFILE.format(sym=sym.upper()), ua=NASDAQ_UA)
     if txt is None:
         return ""
     try:

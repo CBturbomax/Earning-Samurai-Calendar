@@ -31,7 +31,8 @@ SEA·알리바바처럼 SEC 에 20-F(연 1회)만 내는 외국 기업도 여기
 **남의 서버다.** 종목이 4천 개라 매시간 전부 두드리면 민폐다. 시총 큰 순으로
 조금씩, 한 종목당 요청 한 번, 받아둔 것은 오래 쓴다.
 
-결과: data/financials_intl.json
+결과: data/financials_intl.json(하루 한 번 합친 것) + data/financials_intl_new.json(그 뒤 바뀐 회사·확인 시각)
+**읽는 곳은 파일을 바로 열지 말고 stocks_of() 를 쓴다** — 바로 열면 그날 바뀐 회사가 빠진다.
 """
 import json
 import os
@@ -45,6 +46,11 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 OUT = HERE / "data" / "financials_intl.json"
+# **큰 파일(21MB)은 하루 한 번만 고쳐 쓴다**(12/24 회원님 "저거 최적화 못해?"). 한 실행에 650곳을 두드려도 새 숫자는
+# 한두 곳뿐인데 확인한 시각까지 큰 파일에 적느라 20분마다 통째로 다시 저장됐다. 깃은 이 판을 앞 판이 아니라
+# financials.json 과 견줘 담는 일이 잦아 한 판에 4MB 씩, 하루 200MB 가 넘게 저장소가 불었다(그날 쌓인 것의 84%).
+# 그래서 큰 파일과 달라진 회사와 모든 회사의 확인 시각(ts)은 작은 파일에 둔다.
+NEW = HERE / "data" / "financials_intl_new.json"
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36")
@@ -78,10 +84,10 @@ class Throttled(Exception):
     """막혔다. '그 회사에 자료가 없다'와 전혀 다른 일이다."""
 
 
-def get(url, timeout=30):
+def get(url, timeout=30, ua=UA):
     """404 는 None(그 종목이 없다), 그 밖의 실패는 Throttled."""
     req = urllib.request.Request(url, headers={
-        "User-Agent": UA, "Accept": "application/json, text/plain, */*",
+        "User-Agent": ua, "Accept": "application/json, text/plain, */*",
         "Accept-Language": "en-US,en;q=0.9"})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -263,6 +269,73 @@ def series(url):
 
 
 GP_OUT = HERE / "data" / "gp_q.json"
+
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def write(path, obj):
+    """옆에 쓰고 이름을 바꾼다 — 시간이 차서 끊겨도 반쯤 쓴 파일이 남지 않는다."""
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(obj, ensure_ascii=False), encoding="utf-8")
+    tmp.replace(path)
+
+
+def merged(big, new):
+    """큰 파일 위에 그 뒤 바뀐 회사를 얹는다. 큰 파일의 날짜가 더 새것이면 이미 합친 뒤라 얹지 않는다."""
+    out = dict(big.get("stocks") or {})
+    if (new.get("day") or "") >= (big.get("day") or ""):
+        out.update(new.get("stocks") or {})
+    return out
+
+
+def read_new(path):
+    """작은 파일. 깨졌으면 비운 것으로 친다 — 하루 늦은 숫자가 통째로 없는 것보다 낫다."""
+    try:
+        return read(path)
+    except (ValueError, OSError) as e:
+        print(f"  ! {path.name} 읽기 실패: {e}", file=sys.stderr)
+        return {}
+
+
+def stocks_of(path):
+    """data/ 의 실적 파일 하나 -> {열쇠: 기록}. 해외 실적이면 그날 바뀐 회사까지 얹는다."""
+    path = Path(path)
+    big = read(path)
+    return merged(big, read_new(path.with_name(NEW.name))) if path.name == OUT.name else big.get("stocks", {})
+
+
+def bare(rec):
+    """확인 시각을 뗀 기록."""
+    return {k: v for k, v in rec.items() if k != "ts"}
+
+
+def fold(stocks, big):
+    """그동안 바뀐 회사를 큰 파일에 합친다 — 하루(UTC) 한 번, 실행 첫머리에. 바뀐 것이 없으면 그대로 둔다."""
+    day, st = date.today().isoformat(), {k: bare(r) for k, r in stocks.items()}
+    if big.get("day") == day or st == big.get("stocks"):
+        return big
+    big = {
+        "source": "stockanalysis.com (분기 실적)",
+        "note": ("분기만 담는다. 연간 막대는 추세를 못 보여준다. "
+                 "미국은 SEC 가 먼저이고, 분기를 못 구한 종목만 여기서 메운다. "
+                 "day 뒤로 바뀐 회사는 financials_intl_new.json 에 있다."),
+        "day": day,
+        "count": sum(1 for r in st.values() if r.get("points")),
+        "stocks": st,
+    }
+    write(OUT, big)
+    return big
+
+
+def save(stocks, big):
+    """큰 파일과 달라진 회사와 모든 회사의 확인 시각 — 작은 파일에."""
+    st = big.get("stocks") or {}
+    diff = {k: r for k, r in ((k, bare(r)) for k, r in stocks.items()) if r != st.get(k)}
+    write(NEW, {"day": big.get("day", ""), "stocks": diff,
+                "ts": {k: r["ts"] for k, r in stocks.items() if r.get("ts")}})
+    return len(diff)
 
 
 def write_gp(have):
@@ -711,12 +784,15 @@ def main():
                       f"영업이익 {x['opi'] if x['opi'] is None else format(x['opi'], ',.0f'):>14}")
         return
 
-    old = {}
-    if OUT.exists():
-        try:
-            old = json.loads(OUT.read_text(encoding="utf-8")).get("stocks", {})
-        except (ValueError, OSError):
-            pass
+    big = {}
+    try:
+        big = read(OUT)
+    except (ValueError, OSError):
+        pass
+    new = read_new(NEW)
+    ts = new.get("ts") or {}
+    old = {k: dict(r, ts=max(ts.get(k) or "", r.get("ts") or "")) for k, r in merged(big, new).items()}
+    big = fold(old, big)
 
     n_blind = forget_blind(old)
     if n_blind:
@@ -759,8 +835,7 @@ def main():
         stocks[k] = rec
         if i % 25 == 24:
             print(f"    {i+1}/{len(todo)} (확보 {got})", flush=True)
-            OUT.write_text(json.dumps({"stocks": stocks}, ensure_ascii=False),
-                           encoding="utf-8")
+            save(stocks, big)
         time.sleep(PAUSE)
         if tried == BLIND_AFTER and got == 0:
             blind = not source_alive()
@@ -772,16 +847,7 @@ def main():
     if blind:
         stocks = dict(old)
     have = {k: v for k, v in stocks.items() if v.get("points")}
-    payload = {
-        "source": "stockanalysis.com (분기 실적)",
-        "note": ("분기만 담는다. 연간 막대는 추세를 못 보여준다. "
-                 "미국은 SEC 가 먼저이고, 분기를 못 구한 종목만 여기서 메운다."),
-        "count": len(have),
-        "stocks": stocks,
-    }
-    tmp = OUT.with_suffix(".tmp")
-    tmp.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
-    tmp.replace(OUT)
+    n_diff = save(stocks, big)
 
     write_gp(have)
     if blind:
@@ -790,7 +856,8 @@ def main():
     def cnt(m):
         return sum(1 for k in have if k.startswith(m))
     deep = [len(v["points"]) for v in have.values()]
-    print(f"\n{len(have):,}종목 -> {OUT} (자료 없는 종목 {len(stocks)-len(have):,} 표시만)")
+    print(f"\n{len(have):,}종목 (자료 없는 종목 {len(stocks)-len(have):,} 표시만) · "
+          f"{big.get('day', '')} 뒤로 바뀐 {n_diff:,}곳 -> {NEW.name}")
     print(f"  일본 {cnt('jp:'):,} · 홍콩 {cnt('hk:'):,} · 미국 보충 {cnt('us:'):,}")
     if deep:
         deep.sort()

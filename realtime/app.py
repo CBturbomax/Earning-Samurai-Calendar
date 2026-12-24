@@ -190,7 +190,7 @@ def http_get(url, ua=None, timeout=20, binary=False):
 class History:
     """사이트가 가진 것 — 종목 이름·시총·지난 분기·사업부. 20분마다 새로."""
 
-    FILES = ("financials.json", "financials_intl.json", "financials_jp.json",
+    FILES = ("financials.json", "financials_intl.json", "financials_intl_new.json", "financials_jp.json",
              "caps.json", "earnings_us.json", "earnings_us_fpi.json", "guidance_hist_jp.json", "segments_jp.json",
              "blocked.json")                                     # 회원님 영구 제외 목록 — 바꿔도 서버 재배포 없이 10분 안에 먹는다(12/7)
 

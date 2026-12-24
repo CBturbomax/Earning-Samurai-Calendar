@@ -28,11 +28,11 @@ import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+from markets import NASDAQ_UA
+
 HERE = Path(__file__).parent
 OUT = HERE / "data" / "earnings_us_fpi.json"
 SEC_UA = os.environ.get("SEC_UA", "Earning Samurai Calendar (cbpark@wisdomasset.co.kr)")
-NAS_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-          "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
 MIN_CAP = float(os.environ.get("FPI_MIN_CAP", "0.3"))      # 십억 달러
 DAYS = int(os.environ.get("FPI_DAYS", "200"))
 RECHECK_MIN = int(os.environ.get("FPI_RECHECK_MIN", "15"))
@@ -103,7 +103,7 @@ def screener(old):
         return s                                              # 방금 못 받았다 — 3분마다 다시 두드리지 않는다
     try:
         t = get("https://api.nasdaq.com/api/screener/stocks?tableonly=true&limit=10000&download=true",
-                NAS_UA, accept="application/json, text/plain, */*")
+                NASDAQ_UA, accept="application/json")
         rows = (json.loads(t).get("data") or {}).get("rows") or []
         if len(rows) < 3000:
             raise RuntimeError(f"스크리너가 {len(rows)}줄뿐 — 껍데기로 본다")

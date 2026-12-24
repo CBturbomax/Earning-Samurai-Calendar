@@ -248,10 +248,8 @@ def known_rev(sym, fin, intl):
 
 
 def load_fin():
-    out = []
-    for n in ("financials.json", "financials_intl.json"):
-        out.append(json.loads((HERE / "data" / n).read_text(encoding="utf-8")).get("stocks", {}))
-    return out
+    from scrape_fin_intl import stocks_of
+    return [stocks_of(HERE / "data" / n) for n in ("financials.json", "financials_intl.json")]
 
 
 # 상장폐지·합병으로 SEC 티커 목록에서 빠진 회사(12/22) — 매출이 우리 것과 맞아야만 쓰므로 번호가 틀리면 그냥 빈칸이 된다

@@ -378,13 +378,14 @@ def seg_last():
 
 def fin_last():
     """종목별 총매출의 마지막 분기. 이것보다 뒤진 만큼이 구멍이다."""
+    from scrape_fin_intl import stocks_of
     out = {}
     for name in ("financials.json", "financials_intl.json"):
         p = HERE / "data" / name
         if not p.exists():
             continue
         try:
-            got = json.loads(p.read_text(encoding="utf-8")).get("stocks", {})
+            got = stocks_of(p)
         except (ValueError, OSError):
             continue
         for t, r in got.items():

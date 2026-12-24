@@ -107,9 +107,13 @@ def quarter_revs(code):
     """우리가 이미 가진 그 회사의 **분기(3개월) 매출** {(시작, 종료): 매출} — 3개월치 표만 싣는 공시(미쓰비시전기 2019~2022 PDF)를
     맞춰 볼 잣대. 결산단신 요약에는 누계만 있어서 이게 없으면 그 표를 못 읽는다."""
     if not _QREV:
+        from scrape_fin_intl import stocks_of
         for name in ("financials_jp.json", "financials_intl.json", "financials_jp_old.json"):
             try:
-                d = json.loads((HERE / "data" / name).read_text(encoding="utf-8"))
+                if name == "financials_intl.json":
+                    d = stocks_of(HERE / "data" / name)
+                else:
+                    d = json.loads((HERE / "data" / name).read_text(encoding="utf-8"))
             except (OSError, ValueError):
                 continue
             st = d.get("stocks", d) if isinstance(d, dict) else {}
