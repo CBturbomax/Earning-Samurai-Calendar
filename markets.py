@@ -642,7 +642,8 @@ IND_FIX = {"us:VIK": "Cruise Lines", "us:CCL": "Cruise Lines", "us:RCL": "Cruise
            "us:MBUU": "Recreational Boats", "us:MCFT": "Recreational Boats",
            "us:BIP": "Infrastructure Operations", "us:BIPC": "Infrastructure Operations"}
 _US_NAME_BANK = _re.compile(r"\bbancorp|\bbancshares|\bbankshares|\bbanc\b|\bbank\b", _re.I)
-_US_NAME_REIT = _re.compile(r"\breit\b|real estate investment trust|realty trust", _re.I)
+# 나스닥 목록에서 세부 업종이 빠진 날에도 걸리게 — 아파트 리츠(AvalonBay Communities · Equity Residential · Elme Communities)·Modiv 는 이름에 REIT 가 없다(12/24)
+_US_NAME_REIT = _re.compile(r"\breit\b|real estate investment trust|realty trust|\bcommunities\b|\bresidential\b|\bapartments?\b|^modiv\b", _re.I)
 _HK_NAME_OUT = _re.compile(r"\bbank\b|\bbk\b|銀行|航運|物流|\bshipping\b|\blogistics\b|\breit\b|產業信託|置業信託|房託|房地產投資信託|"
                           r"地產|置業|物業|燃氣|煤氣|電力|電能|\bproperties\b|\bestates?\b|"
                           # 건설·교육도 뺀다(회원님 12/3: "홍콩에 무슨 부동산, 건설, 교육 이런 회사들 다 없애 버려")

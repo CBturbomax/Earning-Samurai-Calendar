@@ -24,6 +24,8 @@ from itertools import combinations
 from math import log
 from statistics import median
 
+import fixcells
+
 BASIS = ("영업이익", "부문이익", "조정 영업이익", "EBIT", "조정 EBIT", "EBITDA", "조정 EBITDA", "세전이익", "조정 세전이익",
          "순이익", "조정 순이익", "매출총이익", "공헌이익", "경상이익")
 CJK, HANGUL = re.compile(r"[぀-ヿ㐀-鿿！-｠]"), re.compile(r"[가-힣]")
@@ -968,7 +970,9 @@ def picture(key, raw, fp, e2l, sg, ko, drop=(), why=None, geo=None, op=None, ni=
     mg = lambda r, o: round(o / r * 100, 1) if o is not None and r and r > 0 else None      # noqa: E731
     m = [[r[0]] + [mg(a, b) for a, b in zip(r[1], r[2])] for r in live]
     out = {"names": names, "pts": [[r[0]] + [num(x) for x in r[2]] for r in live], "m": [r for r in m if any(x is not None for x in r[1:])],
-           "b": raw.get("b") if raw.get("b") in BASIS else "부문이익", "ci": paint(at, sg)}
+           "b": raw.get("b") if raw.get("b") in BASIS else "부문이익", "ci": paint(at, sg),
+           "_r": [[r[0]] + [None if o is None else num(a) for a, o in zip(r[1], r[2])] for r in live
+                  if all(a is not None for a, o in zip(r[1], r[2]) if o is not None)]}        # 이익률을 셈한 사업부 매출 — lend 가 쓰고 뗀다
     marks = dashes(raw.get("marks") or [], live, trust)
     if marks:
         out["marks"] = marks
@@ -1000,6 +1004,168 @@ def dashes(marks, live, trust):
         if not out or labs.index(g[0]) - labs.index(out[-1][0]) > (1 if g[0][1] == "H" else 3):      # 한 해 안에 잇달아 선 것은 첫 자리만
             out.append(g)
     return out
+
+
+def fix(recs, out, seg, geo, say=print):
+    """**이익 그림의 틀린 칸을 공시 값으로**(data/fix_cells.json 의 "sop", 12/24). 회사가 부문을 다시 나눠 옛 분기를 새 기준으로 다시 냈는데 자동으로는 못
+    읽는 곳(닛폰페인트 2021 · IFF 2024~25)과 이익 줄이 빠진 분기(JT 의약)다. 꼴은 매출 쪽과 같다 —
+      {"sop": {"rename": {옛: 새}, "cells": {기간: {사업부: 이익 | [이익, 매출] | null}}, "marks": [[기간, 글]], "unmark": [뗄 점선의 기간],
+               "replace": {"names": […], "pts": [[기간, 이익…]]}, "basis": "순이익"}}      replace 가 있으면 그림을 통째로 새로 만든다
+    `rename` 은 매출 그림과 이름을 맞춰 같은 색이 되게 할 때 쓴다(먼저 바꾸고 칸을 고친다). 이익률은 같이 적은 매출로, 안 적었으면 바로 위 매출(지역) 그림의 같은 이름·같은 기간 칸으로 셈한다. 둘 다 없으면 이익만 둔다."""
+    n = 0
+    for key, rec in recs.items():
+        fx, g = rec.get("sop"), out.get(key)
+        if fx and fx.get("replace"):                 # 통째로 새로(역합병으로 회사가 바뀐 곳)
+            w = fx["replace"]
+            g = out[key] = {"names": list(w["names"]), "pts": [list(r) for r in w["pts"]], "m": [], "_r": [], "b": fx.get("basis") or (g or {}).get("b") or "부문이익"}
+        if not fx or not g:
+            continue
+        ren = fx.get("rename") or {}
+        names, rows = [ren.get(x, x) for x in g["names"]], {r[0]: list(r[1:]) for r in g["pts"]}
+        rate, sale = {r[0]: list(r[1:]) for r in g.get("m") or []}, {r[0]: list(r[1:]) for r in g.get("_r") or []}
+        pics = [(q["names"], {r[0]: r[1:] for r in q["pts"]}) for q in (seg.get(key), geo.get(key)) if q]
+        for lab, cells in (fx.get("cells") or {}).items():
+            for nm, v in cells.items():
+                nm = nm if nm in names else next((x for x in names if fixcells.flat(x) == fixcells.flat(nm)), nm)
+                if nm not in names:
+                    if v is None:
+                        continue
+                    names.append(nm)
+                    for box in (rows, rate, sale):
+                        for r in box.values():
+                            r.append(None)
+                i = names.index(nm)
+                p, a = v if isinstance(v, list) else (v, None)
+                if p is not None and a is None:
+                    a = next((at[lab][ns.index(nm)] for ns, at in pics if nm in ns and lab in at and at[lab][ns.index(nm)] is not None), None)
+                for box, x in ((rows, p), (sale, a if p is not None else None), (rate, round(p / a * 100, 1) if p is not None and a and a > 0 and -4 <= p / a <= 1 else None)):
+                    box.setdefault(lab, [None] * len(names))[i] = x
+        live = [i for i in range(len(names)) if any(r[i] is not None for r in rows.values())]
+        labs = sorted((lab for lab, r in rows.items() if any(x is not None for x in r)), key=order)
+        g["names"] = [names[i] for i in live]
+        g["pts"], g["m"], g["_r"] = ([[lab] + [box[lab][i] for i in live] for lab in labs if lab in box and (box is rows or any(x is not None for x in box[lab]))]
+                                     for box in (rows, rate, sale))
+        marks = {m[0]: m[1] for m in g.get("marks") or [] if m[0] not in (fx.get("unmark") or [])} | {m[0]: m[1] for m in fx.get("marks") or []}
+        g.pop("marks", None)
+        if marks:
+            g["marks"] = sorted(([lab, t] for lab, t in marks.items() if lab in labs), key=lambda m: order(m[0]))
+        sg = seg.get(key) or {"names": []}
+        g["ci"] = paint([sg["names"].index(x) if x in sg["names"] else None for x in g["names"]], sg)
+        n += 1
+    say(f"  사업부별 이익의 틀린 칸을 공시 값으로: {n:,}그림")
+    return n
+
+
+def align(out, seg, say=print):
+    """이익 그림의 줄 이름이 매출 그림과 띄어쓰기·'사업' 만 다르면 매출 그림의 이름으로(12/24) — 같은 사업부가 두 그림에서 딴 색이 되던 것."""
+    n, flat = 0, fixcells.flat
+    for key, g in out.items():
+        sg = seg.get(key)
+        if not sg:
+            continue
+        free = {}
+        for x in sg["names"]:
+            free.setdefault(flat(x), []).append(x)
+        names = list(g["names"])
+        for i, x in enumerate(names):
+            to = free.get(flat(x)) or []
+            if x not in sg["names"] and len(to) == 1 and to[0] not in names and sum(flat(y) == flat(x) for y in names) == 1:
+                names[i] = to[0]
+        if names != g["names"]:
+            g["names"] = names
+            g["ci"] = paint([sg["names"].index(x) if x in sg["names"] else None for x in names], sg)
+            n += 1
+    if n:
+        say(f"  이익 그림의 줄 이름을 매출 그림에 맞춤: {n:,}곳")
+    return n
+
+
+def lend(out, seg, geo, fin_pk, say=print):
+    """**매출 그림에 없는 기간을 이익 자료의 사업부 매출로 채운다**(12/24). 이익률은 1Q18 부터 있는데 매출 막대는 2Q20 부터거나(소니) 아예 없는
+    회사(콴타)가 346곳 2,223분기였다. 새 숫자가 아니라 이익률을 셈할 때 쓴 바로 그 매출이다. 아래를 다 볼 때만 —
+      ① 이익이 있는 사업부는 매출도 빠짐없이 있다(picture 의 "_r")
+      ② 두 그림이 같이 있는 기간에서 같은 이름의 값이 2% 안 — 세 칸 넘게, 열에 아홉 넘게. 사업부가 곧 지역인 회사는 지역 그림에서 본다
+      ③ 합 ÷ 회사 매출이 그 그림의 평소 비율(처음 세우는 그림은 1.0)과 3% 안
+    매출 그림에 줄이 반쪽만 있던 분기(합이 평소보다 5% 넘게 모자람)도 이 줄로 바꾼다."""
+    done, new, ex, swap = Counter(), [], [], []
+    for k, s in out.items():
+        rows = {r[0]: r[1:] for r in s.pop("_r", None) or [] if sum(x is not None for x in r[1:]) >= 2}
+        f = {p[0]: p[1] for p in (fin_pk.get(k) or {}).get("points") or [] if p[1] and p[1] > 0}
+        rows = {lab: v for lab, v in rows.items() if lab in f}
+        if len(rows) < 3:
+            continue
+        g = kind = None
+        for box, word in ((seg, "사업부"), (geo, "지역")):
+            q = box.get(k)
+            if not q:
+                continue
+            have = {r[0]: r for r in q["pts"]}
+            pairs = [(v[j], have[lab][q["names"].index(n) + 1]) for lab, v in rows.items() if lab in have for j, n in enumerate(s["names"]) if n in q["names"]]
+            pairs = [(a, b) for a, b in pairs if a is not None and b is not None]
+            ok = sum(abs(a - b) <= .02 * max(abs(a), abs(b), 1) for a, b in pairs)
+            if ok >= 6 and ok >= .9 * len(pairs):
+                g, kind = q, word
+                break
+        fits = lambda v, lab: lab in f and .97 <= sum(x for x in v if x is not None) / f[lab] <= 1.03 and sum(x is not None for x in v) >= 2      # noqa: E731
+        if g is None:
+            good = [r for r in (seg.get(k) or {}).get("pts") or [] if fits(r[1:], r[0])]
+            # 지금 그림이 부실하면(매출과 맞는 분기가 이익 자료의 절반도 안 됨 — 넷앱: 제품 줄 몇 토막뿐, 이익 자료에는 두 사업부 26분기) 바꾼다
+            if 2 * len(good) >= sum(fits(v, lab) for lab, v in rows.items()) and k in seg or not all(fits(x, lab) for lab, x in list(rows.items())[-4:]):
+                continue
+            area = all(AREA.search(n) or n in ("기타", "해외", "국내") for n in s["names"])
+            if area and (k in geo or k in seg):
+                continue
+            g, kind = {"names": [], "pts": []}, "지역" if area else "사업부"
+            if k in seg:
+                swap.append(k)
+        have = {r[0]: r for r in g["pts"] if any(x is not None for x in r[1:])}
+        rate = lambda v, lab: sum(x for x in v if x is not None) / f[lab]                 # noqa: E731
+        old = [rate(r[1:], lab) for lab, r in have.items() if lab in f]
+        mid = median(old) if len(old) >= 4 else 1.0
+        fit = [lab for lab, v in rows.items() if abs(rate(v, lab) / mid - 1) <= .03 and (lab not in have or lab in f and rate(have[lab][1:], lab) < .95 * mid)]
+        if not have:
+            fit = [lab for lab in fit if lab[1] == [*rows][-1][1]]
+            if len(fit) < 4 or len(fit) < .6 * len(rows):
+                continue
+            if kind == "지역":
+                g["ax"] = kind
+            (geo if kind == "지역" else seg)[k] = g
+            new.append(k)
+        if not fit:
+            continue
+        for n in s["names"]:
+            if n not in g["names"] and any(rows[lab][s["names"].index(n)] is not None for lab in fit):
+                g["names"].append(n)
+                for r in g["pts"]:
+                    r.append(None)
+        for lab in fit:
+            row = [lab] + [None] * len(g["names"])
+            for n, v in zip(s["names"], rows[lab]):
+                if v is not None:
+                    row[g["names"].index(n) + 1] = v
+            g["pts"] = [r for r in g["pts"] if r[0] != lab] + [row]
+        g["pts"].sort(key=lambda r: order(r[0]))
+        marks, labs = {m[0]: m[1] for m in g.get("marks") or []}, [r[0] for r in g["pts"]]
+        far = lambda lab: all(abs(labs.index(lab) - labs.index(m)) > 1 for m in marks if m in labs)      # noqa: E731
+        for lab, txt in s.get("marks") or []:
+            i = labs.index(lab) if lab in labs else 0
+            if i and (lab in fit or labs[i - 1] in fit) and far(lab):
+                marks[lab] = txt if kind == "사업부" or txt != "사업부 기준 바뀜" else "지역 기준 바뀜"
+        for a, b in zip(g["pts"], g["pts"][1:]):              # 줄이 바뀌는 자리 — 끝난 줄이나 새 줄이 매출의 5% 를 넘으면 점선
+            if a[0] in fit or b[0] in fit:
+                gone = sum(abs(x) for x, y in zip(a[1:], b[1:]) if x and y is None) / (size(a[1:]) or 1)
+                came = sum(abs(y) for x, y in zip(a[1:], b[1:]) if y and x is None) / (size(b[1:]) or 1)
+                if max(gone, came) > .05 and far(b[0]):
+                    marks[b[0]] = f"{kind} 기준 바뀜"
+        if marks:
+            g["marks"] = sorted(([lab, t] for lab, t in marks.items()), key=lambda m: order(m[0]))
+        if kind == "사업부":
+            s["ci"] = paint([g["names"].index(n) if n in g["names"] else None for n in s["names"]], g)
+        done[kind, "곳"] += 1
+        done[kind, "분기"] += len(fit)
+        ex.append(f"{k} {len(fit)}")
+    say(f"  이익 자료의 사업부 매출로 매출 그림의 빈 분기를 채움: 사업부 {done['사업부', '곳']:,}곳 {done['사업부', '분기']:,}분기 · 지역 {done['지역', '곳']:,}곳 {done['지역', '분기']:,}분기"
+        f" · 새로 세운 그림 {len(new):,} {new[:12]} · 부실한 그림을 바꿈 {len(swap):,} {swap[:12]} — " + " · ".join(ex[:12]))
 
 
 def gross(got, fin, gp):

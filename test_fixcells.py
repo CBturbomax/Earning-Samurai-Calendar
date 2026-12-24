@@ -106,6 +106,24 @@ class AxisTest(unittest.TestCase):
         self.assertEqual(g["marks"], [["2Q26", "기준 바뀜"]])
 
 
+class SameNameTest(unittest.TestCase):
+    """번역하다 이름이 같아진 두 줄 — 둘째는 '이름#2' 로 가리킨다(드리콤 게임·콘텐츠)."""
+    G = {"names": ["콘텐츠", "기타", "콘텐츠"], "pts": [["1Q26", 40, 1, 2], ["2Q26", 41, 1, 3]]}
+
+    def test_each_line_gets_its_own_name(self):
+        g = F.axis(self.G, {"rename": {"콘텐츠": "게임", "콘텐츠#2": "콘텐츠"}})
+        self.assertEqual(g["names"], ["게임", "기타", "콘텐츠"])
+        self.assertEqual(g["pts"][1], ["2Q26", 41, 1, 3])
+
+    def test_untouched_names_come_back(self):
+        self.assertEqual(F.axis(self.G, {"cells": {"1Q26": {"콘텐츠#2": 5}}})["names"], ["콘텐츠", "기타", "콘텐츠"])
+        self.assertEqual(F.axis(self.G, {"cells": {"1Q26": {"콘텐츠#2": 5}}})["pts"][0], ["1Q26", 40, 1, 5])
+
+    def test_second_line_joins_the_first(self):
+        g = F.axis({"names": ["기타", "기타"], "pts": [["1Q17", None, 5], ["2Q17", 19, 20]]}, {"rename": {"기타#2": "기타"}})
+        self.assertEqual((g["names"], g["pts"]), (["기타"], [["1Q17", 5], ["2Q17", 19]]))
+
+
 class DupTest(unittest.TestCase):
     """같은 부문이 두 이름으로 나란히 실려 막대가 매출의 두 배가 되는 것."""
 
@@ -129,6 +147,66 @@ class DupTest(unittest.TestCase):
         self.assertIsNone(F.dup_cols(g, {}))                       # 매출을 모르면 손대지 않는다
 
 
+class FullCoverTest(unittest.TestCase):
+    """적은 칸만으로 매출이 다 차면 자동으로 온 딴 이름 줄은 뺀다(12/24 이스즈 지역 · 인스파이어드 4Q19)."""
+
+    def pic(self):
+        return {"names": ["일본", "북미"], "pts": [["1Q20", 60, 40], ["2Q20", 50, 50]]}
+
+    def test_other_name_for_the_same_money(self):
+        g = F.axis(self.pic(), {"cells": {"1Q20": {"국내": 60, "북미": 40}}}, {"1Q20": 100, "2Q20": 100})
+        by = {r[0]: {n: v for n, v in zip(g["names"], r[1:]) if v is not None} for r in g["pts"]}
+        self.assertEqual(by, {"1Q20": {"국내": 60, "북미": 40}, "2Q20": {"일본": 50, "북미": 50}})
+
+    def test_a_missing_line_is_only_added(self):
+        g = F.axis({"names": ["북미"], "pts": [["1Q20", 40]]}, {"cells": {"1Q20": {"국내": 60}}}, {"1Q20": 100})
+        self.assertEqual(g["pts"], [["1Q20", 40, 60]])
+
+    def test_without_revenue_nothing_is_removed(self):
+        g = F.axis(self.pic(), {"cells": {"1Q20": {"국내": 60, "북미": 40}}})
+        self.assertEqual(g["pts"][0], ["1Q20", 60, 40, 60])
+
+
+class NearNameTest(unittest.TestCase):
+    """띄어쓰기·가운뎃점·'사업' 만 다른 이름은 같은 줄이다(12/24)."""
+
+    def test_split_line_becomes_one_with_the_newest_name(self):
+        g = {"names": ["영국", "펌프", "영국 사업"], "ci": [0, 1, 2], "marks": [["2Q18", "사업부 기준 바뀜"], ["3Q18", "펌프 인수"]],
+             "pts": [["1Q18", 40, 60, None], ["2Q18", None, 61, 39], ["3Q18", None, 70, 41]]}
+        got, done = F.same_names(g)
+        self.assertEqual((["영국 사업", "펌프"], [["1Q18", 40, 60], ["2Q18", 39, 61], ["3Q18", 41, 70]]), (got["names"], got["pts"]))
+        self.assertEqual([["3Q18", "펌프 인수"]], got["marks"])         # 이름만 갈린 자리의 점선은 뗀다
+        self.assertNotIn("ci", got)
+        self.assertEqual(["영국→영국 사업"], done)
+
+    def test_doubled_quarters_count_once(self):
+        g = {"names": ["솔루션서비스", "설계", "솔루션 서비스 사업"], "pts": [["1Q22", 70, 30, 70], ["2Q22", 71, 29, 71], ["3Q22", 72, 28, None]]}
+        self.assertEqual([["1Q22", 70, 30], ["2Q22", 71, 29], ["3Q22", 72, 28]], F.same_names(g)[0]["pts"])
+
+    def test_a_name_on_the_wrong_line_is_left_alone(self):
+        """아킬레스 「신발 사업부」(20억)와 「신발 사업」(120억) — 크기가 안 이어지면 이름이 틀린 것이다."""
+        self.assertIsNone(F.same_names({"names": ["신발 사업부", "신발 사업"], "pts": [["4Q25", 23, None], ["1Q26", None, 131]]}))
+        self.assertIsNone(F.same_names({"names": ["기타", "기타 사업"], "pts": [["4Q25", 23, 24], ["1Q26", 22, 23]]}))      # 둘 다 있는 딴 줄
+
+    def test_fix_cells_find_the_line_by_loose_name(self):
+        g = {"names": ["라이선스 & 로열티"], "pts": [["1Q25", 8], ["2Q25", None], ["3Q25", 90]]}
+        got = F.axis(g, {"cells": {"1Q25": {"라이선스·로열티": 8}, "2Q25": {"라이선스·로열티": 2}, "3Q25": {"라이선스·로열티": 7}}})
+        self.assertEqual((["라이선스 & 로열티", "라이선스·로열티"], [["1Q25", 8, None], ["2Q25", 2, None], ["3Q25", 90, 7]]), (got["names"], got["pts"]))
+
+    def test_a_half_read_quarter_is_not_attached(self):
+        """토카로 — 수집기가 몇 줄을 못 읽은 새 분기(합이 매출의 7할)를 손으로 적은 그림 뒤에 붙이지 않는다. 이름은 띄어쓰기만 달라도 같은 줄이다."""
+        fx = {"replace": {"names": ["표면 처리", "국내 자회사"], "pts": [["1Q26", 70, 30], ["2Q26", 71, 30]]}}
+        rev = {"1Q26": 100, "2Q26": 101, "3Q26": 102, "4Q26": 103}
+        g = {"names": ["표면처리 사업", "국내 자회사"], "pts": [["3Q26", 72, None], ["4Q26", 73, 30]]}
+        self.assertEqual([["1Q26", 70, 30], ["2Q26", 71, 30], ["4Q26", 73, 30]], F.axis(g, fx, rev)["pts"])
+        self.assertEqual(4, len(F.axis(g, fx)["pts"]))                       # 매출을 모르면 예전대로
+
+    def test_axis_title_and_coverage(self):
+        got = F.axis({"names": ["가"], "pts": [["1Q25", 1]], "ax": "제품", "cov": 1}, {"ax": "채널", "cov": None})
+        self.assertEqual("채널", got["ax"])
+        self.assertNotIn("cov", got)
+
+
 class DataTest(unittest.TestCase):
     """저장소에 든 고침 자료가 읽히는 꼴인가."""
 
@@ -139,6 +217,8 @@ class DataTest(unittest.TestCase):
             self.assertRegex(key, r"^(us|hk|jp|kr|eu):", key)
             for end, c in (r.get("fin") or {}).items():
                 date.fromisoformat(end)
+                if c.get("drop") and "lab" not in c:               # 같은 분기에 옳은 기록이 따로 있어 이름 없이 뺀 옛 결산일
+                    continue
                 self.assertNotEqual(F.lab_key(c["lab"]), (9999, 0), key)
                 self.assertTrue(c.get("rev") is not None or "rev" not in c, (key, end))
                 self.assertLessEqual(date.fromisoformat(end), date.today() + timedelta(days=1), (key, end))

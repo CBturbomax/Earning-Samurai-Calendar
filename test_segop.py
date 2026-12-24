@@ -695,5 +695,48 @@ class Whole(unittest.TestCase):
         self.assertEqual(log, [])
 
 
+class After(unittest.TestCase):
+    """다 그린 뒤 — 공시로 확인한 칸을 고치고(fix), 매출 그림의 빈 분기를 이익 자료의 매출로 채운다(lend)."""
+
+    def test_fixed_cells(self):
+        out = {"us:X": {"names": ["가", "나"], "pts": [["1Q25", 10, 20], ["2Q25", 11, 21]], "m": [["1Q25", 10.0, 20.0], ["2Q25", 11.0, 21.0]],
+                        "_r": [["1Q25", 100, 100], ["2Q25", 100, 100]], "ci": [0, 1], "b": "부문이익", "marks": [["2Q25", "사업부 기준 바뀜"]]}}
+        pic = {"us:X": {"names": ["가", "나", "다"], "pts": [["4Q24", None, None, 50], ["1Q25", 100, 100, None], ["2Q25", 100, None, 80]]}}
+        fx = {"cells": {"2Q25": {"나": None, "다": 8}, "4Q24": {"다": [5, 25]}}, "unmark": ["2Q25"], "marks": [["1Q25", "새 구분"]]}
+        self.assertEqual(1, segop.fix({"us:X": {"sop": fx}, "us:Y": {"sop": fx}}, out, pic, {}, say=lambda *_: None))
+        g = out["us:X"]
+        self.assertEqual((["가", "나", "다"], [["4Q24", None, None, 5], ["1Q25", 10, 20, None], ["2Q25", 11, None, 8]]), (g["names"], g["pts"]))
+        self.assertEqual([["4Q24", None, None, 20.0], ["1Q25", 10.0, 20.0, None], ["2Q25", 11.0, None, 10.0]], g["m"])      # 적은 매출이 먼저, 없으면 매출 그림
+        self.assertEqual(([["1Q25", "새 구분"]], [0, 1, 2]), (g["marks"], g["ci"]))
+
+    def test_names_follow_the_revenue_picture(self):
+        """'에너지·기능성 소재' 와 '에너지 & 기능성 소재' — 같은 줄이 두 그림에서 딴 색이 되면 안 된다. 고칠 칸도 그 이름으로 찾는다."""
+        g = {"names": ["에너지·기능성 소재", "권원보험"], "pts": [["1Q25", 10, 20]], "m": [["1Q25", 10.0, 20.0]], "ci": [2, 3], "b": "영업이익"}
+        pic = {"us:X": {"names": ["에너지 & 기능성 소재", "타이틀보험"], "pts": [["1Q25", 100, 100]]}}
+        out = {"us:X": g}
+        segop.fix({"us:X": {"sop": {"rename": {"권원보험": "타이틀보험"}, "cells": {"1Q25": {"에너지 및 기능성 소재": 12}}}}}, out, pic, {}, say=lambda *_: None)
+        self.assertEqual((["에너지·기능성 소재", "타이틀보험"], [["1Q25", 12, 20]]), (g["names"], g["pts"]))
+        self.assertEqual(1, segop.align(out, pic, say=lambda *_: None))
+        self.assertEqual((["에너지 & 기능성 소재", "타이틀보험"], [0, 1]), (g["names"], g["ci"]))
+
+    def lend(self, pts, rows):
+        labs = [f"{q}Q{y}" for y in (24, 25) for q in (1, 2, 3, 4)]
+        s = {"names": ["가", "나"], "pts": [[lab, 1, 1] for lab in labs], "_r": [[lab, *v] for lab, v in zip(labs, rows)], "ci": [0, 1]}
+        pic = {"us:X": {"names": ["가", "나"], "pts": pts}} if pts else {}
+        segop.lend({"us:X": s}, pic, {}, {"us:X": {"points": [[lab, 100, 5] for lab in labs]}}, say=lambda *_: None)
+        return pic
+
+    def test_blank_quarters_are_filled(self):
+        rows = [[60, 40]] * 8
+        got = self.lend([[f"{q}Q25", 60, 40] for q in (1, 2, 3, 4)], rows)["us:X"]["pts"]
+        self.assertEqual((8, ["1Q24", 60, 40]), (len(got), got[0]))
+        self.assertEqual(8, len(self.lend(None, rows)["us:X"]["pts"]))                                                    # 그림이 아예 없던 회사(콴타)
+
+    def test_a_different_basis_is_not_lent(self):
+        rows = [[60, 40]] * 8
+        got = self.lend([[f"{q}Q25", 50, 50] for q in (1, 2, 3, 4)], rows)["us:X"]["pts"]                                 # 겹치는 값이 다르다
+        self.assertEqual(["1Q25", "2Q25", "3Q25", "4Q25"], [r[0] for r in got])
+        self.assertEqual({}, self.lend(None, [[60, 20]] * 8))                                                             # 합이 회사 매출과 다르다
+
 if __name__ == "__main__":
     unittest.main()
