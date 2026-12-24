@@ -1458,18 +1458,21 @@ def _tgday_key(ev):
 def _tg_already(ev):
     """같은 회사가 그날이나 전날(장후 보도자료 → 다음 날 아침 6-K) 이미 텔레그램으로 나갔나 — 볼륨 기록과 보관된 사건 둘 다 본다.
     **결산단신은 그보다 먼저 나간 적시공시(예상 수정·속보)에 막히지 않는다** — 결산이 본 알림이다. 거꾸로 적시공시는 그날 결산단신이
-    나갔으면 안 보낸다(그 알림에 새 예상이 실린다). 예상 수정은 같은 날만 본다(12/24)."""
+    나갔으면 안 보낸다(그 알림에 새 예상이 실린다). 예상 수정은 같은 날만 본다(12/24). 결산이 나간 **뒤에 다른 숫자로** 낸 수정은 새 소식이다."""
     try:
         d = date.fromisoformat(ev.get("date", ""))
     except ValueError:
         return False
     pre = bool(ev.get("preInfo"))
     days = {(d + timedelta(days=k)).isoformat() for k in ((0,) if is_rev(ev) else (-1, 0, 1))}
-    if any(f"{ev['key']}|{x}" in TGDAY for x in days) or pre and _tgday_key(ev) in TGDAY:
+    if pre and _tgday_key(ev) in TGDAY:
         return True
     with S.lock:
-        return any(e.get("key") == ev["key"] and e.get("date") in days and e.get("t_tg") and e.get("id") != ev.get("id")
-                   and (not e.get("preInfo") or pre and is_rev(e) == is_rev(ev)) for e in S.events[-3000:])
+        near = [e for e in S.events[-3000:] if e.get("key") == ev["key"] and e.get("date") in days and e.get("t_tg")]
+    if is_rev(ev) and ev.get("guide") and any(not e.get("preInfo") and (e.get("time") or "99") < ev["time"] for e in near):       # 같은 숫자면 guide 가 빈다
+        return False
+    return any(f"{ev['key']}|{x}" in TGDAY for x in days) or any(
+        e.get("id") != ev.get("id") and (not e.get("preInfo") or pre and is_rev(e) == is_rev(ev)) for e in near)
 
 
 def _tg_settled(old):
@@ -3818,10 +3821,10 @@ def jp_pre_process(row, day, replay=False, _try=0):
         return
     if not replay and (day, code) in TAN:                        # 같은 날 결산단신도 나왔다 — 그 알림에 새 예상이 같이 실린다
         t = S.get(TAN[(day, code)]) or {}
-        if t.get("t_tg"):
+        if t.get("t_tg") and row["time"] <= t["time"]:           # 그보다 늦게 낸 수정은 읽어 보고 숫자가 다르면 보낸다(_tg_already)
             log("적시공시 — 결산단신 알림에 실렸다", code, title[:40])
             return
-        if not t.get("hold") and not t.get("tgWhy") and _try < 20:       # 아직 처리 중 — 30초마다, 10분까지. 결산이 안 나가면 이 공시를 보낸다
+        if not t.get("t_tg") and not t.get("hold") and not t.get("tgWhy") and _try < 20:       # 아직 처리 중 — 30초마다, 10분까지. 결산이 안 나가면 이 공시를 보낸다
             return again(30)
     url = "https://www.release.tdnet.info/inbs/" + row["pdf"]
     ev = base_event("jp", code, row["name"], f"{day} {row['time']}", JST, "TDnet 적시공시", url, title)
@@ -3933,7 +3936,16 @@ def guide_told(ev):
         return
     with H.lock:
         last = max((r[0] for r in H.rows_by_key.get(k, []) if r[0] < ev["date"] and (r[14:] or [1])[0] == 1), default="")       # 앞 결산 발표일(지나간 예정 줄 말고)
-    for d, v in GD.revs(ev["code"]).get(g["end"][:7]) or []:
+    got = list(GD.revs(ev["code"]).get(g["end"][:7]) or [])
+    if f"{k}/pre|{ev['date']}" in TGDAY and all(d != ev["date"] for d, _ in got):        # 결산단신을 먼저 읽은 날은 수정이 '같은 값'이라 장부에 없다 — 알린 글의 숫자로
+        fy = f"{g['end'][:4]}년 {int(g['end'][5:7])}월기 연간"                             # 본결산 날 같이 낸 '막 끝난 해'의 수정과는 안 견준다
+        with S.lock:
+            p = next((e["preInfo"] for e in reversed(S.events) if e.get("key") == k and e.get("date") == ev["date"] and e.get("t_tg") and is_rev(e)
+                      and e["preInfo"].get("period") == fy), None)
+        if p:
+            now = {r["n"]: r["now"] for r in p["rows"]}
+            got.append((ev["date"], [now.get(n) for n in ("매출", "영업이익", "순이익")]))
+    for d, v in got:
         if last < d <= ev["date"] and (f"{k}/pre|{d}" in TGDAY or d < ev["date"] and f"{k}|{d}" in TGDAY):   # 뒤엣것 = 12/24 전 꼬리표 없는 기록
             g.setdefault("prev0", g["prev"])                     # 보낼지(급상향인지)는 예전처럼 앞 결산단신과 견준다 — tg_pick
             g["prev"] = [q if w is None else w for q, w in zip(g["prev"] or [None] * 3, v)]       # 수정 공시에 없는 칸은 앞 결산 값
