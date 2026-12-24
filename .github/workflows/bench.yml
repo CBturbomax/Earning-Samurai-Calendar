@@ -12,9 +12,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {id: trace, tool: trace, prof: "", runs: 1, jobs: "after/earn:/after/earn/"}
-          - {id: earn-after, tool: run, prof: "", runs: 5, jobs: "after/earn:/after/earn/"}
-          - {id: look-earn, tool: look, prof: "", runs: 1, jobs: "earn"}
+          - {id: earn-mid, tool: run, prof: "", runs: 3, jobs: "mid/earn:/mid/earn/"}
+          - {id: look-mid, tool: look, prof: "", runs: 1, vv: "before,mid", jobs: "earn"}
     steps:
       - uses: actions/checkout@v4
       - name: 준비
@@ -24,8 +23,27 @@ jobs:
           openssl req -x509 -newkey rsa:2048 -nodes -keyout /tmp/k.pem -out /tmp/c.pem -days 2 -subj /CN=localhost 2>/dev/null
           bash bench/setup.sh > /dev/null
       - name: 재기
-        env: {NODE_PATH: /tmp/pw/node_modules, NAME: "${{ matrix.id }}", TOOL: "${{ matrix.tool }}", PROF: "${{ matrix.prof }}", N: "${{ matrix.runs }}", JOBS: "${{ matrix.jobs }}"}
+        env: {NODE_PATH: /tmp/pw/node_modules, NAME: "${{ matrix.id }}", TOOL: "${{ matrix.tool }}", PROF: "${{ matrix.prof }}", N: "${{ matrix.runs }}", JOBS: "${{ matrix.jobs }}", VV: "${{ matrix.vv }}"}
         run: bash bench/go.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: "out-${{ matrix.id }}", path: /tmp/out, retention-days: 7, if-no-files-found: ignore}
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: 실제 주소 보기
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+          NODE_PATH: /tmp/pw/node_modules
+          LIVE: |
+            대만|https://cbturbomax.github.io/Taiwan-Samurai/|.cbox svg
+            뷰티|https://cbturbomax.github.io/Beauty-Samurai/|.card svg path
+            뷰티 컨콜|https://cbturbomax.github.io/Beauty-Samurai/#calls|.calls-choices
+            뷰티 의료|https://cbturbomax.github.io/Beauty-Samurai/#medical|.chart svg
+            어닝|https://cbturbomax.github.io/Earning-Samurai-Calendar/|#cal .chip
+            쇼군|https://shogun-cb.github.io/|img
+        run: |
+          npm i --silent --no-save --prefix /tmp/pw playwright@1.63.0
+          node bench/live.mjs
