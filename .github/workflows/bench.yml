@@ -12,9 +12,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {id: earn-last, tool: run, prof: "", runs: 4, jobs: "before/earn:/before/earn/ mid/earn:/mid/earn/ after/earn:/after/earn/"}
-          - {id: look-mid, tool: look, prof: "", runs: 1, vv: "before,mid", jobs: "earn"}
-          - {id: look-earn, tool: look, prof: "", runs: 1, vv: "before,after", jobs: "earn"}
           - {id: bot, tool: bot, prof: "", runs: 1, jobs: ""}
     steps:
       - uses: actions/checkout@v4

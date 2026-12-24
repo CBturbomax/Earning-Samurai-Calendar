@@ -6,5 +6,9 @@ for(const [pn,o] of [['폰',{viewport:{width:390,height:844},deviceScaleFactor:2
  const s=await c.newCDPSession(g);await s.send('Network.enable');s.on('Network.loadingFinished',e=>kb+=e.encodedDataLength/1024);const t=Date.now();
  try{await g.goto(url,{waitUntil:'commit',timeout:60000});await g.waitForSelector(css,{timeout:60000,state:'attached'});const a=Date.now()-t;await g.waitForTimeout(6000);
   console.log(`LIVE ${pn} ${nm} 뜬 때 ${a}ms 받은 양 ${Math.round(kb)}KB 오류 ${er.length?er.join(' / '):'없음'} 못 받은 것 ${bad.length?bad.join(' / '):'없음'}`);}catch(e){console.log(`LIVE ${pn} ${nm} 실패 ${String(e).slice(0,200)} ${er.join('/')}`)}
+ if(nm==='어닝'){try{console.log('LIVE '+pn+' 어닝 눌러 보기 '+await g.evaluate(async()=>{const W=n=>new Promise(r=>setTimeout(r,n));const o={새화면:typeof mnFill==='function',판:typeof LZ!=='undefined'&&LZ?'가벼운 판':'통짜'};
+   for(const k of ['us:NVDA','jp:7011','hk:700']){closeModal();openModal(k);let i=0;while(!document.querySelector('#mdFin .finwrap')&&i++<100)await W(50);o[k]=document.querySelectorAll('#mdFin .finwrap, #mdFin .segwrap').length+'칸';}
+   closeModal();mnMore&&mnMore(1e9);o.월매출줄=document.querySelectorAll('#mnList tr').length;const c=document.querySelectorAll('#mnList .mncell')[30];c.click();await W(3000);o.칸=(document.querySelector('#mdFin .note')||{}).textContent;
+   const q=document.getElementById('fq');if(q){closeModal();q.value='삼성';q.oninput();await W(500);}o.version=(await (await fetch('version.txt')).text()).trim();o.logo=(await fetch(document.querySelector('img[src*="logo.png"]')?.src||'logo.png')).status;return JSON.stringify(o)}));}catch(e){console.log('LIVE '+pn+' 어닝 눌러 보기 실패 오류 '+String(e).slice(0,300))}}
  await c.close();}
 await b.close();
