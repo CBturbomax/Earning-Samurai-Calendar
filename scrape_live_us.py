@@ -295,13 +295,12 @@ def sec_prior(sym, period):
         if _INTL is None:
             try:
                 from scrape_fin_intl import stocks_of
-                _INTL = stocks_of(HERE / "data" / "financials_intl.json")
+                # 쓸 수 있는 것(미국 · 분기 · 달러)만 회사별 글자로 든다 — 통째로 풀어 들면 실시간 서버 메모리 80MB(12/24 /api/memx)
+                _INTL = {k[3:]: json.dumps(r["points"]) for k, r in stocks_of(HERE / "data" / "financials_intl.json").items()
+                         if k[:3] == "us:" and r.get("points") and r.get("freq") == "Q" and (r.get("cur") or "USD") == "USD"}
             except (ValueError, OSError, KeyError):
                 _INTL = {}
-        alt = _INTL.get("us:" + sym) or {}
-        if alt.get("freq") != "Q" or (alt.get("cur") or "USD") != "USD":
-            return None
-        pts = alt.get("points") or []
+        pts = json.loads(_INTL.get(sym) or "[]")
         pr, cur = near(year - 1), near(year)
         if not pr or not pr.get("rev"):
             return None
