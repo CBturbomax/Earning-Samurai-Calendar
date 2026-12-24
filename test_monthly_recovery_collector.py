@@ -36,9 +36,9 @@ class CollectorRecoveryTests(unittest.TestCase):
             self.assertEqual([x[0] for x in collector.iter_targets(rec, date(2026,10,13))],
                              ['2222','1111'])
 
-    def pdf_run(self, rec, rows, today=date(2026,10,13), pdf=None):
+    def pdf_run(self, rec, rows, today=date(2026,10,13), pdf=None, when='2026-09-01'):
         with patch.object(collector.monir, 'pdf_links', return_value=[
-                ('https://example.jp/monthly.pdf','月次','2026-09-01')]), \
+                ('https://example.jp/monthly.pdf','月次',when)]), \
                 patch.object(collector, 'get_bytes', return_value=b'pdf'), \
                 patch.object(collector.montable, 'read', return_value={'rows':rows}), \
                 patch.object(collector.time, 'sleep'):
@@ -59,9 +59,16 @@ class CollectorRecoveryTests(unittest.TestCase):
         url = 'https://example.jp/monthly.pdf'
         rec = {'done':[url],'skip':{}}
         old = {'2020-01':{'yoy':100,'doc':url}}
-        pdf, _, _, looked = self.pdf_run(rec,[{'period':'2020-01','yoy':102}],pdf=old)
+        pdf, _, _, looked = self.pdf_run(rec,[{'period':'2020-01','yoy':102}],pdf=old,when='2020-02-01')
         self.assertFalse(looked)
         self.assertEqual(pdf['2020-01']['yoy'],100)
+
+    def test_recent_pdf_is_reread_even_when_it_left_no_months(self):
+        # 회계연도 파일은 같은 주소에 달마다 칸이 는다(패스트리 MonthlySales_2027)
+        rec = {'done':['https://example.jp/monthly.pdf'],'skip':{}}
+        pdf, _, _, looked = self.pdf_run(rec,[{'period':'2026-09','yoy':101}])
+        self.assertTrue(looked)
+        self.assertEqual(pdf['2026-09']['yoy'],101)
 
     def test_legacy_failed_pdf_is_retried_without_rule_bump(self):
         rec = {'skip': {'https://example.jp/monthly.pdf':'表なし'}, 'done': []}

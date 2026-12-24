@@ -96,3 +96,4 @@ scrape_desc.py    ─> desc.json            ┘
 
 `main`에 푸시하면 GitHub Pages가 자동으로 다시 배포한다.
 `index.html`을 커밋에 포함시켜야 사이트에 반영된다.
+코드를 올리면 `validate.yml`(코드 검증)이 돈다 — 올린 뒤 결과를 보고, 실패면 고친다(`docs/notes/workflows.md`).
