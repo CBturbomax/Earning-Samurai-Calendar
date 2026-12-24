@@ -8598,28 +8598,6 @@ __FLAGCSS__
    그 아래 최신월 수치와 전년비, 막대 그림, 맨 아래 한 줄짜리 사업 설명.
    한 종목이 한 줄을 다 쓰던 큰 카드도, 이름만 빽빽하던 작은 카드도 아니다. */
 .board .up { color:#ff5c5c; } .board .dn { color:#4c9aff; }
-.scrsecs { position:relative; }
-.scrsecs summary { cursor:pointer; padding:6px 12px; border:1px solid var(--line, #30363d); border-radius:8px; list-style:none; }
-.scrsecs[open] summary { border-color:#f5b301; color:#f5b301; }
-.scrsecs > div { position:absolute; z-index:20; top:110%; left:0; width:min(560px, 90vw); max-height:340px; overflow:auto;
-  background:var(--bg2, #0d1117); border:1px solid #f5b301; border-radius:10px; padding:10px; display:grid;
-  grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:4px 10px; }
-.scrsecs small { opacity:.55; }
-.scrtools { flex-wrap:wrap; }
-.scrpre { display:flex; flex-wrap:wrap; gap:6px; }
-.scrpre button { background:var(--panel, #161b22); color:inherit; border:1px solid var(--line, #30363d); border-radius:16px;
-  padding:5px 12px; cursor:pointer; font:inherit; font-size:13px; }
-.scrpre button.on { border-color:#f5b301; color:#f5b301; font-weight:700; }
-.scrwrap { max-height:620px; overflow:auto; border:1px solid var(--line, #30363d); border-radius:10px; }
-.scrt { width:100%; border-collapse:collapse; font-size:13px; }
-.scrt th { position:sticky; top:0; background:var(--bg2, #0d1117); text-align:right; padding:7px 8px; font-weight:600; cursor:pointer; white-space:nowrap; }
-.scrt th.l, .scrt td.l { text-align:left; }
-.scrt td { padding:6px 8px; text-align:right; border-top:1px solid var(--line, #21262d); white-space:nowrap; }
-.scrt tr.scrr { cursor:pointer; }
-.scrt tr.scrr:hover td { background:rgba(245,179,1,.07); }
-.scrt tr.scrg td { background:rgba(245,179,1,.10); color:#f5b301; font-weight:800; text-align:left; border-top:2px solid #f5b301; padding:8px; }
-.scrt .up { color:#ff5c5c; } .scrt .dn { color:#4c9aff; }
-.scrt .cd { opacity:.65; font-size:12px; margin-right:6px; }
 .mn { display:flex; flex-direction:column; gap:22px; }
 .mgrp > h3 { font-size:20px; font-weight:800; margin:0 0 10px;
              border-left:4px solid var(--a2); padding-left:10px; }
@@ -8801,17 +8779,6 @@ input[type=search]:focus { outline:2px solid var(--a1); border-color:var(--a1); 
 .cmphd .dim { color:var(--mute); font-size:16px; }
 .cmpx { margin-left:auto; background:none; border:1px solid var(--line); color:var(--mute); border-radius:6px; cursor:pointer; font-size:15px; padding:3px 9px; }
 .cmpx:hover { color:var(--fg); border-color:var(--a1); }
-.cmprow { display:flex; flex-wrap:wrap; gap:6px; align-items:stretch; margin:4px 0; }
-.cmprow .lb { color:var(--mute); font-size:15px; width:84px; flex:none; padding-top:7px; line-height:1.2; }
-.cmprow .lb small { display:block; font-size:12px; }
-.cmpchip { display:flex; flex-direction:column; align-items:flex-start; gap:2px; min-width:120px; text-align:left;
-           background:var(--bg); color:var(--fg); border:1px solid var(--line); border-radius:8px; padding:5px 10px 6px; cursor:pointer; font-size:16px; }
-.cmpchip:hover { border-color:var(--a1); }
-.cmpchip .v { color:var(--mute); font-size:13px; }
-.cmpchip .bar { display:block; width:100%; height:3px; background:var(--line); border-radius:2px; }
-.cmpchip .bar i { display:block; height:3px; background:var(--mute); border-radius:2px; }
-.cmpchip.on { border-color:var(--c); box-shadow:inset 4px 0 0 var(--c); background:#1b2530; font-weight:700; }
-.cmpchip.on .bar i { background:var(--c); }
 .cmppair { display:inline-flex; gap:3px; margin-right:8px; }
 .cmppair .cmpb + .cmpb { font-size:15px; }
 .cmpgrid { display:grid; grid-template-columns:1fr; gap:2px; max-width:1000px; }
@@ -9655,7 +9622,7 @@ body.ph.sian-b .cohd .cos { font-size:17px; padding:0; } body.ph.sian-b .cohd .c
 body.ph .md dt { font-size:13px; } body.ph .md dd { font-size:15px; }
 /* 아래쪽 구역까지 같은 각진 표로(회원님 12/23) */
 /* 표·상자 공통 */
-.mnboard,.mnnews,.mncompany .mnticker,.mnnews .mnnewsmore,.mnbar select,.board .bdc,.board .bdl,.board .bds,.board .ld .lw,.board .bar i,.scrsecs summary,.scrsecs > div,.scrpre button,.scrwrap,.scroll,.qtag,.gbox,.chartbox,.mcard,.mnrows { border-radius:0; }
+.mnboard,.mnnews,.mncompany .mnticker,.mnnews .mnnewsmore,.mnbar select,.board .bdc,.board .bdl,.board .bds,.board .ld .lw,.board .bar i,.scroll,.qtag,.gbox,.chartbox,.mcard,.mnrows { border-radius:0; }
 /* 3 일본 월매출 */
 .mnbar { border-color:var(--ln); gap:0; }
 .mnbar button { padding:12px 16px; color:var(--mute); }
@@ -9747,22 +9714,6 @@ body.ph .md dt { font-size:13px; } body.ph .md dd { font-size:15px; }
 .mnmatrix thead .mny th:first-child { padding:0; }
 .mnmatrix thead .mnlatestcol { border-left:3px solid var(--a3); }
 .mvk .v small { font-size:18px; font-weight:700; letter-spacing:0; color:var(--sub); margin-right:8px; }
-/* 5 실적 스크리너 */
-.scrpre { gap:0; }
-.scrpre button { background:none; border-color:var(--ln); margin:0 -1px -1px 0; padding:0 13px; height:42px; font-size:15px; font-weight:600; }
-.scrpre button:hover { color:var(--a3); }
-.scrpre button.on { background:var(--a3); border-color:var(--a3); color:#0f1419; }
-.scrtools .chk { font-size:17px; }
-.scrtools select { font-size:17px; }
-.scrsecs summary { border-color:var(--ln); padding:9px 13px; font-size:17px; }
-.scrsecs[open] summary,.scrsecs > div { border-color:var(--a3); }
-.scrwrap { border-color:var(--ln); }
-.scrt th { background:#18212a; color:var(--sub); font-size:14px; font-weight:600; padding:11px 9px; border-bottom:1px solid var(--ln); }
-.scrt td { font-size:16px; padding:9px; border-top:0; border-bottom:1px solid #212c35; }
-.scrt tbody tr { background:none; }
-.scrt tr.scrr:hover td { background:#1c2731; }
-.scrt .cd { opacity:1; color:var(--mute); font-size:14px; }
-.scrt tr.scrg td { background:#18212a; color:var(--a3); border-top:1px solid var(--ln); }
 /* 6 테마별 */
 .gmkt { border:0; padding:0; margin:28px 0 0; font-size:20px; }
 .groups { gap:0; margin-top:10px; border-top:1px solid var(--ln); border-left:1px solid var(--ln); }
@@ -9779,7 +9730,7 @@ body.ph .md dt { font-size:13px; } body.ph .md dd { font-size:15px; }
 /* 7 · 그 밖의 표 */
 .chartbox { background:none; border-color:var(--ln); }
 .scroll { border-color:var(--ln); }
-/* ── 나머지 화면(12/24 회원님: 현황판 「나」 카드 · 스크리너 「나」 · 테마별 · 일자별) ── */
+/* ── 나머지 화면(12/24 회원님: 현황판 「나」 카드 · 테마별 · 일자별) ── */
 h2 { display:flex; align-items:flex-end; gap:14px; border:0; padding:0; margin:64px 0 18px; font-size:38px; font-weight:800; letter-spacing:-.035em; line-height:1.15; }
 h2 .meta { font-size:18px; letter-spacing:0; line-height:1.5; color:var(--sub); padding-bottom:2px; }
 .sg { display:flex; flex:none; border:1px solid #3a4a57; margin-left:auto; letter-spacing:0; }
@@ -9791,7 +9742,6 @@ h2 .meta { font-size:18px; letter-spacing:0; line-height:1.5; color:var(--sub); 
 /* 시장 현황판 — 업종 하나가 카드 하나, 윗줄 색 = 상태 */
 .bdg { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; font-variant-numeric:tabular-nums; }
 .bdk { background:#18212a; padding:15px 18px 14px; border-top:3px solid var(--c); min-width:0; }
-.bdk.f { cursor:pointer; } .bdk.f:hover { background:#1e2934; }
 .bdk .t { display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
 .bdk .t b { font-size:21px; font-weight:700; color:#fff; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .bdk .t i { font-style:normal; font-size:36px; font-weight:800; letter-spacing:-.03em; line-height:1; }
@@ -9803,33 +9753,6 @@ h2 .meta { font-size:18px; letter-spacing:0; line-height:1.5; color:var(--sub); 
 .bdk .c > div { cursor:pointer; font-size:15.5px; font-weight:600; color:#fff; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .bdk .c > div:hover { color:var(--a3); }
 .bdk .c i { display:block; font-style:normal; font-size:17px; font-weight:700; }
-/* 실적 스크리너 — 조건은 위 탭, 매출 YoY 는 막대로도 */
-.scrtools { border:0; padding:0; gap:8px; margin:0 0 16px; }
-.scrpre { flex:0 0 100%; flex-wrap:wrap; gap:0; border-bottom:1px solid var(--ln); margin-bottom:8px; }
-.scrpre button, .scrpre button.on { border:0; margin:0; height:52px; padding:0 15px; background:none; font-size:17.5px; color:var(--sub); }
-.scrpre button:hover { color:#fff; }
-.scrpre button.on { color:var(--a3); font-weight:800; box-shadow:inset 0 -4px 0 var(--a3); }
-.scrtools select, .scrtools .chk, .scrsecs summary { height:44px; box-sizing:border-box; border:1px solid #3a4a57; padding:0 16px; font-size:16.5px; font-weight:600; color:#fff; }
-.scrtools select { padding-right:34px; }
-.scrtools .chk { display:flex; align-items:center; margin:0; cursor:pointer; }
-.scrsecs summary { line-height:42px; }
-#scrSecList .chk { height:auto; border:0; padding:3px 6px; }
-.scrwrap { border:0; max-height:960px; }
-.scrt { font-variant-numeric:tabular-nums; }
-.scrt th { height:46px; padding:0 12px; font-size:15.5px; z-index:2; }
-.scrt th.on { color:var(--a3); }
-.scrt td { height:58px; padding:0 12px; font-size:19px; font-weight:600; color:#fff; }
-.scrt td.sec { font-size:17px; font-weight:500; color:var(--sub); }
-.scrt td.rs { font-weight:800; }
-.scrt .nm { display:flex; align-items:center; gap:12px; }
-.scrt .nm .fl { flex:none; font-size:22px; }
-.scrt .nm b { display:block; font-size:20px; font-weight:700; line-height:23px; max-width:300px; overflow:hidden; text-overflow:ellipsis; }
-.scrt .nm small { display:block; font-size:15px; line-height:18px; font-weight:600; color:var(--mk); }
-.scrt .g { display:flex; align-items:center; justify-content:flex-end; gap:12px; }
-.scrt .g i { display:block; width:calc(var(--bw,180px)*var(--r)); height:14px; background:#a8383f; } .scrt .g i.dn { background:#3a72c4; }
-.scrt .g span { font-size:21px; font-weight:800; min-width:84px; }
-@media (max-width:1600px) { .scrt { --bw:84px; } .scrt th, .scrt td { padding:0 8px; } .scrt td { font-size:18px; } }
-.scrt tr.scrg td { height:44px; font-size:18px; }
 /* 테마별 발표일 */
 .groups { grid-template-columns:repeat(3,minmax(0,1fr)); gap:30px 28px; border:0; margin:0; }
 .gbox { border:0; }
@@ -9855,6 +9778,44 @@ h2 .meta { font-size:18px; letter-spacing:0; line-height:1.5; color:var(--sub); 
 .dyc p small { display:block; font-size:15.5px; font-weight:600; color:var(--sub); }
 .dyc:hover { background:#141b22; }
 .dyc.on .b i { background:var(--a3); } .dyc.on .b b, .dyc.on p { color:var(--a3); }
+/* ── 실적 비교 「나」(12/24) — 왼쪽: 회사마다 사업부·지역 매출(비중·매출·YoY), 오른쪽: 비교 차트. 줄을 누르면 옆 차트에 선이 붙는다 ── */
+#cmpSec { display:grid; grid-template-columns:minmax(0,1fr); }
+#cmpSec.on { grid-template-columns:560px minmax(0,1fr); gap:0 30px; align-items:start; }
+#cmpSec:not(.on) .cmprt { display:none; }
+#cmpSec .cmpfind { max-width:none; }
+#cmpSec .cmpfind input[type=search] { width:100%; height:58px; box-sizing:border-box; padding:0 20px; font-size:19px; border:1px solid #3a4a57; background:#0a0d12; }
+.cmpcards { gap:12px; margin:14px 0 0; }
+.cmpcards:empty { margin:0; }
+.cmpcard { border:0; background:#18212a; padding:16px 18px 12px; font-variant-numeric:tabular-nums; }
+.cmphd { gap:11px; margin:0 0 6px; font-size:24px; }
+.cmphd b { font-weight:800; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.cmphd .dim { font-size:17px; font-weight:700; color:var(--mk); }
+.cmphd .cmpx { flex:none; border:0; padding:6px 0 6px 10px; font-family:inherit; font-size:16px; font-weight:600; color:var(--sub); }
+.cmplb { display:flex; justify-content:space-between; margin-top:12px; padding-bottom:4px; border-bottom:1px solid #3a4a57; font-size:15.5px; font-weight:600; color:var(--sub); }
+.cmpr { display:grid; grid-template-columns:18px minmax(0,1fr) 84px 50px 88px 70px; align-items:center; width:100%; height:38px; margin:0; padding:0; border:0; border-bottom:1px solid #24303a;
+  background:none; color:#fff; font-family:inherit; font-size:17.5px; font-weight:600; font-variant-numeric:tabular-nums; text-align:right; cursor:pointer; }
+.cmpr:hover { background:#1e2934; }
+.cmpr::before { content:''; width:11px; height:11px; box-sizing:border-box; border:2px solid #56687a; }
+.cmpr .nm { text-align:left; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding-right:8px; }
+.cmpr .w { height:9px; background:#26323d; } .cmpr .w i { display:block; height:9px; background:#7d909f; }
+.cmpr .s { font-weight:800; }
+.cmpr .up { color:#ff5c5c; font-weight:700; } .cmpr .dn { color:#4c9aff; font-weight:700; }
+.cmpr.tot { height:44px; font-size:19px; font-weight:700; }
+.cmpr.on::before, .cmpr.on .w i { background:var(--c); border-color:var(--c); }
+.cmpr.on .nm { color:var(--c); font-weight:800; }
+.cmpr.old .o { grid-column:3 / -1; color:var(--mute); font-size:15.5px; }
+.cmpold { height:36px; padding:0; border:0; background:none; color:var(--mute); font-family:inherit; font-size:15.5px; font-weight:600; cursor:pointer; }
+.cmpold:hover { color:var(--a3); }
+.cmprt .cmpsel { flex-wrap:nowrap; gap:0; margin:0 0 6px; border:1px solid var(--ln); }
+.cmprt .cmppair { display:flex; flex:1 1 auto; gap:0; margin:0; border-right:1px solid var(--ln); }
+.cmprt .cmppair:last-child { border-right:0; }
+.cmprt .cmpb, .cmprt .cmppair .cmpb + .cmpb { flex:1 1 auto; height:50px; padding:0 6px; border:0; background:none; color:var(--sub); font-size:17.5px; font-weight:600; white-space:nowrap; }
+.cmprt .cmpb:hover { color:#fff; }
+.cmprt .cmpb.on { background:#22303c; color:#fff; font-weight:800; box-shadow:inset 0 -3px 0 var(--a3); }
+#cmpOut .finwrap { margin:0; padding:0; border:0; }
+.sg:empty { display:none; }
+@media (max-width:1600px) { #cmpSec.on { grid-template-columns:470px minmax(0,1fr); gap:0 24px; } .cmpr { grid-template-columns:18px minmax(0,1fr) 44px 46px 80px 76px; font-size:16.5px; }
+  .cmprt .cmpb, .cmprt .cmppair .cmpb + .cmpb { font-size:16px; padding:0 4px; } }
 </style>
 </head>
 <body>
@@ -9875,7 +9836,6 @@ h2 .meta { font-size:18px; letter-spacing:0; line-height:1.5; color:var(--sub); 
   <a href="#cmpMeta">실적 비교</a>
   <a href="#mnMeta">일본 월매출</a>
   <a href="#bdMeta">시장 현황판</a>
-  <a href="#scrMeta">실적 스크리너</a>
   <a href="japan-exports/">일본 수출</a>
   <a href="us-trade/#export">미국 수출</a>
   <a href="us-trade/#import">미국 수입</a>
@@ -9905,15 +9865,20 @@ h2 .meta { font-size:18px; letter-spacing:0; line-height:1.5; color:var(--sub); 
 </div>
 <div class="cal" id="cal"></div>
 
-<h2>실적 비교 <span class="meta" id="cmpMeta">단위: mil USD</span></h2>
+<h2>일자별 발표 건수 <span class="meta" id="dyMeta"></span><span class="sg" id="dyTabs"><button type="button" data-dy="-9">‹ 이전</button><button type="button" data-dy="0">이번 주</button><button type="button" data-dy="9">다음 ›</button></span></h2>
+<div class="dyw" id="bars"></div>
+
+<h2>실적 비교 <span class="meta" id="cmpMeta">단위: mil USD</span><span class="sg" id="cmpTabs"></span></h2>
 <section id="cmpSec">
-<div class="tools">
-  <div class="cmpfind"><input type="search" id="cmpQ" placeholder="회사 검색" autocomplete="off" spellcheck="false">
+<div class="cmplf">
+  <div class="cmpfind"><input type="search" id="cmpQ" placeholder="회사 더하기" aria-label="비교할 회사 찾기" autocomplete="off" spellcheck="false">
     <div class="fqlist" id="cmpList" hidden></div></div>
+  <div class="cmpcards" id="cmpCards"></div>
 </div>
-<div class="cmpcards" id="cmpCards"></div>
-<div class="cmpsel" id="cmpCtl"></div>
-<div id="cmpOut"></div>
+<div class="cmprt">
+  <div class="cmpsel" id="cmpCtl"></div>
+  <div id="cmpOut"></div>
+</div>
 </section>
 
 <h2>일본 월매출 <span class="meta" id="mnMeta"></span></h2>
@@ -9939,26 +9904,8 @@ h2 .meta { font-size:18px; letter-spacing:0; line-height:1.5; color:var(--sub); 
 <h2>시장 현황판 <span class="meta" id="bdMeta">지수 대비 3개월 강한 순</span><span class="sg" id="bdTabs"></span></h2>
 <div class="board" id="board"></div>
 
-<h2>실적 스크리너 <span class="meta" id="scrMeta"></span></h2>
-<div class="tools scrtools">
-  <span class="scrpre" id="scrPre"></span>
-  <select id="scrMkt" autocomplete="off"><option value="">전체 시장</option><option value="us">미국</option><option value="jp">일본</option><option value="hk">홍콩</option><option value="kr">한국</option><option value="eu">유럽</option></select>
-  <select id="scrCap" autocomplete="off">
-    <option value="0">시총 가리지 않기</option><option value="0.5" selected>5,000억원 이상</option>
-    <option value="1">1조원 이상</option><option value="3">3조원 이상</option><option value="10">10조원 이상</option>
-  </select>
-  <label class="chk"><input type="checkbox" id="scrSec" autocomplete="off">업종별로 묶기</label>
-  <label class="chk" title="전년 기저가 낮아 성장률이 부풀려진 종목을 뺍니다"><input type="checkbox" id="scrBase" autocomplete="off">YoY +200% 넘는 곳 빼기</label>
-  <label class="chk" title="최근 1년 안에 큰 인수로 매출이 뛴 회사(미국, SEC 확인)를 뺍니다"><input type="checkbox" id="scrAcq" autocomplete="off">인수 효과 빼기</label>
-  <details class="scrsecs" id="scrSecs"><summary id="scrSecSum">업종 고르기</summary><div id="scrSecList"></div></details>
-</div>
-<div class="scrwrap" id="scr"></div>
-
 <h2>테마별 발표일 <span class="meta" id="gMeta"></span><span class="sg" id="gTabs"></span></h2>
 <div id="groups"></div>
-
-<h2>일자별 발표 건수 <span class="meta" id="dyMeta"></span><span class="sg" id="dyTabs"><button type="button" data-dy="-9">‹ 이전</button><button type="button" data-dy="0">이번 주</button><button type="button" data-dy="9">다음 ›</button></span></h2>
-<div class="dyw" id="bars"></div>
 
 <!-- 7 전체 종목 표 · 맨 아래 출처·설명 글은 지웠다(회원님 11/29 "이런 거 다 없애버려"). 그리는 코드는 요소가 없으면 그냥 넘어간다. -->
 </div>
@@ -13724,14 +13671,11 @@ const FIND = (() => {
   });
 })();
 
-/* ── 실적 스크리너(회원님 11/03) — 이미 실린 분기 실적(D.fin)만으로 화면에서 거른다. 분기 보고 회사만(반기 회사는 뺀다).
-   기준 분기는 회사마다 가장 최근 분기, 비교는 전년 같은 분기(라벨 '3Q26' ↔ '3Q25'). 오래된 실적(가장 새 분기보다 두 분기 넘게 뒤)은 뺀다. */
-/* ── 시장 현황판(회원님 11/03) — D.board: 나라마다 지수·ETF + 업종 지수 타일. 업종 타일을 누르면 아래 스크리너가 그 업종으로 걸러진다. */
-let scrSecSet = new Set();
+/* ── 시장 현황판(회원님 11/03) — D.board: 나라마다 지수·ETF + 업종 지수 타일. */
 let bdMkt = '';
 function bdDraw() {
   /* 업종 카드(12/24 회원님 「나」) — 왼쪽 위부터 3개월 지수 대비 강한 순. 카드 윗줄 색 = 상태(주도·꺾이는 중·바닥·하락), 선 = RS 1년.
-     나라는 단추로 하나씩. 카드를 누르면 아래 스크리너가 그 업종으로, 회사를 누르면 그 회사 창이 열린다. */
+     나라는 단추로 하나씩. 회사를 누르면 그 회사 창이 열린다. */
   const B = D.board || [], el = document.getElementById('board');
   if (!B.length) { el.innerHTML = '<p class="meta">주가를 아직 모으는 중입니다.</p>'; return; }
   const ms = B.map(g => g.m), G = B.find(g => g.m === bdMkt) || B[0];
@@ -13754,7 +13698,7 @@ function bdDraw() {
   };
   el.innerHTML = '<div class="bdg">' + G.t.filter(t => !t.idx && t.q3 != null).sort((a, b) => b.q3 - a.q3).map(t => {
     const [c, sl] = ST(t);
-    return '<div class="bdk' + (t.f ? ' f" data-bdf="' + esc(t.f.join('|')) : '') + '" style="--c:' + c + '"><div class="t"><b>' + esc(t.n) + '</b><i class="' + cls(t.q3) + '">' + pct(t.q3) + '</i></div>' +
+    return '<div class="bdk" style="--c:' + c + '"><div class="t"><b>' + esc(t.n) + '</b><i class="' + cls(t.q3) + '">' + pct(t.q3) + '</i></div>' +
       '<div class="s"><b>' + sl + '</b><span>1개월 <i class="' + cls(t.q1) + '">' + pct(t.q1) + '</i></span><span>고점 -' + Math.abs(t.d52).toFixed(0) + '%</span></div>' + spark(t.rs) +
       '<div class="c">' + (t.ld || []).map(x => '<div data-bdk="' + esc(x[3]) + '" title="' + esc(x[0]) + ' · 비중 ' + x[1] + '%">' + esc(x[0]) + '<i class="' + cls(x[2]) + '">' + pct(x[2]) + '</i></div>').join('') + '</div></div>';
   }).join('') + '</div>';
@@ -13762,120 +13706,7 @@ function bdDraw() {
 document.getElementById('bdTabs').addEventListener('click', e => { const b = e.target.closest('[data-mt]'); if (b) { bdMkt = b.dataset.mt; bdDraw(); } });
 document.getElementById('board').addEventListener('click', e => {
   const k = e.target.closest('[data-bdk]');
-  if (k) { const x = FIND.find(f => f.k === k.dataset.bdk); if (x) openModal(x.k, x.r[0]); return; }
-  const t = e.target.closest('[data-bdf]'); if (!t) return;
-  const [m, g] = t.dataset.bdf.split('|');
-  scrSecSet = new Set([g]); scrPre = ''; document.getElementById('scrMkt').value = m; scrDraw();
-  document.getElementById('scrMeta').scrollIntoView({ behavior: 'smooth' });
-});
-
-const SCR_BAD = [];
-let SCR = [];
-function scrBuild() {
-  const qi = l => { const m = /^([1-4])Q(\d\d)$/.exec(l || ''); return m ? (2000 + +m[2]) * 4 + (+m[1] - 1) : null; };
-  const out = [];
-  let newest = 0;
-  for (const x of FIND) {
-    if (!x.r[0]) continue;                      // 발표일 없는 회사는 스크리너 밖(검색·상세창에만)
-    const o = { k: x.k, r: x.r, cap: x.cap, L: null, revY: null, opY: null, revY1: null, turn: false, record: false, opm: null, lab: '' };
-    const px = D.px && D.px[x.k];
-    if (px) [o.r1, o.r3, o.r6, o.r12, o.d13, o.d52, o.dall, o.rs] = px;
-    const f = D.fin && D.fin[x.k];
-    fin: if (f && f.freq === 'Q' && f.points && f.points.length >= 6) {
-      const by = new Map();
-      for (const p of f.points) { const i = qi(p[0]); if (i != null && p[1] != null) by.set(i, p); }
-      const idx = [...by.keys()].sort((a, b) => a - b);
-      if (!idx.length) break fin;
-      const L = idx[idx.length - 1], cur = by.get(L), py = by.get(L - 4), prv = by.get(L - 1), pp = by.get(L - 5);
-      if (!py || !(py[1] > 0)) break fin;
-      // 앞뒤 분기보다 턱없이 작은 '전년 분기'는 수집 구멍(부분 기간·단위 어긋남)이다 — +37,500% 같은 숫자를 만든다. 뺀다.
-      const nb = [by.get(L - 5), by.get(L - 3)].filter(Boolean).map(p => p[1]);
-      if (nb.length && py[1] < 0.35 * Math.min(...nb)) break fin;
-      // 이번 분기만 앞 네 분기의 세 배 넘게 솟은 것도 수집 잘못(다른 항목·누계를 읽음)이다 — 회사 차트도 같이 손봐야 할 것들.
-      const p4 = [1, 2, 3, 4].map(d => by.get(L - d)).filter(Boolean).map(p => p[1]);
-      if (p4.length >= 3 && cur[1] > 3 * Math.max(...p4)) { SCR_BAD.push(x.k); break fin; }
-      const g = (a, b) => (a != null && b != null && b > 0) ? (a / b - 1) * 100 : null;
-      const revY = g(cur[1], py[1]);
-      if (revY > 1000) { SCR_BAD.push(x.k); break fin; }            // 매출 열 배 넘게 — 실제로는 수집 잘못뿐이었다(Greif +37,500%)
-      const hist = idx.filter(i => i < L).map(i => by.get(i)[1]);
-      Object.assign(o, { L, lab: cur[0], revY, opY: g(cur[2], py[2]), revY1: prv && pp ? g(prv[1], pp[1]) : null,
-        turn: cur[2] != null && py[2] != null && py[2] <= 0 && cur[2] > 0,
-        record: hist.length >= 8 && cur[1] > Math.max(...hist),
-        opm: cur[2] != null && cur[1] > 0 ? cur[2] / cur[1] * 100 : null });
-      newest = Math.max(newest, L);
-      // 최근 네 분기 안에 인수로 매출이 뛰었으면 이번 전년비에 인수 효과가 섞여 있다(미국 · D.acq)
-      o.acq = ((D.acq || {})[x.k] || []).some(a => { const i = qi(a[0]); return i != null && i >= L - 3 && i <= L; });
-    }
-    if (o.L != null || px) out.push(o);
-  }
-  for (const o of out) if (o.L != null && o.L < newest - 2) Object.assign(o, { L: null, revY: null, opY: null, revY1: null, turn: false, record: false, opm: null, lab: '' });
-  return out;
-}
-const SCR_PRE = [
-  ['g20', '매출·영업이익 +20%↑', o => o.revY >= 20 && o.opY >= 20, 'revY'],
-  ['g15x2', '2분기 연속 매출 +15%↑', o => o.revY >= 15 && o.revY1 >= 15, 'revY'],
-  ['turn', '흑자 전환', o => o.turn, 'revY'],
-  ['rec', '분기 매출 사상 최고', o => o.record, 'revY'],
-  ['h13', '3개월 신고가', o => o.d13 === 0, 'rs'],
-  ['h52', '52주 신고가', o => o.d52 === 0, 'rs'],
-  ['hall', '역사적 신고가', o => o.dall === 0, 'rs'],
-  ['rs', 'RS 강도 상위', o => o.rs >= 90, 'rs'],
-  ['g20h', '실적 +20% & 52주 신고가 근처(5% 안)', o => o.revY >= 20 && o.opY >= 20 && o.d52 != null && o.d52 <= 5, 'rs'],
-];
-let scrPre = 'g20', scrSort = null, scrDesc = true;
-function scrDraw() {
-  const pre = SCR_PRE.find(p => p[0] === scrPre) || ['', '', o => o.revY != null || o.rs != null, 'revY'], mkt = document.getElementById('scrMkt').value,
-        capMin = +document.getElementById('scrCap').value, bySec = document.getElementById('scrSec').checked;
-  const jo = b => b * 1e9 * D.usdKrw / 1e12;
-  const base = document.getElementById('scrBase').checked;
-  const secOf = o => o.r[9] === 'jp' ? ({ '식품': '식료품', '자동차': '운송용기기', '情報通信': '정보·통신', '비철금속제품': '비철금속', '섬유': '섬유제품', '기타제조': '기타제품', '요업': '유리·토석제품' }[o.r[5]] || o.r[5]) : o.r[5];
-  const noAcq = document.getElementById('scrAcq').checked;
-  let rows = SCR.filter(o => pre[2](o) && (!noAcq || !o.acq) && (!scrSecSet.size || scrSecSet.has(secOf(o) || '업종 미상')) && (!base || !(o.revY >= 200 || o.opY >= 200)) && (!mkt || o.r[9] === mkt) && (!capMin || (o.cap && jo(o.cap) >= capMin)));
-  const key = scrSort || pre[3];
-  rows.sort((a, b) => ((b[key] ?? -1e9) - (a[key] ?? -1e9)) * (scrDesc ? 1 : -1) * (key === 'd52' ? -1 : 1));
-  if (bySec) rows.sort((a, b) => (a.r[5] ? 0 : 1) - (b.r[5] ? 0 : 1) || (a.r[5] || '').localeCompare(b.r[5] || ''));   // 업종 미상은 맨 뒤
-  document.getElementById('scrPre').innerHTML = SCR_PRE.map(p =>
-    '<button data-scrpre="' + p[0] + '" class="' + (p[0] === scrPre ? 'on' : '') + '">' + p[1].replace('↑', '').replace('(5% 안)', '') + '</button>').join('');
-  document.getElementById('scrMeta').innerHTML = rows.length.toLocaleString() + '종목' +
-    (scrSecSet.size ? ' · <button class="btn" id="scrSecX">업종 ' + scrSecSet.size + '개 ✕</button>' : '');
-  const sx = document.getElementById('scrSecX'); if (sx) sx.onclick = () => { scrSecSet.clear(); scrDraw(); };
-  // 업종 고르기 — 지금 시장·시총에 있는 업종을 종목 수 많은 순으로(회원님 11/03: "건설·경기소비재만 체크하면 그것만")
-  const cnt = new Map();
-  for (const o of SCR) if ((!mkt || o.r[9] === mkt) && (!capMin || (o.cap && jo(o.cap) >= capMin))) { const g = secOf(o) || '업종 미상'; cnt.set(g, (cnt.get(g) || 0) + 1); }
-  document.getElementById('scrSecSum').textContent = scrSecSet.size ? '업종 ' + scrSecSet.size + '개 고름' : '업종 고르기';
-  document.getElementById('scrSecList').innerHTML = [...cnt].sort((a, b) => b[1] - a[1]).map(([g, n]) =>
-    '<label class="chk"><input type="checkbox" data-scrsec="' + esc(g) + '"' + (scrSecSet.has(g) ? ' checked' : '') + '>' + esc(g) + ' <small>' + n + '</small></label>').join('');
-  const pf = v => Math.abs(v) >= 10 ? Math.round(v).toLocaleString() : v.toFixed(1);   // 두 자리 넘으면 소수점 없이(회원님 11/03)
-  const pc = v => v == null ? '—' : '<span class="' + (v >= 0 ? 'up' : 'dn') + '">' + (v >= 0 ? '+' : '') + pf(v) + '%</span>';
-  const th = (k, t, l) => '<th class="' + (l ? 'l' : '') + (k && key === k ? ' on' : '') + '"' + (k ? ' data-scrsort="' + k + '"' : '') + '>' + t + (key === k ? (scrDesc ? ' ▼' : ' ▲') : '') + '</th>';
-  let h = '<table class="scrt"><thead><tr>' + th('', '회사', 1) + th('', '업종', 1) + th('cap', '시총') +
-          th('revY', '매출 YoY') + th('opY', '영업이익 YoY') + th('revY1', '직전 분기') + th('opm', '이익률') +
-          th('r3', '3개월 주가') + th('r12', '1년 주가') + th('d52', '고점 대비') + th('rs', 'RS') + '</tr></thead><tbody>';
-  const top = rows.slice(0, 600), mxY = Math.max(1, ...top.map(o => Math.abs(o.revY || 0)));      // 막대 길이는 값에 정비례
-  let sec = null;
-  for (const o of top) {
-    if (bySec && o.r[5] !== sec) { sec = o.r[5]; h += '<tr class="scrg"><td colspan="11">' + esc(sec || '업종 미상') + '</td></tr>'; }
-    h += '<tr class="scrr" data-key="' + esc(o.k) + '" data-date="' + o.r[0] + '" title="' + esc(o.lab) + '"><td class="l m-' + o.r[9] + '"><div class="nm">' + FL(o.r[9]) + '<div><b>' + esc(o.r[2]) + '</b><small>' + esc(o.r[1]) + '</small></div></div></td><td class="l sec">' + esc(o.r[5] || '') + '</td><td>' + (o.cap ? capShort(o.cap) : '—') +
-         '</td><td>' + (o.revY == null ? '—' : '<div class="g"><i class="' + (o.revY < 0 ? 'dn' : '') + '" style="--r:' + (Math.abs(o.revY) / mxY).toFixed(3) + '"></i>' + pc(o.revY) + '</div>') + '</td><td>' + (o.turn ? '<span class="up">흑자 전환</span>' : pc(o.opY)) + '</td><td>' + pc(o.revY1) +
-         '</td><td>' + (o.opm == null ? '—' : pf(o.opm) + '%') + '</td><td>' + pc(o.r3) + '</td><td>' + pc(o.r12) +
-         '</td><td>' + (o.d52 == null ? '—' : o.d52 === 0 ? '<span class="up">신고가</span>' : '-' + pf(o.d52) + '%') +
-         '</td><td class="rs">' + (o.rs == null ? '—' : o.rs) + '</td></tr>';
-  }
-  if (!rows.length) h += '<tr><td colspan="11" class="l">조건에 맞는 종목이 없습니다.</td></tr>';
-  document.getElementById('scr').innerHTML = h + '</tbody></table>';
-}
-document.getElementById('scrPre').addEventListener('click', e => {
-  const b = e.target.closest('[data-scrpre]'); if (b) { scrPre = scrPre === b.dataset.scrpre ? '' : b.dataset.scrpre; scrSort = null; scrDesc = true; scrDraw(); }
-});
-document.getElementById('scr').addEventListener('click', e => {
-  const t = e.target.closest('[data-scrsort]');
-  if (t) { const k = t.dataset.scrsort; scrDesc = scrSort === k ? !scrDesc : true; scrSort = k; scrDraw(); return; }
-  const tr = e.target.closest('tr.scrr'); if (tr) openModal(tr.dataset.key, tr.dataset.date);
-});
-['scrMkt', 'scrCap', 'scrSec', 'scrBase', 'scrAcq'].forEach(id => document.getElementById(id).onchange = scrDraw);
-document.getElementById('scrSecList').addEventListener('change', e => {
-  const c = e.target.closest('[data-scrsec]'); if (!c) return;
-  c.checked ? scrSecSet.add(c.dataset.scrsec) : scrSecSet.delete(c.dataset.scrsec); scrDraw();
+  if (k) { const x = FIND.find(f => f.k === k.dataset.bdk); if (x) openModal(x.k, x.r[0]); }
 });
 
 const fq = document.getElementById('fq'), fqList = document.getElementById('fqList');
@@ -14071,38 +13902,50 @@ function cmpHalf(d) {
   return out;
 }
 
-/* 카드 — 회사 하나. 단추마다 최근 분기 매출(mil USD)과 비중을 적어 무엇이 큰 사업인지 바로 보이게 한다. */
+/* 카드 — 회사 하나. 줄마다 최근 분기 비중·매출(mil USD)·YoY. 매출·YoY 는 차트와 같은 cmpSeries 에서 가져온다(두 곳 숫자가 다르면 안 된다). */
+const cmpOldOpen = new Set();
 function cmpCard(c, ci, colorOf) {
-  const k = c.k, r = rowOfKey(k), cur = cmpCur(k);
-  const chip = (it, label, sub, pct) => {
-    const on = c.on.includes(it), col = colorOf(ci, it);
-    return '<button type="button" class="cmpchip' + (on ? ' on' : '') + '" data-ci="' + ci + '" data-it="' + esc(it) + '"' +
-      (on ? ' style="--c:' + col + '"' : '') + ' title="' + (on ? '한 번 더 누르면 차트에서 빠집니다' : '누르면 차트에 더합니다') + '">' +
-      '<span class="nm">' + esc(label) + '</span>' + (sub ? '<span class="v">' + sub + '</span>' : '') +
-      (pct != null ? '<span class="bar"><i style="width:' + Math.max(2, Math.round(pct * 100)) + '%"></i></span>' : '') + '</button>';
+  const k = c.k, r = rowOfKey(k), mk = k.split(':')[0];
+  const val = (it, lab) => {
+    const d = cmpSeries(k, it), i = cmpQi(lab);
+    if (typeof d === 'string' || i == null) return ['—', '—'];
+    const x = d.get(i), o = d.get(i - 4);
+    let y = x && x.yoS ? x.yo : x && o && x.rev != null && o.rev > 0 ? x.rev / o.rev - 1 : null;
+    if (x && !x.yoS) for (let t = i - 3; t <= i; t++) if ((d.get(t) || {}).brk) y = null;
+    return [x && x.rev != null ? fmtN(x.rev) : '—', y == null ? '—' : '<span class="' + (y >= 0 ? 'up' : 'dn') + '">' + (y >= 0 ? '+' : '') + (Math.round(y * 100) || 0) + '%</span>'];
+  };
+  const row = (it, label, cls, cells) => {
+    const on = c.on.includes(it);
+    return '<button type="button" class="cmpr' + cls + (on ? ' on' : '') + '" data-ci="' + ci + '" data-it="' + esc(it) + '" aria-pressed="' + on + '" title="' + esc(label) + '"' +
+      (on ? ' style="--c:' + colorOf(ci, it) + '"' : '') + '><span class="nm">' + esc(label) + '</span>' + cells + '</button>';
   };
   const last = (f => f && f.points && f.points.length ? f.points[f.points.length - 1] : null)(D.fin && D.fin[k]);
-  const usd = (v, lab) => { const fx = usdRate(cur, lab); return v != null && fx ? fmtN(v / fx / 1e6) : '—'; };   // 반기는 두 분기 평균 환율 — 그림과 같은 값(12/22)
-  let h = '<div class="cmpcard"><div class="cmphd">' + FL(k.split(':')[0]) + ' <b>' + esc(r ? r[2] : k) + '</b>' +
+  const tv = last ? val('tot', last[0]) : ['—', '—'];
+  let h = '<div class="cmpcard m-' + mk + '"><div class="cmphd">' + FL(mk) + '<b>' + esc(r ? r[2] : k) + '</b>' +
     '<span class="dim">' + esc(k.split(':')[1]) + '</span>' +
-    '<button type="button" class="cmpx" data-cmpdel="' + ci + '" title="이 회사를 빼기">✕</button></div>';
-  h += '<div class="cmprow"><span class="lb">회사</span>' +
-    chip('tot', '회사 전체', last ? last[0] + ' ' + usd(last[1], last[0]) : '', null) + '</div>';
+    '<button type="button" class="cmpx" data-cmpdel="' + ci + '">빼기</button></div>';
+  h += row('tot', '회사 전체' + (last ? ' ' + last[0] : ''), ' tot', '<span></span><span></span><span>' + tv[0] + '</span><span>' + tv[1] + '</span>');
   [['s', D.seg, '사업부'], ['g', D.geo, '지역']].forEach(([p, G, lb]) => {
     const S = (G || {})[k];
     if (!S || !(S.names || []).length) return;
-    let row = null;                                              // 가장 최근에 값이 있는 분기
-    for (let n = S.pts.length - 1; n >= 0 && !row; n--) if (S.pts[n].slice(1).some(v => v != null)) row = S.pts[n];
-    const sum = row ? row.slice(1).reduce((s, v) => s + (v != null && v > 0 ? v : 0), 0) : 0;
-    const order = S.names.map((nm, j) => [nm, row ? row[j + 1] : null]).sort((a, b) => (b[1] || -1) - (a[1] || -1));
-    h += '<div class="cmprow"><span class="lb">' + lb + (row ? '<small>' + row[0] + '</small>' : '') + '</span>' +
-      order.map(([nm, v]) => {
-        const j = S.names.indexOf(nm);
-        if (v != null && row) return chip(p + ':' + nm, nm, usd(v, row[0]) + (sum > 0 && v > 0 ? ' · ' + Math.round(v / sum * 100) + '%' : ''), sum > 0 ? v / sum : null);
-        let end = '';                                            // 지금은 없는 줄(옛 사업부 이름) — 언제까지 있었나
-        S.pts.forEach(q => { if (q[j + 1] != null) end = q[0]; });
-        return chip(p + ':' + nm, nm, end ? '옛 구분 · ~' + end : '값 없음', null);
-      }).join('') + '</div>';
+    let R = null;                                                // 가장 최근에 값이 있는 분기
+    for (let n = S.pts.length - 1; n >= 0 && !R; n--) if (S.pts[n].slice(1).some(v => v != null)) R = S.pts[n];
+    if (!R) return;
+    const sum = R.slice(1).reduce((s, v) => s + (v != null && v > 0 ? v : 0), 0);
+    const all = S.names.map((nm, j) => [nm, R[j + 1], j]).sort((a, b) => (b[1] || -1) - (a[1] || -1));
+    const old = all.filter(x => x[1] == null), id = k + '|' + p, open = cmpOldOpen.has(id);
+    h += '<div class="cmplb"><span>' + lb + ' ' + esc(R[0]) + '</span><span>비중 · 매출 · YoY</span></div>' +
+      all.filter(x => x[1] != null).map(([nm, v]) => {
+        const s = sum > 0 && v > 0 ? v / sum : null, t = val(p + ':' + nm, R[0]);
+        return row(p + ':' + nm, nm, '', '<span class="w">' + (s == null ? '' : '<i style="width:' + Math.max(1, s * 100).toFixed(0) + '%"></i>') + '</span><span class="s">' +
+          (s == null ? '—' : Math.round(s * 100) + '%') + '</span><span>' + t[0] + '</span><span>' + t[1] + '</span>');
+      }).join('') +
+      // 지금은 없는 줄(옛 사업부 이름) — 접어 두고, 언제까지 있었나를 적는다. 켜 둔 것은 접어도 보인다
+      old.filter(x => open || c.on.includes(p + ':' + x[0])).map(([nm, , j]) => {
+        let end = ''; S.pts.forEach(q => { if (q[j + 1] != null) end = q[0]; });
+        return row(p + ':' + nm, nm, ' old', '<span class="o">' + (end ? end + '까지' : '값 없음') + '</span>');
+      }).join('') +
+      (old.length ? '<button type="button" class="cmpold" data-cmpold="' + esc(id) + '">옛 구분 ' + old.length + '개 ' + (open ? '▴' : '▾') + '</button>' : '');
   });
   return h + '</div>';
 }
@@ -14126,8 +13969,9 @@ function cmpAx(o) {
 }
 
 function cmpDraw() {
-  const box = document.getElementById('cmpCards'), out = document.getElementById('cmpOut'), ctl = document.getElementById('cmpCtl');
+  const box = document.getElementById('cmpCards'), out = document.getElementById('cmpOut'), ctl = document.getElementById('cmpCtl'), tabs = document.getElementById('cmpTabs');
   if (!box || !out) return;
+  document.getElementById('cmpSec').classList.toggle('on', CS.cos.length > 0);
   // 선 목록과 색 — 켜진 단추 순서대로 색을 준다
   const lines = [];
   CS.cos.forEach((c, ci) => c.on.forEach(it => lines.push({ ci, k: c.k, it })));
@@ -14135,9 +13979,9 @@ function cmpDraw() {
   box.innerHTML = CS.cos.map((c, ci) => cmpCard(c, ci, colorOf)).join('');
   // 지표 단추
   const mb = (id, t) => '<button type="button" class="cmpb' + (CS.m.includes(id) ? ' on' : '') + '" data-met="' + id + '">' + t + '</button>';
-  ctl.innerHTML = '<span class="lbl">지표</span>' + CMP_MET.map(m => '<span class="cmppair">' + mb(m.id, m.t) +
-    (m.id === 'mix' ? '' : mb(m.id + '_y', m.t + ' YoY')) + '</span>').join('') +
-    (CS.cos.length ? ' <button type="button" class="cmpb" data-cmpclear="1">모두 비우기</button>' : '');
+  ctl.innerHTML = CMP_MET.map(m => '<span class="cmppair">' + mb(m.id, m.t) +
+    (m.id === 'mix' ? '' : mb(m.id + '_y', m.t + ' YoY')) + '</span>').join('');
+  tabs.innerHTML = CS.cos.length ? '<button type="button" data-cmpclear="1">모두 비우기</button>' : '';
   if (!lines.length) {
     out.innerHTML = '';
     return;
@@ -14155,7 +13999,7 @@ function cmpDraw() {
   const anyH = [...data, ...cdata].some(d => typeof d !== 'string' && [...d.values()].some(x => x.h));
   const anyQ = [...data, ...cdata].some(d => typeof d !== 'string' && [...d.values()].some(x => !x.h));
   const HV = anyH && (!anyQ || CS.hv !== 0);          // 다 반기면 단추 없이 반기 칸으로
-  if (anyH && anyQ) ctl.insertAdjacentHTML('beforeend', ' <button type="button" class="cmpb' + (HV ? ' on' : '') + '" data-cmphv="' + (HV ? 0 : 1) + '">반기로 맞춤</button>');
+  if (anyH && anyQ) tabs.insertAdjacentHTML('afterbegin', '<button type="button" class="' + (HV ? 'on' : '') + '" data-cmphv="' + (HV ? 0 : 1) + '">반기로 맞춤</button>');
   if (HV) [data, cdata].forEach(A => A.forEach((d, j) => { if (typeof d !== 'string') A[j] = cmpHalf(d); }));
   let lo = Infinity, hi = -Infinity;
   [...data, ...cdata].forEach((d, j) => {
@@ -14204,7 +14048,7 @@ function cmpDraw() {
       ax: 16, sw: 3.4, fit: 1 };   // 화면 폭 1000 안 · 글씨 크고 진하게(12/9)   // 점마다 숫자를 다 적는다(회원님 12/9) — 칸이 많으면 그림을 넓혀 숫자 자리를 낸다
     // 로그 축 단추는 위 지표 줄에 — 제목 옆에 두면 그림을 캡처할 때 같이 찍힌다(회원님 12/22). 그림 안에는 단추를 두지 않는다.
     if (m.id === 'rev' && CS.m.includes('rev'))
-      ctl.insertAdjacentHTML('beforeend', ' <button type="button" class="cmpb' + (logOn ? ' on' : '') + '" data-cmpax="' + (logOn ? 'lin' : 'log') +
+      tabs.insertAdjacentHTML('afterbegin', '<button type="button" class="' + (logOn ? 'on' : '') + '" data-cmpax="' + (logOn ? 'lin' : 'log') +
         '" title="매출 그림을 로그 축으로 — 매출 차이가 큰 회사끼리도 선 모양(성장)이 같은 눈으로 보인다">로그 축</button>');
     let cell = CS.m.includes(m.id) ? '<div class="cmpcell"><div class="finhead sub">' + m.t + '</div>' + segLines(names, labs, ok, opt) + '</div>' : '';
     if (CS.m.includes(m.id + '_y')) {
@@ -14259,8 +14103,9 @@ function cmpAddCo(k, it) {
   });
   q.addEventListener('blur', () => setTimeout(() => { list.hidden = true; }, 150));
   const sec = document.getElementById('cmpSec');
-  sec.addEventListener('click', e => {
+  [sec, document.getElementById('cmpTabs')].forEach(el => el.addEventListener('click', e => {
     const t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.cmpold) { const id = t.dataset.cmpold; cmpOldOpen.has(id) ? cmpOldOpen.delete(id) : cmpOldOpen.add(id); cmpDraw(); return; }
     if (t.dataset.ci != null && t.dataset.it) {                 // 줄 켜고 끄기 — 한 번 더 누르면 빠진다
       const c = CS.cos[+t.dataset.ci], it = t.dataset.it;
       if (!c) return;
@@ -14278,7 +14123,7 @@ function cmpAddCo(k, it) {
       if (n >= 0) CS.m.splice(n, 1); else CS.m.push(t.dataset.met);
       cmpDraw(); return;
     }
-  });
+  }));
   cmpDraw();
 })();
 
@@ -14602,11 +14447,11 @@ let esLow = 0;
 function renderAll() {
   renderFeed();
   renderTabs(); renderCards(); renderCapNote();
-  renderCal();
+  renderCal(); renderBars();                       // 일자별 막대는 캘린더 바로 밑이라 같이 뜬다
   clearTimeout(esLow);
   if (D_FULL) esLow = setTimeout(renderLow, 80);
 }
-function renderLow() { renderGroups(); renderBars(); renderTable(); }
+function renderLow() { renderGroups(); renderTable(); }
 /* 상세창 자료까지 다 왔다 — 아래쪽 칸을 채우고, 기다리던 것(열어 둔 창·실시간 실적·메뉴 이동)을 마저 한다. */
 let esNav = null;
 function esFull(h) {
@@ -14615,8 +14460,7 @@ function esFull(h) {
   if (mdWait && mdKey === mdWait[0] && !document.getElementById('mdBack').hidden) openModal(mdWait[0], mdWait[1]);
   mdWait = null;
   renderCal();
-  SCR = scrBuild();
-  renderMonthly(); bdDraw(); scrDraw(); cmpDraw(); renderLow(); renderFoot();
+  renderMonthly(); bdDraw(); cmpDraw(); renderLow(); renderFoot();
   const q = RTQ; RTQ = [];
   if (q.length) rtTake(q);
   if (esNav && esNav.scrollIntoView) esNav.scrollIntoView({ block: 'start' });
@@ -14625,7 +14469,7 @@ function esFull(h) {
 }
 reslice(); fillFilters(); fillWeeks(); renderFoot(); renderAll();
 if (SIAN) { const c = (/[?&]co=([a-z]{2}:[\w.-]+)/.exec(decodeURIComponent(location.search)) || [])[1], r = c && rowOfKey(c); if (r) openModal(c, r[0]); }   // 시안 보기용
-/* 위 메뉴(시장 현황판·스크리너·일본 월매출)는 주소에 「#…」 를 남기지 않고 내려간다(11/19 회원님: "들어가면 자꾸 일본 월차로 넘어간다").
+/* 위 메뉴(시장 현황판·일본 월매출)는 주소에 「#…」 를 남기지 않고 내려간다(11/19 회원님: "들어가면 자꾸 일본 월차로 넘어간다").
    한 번 누른 「#mnMeta」 가 주소에 남아, 다시 들어오거나 2분마다 새 빌드를 받을 때마다 월매출로 뛰었다. */
 document.querySelectorAll('.samurai-nav a[href^="#"]').forEach(a => a.addEventListener('click', e => {
   const t = document.getElementById(a.getAttribute('href').slice(1));
@@ -14635,7 +14479,7 @@ document.querySelectorAll('.samurai-nav a[href^="#"]').forEach(a => a.addEventLi
   t.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }));
 (() => {
-  const NAV = ['#bdMeta', '#scrMeta', '#mnMeta'];
+  const NAV = ['#bdMeta', '#mnMeta'];
   let y = null;
   try { y = sessionStorage.getItem('esY'); sessionStorage.removeItem('esY'); } catch (_) {}
   if (NAV.includes(location.hash)) {
