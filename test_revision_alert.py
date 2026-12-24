@@ -114,15 +114,15 @@ class RevisionAlertTest(unittest.TestCase):
         self.assertTrue(brief.nums_in(rows(op=(-536e6, 110e6)), text))
         self.assertFalse(brief.nums_in(rows(op=(536e6, 110e6)), text))               # △(적자)를 놓쳤다
 
-    def read(self, title, answer, text="通期連結業績予想 百万円 560 600 625 180 200 230"):
+    def read(self, title, answer, text="通期連結業績予想 百万円 560 600 625 180 200 230", pdf="a.pdf"):
         """AI 가 읽는 길(XBRL 없는 공시) — answer 가 AI 의 답. 알림까지 흘리고 그 사건을 돌려준다."""
         got, finish = [], app.finish
         self.swap(app, "finish", lambda ev, p: (got.append(ev), finish(ev, p)))
         for k, v in {"enabled": lambda: True, "_ask": lambda *a, **k: json.dumps(answer), "pdf_text": lambda *a: text * 3}.items():
             self.swap(brief, k, v)
         self.swap(app, "http_get", lambda *a, **k: b"")
-        app.jp_pre_process({"code": "1111", "name": "시험상사", "time": "15:30", "title": title, "pdf": "a.pdf", "zip": ""}, "2026-12-22")
-        return got[-1]
+        app.jp_pre_process({"code": "1111", "name": "시험상사", "time": "15:30", "title": title, "pdf": pdf, "zip": ""}, "2026-12-22")
+        return got and got[-1]
 
     def test_range_forecast(self):
         """직전 예상이 범위였던 상향(애니컬러 5032) — 숫자 하나만 받던 때는 직전이 비어 상향으로 안 쳤다."""
@@ -139,6 +139,17 @@ class RevisionAlertTest(unittest.TestCase):
         self.assertFalse(app.is_rev(self.read("第2四半期業績予想と実績値との差異に関するお知らせ", a)))      # 이건 실적이다
         app.S.events, a["what"], a["period"] = [], "실적 미리보기", "2027년 3월기 연간"
         self.assertTrue(app.is_rev(self.read("中間業績予想と実績値との差異及び通期業績予想の修正に関するお知らせ", a)))   # 섞인 공시에서 연간 예상을 읽었다(니덱 6594)
+
+    def test_two_filings_in_the_same_minute(self):
+        """같은 분에 상반기 하향과 연간 상향을 따로 냈다 — 먼저 다룬 하향이 뒤엣것을 '이미 다룬 것'으로 지우지 않는다."""
+        t, a = "業績予想の修正に関するお知らせ", {"what": "가이던스 수정", "period": "2027년 3월기 상반기", "rows": [{"n": "영업이익", "prev": 230e6, "now": 180e6}]}
+        self.read(t, a)
+        self.assertEqual(self.sent, [])
+        a = dict(a, period="2027년 3월기 연간", rows=[{"n": "영업이익", "prev": 180e6, "now": 230e6}])
+        self.read(t, a, pdf="b.pdf")
+        self.assertEqual(len(self.sent), 1, self.log)
+        self.assertFalse(self.read(t, a, pdf="b.pdf"))                               # 켤 때 다시 훑어도 같은 문서는 안 본다
+        self.assertEqual(len(app.S.events), 2)
 
     def test_unread_filing_is_read_again(self):
         """AI 계정이 모두 한도로 쉬거나 원문을 못 받은 공시 — '숫자 없음'으로 끝내지 않고 풀리면 다시 읽는다."""
@@ -181,6 +192,20 @@ class RevisionAlertTest(unittest.TestCase):
         self.assertEqual((self.sent, ev["tg"], ev["tgWhy"], app.PEND), ([], False, "가이던스 상향 아님", {}))
         self.assertIs(app.S.get(ev["id"]), ev)                                       # 사이트에는 남는다
 
+    def test_undelivered_one_is_not_judged_again(self):
+        """보내기로 한 하향 알림이 텔레그램에만 못 닿았다 — 다시 보낼 때 「가이던스 상향 아님」으로 접지 않는다."""
+        ev = self.event(rows(op=(3e9, 2e9)))
+        app.finish(dict(ev, _pend=True, tgTry=1), None)
+        self.assertEqual(len(self.sent), 1, self.log)
+
+    def test_sector_from_an_earlier_event(self):
+        """결산을 낸 뒤 달력 줄에 업종이 비는 회사(4465 화학) — 앞서 본 사건의 업종으로 거른다."""
+        app.H.rows_by_key["jp:1111"][0][5] = ""
+        app.S.events = [{"id": "앞 결산", "key": "jp:1111", "sector": "화학"}]
+        a = {"what": "가이던스 수정", "period": "2027년 3월기 연간", "rows": [{"n": "영업이익", "prev": 200e6, "now": 230e6}]}
+        ev = self.read("業績予想の修正に関するお知らせ", a)
+        self.assertEqual((ev["sector"], ev["tgWhy"], self.sent), ("화학", "업종 제외", []))
+
     def test_left_out_company(self):
         app.H.D["out"] = ["jp:1111"]
         ev = self.event(rows(op=(1e9, 3e9)))                                         # +200% 여도
@@ -197,14 +222,30 @@ class RevisionAlertTest(unittest.TestCase):
         app.TGDAY.add(app._tgday_key(tan))
         self.assertTrue(app._tg_already(rev))                                        # 결산 알림에 이미 실렸다
 
+    def test_flash_and_revision_on_the_same_day(self):
+        """실적 속보와 예상 상향을 같은 날 따로 냈다 — 서로 다른 소식이라 막지 않는다."""
+        flash, rev = self.event(rows(op=(1e9, 2e9)), what="실적 미리보기"), self.event(rows(op=(2e9, 3e9)))
+        for a, b in ((flash, rev), (rev, flash)):
+            app.TGDAY.clear()
+            app.TGDAY.add(app._tgday_key(a))
+            app.S.events = [dict(a, t_tg="x", id="앞엣것")]
+            self.assertTrue(app._tg_already(a))
+            self.assertFalse(app._tg_already(b))
+
     def test_same_raise_is_not_told_twice(self):
         app.GD.rev = {"1111": {"2027-03": [["2026-12-22", [4e10, 3e9, 2e9]]]}}
         tan = dict(self.event(None, day="2027-02-10"), guide={"end": "2027-03-31", "prev": [4e10, 2e9, 1e9], "now": [4e10, 3e9, 2e9]})
         app.guide_told(tan)
         self.assertEqual(tan["guide"]["prev"][1], 2e9)                               # 알린 적 없으면 앞 결산단신과 견준다
         app.TGDAY.add("jp:1111/pre|2026-12-22")
+        app.H.rows_by_key["jp:1111"].append(["2027-02-08", "1111", "시험상사", "", "", "소매", "", "", "", "jp", "", 2.0, "", "", 0])   # 예정일(이틀 전)에 안 나왔다
         app.guide_told(tan)
-        self.assertEqual(tan["guide"]["prev"][1], 3e9)
+        self.assertEqual((tan["guide"]["prev"][1], app.guide_status(tan)[0]), (3e9, "유지"))
+        self.assertIn("급상향 (순이익 +100.0%)", app.tg_pick(tan, [])[1])              # 급상향이라 알리던 작은 회사의 결산 알림은 예전처럼 간다
+        app.GD.rev["1111"]["2027-03"][0][1][1] = None                                # 영업이익을 안 적은 수정 공시
+        tan["guide"]["prev"] = [4e10, 2e9, 1e9]
+        app.guide_told(tan)
+        self.assertEqual(tan["guide"]["prev"], [4e10, 2e9, 2e9])                     # 없는 칸은 앞 결산 값과 견준다
 
 
 if __name__ == "__main__":
