@@ -9624,6 +9624,50 @@ body.ph .topbar { position:relative; }
 .md .hdtab tr.hdf > * { background:#1f1e16 !important; }
 button, select, input { font-family:inherit; }   /* 폰 「닫기」·주가 기간 버튼이 Arial 로 떴다 */
 .pxb { font-family:inherit; }
+/* 상세창 「다」(12/24 회원님: "다 로 하되 순서는 지금처럼 시총 PER 주주구성 먼저") — 창 폭 1000 은 그대로 둔다(넓히면 텔레그램으로 보낼 때 글씨가 작아진다).
+   이름·탭·단추를 위에 붙는 한 줄(.mdhd)로 모으고, 발표 시각·업종·시장은 칸 한 줄로. 안쪽 순서는 finBlock 그대로. */
+.mdback { padding:28px 24px; }
+.md { padding:0 32px 26px; max-height:calc(100vh - 56px); scroll-padding-top:96px; }
+.mdhd { position:sticky; top:0; z-index:30; display:flex; align-items:center; gap:14px; min-height:78px; margin:0 -32px 20px; padding:0 32px;
+  background:#141b22; border-bottom:1px solid var(--ln); }
+.md .mdhd .mt { display:flex; align-items:center; gap:14px; margin:0; min-width:0; font-size:32px; font-weight:800; letter-spacing:-.03em; line-height:1.15; color:#fff; }
+.mdhd .mt .fl { flex:none; font-size:28px; }
+.mdhd .mt .cd { font-size:22px; font-weight:700; letter-spacing:0; color:var(--mk); white-space:nowrap; }
+.md .mdhd .ms { flex:1 1 0; min-width:0; margin:0; font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.mdhd .mdtabs { margin:0; border:0; align-self:stretch; flex:none; }
+.mdhd .mdtabs button { margin:0; padding:0 20px; font-size:20px; font-weight:600; color:var(--sub); border:0; }
+.mdhd .mdtabs button.on { color:var(--a3); font-weight:800; box-shadow:inset 0 -4px 0 var(--a3); }
+.mdhd .cmpadd, .mdhd .phx { display:block; flex:none; float:none; position:static; margin:0; height:46px; padding:0 16px; border:1px solid #3a4a57; background:none; color:var(--fg);
+  font-size:16.5px; font-weight:700; white-space:nowrap; cursor:pointer; }
+.mdhd .cmpadd[hidden] { display:none; }
+.mdhd .cmpadd:hover, .mdhd .phx:hover { background:#22303c; }
+.md dl { display:flex; gap:0; margin:0 0 20px; border:1px solid var(--ln); }
+.md dl[hidden] { display:none; }
+.md dl > div { flex:1 1 auto; padding:11px 16px 12px; border-right:1px solid var(--ln); }
+.md dl > div:last-child { border-right:0; }
+.md dt { font-size:15px; margin-bottom:2px; }
+.md dd { font-size:18px; font-weight:700; }
+.md .biz { background:none; border:0; padding:0; margin:0 0 20px; font-size:20px; font-weight:600; }
+#mdFin, #mdCC { margin-top:0; }
+body.ph .md { padding:0 14px 40px; scroll-padding-top:120px; }
+body.ph .mdhd { flex-wrap:wrap; gap:0 10px; margin:0 -14px 14px; padding:10px 14px 0; min-height:0; }
+body.ph .md .mdhd .mt { flex:1 1 calc(100% - 90px); width:0; font-size:22px; gap:9px; min-height:42px; }
+body.ph .mdhd .mt > span:nth-child(2) { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+body.ph .mdhd .mt .fl { font-size:20px; }
+body.ph .mdhd .mt .cd { font-size:16px; }
+body.ph .md .mdhd .ms { display:none; }
+body.ph .md .mdhd .phx { display:block; position:static; float:none; order:1; margin:0; flex:none; height:40px; font-size:15px; padding:0 13px; }
+body.ph .mdhd .mdtabs { order:3; height:46px; }
+body.ph .mdhd .mdtabs button { font-size:18px; padding:0 16px; }
+body.ph .mdhd .cmpadd { order:4; margin:3px 0 3px auto; height:38px; font-size:14.5px; padding:0 12px; }
+body.ph .md dl { flex-wrap:wrap; }
+body.ph .md dl > div { padding:9px 11px; }
+/* 폰 컨콜 톤 표 — 칸이 좁아 「자신 있음」이 잘렸다 */
+body.ph .cctone { width:100% !important; table-layout:fixed; }
+body.ph .cctone th, body.ph .cctone td, body.ph .cctone th *, body.ph .cctone td * { font-size:12.5px !important; letter-spacing:-.04em; }
+body.ph .cctone th, body.ph .cctone td { padding-left:3px !important; padding-right:3px !important; }
+body.ph .cctone thead th .now { display:none; }
+body.ph .md dt { font-size:13px; } body.ph .md dd { font-size:15px; }
 /* 아래쪽 구역까지 같은 각진 표로(회원님 12/23) */
 /* 표·상자 공통 */
 .mnboard,.mnnews,.mncompany .mnticker,.mnnews .mnnewsmore,.mnbar select,.board .bdc,.board .bdl,.board .bds,.board .ld .lw,.board .bar i,.scrsecs summary,.scrsecs > div,.scrpre button,.scrwrap,.scroll,.qtag,.gbox,.chartbox,.mcard,.mnrows { border-radius:0; }
@@ -9875,11 +9919,14 @@ button, select, input { font-family:inherit; }   /* 폰 「닫기」·주가 기
 
 <div class="mdback" id="mdBack" hidden>
   <div class="md" role="dialog" aria-modal="true">
-    <button class="phx" id="mdX" aria-label="닫기">✕ 닫기</button>
-    <p class="mt" id="mdTitle"></p>
-    <p class="ms" id="mdSub"></p>
+    <div class="mdhd">
+      <p class="mt" id="mdTitle"></p>
+      <p class="ms" id="mdSub"></p>
+      <div class="mdtabs" id="mdTabs" hidden><button type="button" data-p="fin" class="on">실적</button><button type="button" data-p="cc">컨콜</button></div>
+      <button type="button" class="cmpadd" id="mdCmp" hidden>비교에 더하기</button>
+      <button type="button" class="phx" id="mdX">닫기</button>
+    </div>
     <dl id="mdList"></dl>
-    <div class="mdtabs" id="mdTabs" hidden><button type="button" data-p="fin" class="on">실적</button><button type="button" data-p="cc">컨콜</button></div>
     <div id="mdFin"></div>
     <div id="mdCC" hidden></div>
     <div class="mact">
@@ -11004,16 +11051,9 @@ function openMonthly(code) {
   if (!rows.length) return;
   const r = rows[rows.length - 1];
   mdKey = key;
-  document.getElementById('mdTitle').innerHTML = FL('jp') + ' ' + esc(r[3]) +
-    ' (' + esc(code) + ')';
-  document.getElementById('mdSub').textContent = r[4] && r[4] !== r[3] ? r[4] : '';
-  document.getElementById('mdList').innerHTML =
-    '<dt>최근 월차 발표</dt><dd>' +
-      (r[11] === 'official' ? esc(r[0]) : '미확인') + '</dd>' +
-    '<dt>대상월</dt><dd>' + esc(r[5] || '—') + '</dd>' +
-    (r[9] ? '<dt>시가총액</dt><dd>' + capKo(r[9]) + '</dd>' : '') +
-    (r[10] ? '<dt>업종</dt><dd>' + esc(r[10]) + '</dd>' : '') +
-    '<dt>시장</dt><dd>일본</dd>';
+  mdHead('jp', r[3], code, r[4] && r[4] !== r[3] ? r[4] : '', key);
+  mdInfo([['최근 월차 발표', r[11] === 'official' ? esc(r[0]) : '미확인'], ['대상월', esc(r[5] || '—')],
+    r[9] && ['시가총액', capKo(r[9])], r[10] && ['업종', esc(r[10])], ['시장', '일본']]);
   const L = links('jp', code);
   const a1 = document.getElementById('mdLink1'), a2 = document.getElementById('mdLink2');
   a1.textContent = L[0]; a1.href = L[1];
@@ -11238,14 +11278,26 @@ function coLoad(k) {
   }).catch(() => { CO[k] = 0; });
 }
 let mdWait = null;
+/* 상세창 위 한 줄(이름·코드·비교 단추)과 정보 칸 — openModal·openMonthly 가 같이 쓴다 */
+function mdHead(m, name, code, sub, k) {
+  const t = document.getElementById('mdTitle'), s = document.getElementById('mdSub'), c = document.getElementById('mdCmp');
+  t.innerHTML = FL(m) + '<span>' + esc(name) + '</span><span class="cd m-' + m + '">' + esc(code) + '</span>';
+  s.textContent = s.title = sub;
+  c.hidden = !(k && D.fin && D.fin[k]);
+  if (c.dataset.k !== k) c.textContent = '비교에 더하기';
+  c.dataset.k = k || '';
+}
+function mdInfo(rows) {
+  document.getElementById('mdList').innerHTML = rows.filter(Boolean).map(x => '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>').join('');
+}
+
 function openModal(k, dt) {
   const r = (byDate.get(dt) || []).find(x => keyOf(x) === k) || rowOfKey(k);
   if (!r) return;
   mdKey = k;
   if (!D_FULL) {                              // 자료가 아직 오는 중 — 창만 먼저 열고, 다 오면 esFull 이 다시 연다
     mdWait = [k, dt];
-    document.getElementById('mdTitle').innerHTML = FL(r[9]) + ' ' + esc(r[2]) + ' (' + esc(r[1]) + ')';
-    document.getElementById('mdSub').textContent = '불러오는 중…';
+    mdHead(r[9], r[2], r[1], '불러오는 중…', '');
     for (const id of ['mdList', 'mdFin']) document.getElementById(id).innerHTML = '';
     document.getElementById('mdTabs').hidden = true;
     document.getElementById('mdBack').hidden = false;
@@ -11253,21 +11305,17 @@ function openModal(k, dt) {
   }
   try { coLoad(k); } catch (e) {}
   const nt = NOTE[k], m = r[9], code = r[1];
-  document.getElementById('mdTitle').innerHTML =
-    FL(m) + ' ' + esc(r[2]) + ' (' + esc(code) + ')' +
-    (D.fin && D.fin[k] ? ' <button type="button" class="btn cmpadd" data-k="' + esc(k) + '">📊 비교에 더하기</button>' : '');
-  document.getElementById('mdSub').textContent =
-    altOf(r).concat(r[8] === 0 ? ['한글 표기는 기계 변환'] : []).join(' · ');
+  mdHead(m, r[2], code, altOf(r).concat(r[8] === 0 ? ['한글 표기는 기계 변환'] : []).join(' · '), k);
   const dd = Math.round((parse(r[0]) - parse(D.today)) / 86400000);
   const dn = doneInfo(r);
-  document.getElementById('mdList').innerHTML =      // 발표일·분기·테마 줄은 뺐다(회원님 11/03)
-    (!r[0] ? '<dt>실적 발표일</dt><dd>아직 잡히지 않음 <span class="dim">' + (m === 'kr' ? '(발표일 공시를 아직 못 받은 회사)' : '(실적 캘린더에 날짜가 없는 회사 — 갓 상장했거나 일정을 못 받은 회사)') + '</span></dd>' : '') +
-    (r[10] ? '<dt>발표 시각</dt><dd>' + esc(r[10]) +
-             (r[10] === '장전' ? ' (Before Open)' : r[10] === '장중' ? ' (Market Hours)' : ' (After Close)') +
-             (r[13] ? ' · 한국 ' + esc(r[12].slice(5).replace('-', '/')) + ' ' + r[13] + (r[14] === 2 ? ' (회사 예정 시각)' : r[14] ? ' (실제 공시 시각)' : '경') : '') + '</dd>' : '') +
-    (r[11] || liveCap(k) ? '<dt>시가총액</dt><dd>' + capKo(r[11], k) + '</dd>' : '') +
-    (r[5] ? '<dt>업종</dt><dd>' + esc(r[5]) + '</dd>' : '') +
-    '<dt>시장</dt><dd>' + esc(MKT[m].ko) + (r[6] ? ' · ' + esc(r[6]) : '') + '</dd>';
+  const fcst = fcstTable(m, code);
+  mdInfo([                                          // 발표일·분기·테마 줄은 뺐다(회원님 11/03)
+    !r[0] && ['실적 발표일', '아직 잡히지 않음 <span class="dim">' + (m === 'kr' ? '(발표일 공시를 아직 못 받은 회사)' : '(실적 캘린더에 날짜가 없는 회사)') + '</span>'],
+    r[10] && ['발표 시각', (r[13] ? esc(r[12].slice(5).replace('-', '/')) + ' ' + r[13] + (r[14] === 2 ? ' (회사 예정 시각)' : r[14] ? ' (실제 공시 시각)' : '경') + ' · ' : '') + esc(r[10])],
+    // 연간 표 위에 시총 상자가 있으면 여기서는 뺀다 — 같은 값이 두 번 나왔다
+    !fcst.includes('class="capbox"') && (r[11] || liveCap(k)) && ['시가총액', capKo(r[11], k)],
+    r[5] && ['업종', esc(r[5])],
+    ['시장', esc(MKT[m].ko) + (r[6] ? ' · ' + esc(r[6]) : '')]]);
   const L = links(m, code);
   const a1 = document.getElementById('mdLink1'), a2 = document.getElementById('mdLink2');
   a1.textContent = L[0]; a1.href = L[1];
@@ -11295,12 +11343,15 @@ function ccReset(k) {
   tabs.hidden = !has;
   tabs.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.p === 'fin'));
   document.getElementById('mdFin').hidden = false;
+  document.getElementById('mdList').hidden = false;
   const cc = document.getElementById('mdCC'); cc.hidden = true; cc.innerHTML = '';
 }
 function ccTab(p) {
   CC.tab = p;
   document.querySelectorAll('#mdTabs button').forEach(b => b.classList.toggle('on', b.dataset.p === p));
   document.getElementById('mdFin').hidden = p !== 'fin';
+  document.getElementById('mdList').hidden = p !== 'fin';
+  document.querySelector('#mdBack .md').scrollTop = 0;
   const cc = document.getElementById('mdCC'); cc.hidden = p !== 'cc';
   if (p !== 'cc') return;
   const k = CC.k, f = k.replace(':', '_');
@@ -13383,6 +13434,7 @@ function finChart(f, rg) {
 }
 function closeModal() { document.getElementById('mdBack').hidden = true; mdKey = null; }
 document.getElementById('mdClose').onclick = closeModal;
+document.getElementById('mdX').onclick = () => closeModal();
 document.getElementById('mdBack').onclick = e => {
   if (e.target.id === 'mdBack') closeModal();
 };
@@ -14201,9 +14253,9 @@ function cmpAddCo(k, it) {
       cmpDraw(); return;
     }
   });
-  document.addEventListener('click', e => {                     // 상세창의 「📊 비교에 더하기」
+  document.addEventListener('click', e => {                     // 상세창의 「비교에 더하기」
     const m = e.target.closest && e.target.closest('.cmpadd');
-    if (m) { cmpAddCo(m.dataset.k, 'tot'); m.textContent = '✓ 비교에 들어감 — 「실적 비교」 칸'; }
+    if (m) { cmpAddCo(m.dataset.k, 'tot'); m.textContent = '비교에 넣음'; }
   });
   cmpDraw();
 })();
