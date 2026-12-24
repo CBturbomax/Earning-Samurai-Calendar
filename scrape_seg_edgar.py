@@ -72,6 +72,7 @@ import os
 import re
 import sys
 import time
+import http.client
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -106,6 +107,9 @@ IDX_QUARTERS = int(os.environ.get("SEG_EDGAR_IDX_QUARTERS", "3"))
 PER_CIK = int(os.environ.get("SEG_EDGAR_PER_CIK", "2"))
 PAUSE = float(os.environ.get("SEG_EDGAR_PAUSE", "0.13"))   # SEC 는 초당 10건까지
 GIVE_UP_AFTER = 8
+# **한 실행이 쓰는 시간**. 단계 한도가 25분인데 서류 한 장이 1.1초(12/24 — 예전 0.4초)로 느려져 2,200장이면 40분이다. 한도에 걸려 죽으면 받은 것이
+# 통째로 날아간다(12/24 규칙을 바꾼 뒤 첫 실행이 600장을 받고 한 번 끊겨 전부 버렸다). 시간이 되면 멈추고 저장한다 — 나머지는 다음 실행이 잇는다.
+MAX_SECS = float(os.environ.get("SEG_EDGAR_SECS", "1080"))
 
 # 인스턴스가 아닌 XBRL 곁다리 파일들. 이름으로 걸러낸다.
 NOT_INSTANCE = re.compile(r"_(cal|def|lab|pre)\.xml$|^FilingSummary\.xml$", re.I)
@@ -128,7 +132,7 @@ def get(url, timeout=120, binary=True):
         if e.code == 404:
             return None
         raise ss.Blocked(f"HTTP {e.code} {url}")
-    except (urllib.error.URLError, TimeoutError, OSError, ValueError, EOFError) as e:
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError, EOFError, http.client.HTTPException) as e:      # 받다 끊긴 것(IncompleteRead)은 OSError 가 아니다
         raise ss.Blocked(f"{e} {url}")
 
 
@@ -682,7 +686,11 @@ def main():
     facts_by_cik, pairs_by_cik = {}, {}
     ok = miss = 0
     streak = 0
-    for cik, acc, filed, form in todo[:PER_RUN]:
+    t0 = time.monotonic()
+    for i, (cik, acc, filed, form) in enumerate(todo[:PER_RUN]):
+        if time.monotonic() - t0 > MAX_SECS:
+            print(f"  {MAX_SECS / 60:.0f}분이 지나 여기서 멈추고 저장한다 — 이번에 본 서류 {i:,}건")
+            break
         OPFORM[acc] = form
         try:
             url = instance_url(cik, acc)
@@ -712,6 +720,9 @@ def main():
             print(f"  ! {acc}: {e}", file=sys.stderr)
             seen(acc)
             continue
+        except Exception as e:                       # noqa: BLE001 — 서류 한 장 때문에 나머지를 버리지 않는다. 본 것으로 치지 않아 다음에 다시 본다
+            print(f"  ! {acc}: 뜯다가 {e!r}", file=sys.stderr)
+            continue
         absorb(facts_by_cik, pairs_by_cik, cik, filed, acc, rows)
         seen(acc)
         ok += 1
@@ -721,7 +732,7 @@ def main():
 
     old["opdone"] = sorted(opdone)[-20000:]
     made = save(old, facts_by_cik, pairs_by_cik, by_cik, done)
-    left = max(0, len(todo) - PER_RUN)
+    left = sum(1 for x in todo if x[1] not in done)
     print(f"\n서류 {ok:,}건 · 부문이 없던 서류 {miss:,}건 · 기록을 만든 종목 {made:,}")
     print(f"총 {old['count']:,}종목 -> {OUT}" + (f" · 남은 서류 {left:,}건" if left else ""))
 

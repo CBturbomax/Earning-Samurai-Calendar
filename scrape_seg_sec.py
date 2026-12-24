@@ -76,6 +76,7 @@ import os
 import re
 import sys
 import time
+import http.client
 import urllib.error
 import urllib.request
 import zipfile
@@ -162,7 +163,7 @@ def fetch(url, timeout=240):
         if e.code in (403, 404):
             return None                      # 아직 안 나온 분기
         raise Blocked(f"HTTP {e.code}")
-    except (urllib.error.URLError, TimeoutError, OSError) as e:
+    except (urllib.error.URLError, TimeoutError, OSError, http.client.HTTPException) as e:
         raise Blocked(str(e))
 
 
@@ -177,7 +178,7 @@ def exists(q):
         if e.code in (403, 404):
             return False
         raise Blocked(f"HTTP {e.code}")
-    except (urllib.error.URLError, TimeoutError, OSError) as e:
+    except (urllib.error.URLError, TimeoutError, OSError, http.client.HTTPException) as e:
         raise Blocked(str(e))
 
 

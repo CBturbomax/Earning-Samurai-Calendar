@@ -21,6 +21,7 @@ import json
 import re
 import sys
 import time
+import http.client
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -90,7 +91,7 @@ def fetch(symbols):
             else:
                 print(f"    HTTP {e.code}", file=sys.stderr, flush=True)
             continue
-        except (urllib.error.URLError, TimeoutError, OSError, ValueError) as e:
+        except (urllib.error.URLError, TimeoutError, OSError, ValueError, http.client.HTTPException) as e:
             print(f"    응답 이상 ({e})", file=sys.stderr, flush=True)
             continue
 
@@ -111,6 +112,8 @@ def fx_rates(currencies):
     out = {"USD": 1.0}
     for r in rows:
         sym = (r.get("symbol") or "").replace("=X", "")
+        if len(sym) == 6 and sym.startswith("USD"):     # 야후가 같은 것을 가끔 'USDJPY=X' 로 돌려준다 — 그때마다 엔 환율이 빠져 일본 1,716곳의 연간 표가 사라졌다(12/24)
+            sym = sym[3:]
         px = r.get("regularMarketPrice")
         if sym and isinstance(px, (int, float)) and px > 0:
             out[sym] = float(px)
