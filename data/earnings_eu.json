@@ -1,13 +1,13 @@
 {
  "source": "stockanalysis.com 개요 페이지의 다음 발표일 (scrape_eu.py)",
- "ts": "2026-12-24T12:48",
+ "ts": "2026-12-24T22:13",
  "companies": {
   "OR": {
    "name": "로레알",
    "en": "L'Oréal",
    "sector": "화장품·미용",
    "cur": "EUR",
-   "cap": 242471651565.0
+   "cap": 243191626776.0
   },
   "BEI": {
    "name": "바이어스도르프",
@@ -28,35 +28,35 @@
    "en": "Interparfums",
    "sector": "화장품·미용",
    "cur": "EUR",
-   "cap": 3013264117.0
+   "cap": 3022044024.0
   },
   "PUIG": {
    "name": "푸이그",
    "en": "Puig Brands",
    "sector": "화장품·미용",
    "cur": "EUR",
-   "cap": 12234704738.0
+   "cap": 12313565634.0
   },
   "MC": {
    "name": "LVMH",
    "en": "LVMH",
    "sector": "명품·의류",
    "cur": "EUR",
-   "cap": 184739625395.0
+   "cap": 184024631516.0
   },
   "RMS": {
    "name": "에르메스",
    "en": "Hermès",
    "sector": "명품·의류",
    "cur": "EUR",
-   "cap": 126266390588.0
+   "cap": 126423503476.0
   },
   "KER": {
    "name": "케링",
    "en": "Kering",
    "sector": "명품·의류",
    "cur": "EUR",
-   "cap": 18461418927.0
+   "cap": 18532537570.0
   },
   "MONC": {
    "name": "몽클레르",
@@ -70,7 +70,7 @@
    "en": "Inditex",
    "sector": "명품·의류",
    "cur": "EUR",
-   "cap": 185529948547.0
+   "cap": 185966049837.0
   },
   "HM.B": {
    "name": "H&M",
@@ -98,21 +98,21 @@
    "en": "ASML",
    "sector": "반도체",
    "cur": "EUR",
-   "cap": 485802460541.0
+   "cap": 484431213200.0
   },
   "ASM": {
    "name": "ASMI",
    "en": "ASM International",
    "sector": "반도체",
    "cur": "EUR",
-   "cap": 30334701600.0
+   "cap": 30359966377.0
   },
   "BESI": {
    "name": "BE세미컨덕터",
    "en": "BE Semiconductor",
    "sector": "반도체",
    "cur": "EUR",
-   "cap": 11321032822.0
+   "cap": 11333132252.0
   },
   "IFX": {
    "name": "인피니언",
@@ -126,7 +126,7 @@
    "en": "STMicroelectronics",
    "sector": "반도체",
    "cur": "USD",
-   "cap": 37941078912.0
+   "cap": 37990271731.0
   },
   "ATS": {
    "name": "AT&S",
@@ -147,7 +147,7 @@
    "en": "Schneider Electric",
    "sector": "전력기기·전선",
    "cur": "EUR",
-   "cap": 139172608447.0
+   "cap": 138643546789.0
   },
   "ABBN": {
    "name": "ABB",
@@ -168,7 +168,7 @@
    "en": "Nexans",
    "sector": "전력기기·전선",
    "cur": "EUR",
-   "cap": 4500669229.0
+   "cap": 4487598554.0
   },
   "NKT": {
    "name": "NKT",
