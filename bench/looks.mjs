@@ -12,5 +12,8 @@ export const L={
   ['엔비디아 창',null,()=>{openHit(fqSearch('NVDA')[0]);}],['미쓰비시중공업 창',null,()=>{closeModal();openHit(fqSearch('7011')[0]);}],['텐센트 창',null,()=>{closeModal();openHit(fqSearch('00700')[0]);}],
   ['닫고 다음 주',null,()=>{closeModal();document.getElementById('wNext').click();}],['월매출 오른쪽 끝',null,()=>{closeModal();document.getElementById('mnMeta').scrollIntoView();}],
   ['월매출 많이 는 순',null,()=>{document.querySelector('[data-mnquick="up"]').click();}],
+  ['월매출 중간까지 내림',null,()=>{document.querySelector('#mnList .mnboard').scrollTop=9000;}],
+  ['월매출 맨 끝',null,()=>{const b=document.querySelector('#mnList .mnboard');b.scrollTop=1e7;}],
+  ['월매출 줄 전부 글자',null,()=>{if(typeof mnMore!=='undefined'&&mnMore)mnMore(1e9);window.__mn=document.querySelector('#mnList .mnboard').innerHTML.replace(/<tr class="mnrest.*?<\/tr>/,'');}],
   ['주소로 회사','earn/?co=jp:3360',()=>new Promise(r=>{const t=()=>document.querySelector('#mdFin svg')?setTimeout(r,800):setTimeout(t,50);t()})]],
 };
