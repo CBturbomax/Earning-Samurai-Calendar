@@ -13,7 +13,7 @@ import re
 import sys
 from collections.abc import Mapping
 
-_MKT = re.compile(r"^(us|jp|hk):")
+_MKT = re.compile(r"^(us|jp|hk|kr|eu):")
 TAG = '<script id="payload" type="application/json">'
 
 

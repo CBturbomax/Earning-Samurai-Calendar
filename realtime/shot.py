@@ -183,7 +183,7 @@ window.tgBuild = function (ev, gh) {
 """
 
 
-_MKT = re.compile(r"^(us|jp|hk):")
+_MKT = re.compile(r"^(us|jp|hk|kr|eu):")
 PAYLOAD_TAG = '<script id="payload" type="application/json">'
 
 
