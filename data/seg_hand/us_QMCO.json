@@ -1,0 +1,114 @@
+{
+ "key": "us:QMCO",
+ "cur": "USD",
+ "unit": "million",
+ "note": "공시에서 읽어 옮긴 값(2026-12-24 빈칸 채우기)",
+ "ord": {
+  "names": [
+   "수주잔고"
+  ],
+  "kind": {
+   "수주잔고": "stock"
+  },
+  "periods": [
+   {
+    "end": "2020-06-30",
+    "months": 3,
+    "v": {
+     "수주잔고": 2.0
+    },
+    "src": "2021-08-09 보도자료"
+   },
+   {
+    "end": "2021-03-31",
+    "months": 3,
+    "v": {
+     "수주잔고": 14.0
+    },
+    "src": "2021-08-09 보도자료"
+   },
+   {
+    "end": "2021-06-30",
+    "months": 3,
+    "v": {
+     "수주잔고": 30.0
+    },
+    "src": "2021-11-03 보도자료"
+   },
+   {
+    "end": "2021-09-30",
+    "months": 3,
+    "v": {
+     "수주잔고": 50.0
+    },
+    "src": "2021-11-03 보도자료"
+   },
+   {
+    "end": "2021-12-31",
+    "months": 3,
+    "v": {
+     "수주잔고": 62.0
+    },
+    "src": "2022-02-09 보도자료"
+   },
+   {
+    "end": "2022-03-31",
+    "months": 3,
+    "v": {
+     "수주잔고": 60.0
+    },
+    "src": "2022-06-08 보도자료"
+   },
+   {
+    "end": "2022-06-30",
+    "months": 3,
+    "v": {
+     "수주잔고": 46.8
+    },
+    "src": "2022-08-04 보도자료"
+   },
+   {
+    "end": "2022-09-30",
+    "months": 3,
+    "v": {
+     "수주잔고": 96.1
+    },
+    "src": "2022-11-02 보도자료"
+   },
+   {
+    "end": "2026-09-30",
+    "months": 3,
+    "v": {
+     "수주잔고": 100.0
+    },
+    "src": "2026-11-09 보도자료"
+   }
+  ],
+  "marks": [],
+  "basis": {
+   "수주잔고": "회사가 금액을 밝힌 분기만. 1Q22는 '6,000만 달러 넘음', 3Q26은 '1억 달러 가까이'라는 어림수"
+  },
+  "find": {
+   "수주잔고": [
+    {
+     "re": "record backlog of (?:nearly |approximately |over |more than )?\\$([\\d.,]+) (billion|million)"
+    },
+    {
+     "re": "Backlog at quarter end was (?:a record )?\\$([\\d.,]+) (billion|million)"
+    },
+    {
+     "re": "Backlog reached a record \\$([\\d.,]+) (billion|million)"
+    },
+    {
+     "re": "Backlog remained near record level of over \\$([\\d.,]+) (billion|million)"
+    },
+    {
+     "re": "Ended the quarter with \\$([\\d.,]+) (billion|million) in backlog"
+    },
+    {
+     "re": "backlog has grown to \\$([\\d.,]+) (billion|million)"
+    }
+   ]
+  }
+ }
+}

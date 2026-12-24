@@ -138,12 +138,14 @@ def title_period(title, fy_end=12):
 def hand_recs(only=()):
     """손값 홍콩 회사 — 사업부 줄이 있는 것만. AI 가 앞서 채운 기간을 합친 모양으로 돌려준다."""
     ai = (_read(OUT, {}).get("stocks") or {})
+    files = set()        # 손값 사업부가 있는 회사. 지역·수주·실적만 든 손값 파일(12/24)은 여기 안 든다 — AI 가 이은 사업부가 계속 자란다
     for p in sorted((HERE / "data" / "seg_hand").glob("hk_*.json")):
         rec = _read(p, {})
         key = rec.get("key")
         g = rec.get("seg") or {}
         if not key or not g.get("names") or not g.get("periods"):
             continue
+        files.add(key)
         if only and key not in only:
             continue
         names = list(g["names"])
@@ -155,7 +157,6 @@ def hand_recs(only=()):
                     names.append(n)
         yield key, rec, names, per
     # 손값 파일이 없고 AI 가 옛 공고로 처음 만든 회사(ai_seg_back.py — 파마론 등)도 새 기간을 잇는다
-    files = {p.stem.replace("_", ":", 1) for p in (HERE / "data" / "seg_hand").glob("hk_*.json")}
     for key, st in ai.items():
         if key in files or not st.get("names") or not st.get("periods") or (only and key not in only):
             continue

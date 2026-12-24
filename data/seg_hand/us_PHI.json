@@ -1,0 +1,740 @@
+{
+ "key": "us:PHI",
+ "cur": "PHP",
+ "unit": "million",
+ "note": "공시에서 읽어 옮긴 값(2026-12-24 빈칸 채우기) — 사업부: 외부 고객 매출 · 수주: 1년 넘는 계약의 남은 이행의무",
+ "seg": {
+  "names": [
+   "유선통신",
+   "무선",
+   "기타"
+  ],
+  "periods": [
+   {
+    "end": "2018-03-31",
+    "months": 3,
+    "label": "1Q18",
+    "v": {
+     "유선통신": 18376.0,
+     "무선": 21823.0,
+     "기타": 308.0
+    },
+    "src": "6-K 부문 주석 External customers(누계 차감, 다음 해 공시의 전년 칸 우선)"
+   },
+   {
+    "end": "2018-06-30",
+    "months": 3,
+    "label": "2Q18",
+    "v": {
+     "유선통신": 19479.0,
+     "무선": 21956.0,
+     "기타": 297.0
+    },
+    "src": "6-K 부문 주석 External customers(누계 차감, 다음 해 공시의 전년 칸 우선)"
+   },
+   {
+    "end": "2018-09-30",
+    "months": 3,
+    "label": "3Q18",
+    "v": {
+     "유선통신": 19131.0,
+     "무선": 21472.0,
+     "기타": 309.0
+    },
+    "src": "6-K 부문 주석 External customers(누계 차감, 다음 해 공시의 전년 칸 우선)"
+   },
+   {
+    "end": "2018-12-31",
+    "months": 3,
+    "label": "4Q18",
+    "v": {
+     "유선통신": 18882.0,
+     "무선": 21942.0,
+     "기타": 214.0
+    },
+    "src": "20-F 부문 주석 External customers(누계 차감, 다음 해 공시의 전년 칸 우선)"
+   },
+   {
+    "end": "2019-03-31",
+    "months": 3,
+    "label": "1Q19",
+    "v": {
+     "유선통신": 18658.0,
+     "무선": 21960.0
+    },
+    "src": "6-K 부문 주석 External customers(누계 차감, 다음 해 공시의 전년 칸 우선)"
+   },
+   {
+    "end": "2019-06-30",
+    "months": 3,
+    "label": "2Q19",
+    "v": {
+     "유선통신": 18328.0,
+     "무선": 23038.0
+    },
+    "src": "6-K 부문 주석 External customers(누계 차감, 다음 해 공시의 전년 칸 우선)"
+   },
+   {
+    "end": "2019-09-30",
+    "months": 3,
+    "label": "3Q19",
+    "v": {
+     "유선통신": 18673.0,
+     "무선": 23779.0
+    },
+    "src": "6-K 부문 주석 External customers(누계 차감, 다음 해 공시의 전년 칸 우선)"
+   },
+   {
+    "end": "2019-12-31",
+    "months": 3,
+    "label": "4Q19",
+    "v": {
+     "유선통신": 19040.0,
+     "무선": 25711.0
+    },
+    "src": "20-F 부문 주석 External customers(누계 차감, 다음 해 공시의 전년 칸 우선)"
+   },
+   {
+    "end": "2020-03-31",
+    "months": 3,
+    "label": "1Q20",
+    "v": {
+     "유선통신": 18721.0,
+     "무선": 24925.0
+    },
+    "src": "6-K 부문 주석 External customers(누계 차감, 다음 해 공시의 전년 칸 우선)"
+   },
+   {
+    "end": "2020-06-30",
+    "months": 3,
+    "label": "2Q20",
+    "v": {
+     "유선통신": 19083.0,
+     "무선": 24006.0
+    },
+    "src": "6-K 부문 주석 External customers(누계 차감, 다음 해 공시의 전년 칸 우선)"
+   },
+   {
+    "end": "2020-09-30",
+    "months": 3,
+    "label": "3Q20",
+    "v": {
+     "유선통신": 20423.0,
+     "무선": 26064.0
+    },
+    "src": "6-K 부문 주석 External customers(누계 차감, 다음 해 공시의 전년 칸 우선)"
+   },
+   {
+    "end": "2020-12-31",
+    "months": 3,
+    "label": "4Q20",
+    "v": {
+     "유선통신": 20988.0,
+     "무선": 26794.0
+    },
+    "src": "20-F 부문 주석 External customers(누계 차감, 다음 해 공시의 전년 칸 우선)"
+   },
+   {
+    "end": "2021-03-31",
+    "months": 3,
+    "label": "1Q21",
+    "v": {
+     "유선통신": 20945.0,
+     "무선": 26979.0
+    },
+    "src": "6-K 부문 주석 External customers(누계 차감, 다음 해 공시의 전년 칸 우선)"
+   },
+   {
+    "end": "2021-06-30",
+    "months": 3,
+    "label": "2Q21",
+    "v": {
+     "유선통신": 21419.0,
+     "무선": 26280.0
+    },
+    "src": "6-K 부문 주석 External customers(누계 차감, 다음 해 공시의 전년 칸 우선)"
+   },
+   {
+    "end": "2021-09-30",
+    "months": 3,
+    "label": "3Q21",
+    "v": {
+     "유선통신": 22574.0,
+     "무선": 25659.0
+    },
+    "src": "6-K 부문 주석 External customers(누계 차감, 다음 해 공시의 전년 칸 우선)"
+   },
+   {
+    "end": "2021-12-31",
+    "months": 3,
+    "label": "4Q21",
+    "v": {
+     "유선통신": 22827.0,
+     "무선": 26574.0
+    },
+    "src": "20-F 부문 주석 External customers(누계 차감, 다음 해 공시의 전년 칸 우선)"
+   },
+   {
+    "end": "2022-03-31",
+    "months": 3,
+    "label": "1Q22",
+    "v": {
+     "유선통신": 24296.0,
+     "무선": 25529.0
+    },
+    "src": "6-K 부문 주석 External customers(누계 차감, 다음 해 공시의 전년 칸 우선)"
+   },
+   {
+    "end": "2022-06-30",
+    "months": 3,
+    "label": "2Q22",
+    "v": {
+     "유선통신": 24898.0,
+     "무선": 26064.0
+    },
+    "src": "6-K 부문 주석 External customers(누계 차감, 다음 해 공시의 전년 칸 우선)"
+   },
+   {
+    "end": "2022-09-30",
+    "months": 3,
+    "label": "3Q22",
+    "v": {
+     "유선통신": 25580.0,
+     "무선": 25767.0
+    },
+    "src": "6-K 부문 주석 External customers(누계 차감, 다음 해 공시의 전년 칸 우선)"
+   },
+   {
+    "end": "2022-12-31",
+    "months": 3,
+    "label": "4Q22",
+    "v": {
+     "유선통신": 26106.0,
+     "무선": 26122.0
+    },
+    "src": "20-F 부문 주석 External customers(누계 차감, 다음 해 공시의 전년 칸 우선)"
+   },
+   {
+    "end": "2023-03-31",
+    "months": 3,
+    "label": "1Q23",
+    "v": {
+     "유선통신": 26650.0,
+     "무선": 25712.0
+    },
+    "src": "6-K 부문 주석 External customers(누계 차감, 다음 해 공시의 전년 칸 우선)"
+   },
+   {
+    "end": "2023-06-30",
+    "months": 3,
+    "label": "2Q23",
+    "v": {
+     "유선통신": 26143.0,
+     "무선": 25533.0
+    },
+    "src": "6-K 부문 주석 External customers(누계 차감, 다음 해 공시의 전년 칸 우선)"
+   },
+   {
+    "end": "2023-09-30",
+    "months": 3,
+    "label": "3Q23",
+    "v": {
+     "유선통신": 26840.0,
+     "무선": 25478.0
+    },
+    "src": "6-K 부문 주석 External customers(누계 차감, 다음 해 공시의 전년 칸 우선)"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 3,
+    "label": "4Q23",
+    "v": {
+     "유선통신": 27602.0,
+     "무선": 26995.0
+    },
+    "src": "20-F 부문 주석 External customers(누계 차감, 다음 해 공시의 전년 칸 우선)"
+   },
+   {
+    "end": "2024-03-31",
+    "months": 3,
+    "label": "1Q24",
+    "v": {
+     "유선통신": 27723.0,
+     "무선": 26501.0
+    },
+    "src": "6-K 부문 주석 External customers(누계 차감, 다음 해 공시의 전년 칸 우선)"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 3,
+    "label": "2Q24",
+    "v": {
+     "유선통신": 27278.0,
+     "무선": 26081.0
+    },
+    "src": "6-K 부문 주석 External customers(누계 차감, 다음 해 공시의 전년 칸 우선)"
+   },
+   {
+    "end": "2024-09-30",
+    "months": 3,
+    "label": "3Q24",
+    "v": {
+     "유선통신": 28017.0,
+     "무선": 25342.0
+    },
+    "src": "6-K 부문 주석 External customers(누계 차감, 다음 해 공시의 전년 칸 우선)"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 3,
+    "label": "4Q24",
+    "v": {
+     "유선통신": 28871.0,
+     "무선": 27020.0
+    },
+    "src": "20-F 부문 주석 External customers(누계 차감, 다음 해 공시의 전년 칸 우선)"
+   },
+   {
+    "end": "2025-03-31",
+    "months": 3,
+    "label": "1Q25",
+    "v": {
+     "유선통신": 29338.0,
+     "무선": 25939.0
+    },
+    "src": "6-K 부문 주석 External customers(누계 차감, 다음 해 공시의 전년 칸 우선)"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 3,
+    "label": "2Q25",
+    "v": {
+     "유선통신": 29214.0,
+     "무선": 25010.0
+    },
+    "src": "6-K 부문 주석 External customers(누계 차감, 다음 해 공시의 전년 칸 우선)"
+   },
+   {
+    "end": "2025-09-30",
+    "months": 3,
+    "label": "3Q25",
+    "v": {
+     "유선통신": 28789.0,
+     "무선": 24902.0
+    },
+    "src": "6-K 부문 주석 External customers(누계 차감, 다음 해 공시의 전년 칸 우선)"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 3,
+    "label": "4Q25",
+    "v": {
+     "유선통신": 28432.0,
+     "무선": 26673.0
+    },
+    "src": "20-F 부문 주석 External customers(누계 차감, 다음 해 공시의 전년 칸 우선)"
+   },
+   {
+    "end": "2026-03-31",
+    "months": 3,
+    "label": "1Q26",
+    "v": {
+     "유선통신": 30536.0,
+     "무선": 25977.0
+    },
+    "src": "6-K 부문 주석 External customers(누계 차감, 다음 해 공시의 전년 칸 우선)"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 3,
+    "label": "2Q26",
+    "v": {
+     "유선통신": 29515.0,
+     "무선": 25978.0
+    },
+    "src": "6-K 부문 주석 External customers(누계 차감, 다음 해 공시의 전년 칸 우선)"
+   },
+   {
+    "end": "2026-09-30",
+    "months": 3,
+    "label": "3Q26",
+    "v": {
+     "유선통신": 27724.0,
+     "무선": 26477.0
+    },
+    "src": "6-K 부문 주석 External customers(누계 차감, 다음 해 공시의 전년 칸 우선)"
+   }
+  ],
+  "marks": [
+   [
+    "4Q18",
+    "매출 기준 바뀜"
+   ]
+  ]
+ },
+ "ord": {
+  "names": [
+   "수주잔고(RPO)"
+  ],
+  "kind": {
+   "수주잔고(RPO)": "stock"
+  },
+  "periods": [
+   {
+    "end": "2018-12-31",
+    "months": 3,
+    "label": "4Q18",
+    "v": {
+     "수주잔고(RPO)": 30753.0
+    },
+    "src": "20-F Remaining performance obligations"
+   },
+   {
+    "end": "2019-03-31",
+    "months": 3,
+    "label": "1Q19",
+    "v": {
+     "수주잔고(RPO)": 27014.0
+    },
+    "src": "6-K Remaining performance obligations"
+   },
+   {
+    "end": "2019-06-30",
+    "months": 3,
+    "label": "2Q19",
+    "v": {
+     "수주잔고(RPO)": 17587.0
+    },
+    "src": "6-K Remaining performance obligations"
+   },
+   {
+    "end": "2019-09-30",
+    "months": 3,
+    "label": "3Q19",
+    "v": {
+     "수주잔고(RPO)": 4867.0
+    },
+    "src": "6-K Remaining performance obligations"
+   },
+   {
+    "end": "2019-12-31",
+    "months": 3,
+    "label": "4Q19",
+    "v": {
+     "수주잔고(RPO)": 22864.0
+    },
+    "src": "20-F Remaining performance obligations"
+   },
+   {
+    "end": "2020-03-31",
+    "months": 3,
+    "label": "1Q20",
+    "v": {
+     "수주잔고(RPO)": 22642.0
+    },
+    "src": "6-K Remaining performance obligations"
+   },
+   {
+    "end": "2020-06-30",
+    "months": 3,
+    "label": "2Q20",
+    "v": {
+     "수주잔고(RPO)": 8858.0
+    },
+    "src": "6-K Remaining performance obligations"
+   },
+   {
+    "end": "2020-09-30",
+    "months": 3,
+    "label": "3Q20",
+    "v": {
+     "수주잔고(RPO)": 23267.0
+    },
+    "src": "6-K Remaining performance obligations"
+   },
+   {
+    "end": "2020-12-31",
+    "months": 3,
+    "label": "4Q20",
+    "v": {
+     "수주잔고(RPO)": 22921.0
+    },
+    "src": "20-F Remaining performance obligations"
+   },
+   {
+    "end": "2021-03-31",
+    "months": 3,
+    "label": "1Q21",
+    "v": {
+     "수주잔고(RPO)": 26123.0
+    },
+    "src": "6-K Remaining performance obligations"
+   },
+   {
+    "end": "2021-06-30",
+    "months": 3,
+    "label": "2Q21",
+    "v": {
+     "수주잔고(RPO)": 28798.0
+    },
+    "src": "6-K Remaining performance obligations"
+   },
+   {
+    "end": "2021-09-30",
+    "months": 3,
+    "label": "3Q21",
+    "v": {
+     "수주잔고(RPO)": 30325.0
+    },
+    "src": "6-K Remaining performance obligations"
+   },
+   {
+    "end": "2021-12-31",
+    "months": 3,
+    "label": "4Q21",
+    "v": {
+     "수주잔고(RPO)": 38595.0
+    },
+    "src": "20-F Remaining performance obligations"
+   },
+   {
+    "end": "2022-03-31",
+    "months": 3,
+    "label": "1Q22",
+    "v": {
+     "수주잔고(RPO)": 43734.0
+    },
+    "src": "6-K Remaining performance obligations"
+   },
+   {
+    "end": "2022-06-30",
+    "months": 3,
+    "label": "2Q22",
+    "v": {
+     "수주잔고(RPO)": 36147.0
+    },
+    "src": "6-K Remaining performance obligations"
+   },
+   {
+    "end": "2022-09-30",
+    "months": 3,
+    "label": "3Q22",
+    "v": {
+     "수주잔고(RPO)": 38951.0
+    },
+    "src": "6-K Remaining performance obligations"
+   },
+   {
+    "end": "2022-12-31",
+    "months": 3,
+    "label": "4Q22",
+    "v": {
+     "수주잔고(RPO)": 47049.0
+    },
+    "src": "20-F Remaining performance obligations"
+   },
+   {
+    "end": "2023-03-31",
+    "months": 3,
+    "label": "1Q23",
+    "v": {
+     "수주잔고(RPO)": 42657.0
+    },
+    "src": "6-K Remaining performance obligations"
+   },
+   {
+    "end": "2023-06-30",
+    "months": 3,
+    "label": "2Q23",
+    "v": {
+     "수주잔고(RPO)": 38632.0
+    },
+    "src": "6-K Remaining performance obligations"
+   },
+   {
+    "end": "2023-09-30",
+    "months": 3,
+    "label": "3Q23",
+    "v": {
+     "수주잔고(RPO)": 38307.0
+    },
+    "src": "6-K Remaining performance obligations"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 3,
+    "label": "4Q23",
+    "v": {
+     "수주잔고(RPO)": 40487.0
+    },
+    "src": "20-F Remaining performance obligations"
+   },
+   {
+    "end": "2024-03-31",
+    "months": 3,
+    "label": "1Q24",
+    "v": {
+     "수주잔고(RPO)": 40034.0
+    },
+    "src": "6-K Remaining performance obligations"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 3,
+    "label": "2Q24",
+    "v": {
+     "수주잔고(RPO)": 40789.0
+    },
+    "src": "6-K Remaining performance obligations"
+   },
+   {
+    "end": "2024-09-30",
+    "months": 3,
+    "label": "3Q24",
+    "v": {
+     "수주잔고(RPO)": 26864.0
+    },
+    "src": "6-K Remaining performance obligations"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 3,
+    "label": "4Q24",
+    "v": {
+     "수주잔고(RPO)": 45868.0
+    },
+    "src": "20-F Remaining performance obligations"
+   },
+   {
+    "end": "2025-03-31",
+    "months": 3,
+    "label": "1Q25",
+    "v": {
+     "수주잔고(RPO)": 46164.0
+    },
+    "src": "6-K Remaining performance obligations"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 3,
+    "label": "2Q25",
+    "v": {
+     "수주잔고(RPO)": 47215.0
+    },
+    "src": "6-K Remaining performance obligations"
+   },
+   {
+    "end": "2025-09-30",
+    "months": 3,
+    "label": "3Q25",
+    "v": {
+     "수주잔고(RPO)": 48381.0
+    },
+    "src": "6-K Remaining performance obligations"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 3,
+    "label": "4Q25",
+    "v": {
+     "수주잔고(RPO)": 44702.0
+    },
+    "src": "20-F Remaining performance obligations"
+   },
+   {
+    "end": "2026-03-31",
+    "months": 3,
+    "label": "1Q26",
+    "v": {
+     "수주잔고(RPO)": 43532.0
+    },
+    "src": "6-K Remaining performance obligations"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 3,
+    "label": "2Q26",
+    "v": {
+     "수주잔고(RPO)": 42383.0
+    },
+    "src": "6-K Remaining performance obligations"
+   },
+   {
+    "end": "2026-09-30",
+    "months": 3,
+    "label": "3Q26",
+    "v": {
+     "수주잔고(RPO)": 33945.0
+    },
+    "src": "6-K Remaining performance obligations"
+   }
+  ]
+ },
+ "fin": {
+  "periods": [
+   {
+    "end": "2019-03-31",
+    "months": 3,
+    "label": "1Q19",
+    "rev": 40618.0,
+    "src": "6-K·20-F 부문 주석 연결 매출(다음 해 공시의 다시 낸 값)"
+   },
+   {
+    "end": "2019-06-30",
+    "months": 3,
+    "label": "2Q19",
+    "rev": 41366.0,
+    "src": "6-K·20-F 부문 주석 연결 매출(다음 해 공시의 다시 낸 값)"
+   },
+   {
+    "end": "2019-09-30",
+    "months": 3,
+    "label": "3Q19",
+    "rev": 42452.0,
+    "src": "6-K·20-F 부문 주석 연결 매출(다음 해 공시의 다시 낸 값)"
+   },
+   {
+    "end": "2019-12-31",
+    "months": 3,
+    "label": "4Q19",
+    "rev": 44751.0,
+    "src": "6-K·20-F 부문 주석 연결 매출(다음 해 공시의 다시 낸 값)"
+   },
+   {
+    "end": "2020-03-31",
+    "months": 3,
+    "label": "1Q20",
+    "rev": 43646.0,
+    "src": "6-K·20-F 부문 주석 연결 매출(다음 해 공시의 다시 낸 값)"
+   },
+   {
+    "end": "2020-06-30",
+    "months": 3,
+    "label": "2Q20",
+    "rev": 43089.0,
+    "src": "6-K·20-F 부문 주석 연결 매출(다음 해 공시의 다시 낸 값)"
+   },
+   {
+    "end": "2020-09-30",
+    "months": 3,
+    "label": "3Q20",
+    "rev": 46487.0,
+    "src": "6-K·20-F 부문 주석 연결 매출(다음 해 공시의 다시 낸 값)"
+   },
+   {
+    "end": "2020-12-31",
+    "months": 3,
+    "label": "4Q20",
+    "rev": 47782.0,
+    "src": "6-K·20-F 부문 주석 연결 매출(다음 해 공시의 다시 낸 값)"
+   }
+  ]
+ },
+ "none": {
+  "geo": "매출 대부분이 필리핀 국내라 지역별 매출을 공시하지 않는다고 주석에 적음(6-K 3Q24 주석 4)"
+ },
+ "basis": {
+  "seg": "외부 고객 매출",
+  "ord": "1년 넘는 계약의 남은 이행의무"
+ }
+}

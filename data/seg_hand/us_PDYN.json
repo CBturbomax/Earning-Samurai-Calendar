@@ -1,0 +1,84 @@
+{
+ "key": "us:PDYN",
+ "cur": "USD",
+ "unit": "million",
+ "note": "공시에서 읽어 옮긴 값(2026-12-24 빈칸 채우기)",
+ "ord": {
+  "names": [
+   "신규 수주",
+   "수주잔고"
+  ],
+  "kind": {
+   "신규 수주": "flow",
+   "수주잔고": "stock"
+  },
+  "periods": [
+   {
+    "end": "2025-06-30",
+    "months": 3,
+    "v": {
+     "수주잔고": 1.7
+    },
+    "src": "2026-07-08 8-K 표(작년 칸)"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 3,
+    "v": {
+     "수주잔고": 13.5
+    },
+    "src": "4Q25 실적 보도자료"
+   },
+   {
+    "end": "2026-03-31",
+    "months": 3,
+    "v": {
+     "신규 수주": 7.0,
+     "수주잔고": 17.3
+    },
+    "src": "2026-07-08 8-K"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 3,
+    "v": {
+     "신규 수주": 13.0,
+     "수주잔고": 24.6
+    },
+    "src": "2Q26 실적 보도자료"
+   },
+   {
+    "end": "2026-09-30",
+    "months": 3,
+    "v": {
+     "신규 수주": 2.7,
+     "수주잔고": 18.7
+    },
+    "src": "3Q26 실적 보도자료"
+   }
+  ],
+  "marks": [],
+  "basis": {
+   "수주잔고": "분기 말 계약 잔액(자금 배정+미배정), 2025년 11월 인수분 포함",
+   "신규 수주": "그 분기에 새로 받은 계약"
+  },
+  "find": {
+   "수주잔고": [
+    {
+     "re": "Backlog (?:at the end of the quarter was|as of \\w+ \\d+, \\d{4},? (?:increased|decreased) \\d+% during the quarter to|of(?: approximately)?|as of \\w+ \\d+, \\d{4},? was(?: approximately)?) \\$([\\d.,]+) (billion|million)"
+    }
+   ],
+   "신규 수주": [
+    {
+     "re": "reflect(?:s|ing) approximately \\$([\\d.,]+) (billion|million) in new contract"
+    },
+    {
+     "re": "signed net new contracts for \\$([\\d.,]+) (billion|million)"
+    },
+    {
+     "re": "approximately \\$([\\d.,]+) (billion|million) in net new contract awards"
+    }
+   ]
+  }
+ }
+}
