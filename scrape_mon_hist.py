@@ -44,6 +44,27 @@ def listing(code):
     return out
 
 
+OLD = ("2018-01-01", "2022-07-01")      # 2018년부터 그리려고(회원님 12/25) — 원문 목록만 적어 두고 읽기·대조는 세션에서 한다
+
+
+def old_list(st, want, until):
+    """옛 월차 공시의 목록(발표일·제목·파일)을 회사마다 한 번 `old` 에 적는다. 끝난 회사는 다시 묻지 않는다."""
+    old = st.setdefault("old", {})
+    for code in sorted(c for c in want if c not in old):
+        if time.time() > until:
+            break
+        raw = M.get(f"https://webapi.yanoshin.jp/webapi/tdnet/list/{code}.json?limit=1000", timeout=40)
+        time.sleep(0.5)
+        try:
+            its = [x.get("Tdnet", x) for x in json.loads(raw).get("items") or []]
+        except (TypeError, ValueError):
+            continue
+        rows = [((it.get("pubdate") or "")[:10], it.get("title") or "", (it.get("document_url") or "").rsplit("/", 1)[-1]) for it in its]
+        old[code] = {"n": len(its), "from": min((r[0] for r in rows if r[0]), default=""),
+                     "d": [list(r) for r in sorted(rows) if OLD[0] <= r[0] < OLD[1] and r[2].lower().endswith(".pdf") and T.is_monthly(r[1])]}
+    print(f"  2018년부터의 월차 목록: {len(old)}/{len(want)}곳 · 공시 {sum(len(v['d']) for v in old.values())}건")
+
+
 def periods_of(items):
     """월차 공시가 실제로 다룬 달들 — 「공시 없음」 표기(회원님 11/04: "진짜 없었으면 더블체크해서 없다고 표기")의 근거."""
     out = set()
@@ -90,6 +111,9 @@ def main():
         except (OSError, ValueError):
             pass
     want = {c for c in want if c and len(c) == 4}
+    t0 = time.time()
+    old_list(st, want, t0 + BUDGET * 0.7)
+    STATE.write_text(json.dumps(st, separators=(",", ":")), encoding="utf-8")
     try:
         caps = json.loads((HERE / "data" / "caps.json").read_text(encoding="utf-8"))
         caps = caps.get("caps", caps)
@@ -98,7 +122,7 @@ def main():
     again = (date.today() - timedelta(days=AGAIN_DAYS)).isoformat()
     todo = sorted((c for c in want if (st["codes"].get(c) or "") < again), key=lambda c: -(caps.get("jp:" + c) or 0))
     print(f"월매출 옛 공시: 대상 {len(want)}곳 · 이번에 볼 곳 {len(todo)}")
-    t0, n_co, n_doc, n_mo, n_miss = time.time(), 0, 0, 0, 0
+    n_co, n_doc, n_mo, n_miss = 0, 0, 0, 0
     with ThreadPoolExecutor(WORKERS) as ex:
         for code in todo:
             if time.time() - t0 > BUDGET:
