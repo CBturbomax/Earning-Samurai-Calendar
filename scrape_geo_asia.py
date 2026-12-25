@@ -29,6 +29,7 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 OUT = HERE / "data" / "geo_year_asia.json"
+PER_RUN = 4                                                # 한 번에 EDINET DB 에 묻는 회사 수(두 시간마다 → 하루 48)
 SECS = int(os.environ.get("GEOASIA_SECS", "420"))
 
 # ── 표 읽기 ─────────────────────────────────────────────────────────
@@ -341,65 +342,72 @@ def add(rec, out, src):
     return n
 
 
-def cands(rev, key, day):
-    """[(통화, {(결산 끝날, 12): 매출})] — 그 서류가 다룰 해와 그 전 해. 실적 출처마다 하나."""
+def year(pts, end):
+    """end 로 끝나는 열두 달 매출(백만) — 석 달 넷 또는 여섯 달 둘이 고르게 이어질 때만. 가운데 한 분기가 빠진 출처(자금광업 3Q25)는 셈하지 않는다."""
+    import hand_next as hn
+    for step, n in ((3, 4), (6, 2)):
+        es = [hn.near(pts, hn.shift(end, -step * i), 20) for i in range(n)]
+        if all(es) and (step == 3 or not hn.near(pts, hn.shift(end, -3), 20) and not hn.near(pts, hn.shift(end, -9), 20)):
+            return sum(pts[e] for e in es)
+    return None
+
+
+def cands(rev, key, day, mon=None):
+    """[(통화, {(결산 끝날, 12): 매출})] — 그 서류가 다룰 해와 그 전 해. 실적 출처·끝날마다 하나. mon: 아는 결산월(없으면 요 반년의 끝날을 다 대 본다)."""
     import hand_next as hn
     out = []
     for d in rev.s:
         cur, pts = d.get(key) or (None, {})
-        e = max((e for e in pts if 0 <= (date.fromisoformat(day) - date.fromisoformat(e)).days <= hn.LATE + 60), default=None)
-        if not e:
-            continue
-        c = {}
-        for x in (e, hn.near(pts, hn.shift(e, -12), 20)):
-            v = x and rev.span(pts, x, 12)
-            if v:
-                c[(x, 12)] = v * 1e6
-        if c:
-            out.append((cur, c))
+        for e in sorted(pts, reverse=True):
+            if not 15 <= (date.fromisoformat(day) - date.fromisoformat(e)).days <= hn.LATE + 60 or mon and e[5:7] != mon:
+                continue
+            c = {(x, 12): v * 1e6 for x in (e, hn.near(pts, hn.shift(e, -12), 20)) if x and (v := year(pts, x))}
+            if (e, 12) in c:
+                out.append((cur, c))
     return out
 
 
 def read(rec, key, text, day, src, rev):
-    for cur, c in cands(rev, key, day):
-        if rec.get("cur") and cur != rec["cur"]:
+    mon = max(rec["y"])[5:7] if rec["y"] else None
+    for cur, c in cands(rev, key, day, mon):
+        if rec.get("cur") and cur and cur != rec["cur"]:
             continue
         out = {}
         scan(text, c, src, out, key[:2])
         if key[:2] == "hk" and not out:
             share(text, c, src, out)
         if add(rec, out, src):
-            rec["cur"] = cur
+            rec["cur"] = rec.get("cur") or cur
             return True
     return False
 
 
-def yuho(code, since):
-    """[(제출일, 서류 번호)] — 새 유가증권보고서. 번호는 EDINET DB(하루 100건)에서 찾고 글은 EDINET 원문 PDF 에서 읽는다."""
+YUHO = "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/{}.pdf"
+
+
+def yuho(ecode, end):
+    """[(날짜, 주소)] — 결산 끝날이 end 인 유가증권보고서. 번호는 EDINET DB 대주주 표의 doc_id(무료 하루 100건), 글은 EDINET 원문 PDF.
+    회사에 따라 fiscal_year 를 달리 세도 표의 합이 그 해 매출과 맞아야 담기므로 다른 해가 들어오지 않는다."""
+    import hand_next as hn
     import scrape_seg_jp_edinetdb as sj
-    j = json.loads(sj.get(f"{sj.BASE}/companies/{code}/filings", key=True))
-    rows = j.get("data") if isinstance(j, dict) else j
-    if isinstance(rows, dict):
-        rows = rows.get("filings") or rows.get("documents") or []
-    out = []
-    for r in rows or []:
-        doc = r.get("doc_id") or r.get("docId") or r.get("docID")
-        day = str(r.get("submit_date_time") or r.get("submitDateTime") or r.get("submit_date") or r.get("submitDate") or r.get("filed_at") or "")[:10]
-        ty = str(r.get("doc_type_code") or r.get("docTypeCode") or r.get("doc_type") or "")
-        if doc and day > since and ty in ("120", "130"):
-            out.append((day, doc))
-    return sorted(out)
+    rows = json.loads(sj.get(f"{sj.BASE}/companies/{ecode}/major-shareholders", key=True)).get("data") or []
+    ids = {r["doc_id"] for r in rows if r.get("doc_id") and r.get("period") == "annual" and str(r.get("fiscal_year")) == end[:4]}
+    return [(hn.shift(end, 3), YUHO.format(i)) for i in sorted(ids)]
 
 
 def probe():
-    """EDINET DB 가 서류 번호를 어느 주소에 어떤 이름으로 주는지 한 번 찍어 본다."""
-    import scrape_seg_jp_edinetdb as sj
-    for what in ("", "/filings", "/documents", "/reports", "/major-shareholders", "/financials"):
-        try:
-            j = json.loads(sj.get(f"{sj.BASE}/companies/E02497{what}", key=True))
-            print(what or "(회사)", json.dumps(j, ensure_ascii=False)[:700])
-        except Exception as e:                                  # noqa: BLE001
-            print(what, "—", e)
+    """유가증권보고서 길 되짚기 — 이토추의 마지막 해를 번호 찾기부터 표 읽기까지 다시 해 본다(저장 안 함)."""
+    import hand_next as hn
+    old = json.loads(OUT.read_text(encoding="utf-8"))["stocks"]["jp:8001"]
+    end = max(old["y"])
+    docs = yuho("E02497", end)
+    print("서류", docs)
+    rec = {"cur": old["cur"], "y": {}}      # 결산월도 모르는 채로
+    rev = hn.Rev()
+    for day, url in docs:
+        b = hn.http(url, hn.G_JP)
+        print("PDF", len(b or b""), "읽음", bool(b) and read(rec, "jp:8001", hn.pdf_text(b)[0], day, url.rsplit("/", 1)[-1], rev))
+    print("같은 값" if (rec["y"].get(end) or {}).get("v") == old["y"][end]["v"] else f"다르다 {rec['y']}")
 
 
 def main():
@@ -432,7 +440,7 @@ def main():
             elif key in st:
                 bad.append(key)
     # 일본 — 마지막 해의 이듬해 서류가 날 때가 된 회사만
-    ecodes = None
+    ecodes, asked = None, 0
     for key in sorted(k for k in st if k.startswith("jp:")):
         rec, end = st[key], max(st[key]["y"])
         due = hn.shift(end, 12)
@@ -441,6 +449,10 @@ def main():
             continue
         if seen.get(key) and seen[key] > (date.today() - timedelta(days=6)).isoformat():
             continue
+        if rec.get("doc") != "T":
+            if asked >= PER_RUN:                               # EDINET DB 하루 100건을 다른 수집기와 나눠 쓴다 — 남은 회사는 다음 차례에
+                continue
+            asked += 1
         seen[key] = today
         opened += 1
         try:
@@ -450,7 +462,7 @@ def main():
                 if ecodes is None:
                     import scrape_seg_jp_edinetdb as sj
                     ecodes = sj.ecode_map()
-                docs = [(d, f"https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/{i}.pdf", i) for d, i in yuho(ecodes[key[3:]], due)]
+                docs = [(d, u, None) for d, u in yuho(ecodes[key[3:]], due)]
             ok = False
             for day, url, _ in docs:
                 b = hn.http(url, hn.G_JP)
