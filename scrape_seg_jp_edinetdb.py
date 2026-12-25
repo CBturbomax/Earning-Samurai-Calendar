@@ -239,6 +239,20 @@ def fetch_segments(ecode, quarterly=False):
     return rows, "ok"
 
 
+def late_codes(late, qdone, today):
+    """맨 끝 분기만 빈 회사 가운데 **지금 다시 받을 것**. 보고서 마감(분기 끝 + 45일)이 지났는데 그 뒤로 안 받았거나,
+    받았는데도 비어 있으면 3주 뒤 한 번씩 더(넉 달까지) — 날마다 두드려 하루 예산을 태우지 않는다."""
+    out = set()
+    for k, end in (late or {}).items():
+        c, got = k[3:], qdone.get(k[3:]) or ""
+        due = (date.fromisoformat(end) + timedelta(days=45)).isoformat()
+        if today < due or today > (date.fromisoformat(end) + timedelta(days=165)).isoformat():
+            continue
+        if got < due or got <= (date.fromisoformat(today) - timedelta(days=21)).isoformat():
+            out.add(c)
+    return out
+
+
 def collect():
     if not KEY:
         print("EDINETDB_KEY 가 없다 — 오늘은 쉰다.")
@@ -262,19 +276,23 @@ def collect():
     # 거기에만 쓰였다 — **연간을 한 번도 못 받은 회사**(결산 분기를 '연간 − 앞 세 분기'로 되살릴 밑절미가 없는 회사, 화면 빈칸
     # 489칸 · 185곳)가 그 뒤에서 기다렸다. 2024년부터는 四半期報告書가 없어져 분기 다시 받기로 새로 오는 것도 반기뿐이다.
     # 지금 차례: 화면에 빈칸이 있는 회사의 처음 받기(연간 → 분기) → 나머지 처음 받기 → 빈칸 회사 다시 받기 → 나머지 다시 받기.
+    # (12/25) 그보다 앞에 **맨 끝 분기만 빈 회사**(late) — 반기보고서가 막 나온 회사들이다.
     try:
-        holes = {k[3:] for k, v in (json.loads((HERE / "data" / "seg_holes.json").read_text(encoding="utf-8"))
-                                    .get("holes") or {}).items() if k.startswith("jp:") and v}
+        hj = json.loads((HERE / "data" / "seg_holes.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
-        holes = set()
+        hj = {}
+    holes = {k[3:] for k, v in (hj.get("holes") or {}).items() if k.startswith("jp:") and v}
+    late = late_codes(hj.get("late"), qdone, today) & set(uni)
+    qqueue += [c for c in uni if c in late and c not in set(qqueue)]
     rank = {c: i for i, c in enumerate(uni)}
     cand = [(c, False) for c in aqueue] + [(c, True) for c in qqueue]
 
     def prio(x):
         c, q = x
         new = c not in (qdone if q else done)
-        return (not new, c not in holes, q, rank[c])
+        return (not (q and c in late), not new, c not in holes, q, rank[c])
     plan = sorted(cand, key=prio)[:PER_RUN]
+    print(f"  맨 끝 분기만 빈 회사 {len(late):,}곳을 맨 앞에")
     print(f"  대기줄 분기 {len(qqueue):,} · 연간 {len(aqueue):,}"
           f" · 이번 실행 {len(plan)}건(분기 {sum(1 for _c, q in plan if q)})")
 

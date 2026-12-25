@@ -6555,7 +6555,7 @@ def _nq_period(fy):
     return f"{_NQ_MON[int(m.group(2)) - 1]} {m.group(1)}" if m else ""
 
 
-def write_seg_holes(screen=None):
+def write_seg_holes(screen=None, sop=None):
     """**다 채운 회사·분기는 다시 안 본다**(회원님 11/05: "이미 완성한 기업은 과거 데이터는 건들 필요 없으니 더 가벼워지는 거 아님?").
     1Q18 이후 총매출이 있는데 사업부가 빈 분기 종료일을 data/seg_holes.json 에 적는다. 옛 이력 수집기(일본·미국)가 이 목록에 있는
     회사의, 그 분기를 담은 공시만 받는다. 빈칸이 없는 회사는 아예 안 건드린다."""
@@ -6580,7 +6580,18 @@ def write_seg_holes(screen=None):
                     if p.get("end") and p["end"] >= "2018-01-01" and p.get("rev") and not cov(SEG.get(key), p["end"])]
         if miss:
             out[key] = sorted(set(miss))
-    (HERE / "data" / "seg_holes.json").write_text(json.dumps({"ts": datetime.now(timezone.utc).isoformat()[:16], "holes": out},
+    # **맨 끝 분기만 빈 일본 회사**(12/25): 2분기 단신에는 부문표를 안 싣고 11월 반기보고서에만 싣는 회사들이다. 수집기가 80일마다 시총
+    # 차례로 다시 받아서, 보고서가 나오고도 몇 주 동안 비어 있었다(130곳). late 에 그 분기 끝날을 적어 맨 앞에서 받게 한다.
+    late = {}
+    for key, f in FIN.items():
+        pts = [p for p in f.get("points") or [] if p.get("end") and p.get("rev")]
+        if not key.startswith("jp:") or f.get("freq") != "Q" or not pts:
+            continue
+        for s in (screen or {}, sop or {}):
+            have = {r[0] for r in (s.get(key) or {}).get("pts") or [] if any(x is not None for x in r[1:])}
+            if have and pts[-1].get("label") not in have:
+                late[key] = pts[-1]["end"]
+    (HERE / "data" / "seg_holes.json").write_text(json.dumps({"ts": datetime.now(timezone.utc).isoformat()[:16], "holes": out, "late": late},
                                                              ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"  빈 분기 목록: {len(out):,}곳 · {sum(map(len, out.values())):,}분기")
 
@@ -11131,7 +11142,7 @@ def build():
     }
 
     try:                                          # 수집기들이 '이미 채운 분기'를 다시 안 보게 — 회사별 빈 분기 종료일(11/05)
-        write_seg_holes({**SEG_AS_GEO, **payload["seg"]})
+        write_seg_holes({**SEG_AS_GEO, **payload["seg"]}, payload.get("sop"))
     except Exception as e:                        # noqa: BLE001
         print(f"  ! 빈 분기 목록 실패: {e!r}")
     try:
