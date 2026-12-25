@@ -10,7 +10,7 @@
 **표마다 열을 좌표로 맞춘다.** 와코루의 「10月 11月 12月 3Q期間」 처럼 아직 빈 달 뒤에 분기 누계가 바로 오므로, 왼쪽부터 세면 누계가
 다음 달 값으로 들어간다. 달 이름표와 겹치지 않는 값은 버린다. 회사별로 정해 두는 것은 '어느 줄이 해외인가' 하나다.
 
-data/monthly_ov_jp.json {"codes": {코드: {"name", "page", "series": [{"id","area","side":"ov|home|all","base","cur","m": {YYYY-MM: [전년비 지수, 금액|null, 공시일]}, "doc"}]}},
+data/monthly_ov_jp.json {"codes": {코드: {"name", "page", "series": [{"id","area","side":"ov|home|all"(all 은 월매출 본 카드를 잇는 데만 쓴다),"base","cur","m": {YYYY-MM: [전년비 지수, 금액|null, 공시일]}, "doc"}]}},
                          "done": [파일 이름], "seen": {IR 주소: 본 날}}
 주인은 monthly.yml. 화면은 build.py 의 load_monthly_ov.
 """
@@ -29,18 +29,18 @@ import pdftext
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "data" / "monthly_ov_jp.json"
 MIN = "2022-04"
-VER = 1                                                   # 읽는 규칙이 바뀌면 올린다 — 본 공시 기록만 비운다(모은 값은 둔다)
+VER = 2                                                   # 읽는 규칙이 바뀌면 올린다 — 본 공시 기록만 비운다(모은 값은 둔다)
 
 # (id, 지역, 구분, 기준, 통화)
 CO = {
     "3415": ("TOKYO BASE", "tdnet", [("ov", "해외 합계", "ov", "전점", ""), ("ov2", "해외 합계", "ov", "기존점", ""),
-                                     ("home", "일본", "home", "전점", ""), ("home2", "일본", "home", "기존점", "")]),
+                                     ("home", "일본", "home", "전점", ""), ("home2", "일본", "home", "기존점", ""), ("all", "전사", "all", "전점", "")]),
     "4343": ("イオンファンタジー", "tdnet", [("ov", "해외 합계", "ov", "기존점", ""), ("cn", "중국", "ov", "기존점", ""), ("my", "말레이시아", "ov", "기존점", ""),
                                    ("th", "태국", "ov", "기존점", ""), ("ph", "필리핀", "ov", "기존점", ""), ("id", "인도네시아", "ov", "기존점", ""),
                                    ("vn", "베트남", "ov", "기존점", ""),
                                    ("home", "일본", "home", "전점", ""), ("home2", "일본", "home", "기존점", "")]),
     "7625": ("グローバルダイニング", "tdnet", [("us", "미국", "ov", "전점", "USD")]),
-    "7865": ("ピープル", "tdnet", [("ov", "해외 합계", "ov", "매출", "JPY"), ("home", "일본", "home", "매출", "JPY")]),
+    "7865": ("ピープル", "tdnet", [("ov", "해외 합계", "ov", "매출", "JPY"), ("home", "일본", "home", "매출", "JPY"), ("all", "전사", "all", "매출", "JPY")]),
     "2654": ("アスモ", "tdnet", [("hk", "홍콩", "ov", "매출", "JPY")]),
     "6036": ("KeePer技研", "tdnet", [("ov", "해외 합계", "ov", "매출", "JPY")]),
     "3591": ("ワコールホールディングス", "https://www.wacoalholdings.jp/ir/monthlydata/",
@@ -152,11 +152,11 @@ def p3415(pages, day, title):
         lab = label(r)
         if "店舗数" in lab:
             break                                         # 뒤는 점포 수 표
-        k = "ov" if lab == "海外合計" else "home" if lab in ("日本合計", "国内合計") else ""
+        k = "ov" if lab == "海外合計" else "home" if lab in ("日本合計", "国内合計") else "all" if lab == "売上高合計" else ""
         if not k:
             continue
         n[k] = n.get(k, 0) + 1
-        if n[k] > 2:
+        if n[k] > (1 if k == "all" else 2):
             continue
         for m, v in by_month(r, cols).items():
             if v[2] == "%":
@@ -248,6 +248,7 @@ def p7865(pages, day, title):
             tot = trio(r)
             bag.put("ov", ym, ov[2][0], round(ov[1][0] * 1000))
             if tot and tot[0][0] > ov[0][0]:
+                bag.put("all", ym, tot[2][0], round(tot[1][0] * 1000))
                 h0, h1 = tot[0][0] - ov[0][0], tot[1][0] - ov[1][0]
                 bag.put("home", ym, h1 / h0 * 100, round(h1 * 1000))
             break
