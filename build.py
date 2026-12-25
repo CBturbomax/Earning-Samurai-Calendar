@@ -14587,7 +14587,8 @@ function pxRender(key) {
     });
   }
   const VOL = ohlc ? 64 : 0;
-  const W = 960, H = 380 + VOL, L = 62, R = 66, T = 86, B = 34, BASE = H - B - VOL;
+  let L = 62, R = 66;
+  const W = 960, H = 380 + VOL, T = 86, B = 34, BASE = H - B - VOL;
   const vs = ohlc ? bars.flatMap(b => [b.h, b.l]) : pts.map(p => p[1]);
   let lo = Math.min(...vs), hi = Math.max(...vs);
   // **로그 눈금**(회원님 12/13 "예전 주가가 잘 안 보인다") — 몇 배 오른 회사도 옛 구간의 오르내림이 보이게. 같은 비율은 같은 높이.
@@ -14610,11 +14611,13 @@ function pxRender(key) {
     for (let v = lo; v <= hi + 1e-9; v += st) ticks.push(v);
   }
   const d0 = dOf(pts[0][0]), d1 = dOf(pts[n - 1][0]);
+  const tkP = v => Number.isInteger(v) ? v.toLocaleString() : fmtP(v);
+  L = axL(L, ticks.map(tkP)); R = Math.max(R, Math.ceil(netEm(fmtP(pts[n - 1][1])) * 17 + 10));   // 오른쪽 끝 현재가도(141,600 → 141,60)
   const tx = s => L + (W - L - R) * (dOf(s) - d0) / ((d1 - d0) || 1);
   let s = '';
   for (const v of ticks)
     s += '<line class="fz" x1="' + L + '" y1="' + ty(v).toFixed(1) + '" x2="' + (W - R) + '" y2="' + ty(v).toFixed(1) + '"/>' +
-      '<text class="fx" x="' + (L - 8) + '" y="' + (ty(v) + 5).toFixed(1) + '" text-anchor="end" style="font-size:15px">' + (Number.isInteger(v) ? v.toLocaleString() : fmtP(v)) + '</text>';
+      '<text class="fx" x="' + (L - 8) + '" y="' + (ty(v) + 5).toFixed(1) + '" text-anchor="end" style="font-size:15px">' + tkP(v) + '</text>';
   // 아래 이름 — 1년 남짓이면 달마다(1월은 「26년 1월」), 길면 해마다. 해가 바뀌는 자리에 이름 줄에만 칸막이.
   const long = d1 - d0 > 400, every = (d1 - d0) > 200 ? 2 : 1;
   let prev = '';
@@ -14960,9 +14963,9 @@ function tgGuideQ(q, title, f, key) {
     const raw = cs.flatMap(c => [c.fc[k], c.act ? c.act[k] : null]).filter(v => v != null);
     const U = unitFor(Math.max(...raw.map(Math.abs)), 'JPY');
     const n = cs.length * 2;
-    const W = Math.max(820, n * 28), L = 58, R = 20, B = 40, T = 40, H = 360, BASE = H - B;
-    const step = (W - L - R) / n, cx = i => L + step * i + step / 2;
     const mx = niceMax(Math.max(...raw.map(v => v / U.div), 1));
+    const W = Math.max(820, n * 28), L = axL(58, [mx / 2, mx].map(fmtN)), R = 20, B = 40, T = 40, H = 360, BASE = H - B;
+    const step = (W - L - R) / n, cx = i => L + step * i + step / 2;
     const y = v => BASE - (BASE - T) * Math.max(v, 0) / mx;
     const wide = t => String(t).length * 13 * 0.6 > step * 0.96;
     let s = [0, mx / 2, mx].map(v => '<line class="fz" x1="' + L + '" y1="' + y(v).toFixed(1) + '" x2="' + (W - R) +
@@ -15053,10 +15056,10 @@ function tgGuide(gh, title, mkt, key) {
     if (raw.filter((v, i) => v != null && cols[i].s !== '실제').length < 2) return '';   // 실제만 있는 칸은 안 그린다
     const U = k === 2 && mkt === 'us' ? { div: 1, ko: 'USD/주' }
             : unitFor(Math.max(...raw.filter(v => v != null).map(Math.abs)), mkt === 'jp' ? 'JPY' : 'USD');
-    const W = Math.max(820, n * 28), L = 58, R = 20, B = 80, T = 40, H = 400, BASE = H - B;
-    const step = (W - L - R) / n, cx = i => L + step * i + step / 2;
     const vals = raw.map(v => v == null ? null : v / U.div);
     const mx = niceMax(Math.max(...vals.filter(v => v != null), 1));
+    const W = Math.max(820, n * 28), L = axL(58, [mx / 2, mx].map(fmtN)), R = 20, B = 80, T = 40, H = 400, BASE = H - B;
+    const step = (W - L - R) / n, cx = i => L + step * i + step / 2;
     const y = v => BASE - (BASE - T) * Math.max(v, 0) / mx;
     const wide = t => String(t).length * 13 * 0.6 > step * 0.96;
     let s = [0, mx / 2, mx].map(v => '<line class="fz" x1="' + L + '" y1="' + y(v).toFixed(1) + '" x2="' + (W - R) +
@@ -15648,7 +15651,7 @@ function segLines(names, pts, vis, opt) {
     if (!ticks.includes(hi)) { ticks = ticks.filter(v => y(v) - y(hi) > AX + 2); ticks.push(hi); }   // 100,000 과 120,000 이 겹쳐 찍혔다(12/22)
   }
   const tk = v => opt.pct ? pcN(v) : opt.net ? NT.fmt(v) : fmtN(v);
-  const TF = opt.K ? Math.min(AX, ...ticks.map(v => Math.floor((L - 10) / netEm(tk(v)) / opt.K))) : AX;   // 폰에서 눈금 앞이 잘려 -357% 가 357% 로 보였다 — 이익 그림은 자리에 맞춰 줄인다
+  const TF = opt.K ? Math.min(AX, ...ticks.map(v => Math.floor((L - 10) / netEm(tk(v)) / opt.K))) : Math.min(AX, ...ticks.map(v => axF(tk(v), L, AX)));   // 폰에서 눈금 앞이 잘려 -357% 가 357% 로 보였다 — 이익 그림은 자리에 맞춰 줄인다
   const axis = ticks.map(v =>
     '<line class="' + (v === 0 && (lo < 0 || opt.pct) ? 'fzero' : 'fz') + '" x1="' + L + '" y1="' + y(v).toFixed(1) + '" x2="' + (W - R) +
     '" y2="' + y(v).toFixed(1) + '"/><text class="fx" x="' + (L - 8) + '" y="' + (y(v) + 5).toFixed(1) +
@@ -15872,6 +15875,9 @@ function netMarks(marks, pts, g) {
 }
 const netK = () => document.body.classList.contains('ph') ? PH_TXT : 1;     // 폰은 phFitWide 가 글씨를 1.5배로 키운다 — 그 크기로 잰다
 const netEm = t => [...String(t)].reduce((a, ch) => a + (ch === ',' || ch === '.' ? 0.31 : ch === '-' ? 0.47 : ch === '%' ? 0.9 : 0.615), 0);   // 화면에서 잰 폭(상세창 숫자는 tabular-nums 라 1 도 0 과 같은 폭)
+// 왼쪽 눈금이 그림 밖으로 잘리지 않게(12/25 — 100,000 이 00,000 으로 나갔다). axL: 긴 숫자면 왼쪽 자리를 넓힌다 · axF: 자리를 못 넓히는 그림은 그 눈금만 글씨를 줄인다
+const axL = (base, ts) => Math.max(base, ...ts.map(t => Math.ceil(netEm(t) * 14 + 9)));
+const axF = (t, L, fs) => Math.min(fs || 15, Math.floor((L - 9) / netEm(t) * 10) / 10);
 const netN = v => { const a = Math.abs(v); return a >= 9.95 ? Math.round(v).toLocaleString() : a >= 0.095 ? v.toFixed(1) : a >= 0.005 ? v.toFixed(2) : '0'; };   // 0.6 · 9.4 · 10 · 103
 // 칸마다 흑자 더미(up)·적자 더미(dn)·적을 합계(tot — 앞뒤 분기에는 있는 조각이 이 칸만 비어 합이 모자라면 null, 작은 조각(5% 미만)은 봐준다.
 // 기준이 바뀐 점선 너머는 안 본다 — 알리바바 4Q25 는 새 이름 「이커머스 그룹」이 앞뒤에 있다고 멀쩡한 합계를 비웠다)
@@ -16441,7 +16447,7 @@ function finChart(f, rg) {
     '<line class="fz" x1="' + L + '" y1="' + ry(v).toFixed(1) + '" x2="' + (W - R) +
     '" y2="' + ry(v).toFixed(1) + '"/>' +
     '<text class="fx" x="' + (L - 8) + '" y="' + (ry(v) + 5).toFixed(1) +
-    '" text-anchor="end" style="font-size:15px">' + fmtN(v) + '</text>').join('');
+    '" text-anchor="end" style="font-size:' + axF(fmtN(v), L) + 'px">' + fmtN(v) + '</text>').join('');
 
   // 영업이익률 — 오른쪽 축. 값 언저리로 좁게 잡아야 등락이 보인다.
   let opmSvg = '', opmAxis = '';
@@ -16507,7 +16513,7 @@ function finChart(f, rg) {
       '<line class="' + (v === 0 ? 'fzero' : 'fz') + '" x1="' + L + '" y1="' + gy(v).toFixed(1) +
       '" x2="' + (W - R) + '" y2="' + gy(v).toFixed(1) + '"/>' +
       '<text class="fx" x="' + (L - 8) + '" y="' + (gy(v) + 5).toFixed(1) +
-      '" text-anchor="end" style="font-size:15px">' + pcN(v) + '</text>').join('');
+      '" text-anchor="end" style="font-size:' + axF(pcN(v), L) + 'px">' + pcN(v) + '</text>').join('');
     // E칸(가이던스)은 실선에서 빼고 직전 실적 점에서 점선으로 잇는다
     const act = have.filter(o => o[0] !== iE), hE = have.find(o => o[0] === iE), hP = act[act.length - 1];
     const eSvg = !hE ? '' : (hP && hP[0] === iE - 1 ? '<line x1="' + cx(hP[0]).toFixed(1) + '" y1="' + gy(hP[1]).toFixed(1) + '" x2="' + cx(iE).toFixed(1) +
