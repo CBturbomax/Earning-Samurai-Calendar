@@ -1,6 +1,6 @@
-"""일본 업적예상(가이던스) 수정 공시 알림 — 회원님 12/24: "가이던스 상향 공시도 바로 알림 오게 해줘".
+"""일본 업적예상(가이던스) 수정 공시 알림 — 회원님 12/24: "가이던스 상향 공시도 바로 알림 오게 해줘" · 12/25: "하향도 바로 받기".
 
-상향이면 분기 숫자를 안 기다리고 바로 보내는지, 하향·사이트에서 뺀 회사·확인 안 된 숫자는 안 나가는지, 결산단신 알림과 서로 막거나
+상향·하향이면 분기 숫자를 안 기다리고 바로 보내는지, 그대로인 것·사이트에서 뺀 회사·확인 안 된 숫자는 안 나가는지, 결산단신 알림과 서로 막거나
 겹치지 않는지 본다. 텔레그램·그림·AI·인터넷은 가짜다.
 """
 import json
@@ -141,15 +141,17 @@ class RevisionAlertTest(unittest.TestCase):
         self.assertTrue(app.is_rev(self.read("中間業績予想と実績値との差異及び通期業績予想の修正に関するお知らせ", a)))   # 섞인 공시에서 연간 예상을 읽었다(니덱 6594)
 
     def test_two_filings_in_the_same_minute(self):
-        """같은 분에 상반기 하향과 연간 상향을 따로 냈다 — 먼저 다룬 하향이 뒤엣것을 '이미 다룬 것'으로 지우지 않는다."""
+        """같은 분에 상반기 하향과 연간 상향을 따로 냈다 — 먼저 나간 하향이 상향을 막지 않는다."""
         t, a = "業績予想の修正に関するお知らせ", {"what": "가이던스 수정", "period": "2027년 3월기 상반기", "rows": [{"n": "영업이익", "prev": 230e6, "now": 180e6}]}
         self.read(t, a)
-        self.assertEqual(self.sent, [])
+        self.assertEqual(len(self.sent), 1, self.log)
+        self.read(t, a, pdf="c.pdf")                                                 # 같은 쪽은 하루 한 번
+        self.assertEqual(len(self.sent), 1, self.log)
         a = dict(a, period="2027년 3월기 연간", rows=[{"n": "영업이익", "prev": 180e6, "now": 230e6}])
         self.read(t, a, pdf="b.pdf")
-        self.assertEqual(len(self.sent), 1, self.log)
+        self.assertEqual(len(self.sent), 2, self.log)
         self.assertFalse(self.read(t, a, pdf="b.pdf"))                               # 켤 때 다시 훑어도 같은 문서는 안 본다
-        self.assertEqual(len(app.S.events), 2)
+        self.assertEqual(sum(1 for e in app.S.events if e.get("t_tg")), 2)
 
     def test_unread_filing_is_read_again(self):
         """AI 계정이 모두 한도로 쉬거나 원문을 못 받은 공시 — '숫자 없음'으로 끝내지 않고 풀리면 다시 읽는다."""
@@ -186,14 +188,32 @@ class RevisionAlertTest(unittest.TestCase):
         app.finish(self.event(ev["preInfo"]["rows"]))
         self.assertEqual(len(self.sent), 1)                                           # 같은 공시를 또 보내지 않는다
 
-    def test_not_up_stays_on_site(self):
+    def test_down_goes_out_now(self):
         ev = self.event(rows(rev=(4e10, 3e10), op=(2e9, 1e9)))
         app.finish(ev)
-        self.assertEqual((self.sent, ev["tg"], ev["tgWhy"], app.PEND), ([], False, "가이던스 상향 아님", {}))
+        self.assertEqual(len(self.sent), 1, self.log)
+        self.assertIn("영업이익 20억 엔 → 10억 엔 (-50.0%)", self.sent[0])
+        self.assertIn("하향", self.sent[0])
+        self.assertFalse(ev.get("point") or ev.get("hold") or app.PEND)
+        self.assertEqual(app.TGDAY, {"jp:1111/pre-|2026-12-22"})
+
+    def test_same_cut_is_not_told_twice(self):
+        app.GD.rev = {"1111": {"2027-03": [["2026-12-22", [4e10, 1e9, 5e8]]]}}
+        app.TGDAY.add("jp:1111/pre-|2026-12-22")
+        tan = dict(self.event(None, day="2027-02-10"), guide={"end": "2027-03-31", "prev": [4e10, 2e9, 1e9], "now": [4e10, 1e9, 5e8]})
+        app.guide_told(tan)
+        self.assertEqual(app.guide_status(tan)[0], "유지")
+
+    def test_unchanged_or_unread_stays_on_site(self):
+        for rs, kw, why in ((rows(op=(2e9, 2e9)), {}, "가이던스 그대로"), (rows(op=(2e9, 1e9)), {"unsure": True}, "원문에서 숫자 확인 못 함")):
+            app.S.events, app.S.seen = [], set()
+            ev = self.event(rs, **kw)
+            app.finish(ev)
+            self.assertEqual((self.sent, ev["tg"], ev["tgWhy"], app.PEND), ([], False, why, {}))
         self.assertIs(app.S.get(ev["id"]), ev)                                       # 사이트에는 남는다
 
     def test_undelivered_one_is_not_judged_again(self):
-        """보내기로 한 하향 알림이 텔레그램에만 못 닿았다 — 다시 보낼 때 「가이던스 상향 아님」으로 접지 않는다."""
+        """보내기로 한 하향 알림이 텔레그램에만 못 닿았다 — 다시 보낼 때 다시 판정해 접지 않는다."""
         ev = self.event(rows(op=(3e9, 2e9)))
         app.finish(dict(ev, _pend=True, tgTry=1), None)
         self.assertEqual(len(self.sent), 1, self.log)
