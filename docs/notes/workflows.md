@@ -40,7 +40,7 @@
 
 **주인이 없는 자료 파일(12/24)** — 옛 기간만 담아 더 자라지 않는다. 어느 워크플로도 안 쓰고 build.py 가 읽기만 한다: `data/seg_hand/*.json`(공시를 읽은 손값) · `fix_cells.json`(틀린 칸 고침) ·
 `financials_jp_nc.json`(일본 옛 결산단신) · `financials_intl_old.json`(소스에서 밀려난 분기) · `op_old_us.json`(미국 옛 영업이익) · `ord_txt_jp.json`·`ord_jp_hist.json`·`ord_mcp_jp.json`(일본 수주) ·
-`segop_us.json`·`segop_jp.json`(사업부별 이익의 바탕 — 새 분기는 `segments.yml`(→ `segments_edgar.json`)과 `fresh.yml`(→ `segments_jp.json`)이 제 파일의 `op` 칸에 쌓고 `segop_*.py` 가 잇는다) · `rev_tag.json` · `jp_fin_fix.json` · `gp_cells.json`.
+`segop_us.json`·`segop_jp.json`(사업부별 이익의 바탕 — 새 분기는 `segments.yml`(→ `segments_edgar.json`)과 `fresh.yml`(→ `segments_jp.json`)이 제 파일의 `op` 칸에 쌓고 `segop_*.py` 가 잇는다) · `segop_cn.json` 은 `numbers.yml` 이 쓴다 · `rev_tag.json` · `jp_fin_fix.json` · `gp_cells.json`.
 
 **작업 제한은 단계 제한의 합보다 커야 한다**(11/02). `numbers.yml` 은 단계 합이 35분인데 작업 제한이 29분이라 마지막 「저장소에
 반영」 이 늘 잘렸다 — 11/01 16:39 부터 여덟 시간 넘게 실적 수치(미국 SEC·일본·홍콩)가 한 번도 저장되지 않았고 홍콩 3Q26 이 통째로
