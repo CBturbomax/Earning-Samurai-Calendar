@@ -1060,6 +1060,53 @@ def hand_recs(only=()):
             yield r
 
 
+def tail_recs(rev, only=(), have=()):
+    """**손값 파일이 없는 일본·홍콩 회사 가운데 실적은 왔는데 사업부·지역이 뒤처진 줄**(12/25 — 일본 사업부 118곳·지역 29곳이 한두 분기 밀려 있었다.
+    제품별 매출처럼 XBRL 꼬리표가 없어 수집기가 못 잇는 표들이다). 지금 페이지에 그려진 값을 손값처럼 써서 똑같이 잇는다 — 파일을 따로 두지 않는다.
+    build.py 의 tail_next 가 그 그림 뒤에 붙인다. 수집기가 따라오면 그쪽 값이 이기고 여기서는 저절로 빠진다."""
+    from realtime import pack
+    try:
+        p = pack.load_payload((HERE / "index.html").read_text(encoding="utf-8"), pack.dir_get(HERE))
+    except (OSError, ValueError, KeyError) as e:
+        print(f"::warning::페이지를 못 읽어 뒤처진 그림을 못 잇는다({e!r})")
+        return
+    num = lambda l: int(l[2:]) * 4 + int(l[0]) * (2 if l[1] == "H" else 1)                    # noqa: E731
+    have = set(have)
+    for ax in ("seg", "geo"):
+        for k, d in p[ax].items():
+            f, pts = p["fin"].get(k) or {}, [r for r in d.get("pts") or [] if r[0][1:2] in "QH"]
+            if k[:3] not in ("jp:", "hk:") or only and k not in only or (k, ax) in have or not pts or not f.get("points"):
+                continue
+            u, last = pts[-1][0][1], f["points"][-1]
+            if last[0][1:2] != u or num(pts[-1][0]) >= num(last[0]) or not last[1] or d.get("unitNote") or d.get("cov"):
+                continue                                   # 안 밀렸거나, 실적과 주기가 다르거나, 회사 표가 아니라 우리가 셈한 그림
+            end = next((e for s in rev.s for c, q in [s.get(k) or (None, {})] for e, v in sorted(q.items(), reverse=True)[:3]
+                        if abs(v * 1e6 / last[1] - 1) < 1e-3), None)
+            if not end:
+                continue
+            m = 6 if u == "H" else 3
+            yield {"key": k, "cur": f.get("cur"), "unit": "million", "tail": 1, ax: {"names": d["names"], "periods": [
+                {"end": shift(end, (num(r[0]) - num(last[0])) * 3), "months": m, "label": r[0],
+                 "v": {n: round(x / 1e6, 6) for n, x in zip(d["names"], r[1:]) if x is not None}}
+                for r in pts[-12:] if r[0][1] == u and any(x is not None for x in r[1:])]}}
+
+
+def all_recs(rev, only=()):
+    """손값 + 뒤처진 그림. 같은 회사의 다른 축은 한 기록으로 묶는다."""
+    recs = {r["key"]: r for r in hand_recs(only)}
+    n = 0
+    for r in tail_recs(rev, only, [(k, ax) for k, r in recs.items() for ax in ("seg", "geo") if (r.get(ax) or {}).get("periods")]):
+        o = recs.setdefault(r["key"], {k: v for k, v in r.items() if k not in ("seg", "geo")})
+        if o.get("cur") and r.get("cur") and o["cur"] != r["cur"]:
+            continue
+        for ax in ("seg", "geo"):
+            if ax in r:
+                o[ax] = r[ax]
+                n += 1
+    print(f"손값 없이 뒤처진 그림 {n}개")
+    return recs
+
+
 def reported():
     """{시장: {코드: 마지막 발표일}} — 일정표에 발표가 찍힌 회사만 들여다본다(요청 0번으로 거른다)."""
     out, t = {"us": {}, "jp": {}, "hk": {}}, date.today().isoformat()
@@ -1082,7 +1129,7 @@ def main():
     if "--replay" in sys.argv:
         return replay(args)
     st, rev, rep = Store(), Rev(), reported()
-    recs = {r["key"]: r for r in hand_recs()}
+    recs = all_recs(rev)
     gone = st.recheck(recs, rev)
     jobs = {"us": [], "jp": [], "hk": []}
     n_all = 0
