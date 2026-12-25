@@ -43,6 +43,10 @@ SEC 최신 공시 피드(8-K Item 2.02, 2초)·TDnet 오늘 목록(3초)·HKEXne
 데이터(raw main)·`replay.txt`(main)는 그대로 main 에서 읽는다. 진단은 `/api/log`(최근 로그)·`/health`(볼륨·LLM 시험).
 **그림은 사이트 화면 그대로 찍는다** — `realtime/shot.py` 가 사이트 index.html 을 헤드리스 크로미움에 띄워
 fcstTable·finChart·segChart 를 불러 찍는다(가이던스 변천만 같은 class 로 새로). 실패하면 matplotlib(charts.py).
+**사이트 상세창에 그림·선이 새로 생기면 `shot.py` 의 `tgBuild` 도 본다(12/25).** 그림마다 따로 불러 와서, 상세창에만 있는 것은 텔레그램에
+저절로 안 따라온다 — GPM 선(12/21)과 사업부별 이익·이익률(12/24)이 그렇게 빠져 있었다. 이제 `finBlock` 을 먼저 한 번 불러 분기 칸·GPM 을
+똑같이 맞춘다. 사업부별 이익(`sopChart`)은 **이번 분기 칸이 있을 때만** 앨범에 싣고(반기에만 내는 곳은 2Q=1H, 4Q=2H), 없으면 `late_check` 가
+열흘 안에 채워지는 대로 답장으로 보낸다(`LATE_KINDS` 의 sop). 요청하면 찍어 보내는 봇은 따로 있다(다른 저장소 — 상세창 제목으로 그림을 찾는다).
 **텔레그램 모양(회원님 10/29): 숫자는 차트, 글은 '왜'만.** 앨범 차례는 ① 연간 표(억 원 환산·PER/PBR/PSR —
 `charts.ann_cols` 가 사이트 `fcstTable` 과 같은 셈) ② 분기 매출 막대+영업이익률 선 / 매출 YoY ③ 가이던스 변천
 (일본 — 옛 이력은 `data/guidance_hist_jp.json` 스냅샷, 그 뒤는 서버가 결산단신마다 `/data/guide_jp.json` 에
