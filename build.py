@@ -4572,6 +4572,92 @@ def _sparse_quarters(q, h):
     return len(ix) < 0.7 * (max(ix) - min(ix) + 1) or len(ix) <= 4 and max(hx) >= max(ix) + 2
 
 
+def _geo_year():
+    try:
+        return json.loads((HERE / "data" / "geo_year.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def _fin_ends(k):
+    """화면 분기 [(이름, 끝날, 매출)] — 이름은 화면 것, 끝날은 자료 것(FIN). 매출이 없는 분기는 0."""
+    ends = {}
+    for e, lab in ((pack_fin(FIN[k], k).get("_e2l") or {}) if FIN.get(k) else {}).items():
+        ends[lab] = e
+    return [(p[0], ends[p[0]], p[1] or 0) for p in (FIN_PK.get(k) or {}).get("points") or [] if p[0] in ends]
+
+
+def geo_pct_quarters(geo_out, on_screen):
+    """지역 비중을 문장으로만 적는 회사(AMD — 「해외 매출 57%」)의 분기 지역 그림. 표로 된 분기 지역이 이미 있으면 손대지 않는다."""
+    import scrape_geo_year as gy
+    d, done = _geo_year(), []
+    for t, pct in sorted((d.get("pct") or {}).items()):
+        k = "us:" + t
+        if k in on_screen and k not in geo_out and (FIN_PK.get(k) or {}).get("freq") == "Q" and t in gy.PCT:
+            g = gy.quarters(t, (d.get("stocks") or {}).get(t), pct, _fin_ends(k))
+            if g:
+                geo_out[k] = dict(g, ax="지역", unitNote="회사가 밝힌 비중 × 매출")
+                done.append(t)
+    return done
+
+
+def geo_year_out(seg, geo_out, on_screen):
+    """분기에 지역을 안 내는 미국 상장사의 연간 지역 매출(data/geo_year.json, scrape_geo_year.py). 분기 지역 그림이 살아 있으면 안 그린다.
+    비중으로 만든 두 줄짜리 분기 그림(AMD 미국·해외)만은 연간에 나라가 더 자세하면 둘 다 둔다."""
+    import scrape_geo_year as gy
+    out, old, n = {}, [], Counter()
+    ck = lambda l: _lab_key(l)[0] * 4 + (_lab_key(l)[1] if "Q" in l else _lab_key(l)[1] * 2)
+    for t, rec in sorted((_geo_year().get("stocks") or {}).items()):
+        k = "us:" + t
+        fin = FIN_PK.get(k) or {}
+        if k not in on_screen or len(fin.get("points") or []) < 2:
+            continue
+        g = geo_out.get(k)
+        last = max((ck(r[0]) for r in (g or {}).get("pts") or [] if any(v is not None for v in r[1:])), default=0)
+        end = ck(fin["points"][-1][0])
+        live = last and end - last <= 5
+        if live and not g.get("unitNote"):
+            n["분기 있음"] += 1
+            continue
+        if (seg.get(k) or {}).get("ax") == "지역":
+            n["사업부가 지역"] += 1
+            continue
+        rows, revs = _fin_ends(k), {}
+        for i in range(3, len(rows)):
+            if all(r[2] for r in rows[i - 3:i + 1]) and 250 <= (date.fromisoformat(rows[i][1]) - date.fromisoformat(rows[i - 3][1])).days <= 290:
+                revs[rows[i][1][:7]] = sum(r[2] for r in rows[i - 3:i + 1])
+        if not revs and rec.get("cur") != (fin.get("cur") or "USD"):
+            n["통화 다름"] += 1
+            continue
+        p = gy.picture(rec, revs)
+        if not p:
+            n["못 그림"] += 1
+            continue
+        ends = sorted(rec["y"])
+        y = int(ends[-1][2:4]) * 4 + (int(ends[-1][5:7]) + 2) // 3
+        if end - y > 6 or int(p["pts"][-1][0][2:]) + 2000 < int(ends[-1][:4]) - 1:        # 2년 넘게 끊긴 연간은 옛 그림이다
+            n["오래됨"] += 1
+            continue
+        if live and len(p["names"]) <= 3:
+            continue
+        if g and not live:
+            old.append(t)
+            del geo_out[k]
+        out[k] = {"names": p["names"], "pts": p["pts"], "ax": "지역", "fy": int(ends[-1][5:7]), "cur": rec.get("cur") or "USD"}
+        if p["marks"]:
+            out[k]["marks"] = p["marks"]
+            # 나눔이 바뀐 해의 '기타' 는 담긴 나라가 달라 전년비가 뜻이 없다(AMD FY23 기타 국가 +1038%) — 화면이 셈하지 않게 비운다
+            out[k]["yoyo"] = {n_: {m_[0]: None for m_ in p["marks"]} for n_ in p["names"] if n_.startswith(("기타", "해외"))}
+        # 작년에 거의 없던 지역이 갑자기 커진 해(퀄컴 아일랜드 FY19 +295,600%)는 성장률 그림을 한 점이 다 눌러 버린다 — 새로 생긴 줄로 보고 비운다
+        for a, b in zip(p["pts"], p["pts"][1:]):
+            tot = sum(x or 0 for x in a[1:])
+            for n_, x, z in zip(p["names"], a[1:], b[1:]):
+                if x and z and ((x < tot * .01 and z > x * 5) or (x < tot * .05 and z > x * 11)):
+                    out[k].setdefault("yoyo", {}).setdefault(n_, {})[b[0]] = None
+    print(f"  연간 지역 매출(분기에 안 내는 회사만, 회원님 12/25): {len(out):,}곳 · 안 그린 까닭 {dict(n)} · 끊긴 옛 분기 그림을 연간으로 바꿈 {len(old)}곳 {old[:20]}")
+    return out
+
+
 def eu_seg_hand(sub="eu_seg", prefix="eu:"):
     """data/eu_seg/<코드>.json → {eu:코드: {seg:{names,pts}, geo:{names,pts}}} — 한국 segments_kr.json 과 같은 모양.
     값은 백만 단위로 적혀 있어 1e6 을 곱한다. 분기(months 3)로 그리고, 분기가 없는 축만 반기(1H·2H)로 — 둘을 섞지 않는다."""
@@ -5950,7 +6036,7 @@ except (OSError, ValueError):
     SEG_KO_FILE = {}
 # payload 뒤쪽에 싣는 것(상세창·스크리너 자료). 화면은 이 앞까지만 오면 먼저 뜬다 — docs/notes/screen.md 「빨리 열기」
 LATE_KEYS = ("fin", "seg", "sop", "geo", "ann", "sur", "holders", "desc", "descKo", "ord", "briefs", "fcst", "px", "board",
-             "qa", "acq", "segNone", "geo2", "kpi", "gpKr")
+             "qa", "acq", "segNone", "geo2", "geoy", "kpi", "gpKr")
 
 
 def split_payload(p):
@@ -10496,6 +10582,8 @@ def build():
         o_ = v_.get("ord") or {}
         if k_ in on_screen and o_.get("pts") and len(o_["pts"]) >= 2:
             ord_out[k_] = {"names": list(o_["names"]), "pts": [list(r_) for r_ in o_["pts"]][-SEG_KEEP - 4:], "ax": "수주"}
+    pct_ = geo_pct_quarters(geo_out, on_screen)
+    print(f"  지역 비중을 글로만 적는 회사 — 분기 매출 × 비중으로 그린 지역 그림(회원님 12/25): {len(pct_)}곳 {pct_}")
     by_m = Counter(k.split(":")[0] for k in geo_out)
     by_o = Counter(k.split(":")[0] for k in ord_out)
     print(f"  지역별 매출 {len(geo_out):,}종목 {dict(by_m)} · 수주 {len(ord_out):,}종목 {dict(by_o)}")
@@ -10882,6 +10970,7 @@ def build():
         print(f"  !!!!! 틀린 그림 고치기 실패: {e!r} !!!!!")
     try:
         sop_out = segop_out(seg, geo_out, on_screen)
+        geoy_out = geo_year_out(seg, geo_out, on_screen)
     except Exception as e:                        # noqa: BLE001
         sop_out = {}
         print(f"  !!!!! 사업부별 이익 만들기 실패: {e!r} !!!!!")
@@ -10981,6 +11070,8 @@ def build():
         "segNone": seg_none(on_screen, seg),
         # 지역별 매출 · 수주(수주고·수주잔고·RPO) — 사업부 그림과 같은 꼴로 그린다(회원님 11/02).
         "geo": geo_out,
+        # 분기에 지역을 안 내는 회사의 **연간** 지역 매출(회원님 12/25) — {names, pts: [["FY25", …]], fy: 결산월, cur, marks}. 여기만 연간 막대를 그린다.
+        "geoy": geoy_out,
         # 분기 평균 환율(1 USD = x 통화, 열쇠 "YYYY-MM" 분기 끝 달) — 「실적 비교」가 mil USD 로 통일할 때만 쓴다(scrape_fx.py)
         "fx": load_fx(FIN_PK),
         # 한국 GP(gp_q.json 과 같은 꼴) — 비교 탭 GPM. 화면이 gp_q.json 을 받을 때 합친다.
@@ -14723,6 +14814,8 @@ function finBlock(m, code) {
   if (gg) html += segChart(gg, f.cur || 'USD');
   const g2 = usdSeg(D.geo2 && D.geo2[key], cur0);   // 회사 IR 의 자세한 지역(휴젤 톡신·필러, 12/23)
   if (g2) html += segChart(g2, f.cur || 'USD');
+  const gy = D.geoy && D.geoy[key];                 // 분기에 지역을 안 내는 회사 — 연간 막대(회원님 12/25). 늘 쌓은 막대로
+  if (gy) { const g = usdYear(gy); html += segDraw(g, g.names, g.pts, g.usd ? 'USD' : gy.cur, ''); }
   if (og) html += segChart(og, f.cur || 'USD');
   // 운영 지표(매장 수·회원 수 — 회원님 12/15 핏이지) — 지표마다 그림 하나. 단위가 돈이 아니라 환산하지 않는다.
   // 값이 증가율인 지표(pctv — 메타 광고 Q·P, 12/23)는 매출용 규칙(4배 뛰면 기준 바뀜 등)을 안 거치고 바로 그린다
@@ -15576,7 +15669,7 @@ function segRender(id) {
   const colors = sg.ci ? sg.ci.map(k => SEG_COLORS[k % SEG_COLORS.length]) : null, marks = sg.marks || null;
   // 큰 부문 하나가 축을 다 먹어 작은 부문 셋 넘게가 바닥에 깔리면(우시앱텍: 화학 14,000 · 나머지 1,500 밑 — 숫자가 뭉개졌다, 회원님 12/17)
   // 위 그림엔 작은 부문 숫자를 숨긴다(선·점은 그대로, 마우스 올리면 숫자). 따로 「작은 부문만」 그림은 안 그린다(12/21).
-  const stk = SEGSTK && sg.ax !== '수주' && !sg.kpi;
+  const stk = (SEGSTK || sg.fy) && sg.ax !== '수주' && !sg.kpi;
   let small = null;
   if (!stk && !sg.pctv && !sg.kpi) {
     const vj = names.map((_, j) => j).filter(vis), mxj = j => Math.max(...pts.map(r => r[j + 1] || 0));
@@ -15596,7 +15689,7 @@ function segRender(id) {
   const back = pts.some(r => /H/.test(r[0])) ? 2 : 4;
   const byLab = {};
   (sg.names === names ? (sg.pts || []) : []).concat(pts).forEach(r => { byLab[r[0]] = r; });
-  const prevLab = l => { const m = /^(\d)([QH])(\d\d)$/.exec(l); return m ? m[1] + m[2] + String(+m[3] - 1).padStart(2, '0') : null; };
+  const prevLab = l => { const m = /^(\d[QH]|FY)(\d\d)$/.exec(l); return m ? m[1] + String(+m[2] - 1).padStart(2, '0') : null; };
   // sg.yoyo: 기준을 바꿔 다시 쓴 해는 회사가 같은 기준으로 낸 전년비를 그대로(없으면 null — 다른 기준끼리 나누지 않는다, 우시앱텍 테스트 2025)
   const yoy = (i, j) => { const o = sg.yoyo && sg.yoyo[names[j]];
     if (o && pts[i][0] in o) return o[pts[i][0]];
@@ -15626,8 +15719,8 @@ function segRender(id) {
   const bot = sg.noYoY ? '' : segLines(names, pts, visY, { vals: yoy, fmt: pcS, pct: true, H: 300, label, endLab: true, colors, marks, fit: !!sg.fit, ycap: sg.ycap });   // sg.ycap: 가운데 띠의 위 끝(밑이 작아 +300% 가 잦은 줄이 있을 때) · noYoY: 값이 이미 증가율인 지표(12/15)
   const ax = esc(sg.ax || '사업부');
   // 수주 지표(수주고·수주잔고·RPO)는 '…별 매출'이 아니다 — 제목을 따로 단다.
-  const ttl = sg.kpi ? esc(sg.ttl || '운영 지표') : sg.ax === '수주' ? '수주 · 수주잔고' : ax + '별 매출';
-  const ttlY = sg.kpi ? esc(sg.ttl || '운영 지표') + ' 증가율 (YoY)' : sg.ax === '수주' ? '수주 · 수주잔고 성장률 (YoY)' : ax + '별 매출 성장률 (YoY)';
+  const ttl = sg.kpi ? esc(sg.ttl || '운영 지표') : sg.ax === '수주' ? '수주 · 수주잔고' : ax + '별 매출' + (sg.fy ? ' (연간)' : '');
+  const ttlY = sg.kpi ? esc(sg.ttl || '운영 지표') + ' 증가율 (YoY)' : sg.ax === '수주' ? '수주 · 수주잔고 성장률 (YoY)' : ax + '별 매출 성장률 (' + (sg.fy ? '연간 ' : '') + 'YoY)';
   // 범례 — 매출 그림 밑(k='')과 성장률 그림 밑(k='y')에 하나씩. 누르면 그 그림의 선만 끄고 켠다.
   const leg = (o, k) => '<div class="finlegend">' + names.map((nm, j) => !has(j) ? '' :
     '<span class="lg seglg' + (o.has(j) ? ' off' : '') + '" data-sid="' + id + '" data-k="' + k + '" data-j="' + j + '" style="--c:' +
@@ -15820,7 +15913,7 @@ function netBars(names, pts, opt, S, g) {
       if (solo && S.tot[i] != null) return;                                  // 한 줄만 켜면 위에 적는 합계가 곧 그 값이다
       const f = Math.min(FS - 2, F, Math.floor(Math.min((bw - 2) / netEm(txt), (h - 2) / 0.78) / K * 10) / 10);
       if (f >= (K > 1 ? 7.5 : 8)) { box.push([x, mid + f * K * 0.36, netEm(txt) * f * K - 2, f * K]); s += '<text data-q="' + q + '" x="' + x.toFixed(1) + '" y="' + (mid + f * K * 0.36).toFixed(1) + '" text-anchor="middle" style="font-size:' + f +
-        'px;font-weight:600;fill:#0b0f14;stroke:none;pointer-events:none">' + txt + '</text>'; }
+        'px;font-weight:800;fill:#0b0f14;stroke:none;pointer-events:none">' + txt + '</text>'; }
       else {                                                                 // 분기를 짚으면 막대 오른쪽(끝 두 칸은 왼쪽)에, 한 줄을 강조하면 제 칸 안 조각 바로 바깥에(--x·--y, .vc)
         const L = i > n - 3 ? -1 : 1, fh = Math.max(10, Math.min(FS - 2, Math.floor((step - 2) / netEm(txt) / K))), hx = bw / 2 + 2;
         h2 += '<text class="vn vh vc" data-q="' + q + '" x="' + (x + hx * L).toFixed(1) + '" y="' + (mid + fh * K * 0.36).toFixed(1) + '"' + (L < 0 ? ' text-anchor="end"' : '') +
@@ -15989,6 +16082,12 @@ function usdFin(f) {
   if (f.half) o.half = Object.assign({}, f.half, { cur: 'USD', usd: 1, points: usdPts(f.half.points, f.half.cur || cur) });
   return o;
 }
+// 연간 지역(D.geoy) — 그 결산 연도 네 분기 평균 환율. sg.fy = 결산월
+const usdYear = sg => { if (!FINUSD || !usdOk(sg.cur)) return sg;
+  const q = Math.floor((sg.fy + 2) / 3) - 1;
+  return Object.assign({}, sg, { usd: 1, pts: sg.pts.map(p => {
+    const i = (2000 + +p[0].slice(2)) * 4 + q, r = sg.cur === 'USD' ? [1] : [0, 1, 2, 3].map(k => cmpFx(sg.cur, i - k)), a = r.every(x => x) ? r.reduce((x, y) => x + y, 0) / r.length : null;
+    return [p[0]].concat(p.slice(1).map(v => v == null || !a ? null : v / a)); }) }); };
 const usdSeg = (sg, cur) => { if (!sg || !FINUSD || !usdOk(cur)) return sg;
   const o = Object.assign({}, sg, { usd: 1, pts: usdPts(sg.pts, cur) });
   if (sg.yoyo) { o.yoyo = {}; Object.keys(sg.yoyo).forEach(nm => { o.yoyo[nm] = usdYo(sg.yoyo[nm], cur); }); }
@@ -16013,6 +16112,7 @@ document.addEventListener('click', e => {
    규칙대로 숨겨 둔 숫자(.vh)도 그 분기 것은 보인다. 같은 묶음(사업부 그림 = .segwrap, 실적 그림 = .finwrap)의
    다른 그림(금액↔YoY)도 같은 분기를 같이 짚는다. 칸 자리는 svg 의 data-ql·data-qs·data-qlabs 로 안다. */
 function qAttr(labs, L, step) {
+  if (/^FY/.test(labs[0] || '')) return '';      // 연간 그림(D.geoy)은 분기 짚기·기간 끌기에 안 낀다
   return ' data-ql="' + L + '" data-qs="' + step.toFixed(3) + '" data-qlabs="' + labs.map(esc).join(',') + '"';
 }
 function qBand(base) { return '<rect class="qband" x="0" y="0" width="0" height="' + base + '"/>'; }

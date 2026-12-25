@@ -1,0 +1,404 @@
+{
+ "key": "us:EXPE",
+ "cur": "USD",
+ "unit": "million",
+ "note": "공시·실적 발표 자료에서 읽어 옮긴 분기 지역 매출(2026-12-25)",
+ "geo": {
+  "names": [
+   "미국",
+   "해외"
+  ],
+  "periods": [
+   {
+    "end": "2017-03-31",
+    "months": 3,
+    "label": "1Q17",
+    "v": {
+     "미국": 1251.0,
+     "해외": 938.0
+    },
+    "src": "8-K 실적 발표 Revenue by geography"
+   },
+   {
+    "end": "2017-06-30",
+    "months": 3,
+    "label": "2Q17",
+    "v": {
+     "미국": 1459.0,
+     "해외": 1127.0
+    },
+    "src": "8-K 실적 발표 Revenue by geography"
+   },
+   {
+    "end": "2017-09-30",
+    "months": 3,
+    "label": "3Q17",
+    "v": {
+     "미국": 1578.0,
+     "해외": 1388.0
+    },
+    "src": "8-K 실적 발표 Revenue by geography"
+   },
+   {
+    "end": "2017-12-31",
+    "months": 3,
+    "label": "4Q17",
+    "v": {
+     "미국": 1255.0,
+     "해외": 1065.0
+    },
+    "src": "8-K 실적 발표 Revenue by geography"
+   },
+   {
+    "end": "2018-03-31",
+    "months": 3,
+    "label": "1Q18",
+    "v": {
+     "미국": 1351.0,
+     "해외": 1157.0
+    },
+    "src": "8-K 실적 발표 Revenue by geography"
+   },
+   {
+    "end": "2018-06-30",
+    "months": 3,
+    "label": "2Q18",
+    "v": {
+     "미국": 1632.0,
+     "해외": 1248.0
+    },
+    "src": "8-K 실적 발표 Revenue by geography"
+   },
+   {
+    "end": "2018-09-30",
+    "months": 3,
+    "label": "3Q18",
+    "v": {
+     "미국": 1792.0,
+     "해외": 1484.0
+    },
+    "src": "8-K 실적 발표 Revenue by geography"
+   },
+   {
+    "end": "2018-12-31",
+    "months": 3,
+    "label": "4Q18",
+    "v": {
+     "미국": 1426.0,
+     "해외": 1133.0
+    },
+    "src": "8-K 실적 발표 Revenue by geography"
+   },
+   {
+    "end": "2019-03-31",
+    "months": 3,
+    "label": "1Q19",
+    "v": {
+     "미국": 1476.0,
+     "해외": 1133.0
+    },
+    "src": "8-K 실적 발표 Revenue by geography"
+   },
+   {
+    "end": "2019-06-30",
+    "months": 3,
+    "label": "2Q19",
+    "v": {
+     "미국": 1838.0,
+     "해외": 1315.0
+    },
+    "src": "8-K 실적 발표 Revenue by geography"
+   },
+   {
+    "end": "2019-09-30",
+    "months": 3,
+    "label": "3Q19",
+    "v": {
+     "미국": 1982.0,
+     "해외": 1576.0
+    },
+    "src": "8-K 실적 발표 Revenue by geography"
+   },
+   {
+    "end": "2019-12-31",
+    "months": 3,
+    "label": "4Q19",
+    "v": {
+     "미국": 1573.0,
+     "해외": 1174.0
+    },
+    "src": "8-K 실적 발표 Revenue by geography"
+   },
+   {
+    "end": "2020-03-31",
+    "months": 3,
+    "label": "1Q20",
+    "v": {
+     "미국": 1317.0,
+     "해외": 892.0
+    },
+    "src": "8-K 실적 발표 Revenue by geography"
+   },
+   {
+    "end": "2020-06-30",
+    "months": 3,
+    "label": "2Q20",
+    "v": {
+     "미국": 463.0,
+     "해외": 103.0
+    },
+    "src": "8-K 실적 발표 Revenue by geography"
+   },
+   {
+    "end": "2020-09-30",
+    "months": 3,
+    "label": "3Q20",
+    "v": {
+     "미국": 1033.0,
+     "해외": 471.0
+    },
+    "src": "8-K 실적 발표 Revenue by geography"
+   },
+   {
+    "end": "2020-12-31",
+    "months": 3,
+    "label": "4Q20",
+    "v": {
+     "미국": 698.0,
+     "해외": 222.0
+    },
+    "src": "8-K 실적 발표 Revenue by geography"
+   },
+   {
+    "end": "2021-03-31",
+    "months": 3,
+    "label": "1Q21",
+    "v": {
+     "미국": 1001.0,
+     "해외": 245.0
+    },
+    "src": "8-K 실적 발표 Revenue by geography"
+   },
+   {
+    "end": "2021-06-30",
+    "months": 3,
+    "label": "2Q21",
+    "v": {
+     "미국": 1736.0,
+     "해외": 375.0
+    },
+    "src": "8-K 실적 발표 Revenue by geography"
+   },
+   {
+    "end": "2021-09-30",
+    "months": 3,
+    "label": "3Q21",
+    "v": {
+     "미국": 2177.0,
+     "해외": 785.0
+    },
+    "src": "8-K 실적 발표 Revenue by geography"
+   },
+   {
+    "end": "2021-12-31",
+    "months": 3,
+    "label": "4Q21",
+    "v": {
+     "미국": 1655.0,
+     "해외": 624.0
+    },
+    "src": "8-K 실적 발표 Revenue by geography"
+   },
+   {
+    "end": "2022-03-31",
+    "months": 3,
+    "label": "1Q22",
+    "v": {
+     "미국": 1656.0,
+     "해외": 593.0
+    },
+    "src": "8-K 실적 발표 Revenue by geography"
+   },
+   {
+    "end": "2022-06-30",
+    "months": 3,
+    "label": "2Q22",
+    "v": {
+     "미국": 2208.0,
+     "해외": 973.0
+    },
+    "src": "8-K 실적 발표 Revenue by geography"
+   },
+   {
+    "end": "2022-09-30",
+    "months": 3,
+    "label": "3Q22",
+    "v": {
+     "미국": 2358.0,
+     "해외": 1261.0
+    },
+    "src": "8-K 실적 발표 Revenue by geography"
+   },
+   {
+    "end": "2022-12-31",
+    "months": 3,
+    "label": "4Q22",
+    "v": {
+     "미국": 1717.0,
+     "해외": 901.0
+    },
+    "src": "8-K 실적 발표 Revenue by geography"
+   },
+   {
+    "end": "2023-03-31",
+    "months": 3,
+    "label": "1Q23",
+    "v": {
+     "미국": 1748.0,
+     "해외": 917.0
+    },
+    "src": "8-K 실적 발표 Revenue by geography"
+   },
+   {
+    "end": "2023-06-30",
+    "months": 3,
+    "label": "2Q23",
+    "v": {
+     "미국": 2172.0,
+     "해외": 1186.0
+    },
+    "src": "8-K 실적 발표 Revenue by geography"
+   },
+   {
+    "end": "2023-09-30",
+    "months": 3,
+    "label": "3Q23",
+    "v": {
+     "미국": 2440.0,
+     "해외": 1489.0
+    },
+    "src": "8-K 실적 발표 Revenue by geography"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 3,
+    "label": "4Q23",
+    "v": {
+     "미국": 1787.0,
+     "해외": 1100.0
+    },
+    "src": "8-K 실적 발표 Revenue by geography"
+   },
+   {
+    "end": "2023-12-31",
+    "months": 3,
+    "label": "1Q24",
+    "v": {
+     "미국": 1793.0,
+     "해외": 1096.0
+    },
+    "src": "8-K 실적 발표 Revenue by geography"
+   },
+   {
+    "end": "2024-06-30",
+    "months": 3,
+    "label": "2Q24",
+    "v": {
+     "미국": 2246.0,
+     "해외": 1312.0
+    },
+    "src": "8-K 실적 발표 Revenue by geography"
+   },
+   {
+    "end": "2024-09-30",
+    "months": 3,
+    "label": "3Q24",
+    "v": {
+     "미국": 2435.0,
+     "해외": 1625.0
+    },
+    "src": "8-K 실적 발표 Revenue by geography"
+   },
+   {
+    "end": "2024-12-31",
+    "months": 3,
+    "label": "4Q24",
+    "v": {
+     "미국": 1898.0,
+     "해외": 1286.0
+    },
+    "src": "8-K 실적 발표 Revenue by geography"
+   },
+   {
+    "end": "2025-03-31",
+    "months": 3,
+    "label": "1Q25",
+    "v": {
+     "미국": 1831.0,
+     "해외": 1157.0
+    },
+    "src": "8-K 실적 발표 Revenue by geography"
+   },
+   {
+    "end": "2025-06-30",
+    "months": 3,
+    "label": "2Q25",
+    "v": {
+     "미국": 2303.0,
+     "해외": 1483.0
+    },
+    "src": "8-K 실적 발표 Revenue by geography"
+   },
+   {
+    "end": "2025-09-30",
+    "months": 3,
+    "label": "3Q25",
+    "v": {
+     "미국": 2537.0,
+     "해외": 1875.0
+    },
+    "src": "8-K 실적 발표 Revenue by geography"
+   },
+   {
+    "end": "2025-12-31",
+    "months": 3,
+    "label": "4Q25",
+    "v": {
+     "미국": 2039.0,
+     "해외": 1508.0
+    },
+    "src": "8-K 실적 발표 Revenue by geography"
+   },
+   {
+    "end": "2026-03-31",
+    "months": 3,
+    "label": "1Q26",
+    "v": {
+     "미국": 1990.0,
+     "해외": 1436.0
+    },
+    "src": "8-K 실적 발표 Revenue by geography"
+   },
+   {
+    "end": "2026-06-30",
+    "months": 3,
+    "label": "2Q26",
+    "v": {
+     "미국": 2570.0,
+     "해외": 1745.0
+    },
+    "src": "8-K 실적 발표 Revenue by geography"
+   },
+   {
+    "end": "2026-09-30",
+    "months": 3,
+    "label": "3Q26",
+    "v": {
+     "미국": 2845.0,
+     "해외": 2093.0
+    },
+    "src": "8-K 실적 발표 Revenue by geography"
+   }
+  ]
+ }
+}
