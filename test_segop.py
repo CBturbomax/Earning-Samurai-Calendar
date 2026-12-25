@@ -738,5 +738,28 @@ class After(unittest.TestCase):
         self.assertEqual(["1Q25", "2Q25", "3Q25", "4Q25"], [r[0] for r in got])
         self.assertEqual({}, self.lend(None, [[60, 20]] * 8))                                                             # 합이 회사 매출과 다르다
 
+    def right(self, now, rows, rev=100):
+        labs = [f"{q}Q{y}" for y in (24, 25) for q in (1, 2, 3, 4)]
+        s = {"names": ["가", "나", "다"], "_r": [[lab, *r] for lab, r in zip(labs, rows) if r], "pts": [], "m": []}
+        pic = {"us:X": {"names": ["가", "나", "다"], "pts": [[lab, *r] for lab, r in zip(labs, now)]}}
+        segop.right({"us:X": s}, pic, {}, {"us:X": {"points": [[lab, rev, 5] for lab in labs]}}, say=lambda *_: None)
+        return [r[1:] for r in pic["us:X"]["pts"]]
+
+    def test_one_quarter_mixed_from_two_bases(self):
+        """마이크로소프트 2Q23 — 새 기준 연간에서 옛 기준 아홉 달을 빼 한 분기만 비중이 튄다. 합은 매출과 맞는다."""
+        good = [[30, 40, 30]] * 8
+        now = [list(r) for r in good]
+        now[3] = [75, 15, 10]
+        self.assertEqual(good, self.right(now, good))
+
+    def test_a_real_change_is_kept(self):
+        now = [[30, 40, 30]] * 4 + [[50, 30, 20]] * 4                 # 나눔이 바뀐 자리: 뒤 분기와 닮았으면 둔다
+        rows = [[30, 40, 30]] * 8
+        self.assertEqual(now, self.right(now, rows))
+        now = [[30, 40, 30]] * 3 + [[75, 15, 10]] + [[30, 40, 30]] * 4
+        self.assertEqual(now, self.right(now, [None if i == 3 else [30, 40, 30] for i in range(8)]))      # 이익 자료에 그 분기가 없다
+        self.assertEqual(now, self.right(now, [[60, 80, 60] if i == 3 else [30, 40, 30] for i in range(8)]))   # 합이 회사 매출과 다르다
+
+
 if __name__ == "__main__":
     unittest.main()

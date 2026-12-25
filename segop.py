@@ -1080,6 +1080,60 @@ def align(out, seg, say=print):
     return n
 
 
+def gap(a, b):
+    """두 분기의 사업부 비중이 얼마나 다른가(0 = 같음, 1 = 겹치는 줄 없음)."""
+    u, v = ([max(x or 0, 0) for x in r] for r in (a, b))
+    p, q = sum(u) or 1, sum(v) or 1
+    return sum(abs(x / p - y / q) for x, y in zip(u, v)) / 2
+
+
+def right(out, seg, geo, fin_pk, say=print):
+    """**한 분기만 비중이 튀는 매출 막대를 이익 자료의 사업부 매출로 바로잡는다**(12/24). 합은 회사 매출과 맞아 합 검산으로는 안 보인다.
+      · 다시 낸 연간에서 옛 기준 아홉 달을 뺀 결산 분기(마이크로소프트 2Q23 431·90·40억 — 진짜는 183·240·139억)
+      · 두 줄이 뒤바뀐 분기(야후재팬 2Q19 커머스 ↔ 미디어) · 누계가 석 달 칸에 앉은 분기(브리지스톤·마루베니 3Q26)
+    이익 자료는 서류 한 장 안에서 매출과 이익을 같이 읽어 기준이 섞이지 않는다. 아래를 다 볼 때만 —
+      ① 같은 이름의 값이 다른 분기에서는 2% 안(여섯 칸 넘게, 열에 여덟 넘게) — 같은 부문, 같은 정의다
+      ② 이익 자료 쪽 합이 회사 매출과 3% 안이고 지금 막대보다 매출에서 멀지 않다
+      ③ 지금 막대는 앞뒤 분기 어느 쪽과도 안 닮았고, 이익 자료 쪽은 한쪽과 닮았다. 지금 막대가 한쪽 이웃과 같은 기준이면 나눔이 바뀐 자리일 뿐이라 둔다"""
+    done = []
+    for k, s in out.items():
+        f = {p[0]: p[1] for p in (fin_pk.get(k) or {}).get("points") or [] if p[1] and p[1] > 0}
+        rows = {r[0]: r[1:] for r in s.get("_r") or [] if r[0] in f and sum(x is not None for x in r[1:]) >= 2}
+        for box in (seg, geo):
+            g = box.get(k)
+            if not g or not rows:
+                continue
+            have = {r[0]: r for r in g["pts"]}
+            labs = sorted(have, key=order)
+            at = [g["names"].index(n) if n in g["names"] else None for n in s["names"]]
+            cells = [(have[lab][i + 1], v) for lab, r in rows.items() if lab in have for i, v in zip(at, r) if i is not None and v is not None and have[lab][i + 1] is not None]
+            ok = sum(abs(a - b) <= .02 * max(abs(a), abs(b), 1) for a, b in cells)
+            if ok < 6 or ok < .8 * len(cells):
+                continue
+            for lab in [x for x in labs if x in rows]:
+                now, new = have[lab][1:], [None] * len(g["names"])
+                if any(i is None and v for i, v in zip(at, rows[lab])):          # 매출 그림에 없는 줄이 있으면 통째로 못 바꾼다
+                    continue
+                for i, v in zip(at, rows[lab]):
+                    if i is not None:
+                        new[i] = v
+                fit = lambda v: abs(sum(x for x in v if x is not None) / f[lab] - 1)
+                for i, v in enumerate(now):                                      # 이익 자료에 없는 줄(본사 등)은 합이 회사 매출에 더 가까워질 때만 남긴다
+                    if i not in at and v is not None and fit(new[:i] + [v] + new[i + 1:]) < fit(new):
+                        new[i] = v
+                off, was = fit(new), fit(now)
+                if off > .03 or off > was + .005 or all(abs((a or 0) - (b or 0)) <= .005 * f[lab] for a, b in zip(now, new)):
+                    continue
+                i = labs.index(lab)
+                near_ = [have[x][1:] for x in labs[max(0, i - 1):i] + labs[i + 1:i + 2] if abs(order(x)[0] - order(lab)[0]) <= 1]
+                a, b = [gap(now, x) for x in near_], [gap(new, x) for x in near_]
+                if not near_ or min(b) + .03 >= min(a) or min(b) > .16 or was <= .03 and any(x <= .08 and y > x + .1 for x, y in zip(a, b)):
+                    continue
+                have[lab][1:] = new
+                done.append(f"{k} {lab}")
+    say(f"  한 분기만 비중이 튀던 매출 막대를 이익 자료의 사업부 매출로 바로잡음: {len(done):,}분기 {len({d.split()[0] for d in done}):,}곳 — " + " · ".join(done[:60]))
+
+
 def lend(out, seg, geo, fin_pk, say=print):
     """**매출 그림에 없는 기간을 이익 자료의 사업부 매출로 채운다**(12/24). 이익률은 1Q18 부터 있는데 매출 막대는 2Q20 부터거나(소니) 아예 없는
     회사(콴타)가 346곳 2,223분기였다. 새 숫자가 아니라 이익률을 셈할 때 쓴 바로 그 매출이다. 아래를 다 볼 때만 —
