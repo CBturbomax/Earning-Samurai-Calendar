@@ -9128,6 +9128,39 @@ def apply_ledger_fill(monthly, nums):
         n['m'].sort(key=lambda r: r[0])
     return monthly, nums
 
+
+def apply_monthly_fix(monthly, nums):
+    """수집기가 다른 줄(점포 수·손님 수)이나 작년 표를 읽은 회사를 원문과 대조한 값으로 바꾼다(`data/monthly_fix_jp.json`).
+
+    그 뒤에 자동으로 붙는 새 달은 겹치는 최근 12달의 8할이 맞고, 전년 같은 달 값의 복사가 아닐 때만 잇는다.
+    """
+    path = HERE / 'data' / 'monthly_fix_jp.json'
+    if not path.exists():
+        return monthly, nums
+    board = json.loads(path.read_text(encoding='utf-8'))
+    hide = set(board.get('hide', {}))
+    monthly = [r for r in monthly if r[2] not in hide]
+    for code in hide:
+        nums.pop(code, None)
+    for code, c in board['companies'].items():
+        old, good = nums.get(code) or {}, c['months']
+        auto = {r[0]: r for r in old.get('m', []) if r[2] is not None}
+        both = sorted(set(auto) & set(good))[-12:]
+        hit = sum(abs(auto[p][2] - good[p]) < 1.05 for p in both)
+        last = max(good)
+        m = [[p, None, v, 0] for p, v in sorted(good.items())]
+        if len(both) >= 6 and hit >= len(both) * 0.8:
+            m = [auto[p] for p in sorted(auto) if p < min(good)] + m
+            m += [auto[p] for p in sorted(auto) if p > last
+                  and abs(auto[p][2] - good.get(f"{int(p[:4]) - 1}{p[4:]}", -999)) >= 0.05]
+        nums[code] = {'m': m, 'src': '원문 대조', 'base': c['base'], 'scope': c['scope'], 'historySrc': '원문 대조',
+                      'historyBase': c['base'], 'verified': True, 'historyVerified': True, 'doc': c['source'],
+                      'evidence': {p: {'ratio': v, 'source': c['source'], 'kind': '원문 대조', 'scope': c['scope']} for p, v in good.items()},
+                      'latest': {'period': m[-1][0], 'yoy': m[-1][2], 'base': c['base']}}
+    print(f"  월매출: 원문 대조로 바꾼 회사 {len(board['companies'])}곳 · 확인 전까지 뺀 회사 {len(hide)}곳")
+    return monthly, nums
+
+
 def _names_ai():
     """AI 가 받아 온 '한국에서 부르는 회사 이름'(ai_names.py → data/names_ko_ai*.json, 회원님 11/03 「송옥」 → 마쓰야).
     원문 이름이 그때와 같을 때만 쓴다."""
@@ -10456,6 +10489,7 @@ def build():
              for c, n in monthly_nums.items()}, ensure_ascii=False), encoding="utf-8")
     monthly, monthly_nums = apply_series_match(monthly, monthly_nums)
     monthly, monthly_nums = apply_ledger_fill(monthly, monthly_nums)
+    monthly, monthly_nums = apply_monthly_fix(monthly, monthly_nums)
     monthly_nums = extend_kr_months(monthly, monthly_nums)
     monthly_nums = extend_ov_months(monthly_nums)
     # 리츠·은행 등(markets.excluded)은 월매출 화면 밖 — 투자법인의 월차는 임대·호텔 가동 지표다(11/04 8963·8985)
