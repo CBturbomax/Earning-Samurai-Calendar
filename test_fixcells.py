@@ -221,7 +221,8 @@ class DataTest(unittest.TestCase):
                     continue
                 self.assertNotEqual(F.lab_key(c["lab"]), (9999, 0), key)
                 self.assertTrue(c.get("rev") is not None or "rev" not in c, (key, end))
-                self.assertLessEqual(date.fromisoformat(end), date.today() + timedelta(days=1), (key, end))
+                if not c.get("drop"):                 # 앞날로 잘못 적힌 자동 점을 빼는 칸은 날짜가 앞날이다(jp:4055)
+                    self.assertLessEqual(date.fromisoformat(end), date.today() + timedelta(days=1), (key, end))
             for ax in ("seg", "geo", "ord"):
                 rep = (r.get(ax) or {}).get("replace")
                 if rep:

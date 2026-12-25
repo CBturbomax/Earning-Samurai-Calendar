@@ -4544,7 +4544,7 @@ _HAND_NEXT = None
 
 def hand_next_join(rec):
     """손값 한 회사(data/seg_hand/*.json)에 **그 뒤 새 기간**을 잇는다 — data/hand_next.json(hand_next.py 가 새 공시에서 작년 숫자를
-    열쇠로 읽은 것, AI 없음 12/24). 축(seg·geo·ord)마다 손값의 마지막 기간보다 뒤의 것만 — 손값이 늘 이긴다. 자동 값의 끝날은 석 달씩
+    열쇠로 읽은 것, AI 없음 12/24). 축(seg·geo·ord·sop)마다 손값의 마지막 기간보다 뒤의 것만 — 손값이 늘 이긴다. 자동 값의 끝날은 석 달씩
     셈한 날이라 52·53주 회사는 진짜 끝날과 며칠 어긋난다(AMD 9/26 뒤에 9/27) — 한 기간의 절반(분기 45일·반기 100일)은 지나야 새 기간이다."""
     global _HAND_NEXT
     if _HAND_NEXT is None:
@@ -5054,7 +5054,7 @@ def hand_ord(out):
     n = co = 0
     drop = []
     for k, rec in seg_hand_raw().items():
-        o = rec.get("ord") or {}
+        o = hand_next_join(rec).get("ord") or {}           # 새 공시에서 저절로 이은 수주까지
         if rec.get("ord_drop"):                            # 금액이 아닌 것(결혼식 건수)을 수주로 읽은 회사 — 수집기 줄을 뺀다(쓰카다 2418, 12/24)
             out.pop(k, None)
         if not o.get("names") or not o.get("periods"):
@@ -7744,8 +7744,19 @@ def merge_same_key(rec):
 SPARSE_Q = [True]
 
 
-def pack_seg(rec, fin_rec):
-    """[분기 라벨, 부문1, 부문2, …]. 라벨은 총매출 쪽 것을 빌려 온다."""
+def hand_labs(key, ax):
+    """손으로 칸을 고친 분기(data/fix_cells.json 의 cells) — 바탕 줄을 `pack_seg` 가 먼저 지우면 고친 칸 하나만 덩그러니 남는다(12/25 테슬라 4Q19)."""
+    global _HAND_LABS
+    if _HAND_LABS is None:
+        _HAND_LABS = {(k, a): {l: sum(v for v in c.values() if v) for l, c in ((r[a] or {}).get("cells") or {}).items()} for k, r in fixcells.load().items() for a in ("seg", "geo") if r.get(a)}
+    return _HAND_LABS.get((key, ax)) or {}
+
+
+_HAND_LABS = None
+
+
+def pack_seg(rec, fin_rec, hand=()):
+    """[분기 라벨, 부문1, 부문2, …]. 라벨은 총매출 쪽 것을 빌려 온다. hand: {손값이 얹힐 분기: 그 합} — 어긋나도 바탕을 지우지 않는다."""
     fin_rec = rec.get("half_fin") or fin_rec                 # 분기 회사가 부문은 반기로만 내는 곳(홍콩 — hk_seg_records)
     rec = merge_same_key(rec)
     rec = drop_part_totals(rec)
@@ -7793,7 +7804,8 @@ def pack_seg(rec, fin_rec):
             byl[r[0]] = list(r); order.append(r[0])
         else:
             byl[r[0]] = [r[0]] + [a if a is not None else b for a, b in zip(byl[r[0]][1:], r[1:])]
-    rows = [byl[l] for l in order if any(v is not None for v in byl[l][1:])][-SEG_KEEP:]
+    rows = [byl[l] for l in order if any(v is not None for v in byl[l][1:])]
+    rows = [r for i, r in enumerate(rows) if i >= len(rows) - SEG_KEEP or "17" <= str(r[0])[-2:] <= "60"]     # 1Q17 부터는 늘 남긴다(1Q18 전년비) — 1Q27 이 되면 40분기로는 모자란다
     # **합이 평소와 12% 넘게 어긋난 칸은 뺀다**(메리어트 결산 분기 0.82·1.16배 — 연간 − 9개월이 어긋난 칸)(11/02, 루멘텀 2Q26: 부문 하나에 연간 − 9개월이 엉뚱하게 앉아 1,354 > 매출 1,006,
     # 나머지 부문은 빈칸). 잣대는 그 회사의 '부문 합 ÷ 총매출' 중앙값 — 상계 전 총액으로 내는 회사(1.3배)도 그대로 통과한다.
     revs = {lab: rv for lab, rv in aligned if rv}
@@ -7815,6 +7827,7 @@ def pack_seg(rec, fin_rec):
             if mid > 0 and abs(rat[l] / mid - 1) > (0.25 if mid >= 1.3 else 0.12):
                 bad.add(l)
         if bad and len(bad) < len(rat) / 3:
+            bad -= {l for l, v in dict(hand).items() if v < 0.9 * (revs.get(l) or 0)}     # 손값만으로 매출이 다 차면 바탕은 버려도 된다
             rows = [r for r in rows if r[0] not in bad]
             SEG_ODD[0] += len(bad)
     # 값이 하나도 없는 부문은 범례에도 안 낸다
@@ -9887,11 +9900,12 @@ def segop_out(seg, geo, on_screen):
             if FIN.get(x):
                 out.update(pack_fin(FIN[x], x).get("_e2l") or {})
         return out
-    raws = [segop.hand(seg_hand_raw()), segop.auto("segop_us"), segop.auto("segop_jp", FIN)]
+    raws = [segop.hand({k: hand_next_join(r) for k, r in seg_hand_raw().items()}), segop.auto("segop_us"), segop.auto("segop_jp", FIN)]
     nets, gps = ({k: {p["end"]: p[n] for p in v.get("points") or [] if p.get("end") and p.get(n) is not None} for k, v in FIN.items()} for n in ("ni", "gp"))
     got = segop.build(raws, FIN_PK, seg, labels, seg_ko, on_screen, dual.items(), _dual_same, FIN_DROP, geo, JP_OPI, nets, gps)
     segop.fix(fixcells.load(), got, seg, geo)
     segop.align(got, seg)
+    segop.right(got, seg, geo, FIN_PK)
     segop.lend(got, seg, geo, FIN_PK)
     return got
 
@@ -10348,7 +10362,7 @@ def build():
     for s, rec in SEG.items():
         if s not in on_screen:
             continue
-        got = pack_seg(rec, FIN.get(s))
+        got = pack_seg(rec, FIN.get(s), hand_labs(s, "seg"))
         if got and FPI_UV.get(s):                                    # 검산 안 된 분기의 이름(화면이 '?' 를 단다)
             shown = {r[0] for r in got["pts"]}
             uvl = sorted({lab for lab, _rv in seg_align([[d_] for d_ in FPI_UV[s]], FIN.get(s))} & shown)
@@ -10440,7 +10454,7 @@ def build():
     GEO_TAIL = [[], []]
     for s_, rec in GEO.items():
         if s_ in on_screen:
-            got = pack_seg(rec, FIN.get(s_))
+            got = pack_seg(rec, FIN.get(s_), hand_labs(s_, "geo"))
             if got:
                 got["ax"] = "지역"
                 geo_out[s_] = got

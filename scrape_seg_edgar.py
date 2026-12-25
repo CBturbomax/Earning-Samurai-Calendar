@@ -396,9 +396,7 @@ def absorb(facts_by_cik, pairs_by_cik, cik, filed, acc, rows):
             slot = (facts_by_cik.setdefault(cik, {}).setdefault(axis, {})
                     .setdefault(member, {}).setdefault(tag, {}))
             key = (ddate, qtrs)
-            old = slot.get(key)
-            if old is None or filed > old[1]:
-                slot[key] = (val, filed)
+            slot[key] = ss.keep_ver(slot.get(key), val, filed)      # 판을 다 남긴다 — 누계를 뺄 때 같은 기준끼리(ss.less)
         else:
             slot = (pairs_by_cik.setdefault(cik, {}).setdefault(axis, {})
                     .setdefault(sub_axis, {})
@@ -406,9 +404,9 @@ def absorb(facts_by_cik, pairs_by_cik, cik, filed, acc, rows):
             key = (ddate, qtrs)
             cur = slot.get(key)
             if cur is None or filed > cur[1]:
-                slot[key] = (val, filed, acc)
+                slot[key] = (val, filed, acc, ss.hist(cur))
             elif cur[2] == acc:                 # 같은 서류 안에서만 더한다
-                slot[key] = (cur[0] + val, cur[1], cur[2])
+                slot[key] = (cur[0] + val, *cur[1:])
 
 
 # ── 어느 종목이 급한가 ───────────────────────────────────────────────────
