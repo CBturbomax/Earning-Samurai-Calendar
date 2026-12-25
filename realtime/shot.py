@@ -189,7 +189,9 @@ window.tgBuild = function (ev, gh) {
   if (!host) {
     host = document.createElement('div');
     host.id = 'tgshot';
-    host.style.cssText = 'position:absolute;left:0;top:0;width:986px;z-index:99999;background:#0f1419;';
+    host.className = 'md';                                // 상세창 틀 — 사이트 디자인 규칙이 '.md …' 로 상세창 안에만 걸려 있다(각진 표·표 색, 회원님 12/25 "옛날 디자인으로 준다")
+    host.style.cssText = 'position:absolute;left:0;top:0;width:986px;z-index:99999;background:#0f1419;' +
+      'margin:0;padding:0;border:0;max-width:none;max-height:none;overflow:visible;box-shadow:none;transform:none;animation:none;';   // 창 자체의 테두리·여백·스크롤은 뺀다
     document.body.appendChild(host);
   }
   host.innerHTML = out.map((h, i) => '<div class="tgpart" style="padding:22px 26px 14px;background:#0f1419' +
