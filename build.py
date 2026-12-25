@@ -9985,7 +9985,7 @@ def dual_fill(seg, geo, seg_now, ord_=None):
 
 
 def segop_out(seg, geo, on_screen):
-    """사업부별 이익·이익률(payload 의 sop, 회원님 12/24) — 재료(손값 > 미국 > 일본)를 모아 segop.build 에 넘긴다.
+    """사업부별 이익·이익률(payload 의 sop, 회원님 12/24) — 재료(손값 > 미국 > 일본 > 본토 제품별 매출총이익)를 모아 segop.build 에 넘긴다.
     이름·색은 다 만들어진 매출 그림(seg·geo)을 따라가므로 dual_fill 뒤에 부른다. 여기서 멈춰도 페이지는 만든다."""
     dual = {**HK_US_DUAL, **segop.TWINS}
     mate = {**dual, **{b: a for a, b in dual.items()}}
@@ -9996,7 +9996,7 @@ def segop_out(seg, geo, on_screen):
             if FIN.get(x):
                 out.update(pack_fin(FIN[x], x).get("_e2l") or {})
         return out
-    raws = [segop.hand({k: hand_next_join(r) for k, r in seg_hand_raw().items()}), segop.auto("segop_us"), segop.auto("segop_jp", FIN)]
+    raws = [segop.hand({k: hand_next_join(r) for k, r in seg_hand_raw().items()}), segop.auto("segop_us"), segop.auto("segop_jp", FIN), segop.auto("segop_cn")]
     nets, gps = ({k: {p["end"]: p[n] for p in v.get("points") or [] if p.get("end") and p.get(n) is not None} for k, v in FIN.items()} for n in ("ni", "gp"))
     got = segop.build(raws, FIN_PK, seg, labels, seg_ko, on_screen, dual.items(), _dual_same, FIN_DROP, geo, JP_OPI, nets, gps)
     segop.fix(fixcells.load(), got, seg, geo)
