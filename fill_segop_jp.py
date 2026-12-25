@@ -3,6 +3,7 @@
 
 2024년 4월에 일본이 분기보고서를 없애 EDINET 이력에는 그 뒤 1·3분기가 없다. 결산단신 부문 표에는 있다.
 처음 뒤채움(data/segop_jp.json)은 큰 회사까지만 읽어 925곳이 공시 한 건으로 남아 있었다.
+2024년 4월 앞의 빈 분기(절반이 1분기)는 "want" 에 적힌 발표일 창 안의 결산단신만 받는다.
 받을 회사와 이미 읽은 발표일: data/segop_fill.json "codes". 읽은 표는 같은 파일의 "stocks"(segop_jp.json 과 같은 꼴), 본 서류는 "seen".
 세션에서 segop_jp.json 에 합친 뒤 이 파일을 비운다. segop_fill.yml 만 부른다.
 """
@@ -26,16 +27,16 @@ def left():
     return SECS - (time.time() - T0)
 
 
-def listing(code):
+def listing(code, want):
     """yanoshin 목록에서 결산단신 zip — 무료 API 라 0.4초에 한 번만(scrape_geo_jp 와 같은 예절)."""
     with LOCK:
         t = max(time.time(), NEXT[0])
         NEXT[0] = t + .4
     time.sleep(max(0, t - time.time()))
-    j = json.loads(get(f"https://webapi.yanoshin.jp/webapi/tdnet/list/{code}.json?limit=60&hasXBRL=1", binary=False, timeout=30) or "{}")
+    j = json.loads(get(f"https://webapi.yanoshin.jp/webapi/tdnet/list/{code}.json?limit={100 if want else 60}&hasXBRL=1", binary=False, timeout=30) or "{}")
     for it in (x.get("Tdnet", x) for x in j.get("items") or []):
         title, d = it.get("title") or "", (it.get("pubdate") or "")[:10]
-        if d >= SINCE and it.get("url_xbrl") and F.TANSHIN.search(title) and not F.NOT_TANSHIN.search(title):
+        if (any(a <= d <= b for a, b in want) if want else d >= SINCE) and it.get("url_xbrl") and F.TANSHIN.search(title) and not F.NOT_TANSHIN.search(title):
             yield d, it["url_xbrl"].rsplit("/", 1)[-1]
 
 
@@ -49,13 +50,13 @@ def patient(f):
             time.sleep(3 * (i + 1))
 
 
-def one(code, held, seen):
+def one(code, held, seen, want=()):
     """한 회사 -> (읽은 표 [(발표일, 표)], 본 서류 {이름: 1 읽음 | 0 표 없음}, 센 것)"""
     got, saw, n = [], {}, Counter()
     if left() < 30:
         return got, saw, Counter(시간없음=1)
     try:
-        items = patient(lambda: list(listing(code)))
+        items = patient(lambda: list(listing(code, want)))
     except (F.Throttled, ValueError):
         return got, saw, Counter(목록실패=1)
     n["목록없음"] += not items
@@ -87,7 +88,7 @@ def main():
     db = json.loads(FILE.read_text(encoding="utf-8"))
     stocks, seen, tot = db.setdefault("stocks", {}), db.setdefault("seen", {}), Counter()
     with ThreadPoolExecutor(6) as ex:
-        jobs = {c: ex.submit(one, c, set(h), set(seen.get(c, {}))) for c, h in db["codes"].items()}
+        jobs = {c: ex.submit(one, c, set(h), set(seen.get(c, {})), db.get("want", {}).get(c, ())) for c, h in db["codes"].items()}
         for i, (c, j) in enumerate(jobs.items(), 1):
             got, saw, n = j.result()
             tot += n
