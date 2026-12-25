@@ -622,6 +622,28 @@
      "산업용 원사": 1195.631
     }
    }
+  ],
+  "rows": [
+   [
+    "DTY|FDY|POY|Other polyester filament",
+    "폴리에스터 필라멘트사"
+   ],
+   [
+    "BOPET|bottle chips|Other polyester (thin|prod)",
+    "폴리에스터 필름·칩"
+   ],
+   [
+    "[Ii]ndustrial yarns",
+    "산업용 원사"
+   ],
+   [
+    "ES fiber",
+    "ES 섬유"
+   ],
+   [
+    "^Others",
+    "기타"
+   ]
   ]
  }
 }

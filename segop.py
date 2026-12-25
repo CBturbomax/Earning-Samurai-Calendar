@@ -60,12 +60,31 @@ TWINS = {"jp:7203": "us:TM", "jp:6758": "us:SONY", "jp:7267": "us:HMC", "jp:4502
 
 
 # ── 재료 ────────────────────────────────────────────────────────────
+def _sales(r):
+    """줄 이름표("rows")로 이은 기간에는 매출이 없다(handgp.py) — 같은 기간의 매출 손값에서 이익률 분모를 채운다.
+    이익 줄 하나가 매출 줄 여럿이면 "of" 대로 더한다. 이익이 매출보다 큰 줄이 하나라도 있으면 두 표의 갈래가 다른 것이라 그 기간은 비운다."""
+    g, sg = r["sop"], {(p.get("end"), p.get("months")): p.get("v") or {} for p in (r.get("seg") or {}).get("periods") or []}
+    for p in g.get("periods") or []:
+        s = sg.get((p.get("end"), p.get("months")))
+        if p.get("r") or not s:
+            continue
+        got = {}
+        for n in p.get("v") or {}:
+            q = [s.get(x) for x in (g.get("of") or {}).get(n, [n])]
+            if any(x is not None for x in q):
+                got[n] = sum(x for x in q if x is not None)
+        if len(got) >= 2 and all(abs(p["v"][n] or 0) <= abs(x) for n, x in got.items()):
+            p["r"] = got
+
+
 def hand(files):
     """손값 파일들({종목: 기록}, build.seg_hand_raw) 의 sop 축 -> RAW. 값은 백만 단위라 1e6 을 곱한다."""
     out = {}
     mul = lambda x: None if x is None else x * 1e6                                       # noqa: E731
     for k, r in files.items():
         g = r.get("sop") or {}
+        if g.get("rows"):
+            _sales(r)
         names = list(g.get("names") or [])
         pts = [[p["end"], p["months"], [mul((p.get("r") or {}).get(n)) for n in names], [mul((p.get("v") or {}).get(n)) for n in names],
                 p.get("label")] for p in g.get("periods") or [] if p.get("end") and p.get("months") in (3, 6)]

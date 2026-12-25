@@ -63,6 +63,12 @@ KIND = [
 ]
 
 
+# 배당 서식(EF001, 2쪽)은 제목 칸에 실적 공고의 제목을 그대로 적는다 — 실적 공고가 아니다. 같은 날 뒤에 올라와 목록에서는 먼저 보여서
+# 예카(09923) 26.8.27 의 링크가 이 서식으로 걸려 있었다(12/25). 문서 갈래(LONG_TEXT)로 가린다.
+FORM = re.compile(r"\(Announcement Form\)", re.I)
+TAG = re.compile(r"\[[^\]]*\bResults\b", re.I)
+
+
 class Throttled(Exception):
     pass
 
@@ -189,9 +195,10 @@ def fetch_day(day: date, probe: bool = False):
         # 봉투가 정상이면 0건도 정상 응답으로 인정한다 — 막히면 JSON 이 아니거나
         # result 키 자체가 없으므로 위에서 걸러진다.
         out, seen = [], set()
-        for r in raw:
+        # 같은 날 두 건이면 거래소가 '실적' 갈래로 묶은 문서가 먼저다(나머지는 온 차례)
+        for r in sorted(raw, key=lambda r: not TAG.search(r.get("LONG_TEXT") or "")):
             label = f"{r.get('LONG_TEXT','')} {r.get('TITLE','')}"
-            if not KEEP.search(label) or DROP.search(label):
+            if not KEEP.search(label) or DROP.search(label) or FORM.search(r.get("LONG_TEXT") or ""):
                 continue
             d, hhmm = norm_dt(r.get("DATE_TIME", ""))
             code = re.sub(r"\D", "", first_field(r.get("STOCK_CODE")))
