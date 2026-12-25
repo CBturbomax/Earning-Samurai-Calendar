@@ -29,6 +29,7 @@
 industry(`Banks - …`·`REIT - …`). 세부 업종은 `scrape_caps.py` 가 `caps.json` 의
 `industries` 에 받는다. 'Finance'·'Real Estate' 같은 큰 업종으로 거르지 말 것 —
 보험·증권·부동산 개발사까지 쓸려 나간다(빼라고 한 것은 은행과 리츠뿐이다).
+세부 업종이 비는 날에도 걸리게 이름도 본다(`markets._US_NAME_REIT`) — 아파트 리츠는 이름에 REIT 가 없어 넷(AVB·EQR·ELME·MDV)이 실려 있었다(12/24).
 일본은 **종목 단위로** 뺀다 — TDnet 줄은 업종이 비어 오므로 같은 회사의 닛케이·
 JPX 줄 하나라도 은행이면 그 회사 전부를 뺀다.
 

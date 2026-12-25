@@ -233,6 +233,14 @@ class RevisionAlertTest(unittest.TestCase):
         app.TGDAY.clear()
         app.TGDAY.add(app._tgday_key(tan))
         self.assertTrue(app._tg_already(rev))                                        # 결산 알림에 이미 실렸다
+        new = dict(rev, guide={"end": "2027-03-31", "prev": [4e10, 2e9, 1e9], "now": [4e10, 3e9, 2e9]})
+        app.S.events = [dict(tan, t_tg="x")]
+        self.assertTrue(app._tg_already(new))                                        # 같은 분이면 그 알림에 실린다
+        app.S.events = [dict(tan, t_tg="x", time="11:30")]
+        self.assertTrue(app._tg_already(rev))                                        # 결산 뒤에 냈어도 숫자가 같으면(guide 없음) 새 소식이 아니다
+        self.assertFalse(app._tg_already(new))                                       # 11:30 결산은 예상 그대로, 15:30 에 올렸다
+        app.TGDAY.add(app._tgday_key(rev))
+        self.assertTrue(app._tg_already(new))                                        # 수정은 하루 한 번
 
     def test_flash_and_revision_on_the_same_day(self):
         """실적 속보와 예상 상향을 같은 날 따로 냈다 — 서로 다른 소식이라 막지 않는다."""
@@ -258,6 +266,19 @@ class RevisionAlertTest(unittest.TestCase):
         tan["guide"]["prev"] = [4e10, 2e9, 1e9]
         app.guide_told(tan)
         self.assertEqual(tan["guide"]["prev"], [4e10, 2e9, 2e9])                     # 없는 칸은 앞 결산 값과 견준다
+
+    def test_same_raise_on_the_day_of_earnings(self):
+        """결산이 분기 숫자를 기다리는 사이 수정이 먼저 나갔다 — 장부에는 결산 값만 있어도 같은 상향을 또 말하지 않는다."""
+        rev = dict(self.event([dict(r) for r in rows(rev=(4e10, 4e10), op=(2e9, 3e9), ni=(1e9, 2e9))]), t_tg="x")
+        app.S.events = [rev]
+        app.TGDAY.add(app._tgday_key(rev))
+        guide = {"end": "2027-03-31", "prev": [4e10, 2e9, 1e9], "now": [4e10, 3e9, 2e9]}
+        tan = dict(self.event(None), guide=dict(guide))
+        app.guide_told(tan)
+        self.assertEqual((tan["guide"]["prev"], app.guide_status(tan)[0]), ([4e10, 3e9, 2e9], "유지"))
+        nxt = dict(self.event(None), guide=dict(guide, end="2028-03-31"))             # 본결산 날 — 알린 것은 막 끝난 해의 수정이다
+        app.guide_told(nxt)
+        self.assertEqual(nxt["guide"]["prev"], [4e10, 2e9, 1e9])
 
     def test_ledger_answers_the_same_twice(self):
         """서버가 다시 켜지면 오늘 공시를 처음부터 다시 읽는다 — 이미 적은 것도 새 예상을 돌려줘야 사이트에 얹힌다. 빈 순이익은 원문 값으로 채운다."""
