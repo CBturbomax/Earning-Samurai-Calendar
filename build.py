@@ -4562,6 +4562,31 @@ def hand_next_join(rec):
     return rec
 
 
+def tail_next(out, ax):
+    """손값 파일이 없는 회사의 그림(사업부 seg·지역 geo) 뒤에 hand_next.py 가 새 공시에서 작년 숫자를 열쇠로 읽은 기간을 붙인다(12/25 —
+    hand_next.tail_recs 와 한 쌍). 지금 그림의 마지막 기간보다 뒤이고 이름이 모두 그림에 있을 때만 — 수집기가 따라오면 그쪽이 이긴다."""
+    n, who = 0, set()
+    for k, m in (_HAND_NEXT or {}).items():
+        g, hand = out.get(k), (seg_hand_raw().get(k) or {}).get(ax) or {}
+        ps = (m.get(ax) or {}).get("periods")
+        if not g or not ps or not g.get("pts") or hand.get("periods"):
+            continue
+        ends = [(e, l) for l, e, _r in _fin_ends(k)]
+        for r in ps:
+            d = date.fromisoformat(r["end"])
+            e, lab = min(ends, key=lambda x: abs((date.fromisoformat(x[0]) - d).days), default=(None, None))
+            last = g["pts"][-1][0]
+            if not e or abs((date.fromisoformat(e) - d).days) > 12 or lab[1] != last[1] or r.get("months") != (6 if last[1] == "H" else 3) \
+                    or _lab_key(lab) <= _lab_key(last) or not set(r["v"]) <= set(g["names"]):
+                continue
+            if g is out[k]:
+                g = out[k] = dict(g, pts=list(g["pts"]))
+            g["pts"].append([lab] + [None if r["v"].get(x) is None or r["v"][x] < 0 else round(r["v"][x] * 1e6) for x in g["names"]])
+            n += 1
+            who.add(k)
+    print(f"  뒤처진 {'지역' if ax == 'geo' else '사업부'} 그림을 새 공시로 이음: {len(who)}곳 {n}칸" + (" — " + " ".join(sorted(who)[:30]) if who else ""))
+
+
 def _sparse_quarters(q, h):
     """분기 칸이 띄엄띄엄(제 구간의 70% 미만)하거나 옛 분기 몇 칸(넷 이하)뿐인데 반기 칸은 그만큼 있고 더 최근까지 오면 True —
     분기 두 칸이 온전한 반기 그림을 가리던 곳(중신건투 4Q24·4Q25 두 칸 ↔ 반기 17칸, 렌즈테크놀로지 1Q25·2Q25 ↔ 반기 9칸, 12/24)."""
@@ -11001,6 +11026,8 @@ def build():
     if NAME_MOVES:
         print(f"  이름 바뀐 회사: 장부 {len(NAME_MOVES)}곳 · 화면에 (구 옛 이름) {len(_moved)}곳"
               + (" — " + " ".join(sorted(_moved)[:12]) if _moved else ""))
+    tail_next(seg, "seg")
+    tail_next(geo_out, "geo")
     payload = {
         "rows": packed,
         "nodate": nodate,
