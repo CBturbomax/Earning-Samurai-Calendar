@@ -8,7 +8,7 @@ const select={value:'cap',querySelector:()=>({})};
 const els = {mnList:host,mnSort:select,mnQ:{value:''},mnCap:{value:'0'},mnNum:{checked:false},mnMeta:{},mnCnt:{}};
 const rows=[['a',10,110],['b',5,90],['c',0,null],['d',20,100]].map(([code,cap,v])=>({code,cap,ko:code,orig:code,rows:[[]],series:new Map([['2026-09',[null,null,v]]])}));
 const MNUM=Object.fromEntries(rows.map(x=>[x.code,{historyVerified:true,m:[['2026-09',null,x.series.get('2026-09')[2]]]}]));
-const ctx={document:{getElementById:id=>els[id]},MNUM,MN_B:2026*12+8,D:{usdKrw:1400},innerWidth:1280,MN_KEY:p=>+p.slice(0,4)*12+ +p.slice(5,7)-1,addEventListener(){},mnCompanyRows:()=>new Map(rows.map(x=>[x.code,{...x}])),esc:String};
+const ctx={document:{getElementById:id=>els[id]},MNUM,MN_B:2026*12+8,D:{usdKrw:1400},innerWidth:1280,MN_KEY:p=>+p.slice(0,4)*12+ +p.slice(5,7)-1,addEventListener(){},mnFormTabs:()=>'',mnCompanyRows:()=>new Map(rows.map(x=>[x.code,{...x}])),esc:String};
 vm.createContext(ctx);vm.runInContext("let mnView = 'compare';"+source,ctx);
 ctx.renderMonthly();
 assert.deepEqual([...host.html.matchAll(/class="mvk y5" data-mcode="(.*?)"/g)].map(m=>m[1]),['d','a','b','c']);

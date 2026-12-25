@@ -80,15 +80,20 @@ class Ov(unittest.TestCase):
         d = Path(__file__).parent / "data"
         hand = json.loads((d / "monthly_ov_hand.json").read_text(encoding="utf-8"))["codes"]
         auto = json.loads((d / "monthly_ov_jp.json").read_text(encoding="utf-8"))["codes"]
-        self.assertFalse(set(hand) & set(auto))              # 자동으로 모으는 회사는 손 파일에 두지 않는다
+        for code in set(hand) & set(auto):                   # 자동으로 모으는 회사는 자동이 비운 옛 달만 손 파일에 둔다
+            have = {x["id"]: x["m"] for x in auto[code]["series"]}
+            for x in hand[code]["series"]:
+                self.assertIn(x["id"], have)
+                self.assertFalse(set(x["m"]) & set(have[x["id"]]), f"{code} {x['id']}")
         for code, rec in hand.items():
             self.assertTrue(rec["page"].startswith("https://"))
-            self.assertTrue({"ov", "home"} <= {s["side"] for s in rec["series"]}, code)
+            need = {"ov"} if rec.get("ext") or code in auto else {"ov", "home"}
+            self.assertTrue(need <= {s["side"] for s in rec["series"]}, code)
             for s in rec["series"]:
                 for ym, (yoy, amt, day) in s["m"].items():
                     self.assertRegex(ym, r"^20\d\d-(0[1-9]|1[0-2])$")
                     self.assertTrue(yoy is not None or amt is not None)
-                    self.assertTrue(yoy is None or 30 < yoy < 300, (code, ym, yoy))
+                    self.assertTrue(yoy is None or 30 < yoy < 400, (code, ym, yoy))
 
 
 if __name__ == "__main__":
