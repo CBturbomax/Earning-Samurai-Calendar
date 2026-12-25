@@ -8243,6 +8243,24 @@ def _monthly_sales_td(r):
                 and str(r.get("code") or "") in _mon_sales_nums())
 
 
+# 월매출 화면에서만 따로 부르는 이름 — 가게 이름이 회사 이름보다 익숙한 곳, 실적 캘린더에 없는 곳
+MON_NAMES = {"7453": "무인양품", "7532": "돈키호테", "3563": "스시로", "7630": "코코이치", "3382": "세븐앤아이",
+             "9147": "닛폰익스프레스", "7616": "콜로와이드", "8029": "룩홀딩스", "7606": "유나이티드애로즈"}
+
+
+def monthly_names(monthly, packed):
+    """월매출 목록의 한글 이름을 실적 캘린더 이름으로 맞춘다(기계 번역 이름 「물어코포」 「토라스코중산」 이 섞여 있었다)."""
+    ko = {r[1]: r[2] for r in packed if r[9] == "jp" and r[2]}
+    n = 0
+    for r in monthly:
+        name = MON_NAMES.get(r[2]) or re.sub(r"\s*(홀딩스|HD)$", "", re.sub(r"\(구 .*?\)$", "", ko.get(r[2]) or "")).strip()
+        if len(name) >= 2 and name != r[3] and not (ko.get(r[2]) == r[3]):
+            r[3] = name
+            n += 1
+    print(f"  월매출 회사 이름: 실적 캘린더와 맞춘 줄 {n}")
+    return monthly
+
+
 def load_monthly(packed):
     """일본 월매출을 **회사당 최신 1건**으로 정규화한다.
 
@@ -8594,24 +8612,37 @@ def _web_series(rec):
 
 
 def ov_all():
-    """자동으로 모은 회사(monthly_ov_jp.json) + 사이트가 자동 접속을 막아 손으로 옮긴 회사(monthly_ov_hand.json). 겹치면 자동 쪽."""
+    """자동으로 모은 회사(monthly_ov_jp.json) + 사이트가 자동 접속을 막아 손으로 옮긴 회사(monthly_ov_hand.json). 겹치면 자동 쪽 —
+    같은 회사가 둘 다 있으면 줄(id)끼리 합치고, 손 쪽은 자동이 비운 달만 채운다."""
     out = {}
-    for f in ("monthly_ov_hand.json", "monthly_ov_jp.json"):
+    for f in ("monthly_ov_jp.json", "monthly_ov_hand.json"):
         try:
-            out.update(json.loads((HERE / "data" / f).read_text(encoding="utf-8")).get("codes") or {})
+            got = json.loads((HERE / "data" / f).read_text(encoding="utf-8")).get("codes") or {}
         except (ValueError, OSError):
             print(f"  해외 월매출: {f} 를 못 읽었다")
+            continue
+        for code, rec in got.items():
+            if code not in out:
+                out[code] = {**rec, "series": [{**s, "m": dict(s.get("m") or {})} for s in rec.get("series") or []]}
+                continue
+            have = {s["id"]: s for s in out[code]["series"]}
+            for s in rec.get("series") or []:
+                if s["id"] in have:
+                    for p, v in (s.get("m") or {}).items():
+                        have[s["id"]]["m"].setdefault(p, v)
+                else:
+                    out[code]["series"].append({**s, "m": dict(s.get("m") or {})})
     return out
 
 
 def load_monthly_ov(codes):
-    """해외 매출을 따로 내는 회사의 해외·국내 전년동월비(scrape_mon_ov.py). 월매출 목록에 있는 회사만 싣는다.
+    """해외 매출을 따로 내는 회사의 해외·국내 전년동월비(scrape_mon_ov.py). 월매출 목록에 있는 회사와 ext 표시한 회사(자동차처럼 대수를 내는 곳)만 싣는다.
     {코드: [{id, a 지역, k ov|home, b 기준, u 통화, r 줄세우기 대표, m [[YYYY-MM, 금액, 전년비 지수]…], doc}]}
     대표 줄: 해외 합계가 있으면 그것 하나, 없으면 지역마다 하나. 전점·기존점을 둘 다 내면 전점."""
     out = {}
     for code, rec in ov_all().items():
         ss = [s for s in rec.get("series") or [] if s.get("m")]
-        if code not in codes or not any(s["side"] == "ov" for s in ss):
+        if (code not in codes and not rec.get("ext")) or not any(s["side"] == "ov" for s in ss):
             continue
         total, seen, rows = any(s["area"] == "해외 합계" for s in ss), set(), []
         for s in ss:
@@ -11247,7 +11278,7 @@ def build():
         # 일본 월매출(月次). [날짜, 시각, 코드, 한글명, 원문명, 대상월, 달정확도,
         #                  제목, 첨부, 시총, 업종] — 여기는 '무엇을 언제 냈나'고
         # 숫자는 monthlyNum 에 따로 있다(못 읽은 종목은 거기 없다).
-        "monthly": monthly,
+        "monthly": monthly_names(monthly, packed),       # 원장에서 뒤늦게 붙는 줄까지 다 붙은 다음에
         "monthlyNum": monthly_nums,
         "monNone": mon_none(monthly_nums),
         "retailJp": load_retail_jp(),
@@ -12660,6 +12691,10 @@ body.ph .md dt { font-size:13px; } body.ph .md dd { font-size:15px; }
 .mvk.y5 { padding:16px 18px 10px; }
 .mvk.y5 .v { font-size:34px; }
 .mvk.y5 svg { margin-top:10px; }
+.mvk.y5.ov .c b { color:var(--hi,#FFB020); font-weight:700; }
+.mvk.y5 .h { display:block; font-size:16px; font-weight:600; color:var(--sub); margin-top:4px; }
+.mvk.y5 .h b { color:var(--a1); font-weight:800; }
+.mvk.y5 .h b.dn { color:var(--ok); }
 .mvk.y5.mnflash { animation:mnflash 2.6s ease-out; }
 .mvt + .mvt { margin-left:10px; }
 .mvg { display:flex; flex-wrap:wrap; gap:6px 26px; margin:0 0 12px; font-size:18px; font-weight:700; }
@@ -13642,10 +13677,13 @@ function mnOvCell(v, cls, tip, strong) {
     (n === null ? '—' : (n > 0 ? '+' : '') + n.toLocaleString() + (strong ? '%' : '')) + '</td>';
 }
 const mnOvName = s => s.a + ' · ' + s.b + (s.u && s.u !== 'JPY' ? ' · ' + (s.u === 'USD' ? '달러' : s.u) : '');
-let mnOvDir = 'desc';
+let mnOvDir = 'desc', mnOvArea = false;       // mnOvArea: 합계 대신 나라·지역마다 하나
 function mnOvBoard(list, months) {
   const rows = [];
-  for (const x of list) for (const s of mnOv(x.code)) if (s.r) rows.push({x, s});
+  for (const x of list) {
+    const seen = new Set();
+    for (const s of mnOv(x.code)) if (mnOvArea ? s.k === 'ov' && s.a !== '해외 합계' && !seen.has(s.a) : s.r) { seen.add(s.a); rows.push({x, s}); }
+  }
   // 최신 달은 해외 줄이 하나라도 들어온 가장 새 달
   const last = rows.map(o => o.s.m[o.s.m.length - 1][0]).sort().pop();
   if (!last) return '<div class="mnempty">조건에 맞는 월매출 종목이 없습니다.</div>';
@@ -13653,10 +13691,12 @@ function mnOvBoard(list, months) {
   for (const o of rows) o.v = mnOvVal(o.s, last);
   rows.sort((a, b) => (a.v === null) - (b.v === null) || (mnOvDir === 'cap' ? b.x.cap - a.x.cap : (mnOvDir === 'asc' ? 1 : -1) * (a.v - b.v)) || b.x.cap - a.x.cap);
   const quick = (k, t) => '<button type="button" data-mnov="' + k + '"' + (mnOvDir === k ? ' class="on"' : '') + '>' + t + '</button>';
+  const head = t => '<div class="mvh"><b>해외 월매출</b><span>' + new Set(rows.map(o => o.x.code)).size + '곳 · 전년동월비 % · ' + t + '</span><div class="mvt">' +
+    quick('desc', '많이 는 순') + quick('asc', '많이 준 순') + quick('cap', '시총 큰 순') + '</div><div class="mvt"><button type="button" data-mnova=""' + (mnOvArea ? '' : ' class="on"') + '>회사별</button><button type="button" data-mnova="1"' + (mnOvArea ? ' class="on"' : '') + '>지역별</button></div>' + mnFormTabs() + '</div>';
+  if (mnForm === 'chart') return head('5년') + mnOvCards(rows, last);
   const years = [];
   for (const p of ms.slice(0, 12)) { const y = p.slice(0, 4), e = years[years.length - 1]; if (e && e[0] === y) e[1]++; else years.push([y, 1]); }
-  return '<div class="mvh"><b>해외 월매출</b><span>' + new Set(rows.map(o => o.x.code)).size + '곳 · 전년동월비 % · 13개월</span><div class="mvt">' +
-    quick('desc', '많이 는 순') + quick('asc', '많이 준 순') + quick('cap', '시총 큰 순') + '</div></div>' +
+  return head('13개월') +
     '<div class="mnboard" tabindex="0" aria-label="회사별 최근 13개월 해외 월매출 비교표"><table class="mnmatrix mnovt"><colgroup><col style="width:var(--mn-company)"><col style="width:var(--mn-area)">' +
     '<col>'.repeat(12) + '<col style="width:92px"><col style="width:92px"></colgroup><thead><tr class="mny"><th scope="col" rowspan="2">회사</th><th scope="col" rowspan="2" class="mncaphead">지역</th>' +
     years.map(y => '<th class="mnyy" colspan="' + y[1] + '">' + (y[1] < 2 ? y[0].slice(2) : y[0]) + '년</th>').join('') +
@@ -13670,6 +13710,19 @@ function mnOvBoard(list, months) {
         (v => mnOvCell(v, 'mnovhome', h ? tip(h, last, v) : '같은 기준의 국내 매출은 발표하지 않음', true))(mnOvVal(h, last)) + '</tr>';
     }).join('') + '</tbody></table></div>';
 }
+/* 해외 5년 카드 — 회사·지역마다 하나. 막대 모양과 눈금은 회사별 월매출 카드와 같다. */
+const mnOvMap = s => new Map(s.m.map(r => [r[0], r]));
+const mnFormTabs = () => '<div class="mvt"><button type="button" data-mnform="chart"' + (mnForm === 'chart' ? ' class="on"' : '') + '>차트</button><button type="button" data-mnform="table"' + (mnForm === 'table' ? ' class="on"' : '') + '>표</button></div>';
+function mnOvCards(rows, last) {
+  const ph = innerWidth < 760;
+  return '<div class="mvc">' + rows.map(o => {
+    const m = o.s.m.filter(r => r[2] != null), z = m[m.length - 1], v = z ? z[2] - 100 : null, h = z && mnOvVal(mnOvHome(o.x.code, o.s), z[0]);
+    return '<button type="button" class="mvk y5 ov" data-mcode="' + esc(o.x.code) + '"><span class="t"><span><span class="n">' + esc(o.x.ko) + '</span><span class="c"><b>' + esc(o.s.a) + '</b> · ' + esc(o.s.b) +
+      '</span></span><span class="v' + (v < 0 ? ' dn' : '') + '">' + (v === null ? '—' : (z[0] < last ? '<small>' + (+z[0].slice(5)) + '월</small>' : '') + mnR(v)) + '</span></span>' +
+      mnY5Svg(mnOvMap(o.s), ph).replace('data-mny5', 'data-mny5="' + esc(o.s.id) + '"') +
+      '<span class="h">' + (h === null || h === undefined ? '&nbsp;' : '국내 <b class="' + (h < 0 ? 'dn' : 'up') + '">' + mnR(h) + '</b>') + '</span></button>';
+  }).join('') + '</div>';
+}
 /* 회사 창 — 국내·해외 줄을 최근 12개월로 나란히. 금액을 내는 해외 줄은 막대로도. */
 function mnOvBlock(code) {
   const ss = mnOv(code);
@@ -13681,7 +13734,7 @@ function mnOvBlock(code) {
     order.map(s => '<tr class="' + s.k + '"><th>' + esc(s.a) + '</th><td class="b">' + esc(s.b) + '</td>' + ms.map((p, i) => {
       const v = mnOvVal(s, p); return mnOvCell(v, i === 11 ? 'last' : '', mnOvName(s) + ' · ' + p + (v === null ? ' · 미발표' : ''), i === 11);
     }).join('') + '</tr>').join('') + '</tbody></table></div>' +
-    ss.filter(s => s.r && s.m.some(r => r[1] != null)).map(s => '<div class="mnovc">' + esc(s.a) + ' 월매출</div><div class="mnmodalchart">' + mnChart(s.m.map(r => [r[0], r[1], r[2], 0]), s.u) + '</div>').join('') +
+    ss.filter(s => s.r && s.u && s.m.some(r => r[1] != null)).map(s => '<div class="mnovc">' + esc(s.a) + ' 월매출</div><div class="mnmodalchart">' + mnChart(s.m.map(r => [r[0], r[1], r[2], 0]), s.u) + '</div>').join('') +
     (doc ? '<div class="finlegend"><a class="mpdf" href="' + esc(doc) + '" target="_blank" rel="noopener">해외 매출 원문 ↗</a></div>' : '') + '</div>';
 }
 
@@ -13896,7 +13949,7 @@ function mnY5Svg(series, ph) {
   const at = q => vs.length ? vs[Math.round((vs.length - 1) * q)] : 0, hi = Math.max(6, at(.96) * 1.12), lo = Math.min(-hi * .12, at(.04) * 1.12);
   const Y = v => top + (hi - Math.max(lo, Math.min(hi, v))) / (hi - lo) * (bot - top), z = Y(0), gl = [100, 50, 20, 10, 5].find(g => g <= hi * .9) || 5;
   const d = ['', '', ''];
-  let ax = '<path d="M0 ' + Y(gl).toFixed(1) + 'H' + (W - 40) + '" stroke="#34424e"/><text x="' + W + '" y="' + (Y(gl) + 5).toFixed(1) + '" text-anchor="end" font-size="14" font-weight="600" fill="#93a4b1">+' + gl + '%</text>';
+  let ax = '<path d="M0 ' + Y(gl).toFixed(1) + 'H' + (W - 40) + '" stroke="#34424e"/><text x="' + W + '" y="' + (Y(gl) + 5).toFixed(1) + '" text-anchor="end" font-size="' + (gl > 99 ? 12 : 14) + '" font-weight="600" fill="#93a4b1">+' + gl + '%</text>';
   for (let i = 0; i < 60; i++) {
     const k = MN_B - 59 + i, x = i * bw, v = mnHeatValue(series.get(mnPeriod(k)));
     if (k % 12 === 0) ax += '<path d="M' + x.toFixed(1) + ' ' + top + 'V' + bot + '" stroke="#2b3742"/><text x="' + (x + 6 * bw).toFixed(1) + '" y="' + (H - 5) + '" text-anchor="middle" font-size="15" font-weight="600" fill="#93a4b1">' + (i > 54 ? '' : Math.floor(k / 12)) + '</text>';
@@ -13965,7 +14018,8 @@ function mnTipMove(e) {
   if (!tip) { tip = document.createElement('div'); tip.id = 'mnTip'; document.body.appendChild(tip); }
   const b = s.getBoundingClientRect(), f = (e.clientX - b.left) / b.width;
   if (s.hasAttribute('data-mny5')) {
-    const i = Math.max(0, Math.min(59, Math.floor(f * 360 / 318 * 60))), k = MN_B - 59 + i, v = mnHeatValue(mnHeatRows(s.closest('[data-mcode]').dataset.mcode).get(mnPeriod(k)));
+    const i = Math.max(0, Math.min(59, Math.floor(f * 360 / 318 * 60))), k = MN_B - 59 + i, c = s.closest('[data-mcode]').dataset.mcode, id = s.dataset.mny5,
+      v = mnHeatValue((id ? mnOvMap(mnOv(c).find(o => o.id === id)) : mnHeatRows(c)).get(mnPeriod(k)));
     tip.innerHTML = '<span>' + mnYm(k) + '</span>' + (v === null ? '자료 없음' : mnR(v));
   } else {
     const {M, x0, cw, W} = mnTempD, i = Math.max(0, Math.min(59, Math.floor((f * W - x0) / cw))), m = M[i], x = x0 + cw * (i + .5);
@@ -14070,7 +14124,7 @@ function renderMonthly() {
   }
   const sort = document.getElementById('mnSort').value;
   mnSortCompanies(list, sort);
-  document.getElementById('mnMeta').textContent = '전년동월비 · ' + (mnView === 'compare' && mnForm === 'chart' ? '5년' : '최근 24개월');
+  document.getElementById('mnMeta').textContent = '전년동월비 · ' + (mnView !== 'audit' && mnForm === 'chart' ? '5년' : mnView === 'ov' ? '최근 13개월' : '최근 24개월');
   document.getElementById('mnCnt').textContent = list.length + '개사';
   const top = document.getElementById('mnTop');
   if (top) {                               // 카드는 아래 검색·시총 거름을 타지 않는다 — 글자를 칠 때 화면이 들썩이지 않게
@@ -14081,6 +14135,10 @@ function renderMonthly() {
   document.getElementById('mnSort').hidden = mnView !== 'audit';
   if (mnView === 'ov') {
     const ol = list0.filter(x => mnOv(x.code).length);
+    for (const code of Object.keys(D.monthlyOv || {})) if (!byCode.has(code)) {      // 월매출 목록 밖(자동차) — 이름·시총은 실적 캘린더 줄에서
+      const w = ROWS.find(r => r[9] === 'jp' && r[1] === code);
+      if (w && !(capMin && capJo(w[11]) < capMin) && (!q || (code + ' ' + w[2] + ' ' + w[7]).toLowerCase().includes(q))) ol.push({code, ko: w[2], orig: w[7], cap: w[11] || 0});
+    }
     document.getElementById('mnCnt').textContent = ol.length + '개사';
     const pv = host.querySelector('.mnboard:has(.mnovt)'), left = pv ? pv.scrollLeft : null;
     mnMore = null;
@@ -14101,7 +14159,7 @@ function renderMonthly() {
   } else {
     const q0 = sort === 'cap' ? 'cap' : sort === 'month' && mnMonthSort.period === months[23] ? (mnMonthSort.direction === 'asc' ? 'dn' : 'up') : '';
     const quick = (k, t) => '<button type="button" data-mnquick="' + k + '"' + (q0 === k ? ' class="on"' : '') + '>' + t + '</button>';
-    const form = '<div class="mvt"><button type="button" data-mnform="chart"' + (mnForm === 'chart' ? ' class="on"' : '') + '>차트</button><button type="button" data-mnform="table"' + (mnForm === 'table' ? ' class="on"' : '') + '>표</button></div>';
+    const form = mnFormTabs();
     if (mnForm === 'chart') {
       mnMore = null;
       host.innerHTML = '<div class="mvh"><b>회사별 월매출</b><span>' + list.length + '곳 · 전년동월비 % · 5년</span><div class="mvt">' +
@@ -14197,7 +14255,7 @@ function mnQuality(num) {
 function monthlyBlock(code) {
   const all = MN.filter(r => r[2] === code).sort((a,b) => a[0].localeCompare(b[0]));
   const num = MNUM[code];
-  if (!all.length && !num) return '';
+  if (!all.length && !num) return mnOvBlock(code);
   const last = all.length ? all[all.length - 1] : null;
   const lr = num && num.m && num.m.length ? num.m[num.m.length - 1] : null;
   const target = last && last[5] || '';
@@ -16980,6 +17038,8 @@ document.addEventListener('click', e => {
     return;
   }
   const ovq = e.target.closest('#mnList [data-mnov]');
+  const ova = e.target.closest('#mnList [data-mnova]');
+  if (ova) { mnOvArea = !!ova.dataset.mnova; renderMonthly(); return; }
   if (ovq) { mnOvDir = ovq.dataset.mnov; renderMonthly(); return; }
   const formB = e.target.closest('#mnList [data-mnform]');
   if (formB) { mnForm = formB.dataset.mnform; renderMonthly(); return; }
