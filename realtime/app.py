@@ -1049,7 +1049,7 @@ def rev_move(r):
 
 def rev_dir(ev):
     """수정 공시가 상향(1)인가 하향(-1)인가 — 영업이익 → 경상 → 세전 → 순이익 → 매출 가운데 **처음 움직인 것**이 간 쪽.
-    아무것도 안 움직였으면 0. AI 가 읽은 숫자가 원문에 없으면(unsure) 상향으로 치지 않는다."""
+    아무것도 안 움직였으면 0. AI 가 읽은 숫자가 원문에 없으면(unsure) 어느 쪽으로도 치지 않는다."""
     if ev["preInfo"].get("unsure"):
         return 0
     way = {r["n"]: rev_move(r)[0] for r in ev["preInfo"]["rows"] if rev_move(r)}
@@ -1451,8 +1451,9 @@ def tg_again(ev, point, text, more):
 
 
 def _tgday_key(ev):
-    """보낸 기록의 열쇠 — 결산 · 예상 수정(/pre) · 실적 미리보기(/flash)를 따로 센다. 셋은 같은 날 나와도 서로 다른 소식이다."""
-    return f"{ev['key']}{'/pre' if is_rev(ev) else '/flash' if ev.get('preInfo') else ''}|{ev.get('date', '')}"
+    """보낸 기록의 열쇠 — 결산 · 예상 상향(/pre) · 예상 하향(/pre-) · 실적 미리보기(/flash)를 따로 센다. 같은 날 나와도 서로 다른 소식이다
+    (같은 날 상반기 하향과 연간 상향을 따로 내는 회사가 있다 — 한 열쇠면 먼저 나간 쪽이 뒤엣것을 막는다)."""
+    return f"{ev['key']}{('/pre-' if rev_dir(ev) < 0 else '/pre') if is_rev(ev) else '/flash' if ev.get('preInfo') else ''}|{ev.get('date', '')}"
 
 
 def _tg_already(ev):
@@ -1472,7 +1473,7 @@ def _tg_already(ev):
     if is_rev(ev) and ev.get("guide") and any(not e.get("preInfo") and (e.get("time") or "99") < ev["time"] for e in near):       # 같은 숫자면 guide 가 빈다
         return False
     return any(f"{ev['key']}|{x}" in TGDAY for x in days) or any(
-        e.get("id") != ev.get("id") and (not e.get("preInfo") or pre and is_rev(e) == is_rev(ev)) for e in near)
+        e.get("id") != ev.get("id") and (not e.get("preInfo") or pre and _tgday_key(e) == _tgday_key(ev)) for e in near)
 
 
 def _tg_settled(old):
@@ -1566,11 +1567,11 @@ def finish(ev, point=None):
         if g0 is None or abs(g0) > 4:            # 예정일 밖인데 숫자도 없다 — 숫자 대기로 사이트에 올리지 않는다(12/17)
             log("실적 아님으로 봄 — 사이트에 안 올림", key, "캘린더 예정일 밖 · 숫자 없음", ev.get("title", "")[:80])
             return
-    # **예상 수정 공시는 분기 숫자를 기다리지 않는다**(회원님 12/24: "가이던스 상향 공시도 바로 알림 오게 해줘"). 상향이면 바로 보낸다.
-    # 하향·엇갈림은 회원님이 정하기 전이라 보낼지를 예전 문턱(AI 가 읽은 표의 전년 값이 우리 이력과 맞나)으로 가른다. 그 셈으로 나온
+    # **예상 수정 공시는 분기 숫자를 기다리지 않는다**(회원님 12/24: "가이던스 상향 공시도 바로 알림 오게 해줘" · 12/25: "하향도 바로 받기").
+    # 상향도 하향도 바로 보낸다. 그대로이거나 숫자를 못 믿는 것만 보낼지를 예전 문턱(AI 가 읽은 표의 전년 값이 우리 이력과 맞나)으로 가른다. 그 셈으로 나온
     # '이번 분기'는 연간 예상에서 앞 분기를 뺀 값이라 **싣지 않는다** — 3360·7965·3776·338A 그림에 회사가 말한 적 없는 4Q26 막대가 섰다.
     rev = is_rev(ev)
-    if rev and rev_dir(ev) <= 0 and not ev.get("replay") and not (ev.get("_pend") and (ev.get("tg") or ev.get("tgTry"))):       # 뒤엣것 = 이미 보내기로 하고 텔레그램만 못 닿은 것
+    if rev and not rev_dir(ev) and not ev.get("replay") and not (ev.get("_pend") and (ev.get("tg") or ev.get("tgTry"))):       # 뒤엣것 = 이미 보내기로 하고 텔레그램만 못 닿은 것
         moved = any(m and m[0] for m in map(rev_move, ev["preInfo"]["rows"]))
         if moved:
             th.join(90)
@@ -1579,7 +1580,7 @@ def finish(ev, point=None):
                 ok0, why0 = tg_pick(ev, pts)
             except Exception:                                    # noqa: BLE001
                 ok0, why0 = True, None
-            ev["tg"], ev["tgWhy"] = False, why0 if not ok0 else "원문에서 숫자 확인 못 함" if ev["preInfo"].get("unsure") else "가이던스 상향 아님"
+            ev["tg"], ev["tgWhy"] = False, why0 if not ok0 else "원문에서 숫자 확인 못 함" if ev["preInfo"].get("unsure") else "가이던스 그대로"
             ev.pop("hold", None)
             S.add(ev)
             S.broadcast(ev)
@@ -3914,7 +3915,7 @@ def rev_catch(days=31):
 
 
 def rev_unhold(ev):
-    """12/24 전에 '분기 숫자 대기'로 묶인 수정 공시 — 이제 안 기다린다. 상향이면 보내고 아니면 접는다(켤 때 한 번, tg_resume 이 부른다).
+    """12/24 전에 '분기 숫자 대기'로 묶인 수정 공시 — 이제 안 기다린다. 예상이 움직였으면 보내고 아니면 접는다(켤 때 한 번, tg_resume 이 부른다).
     오늘 것은 켜자마자 jp_watch 가 목록에서 처음부터 다시 본다 — 여기서는 대기에서 빼기만 한다(둘이 겹치면 사유가 '이미 보냄'으로 덮인다)."""
     if ev["date"] != f"{datetime.now(JST):%Y-%m-%d}" or stale(datetime.fromisoformat(ev["published"])):
         try:
@@ -3929,15 +3930,16 @@ def rev_unhold(ev):
 
 
 def guide_told(ev):
-    """결산단신의 '직전 예상'은 앞 결산단신 것이다. 그 뒤에 나온 수정 공시를 **이미 알렸으면** 그 값과 견준다 — 안 그러면 같은 상향을 결산 때
-    또 「상향」으로 알린다(12/24). 알린 적 없는 수정(하향·거른 회사)은 예전처럼 앞 결산단신과 견준다."""
+    """결산단신의 '직전 예상'은 앞 결산단신 것이다. 그 뒤에 나온 수정 공시를 **이미 알렸으면** 그 값과 견준다 — 안 그러면 같은 상향·하향을 결산 때
+    또 알린다(12/24). 알린 적 없는 수정(거른 회사)은 예전처럼 앞 결산단신과 견준다."""
     g, k = ev.get("guide"), ev["key"]
     if not g:
         return
     with H.lock:
         last = max((r[0] for r in H.rows_by_key.get(k, []) if r[0] < ev["date"] and (r[14:] or [1])[0] == 1), default="")       # 앞 결산 발표일(지나간 예정 줄 말고)
     got = list(GD.revs(ev["code"]).get(g["end"][:7]) or [])
-    if f"{k}/pre|{ev['date']}" in TGDAY and all(d != ev["date"] for d, _ in got):        # 결산단신을 먼저 읽은 날은 수정이 '같은 값'이라 장부에 없다 — 알린 글의 숫자로
+    told = lambda d: f"{k}/pre|{d}" in TGDAY or f"{k}/pre-|{d}" in TGDAY           # noqa: E731
+    if told(ev["date"]) and all(d != ev["date"] for d, _ in got):        # 결산단신을 먼저 읽은 날은 수정이 '같은 값'이라 장부에 없다 — 알린 글의 숫자로
         fy = f"{g['end'][:4]}년 {int(g['end'][5:7])}월기 연간"                             # 본결산 날 같이 낸 '막 끝난 해'의 수정과는 안 견준다
         with S.lock:
             p = next((e["preInfo"] for e in reversed(S.events) if e.get("key") == k and e.get("date") == ev["date"] and e.get("t_tg") and is_rev(e)
@@ -3946,7 +3948,7 @@ def guide_told(ev):
             now = {r["n"]: r["now"] for r in p["rows"]}
             got.append((ev["date"], [now.get(n) for n in ("매출", "영업이익", "순이익")]))
     for d, v in got:
-        if last < d <= ev["date"] and (f"{k}/pre|{d}" in TGDAY or d < ev["date"] and f"{k}|{d}" in TGDAY):   # 뒤엣것 = 12/24 전 꼬리표 없는 기록
+        if last < d <= ev["date"] and (told(d) or d < ev["date"] and f"{k}|{d}" in TGDAY):   # 뒤엣것 = 12/24 전 꼬리표 없는 기록
             g.setdefault("prev0", g["prev"])                     # 보낼지(급상향인지)는 예전처럼 앞 결산단신과 견준다 — tg_pick
             g["prev"] = [q if w is None else w for q, w in zip(g["prev"] or [None] * 3, v)]       # 수정 공시에 없는 칸은 앞 결산 값
 
