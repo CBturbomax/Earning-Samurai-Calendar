@@ -9160,6 +9160,32 @@ def apply_ledger_fill(monthly, nums):
     return monthly, nums
 
 
+def apply_monthly_old(nums):
+    """2018년부터의 옛 달을 채운다(`data/monthly_old_jp.json`, 회원님 12/25 "18년부터").
+
+    거래소 보관소의 옛 월차 공시를 읽은 값. 화면에 이미 있는 달과 겹쳐 같은 줄로 확인된 회사만 실렸다. 빈 달만 채운다.
+    """
+    path = HERE / 'data' / 'monthly_old_jp.json'
+    if not path.exists():
+        return nums
+    add = 0
+    for code, c in json.loads(path.read_text(encoding='utf-8'))['codes'].items():
+        n = nums.get(code)
+        if not n or not n.get('historyVerified'):
+            continue
+        have = {r[0] for r in n['m'] if r[2] is not None}
+        n['m'] = [r for r in n['m'] if r[0] not in c['m'] or r[2] is not None]
+        ev = n.setdefault('evidence', {})
+        for p, ratio in c['m'].items():
+            if p not in have:
+                n['m'].append([p, None, ratio, 0])
+                ev[p] = {'ratio': ratio, 'source': '옛 월차 공시(JPX 보관소)', 'kind': '옛 공시', 'scope': c.get('line', '')}
+                add += 1
+        n['m'].sort(key=lambda r: r[0])
+    print(f"  일본 월매출: 2018년부터의 옛 달 {add}칸 채움")
+    return nums
+
+
 def apply_monthly_fix(monthly, nums):
     """수집기가 다른 줄(점포 수·손님 수)이나 작년 표를 읽은 회사를 원문과 대조한 값으로 바꾼다(`data/monthly_fix_jp.json`).
 
@@ -9192,10 +9218,15 @@ def apply_monthly_fix(monthly, nums):
     return monthly, nums
 
 
-def load_retail_jp():
-    """일본 소매 판매액 전년비(상업동태통계 · 소매업 계). 「업계 온도」 에 나란히 놓는 공식 통계 — 파일이 멈추면 선도 거기서 멈춘다."""
-    path = HERE / "data" / "retail_jp.json"
-    return json.loads(path.read_text(encoding="utf-8"))["yoy"] if path.exists() else {}
+def load_monthly_sector(nums):
+    """일본 업황 차트의 업종 {코드: 업종}. 새로 월매출을 내기 시작한 회사는 파일에 넣기 전까지 빠지므로 이름을 찍는다."""
+    path = HERE / "data" / "monthly_sector_jp.json"
+    if not path.exists():
+        return {}
+    out = {c: t for t, cs in json.loads(path.read_text(encoding="utf-8"))["sect"].items() for c in cs}
+    miss = [c for c, n in nums.items() if c not in out and n.get("historyVerified")]
+    print(f"  일본 업황: 업종이 있는 회사 {len(out)}곳 · 업종이 없는 회사 {len(miss)}곳 {' '.join(miss[:30])}")
+    return out
 
 
 def _names_ai():
@@ -10527,6 +10558,7 @@ def build():
     monthly, monthly_nums = apply_series_match(monthly, monthly_nums)
     monthly, monthly_nums = apply_ledger_fill(monthly, monthly_nums)
     monthly, monthly_nums = apply_monthly_fix(monthly, monthly_nums)
+    monthly_nums = apply_monthly_old(monthly_nums)
     monthly_nums = extend_kr_months(monthly, monthly_nums)
     monthly_nums = extend_ov_months(monthly_nums)
     # 리츠·은행 등(markets.excluded)은 월매출 화면 밖 — 투자법인의 월차는 임대·호텔 가동 지표다(11/04 8963·8985)
@@ -11281,7 +11313,7 @@ def build():
         "monthly": monthly_names(monthly, packed),       # 원장에서 뒤늦게 붙는 줄까지 다 붙은 다음에
         "monthlyNum": monthly_nums,
         "monNone": mon_none(monthly_nums),
-        "retailJp": load_retail_jp(),
+        "monSect": load_monthly_sector(monthly_nums),
         "monthlyOv": load_monthly_ov({r[2] for r in monthly}),
     }
 
@@ -12700,7 +12732,11 @@ body.ph .md dt { font-size:13px; } body.ph .md dd { font-size:15px; }
 .mvg { display:flex; flex-wrap:wrap; gap:6px 26px; margin:0 0 12px; font-size:18px; font-weight:700; }
 .mvg i { display:inline-block; width:26px; height:5px; margin-right:9px; vertical-align:middle; }
 .mvg i.dot { width:11px; height:11px; border-radius:50%; }
-.mvtemp svg { display:block; width:100%; height:auto; }
+.mvs { font-size:24px; font-weight:800; color:#fff; margin:22px 0 10px; }
+.mvs small { font-size:17px; font-weight:600; color:var(--sub); }
+.mvk.bz { cursor:default; }
+.mvk.bz:hover { background:#18212a; }
+.mvtemp svg { display:block; user-select:none; -webkit-user-select:none; width:100%; height:auto; }
 .mvtemp svg text { font-family:inherit; font-variant-numeric:tabular-nums; }
 #mnTip { position:fixed; z-index:60; display:none; pointer-events:none; padding:9px 13px; background:#0b1015; border:1px solid #4a5a67; color:#fff; font-size:17px; font-weight:700; line-height:1.55; white-space:nowrap; }
 #mnTip span { color:var(--sub); font-weight:600; margin-right:9px; }
@@ -13969,51 +14005,113 @@ function mnY5Cards(list) {
       '</span></span><span class="v' + (v < 0 ? ' dn' : '') + '">' + (v === null ? '—' : late + mnR(v)) + '</span></span>' + mnY5Svg(x.series, ph) + '</button>';
   }).join('') + '</div>' + (list.length > n ? '<button type="button" class="mvmore" data-mny5more>' + (mnY5Open ? '접기' : (list.length - n) + '곳 더보기') + '</button>' : '');
 }
-/* 업계 온도 — 달마다 회사 하나가 점 하나. 노란 선 = 한가운데 회사, 흰 선 = 정부 소매 판매 통계(둘 다 3개월 평균). */
-let mnTempD = null;
-function mnTemp(all) {
-  const ph = innerWidth < 760, W = ph ? 380 : 1180, H = ph ? 330 : 470, x0 = ph ? 46 : 62, cw = (W - x0 - 4) / 60, r = ph ? 1.3 : 1.9, lo = -20, hi = 40, bot = H - 30;
-  const Y = v => 8 + (hi - Math.max(lo, Math.min(hi, v))) / (hi - lo) * (bot - 8), rt = D.retailJp || {};
-  const M = [];
-  for (let i = 0; i < 60; i++) {
-    const p = mnPeriod(MN_B - 59 + i), v = [];
-    for (const x of all) { const a = mnHeatValue(x.series.get(p)); if (a !== null) v.push(a); }
-    v.sort((a, b) => a - b);
-    const h = v.length >> 1;
-    M.push({p, v, md:v.length < 30 ? null : v.length % 2 ? v[h] : (v[h - 1] + v[h]) / 2, up:v.filter(a => a > 0).length, rt:p in rt ? rt[p] : null});
-  }
-  const ma = (k, i) => { const z = M.slice(Math.max(0, i - 2), i + 1).map(m => m[k]); return z.length < 3 || z.includes(null) ? null : (z[0] + z[1] + z[2]) / 3; };
-  M.forEach((m, i) => { m.a = ma('md', i); m.b = ma('rt', i); });
-  mnTempD = {M, x0, cw, W};
-  let g = '', up = '', dn = '';
-  for (const t of [-20, 0, 20, 40]) g += '<path d="M' + x0 + ' ' + Y(t) + 'H' + W + '" stroke="' + (t ? '#26323c' : '#6a7b88') + '" stroke-width="' + (t ? 1 : 1.5) + '"/><text x="' + (x0 - 8) + '" y="' + (Y(t) + 6) + '" text-anchor="end" font-size="' + (ph ? 14 : 17) + '" font-weight="600" fill="#c9d4dc">' + (t > 0 ? '+' : '') + t + '%</text>';
-  M.forEach((m, i) => {
-    const cx = x0 + cw * (i + .5), k = MN_B - 59 + i;
-    if (k % 12 === 0) g += '<path d="M' + (cx - cw / 2).toFixed(1) + ' 8V' + bot + '" stroke="#26323c"/>' + (i > 54 ? '' : '<text x="' + (cx + 5.5 * cw).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="' + (ph ? 15 : 18) + '" font-weight="700" fill="#c9d4dc">' + Math.floor(k / 12) + '</text>');
-    let row = null, n = 0;
-    for (const a of m.v) {
-      if (a <= lo || a >= hi) continue;
-      const y = Math.round(Y(a) / (r * 1.8)) * r * 1.8;
-      n = y === row ? n + 1 : 0; row = y;
-      const x = cx + (n % 2 ? 1 : -1) * Math.ceil(n / 2) * r * 2;
-      if (Math.abs(x - cx) > cw / 2 - r * .6) continue;
-      const q = 'M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'h0';
-      if (a > 0) up += q; else dn += q;
+/* 일본 업황(회원님 12/25 시안 1·8번, 2018년부터) — 매출이 는 회사 비율 + 업종 카드. 업종은 data/monthly_sector_jp.json.
+   밑의 날짜 줄을 왼→오른쪽으로 끌면 그 기간, 오른→왼쪽은 바로 전 기간, 두 번 누르면 전체. */
+let mnBzD = null, mnBzR = null, mnBzBack = [];
+const MN_BZ0 = 2018 * 12;
+function mnBzCalc(all) {
+  const N = MN_B - MN_BZ0 + 1, by = {}, S = D.monSect || {}, tot = Array.from({length:N}, () => [0, 0]), cos = new Set();
+  for (const x of all) {
+    const t = S[x.code];
+    if (!t) continue;
+    const o = by[t] = by[t] || Array.from({length:N}, () => []);
+    for (let i = 0; i < N; i++) {
+      const v = mnHeatValue(x.series.get(mnPeriod(MN_BZ0 + i)));
+      if (v === null) continue;
+      o[i].push(v); tot[i][1]++; if (v > 0) tot[i][0]++; cos.add(x.code);
     }
-  });
-  const ln = k => { let d = '', on = false; M.forEach((m, i) => { if (m[k] === null) { on = false; return; } d += (on ? 'L' : 'M') + (x0 + cw * (i + .5)).toFixed(1) + ' ' + Y(m[k]).toFixed(1); on = true; }); return d; };
-  const dot = (d, c) => '<path d="' + d + '" stroke="' + c + '" stroke-width="' + r * 2 + '" stroke-linecap="round" opacity=".62"/>';
-  const line = (d, c) => '<path d="' + d + '" fill="none" stroke="#0f1419" stroke-width="' + (ph ? 6 : 9) + '" stroke-linejoin="round"/><path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + (ph ? 2.6 : 4) + '" stroke-linejoin="round"/>';
-  return '<div class="mvh"><b>일본 소비 온도</b><span>월매출 내는 회사 · 전년동월비 % · 5년</span></div>' +
-    '<div class="mvg"><span style="color:#FFB020"><i style="background:#FFB020"></i>한가운데 회사</span><span style="color:#fff"><i style="background:#fff"></i>정부 소매 판매 통계</span>' +
-    '<span style="color:#F0435A"><i class="dot" style="background:#C93B50"></i>늘어난 회사</span><span style="color:#7FD1A4"><i class="dot" style="background:#4FA583"></i>줄어든 회사</span></div>' +
-    '<div class="mvtemp"><svg viewBox="0 0 ' + W + ' ' + H + '" data-mntemp role="img" aria-label="달마다 회사들의 월매출 전년동월비 분포와 정부 소매 판매 통계">' + g + dot(up, '#C93B50') + dot(dn, '#4FA583') + line(ln('b'), '#fff') + line(ln('a'), '#FFB020') +
-    '<path data-x d="" stroke="#c9d4dc" stroke-width="1.5"/></svg></div>';
+  }
+  const ma = a => a.map((_, i) => { const z = a.slice(Math.max(0, i - 2), i + 1); return z.length < 3 || z.includes(null) ? null : (z[0] + z[1] + z[2]) / 3; });
+  const med = v => { if (v.length < 3) return null; v.sort((a, b) => a - b); const h = v.length >> 1; return v.length % 2 ? v[h] : (v[h - 1] + v[h]) / 2; };
+  const sec = Object.keys(by).filter(t => t !== '기타').map(t => { const m = by[t].map(med), l = ma(m), p = l.filter(v => v !== null).pop(); return {t, m, n:by[t].map(v => v.length), last:p === undefined ? null : p}; })
+    .filter(o => o.last !== null).sort((a, b) => b.last - a.last);
+  return {N, tot, up:ma(tot.map(q => q[1] < 30 ? null : q[0] / q[1] * 100)), sec, cos:cos.size};
 }
+function mnBz(all) {
+  const d = mnBzD = mnBzCalc(all), ph = Math.min(innerWidth, screen.width) < 760, [a, b] = mnBzR || [0, d.N - 1], n = b - a + 1;
+  const W = ph ? 760 : 1180, H = ph ? 480 : 430, x0 = 58, cw = (W - x0 - 6) / n, bot = H - (ph ? 36 : 54);
+  const vs = d.up.slice(a, b + 1).filter(v => v !== null), lo = Math.max(0, Math.floor((Math.min(...vs, 60) - 5) / 10) * 10), hi = 100;
+  const X = i => x0 + cw * (i - a + .5), Y = v => 14 + (hi - v) / (hi - lo) * (bot - 14);
+  Object.assign(d, {a, n, x0, cw, W, H, bot});
+  let g = '', ln = '', on = false, tx = '', dots = '';
+  for (let t = Math.ceil(lo / 20) * 20; t <= hi; t += 20) g += '<path d="M' + x0 + ' ' + Y(t) + 'H' + W + '" stroke="' + (t === 50 ? '#6a7b88' : '#26323c') + '"/><text x="' + (x0 - 8) + '" y="' + (Y(t) + 6) + '" text-anchor="end" font-size="' + (ph ? 20 : 17) + '" font-weight="700" fill="#c9d4dc">' + t + '%</text>';
+  for (let i = a; i <= b; i++) {
+    const k = MN_BZ0 + i, mo = k % 12 + 1;
+    if (mo === 1 || i === a) {
+      const w = Math.min(12 - mo + 1, b - i + 1) * cw;
+      if (i > a) g += '<path d="M' + (X(i) - cw / 2).toFixed(1) + ' 14V' + (H - 4) + '" stroke="#2f3d49"/>';
+      if (w > 50) g += '<text x="' + (X(i) - cw / 2 + w / 2).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="' + (ph ? 22 : 18) + '" font-weight="800" fill="#fff">' + Math.floor(k / 12) + '</text>';
+    }
+    if (!ph && (cw >= 15 || mo % 3 === 0)) g += '<text x="' + X(i).toFixed(1) + '" y="' + (bot + 20) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#c9d4dc">' + mo + '</text>';
+    const v = d.up[i];
+    if (v === null) { on = false; continue; }
+    ln += (on ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); on = true;
+    if (!ph) dots += '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(v).toFixed(1) + '" r="2.8" fill="#FFB020"/>';
+  }
+  // 숫자 — 끝 · 꺾이는 곳 · 나머지 순으로 놓고, 자리가 겹치면 반대쪽, 그래도 겹치면 뺀다
+  const box = [], F = ph ? 21 : cw >= 18 ? 16 : 14, ext = i => { const v = d.up[i], z = d.up.slice(Math.max(a, i - 4), Math.min(b, i + 4) + 1).filter(x => x !== null); return v === Math.max(...z) || v === Math.min(...z); };
+  const seq = Array.from({length:n}, (_, j) => a + j).filter(i => d.up[i] !== null), lastI = seq[seq.length - 1];
+  for (const i of [lastI, ...seq.filter(i => i !== lastI && ext(i)), ...seq.filter(i => i !== lastI && !ext(i))]) {
+    const v = d.up[i], p = d.up[i - 1], q = d.up[i + 1], up = p == null || q == null || v >= (p + q) / 2, f = i === lastI ? F * 1.35 : F, t = String(Math.round(v)), w = t.length * f * .58 + 4;
+    const x = Math.min(X(i), W - w / 2);
+    for (const side of up ? [1, 0] : [0, 1]) {
+      const y = Y(v) + (side ? -9 : f + 5), r = [x - w / 2, y - f * .8, x + w / 2, y + 2];
+      if (box.some(o => r[0] < o[2] && r[2] > o[0] && r[1] < o[3] && r[3] > o[1])) continue;
+      if (i !== lastI && seq.some(j => j !== i && X(j) > r[0] && X(j) < r[2] && Y(d.up[j]) > r[1] && Y(d.up[j]) < r[3])) continue;
+      box.push(r);
+      tx += '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="middle" font-size="' + f.toFixed(1) + '" font-weight="800" fill="' + (i === lastI ? '#fff' : '#FFB020') + '" paint-order="stroke" stroke="#0f1419" stroke-width="4">' + t + '</text>';
+      break;
+    }
+  }
+  const card = (o, z) => {
+    const w = 360, h = 128, bw = w / n, t = 6, bt = h - 24, q = o.m.slice(a, b + 1).filter(v => v !== null).sort((x, y) => x - y);
+    const at = f => q.length ? q[Math.round((q.length - 1) * f)] : 0, top = Math.max(8, at(.96) * 1.1), low = Math.max(-top * 1.6, Math.min(-top * .12, at(.04) * 1.1));
+    const y = v => t + (top - Math.max(low, Math.min(top, v))) / (top - low) * (bt - t), y0 = y(0), dd = ['', '', ''];
+    let ax = '';
+    for (let i = a; i <= b; i++) {
+      const k = MN_BZ0 + i, x = (i - a) * bw, v = o.m[i];
+      if (k % 12 === 0 || i === a) {
+        const ww = Math.min(12 - k % 12, b - i + 1) * bw;
+        if (i > a) ax += '<path d="M' + x.toFixed(1) + ' ' + t + 'V' + bt + '" stroke="#2b3742"/>';
+        if (ww > 28) ax += '<text x="' + (x + ww / 2).toFixed(1) + '" y="' + (h - 5) + '" text-anchor="middle" font-size="' + (ph ? 16 : 14) + '" font-weight="600" fill="#93a4b1">' + String(Math.floor(k / 12)).slice(2) + (ph ? '' : '년') + '</text>';
+      }
+      if (v === null) continue;
+      const c = Math.max(1.5, Math.abs(y(v) - y0)), gap = Math.min(.6, bw * .12);
+      dd[i === d.N - 1 ? 2 : v >= 0 ? 0 : 1] += 'M' + (x + gap).toFixed(2) + ' ' + (v >= 0 ? y0 - c : y0).toFixed(1) + 'h' + (bw - 2 * gap).toFixed(2) + 'v' + c.toFixed(1) + 'h-' + (bw - 2 * gap).toFixed(2) + 'z';
+    }
+    return '<div class="mvk y5 bz"><span class="t"><span class="n">' + esc(o.t) + '</span><span class="v' + (Math.round(o.last) < 0 ? ' dn' : '') + '"' + (Math.round(o.last) ? '' : ' style="color:#fff"') + '>' + mnR(o.last) + '</span></span><svg viewBox="0 0 ' + w + ' ' + h + '" data-mnbz="' + z + '" aria-hidden="true">' + ax +
+      '<path d="' + dd[0] + '" fill="#C93B50"/><path d="' + dd[1] + '" fill="#4FA583"/><path d="' + dd[2] + '" fill="#FFB020"/><path d="M0 ' + y0.toFixed(1) + 'H' + w + '" stroke="#5a6b78"/></svg></div>';
+  };
+  return '<div class="mvh"><b>일본 업황</b><span>월매출 내는 회사 ' + d.cos + '곳</span></div>' +
+    '<div class="mvs">매출이 는 회사 비율 <small>(3개월 평균, %)</small></div>' +
+    '<div class="mvtemp"><svg viewBox="0 0 ' + W + ' ' + H + '" data-mnbz="" role="img" aria-label="달마다 매출이 1년 전보다 는 회사의 비율">' + g + '<rect data-sel y="14" height="' + (H - 14) + '" width="0" fill="#FFB020" opacity=".18"/><path d="' + ln + '" fill="none" stroke="#FFB020" stroke-width="' + (ph ? 4 : 3.4) + '" stroke-linejoin="round"/>' + dots + tx +
+    '<path data-x d="" stroke="#c9d4dc" stroke-width="1.5"/><rect data-ax x="' + x0 + '" y="' + bot + '" width="' + (W - x0) + '" height="' + (H - bot) + '" fill="transparent" style="cursor:ew-resize;touch-action:none"/></svg></div>' +
+    '<div class="mvs">업종별 매출 증가율 <small>(막대 = 전년동월비, 숫자 = 최근 3개월 평균, %)</small></div><div class="mvc">' + d.sec.map(card).join('') + '</div>';
+}
+(() => {                                                  // 날짜 줄 끌기
+  let s = null, i0 = 0, i1 = 0;
+  const at = e => { const b = s.getBoundingClientRect(), d = mnBzD; return d.a + Math.max(0, Math.min(d.n - 1, Math.floor(((e.clientX - b.left) / b.width * d.W - d.x0) / d.cw))); };
+  const set = r => { mnBzR = r && r[0] === 0 && r[1] === mnBzD.N - 1 ? null : r; renderMonthly(); };
+  addEventListener('pointerdown', e => { const q = e.target.closest && e.target.closest('[data-ax]'); if (!q) return; s = q.closest('svg'); i0 = i1 = at(e); e.preventDefault(); });
+  addEventListener('pointermove', e => {
+    if (!s) return;
+    i1 = at(e);
+    const d = mnBzD, a = Math.min(i0, i1), b = Math.max(i0, i1), r = s.querySelector('[data-sel]');
+    r.setAttribute('x', d.x0 + (a - d.a) * d.cw); r.setAttribute('width', i1 > i0 ? (b - a + 1) * d.cw : 0);
+  });
+  addEventListener('pointerup', () => {
+    if (!s) return;
+    s = null;
+    if (i1 - i0 >= 5) { mnBzBack.push(mnBzR); set([i0, i1]); }
+    else if (i0 - i1 >= 3) set(mnBzBack.length ? mnBzBack.pop() : null);
+    else { const r = document.querySelector('[data-mnbz=""] [data-sel]'); if (r) r.setAttribute('width', 0); }
+  });
+  addEventListener('dblclick', e => { if (e.target.closest && e.target.closest('[data-ax]')) { mnBzBack = []; set(null); } });
+})();
 function mnTipMove(e) {
   let tip = document.getElementById('mnTip');
-  const s = e.target.closest && e.target.closest('svg[data-mny5],svg[data-mntemp]');
-  document.querySelectorAll('svg[data-mntemp] [data-x]').forEach(q => { if (!s || !s.contains(q)) q.setAttribute('d', ''); });
+  const s = e.target.closest && e.target.closest('svg[data-mny5],svg[data-mnbz]');
+  document.querySelectorAll('svg[data-mnbz] [data-x]').forEach(q => { if (!s || !s.contains(q)) q.setAttribute('d', ''); });
   if (!s) { if (tip) tip.style.display = 'none'; return; }
   if (!tip) { tip = document.createElement('div'); tip.id = 'mnTip'; document.body.appendChild(tip); }
   const b = s.getBoundingClientRect(), f = (e.clientX - b.left) / b.width;
@@ -14022,9 +14120,12 @@ function mnTipMove(e) {
       v = mnHeatValue((id ? mnOvMap(mnOv(c).find(o => o.id === id)) : mnHeatRows(c)).get(mnPeriod(k)));
     tip.innerHTML = '<span>' + mnYm(k) + '</span>' + (v === null ? '자료 없음' : mnR(v));
   } else {
-    const {M, x0, cw, W} = mnTempD, i = Math.max(0, Math.min(59, Math.floor((f * W - x0) / cw))), m = M[i], x = x0 + cw * (i + .5);
-    s.querySelector('[data-x]').setAttribute('d', 'M' + x + ' 8V' + (s.viewBox.baseVal.height - 30));
-    tip.innerHTML = '<span>' + mnYm(MN_B - 59 + i) + '</span><br>' + (m.md === null ? '' : '<span>한가운데 회사</span>' + mnR(m.md) + '<br>') + (m.rt === null ? '' : '<span>정부 통계</span>' + (m.rt > 0 ? '+' : '') + m.rt.toFixed(1) + '%<br>') + '<span>늘어난 회사</span>' + m.v.length + '곳 중 ' + m.up + '곳';
+    const d = mnBzD, z = s.dataset.mnbz, big = z === '', i = d.a + Math.max(0, Math.min(d.n - 1, Math.floor(big ? (f * d.W - d.x0) / d.cw : f * d.n))), ym = '<span>' + mnYm(MN_BZ0 + i) + '</span>';
+    if (big) {
+      const x = d.x0 + d.cw * (i - d.a + .5), v = d.up[i], q = d.tot[i];
+      s.querySelector('[data-x]').setAttribute('d', 'M' + x + ' 14V' + d.bot);
+      tip.innerHTML = ym + (v === null ? '자료 없음' : Math.round(v) + '%<br><span>그 달</span>' + q[1] + '곳 중 ' + q[0] + '곳');
+    } else { const o = d.sec[+z]; tip.innerHTML = ym + (o.m[i] === null ? '자료 없음' : mnR(o.m[i]) + ' <span>(' + o.n[i] + '곳)</span>'); }
   }
   tip.style.display = 'block';
   const t = tip.getBoundingClientRect();
@@ -14129,7 +14230,7 @@ function renderMonthly() {
   const top = document.getElementById('mnTop');
   if (top) {                               // 카드는 아래 검색·시총 거름을 타지 않는다 — 글자를 칠 때 화면이 들썩이지 않게
     for (const x of byCode.values()) if (!x.series) x.series = mnHeatRows(x.code);
-    const t = mnRecentNews(byCode) + mnHot([...byCode.values()], months) + mnTemp([...byCode.values()]);
+    const t = mnRecentNews(byCode) + mnHot([...byCode.values()], months) + mnBz([...byCode.values()]);
     if (top._h !== t) { top._h = t; top.innerHTML = t; }
   }
   document.getElementById('mnSort').hidden = mnView !== 'audit';
