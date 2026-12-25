@@ -74,6 +74,22 @@ class Ov(unittest.TestCase):
         self.assertEqual(got, {"home2": {"2025-03": [103.7, None]}, "home": {"2025-03": [103.5, None]},
                                "us2": {"2025-01": [101.9, None]}, "us": {"2025-01": [101.6, None]}})
 
+    def test_hand_file_shape(self):
+        import json
+        from pathlib import Path
+        d = Path(__file__).parent / "data"
+        hand = json.loads((d / "monthly_ov_hand.json").read_text(encoding="utf-8"))["codes"]
+        auto = json.loads((d / "monthly_ov_jp.json").read_text(encoding="utf-8"))["codes"]
+        self.assertFalse(set(hand) & set(auto))              # 자동으로 모으는 회사는 손 파일에 두지 않는다
+        for code, rec in hand.items():
+            self.assertTrue(rec["page"].startswith("https://"))
+            self.assertTrue({"ov", "home"} <= {s["side"] for s in rec["series"]}, code)
+            for s in rec["series"]:
+                for ym, (yoy, amt, day) in s["m"].items():
+                    self.assertRegex(ym, r"^20\d\d-(0[1-9]|1[0-2])$")
+                    self.assertTrue(yoy is not None or amt is not None)
+                    self.assertTrue(yoy is None or 30 < yoy < 300, (code, ym, yoy))
+
 
 if __name__ == "__main__":
     unittest.main()
