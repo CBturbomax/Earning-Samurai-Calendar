@@ -4601,16 +4601,26 @@ def geo_pct_quarters(geo_out, on_screen):
     return done
 
 
-def geo_year_out(seg, geo_out, on_screen):
-    """분기에 지역을 안 내는 미국 상장사의 연간 지역 매출(data/geo_year.json, scrape_geo_year.py). 분기 지역 그림이 살아 있으면 안 그린다.
+def geo_year_out(seg, geo_out, on_screen, same=()):
+    """분기에 지역을 안 내는 회사의 연간 지역 매출 — 미국 data/geo_year.json(scrape_geo_year.py), 일본·홍콩 data/geo_year_asia.json(scrape_geo_asia.py).
+    분기 지역 그림이 살아 있으면 안 그린다.
     비중으로 만든 두 줄짜리 분기 그림(AMD 미국·해외)만은 연간에 나라가 더 자세하면 둘 다 둔다."""
+    import scrape_geo_asia as ga
     import scrape_geo_year as gy
     out, old, n = {}, [], Counter()
     ck = lambda l: _lab_key(l)[0] * 4 + (_lab_key(l)[1] if "Q" in l else _lab_key(l)[1] * 2)
-    for t, rec in sorted((_geo_year().get("stocks") or {}).items()):
-        k = "us:" + t
+    try:
+        asia = json.loads((HERE / "data" / "geo_year_asia.json").read_text(encoding="utf-8"))["stocks"]
+    except (OSError, ValueError, KeyError) as e:
+        print(f"  ⚠ data/geo_year_asia.json 을 못 읽었다({e}) — 일본·홍콩 연간 지역이 통째로 빈다")
+        asia = {}
+    for k, rec in sorted([("us:" + t, r) for t, r in (_geo_year().get("stocks") or {}).items()] + list(asia.items())):
+        t = k[3:]
         fin = FIN_PK.get(k) or {}
         if k not in on_screen or len(fin.get("points") or []) < 2:
+            continue
+        if k in same and k[:3] != "us:":                      # 지역이 사업부와 같은 값이라 방금 뺀 회사 — 연간으로 되살리지 않는다
+            n["사업부와 같음"] += 1
             continue
         g = geo_out.get(k)
         last = max((ck(r[0]) for r in (g or {}).get("pts") or [] if any(v is not None for v in r[1:])), default=0)
@@ -4629,7 +4639,7 @@ def geo_year_out(seg, geo_out, on_screen):
         if not revs and rec.get("cur") != (fin.get("cur") or "USD"):
             n["통화 다름"] += 1
             continue
-        p = gy.picture(rec, revs)
+        p = (gy if k[:3] == "us:" else ga).picture(rec, revs)
         if not p:
             n["못 그림"] += 1
             continue
@@ -4654,7 +4664,7 @@ def geo_year_out(seg, geo_out, on_screen):
             for n_, x, z in zip(p["names"], a[1:], b[1:]):
                 if x and z and ((x < tot * .01 and z > x * 5) or (x < tot * .05 and z > x * 11)):
                     out[k].setdefault("yoyo", {}).setdefault(n_, {})[b[0]] = None
-    print(f"  연간 지역 매출(분기에 안 내는 회사만, 회원님 12/25): {len(out):,}곳 · 안 그린 까닭 {dict(n)} · 끊긴 옛 분기 그림을 연간으로 바꿈 {len(old)}곳 {old[:20]}")
+    print(f"  연간 지역 매출(분기에 안 내는 회사만, 회원님 12/25): {len(out):,}곳({dict(Counter(k[:2] for k in out))}) · 안 그린 까닭 {dict(n)} · 끊긴 옛 분기 그림을 연간으로 바꿈 {len(old)}곳 {old[:20]}")
     return out
 
 
@@ -10805,6 +10815,7 @@ def build():
         return got_ / tot_ if tot_ else 0.0
 
     same_, kept_two_ = {"seg": [], "geo": []}, []
+    geo_same_ = same_["geo"]                    # 아래에서 same_ 을 다른 뜻으로 다시 쓴다
     for k_ in list(seg):
         g_ = geo_out.get(k_)
         if not g_ or not g_.get("pts") or not seg[k_].get("pts"):
@@ -10970,7 +10981,7 @@ def build():
         print(f"  !!!!! 틀린 그림 고치기 실패: {e!r} !!!!!")
     try:
         sop_out = segop_out(seg, geo_out, on_screen)
-        geoy_out = geo_year_out(seg, geo_out, on_screen)
+        geoy_out = geo_year_out(seg, geo_out, on_screen, set(geo_same_))
     except Exception as e:                        # noqa: BLE001
         sop_out = {}
         print(f"  !!!!! 사업부별 이익 만들기 실패: {e!r} !!!!!")

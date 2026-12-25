@@ -140,9 +140,10 @@ def one_year(y, like=()):
     return None
 
 
-def picture(rec, revs=None, since=2017):
+def picture(rec, revs=None, since=2017, name=None, pick=one_year, home=("미국", "국내", "본국")):
     """{"names": [한글 이름], "pts": [["FY25", …]], "marks": [[…]]} — 못 그리면 None.
     revs: {결산 끝날: 화면의 네 분기 매출 합} — 있으면 5% 안으로 맞는 해만(인수 전 회사·다른 기준의 매출을 막는다)."""
+    name = name or ko
     years, like = [], ()
     for d in sorted(rec.get("y") or {}, reverse=True):
         y = rec["y"][d]
@@ -151,20 +152,20 @@ def picture(rec, revs=None, since=2017):
         r = (revs or {}).get(d[:7])
         if r and abs(y["tot"] / r - 1) > 0.05:
             continue
-        got = one_year(y, like)
+        got = pick(y, like)
         if not got:
             continue
         like, raw = tuple(got), got
         got = {}
         for m, x in raw.items():
-            k = ko(m)
+            k = name(m)
             if k is None:                                   # 지역이 아닌 줄(유전·법인·제품)이 섞였다 — 그 해는 안 그린다
                 got = None
                 break
             got[k] = got.get(k, 0) + x
         if not got or len(got) < 2:
             continue
-        if "해외" in got and any(k not in ("미국", "국내", "본국", "해외") and not k.startswith("기타") for k in got):
+        if "해외" in got and any(k not in home + ("해외",) and not k.startswith("기타") for k in got):
             got["기타 해외"] = got.pop("해외") + got.get("기타 해외", 0)      # 독일·일본을 따로 적고 남은 해외(아마존)
         years.append((d, got))
     if len(years) < 2:
