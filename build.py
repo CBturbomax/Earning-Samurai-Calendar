@@ -12249,7 +12249,8 @@ body.ph .topbar { position:relative; }
 .weeknav .wsum { font-size:19px; font-weight:600; color:var(--a3); }
 /* 고르는 칸은 투명하게 날짜 위에 덮는다 — 날짜를 두 번 쓰지 않으려고. */
 #wPick { position:absolute; inset:0; width:100%; height:100%; max-width:none; opacity:0; cursor:pointer; font-size:17px; }
-.weeknav .wmove { display:flex; }
+/* 단추는 날짜 앞에 둔다 — 뒤에 두면 「12/28 ~ 1/1 (2027)」처럼 날짜 길이가 달라질 때마다 단추가 옮겨가 연달아 못 누른다(회원님 12/25) */
+.weeknav .wmove { display:flex; order:-1; margin-right:10px; touch-action:manipulation; user-select:none; -webkit-user-select:none; }
 .weeknav .btn { display:flex; align-items:center; justify-content:center; height:48px; padding:0 18px; margin:0;
   background:none; border:1px solid #3a4a57; font-size:18px; font-weight:700; white-space:nowrap; }
 .weeknav .btn + .btn { border-left:0; }
