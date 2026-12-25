@@ -8593,16 +8593,23 @@ def _web_series(rec):
     return rows, base
 
 
+def ov_all():
+    """자동으로 모은 회사(monthly_ov_jp.json) + 사이트가 자동 접속을 막아 손으로 옮긴 회사(monthly_ov_hand.json). 겹치면 자동 쪽."""
+    out = {}
+    for f in ("monthly_ov_hand.json", "monthly_ov_jp.json"):
+        try:
+            out.update(json.loads((HERE / "data" / f).read_text(encoding="utf-8")).get("codes") or {})
+        except (ValueError, OSError):
+            print(f"  해외 월매출: {f} 를 못 읽었다")
+    return out
+
+
 def load_monthly_ov(codes):
     """해외 매출을 따로 내는 회사의 해외·국내 전년동월비(scrape_mon_ov.py). 월매출 목록에 있는 회사만 싣는다.
     {코드: [{id, a 지역, k ov|home, b 기준, u 통화, r 줄세우기 대표, m [[YYYY-MM, 금액, 전년비 지수]…], doc}]}
     대표 줄: 해외 합계가 있으면 그것 하나, 없으면 지역마다 하나. 전점·기존점을 둘 다 내면 전점."""
-    try:
-        got = json.loads((HERE / "data" / "monthly_ov_jp.json").read_text(encoding="utf-8")).get("codes") or {}
-    except (ValueError, OSError):
-        return {}
     out = {}
-    for code, rec in got.items():
+    for code, rec in ov_all().items():
         ss = [s for s in rec.get("series") or [] if s.get("m")]
         if code not in codes or not any(s["side"] == "ov" for s in ss):
             continue
@@ -12574,7 +12581,7 @@ body.ph .md dt { font-size:13px; } body.ph .md dd { font-size:15px; }
 .mnovc { margin:18px 0 0; font-size:20px; font-weight:800; color:#fff; }
 .mnmatrix.mnovt thead th:first-child,.mnmatrix.mnovt thead .mncaphead { text-align:left; padding:0 14px !important; }
 .mnovs table { table-layout:fixed; }
-.mnovs th:first-child { width:108px; } .mnovs th:nth-child(2) { width:104px; text-align:left; padding:0 12px; } .mnovs thead th:first-child { text-align:left; padding:0 12px; }
+.mnovs th:first-child { width:152px; } .mnovs th:nth-child(2) { width:92px; text-align:left; padding:0 12px; } .mnovs thead th:first-child { text-align:left; padding:0 12px; }
 .mnovd .mpdf { color:var(--a3); text-decoration:none; }
 @media(max-width:700px) {
   .mnboard { --mn-area:86px; }
