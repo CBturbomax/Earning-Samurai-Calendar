@@ -47,10 +47,14 @@ def listing(code):
 OLD = ("2018-01-01", "2022-07-01")      # 2018년부터 그리려고(회원님 12/25) — 원문 목록만 적어 두고 읽기·대조는 세션에서 한다
 
 
+OLD_ALL = {"2780", "3030", "3032", "3066", "3160", "3175", "3193", "3195", "3221", "3391", "3547", "3612", "6036", "6045", "6073",
+           "9942", "9974", "8279", "9948", "7630", "9887", "8276", "8278", "8218", "9831"}   # 화면 값이 2023년 뒤에야 시작 — 겹쳐 보려면 요즘 공시도 있어야 한다
+
+
 def old_list(st, want, until):
     """옛 월차 공시의 목록(발표일·제목·파일)을 회사마다 한 번 `old` 에 적는다. 끝난 회사는 다시 묻지 않는다."""
     old = st.setdefault("old", {})
-    for code in sorted(c for c in want if c not in old):
+    for code in sorted(c for c in want if c not in old or (c in OLD_ALL and not old[c].get("all"))):
         if time.time() > until:
             break
         raw = M.get(f"https://webapi.yanoshin.jp/webapi/tdnet/list/{code}.json?limit=1000", timeout=40)
@@ -61,7 +65,9 @@ def old_list(st, want, until):
             continue
         rows = [((it.get("pubdate") or "")[:10], it.get("title") or "", (it.get("document_url") or "").rsplit("/", 1)[-1]) for it in its]
         old[code] = {"n": len(its), "from": min((r[0] for r in rows if r[0]), default=""),
-                     "d": [list(r) for r in sorted(rows) if OLD[0] <= r[0] < OLD[1] and r[2].lower().endswith(".pdf") and T.is_monthly(r[1])]}
+                     "d": [list(r) for r in sorted(rows) if OLD[0] <= r[0] < ("9" if code in OLD_ALL else OLD[1]) and r[2].lower().endswith(".pdf") and T.is_monthly(r[1])]}
+        if code in OLD_ALL:
+            old[code]["all"] = 1
     print(f"  2018년부터의 월차 목록: {len(old)}/{len(want)}곳 · 공시 {sum(len(v['d']) for v in old.values())}건")
 
 
