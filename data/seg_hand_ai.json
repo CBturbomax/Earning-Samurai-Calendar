@@ -2124,14 +2124,14 @@
    "at": "2026-12-25",
    "ok": false,
    "why": "전년 같은 기간 손값 없음 (2024-12-31)",
-   "n": 1
+   "n": 2
   },
   "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082804144.pdf": {
    "key": "hk:01858",
    "at": "2026-12-25",
    "ok": false,
-   "why": "공고에 그 기간 없음: The provided text contains no revenue breakdown by product a",
-   "n": 1
+   "why": "공고에 그 기간 없음: The provided text contains no revenue breakdown: Note 11 sta",
+   "n": 2
   },
   "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0828/2025082801516.pdf": {
    "key": "hk:01911",
@@ -2159,94 +2159,94 @@
    "at": "2026-12-25",
    "ok": false,
    "why": "전년 같은 기간 손값 없음 (2024-06-30)",
-   "n": 1
+   "n": 2
   },
   "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0325/2026032500813.pdf": {
    "key": "hk:02628",
    "at": "2026-12-25",
    "ok": false,
    "why": "전년 같은 기간 손값 없음 (2024-12-31)",
-   "n": 1
+   "n": 2
   },
   "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0827/2026082700466.pdf": {
    "key": "hk:02628",
    "at": "2026-12-25",
    "ok": false,
    "why": "전년 같은 기간 손값 없음 (2025-06-30)",
-   "n": 1
+   "n": 2
   },
   "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1125/2025112501513.pdf": {
    "key": "hk:03816",
    "at": "2026-12-25",
    "ok": false,
    "why": "전년 같은 기간 손값 없음 (2024-09-30)",
-   "n": 1
+   "n": 2
   },
   "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0626/2026062601555.pdf": {
    "key": "hk:03816",
    "at": "2026-12-25",
    "ok": false,
    "why": "전년 같은 기간 손값 없음 (2025-03-31)",
-   "n": 1
+   "n": 2
   },
   "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1124/2026112401147.pdf": {
    "key": "hk:03816",
    "at": "2026-12-25",
    "ok": false,
    "why": "전년 같은 기간 손값 없음 (2025-09-30)",
-   "n": 1
+   "n": 2
   },
   "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0224/2026022400628.pdf": {
    "key": "hk:03839",
    "at": "2026-12-25",
    "ok": false,
    "why": "전년 같은 기간 손값 없음 (2024-12-31)",
-   "n": 1
+   "n": 2
   },
   "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0811/2026081101058.pdf": {
    "key": "hk:03839",
    "at": "2026-12-25",
    "ok": false,
    "why": "전년 합 안 맞음 (우리 323.3 · AI 0.0)",
-   "n": 1
+   "n": 2
   },
   "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0824/2026082402109.pdf": {
    "key": "hk:06166",
    "at": "2026-12-25",
    "ok": false,
-   "why": "공고에 그 기간 없음: The provided text contains no operating-segment or revenue-b",
-   "n": 1
+   "why": "공고에 그 기간 없음: The supplied text contains no operating-segment or revenue-b",
+   "n": 2
   },
   "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0829/2025082901625.pdf": {
    "key": "hk:06696",
    "at": "2026-12-25",
    "ok": false,
    "why": "전년 같은 기간 손값 없음 (2024-06-30)",
-   "n": 1
+   "n": 2
   },
   "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0829/2025082902198.pdf": {
    "key": "hk:09857",
    "at": "2026-12-25",
    "ok": false,
    "why": "전년 같은 기간 손값 없음 (2024-06-30)",
-   "n": 1
+   "n": 2
   },
   "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0325/2026032501184.pdf": {
    "key": "hk:09857",
    "at": "2026-12-25",
    "ok": false,
    "why": "전년 같은 기간 손값 없음 (2024-12-31)",
-   "n": 1
+   "n": 2
   },
   "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801733.pdf": {
    "key": "hk:09857",
    "at": "2026-12-25",
    "ok": false,
    "why": "전년 같은 기간 손값 없음 (2025-06-30)",
-   "n": 1
+   "n": 2
   }
  },
- "ts": "2026-12-25T07:47",
+ "ts": "2026-12-25T16:40",
  "back": {
   "hk:02359": {
    "names": [
