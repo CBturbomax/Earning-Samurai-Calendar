@@ -1,6 +1,7 @@
 # 손값(data/seg_hand — 사업부·지역·수주)의 새 기간을 새 공시에서 저절로 잇는다(12/24, AI 없음 — hand_next.py · handread.py).
 # 홍콩 공고 PDF · 미국 8-K 보도자료/10-Q XBRL · 일본 결산단신/설명자료에서 '작년 숫자'를 열쇠로 올해 칸을 읽는다.
-# **이 워크플로가 data/hand_next.json 의 주인이다.** 안 맞으면 싣지 않고 까닭을 asked 에 적는다.
+# 일본·홍콩의 연간 지역 매출(본결산에만 적는 회사 — scrape_geo_asia.py)도 여기서 받는다.
+# **이 워크플로가 data/hand_next.json · data/geo_year_asia.json 의 주인이다.** 안 맞으면 싣지 않고 까닭을 asked 에 적는다.
 name: 손값 새 기간 잇기
 
 on:
@@ -28,7 +29,7 @@ jobs:
   next:
     runs-on: ubuntu-latest
     if: github.ref_name == 'main'
-    timeout-minutes: 45          # 아래 단계 제한의 합(5+28+8)보다 크게
+    timeout-minutes: 60          # 아래 단계 제한의 합(5+28+14+8)보다 크게
     steps:
       - uses: actions/checkout@v4
       - name: 최신 main 으로 맞춘다
@@ -48,16 +49,28 @@ jobs:
           HANDNEXT_SECS: '1440'
           ONLY: ${{ github.event.inputs.only }}
           REPLAY: ${{ github.event.inputs.replay }}
+        if: github.event.inputs.replay != 'geo'
         run: |
           set -o pipefail
           LOG="$RUNNER_TEMP/hand_next.log"
           if [ -n "$REPLAY" ]; then python hand_next.py --replay $REPLAY 2>&1 | tee "$LOG"
           else python hand_next.py $ONLY 2>&1 | tee "$LOG"; fi
           { echo '### 손값 새 기간 잇기'; echo '```'; tail -60 "$LOG"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: 연간 지역 매출 (일본·홍콩)
+        if: always() && github.event.inputs.only == '' && (github.event.inputs.replay == '' || github.event.inputs.replay == 'geo')
+        continue-on-error: true
+        timeout-minutes: 14
+        env:
+          GEOASIA_SECS: '660'
+          EDINETDB_KEY: ${{ secrets.EDINETDB_KEY }}
+        run: |
+          set -o pipefail
+          ARG=""; [ "${{ github.event.inputs.replay }}" = "geo" ] && ARG="--probe"      # 되짚기 칸에 geo — 서류 번호를 주는 주소만 찍어 본다
+          python scrape_geo_asia.py $ARG 2>&1 | tail -40 | tee -a "$GITHUB_STEP_SUMMARY"
       - name: 저장소에 반영
         if: always() && github.event.inputs.replay == ''
         timeout-minutes: 8
         run: |
           set -u
           [ -f data/hand_next.json ] || exit 0
-          bash .github/scripts/save_owned.sh "손값 새 기간 $(date -u +%F' '%H:%M) [skip ci]" data/hand_next.json
+          bash .github/scripts/save_owned.sh "손값 새 기간 $(date -u +%F' '%H:%M) [skip ci]" data/hand_next.json data/geo_year_asia.json

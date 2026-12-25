@@ -28,7 +28,7 @@
 | `geo_jp.yml` | 30분 + 이어달리기 | `data/geo_jp.json` (일본 지역별 매출·수주 — 최근 TDnet + 옛 JPX 보관소 거슬러 받기 + 수주·지역 둘째 규칙 다시 읽기, 세 갈래 · poppler 를 깐다. 12/24 의 `data/ord_txt_jp.json`·`ord_jp_hist.json`·`ord_mcp_jp.json` 은 읽기만 한다 — 어느 워크플로도 안 쓴다) |
 | `ai_seg.yml` | 30분 | `data/segments_aipr.json` (AI 사업부 판독 — 최근 분기 보도자료) |
 | `seg_hand_ai.yml` | 하루 세 번(10:17·18:17·22:17 KST) | `data/seg_hand_ai.json` (손값 홍콩 사업부의 새 반기 — `ai_seg_hand.py` 가 공고 PDF 를 AI 로 읽어 우리 이름으로. 12/17) |
-| `hand_next.yml` | 두 시간마다(19분) | `data/hand_next.json` (손값 `data/seg_hand` 뒤의 새 기간 — 사업부·지역·수주·사업부별 이익을 새 공시에서 저절로 잇는다. AI 없음, `hand_next.py`·`handread.py`. 12/24) |
+| `hand_next.yml` | 두 시간마다(19분) | `data/geo_year_asia.json`(일본·홍콩 연간 지역, `scrape_geo_asia.py`) · `data/hand_next.json` (손값 `data/seg_hand` 뒤의 새 기간 — 사업부·지역·수주·사업부별 이익을 새 공시에서 저절로 잇는다. AI 없음, `hand_next.py`·`handread.py`. 12/24) |
 | `qa_jp.yml` | 하루 두 번(10:23·18:23 KST) + 이어달리기 · 12조각 동시 → `save` 가 합쳐 한 번 푸시 | `data/qa_jp.json` · `data/qa_ai_jp.json` · `data/qa/jp_*.json` (일본 결산설명회 질의응답 — 상세창 컨콜 탭) |
 | `qa_us.yml` | 하루 두 번(09:41·21:41 KST) + 이어달리기 | `data/qa_us.json` · `data/qa_us_ir.json`(회사 IR 대본) · `data/qa_ai_us.json` · `data/qa/us_*.json` (미국 컨콜 — 모틀리풀 원문, GPT 정리) |
 | `codex_refresh.yml` | 하루 한 번(06:17 KST) | Actions 캐시 `codex-auth-*` (코덱스 로그인 — 잠가 둔 auth.json, 공개 저장소라 커밋하지 않는다. 매일 일부러 갱신해 새 토큰 저장, 다른 코덱스 워크플로는 `.github/scripts/codex_auth.sh` 로 읽기만) |
@@ -40,7 +40,7 @@
 
 **주인이 없는 자료 파일(12/24)** — 옛 기간만 담아 더 자라지 않는다. 어느 워크플로도 안 쓰고 build.py 가 읽기만 한다: `data/seg_hand/*.json`(공시를 읽은 손값) · `fix_cells.json`(틀린 칸 고침) ·
 `financials_jp_nc.json`(일본 옛 결산단신) · `financials_intl_old.json`(소스에서 밀려난 분기) · `op_old_us.json`(미국 옛 영업이익) · `ord_txt_jp.json`·`ord_jp_hist.json`·`ord_mcp_jp.json`(일본 수주) ·
-`segop_us.json`·`segop_jp.json`(사업부별 이익의 바탕 — 새 분기는 `segments.yml`(→ `segments_edgar.json`)과 `fresh.yml`(→ `segments_jp.json`)이 제 파일의 `op` 칸에 쌓고 `segop_*.py` 가 잇는다) · `rev_tag.json` · `jp_fin_fix.json` · `gp_cells.json`.
+`segop_us.json`·`segop_jp.json`(사업부별 이익의 바탕 — 새 분기는 `segments.yml`(→ `segments_edgar.json`)과 `fresh.yml`(→ `segments_jp.json`)이 제 파일의 `op` 칸에 쌓고 `segop_*.py` 가 잇는다) · `segop_cn.json` 은 `numbers.yml` 이 쓴다 · `rev_tag.json` · `jp_fin_fix.json` · `gp_cells.json`.
 
 **작업 제한은 단계 제한의 합보다 커야 한다**(11/02). `numbers.yml` 은 단계 합이 35분인데 작업 제한이 29분이라 마지막 「저장소에
 반영」 이 늘 잘렸다 — 11/01 16:39 부터 여덟 시간 넘게 실적 수치(미국 SEC·일본·홍콩)가 한 번도 저장되지 않았고 홍콩 3Q26 이 통째로

@@ -6,6 +6,7 @@
 칸을 읽는다** — 이름은 전혀 안 본다(읽는 법과 검산은 handread.py, 세 시장이 한 벌).
 **사업부별 이익(sop)은 작년 이익과 작년 매출이 같은 표의 같은 칸에서 함께 맞을 때만** 읽는다(handsop.py). 이익은 합이 총매출과
 맞는지로 걸러지지 않고 부호가 갈려 우연히 맞기 쉬워서다.
+손값에 줄 이름표("rows")를 적어 둔 홍콩 회사는 그게 안 될 때 제품별 매출총이익 표를 이름으로 읽는다(handgp.py — 작년 칸이 맞아야 싣는다).
 
   홍콩  data/earnings_hk.json 의 공고 PDF
   미국  8-K(2.02) 첨부 보도자료 · 6-K(이익 축은 본문까지) · 10-Q·10-K·20-F 의 XBRL(기간이 꼬리표에 적혀 있어 가장 단단하다)
@@ -35,6 +36,7 @@ import zlib
 from datetime import date, timedelta
 from pathlib import Path
 
+import handgp
 import handread as hr
 import handsop as hs
 from scrape_fin_intl import stocks_of
@@ -346,6 +348,22 @@ def read_sop(a, doc, end, rev, seg=None):
             {"k": k, "shape": s["shape"], "ev": sorted(s["ev"]), "sc": s["sc"], "line": s["where"], "chk": "매출" in s["ev"]}
     whys.sort(key=lambda x: bool(re.search("글에 없음|XBRL 에 없음|한 표에|둘 미만|비어", x)))
     return None, whys[0] if whys else "앞 기간이 모자라 누계를 못 뺌"
+
+
+def read_gp(a, text, end):
+    """줄 이름표("rows")를 적어 둔 홍콩 회사 — 제품별 매출총이익 표를 이름으로 읽는다(handgp.py). 매출은 안 읽는다(build 가 매출 그림에서)."""
+    pend, whys = shift(end, -12), []
+    for k in (1, 2) if a.cad == 6 else ():
+        es = [near(a.per, shift(pend, -6 * i)) for i in range(k)]
+        if None in es:
+            break
+        prev = {n: sum(a.per[e].get(n, 0) for e in es) for e0 in es for n in a.per[e0]}
+        h1 = near(a.per, shift(end, -6))
+        v, why = handgp.read(text, a.g["rows"], end, prev, k, a.per.get(h1) if h1 else None)
+        if v:
+            return {"v": v, "r": {}}, {"k": k, "shape": "제품별 매출총이익 표", "chk": True}
+        whys.append(why)
+    return None, max(whys, key=lambda w: "글에 없음" not in w and "기간이 다름" not in w) if whys else "작년 같은 기간 값이 없음"
 
 
 def read_ord(a, src, end, prev=()):
@@ -747,7 +765,7 @@ class Job:
             a = (OpAxis if ax == "sop" else Axis)(rec, ax, (stored.get(ax) or {}).get("periods") or [])
             if not a.last or a.cad not in (3, 6):
                 continue
-            if ax == "sop" and sum(bool(x and a.rr.get(a.last, {}).get(n)) for n, x in a.per[a.last].items()) < 2:
+            if ax == "sop" and not rec[ax].get("rows") and sum(bool(x and a.rr.get(a.last, {}).get(n)) for n, x in a.per[a.last].items()) < 2:
                 continue                                   # 이익과 매출을 함께 아는 사업부가 둘은 있어야 열쇠가 된다
             if ax == "ord" and all("RPO" in n for n in rec[ax]["names"]):
                 continue
@@ -906,6 +924,9 @@ def read_doc(job, src, d, ends, rev, prev=()):
             if b:
                 v2 = read_sop(a, hr.Doc(b, True), e, rev, _seg_now(job, out, e))
                 v = v2 if v2[0] or not v[1] or re.search("글에 없음", v[1]) else v
+            if v[0] is None and a.g.get("rows") and text:
+                v2 = read_gp(a, text, e)
+                v = v2 if v2[0] else (None, f"{v[1]} / 줄 이름으로: {v2[1]}")
             if v[0] or v[1]:
                 out[ax] = v
         elif not doc:

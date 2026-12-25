@@ -45,7 +45,8 @@ MONEY, FEE = re.compile(r"(매출|수익|보험료|수수료|수입)$"), re.comp
 AREA = re.compile(r"북미|남미|미주|미국|캐나다|멕시코|브라질|유럽|영국|독일|프랑스|아시아|일본|중국|중화권|홍콩|대만|한국|인도|동남아|오세아니아|호주|중동|아프리카|태평양|아메리카|국내|해외|국제|글로벌|지역|[동서남북중]부|중앙|해안|EMEA|APAC", re.I)
 NCOL = 10                       # 화면 SEG_COLORS 의 색 수
 # 서버가 옮긴 이름이 틀린 것. 빌드마다 seg_ko_extra.json 을 서버 것으로 덮어써서 그 파일에서는 못 고친다(EQT 가스 수송관 '변속기' · 아반토 '아메아')
-RENAME = {"Transmission": "송전·수송", "Amea": "아시아·중동·아프리카"}
+RENAME = {"電力ソリューション": "전력 솔루션", "金属資源": "금속자원", "マテリアルソリューション": "소재 솔루션", "Smart Life Creation": "스마트 라이프 크리에이션", "エネルギー＆パワーソリューション": "에너지 & 전력 솔루션", "地球環境エネルギー": "지구환경 에너지", "海外子会社・関連会社": "해외 보험 자회사", "リテール部門": "리테일", "ホールセール部門": "도매", "アセット・マネジメント部門": "자산운용", "ウェルスマネジメント部門": "자산관리", "GMIB部門": "글로벌 마켓·투자은행", "Ｔ＆Ｄユナイテッドキャピタル（連結）": "T&D 유나이티드 캐피털 연결", "不動産投資事業": "부동산 투자", "PE投資事業": "PE 투자", "投資事業": "투자사업", "調整力事業(AS)": "조정력(AS)", "調整力事業(AM)": "조정력(AM)", "電力PF事業": "전력 플랫폼", "再エネPF事業": "재생에너지 플랫폼", "再生可能エネルギー関連投資": "재생에너지 투자", 
+          "Transmission": "송전·수송", "Amea": "아시아·중동·아프리카"}
 # 매출 그림이 딴 이름을 달아 놓은 줄 — 재료의 이름이 맞다(12/24 재료와 매출 그림의 값을 나란히 놓고 봤다). 매출 그림을 고치면 지워도 된다
 KEEP = {"jp:6501": ("モビリティ",), "jp:5444": ("鉄鋼事業（韓国）",), "jp:1847": ("建設事業",), "us:MTH": ("Homebuilding",), "us:MGRC": ("Adler Tanks",), "us:MOH": ("Health Plans",),
         "jp:5541": ("発電事業",), "jp:7841": ("ゴルフ事業",), "jp:9698": ("ココト事業",), "jp:2317": ("海外事業",), "jp:8061": ("電力事業",)}
@@ -59,12 +60,31 @@ TWINS = {"jp:7203": "us:TM", "jp:6758": "us:SONY", "jp:7267": "us:HMC", "jp:4502
 
 
 # ── 재료 ────────────────────────────────────────────────────────────
+def _sales(r):
+    """줄 이름표("rows")로 이은 기간에는 매출이 없다(handgp.py) — 같은 기간의 매출 손값에서 이익률 분모를 채운다.
+    이익 줄 하나가 매출 줄 여럿이면 "of" 대로 더한다. 이익이 매출보다 큰 줄이 하나라도 있으면 두 표의 갈래가 다른 것이라 그 기간은 비운다."""
+    g, sg = r["sop"], {(p.get("end"), p.get("months")): p.get("v") or {} for p in (r.get("seg") or {}).get("periods") or []}
+    for p in g.get("periods") or []:
+        s = sg.get((p.get("end"), p.get("months")))
+        if p.get("r") or not s:
+            continue
+        got = {}
+        for n in p.get("v") or {}:
+            q = [s.get(x) for x in (g.get("of") or {}).get(n, [n])]
+            if any(x is not None for x in q):
+                got[n] = sum(x for x in q if x is not None)
+        if len(got) >= 2 and all(abs(p["v"][n] or 0) <= abs(x) for n, x in got.items()):
+            p["r"] = got
+
+
 def hand(files):
     """손값 파일들({종목: 기록}, build.seg_hand_raw) 의 sop 축 -> RAW. 값은 백만 단위라 1e6 을 곱한다."""
     out = {}
     mul = lambda x: None if x is None else x * 1e6                                       # noqa: E731
     for k, r in files.items():
         g = r.get("sop") or {}
+        if g.get("rows"):
+            _sales(r)
         names = list(g.get("names") or [])
         pts = [[p["end"], p["months"], [mul((p.get("r") or {}).get(n)) for n in names], [mul((p.get("v") or {}).get(n)) for n in names],
                 p.get("label")] for p in g.get("periods") or [] if p.get("end") and p.get("months") in (3, 6)]
@@ -1278,5 +1298,5 @@ def build(raws, fin_pk, seg, labels, ko, on_screen, pairs=(), same=None, drop=No
     if skip:
         c = Counter(re.sub(r" [^ ]*[぀-ヿ㐀-鿿].*| \w{3}≠\w{3}", "", v) for v in skip.values())
         say(f"    안 실은 곳 {len(skip):,}: " + " · ".join(f"{a} {n:,}" for a, n in c.most_common()) + " — "
-            + " · ".join(f"{k} {v}" for k, v in list(skip.items())[:12]))
+            + " · ".join(f"{k} {v}" for k, v in sorted(skip.items(), key=lambda x: (x[0][:2] == "us", x[0]))[:90]))
     return out
