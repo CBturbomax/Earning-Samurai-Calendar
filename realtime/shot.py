@@ -92,6 +92,18 @@ window.tgBuild = function (ev, gh) {
   const f = D.fin[key], sg = D.seg[key];
   const title = '<span style="color:#9cc6ee">[' + code + ']</span> ' + (ev.name || code);
   const out = [];
+  // 상세창을 한 번 만들어 본다 — 그림들이 같이 쓰는 분기 칸(SEG_AXIS)과 GPM 선(GPM_AT)을 finBlock 이 정한다.
+  // 이걸 안 거치던 때는 사이트에 있는 GPM 선이 텔레그램 그림에만 없었다(회원님 12/25 "바뀐 디자인을 반영 못 하는 것 같다").
+  try { finBlock(m, code); GPM_AT = finGpm(key, f); } catch (e) { console.error('tgBuild finBlock', e); }
+  const cur0 = (f && f.cur) || ({ jp: 'JPY', hk: 'HKD' })[m] || 'USD';
+  const named = h => h.replace(/(<div class="finhead[^"]*">)/, '$1' + title + ' ');
+  // 사업부별 이익 · 이익률 — 사이트 sopChart 그대로(회원님 12/25 "사업부별 마진도 쏴주는 걸로")
+  const sopPart = () => typeof sopChart === 'function' ? sopChart(key, cur0, f && f.freq) : '';
+  // 이번 분기 칸이 아직 없으면 앨범에는 안 싣는다 — 생기면 서버(late_check)가 답장으로 보낸다. 이익을 반기에만 내는 곳은 2Q = 1H, 4Q = 2H.
+  const sopNow = () => {
+    const l = ev.point && ev.point[0], q = /^([24])Q(\d\d)$/.exec(l || ''), h = q && q[1] / 2 + 'H' + q[2];
+    return !l || (((D.sop || {})[key] || {}).pts || []).some(p => (p[0] === l || p[0] === h) && p.slice(1).some(v => v != null));
+  };
   let t = '';
   try { t = fcstTable(m, code); } catch (e) {}
   if (t) out.push('<div class="finhead">' + title + ' 연간 실적 · 컨센서스</div>' + t);
@@ -113,6 +125,7 @@ window.tgBuild = function (ev, gh) {
     const s = segChart(sg, (f && f.cur) || MC[m] || 'USD');
     if (s) out.push(s.replace(/(<div class="finhead[^"]*">)/, '$1' + title + ' '));
   }
+  if (!ev.onlySeg && sopNow()) { const s = sopPart(); if (s) out.push(named(s)); }
   // 월차를 내는 일본 회사 — 사이트 월매출 그림(mnChart) 그대로. 방금 읽은 달(ev.mon.rows)을 얹는다.
   const monPart = () => {
     if (m !== 'jp' || typeof mnChart !== 'function') return '';
@@ -137,6 +150,9 @@ window.tgBuild = function (ev, gh) {
       const s2 = segChart(D.seg[key], (f && f.cur) || ({ jp: 'JPY', hk: 'HKD' })[m] || 'USD');
       if (s2) out.push(s2.replace(/(<div class="finhead[^"]*">)/, '$1' + title + ' '));
     }
+  } else if (ev.onlySeg === 'sopchart') {                  // 뒤늦게 확인된 사업부별 이익 — 그 장표만
+    out.length = 0;
+    const s2 = sopPart(); if (s2) out.push(named(s2));
   } else if (ev.onlySeg === 'geochart' || ev.onlySeg === 'ordchart') {   // 뒤늦게 확인된 지역별·수주 — 그 장표만 보강으로
     out.length = 0;
     const src = ev.onlySeg === 'geochart' ? D.geo : D.ord;
@@ -173,7 +189,7 @@ window.tgBuild = function (ev, gh) {
   if (!host) {
     host = document.createElement('div');
     host.id = 'tgshot';
-    host.style.cssText = 'position:absolute;left:0;top:0;width:960px;z-index:99999;background:#0f1419;';
+    host.style.cssText = 'position:absolute;left:0;top:0;width:986px;z-index:99999;background:#0f1419;';
     document.body.appendChild(host);
   }
   host.innerHTML = out.map((h, i) => '<div class="tgpart" style="padding:22px 26px 14px;background:#0f1419' +
@@ -226,7 +242,7 @@ def _shoot(pw, get_src, ev, gh):
     exe = os.environ.get("CHROMIUM_PATH") or None
     br = pw.chromium.launch(args=["--no-sandbox"], executable_path=exe)
     try:
-        page = br.new_page(viewport={"width": 960, "height": 1200}, device_scale_factor=2)
+        page = br.new_page(viewport={"width": 986, "height": 1200}, device_scale_factor=2)
         page.route("**/*railway.app/**", lambda r: r.abort())             # 사이트가 열리며 실시간 서버에 다시 붙지 않게
         page.set_content(page_html(parts, D, f"{ev.get('mkt')}:{ev.get('code')}"), wait_until="domcontentloaded", timeout=60000)
         page.add_script_tag(content=GUIDE_JS)

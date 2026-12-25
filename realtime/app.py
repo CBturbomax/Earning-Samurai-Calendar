@@ -4565,11 +4565,14 @@ try:
     LATE = json.loads(LATE_PATH.read_text())
 except (OSError, ValueError):
     LATE = {}
-LATE_KINDS = (("seg", "segchart", "사업부별 매출"), ("geo", "geochart", "지역별 매출"), ("ord", "ordchart", "수주·수주잔고"))
+LATE_KINDS = (("seg", "segchart", "사업부별 매출"), ("sop", "sopchart", "사업부별 이익·이익률"), ("geo", "geochart", "지역별 매출"), ("ord", "ordchart", "수주·수주잔고"))
 
 
-def _has_label(rec, lab):
-    return bool(rec) and any(r and r[0] == lab and any(v is not None for v in r[1:]) for r in rec.get("pts") or [])
+def _has_label(rec, lab, half=False):
+    """half: 반기 칸도 그 분기로 친다(사업부 이익을 반기에만 내는 회사 — 2Q26 = 1H26, 4Q26 = 2H26). shot.py 의 sopNow 와 같은 셈."""
+    m = re.match(r"([24])Q(\d\d)$", lab or "") if half else None
+    labs = {lab, f"{int(m.group(1)) // 2}H{m.group(2)}"} if m else {lab}
+    return bool(rec) and any(r and r[0] in labs and any(v is not None for v in r[1:]) for r in rec.get("pts") or [])
 
 
 def late_note(ev, ids):
@@ -4578,7 +4581,7 @@ def late_note(ev, ids):
         return
     key = ev["key"]
     # 그 분기 칸이 사이트에 없는 그림만 — 기록 자체가 없던 회사도 넣는다(생기면 보낸다, 안 생기면 열흘 뒤 조용히 지운다)
-    miss = [k for k, _o, _n in LATE_KINDS if not _has_label((H.D.get(k) or {}).get(key), lab)]
+    miss = [k for k, _o, _n in LATE_KINDS if not _has_label((H.D.get(k) or {}).get(key), lab, k == "sop")]
     if "seg" in miss and ev.get("segPoint"):
         miss.remove("seg")                                       # 속보 때 이미 보도자료 사업부를 얹어 보냈다
     if not miss:
@@ -4602,7 +4605,7 @@ def late_check():
             changed = True
             continue
         for kind, only, ko in LATE_KINDS:
-            if kind not in rec["miss"] or not _has_label((H.D.get(kind) or {}).get(key), rec["lab"]):
+            if kind not in rec["miss"] or not _has_label((H.D.get(kind) or {}).get(key), rec["lab"], kind == "sop"):
                 continue
             try:
                 png = (shot.render(dict(rec["ev"], onlySeg=only)) or [None])[0]
