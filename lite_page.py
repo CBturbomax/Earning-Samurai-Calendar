@@ -19,7 +19,7 @@ N = 256
 # 화면이 **그 회사 하나**를 볼 때만 쓰는 것. 여기 없는 큰 묶음은 페이지에 그대로 실린다(여러 회사를 한꺼번에 훑는 것은 넣지 말 것 —
 # gpKr 은 실적 비교가 통째로 쓰고, board 는 현황판이다).
 PER_CO = ("fin", "seg", "sop", "geo", "ann", "sur", "holders", "desc", "descKo", "ord", "briefs", "fcst",
-          "qa", "acq", "segNone", "geo2", "kpi")
+          "qa", "acq", "segNone", "geo2", "geoy", "kpi")
 DROP = ("px",)                                   # 화면도 서버도 안 쓴다(스크리너가 있을 때 쓰던 것)
 TAIL = ("board", "gpKr", "monthlyNum")           # 첫 화면(캘린더)보다 나중에 와도 되는 것
 CO_COLS = (9, 1, 2, 5, 6, 7, 8)                  # 캘린더 줄에서 회사마다 되풀이되는 칸(시장·코드·이름·업종·거래소·원문·변환등급)

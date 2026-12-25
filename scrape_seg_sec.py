@@ -94,7 +94,7 @@ TICKERS = "https://www.sec.gov/files/company_tickers.json"
 # 3: 한 축짜리 행이 몇 줄 섞여 있어도 두 축 행을 버리지 않는다(엑슨)
 # 4: 더 잘게 쪼갠 쪽을 쓴다 · '부문 합계' 줄을 뺀다(셰브런)
 # 5: 지주회사로 갈아탄 티커를 옛 CIK 에 이어 붙인다(엑슨)
-SEG_SEC_VER = 10     # 10: 아래 축의 같은 칸을 두 번 더하지 않는다(엠코) · 9: ReportableSubsegments 표시도 부문 값(CAT) · 8: 결산 분기를 태그를 넘어 메움(에스티로더·메리어트)
+SEG_SEC_VER = 11     # 11: 누계는 같은 기준끼리 뺀다 · 외부 매출과 부문 합계를 회사 매출과 견줘 고른다 · 10: 아래 축의 같은 칸을 두 번 더하지 않는다(엠코) · 9: ReportableSubsegments 표시도 부문 값(CAT) · 8: 결산 분기를 태그를 넘어 메움(에스티로더·메리어트)
 # 열두 분기(3년)면 화면에 그리는 스물두 칸의 절반을 넘고, 큰 종목은
 # stockanalysis 가 스무 분기를 채워 준다. 한 분기 zip 이 85MB 라 열여섯으로
 # 늘리면 한 번에 1.4GB 다 — 남의 서버에서 그만큼 받을 이유가 없다.
@@ -317,7 +317,7 @@ def iso(ds):
 RPO_TAGS = {"RevenueRemainingPerformanceObligation"}
 
 
-def scan(blob, want_cik, facts, pairs, rpo=None):
+def scan(blob, want_cik, facts, pairs, rpo=None, total=None):
     """zip 한 덩이에서 부문별 매출 행을 뽑아 쌓는다.
 
     facts[cik][axis][member][tag][(ddate, qtrs)] = (value, filed)
@@ -378,7 +378,7 @@ def scan(blob, want_cik, facts, pairs, rpo=None):
                     if old is None or sub[1] > old[1]:
                         slot[p[idd]] = (val, sub[1])
                 continue
-            if not seg or p[icg] or p[iu] != "USD":
+            if p[icg] or p[iu] != "USD" or not seg and total is None:
                 continue
             rank = REV_RANK.get(p[it])
             if rank is None:
@@ -393,6 +393,10 @@ def scan(blob, want_cik, facts, pairs, rpo=None):
                 continue
             if qtrs < 1 or qtrs > 4 or val <= 0:
                 continue
+            if not seg:                              # 회사 매출 — 부문 합과 견주는 잣대(best)
+                slot = total.setdefault(sub[0], {}).setdefault(p[it], {})
+                slot[(p[idd], qtrs)] = keep_ver(slot.get((p[idd], qtrs)), val, sub[1])
+                continue
             got = parse_seg(seg)
             if not got:
                 continue
@@ -404,9 +408,8 @@ def scan(blob, want_cik, facts, pairs, rpo=None):
                         .setdefault(member, {}).setdefault(tag, {}))
                 key = (p[idd], qtrs)
                 old = slot.get(key)
-                if old is None or filed > old[1]:   # 나중에 낸 서류가 이긴다
-                    slot[key] = (val, filed)
-                    kept += 1
+                slot[key] = keep_ver(old, val, filed, "ConsolidationItems=" in seg)   # 나중에 낸 서류가 이긴다 — 앞 판도 남긴다(누계를 뺄 때 같은 기준끼리)
+                kept += old is None or filed > old[1]
             else:
                 # 아래 축(제품·지역)으로 갈린 값들. **서류 한 장 안에서** 더해야
                 # 부문 합계가 된다 — 서류가 다르면 같은 분기를 두 번 더한다.
@@ -439,36 +442,95 @@ def scan(blob, want_cik, facts, pairs, rpo=None):
                 gross = "ConsolidationItems=" in seg
                 had = seen.get(cell)
                 if cur is None or filed > cur[1]:
-                    slot[key] = (val, filed, p[ia])
+                    slot[key] = (val, filed, p[ia], hist(cur))
                 elif cur[2] != p[ia] or (had and (gross or not had[1])):
                     continue
                 else:
-                    slot[key] = (cur[0] + val - (had[0] if had else 0), cur[1], cur[2])
+                    slot[key] = (cur[0] + val - (had[0] if had else 0), *cur[1:])
                 seen[cell] = (val, gross)
     return kept
 
 
 # ── 쌓은 것을 분기 값으로 ────────────────────────────────────────────────
 
-def quarterly(raw):
-    """{(ddate, qtrs): (값, 접수일)} -> {ddate: 값}. 누계는 빼서 되돌린다."""
-    plain = {k[0]: v[0] for k, v in raw.items() if k[1] == 1}
+def hist(v):
+    """칸 하나의 판들 — ((접수일, 외부 매출, 부문 합계), …) 접수일 순. 한 축 칸은 (값, 접수일, 판들), 두 축 칸은 (값, 접수일, 접수번호, 앞 판들)."""
+    if v is None:
+        return ()
+    if len(v) == 3 and isinstance(v[2], tuple):
+        return v[2]
+    return (v[3] if len(v) > 3 else ()) + ((v[1], v[0], None),)
+
+
+def vers(v, gross=False):
+    """((접수일, 값), …). 한 서류에 외부 매출과 부문 합계(`ConsolidationItems=OperatingSegments`)가 함께 실린 칸은 외부 매출을 쓴다 —
+    gross 면 부문 합계를 쓴다(센틴은 표시가 거꾸로다). 어느 쪽인지는 `best` 가 회사 매출과 견줘 고른다."""
+    return tuple((d, g if a is None or (gross and g is not None) else a) for d, a, g in hist(v))
+
+
+def keep_ver(old, val, filed, gross=False):
+    """한 축 칸에 서류 한 장의 값을 더한다. 맨 앞 둘은 (가장 나중 서류의 값, 그 접수일) — 화면에 쓰는 값은 그대로 '나중 서류'다."""
+    h = {d: (d, a, g) for d, a, g in hist(old)}
+    _d, a, g = h.get(filed) or (filed, None, None)
+    if (g if gross else a) is not None:
+        return old                                # 같은 날 낸 서류의 같은 칸은 먼저 읽은 것
+    h[filed] = (filed, a, val) if gross else (filed, val, g)
+    h = tuple(h[d] for d in sorted(h))
+    return (vers((0, 0, h))[-1][1], h[-1][0], h)
+
+
+def days(a, b):
+    return (date(int(b[:4]), int(b[4:6]), int(b[6:8])) - date(int(a[:4]), int(a[4:6]), int(a[6:8]))).days
+
+
+def less(whole, part, late=300, gross=False):
+    """누계 − 앞 누계를 **같은 기준끼리** 뺀 값(12/24 마이크로소프트 2Q23 — 생산성 431·클라우드 90억 달러, 진짜는 183·240).
+
+    회사가 사업부를 다시 나누면 연간은 두 해 뒤 10-K 까지 고쳐 싣지만 아홉 달은 한 해 뒤 10-Q 에서 끝난다. 칸마다 '가장 나중
+    서류'를 고르면 새 기준 연간에서 옛 기준 아홉 달을 빼게 된다 — 합은 회사 매출과 맞아 합 검산으로는 안 보인다.
+    앞 누계의 판을 나중 것부터 보며 **그 판 다음에 처음 나온 전체 판**(다음 앞 누계 판보다 먼저, 300일 안)과 짝짓는다.
+    짝이 하나도 없으면 전체 판이 한 번도 안 바뀐 때만 뺀다. (값, 앞 누계가 그 뒤 바뀐 폭) — 못 빼면 None."""
+    w, n = vers(whole, gross), vers(part, gross)
+    nxt = "99999999"
+    for d, x in reversed(n):
+        hit = next((v for f, v in w if d <= f < nxt and days(d, f) <= late), None)
+        if hit is not None:
+            return (hit - x, abs(n[-1][1] - x)) if hit > x else None
+        nxt = d
+    if len({round(v / (w[-1][1] or 1), 2) for _f, v in w}) > 1 or w[-1][1] <= n[-1][1]:
+        return None
+    return w[-1][1] - n[-1][1], 0
+
+
+def quarterly(raw, gross=False, last=False):
+    """{(ddate, qtrs): (값, 접수일)} -> {ddate: 값}. 누계는 빼서 되돌린다. last: 기준을 안 보고 칸마다 가장 나중 값끼리 뺀다(12/24 전의 셈)."""
+    now = {k: vers(v, gross)[-1][1] for k, v in raw.items()}
+    plain = {k[0]: v for k, v in now.items() if k[1] == 1}
+
+    def minus(k, back, late):
+        a, b = now[k], now.get(back)
+        if b is None:
+            return None
+        if last:
+            return a - b if a > b else None
+        got = less(raw[k], raw[back], late, gross)
+        return got and got[0]
 
     # 누계 − 같은 날 시작한 한 분기 짧은 누계. 12개월 − 9개월 = 결산 분기.
     for (ds, q), v in raw.items():
         if q < 2 or ds in plain:
             continue
-        prev = raw.get((shift_q(ds, -1), q - 1))
-        if prev and v[0] > prev[0]:
-            plain[ds] = v[0] - prev[0]
+        got = minus((ds, q), (shift_q(ds, -1), q - 1), 300)
+        if got:
+            plain[ds] = got
 
     # 그래도 없으면 연간 − 앞 세 분기. 10-Q 가 3개월치만 싣는 회사용이다.
-    for (ds, q), v in raw.items():
+    for (ds, q), v in now.items():
         if q != 4 or ds in plain:
             continue
         back = [plain.get(shift_q(ds, -k)) for k in (1, 2, 3)]
-        if all(back) and v[0] > sum(back):
-            plain[ds] = v[0] - sum(back)
+        if all(back) and v > sum(back):
+            plain[ds] = v - sum(back)
     if plain:
         return plain
 
@@ -478,17 +540,17 @@ def quarterly(raw):
     # 그 회사에는 상반기를 그대로 한 점으로 쓰고, 연간에서 상반기를 빼 하반기를
     # 만든다. **분기가 하나라도 나온 회사에는 걸지 않는다** — 미국 국내 기업의
     # 6개월 누계를 반기 점으로 잘못 실으면 막대가 두 배가 된다.
-    half = {k[0]: v[0] for k, v in raw.items() if k[1] == 2}
+    half = {k[0]: v for k, v in now.items() if k[1] == 2}
     for (ds, q), v in raw.items():
         if q != 4 or ds in half:
             continue
-        prev = raw.get((shift_q(ds, -2), 2))
-        if prev and v[0] > prev[0]:
-            half[ds] = v[0] - prev[0]
+        got = minus((ds, q), (shift_q(ds, -2), 2), 400)
+        if got:
+            half[ds] = got
     return half
 
 
-def quarterly_merged(by_tag):
+def quarterly_merged(by_tag, gross=False, last=False):
     """태그마다 따로 되돌린 뒤 합친다. 점이 가장 많은 태그가 뼈대다.
 
     태그를 섞어 놓고 누계를 빼면 안 된다 — 3분기는 A 태그로, 연간은 B 태그로
@@ -497,7 +559,7 @@ def quarterly_merged(by_tag):
     """
     got = []
     for tag, raw in by_tag.items():
-        s = quarterly(raw)
+        s = quarterly(raw, gross, last)
         if s:
             got.append((-len(s), REV_RANK.get(tag, 99), s))
     got.sort(key=lambda t: t[:2])
@@ -514,7 +576,7 @@ def quarterly_merged(by_tag):
                 continue
             back = [out.get(shift_q(ds, -k)) for k in (1, 2, 3)]
             if all(back):
-                q4 = v[0] - sum(back)
+                q4 = vers(v, gross)[-1][1] - sum(back)
                 avg = sum(back) / 3
                 if avg > 0 and 0.4 * avg <= q4 <= 2.5 * avg:
                     out[ds] = q4
@@ -558,8 +620,9 @@ def merge_members(members):
                     old = slot.get(k)
                     if old and abs(old[0] - v[0]) > abs(old[0]) * 0.01:
                         continue              # 값이 다르다. 같은 부문이 아니다.
-                    if old is None or v[1] > old[1]:
-                        slot[k] = v
+                    h = {x[0]: x for x in hist(v) + hist(old)}                 # 두 이름에 나뉜 판도 한 줄로 잇는다
+                    h = tuple(h[d] for d in sorted(h))
+                    slot[k] = (vers((0, 0, h))[-1][1], h[-1][0], h)
         out[head[0]] = merged
     return out
 
@@ -602,17 +665,61 @@ MIN_MEMBER_PTS = 3       # 분기가 이보다 적은 부문은 조각이라 싣
 MAX_MEMBERS = 10         # 색이 여덟이고, 열 줄이 넘으면 쌓은 막대를 못 읽는다
 
 
-def series_of(members):
+def series_of(members, gross=False, last=False):
     """부문별 원자료 -> {부문: {종료일: 값}}. 합치고 거르는 일이 다 여기 있다."""
     series = {}
     for m, by_tag in merge_members(members).items():
-        s = quarterly_merged(by_tag)
+        s = quarterly_merged(by_tag, gross, last)
         if len(s) >= MIN_MEMBER_PTS:
             series[m] = s
     if len(series) > MAX_MEMBERS:
         big = sorted(series, key=lambda m: -sum(series[m].values()))[:MAX_MEMBERS]
         series = {m: series[m] for m in big}
     return drop_subtotals(series)
+
+
+def totals(by_tag):
+    """회사 매출(부문 표시가 없는 줄)의 분기 값 — {종료일: {값, …}}. 태그와 판이 달라 값이 여럿일 수 있다."""
+    out = {}
+    for raw in (by_tag or {}).values():
+        for last in (False, True):
+            for ds, v in quarterly(raw, last=last).items():
+                out.setdefault(ds, set()).add(v)
+    return out
+
+
+def best(members, total=None):
+    """부문 묶음 하나의 분기 값. 회사 매출을 알면 그것과 맞는 쪽을 고른다 —
+      · 외부 매출로 세울지 부문 합계로 세울지는 **그림 하나에 한 번** 고른다(합이 회사 매출과 맞는 분기가 많은 쪽, 같으면 외부 매출).
+      · 그래도 안 맞는 분기만, 다른 셈(부문 합계 · 가장 나중 값끼리)이 맞으면(없으면 3%p 넘게 더 가까우면) 그 분기를 통째로 바꾼다."""
+    first = series_of(members)
+    if not total:
+        return first
+
+    def off(s, e):
+        got = sum(m.get(e) or 0 for m in s.values())
+        return min((abs(got / t - 1) for t in total.get(e) or () if t), default=9) if got else 9
+
+    def fit(s, e):
+        return off(s, e) <= 0.02
+    way = [first] + [series_of(members, g, last) for g, last in ((True, False), (False, True), (True, True))]
+    if sum(fit(way[1], e) for e in total) > sum(fit(first, e) for e in total):
+        way[0], way[1] = way[1], way[0]
+    out = way[0]
+    for e in sorted({e for s in way for m in s.values() for e in m}):
+        if fit(out, e):
+            continue
+        other = next((s for s in way[1:] if fit(s, e)), None)
+        if other is None:                            # 딱 맞는 셈이 없으면 회사 매출에 뚜렷이 더 가까운 쪽
+            other = min(way[1:], key=lambda s: off(s, e))
+            if off(other, e) > off(out, e) - 0.03:
+                continue
+        for m in out.values():
+            m.pop(e, None)
+        for m, s in other.items():
+            if e in s:
+                out.setdefault(m, {})[e] = s[e]
+    return {m: s for m, s in out.items() if s}
 
 
 def usable(series):
@@ -627,7 +734,7 @@ def usable(series):
     return len(ends), len(series), sorted(ends)
 
 
-def candidates(by_axis, by_pair):
+def candidates(by_axis, by_pair, total=None):
     """축마다 쓸 만한 부문 묶음 하나씩. {축: (series, 종료일들)}
 
     한 축짜리 행이 있으면 그쪽이 맞다. 없거나 **부문이 둘도 안 될 때**만 두 축
@@ -640,25 +747,23 @@ def candidates(by_axis, by_pair):
     """
     out = {}
     for axis, members in by_axis.items():
-        s = series_of(members)
+        s = best(members, total)
         got = usable(s)
         if got:
             out[axis] = (s, got)
 
     for axis, subs in by_pair.items():
-        best = out.get(axis)
+        top = out.get(axis)
         for _sub, members in subs.items():
-            s = series_of({m: {t: {k: (v[0], v[1]) for k, v in raw.items()}
-                               for t, raw in by_tag.items()}
-                           for m, by_tag in members.items()})
+            s = best(members, total)
             got = usable(s)
             # **더 잘게 쪼갠 쪽을 쓴다.** 셰브런은 한 축짜리에 '부문 합계'와
             # 'All Other' 두 줄뿐인데 두 축 쪽에는 업스트림·다운스트림이 있다.
             # 한 축짜리라고 무조건 이기게 두면 화면에 아무 뜻 없는 두 줄이 뜬다.
-            if got and (best is None or (got[1], got[0]) > (best[1][1], best[1][0])):
-                best = (s, got)
-        if best:
-            out[axis] = best
+            if got and (top is None or (got[1], got[0]) > (top[1][1], top[1][0])):
+                top = (s, got)
+        if top:
+            out[axis] = top
     return out
 
 
@@ -686,13 +791,13 @@ def pack(series, ends):
             [[iso(e)] + [series[m].get(e) for m in names] for e in ends])
 
 
-def build_stock(by_axis, by_pair):
+def build_stock(by_axis, by_pair, total=None):
     """축 하나를 고른다. 사업부문 > 제품 > 지역, 같은 등급이면 분기가 많은 쪽.
 
     **지역은 따로 한 벌 더 싣는다(`geo`).** 축을 섞지 않는다는 규칙은 그대로다 —
     사업부 그림과 지역 그림이 각자 축 하나씩이다.
     """
-    cand = candidates(by_axis, by_pair)
+    cand = candidates(by_axis, by_pair, totals(total))
     if not cand:
         return None
     key = lambda a: (axis_rank(a), cand[a][1][0], cand[a][1][1])
@@ -826,7 +931,7 @@ def main():
         print("  새로 나온 분기가 없다. 아무것도 안 한다.")
         return
 
-    facts, pairs, rpo = {}, {}, {}
+    facts, pairs, rpo, total = {}, {}, {}, {}
     for i, q in enumerate(quarters):
         blob = None
         if i:
@@ -839,13 +944,13 @@ def main():
                 break
         if not blob:
             raise SystemExit(f"  {q} 를 못 받았다. 이번 실행은 접는다.")
-        n = scan(blob, set(by_cik), facts, pairs, rpo)
+        n = scan(blob, set(by_cik), facts, pairs, rpo, total)
         print(f"    {q}  {len(blob)/1e6:,.0f}MB  부문 행 {n:,}", flush=True)
         del blob
 
     stocks = {}
     for cik in set(facts) | set(pairs):
-        rec = build_stock(facts.get(cik, {}), pairs.get(cik, {}))
+        rec = build_stock(facts.get(cik, {}), pairs.get(cik, {}), total.get(cik))
         if not rec:
             continue
         rec = dedupe_names(rec)

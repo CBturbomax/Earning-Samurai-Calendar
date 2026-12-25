@@ -70,7 +70,20 @@ KO = {
     "配電盤関連製造事業": "배전반 제조", "海外法人事業": "해외법인", "機械製作事業": "기계 제작", "コンシューマサービス事業": "컨슈머 서비스", "組込みソフトウェア事業": "임베디드 소프트웨어",
     "車両分解・計測事業": "차량 분해·계측", "車両・部品調達代行事業": "차량·부품 조달 대행", "医療用・研究用機器事業": "의료용·연구용 기기", "民間関連事業": "민간", "ベンチャーキャピタル事業": "벤처캐피털",
     "照明器具事業": "조명기구", "ヒューマンインフラ事業": "휴먼 인프라", "鉄構陸機": "철구·육상기계", "持株会社投資事業": "지주회사 투자", "あいおいニッセイ同和損保": "아이오이닛세이도와손보",
-    "飲食・物販事業": "외식·물판"}
+    "飲食・物販事業": "외식·물판", "三井住友海上": "미쓰이스미토모해상", "ゲーム・コミック": "게임·코믹", "ココト事業": "코코토", "海外保険子会社": "해외 보험 자회사"}
+
+# 일본어 낱말 = 같은 뜻의 영어 낱말. 하나는 일본어, 하나는 영어 이름뿐인 줄을 크기로 이을 때 딴 뜻이면 막는다(FCC 四輪事業 ↔ Motorcycle Business)
+SENSE = [tuple(re.compile(x, re.I) for x in w.split(" = ")) for w in """
+四輪|自動車|車両 = auto|four.?wheel|vehic|\\bcars?\\b|mobil / 二輪 = motorcycle|two.?wheel|bike / 国内|日本 = domestic|japan / 海外|国際 = overseas|foreign|internat|global
+北米|米国|アメリカ|米州|北中米 = americas?\\b|united states|\\bu\\.?s\\.?a?\\b / 欧州|ヨーロッパ|英国|ドイツ = europe|emea|\\buk\\b|german / 中国|中華 = chin(a|ese) / アジア|アセアン|ASEAN|豪亜 = asia|asean
+台湾 = taiwan / 韓国 = korea / 不動産|住宅|戸建|マンション|建設|建築|土木|工事 = estate|propert|land|hous|home|resid|condo|construct|civil|build|architect|engineer|develop|public ?works
+賃貸|リース|レンタル = leas|rent|propert|estate|sublet / 医療|メディカル|ヘルスケア|薬 = medic|health|pharm|drug|clinic|obstet / 食|フーズ|フード|レストラン = food|meal|eat|restaur|dining / 化学|化成|ケミカル|薬品 = chemi|pharm
+電子|エレクトロ|半導体 = electr|semicon|device|digital / 機械|機器|装置|設備 = machin|equip|instrument|device|apparat|system|facilit|plant|product|tool / 物流|運送|運輸|倉庫|ロジ = logist|transport|warehous|distribut|deliver|moving|freight
+教育|学習|塾|スクール = educat|school|learn|train|cram / 人材|派遣|採用|スタッフ = staff|human|person|recruit|employ|dispatch|\\bhr|resource|talent|career / 金融|ファイナンス|保険|証券 = financ|insur|securit|bank|credit|fund
+広告|プロモ|マーケティング = advert|promot|market|\\bad\\b|media / ゴルフ = golf / ホテル|旅館|宿泊 = hotel|inn|accommod|lodg|resort|vacation / 小売|店舗|リテール = retail|store|shop / 介護|福祉 = nurs|care|welfare / 保育 = child|nurs
+エネルギー|電力|ガス|発電 = energ|power|gas|electric|solar|fuel / 環境|リサイクル = environ|recycl|\\beco / ゲーム = game / 出版|書籍 = publi|book / 繊維|アパレル|衣料 = textil|fib|apparel|cloth|fashion / 印刷 = print
+鉄鋼|鋼 = steel|iron|metal / 農 = agri|farm / 船|海運|海洋 = ship|marin|vessel|ocean|maritime|bulk / 航空 = avia|\\bair|aero / ペット = pet / 投資 = invest|capital|fund / 観光|旅行|トラベル = touris|travel / 警備|セキュリティ = secur
+""".replace("\n", " / ").strip(" /").split(" / ")]
 
 
 # ── 이름 ────────────────────────────────────────────────────────────
@@ -113,6 +126,38 @@ def alike(a, b):
     return out
 
 
+def like(xs, ys):
+    """이름 묶음 둘이 얼마나 닮았나 0~1. 한쪽은 일본어, 한쪽은 영어뿐이라 견줄 수 없으면 None, 견줄 수 없는데 아는 낱말의 뜻이 하나도 안 겹치면 -1."""
+    if any(a[i] and b[i] for a in xs for b in ys for i in (0, 1)) or any(OTHER.match(n or "") for a in xs | ys for n in a):
+        return max(alike(a, b) for a in xs for b in ys)
+    mean = [{k for k, w in enumerate(SENSE) for i in (0, 1) if any(w[i].search(a[i] or "") for a in ns)} for ns in (xs, ys)]
+    return -1 if mean[0] and mean[1] and not mean[0] & mean[1] else None
+
+
+def shaken(x, y, root):
+    """앞 누계 x 와 뒤 누계 y 의 매출 몫이 통틀어 얼마나 옮겨 갔나 0~1(root = 이은 뒤의 번호). 이름만 바뀐 것이면 거의 0 이다."""
+    part = []
+    for t in (x, y):
+        all_, box = sum(v[0] or 0 for v in t.values()) or 1, Counter()
+        for k, v in t.items():
+            box[root(k)] += (v[0] or 0) / all_
+        part.append(box)
+    return sum(abs(part[0][k] - part[1][k]) for k in set(part[0]) | set(part[1])) / 2
+
+
+def believable(s, move, half):
+    """크기로 고른 짝을 믿어도 되나. s = like(이름) · move = shaken(몫이 옮겨 간 정도) · half = 같은 해 안(9개월 → 연간)인가.
+
+    이름이 안 닮았는데 다른 사업부의 몫까지 흔들렸으면 이름을 바꾼 것이 아니라 다시 나눈 것이다 — 다이와하우스 住宅ストック → 環境エネルギー,
+    알프스알파인 物流 → センサー・コミュニケーション, 일본전기 パブリック → 社会基盤 이 크기가 비슷하다는 까닭으로 한 줄이 되어 있었다."""
+    return s is None or s >= .55 or s >= 0 and move < (.06 if half else .10)
+
+
+def apart(x, i, y, j, on=(0, 1)):
+    """누계표 x 의 사업부 i 와 y 의 사업부 j 가 매출 몫(0)·이익 몫(1)에서 얼마나 떨어져 있나."""
+    return sum(abs((x[i][z] or 0) / (sum(abs(v[z] or 0) for v in x.values()) or 1) - (y[j][z] or 0) / (sum(abs(v[z] or 0) for v in y.values()) or 1)) for z in on)
+
+
 def kindred(xs, ys, prev, cur, lost, new):
     """닮기만 한 이름(0.95 미만) 둘을 한 사업부로 볼 만한가. xs·ys = 그 사업부가 쓴 이름들, prev·cur = 앞 표·뒤 표, lost·new = 두 표에서 짝을 못 찾은 이름.
 
@@ -122,6 +167,12 @@ def kindred(xs, ys, prev, cur, lost, new):
     rival = max([alike(x, n) for n in cur if n not in ys for x in xs] + [alike(n, y) for n in prev if n not in xs for y in ys], default=0)
     if s <= rival + .08:
         return False
+    i, j = next((n for n in xs if n in lost), None), next((n for n in ys if n in new), None)
+    if i and j and 1 < len(lost) == len(new) <= 5:          # 여럿이 한꺼번에 이름을 바꿨고 크기와 이익이 딴 짝을 가리킨다(나가세 電子 → 電子・エネルギー, 自動車・エネルギー → モビリティ 인데 이름은 거꾸로 닮았다)
+        far = sorted((sum(apart(prev, x, cur, y) for x, y in zip(lost, p)), (i, j) in zip(lost, p)) for p in itertools.permutations(new))
+        mine = next(c for c, has in far if has)
+        if far[0][0] <= .5 * mine and mine - far[0][0] >= .12 and far[0][0] <= .1 * len(lost):
+            return False
     if not all(any(v[0] for v in t.values()) for t in (prev, cur)):      # 매출 칸이 빈 표(상사의 연간 줄)는 몫을 잴 수 없다 — 앞뒤 수가 같을 때만(미쓰비시상사 電力 → Energy & Power 는 셋이 하나가 됐다)
         return len(lost) == len(new)
     rest = max(share(prev, [n for n in lost if n not in xs]), share(cur, [n for n in new if n not in ys]))
@@ -181,9 +232,14 @@ def renamed(x, y, small, big, who):
     a, b = who(x), who(y)
     if any(OTHER.match(n or "") for n in a) != any(OTHER.match(n or "") for n in b):
         return False
-    s = 1.0 if not (a[0] and b[0] or a[1] and b[1]) else alike(a, b)                          # 하나는 일본어, 하나는 영어 이름뿐이면 견줄 수 없다
+    s = like({a}, {b})
+    if s == -1:
+        return False
+    s = 1.0 if s is None else s                             # 하나는 일본어, 하나는 영어 이름뿐이면 견줄 수 없다
     lo, hi = (.5, 3.0) if s >= .75 else (.6, 1.6) if s >= .55 else (.7, 1.4)
     u, v = small[x], big[y]
+    if tuple(u) == tuple(v):                                # 그 석 달에 아무것도 없었다(코프마 Aaa → 車両分解・計測)
+        return True
     if (v[0] or 0) < .85 * (u[0] or 0):                     # 누계는 줄지 않는다
         return False
     i = 0 if u[0] and v[0] and abs(u[0]) * 5 >= abs(u[1] or 0) else 1
@@ -259,7 +315,7 @@ def edinet(rec, ann=None, old=None, tops=False):
     줄(160)은 올해 칸 그대로라, 2분기·3분기가 엇갈린다. 엇갈린 분기는 risk 로 돌려준다 — 부르는 쪽이 leak 로 재 보고 비운다.
     old = {"해-분기": {이름: [매출, 이익]}} 는 옛 결산단신 글에서 읽은 누계표다. 이력이 이익을 못 담은 회사(경상이익·순이익을 부문 이익으로 쓰는
     곳)와 회사 고유 부문이 빠진 분기를 통째로 갈아 끼운다. "x" 가 있으면 이력의 이익은 딴 이익이라 안 쓴다. "b" 는 이익 종류,
-    "m" 은 결산월, "t" 는 점선 {"해-분기": 글} — 미국 회계기준이라 두 재료 다 없는 회사(고마쓰·캐논)는 이것뿐이다.
+    "m" 은 결산월, "was" = {"2025": 3} 은 그해까지 쓰던 옛 결산월, "t" 는 점선 {"해-분기": 글} — 미국 회계기준이라 두 재료 다 없는 회사(고마쓰·캐논)는 이것뿐이다.
     tops = 작은 계(아래 부문들의 합)가 부문처럼 섞인 회사 — 그 줄을 뺀다(부르는 쪽이 매출 합이 회사 매출보다 훨씬 클 때만 켠다).
 
     이름 묶기는 build.jp_hist_merge·jp_hist_link 와 같은 생각이다 — 같은 분기에 함께 나온 두 이름은 딴 사업부,
@@ -300,16 +356,23 @@ def edinet(rec, ann=None, old=None, tops=False):
             if was and max(o / abs(b[0]) for o, b in was) > .5 and all(abs(b[1] or 0) < .5 * abs(b[0]) for o, b in was if o > .5 * abs(b[0])):
                 box.update({k: (v[1], None) for k, v in box.items()})
     old = dict(old or {})
-    for x in ("b", "m", "t"):
+    for x in ("b", "m", "was", "t"):
         old.pop(x, None)
     if old.pop("x", None):
         cells = {t: {k: (v[0], None) for k, v in box.items()} for t, box in cells.items()}
     for t, box in old.items():
         t = tuple(int(x) for x in t.split("-"))
+        if not box:                                         # 0 = 그 누계는 못 쓴다 — 3분기에 사업부를 다시 나눠 앞 누계와 기준이 다르다(나가세 3Q24)
+            cells.pop(t, None)
+            continue
         cells[t] = {(n, "") if is_ja(n) else ("", unicodedata.normalize("NFKC", n)): tuple(v) for n, v in box.items()}
         late.discard(t)
+    first = min((fy for fy, q in cells if q < 4), default=0)
+    seen_ = {x for (fy, _q), box in cells.items() if fy >= first for k in box for x in k if x}
+    for t in [t for t in cells if t[0] < first]:            # 분기 누계가 없는 옛 해의 연간 줄에만 있는 이름 — 분기를 못 만들면서 남의 이름이 된다(도리돌: 2018년 「とりどーる」 가 카페의 이름이 됐다)
+        cells[t] = {k: v for k, v in cells[t].items() if k[0] in seen_ or k[1] in seen_}
     if not cells:
-        return {}, {}, {}, {}, set(), {}
+        return {}, {}, {}, {}, set(), {}, set()
     # 같은 이름끼리 먼저(일본어가 같거나 영어가 같으면), 그다음 닮은 이름 — 시간 차례로 이어 간다
     clusters, where = [], {}                               # {"n": {이름쌍}, "k": 열쇠, "at": [(fy,q)…], "last": 이름쌍}
     for t in sorted(cells):
@@ -322,8 +385,8 @@ def edinet(rec, ann=None, old=None, tops=False):
             c["last"] = k
             where[(t, k)] = c
             used.add(id(c))
-        same = [(c["last"] == k, c["at"][-1], k, c) for k in left for c in clusters if c["k"] & keys(k)]
-        for _l, _m, k, c in sorted(same, key=lambda p: (-p[0], [-x for x in p[1]], p[2])):
+        same = [(c["last"] == k, bool(k[0]) and any(n[0] == k[0] for n in c["n"]), c["at"][-1], k, c) for k in left for c in clusters if c["k"] & keys(k)]
+        for _l, _j, _m, k, c in sorted(same, key=lambda p: (-p[0], -p[1], [-x for x in p[2]], p[3])):      # 일본어가 같은 쪽 먼저 — 建設事業 과 建設関連事業 은 영어가 둘 다 「Construction」 이다
             if k in left and id(c) not in used:
                 attach(k, c)
                 left.remove(k)
@@ -341,11 +404,24 @@ def edinet(rec, ann=None, old=None, tops=False):
         for k in left:
             clusters.append({"n": set(), "k": set(), "at": [], "last": k})
             attach(k, clusters[-1])
+    for c in list(clusters):                                # 닮은 이름으로 이었는데 이름이 바뀔 때마다 몫이 두 배 넘게 뛴다(크레오 クレオソリューション ↔ ソリューションサービス — 1분기만 자회사 이름) — 이름대로 다시 가른다
+        wear = {t: next(k for k in cells[t] if where[(t, k)] is c) for t in c["at"]}
+        part = {t: (cells[t][k][0] or 0) / (sum(v[0] or 0 for v in cells[t].values()) or 1) for t, k in wear.items()}
+        jump = [abs(log(part[b] / part[a])) for a, b in zip(c["at"], c["at"][1:]) if min(part[a], part[b]) > 0 and alike(wear[a], wear[b]) < .95]
+        if len(jump) >= 5 and median(jump) >= log(2):
+            apart_ = {}
+            for t in c["at"]:
+                n = next((x for x in apart_ if alike(x, wear[t]) >= .95), wear[t])
+                d = apart_.setdefault(n, {"n": set(), "k": set(), "at": [], "last": n})
+                d["n"].add(wear[t])
+                d["at"].append(t)
+                where[(t, wear[t])] = d
+            clusters[clusters.index(c):clusters.index(c) + 1] = apart_.values()
     # 같은 해 안에서 이름으로 못 이은 한 짝(연간 표만 다른 이름을 쓰는 회사) — 짝이 하나뿐이고 크기가 맞을 때만
     names, ident = {}, {}
     for i, c in enumerate(clusters):
-        ja = next((n[0] for t in sorted(c["at"], reverse=True) for n in c["n"] if n[0] and (t, n) in where), "")
-        en = next((n[1] for t in sorted(c["at"], reverse=True) for n in c["n"] if n[1] and (t, n) in where), "")
+        ja = next((n[0] for t in sorted(c["at"], reverse=True) for n in c["n"] if n[0] and where.get((t, n)) is c), "")
+        en = next((n[1] for t in sorted(c["at"], reverse=True) for n in c["n"] if n[1] and where.get((t, n)) is c), "")
         ident[id(c)] = i
         names[i] = (ja, en)
     cum = {t: {ident[id(where[(t, k)])]: v for k, v in box.items()} for t, box in cells.items()}
@@ -367,12 +443,30 @@ def edinet(rec, ann=None, old=None, tops=False):
     filed = {(fy, q): 4 * fy + q + (4 if f"{fy}-{q}" not in old and again(fy, q) else 0) for fy, q in cum}
     used = {k: max(filed[t] for t in cum if k in cum[t]) for k in {k for box in cum.values() for k in box}}
     nick = {ident[id(c)]: set(c["n"]) for c in clusters}
+    real = {(int(y), 4): {f(n): v for n, v in got.items() for f in (nja, nen) if f(n)} for y, got in (ann or {}).items() if isinstance(got, dict)}         # 그해 연간 공시에서 읽은 값
+
+    def proof(i, j, t):
+        """그해 공시의 옛 이름 i 값과 이듬해 공시가 다시 낸 새 이름 j 값이 같은가 — 다르면 이름만 바꾼 것이 아니다(샤프 8Kエコシステム 5,854억 엔 ↔ スマートオフィス 5,564억 엔)."""
+        a, b = next((real[t][x] for n in nick[i] for x in (nja(n[0]), nen(n[1])) if x and x in real[t]), None) if t in real else None, cum[t].get(j)
+        if not a or not b or a[0] is None or b[0] is None:
+            return None
+        near = lambda r, o: abs(a[0] - b[0]) <= r * abs(a[0]) + 1e6 and (a[1] is None or b[1] is None or abs(a[1] - b[1]) <= o * abs(a[1]) + 1e6)      # noqa: E731
+        return near(.003, .03) or (None if near(.03, .10) else False)      # 조금만 다르면 이름을 바꾸며 잔손질한 것일 수 있다(이온 ドラッグ → ヘルス＆ウエルネス 2%) — 다른 눈에 맡긴다
+    for fix, ts in rotated(cum):
+        for t in ts:
+            cum[t] = {fix.get(k, k): v for k, v in cum[t].items()}
+            call = {k: fix.get(v, v) if k[0] == t else v for k, v in call.items()}
     for _round in range(4):                                 # 이름만 바뀐 사업부 — 뒤에 나온 이름으로 모은다. 한 짝을 이으면 다음 짝이 보인다(니테라: 1분기만 두 부문을 영어로 적는다)
-        pairs = handoffs(cum, filed)
-        for x, y in pairs:
-            for box in cum.values():
-                if x in box:
+        pairs = handoffs(cum, filed, nick, proof)
+        for x, y, since in pairs:
+            for t, box in cum.items():
+                if x in box and t >= since:
                     box[y] = box.pop(x)
+            if any(x in box for box in cum.values()):       # 앞쪽 표에는 딴 사업부로 남는다 — 그 뒤에 쓴 이름만 넘겨준다
+                used[y] = max(filed[t] for t in cum if y in cum[t])
+                nick[y] |= {n for (t, n), c in where.items() if t >= since and ident[id(c)] == x}
+                call = {k: y if v == x and k[0] >= since else v for k, v in call.items()}
+                continue
             now, was = sorted((x, y), key=lambda k: -used[k])          # 나중에 쓴 이름이 대표다(인터액션 IoT関連事業)
             names[y] = (names[now][0] or names[was][0], names[now][1] or names[was][1])
             nick[y] |= nick[x]
@@ -402,9 +496,11 @@ def edinet(rec, ann=None, old=None, tops=False):
         fits = {k: [j for j in lost if 1.15 <= b[k][0] / a[j][0] <= 1.6] for k in new}
         near = {k: [j for j in lost if .95 <= b[k][0] / a[j][0] <= 2.2] for k in new}         # 딴 짝도 아슬아슬하게 비껴갔으면 고른 것이 아니다(닛폰신고 — 두 부문이 서로 바뀌었다)
         for k, js in fits.items():
-            if len(js) == 1 and near[k] == js and sum(js[0] in x for x in near.values()) == 1:
+            if len(js) == 1 and near[k] == js and sum(js[0] in x for x in near.values()) == 1 and (known := proof(js[0], k, (fy, 4))) is not False and (known or believable(like(nick[js[0]], nick[k]), shaken(a, b, lambda z: js[0] if z == k else z), True)):      # noqa: B023
                 b[js[0]] = b.pop(k)
-    ys, vint = {}, {}
+    for t, fix in mislabeled(cum, {t for t in cum if f"{t[0]}-{t[1]}" not in old and again(*t)}):
+        cum[t] = {fix.get(k, k): v for k, v in cum[t].items()}
+    ys, vint, shifted = {}, {}, set()
     for (fy, q), box in sorted(cum.items()):
         vint[(fy, q)] = "A"
         if f"{fy}-{q}" in old:
@@ -421,17 +517,19 @@ def edinet(rec, ann=None, old=None, tops=False):
                     vint[(fy, q)] = "B"
             elif got != 1:
                 by = {n: k for k, nm in names.items() for n in nm if n}
-                box = {}
+                row, box = box, {}
                 for n, v in got.items():                    # 대표 이름은 나중 것이라(리크루트 「メディア＆ソリューション」 → 「マッチング＆…」) 그해에 쓰던 이름으로 찾는다
                     k = next((call[(t, n)] for t in ((fy, 3), (fy, 2), (fy, 1), (fy - 1, 4)) if (t, n) in call), by.get(n))
                     if k is not None:
                         box[k] = tuple(v)
                 if len(box) < len(got):
                     continue
+                if moved({4: box}, {4: row}):               # 이듬해에 다시 나눴다 — 이름이 그대로여도(제이프런트 2021년 부동산 144억 → 425억 엔) 다음 해 첫 분기에 점선
+                    shifted.add(fy + 1)
         ys.setdefault(fy, {})[3 * q] = box
     out = {fy: quarters_of(c, who=names.get) for fy, c in ys.items()}
     risk = {(fy, q) for fy, qs in out.items() for q in qs if q > 1 and vint[(fy, q)] != vint.get((fy, q - 1))}
-    return out, names, {(fy, m // 3): t for fy, c in ys.items() for m, t in c.items()}, vint, risk, nick
+    return out, names, {(fy, m // 3): t for fy, c in ys.items() for m, t in c.items()}, vint, risk, nick, shifted
 
 
 def retagged(x, p, y, q):
@@ -470,6 +568,73 @@ def crossed(boxes):
         if len(fit) == 1:
             found.append((m, dict(zip(off, fit[0]))))
     return found[0] if len(found) == 1 else None
+
+
+def wobble(tabs, ks):
+    """한 해의 누계표들 [(분기 번호, 표)] 을 석 달씩 풀었을 때 그 사업부들이 얼마나 들쭉날쭉한가 -> (매출 몫, 이익 — 분기 매출에 견준 것) | None."""
+    qs, prev = [], None
+    for q, t in tabs:
+        n = q - (prev[0] if prev else 0)
+        sub = lambda k, i: ((t[k][i] or 0) - ((prev[1][k][i] or 0) if prev else 0)) / n      # noqa: B023,E731
+        tot = (sum(v[0] or 0 for v in t.values()) - (sum(v[0] or 0 for v in prev[1].values()) if prev else 0)) / n
+        if tot <= 0:
+            return None
+        qs.append((n, {k: (sub(k, 0) / tot, sub(k, 1)) for k in ks}, tot))
+        prev = q, t
+    size, out = sum(n for n, _d, _t in qs), []
+    for i, unit in ((0, 1), (1, sum(n * t for n, _d, t in qs) / sum(n for n, _d, _t in qs))):
+        mid = {k: sum(n * d[k][i] for n, d, _t in qs) / size for k in ks}
+        out.append(sum(n * abs(d[k][i] - mid[k]) for n, d, _t in qs for k in ks) / size / unit)
+    return out
+
+
+def mislabeled(cum, later=()):
+    """한 해 안에서 공시 하나(또는 앞쪽 잇단 공시)만 **이름표가 서로 바뀐** 것 -> [((해, 분기), {적힌 번호: 맞는 번호})]. later = 이듬해 공시가 다시 낸 칸들.
+
+    crossed 는 크기가 1.6배 넘게 다른 것만 본다. 닛토보는 해마다 반기보고서만 機能材 ↔ 設備材 이 바뀌어 있고(2·3분기가 다 틀린다), 미쓰비시제지는 1분기·반기,
+    다카라는 2022 반기(바이오 ↔ 인터내셔널), 오픈업그룹은 2023 1분기 네 부문이 돌아가며 바뀌었다 — 결산단신 글로 확인. 매출 몫과 이익은 서로 다른 잣대라서,
+    바꿔 놓으면 **둘 다 함께** 고르게 될 때만 고친다(한쪽만이면 계절이다). 앞쪽 공시와 뒤쪽 공시가 맞서면 연간 쪽 이름을 믿는다.
+    같은 분기가 두 해 넘게 똑같이 바뀌어 있으면 회사의 버릇이다 — 표가 셋이 안 되는 올해도 그렇게 본다(뚜렷이 나빠지지만 않으면)."""
+    put = lambda t, fix: {fix.get(k, k): v for k, v in t.items()}                            # noqa: E731
+    done, big = {}, lambda t: sum(v[0] or 0 for v in t.values()) or 1                        # noqa: E731
+    years = {}
+    for (fy, q), t in sorted(cum.items()):
+        years.setdefault(fy, []).append((q, t))
+
+    def look(tabs):
+        ks = [k for k in tabs[0][1] if all(k in t and None not in t[k] for _q, t in tabs)]
+        ks = sorted((k for k in ks if max((t[k][0] or 0) / big(t) for _q, t in tabs) >= .04), key=lambda k: -(tabs[-1][1][k][0] or 0))[:5]
+        base, best = wobble(tabs, ks) if len(ks) > 1 else None, None
+        if not base or base[0] < .05 or base[1] < .004:
+            return None
+        for n in (2, 3, 4):
+            for sub in itertools.combinations(ks, n):
+                for p in itertools.permutations(sub):
+                    fix = dict(zip(sub, p))
+                    for run in [(i,) for i in range(len(tabs) - 1)] + [tuple(range(n)) for n in range(2, len(tabs))] if all(x != y for x, y in fix.items()) else ():
+                        got = wobble([(q, put(t, fix) if i in run else t) for i, (q, t) in enumerate(tabs)], ks)
+                        if got and got[0] <= .6 * base[0] and got[1] <= .5 * base[1] and (best is None or got[0] / base[0] + got[1] / base[1] < best[0] - 1e-9):
+                            best = got[0] / base[0] + got[1] / base[1], fix, [tabs[i][0] for i in run]
+        return best
+    for fy, tabs in years.items():
+        got = look(tabs) if len(tabs) > 2 else None
+        if not got and len(tabs) == 4 and (fy, 4) in later:  # 연간만 이듬해 공시(다시 나눈 기준)면 앞의 셋끼리 본다
+            got = look(tabs[:3])
+        for q in got[2] if got else ():
+            done[(fy, q)] = got[1]
+    habit = {}
+    for (fy, q), fix in done.items():
+        habit.setdefault(tuple(sorted(fix.items())), {}).setdefault(q, []).append(fy)
+    for pairs, by in habit.items():
+        fix = dict(pairs)
+        by = {q: min(fys) for q, fys in by.items() if len(fys) > 1}
+        for fy, tabs in years.items():
+            qs = [q for q, t in tabs if q in by and fy > by[q] and (fy, q) not in done and set(fix) <= set(t)]
+            if qs:
+                a, b = (wobble([(q, put(t, done.get((fy, q)) or (fix if i and q in qs else {})) ) for q, t in tabs], list(fix)) if len(tabs) > 2 and all(set(fix) <= set(t) for _q, t in tabs) else None for i in (0, 1))
+                if not a or b and b[0] / max(a[0], 1e-9) + b[1] / max(a[1], 1e-9) <= 2:
+                    done.update({(fy, q): fix for q in qs})
+    return sorted(done.items())
 
 
 def straighten(docs):
@@ -542,16 +707,43 @@ def untangle(docs):
     return docs
 
 
-def handoffs(cum, filed):
-    """잇단 두 누계에서 사라진 이름과 생긴 이름의 짝, 분기당 매출이 비슷하고 같은 표에 함께 나온 적이 없는 것 -> [(옛 번호, 새 번호)].
+def rotated(cum):
+    """해마다 어느 한 공시에서만 이름표가 **통째로 돌아가 있는** 것 -> [({적힌 번호: 맞는 번호}, [그 누계표들])].
+
+    다카라는 반기보고서만 宝酒造 를 「宝酒造グループ」, 宝酒造インターナショナル 을 「タカラバイオ」, タカラバイオ 를 「宝ヘルスケア」 로 적는다. 양쪽에 다 있는 이름(タカラバイオ)도
+    딴 사업부라서 handoffs 는 못 푼다. 앞뒤 공시가 다 다른 이름을 쓰는 표가 세 해 넘게 있을 때, 그 자리를 다 모아 매출 몫·이익 몫으로 짝짓는다(짝이 하나로 정해질 때만)."""
+    ts, spots, out = sorted(cum), {}, []
+    for i, t in enumerate(ts[1:-1], 1):
+        x, near = set(cum[t]), [n for n in (ts[i - 1], ts[i + 1]) if abs((n[0] - t[0]) * 4 + n[1] - t[1]) <= 2]
+        few = {frozenset(x - set(cum[n])) for n in near}
+        many = {frozenset(set(cum[n]) - x) for n in near}
+        if len(near) == 2 and len(few) == len(many) == 1 and 0 < len(*few) == len(*many):
+            spots.setdefault((*few, *many), []).extend((t, n) for n in near)
+    for (few, many), rows in spots.items():
+        both = sorted(set.intersection(*(set(cum[t]) & set(cum[n]) for t, n in rows)))
+        xs, ys = sorted(few) + both, sorted(many) + both
+        if len(rows) < 6 or not both or len(xs) > 6:
+            continue
+        gap = {(i, j): [apart(cum[t], i, cum[n], j, on) for on in ((0, 1), (0,)) for t, n in rows] for i in xs for j in ys}
+        ways = sorted((sum(median(gap[p][:len(rows)]) for p in zip(xs, q)), q) for q in itertools.permutations(ys))
+        fix = dict(zip(xs, ways[0][1]))
+        if ways[0][0] <= .08 * len(xs) and ways[1][0] - ways[0][0] >= .05 and any(fix[k] != k for k in both) and all(max(gap[p][len(rows):]) <= .12 for p in fix.items()):
+            fits = lambda t: (n := min((n for n in ts if many <= set(cum[n])), key=lambda n: abs((n[0] - t[0]) * 4 + n[1] - t[1]))) and sum(apart(cum[t], i, cum[n], j) for i, j in fix.items()) <= .08 * len(xs)      # noqa: B023,E731
+            out.append((fix, [t for t in ts if set(xs) <= set(cum[t]) and not many & set(cum[t]) and (t in dict(rows) or fits(t))]))      # 글리코 2018년은 반기·9개월이 잇달아 돌아가 있다
+    return out
+
+
+def handoffs(cum, filed, nick, proof=lambda i, j, t: None):
+    """잇단 두 누계에서 사라진 이름과 생긴 이름의 짝, 분기당 매출이 비슷하고 같은 표에 함께 나온 적이 없는 것 -> [(옛 번호, 새 번호, 언제부터)].
 
     이력은 같은 사업부를 어떤 분기는 영어로, 어떤 분기는 일본어로 적는다(닛산화학 Healthcare ↔ ヘルスケア事業). 이름으로는 못 잇는다.
     여럿이 한꺼번에 바뀌었으면 (ㄱ) 옛 이름이 나중에 돌아온 것(호켄 1분기만 充填事業, 나머지는 Replenishing) (ㄴ) 나머지 사업부는 그대로인데 크기가 15% 안에서
     하나씩 맞는 것(멕 中国·香港 → SUZHOU·ZHUHAI)만 잇는다 — 그 밖에는 다시 나눈 것일 수 있다. 크기는 바뀐 자리를 **다 모은 가운데 값**으로 견준다:
     한 자리만 보면 계절 때문에 엇갈려 이어진다(인터액션은 해마다 세 벌의 이름을 돌려 쓴다).
     돌아왔는지는 **공시 차례**(filed = {(해, 분기): 공시 번호})로 본다 — 이력에는 이듬해 공시가 다시 낸 분기가 섞여 있어, 분기 차례로 보면 다시 나눈 회사도
-    옛 이름이 돌아온 것 같다(삿포로 酒類 → Domestic → 酒類)."""
-    ts, at, out, to, steps, logs = sorted(cum), {}, [], {}, [], {}
+    옛 이름이 돌아온 것 같다(삿포로 酒類 → Domestic → 酒類). nick = {번호: 쓴 이름들} — 뜻이 어긋나거나 몫이 흔들린 짝은 믿지 않는다(believable).
+    proof(옛 번호, 새 번호, 때) = 그해 공시에서 읽은 값으로 아는 것(같다 · 다르다 · 모름 None)."""
+    ts, at, out, to, steps, logs, same = sorted(cum), {}, [], {}, [], {}, {}
     for t in ts:
         for k in cum[t]:
             at.setdefault(k, set()).add(t)
@@ -566,10 +758,31 @@ def handoffs(cum, filed):
         if not lost or not new or b[0] - a[0] > 1:
             continue
         steps.append((a, b, lost, new))
+        same.setdefault(frozenset((frozenset(lost), frozenset(new))), []).append((a, b, lost, new))
         for i, j in itertools.product(lost, new):
             r = log((y[j][0] / b[1]) / (x[i][0] / a[1]))
             logs.setdefault((i, j), []).append(r)
             logs.setdefault((j, i), []).append(-r)
+    for spots in same.values():                             # 같은 이름 묶음끼리 여러 번 오가는 회사(닛피는 연간만 일본어, 크레오는 1분기만 자회사 이름으로 적는다) — 오간 자리를 다 모아 매출 몫과 이익 몫으로 짝짓는다
+        xs, ys = spots[0][2:]
+        if not 1 < len(xs) == len(ys) <= 5 or all(set(s[2]) == set(xs) for s in spots) or len(spots) < 5 and any(at[i] & at[j] for i in xs for j in ys):
+            continue                                        # 함께 나온 적이 있는 이름이 섞였으면 다섯 번 넘게 오갔을 때만(글리코 — 연간만 일본어 이름)
+        gap = lambda i, j, on: [apart(cum[a], i, cum[b], j, on) if i in cum[a] else apart(cum[b], i, cum[a], j, on) for a, b, _l, _n in spots]      # noqa: B023,E731
+        ways = sorted((sum(median(gap(i, j, (0, 1))) for i, j in zip(xs, q)), q) for q in itertools.permutations(ys))
+        if any(at[i] & at[j] for i, j in zip(xs, ways[0][1])) or ways[0][0] > .08 * len(xs) or ways[1][0] - ways[0][0] < .05 or max(max(gap(i, j, (0,))) for i, j in zip(xs, ways[0][1])) > .12:
+            continue                                        # 한 자리라도 매출 몫이 12% 넘게 뛰면 딴 사업부다(밸류골프 メディカル 600만 엔 → トラベル 7억 엔)
+        if any(like(nick[i], nick[j]) == -1 for i, j in zip(xs, ways[0][1])):
+            continue
+        a, b = (min(t for k in ks for t in at[k]) for ks in (xs, ys))
+        first = next((s for s in steps if s[1] == max(a, b)), None)
+        again = first and {frozenset(first[2]), frozenset(first[3])} != {frozenset(xs), frozenset(ys)} and sum(t < max(a, b) for t in set().union(*(at[k] for k in (xs if a < b else ys)))) > 1
+        since = max(a, b) if again else (0, 0)
+        for i, j in zip(xs, ways[0][1]) if a < b else zip(ways[0][1], xs):       # 처음 바뀐 자리가 다시 나눈 것이면(디티에스 2022년 넷 → 셋) 그 뒤 표에 남은 옛 이름표만 새 이름으로 — 그 앞은 딴 사업부다
+            out.append((i, j, since))
+            to[i] = j
+            at[j] |= at[i]
+        if since[0]:
+            return out
     for a, b, lost, new in steps:
         x, y = cum[a], cum[b]
         may = [(i, j) for i in lost for j in new if root(i) != root(j) and not at[root(i)] & at[root(j)]]
@@ -579,12 +792,20 @@ def handoffs(cum, filed):
             rate = {p: exp(median(logs[p])) for p in may}
             pairs = [(i, j) for i, j in match(rate, lost, new) if weave(*({filed[t] for t in at[root(k)]} for k in (i, j)))
                      or len(lost) == len(new) and all(abs(log(rate[p])) <= .15 for p in match(rate, lost, new)) and max(share(x, lost), share(y, new)) <= .6]
-        for i, j in pairs:
+        with_ = {i: j for i, j in pairs}
+        move = shaken(x, y, lambda k: root(with_.get(k, k))) if pairs else 0                  # noqa: B023
+        half, trust = a[0] == b[0] and b[1] == 4, []
+        for i, j in pairs:                                  # 줄 수가 그대로인 채 세 번 넘게 오간 짝은 몫이 흔들려도 믿는다(다카라는 반기마다 세 부문의 이름표가 돌아간다)
+            often = len(logs[(i, j)]) > 2 and len(lost) == len(new)
+            s, known = like(nick[i], nick[j]), proof(i, j, b) if half and not often else None
+            if known or known is None and believable(s, 0 if often else move, half) or known is False and s is not None and s >= .55:
+                trust.append((i, j))
+        for i, j in trust:
             i, j = root(i), root(j)
             if i != j and not at[i] & at[j]:
                 to[i] = j
                 at[j] |= at[i]
-                out.append((i, j))
+                out.append((i, j, (0, 0)))
     return out
 
 
@@ -810,7 +1031,8 @@ def pick_basis(docs, hist, endmon=0):
     top = max(docs)
     best = max((b for b in order), key=lambda b: (fit[b] > 0, fit[b] if fit[b] > 0 else 0, b in name.values() and top in kinds[b],
                                                   n[b] >= .6 * len(docs), -order.index(b)))
-    swap = {e: next((name[t] for t in docs[e]["t"] if name[t] in LIKE_OP), None) for e in docs if e not in kinds[best] and best in LIKE_OP}
+    last = max(kinds[best])                             # 그 뒤로는 아예 안 적는다(호야 — 2026년 4월부터 세전이익 대신 영업이익) → 영업이익으로 잇고 점선
+    swap = {e: next((name[t] for t in docs[e]["t"] if name[t] in LIKE_OP), None) for e in docs if e not in kinds[best] and (best in LIKE_OP or e > last)}
     swap = {e: b for e, b in swap.items() if b}
     return {**kinds[best], **{e: kinds[b][e] for e, b in swap.items()}}, best, fit[best] > 0 or (False if tried else None), swap
 
@@ -850,6 +1072,26 @@ def tanshin(docs, col):
     return out
 
 
+def strays(docs, col, usual):
+    """결산월을 바꾼 해의 짧은 결산(다이후쿠 2024-04~12) -> {끝날: 석 달 표}. 다음 해 공시의 전년 칸에만 누계로 남고 끝날도 달 수도 올해 칸과 달라 tanshin 이
+    전년 칸으로 못 알아본다. 회계연도 첫날이 그 회사의 여느 해와 다른 누계만 모아 같은 첫날끼리 뺀다."""
+    box, out = {}, {}
+    for e, d in docs.items():
+        for s, row in d["s"].items() if e in col else ():
+            st, en = s.split("/")
+            m, i = months(st, en), 1 + col[e]
+            if m and en < e and int(snap((day(st) - timedelta(days=1)).isoformat())[5:7]) not in usual:
+                box.setdefault(st, {})[m] = snap(en), {n: tuple(None if x is None else x * 1e3 for x in (r[0], r[i])) for n, r in row.items() if not NOT_SEG.search(n) and r[i] is not None}
+    for c in box.values():
+        for m, (end, t) in c.items():
+            if m > 3 and (m - 3 not in c or set(c[m - 3][1]) != set(t)):
+                continue
+            was = c[m - 3][1] if m > 3 else {}
+            if len(t) > 1:
+                out[end] = {n: tuple(None if x is None or y is None else x - y for x, y in zip(v, was.get(n, (0, 0)))) for n, v in t.items()}
+    return out
+
+
 def gulf(x, y, i):
     """같은 기간을 적은 두 표가 사업부별로 얼마나 다른가(0~1). i=0 매출 · 1 이익."""
     v = lambda t, k: (t.get(k) or (0, 0))[i] or 0                                            # noqa: E731
@@ -885,7 +1127,8 @@ def turns_of(tab, label=str, traded=(), **kw):
             return 0, 0, 1 if r > .02 or o > .03 or lump(was, back) else -1 if r <= .005 and o <= .01 else 0
         full = sum(abs(x[0] or 0) for x in was.values()) or 1
         drop = {k: (was[k][0] or 0) - (now.get(k, (0, 0))[0] or 0) for k in was}
-        fell = sum(d for k, d in drop.items() if d > (.5 * (was[k][0] or 0) if INVEST.search(label(k)) else 0))      # 투자 사업의 누계 매출은 줄 수도 있다
+        # 누계 매출은 줄 수 없다 — 준 줄은 이번 분기에도 앞만큼 벌었어야 할 몫까지 끊긴 것이다(미쓰비시중공업 2025 반기: 물류 2,979억 → 2,798억 엔. 준 것만 재면 1.5% 라 못 봤다). 투자 사업만은 줄 수도 있다
+        fell = sum(d + (was[k][0] or 0) / ((s - 1) % 4) for k, d in drop.items() if d > (.5 * (was[k][0] or 0) if INVEST.search(label(k)) else 0))
         d = cut(now, was, **kw)
         if not d:
             return fell / full, .1, 0
@@ -926,17 +1169,21 @@ def settle(fy, turns, *sources, **kw):
     """기준이 바뀐 공시(turns)가 한 해의 칸들 사이에 낀 해 -> {분기: (석 달 표, 기준 번호, 결산단신 표만으로 냈나)}.
 
     sources = (누계 {달 수: 표, "q", "x"}, 그 칸이 온 공시가 몇 분기 뒤 것인가(올해 칸 0 · 전년 칸 4), 결산단신인가) — 뒤에 온 것이 이긴다.
-    **같은 기준의 누계끼리만** 빼고, 기준은 한 방향으로만 넘어가게 고른다(많이 차는 길 → 적게 갈아타는 길 → 새 기준). 섞어 빼야만 나오는 분기는 비운다."""
-    sets, ours = {}, {}
+    **같은 기준의 누계끼리만** 빼고, 기준은 한 방향으로만 넘어가게 고른다(많이 차는 길 → 적게 갈아타는 길 → 새 기준). 섞어 빼야만 나오는 분기는 비운다.
+    같은 기준이라도 올해 칸끼리·전년 칸끼리 뺀 것이 먼저다 — 「그 외」 가 조금 옮겨 간 것은 기준이 바뀐 것으로 안 보지만 섞어 빼면 그 줄에 다 몰린다(미쓰비시중공업 2Q25 「その他」 29억 ↔ 346억 엔)."""
+    sets, ours, alone = {}, {}, {}
     for c, lag, tdnet in sources:
         for m in (3, 6, 9, 12):
             g = sum(p <= 4 * fy + m // 3 + lag for p in turns)
             for key, tab in (("", c), ("q", c.get("q") or {}), ("x", c.get("x") or {})):
                 if m in tab:
-                    (sets.setdefault(g, {}) if not key else sets.setdefault(g, {}).setdefault(key, {}))[m] = tab[m]
+                    for box in (sets.setdefault(g, {}), alone.setdefault((g, -lag), {})):
+                        (box if not key else box.setdefault(key, {}))[m] = tab[m]
                     if not key:
                         ours[(g, m)] = tdnet
     got = {g: quarters_of(c, **kw) for g, c in sets.items()}
+    for (g, _lag), c in sorted(alone.items()):
+        got[g].update(quarters_of(c, **kw))
     ways = [w for w in itertools.product(*([g for g in got if q in got[g]] + [None] for q in (1, 2, 3, 4)))
             if (x := [g for g in w if g is not None]) == sorted(x)]
     best = max(ways, key=lambda w: (sum(g is not None for g in w), -len({g for g in w if g is not None}), sum(g or 0 for g in w)))
@@ -959,7 +1206,7 @@ def one(hist, docs, fin, log=None, ann=None, old=None):
     """-> RAW 또는 (None, 까닭)"""
     docs = straighten(untangle(unify(docs)))
     read = lambda **kw: edinet(hist or {}, ann, old, **kw)                                   # noqa: E731
-    eq, en_names, ecum, vint, risk, nick = read()
+    eq, en_names, ecum, vint, risk, nick, shifted = read()
     # 결산월 — 결산단신이 있으면 그 날짜에서, 없으면 총매출과 맞춰 본다
     starts = Counter()
     for d in docs.values():
@@ -969,19 +1216,32 @@ def one(hist, docs, fin, log=None, ann=None, old=None):
     endmon = int(starts.most_common(1)[0][0]) if starts else (old or {}).get("m") or find_endmon(eq, fin)
     if not endmon:
         return None, "결산월 모름"
-    was = end_months(eq, fin, endmon)                       # 결산월을 바꾼 회사 — 그해 결산월로
-    when = lambda fy, q: fq_end(fy, q, was.get(fy, endmon))                                     # noqa: E731
+    up = year_off(eq, fin, endmon)
+    if up:
+        hist = {**hist, **{x: [[int(r[0]) + up, *r[1:]] for r in hist.get(x) or []] for x in ("q", "rows")}}
+        ann = {str(int(y) + up): v for y, v in (ann or {}).items()}
+        eq, en_names, ecum, vint, risk, nick, shifted = read()
     last = max([*fin, *docs], default="9999")
-    rate = {(fy, q): sum(v[0] or 0 for v in t.values()) / f for fy, qs in eq.items() for q, t in qs.items() for f in [(fin.get(when(fy, q)) or {}).get("rev")] if f and f > 0} if was else {}
-    usual = median(rate.values()) if rate else 1
-    for fy, q in [(fy, q) for fy, qs in eq.items() for q in qs if when(fy, q) > last or abs(rate.get((fy, q), usual) - usual) > .04]:
-        del eq[fy][q]                                       # 아직 안 온 분기(결산월을 바꾼 해는 이력의 해 이름이 겹친다) · 바꾼 해의 짧은 결산
-    for t in [t for t in ecum if when(*t) > last]:
-        del ecum[t]
-    over = [sum(v[0] or 0 for v in t.values()) / f for fy, qs in eq.items() for q, t in qs.items()
-            for f in [(fin.get(when(fy, q)) or {}).get("rev")] if f and f > 0]
-    if len(over) >= 3 and median(over) > 1.3:              # 작은 계가 부문처럼 섞였다
-        eq, en_names, ecum, vint, risk, nick = read(tops=True)
+    written = {fy: m for y, m in ((old or {}).get("was") or {}).items() for fy in range(2000, int(y) + 1)}     # 총매출이 바꾼 뒤부터만 있는 회사는 손으로 적어 둔다(호리이푸드)
+    for again in (False, True):
+        was = written or end_months(eq, fin, endmon)        # 결산월을 바꾼 회사 — 그해 결산월로
+        if was:
+            was = sift(eq, ecum, fin, was, endmon)
+        when = lambda fy, q: fq_end(fy, q, was.get(fy, endmon))                                 # noqa: E731
+        rate = {(fy, q): sum(v[0] or 0 for v in t.values()) / f for fy, qs in eq.items() for q, t in qs.items() for f in [(fin.get(when(fy, q)) or {}).get("rev")] if f and f > 0}
+        usual = median(rate.values()) if rate else 1
+        edge = {y + i for y in was for j in (-1, 1) if was[y] != was.get(y + j, endmon) for i in (-1, 0, 1)}
+        for fy, q in [(fy, q) for fy, qs in eq.items() for q in qs if when(fy, q) > last or fy in edge and abs(rate.get((fy, q), usual) - usual) > .04]:
+            del eq[fy][q]                                   # 아직 안 온 분기(결산월을 바꾼 해는 이력의 해 이름이 겹친다) · 바꾼 해의 짧은 결산
+        for t in [t for t in ecum if when(*t) > last]:
+            del ecum[t]
+        if again or len(rate) < 3 or sorted(rate.values())[-3] <= 1.05:
+            break
+        eq, en_names, ecum, vint, risk, nick, shifted = read(tops=True)        # 작은 계가 부문처럼 섞였다 — 몇 해만 그런 회사도 있다(니테라 「테크니컬 세라믹스」 = 세라믹 + 반도체, 2019년까지)
+    torn = lacking(ecum, fin, when)
+    for fy, q in torn:
+        for x in (q, q + 1):                                # 다음 분기는 줄 빠진 누계를 뺀 값이라 그 줄이 통째로 몰린다
+            (eq.get(fy) or {}).pop(x, None)
     has_op = any(v[1] for t in ecum.values() for v in t.values())
     hist_by_end = {when(fy, q): t for (fy, q), t in ecum.items()}
     col, basis, agree, swap = pick_basis(docs, {when(fy, q): (t, vint[(fy, q)]) for (fy, q), t in ecum.items()} if has_op else None, endmon)
@@ -1071,17 +1331,22 @@ def one(hist, docs, fin, log=None, ann=None, old=None):
     ren = lambda t: {to_t.get(c, c): v for c, v in t.items()}                                # noqa: E731
     told = lambda t: any(v[1] is not None for v in t.values())                               # noqa: E731
     eq = {fy: {q: ren(t) for q, t in qs.items() if told(t)} for fy, qs in eq.items()} if has_op else {}
-    cum = {k: ren(t) for k, t in ecum.items() if told(t)} if has_op else {}
+    cum = {k: ren(t) for k, t in ecum.items() if told(t) and k not in torn} if has_op else {}
     # 판이 엇갈린 채 뺀 분기 — 옮겨 간 몫이 보이거나 재 볼 수 없으면 비운다(문턱은 LEAK 의 실측)
     aim = "ni" if basis in ("순이익", "조정 순이익") or (old or {}).get("b") in ("순이익", "조정 순이익") else "opi"
     all_op = lambda fy: {q: (fin.get(when(fy, q)) or {}).get(aim) for q in (1, 2, 3, 4)}      # noqa: E731
     bad = {(fy, q) for fy, q in risk if q in (eq.get(fy) or {}) and (leak(eq, fy, q, 0) > LEAK[0] or leak(eq, fy, q, 1) > LEAK[1] or slip(eq, fy, q, all_op(fy)) > SLIP)}
+    level = lambda k, fy, q: sorted(abs(v[0]) for n in (-4, -3, -2, -1, 1, 2, 3, 4) if (v := ((eq.get(fy + (q - 1 + n) // 4) or {}).get((q - 1 + n) % 4 + 1) or {}).get(k)) and v[0])     # noqa: E731
+    lump = lambda t, past, fy, q: past and any(share(t, {k}) > .005 and (z := level(k, fy, q)) and abs(t[k][0] or 0) > (1 + .6 * (q - 1)) * z[len(z) // 2] for k in set(t) - set(past))     # noqa: E731
+    bad |= {(fy, q) for fy, qs in eq.items() for q, t in qs.items() if q > 1 and lump(t, cum.get((fy, q - 1)), fy, q)}     # 앞 누계에 없던 줄이 석 달 치가 아니라 누계째 섰다(기토쿠 2025 2분기 식품 15억 엔 — 새로 산 사업부는 앞뒤 한 해와 크기가 맞는다)
     for fy, q in bad:
         del eq[fy][q]
     # 한 해를 한 판으로 — 결산단신(A 올해 칸, B 다음 해 공시의 전년 칸) 먼저, 없으면 EDINET
-    tq = {}
+    tq, mon = {}, {}
     for (st, v), c in tanshin(docs, col).items():
         tq.setdefault(day(st).year + 1, {})[v] = c          # 시작 전날이 결산일 — 다음 해가 끝나는 해다
+        mon[day(st).year + 1] = int(st[5:7])                # 그해의 결산월. 결산월을 막 바꾼 회사는 해마다 다르다(타이미 10월 → 4월 — 하나로 놓으면 2026-07 분기가 2027-01 에 앉는다)
+    tend = lambda fy, q: fq_end(fy, q, mon.get(fy, was.get(fy, endmon)))                         # noqa: E731
     for fy, by in tq.items():
         ca, past = by.get("A") or {}, tq.get(fy - 1) or {}
         for m in (6, 9, 12):
@@ -1105,7 +1370,7 @@ def one(hist, docs, fin, log=None, ann=None, old=None):
                         tab.setdefault(4 * fy + m // 3 + (4 if v == "B" else 0), {})[key] = t
     turns = sorted(p for p, big in turns_of(tab, names_, {4 * fy + m // 3 for fy, by in tq.items() for m in (by.get("A") or {}).get("x") or ()}, who=who).items() if big)
     inside = lambda fy: any(4 * fy + 1 < p <= 4 * fy + 4 or 4 * fy + 5 < p <= 4 * fy + 8 for p in turns)               # noqa: E731
-    table, turn, sure, fair, whole, gens = {}, {}, set(), set(), {}, {}
+    table, turn, sure, fair, whole, gens, swing = {}, {}, set(), set(), {}, {}, set()
     # 새 기준이 시작된 해 -> 점선 글. 이익 이름을 바꾼 해는 그 이름을 적는다
     newly = {(day(min(s.split("/")[0] for s in docs[e]["s"] if s.endswith(d_end(docs[e])))) - timedelta(days=1)).year + 1: b
              for e, b in sorted(swap.items(), reverse=True)}
@@ -1113,12 +1378,12 @@ def one(hist, docs, fin, log=None, ann=None, old=None):
         "이익 기준 바뀜" if y in newly and newly.get(y - 1) is None else "사업부 기준 바뀜")
     clean_docs = not any(d.get("u") for d in docs.values())
     # 결산월을 바꾼 해는 이력의 2024년(2023-04~2024-03)과 결산단신의 2024년(2024-01~12)이 다른 기간이다(다이후쿠) — 따로 돈다
-    both = lambda fy: was.get(fy, endmon) != endmon and tq.get(fy)                             # noqa: E731
+    both = lambda fy: fy in mon and mon[fy] != was.get(fy, endmon)                             # noqa: E731
     for fy, side in [(fy, x) for fy in sorted(set(eq) | set(tq)) for x in ("이력", "공시") if both(fy) or x == "이력"]:
         lone = bool(both(fy))
         ca, cb = ((tq.get(fy) or {}).get(v) or {} if not lone or side == "공시" else {} for v in "AB")
         e, ecs = (eq.get(fy) or {}, cum) if side == "이력" else ({}, {})
-        end_of = when if side == "이력" else lambda y, q: fq_end(y, q, endmon)
+        end_of = when if side == "이력" else tend
         if inside(fy) and docs and agree is not False and (ca or cb):
             mine = [({3 * q: ecs[(fy, q)]}, 4 if vint.get((fy, q)) == "B" else 0, False) for q in (1, 2, 3, 4) if (fy, q) in ecs]
             for q, (t, g, tdnet) in settle(fy, turns, *mine, (cb, 4, True), (ca, 0, True), who=who).items():
@@ -1130,19 +1395,34 @@ def one(hist, docs, fin, log=None, ann=None, old=None):
         a, b = quarters_of(ca, who=who), quarters_of(cb, who=who)
         # 이력의 결산단신 줄은 우리 표가 못 덮은 분기에만 쓴다. 먼저 같은 판의 누계로 빈 달을 메워 빼고(반기 공시만 있는 회사의 2분기), 그다음 그대로
         first = {q: t for q, t in e.items() if all(vint.get((fy, x)) != "B" for x in (q, q - 1) if x) or not docs}
-        spare = {}
+        spare, late, near = {}, {id(t) for t in b.values()}, {}       # late = 다음 해 공시의 값, near = 같은 판의 결산단신·이력 누계를 섞어 뺀 것
         if docs and agree is not False:
             for v, c in (("A", ca), ("B", cb)):
                 own = {3 * q: ecs[(fy, q)] for q in (1, 2, 3, 4) if (fy, q) in ecs and vint.get((fy, q)) == v}
                 for q, t in quarters_of({**own, **c}, who=who).items():
-                    spare.setdefault(q, t)
+                    if v == "A" and (3 * q in c or 3 * q - 3 in c):
+                        near[q] = t
+                    if q not in spare:
+                        spare[q] = t
+                        late |= {id(t)} if v == "B" else set()
             for q, t in e.items():
                 spare.setdefault(q, t)
         own = {**first, **a}                                # 그해 공시의 올해 칸 — EDINET 도 같은 판이다
-        new = b and own and moved(own, b)                   # 다음 해에 사업부를 다시 나눴다(이름이 같아도 값이 옮겨 갔으면)
+        for q, t in near.items():                           # 이력의 누계 줄에 사업부 하나가 빠졌으면(호코 2026 반기 섬유자재) 결산단신 누계로 뺀 쪽이 회사 매출과 맞는다
+            tot, summed = (fin.get(end_of(fy, q)) or {}).get("rev"), lambda x: sum(v[0] or 0 for v in x.values())      # noqa: E731
+            if q in own and q not in a and tot and abs(summed(t) / tot - 1) < .003 < .01 < abs(summed(own[q]) / tot - 1) and not minus(t, names_):
+                own[q] = t
+        ya, yb = ({m: t for m, t in c.items() if m in (3, 6, 9, 12)} for c in ({**{3 * q: ecs[(fy, q)] for q in (1, 2, 3, 4) if (fy, q) in ecs and vint.get((fy, q)) != "B"}, **ca}, cb))
+        # 두 공시의 누계가 똑같은 달까지는 다음 해 공시끼리 뺀 것이 맞다 — 1분기에는 「그 외」에 넣었던 사업부를 반기부터 따로 낸 회사(콜로와이드 시그래스)는 그해 공시끼리 빼면 섞인다
+        # (사업부가 늘어난 것이 아니면 이익까지 같을 때만 — JT 는 3분기에 의약을 빼고 이듬해 조정 영업이익의 정의도 바꿔, 매출만 보면 4분기만 옛 정의로 남는다)
+        split = lambda m: gulf(ya[m], yb[m], 0) <= .003 and any(                                                        # noqa: E731
+            set(ya[x]) != set(ya[m]) == set(yb[m]) == set(yb.get(x) or ()) and (set(ya[x]) < set(ya[m]) or gulf(ya[m], yb[m], 1) <= .003) for x in ya if x < m)
+        tie = max((m for m in ya if m in yb and (split(m) or all(abs((x or 0) - (y or 0)) <= 1.01e6 for k in {*ya[m], *yb[m]} for x, y in zip(ya[m].get(k, (0, 0)), yb[m].get(k, (0, 0)))))), default=0)
+        own.update({q: b[q] for q in own if 3 * q <= tie and q in b})
+        # 다음 해에 사업부를 다시 나눴나(이름이 같아도 값이 옮겨 갔으면). 겹치는 분기가 없으면 누계로 본다(교쿠요 — 1·2분기는 새 기준, 3·4분기는 옛 기준만 있다)
+        new = b and own and (moved(own, b) or not set(own) & set(b) and moved(ya, {m: t for m, t in yb.items() if m in ya and not (set(t) != set(ya[m]) and still(t, ya[m]))}))
         if new and not set(b) >= set(own):
-            use = own                                       # 새 기준이 아직 몇 분기뿐이다 — 이 해는 옛 기준으로 두고 다음 해에 점선을 긋는다
-            turn[end_of(fy + 1, 1)] = say(fy + 1)
+            use = own                                       # 새 기준이 아직 몇 분기뿐이다 — 이 해는 옛 기준으로 둔다
         else:
             use = b if new or not own else {**b, **own}
             if new:
@@ -1152,9 +1432,10 @@ def one(hist, docs, fin, log=None, ann=None, old=None):
             if all(unlike(use[q], t) for t in rest) and not any(unlike(b[q], t) for t in rest):
                 use[q] = b[q]
         if docs and agree is not False and len({**spare, **use}) < 4:    # 그래도 빈 분기 — 판이 달라도 옮겨 간 몫이 안 보일 때만(TOTO 는 반기 결산단신에 표가 없다)
-            mix = quarters_of({**{3 * q: ecs[(fy, q)] for q in (1, 2, 3, 4) if (fy, q) in ecs}, **ca, **cb}, who=who)
+            pile = {**{3 * q: ecs[(fy, q)] for q in (1, 2, 3, 4) if (fy, q) in ecs}, **ca, **cb}
+            mix = quarters_of(pile, who=who)
             for q, t in mix.items():
-                if q not in spare and q not in use and all(leak({**eq, fy: {**mix, **use}}, fy, q, i) <= LEAK[i] for i in (0, 1)):
+                if q not in spare and q not in use and not (q > 1 and lump(t, pile.get(3 * q - 3), fy, q)) and all(leak({**eq, fy: {**mix, **use}}, fy, q, i) <= LEAK[i] for i in (0, 1)):
                     spare[q] = t
         # 해 중간에 사업부를 옮겨 한 분기가 음수로 나오면(미쓰비시중공업 2024 2분기 — 물류기기가 중단사업으로 빠졌다) 다른 판끼리 뺀 것을 쓴다
         for q in [q for q, t in {**spare, **use}.items() if minus(t, names_)]:
@@ -1168,6 +1449,14 @@ def one(hist, docs, fin, log=None, ann=None, old=None):
             use.pop(q, None)
             if good:
                 use[q] = good[0]
+        full = {**spare, **use}
+        odd = not new and any(id(x) in late and id(y) not in late and max(share(x, set(x) - set(y)), share(y, set(y) - set(x))) > .02 for x in full.values() for y in full.values())
+        if new and use is own or odd:                       # 새 기준이 시작되는 자리에 점선 — 다음 해 1분기, 다음 해 공시로만 채운 분기가 끼었으면 오가는 자리마다(포커스시스템즈 2026년 1·2분기)
+            row = [(q, id(t) in late and not any(set(t) == set(ya[m]) != set(yb[m]) for m in ya if m in yb)) for q, t in sorted({**spare, **use}.items(), key=lambda x: x[0])]
+            for (q, x), (_q, y) in zip([*row, (5, True)], [(0, False), *row]):
+                if x != y and (at_ := end_of(fy, q) if q < 5 else end_of(fy + 1, 1)) not in turn:
+                    turn[at_] = say(fy + 1) if x else "사업부 기준 바뀜"
+                    swing |= {at_} if odd else set()
         for q, t in {**spare, **use}.items():
             end = end_of(fy, q)
             table[end] = t
@@ -1182,23 +1471,34 @@ def one(hist, docs, fin, log=None, ann=None, old=None):
                 whole[end] = (.5, 1.1 * (tot + sold) / tot)
             if all(f"{fy}-{x}" in (old or {}) for x in (q, q - 1) if x):
                 whole[end] = (.5, 1.5) if "b" in old else (.85, 1.3)      # 옛 글에서 읽은 표도 계와 맞춰 본 것이다(회사마다 맞춘 눈이면 더 믿는다)
+    for end, t in strays(docs, col, {endmon, *mon.values()}).items():
+        if end not in table and not minus(t, names_):
+            table[end] = t
+            (sure if clean_docs else fair).add(end)
     if any(inside(fy) for fy in tq):                        # 해 중간에 바꾼 회사 — 기준 번호가 달라지는 첫 분기에 점선
         ends = sorted(gens)
         for x, y in zip(ends, ends[1:]):
             if gens[x] != gens[y] and y not in turn:
                 turn[y] = "사업부 기준 바뀜"
+    for y in shifted:
+        if y - 1 not in tq and y in eq:                     # 결산단신이 있는 해는 위에서 어느 판을 쓸지까지 정했다
+            turn.setdefault(when(y, 1), say(y))
     for t, txt in ((old or {}).get("t") or {}).items():
         turn[when(*(int(x) for x in t.split("-")))] = txt
     for y in newly:                                         # 옮겨 간 몫이 작아도 회사가 이익 이름을 바꿨으면 적는다
         if newly.get(y - 1) is None and newly[y] != "부문이익" and say(y) not in turn.values():
-            turn[when(y, 1)] = say(y)
-    sums = [([when(fy, x) for x in range(1, m // 3 + 1)], by[v][m]) for fy, by in sorted(tq.items()) for v in "AB" if v in by for m in (6, 9, 12) if m in by[v]]
+            turn[tend(y, 1)] = say(y)
+    sums = [([tend(fy, x) for x in range(1, m // 3 + 1)], by[v][m]) for fy, by in sorted(tq.items()) for v in "AB" if v in by for m in (6, 9, 12) if m in by[v]]
     sums += [([when(fy, x) for x in range(1, q + 1)], t) for (fy, q), t in sorted(cum.items()) if q > 1]
     table = rejoin({e: t for e, t in table.items() if e >= FROM}, sums)
     if not table:
         return None, "이익 칸이 없음"
     rev_t = {n: c for c, n in sorted(to_t.items(), key=lambda x: max(at[x[0]]))}              # 한 태그에 이력 둘이 붙었으면 나중까지 쓴 이름
     table = link_years(table, en_names, {**t_label, **{n: t_label.get(n) or en_names[c][0] for n, c in rev_t.items()}}, {n: en_names[c][1] for n, c in rev_t.items() if en_names[c][1]})
+    for t in swing:                                         # 이름을 다 잇고 나니 같은 줄들이면 오간 것이 아니다(후타바전자 — 분기마다 영어·일본어 이름)
+        x, y = max((e for e in table if e < t), default=None), min((e for e in table if e >= t), default=None)
+        if not x or not y or max(share(table[p], set(table[p]) - set(table[q])) for p, q in ((x, y), (y, x))) <= .02:
+            turn.pop(t, None)
     table, why = clean(table, fin, basis or (old or {}).get("b"), sure, fair, whole, log)
     table = {e: table[e] for e in run_on(sorted(table))}
     if len(table) < MIN_Q:
@@ -1221,8 +1521,14 @@ def one(hist, docs, fin, log=None, ann=None, old=None):
         taken.add(nm)
         show.append(nm)
     ends = sorted(table)
+    marks = marks_of(table, ends, turn)
+    over = [(e, sum(v[0] or 0 for v in table[e].values()) / fin[e]["rev"]) for e in ends if (fin.get(e) or {}).get("rev")]
+    for i in range(3, len(over) - 2):                       # 이력은 부문끼리 주고받은 매출까지, 결산단신 표는 바깥 매출만 — 이익률이 계단처럼 뛴다(NTT·미쓰비시전기 2024-06)
+        a, b = [r for _e, r in over[max(0, i - 4):i]], [r for _e, r in over[i:i + 4]]
+        if min(a) > 1.04 and max(a) - min(a) < .03 and max(abs(r - 1) for r in b) < .01 and all(e != over[i][0] for e, _t in marks):
+            marks = sorted([*marks, [over[i][0], "매출 기준 바뀜"]])
     pts = [[e, 3, [pair(table[e], k)[0] for k in order], [pair(table[e], k)[1] for k in order]] for e in ends]
-    return {"names": show, "b": basis or (old or {}).get("b") or guess_basis(table, fin), "cur": "JPY", "pts": pts, "marks": marks_of(table, ends, turn)}, ""
+    return {"names": show, "b": basis or (old or {}).get("b") or guess_basis(table, fin), "cur": "JPY", "pts": pts, "marks": marks}, ""
 
 
 def pair(t, k):
@@ -1241,41 +1547,72 @@ def weight(table, k):
     return (not any(k in table[e] for e in last), -now, -sum((t.get(k, (0, 0))[0] or 0) for t in table.values()), str(k))
 
 
+def wide(rates):
+    """[부문 합 ÷ 총매출 | None(그날 끝난 분기가 아니다)] -> [그 회사의 보통 배수에서 벗어난 크기]. 부문끼리 주고받은 매출까지 적거나(세프테니 1.018배) 자리값을
+    뺀(조이풀혼다 .968배) 회사는 늘 같은 배수라, 1 에 대 보면 엉뚱한 달이 이긴다. 여섯 분기가 안 되면 그냥 1 에 댄다."""
+    got = [r for r in rates if r is not None]
+    mid = median(got) if len(got) >= 6 else 1
+    mid = mid if .9 <= mid <= 1.35 else 1
+    return [1 if r is None else abs(r / mid - 1) for r in rates]
+
+
 def find_endmon(eq, fin):
     best = None
     for m in (3, 12, 6, 9, 1, 2, 4, 5, 7, 8, 10, 11):
-        errs = []
+        rates = []
         for fy, qs in eq.items():
             for q, t in qs.items():
                 f = (fin.get(fq_end(fy, q, m)) or {}).get("rev")
                 s = sum(v[0] or 0 for v in t.values())
                 if f and f > 0 and s > 0:
-                    errs.append(abs(s - f) / f)
-        if len(errs) >= 3:
-            c = (median(errs), -len(errs), m)
+                    rates.append(s / f)
+        if len(rates) >= 3:
+            c = (median(wide(rates)), -len(rates), m)
             best = min(best, c) if best else c
     return best[2] if best and best[0] <= .05 else None
+
+
+def year_off(eq, fin, endmon):
+    """이력의 해 이름이 「끝나는 해」 에서 몇 해 어긋났나 -> 0 | 1 | -1. 1월 20일 결산 두 곳(다이도·타카쇼)은 시작한 해로 불러 막대가 통째로 한 해 앞에 앉았다 —
+    매출이 고른 회사라 10% 검산은 지나갔고, 한 해 뒤에 놓으면 서른 분기가 다 총매출과 똑같다."""
+    fit = {}
+    for off in (0, 1, -1):
+        got = [abs(sum(v[0] or 0 for v in t.values()) / f - 1) < .004 for fy, qs in eq.items() for q, t in qs.items() for f in [(fin.get(fq_end(fy + off, q, endmon)) or {}).get("rev")] if f and f > 0]
+        fit[off] = sum(got), len(got)
+    best = max(fit, key=lambda o: fit[o][0])
+    return best if fit[best][0] >= max(6, .8 * fit[best][1]) and fit[0][0] <= .3 * fit[0][1] else 0
+
+
+def astray(fin):
+    """-> 그날 끝난 분기의 총매출은 없고 한두 달 옆에 있나(그 달에 끝나는 분기가 아니다 — 월드 2020·2021 은 3월 결산인데 2월로 놓여 있었다)."""
+    mon = lambda e: int(e[:4]) * 12 + int(e[5:7])                                            # noqa: E731
+    has = {mon(e) for e, v in fin.items() if (v.get("rev") or 0) > 0}
+    return lambda e: mon(e) not in has and bool(has & {mon(e) + i for i in (-2, -1, 1, 2)})
 
 
 def end_months(eq, fin, main):
     """결산월을 바꾼 회사(다이후쿠·스미토모중기 3→12월, 닛폰하우스 10→4월)의 {회계연도: 그해 결산월}. 안 바꿨으면 {}.
 
     한 결산월로 다 놓으면 바꾸기 전(후) 해가 한 분기씩 밀린다 — 매출이 고른 회사는 10% 검산도 지나간다. 분기 합이 다른 달 자리의 총매출과는 1% 안으로 맞고
-    `main` 자리와는 3% 넘게 어긋나는 해가 한쪽 끝에 몰려 있을 때만 그쪽 해들을 그 달로 본다(부문 합이 늘 총매출의 95% 인 회사는 어긋난 것이 아니다)."""
-    err = {}
+    `main` 자리와는 3% 넘게 어긋나는 해가 한쪽 끝에 몰려 있을 때만 그쪽 해들을 그 달로 본다(부문 합이 늘 총매출의 95% 인 회사는 어긋난 것이 아니다).
+    어긋난 크기는 그 회사의 보통 배수에 대고 잰다(wide — 세프테니 9→12월은 늘 1.018배라 1% 안에 못 들었다)."""
+    rate, off = {}, astray(fin)
     for fy, qs in eq.items():
         for m in range(1, 13):
             for q, t in qs.items():
-                f, x = (fin.get(fq_end(fy, q, m)) or {}).get("rev"), sum(v[0] or 0 for v in t.values())
-                if f and f > 0 and x > 0:
-                    err.setdefault(m, {}).setdefault(fy, []).append(abs(x / f - 1))
-    base = err.get(main) or {}
-    cost = lambda by, fys: sum(min(x, .15) for fy in fys for x in by.get(fy) or ())           # noqa: E731
+                end, x = fq_end(fy, q, m), sum(v[0] or 0 for v in t.values())
+                f = (fin.get(end) or {}).get("rev")
+                if x > 0 and (f and f > 0 or not f and off(end)):
+                    rate.setdefault(m, {}).setdefault(fy, []).append(x / f if f else None)
+
+    errs = lambda by, fys: wide([r for fy in fys for r in by.get(fy) or ()])                  # noqa: E731
+    base = rate.get(main) or {}
+    cost = lambda by, fys: sum(min(x, .15) for x in errs(by, fys))                             # noqa: E731
     ys, best = sorted(eq), None
-    for m, by in err.items():
+    for m, by in rate.items():
         for i in range(1, len(ys) + 1) if m != main else ():
             for side, keep in ((ys[:i], ys[i:]), (ys[-i:], ys[:-i])):
-                a, b = ([x for fy in side for x in y.get(fy) or ()] for y in (by, base))
+                a, b = errs(by, side), errs(base, side)
                 if len(a) < 2 or len(a) < .7 * len(b) or median(a) > .012 or b and median(b) < .03 or not b and len(a) < 4:
                     continue
                 c = (round(cost(by, side) + cost(base, keep), 3), len(side), m, side)
@@ -1284,6 +1621,38 @@ def end_months(eq, fin, main):
         return {}
     _c, _n, m, side = best
     return {fy: m for fy in (range(side[0] - 2, side[-1] + 1) if side[0] == ys[0] else range(side[0], side[-1] + 2))}
+
+
+def sift(eq, ecum, fin, was, main):
+    """결산월을 바꾼 해 앞뒤 — 이력은 짧은 결산과 다음 해를 같은 해 이름에 겹쳐 두어 한 표에 두 기간이 섞인다(시코쿠카세이 2023년 1분기: 化学品은 2022년 4~6월,
+    建材는 2023년 1~3월). 합이 회사 총매출과 0.2% 안으로 맞는 누계표만 남기고, 맞는 표가 많은 결산월로 그해를 놓는다. 합이 늘 총매출과 같은 회사에서만 본다."""
+    rev = lambda fy, q, m: (fin.get(fq_end(fy, q, m)) or {}).get("rev")                       # noqa: E731
+    size = lambda t: sum(v[0] or 0 for v in t.values())                                      # noqa: E731
+    all_ = [size(t) / f for fy, qs in eq.items() for q, t in qs.items() for f in [rev(fy, q, was.get(fy, main))] if f and f > 0]
+    mid = median(all_) if all_ else 1
+    if len(all_) < 6 or not mid or median(abs(x / mid - 1) for x in all_) > .0005:
+        return was
+    off, months_ = astray(fin), {main, *was.values()}
+    turn = {y for fy in {*eq, *was} if was.get(fy, main) != was.get(fy + 1, main) for y in (fy, fy + 1)}
+    was = dict(was)
+    for fy in sorted({y + i for y in turn for i in (-1, 0, 1)} & {*eq, *(t[0] for t in ecum)}):
+        def fits(t, qs, m):
+            fs = [rev(fy, q, m) for q in qs]
+            if all(fs):                                     # 겹쳐 놓인 두 해만 빡빡하게 본다 — 그 앞뒤 해는 다시 낸 매출일 수도 있다
+                return abs(size(t) / sum(fs) / mid - 1) <= (.002 * (1 + (len(qs) == 1)) if fy in turn else .012)
+            return None if not any(off(fq_end(fy, q, m)) for q, f in zip(qs, fs) if not f) else False
+        good = {m: ({q: fits(ecum[(fy, q)], range(1, q + 1), m) for q in (1, 2, 3, 4) if (fy, q) in ecum},
+                    {q: fits(t, (q,), m) for q, t in (eq.get(fy) or {}).items()}) for m in months_}
+        yes = lambda m, i: sum(x is True for x in good[m][i].values())                         # noqa: E731
+        m = max(months_, key=lambda m: (yes(m, 1), yes(m, 0), m == was.get(fy, main), -m))
+        was[fy] = m
+        for q in (1, 2, 3, 4):
+            no = lambda x: x is False or x is None and q == 4 and fy in turn                   # noqa: B023,E731 — 바꾼 해의 마지막 토막은 석 달이 아닐 수 있다(니토리 13개월 결산)
+            if (fy, q) in ecum and no(good[m][0][q]):
+                del ecum[(fy, q)]
+            if q in (eq.get(fy) or {}) and no(good[m][1][q]):
+                del eq[fy][q]
+    return was
 
 
 def rejoin(table, sums):
@@ -1343,9 +1712,10 @@ INVEST = re.compile(r"投資|インキュ|ベンチャ|キャピタル|ファン
 
 
 def minus(t, label):
-    """매출이 음수로 나온 사업부가 있나(표의 2% 넘게) — 기준이 다른 두 누계를 뺐다는 뜻이다. 평가손이 매출인 투자 사업은 정말 음수다."""
+    """매출이 음수로 나온 사업부가 있나(표의 0.5% 넘게) — 기준이 다른 두 누계를 뺐다는 뜻이다(교세라 4Q21 「その他」 −46억 엔).
+    평가손이 매출인 투자 사업은 정말 음수다. 손실이 음수 매출보다 더 큰 줄도 진짜다(노무라 2021-03 홀세일 — 아케고스 손실 −1,659억 엔). 이익을 안 적은 줄은 안 그리니 안 본다."""
     size = sum(abs(v[0]) for v in t.values() if v[0])
-    return any(v[0] and v[0] < -.02 * size and not INVEST.search(label(k)) for k, v in t.items())
+    return any(v[0] and v[1] and v[0] < -.005 * size and v[1] >= v[0] and not INVEST.search(label(k)) for k, v in t.items())
 
 
 def run_on(ends):
@@ -1379,7 +1749,13 @@ def marks_of(table, ends, turn):
     """사업부 기준이 바뀐 첫 분기 — 회사가 옛 분기를 새 기준으로 다시 낸 자리(turn), 또는 없어진 줄과 생긴 줄이 함께 있고 몫이 5% 를 넘을 때.
     네 분기 안에 돌아오는 줄은 없어진 것이 아니다(리솔 재생에너지 — 팔린 분기에만 매출이 선다). 한쪽만 있어도 합이 그만큼 줄거나 늘지 않았으면 다른 줄로
     들어갔거나 다른 줄에서 갈라진 것이다(SWCC FY2019 — 통신·디바이스 두 줄이 전장으로 들어갔다)."""
-    out = [[e, turn[e]] for e in ends[1:] if e in turn]
+    begin = {}
+    for t, txt in turn.items():                             # 새 기준의 첫 분기가 비어 있으면 그다음에 선 분기로
+        e = next((x for x in ends if x >= t), None)
+        if e and ends[0] < t:
+            begin.setdefault(e, txt)
+    turn = begin
+    out = [[e, turn[e]] for e in sorted(turn)]
     live = lambda e: {k for k, v in table[e].items() if v[1] is not None}                   # noqa: E731
     size = lambda e, ks=None: sum(v[0] or 0 for k, v in table[e].items() if ks is None or k in ks)          # noqa: E731
     for i, (a, b) in enumerate(zip(ends, ends[1:])):
@@ -1387,7 +1763,9 @@ def marks_of(table, ends, turn):
         new = live(b).difference(*(live(e) for e in ends[max(0, i - 3):i + 1]))
         gone, come = size(a, lost), size(b, new)
         kept = gone > .1 * size(a) and size(b) > size(a) - gone / 2 or come > .1 * size(b) and size(b) < size(a) + come / 2
-        if b not in turn and (lost and new and max(share(table[a], lost), share(table[b], new)) > .05 or (lost or new) and kept):
+        x, y = share(table[a], lost), share(table[b], new)
+        swap = min(share(table[a], live(a) - live(b)), share(table[b], live(b) - live(a)))      # 없어진 줄과 생긴 줄이 함께 크면 네 분기 안에 돌아와도 기준이 오간 것이다(이토추에넥스 2025-12)
+        if b not in turn and (lost and new and (max(x, y) > .05 or min(x, y) > .02) or (lost or new) and kept or swap > .05):
             out.append([b, "사업부 기준 바뀜"])
     return sorted(out)
 
@@ -1406,6 +1784,54 @@ def guess_basis(table, fin):
     return "부문이익"
 
 
+def lacking(ecum, fin, when):
+    """이력의 누계표 가운데 사업부 줄 하나가 통째로 빠진 것 -> {(해, 분기)}. 연간 표에는 있는 줄이 석 달·반년·아홉 달 표에 없고, 합도 회사 매출보다 꼭 그 몫만큼 모자란다
+    (사이버에이전트 2018~2021년 — 해마다 이백억 엔씩 잃던 미디어 줄이 분기 표에 없어 광고·게임만 선 막대가 됐다. 극동개발 주차, 가나데비아 탈탄소)."""
+    out = set()
+
+    def rate(fy, q):
+        f = [(fin.get(when(fy, x)) or {}).get("rev") for x in range(1, q + 1)]
+        return sum(v[0] or 0 for v in ecum[(fy, q)].values()) / sum(f) if all(f) and sum(f) > 0 else None
+    for fy, q in ecum:
+        base = (fy, 4) if q < 4 else (fy, 3)
+        if base not in ecum:
+            continue
+        full, r, r0 = ecum[base], rate(fy, q), rate(*base)
+        gone = [k for k in full if k not in ecum[(fy, q)]]
+        if not gone or not r or not r0 or r0 > 1.03:       # 회사 매출을 넘는 연간 표의 줄은 작은 계다(가오 「컨슈머 프로덕츠」 · GS유아사 「자동차 전지」)
+            continue
+        w, o = (sum(abs(full[k][i] or 0) for k in gone) / (sum(abs(v[i] or 0) for v in full.values()) or 1) for i in (0, 1))
+        if (w > .02 or w > .01 and o > .2) and abs(r0 - r - w * r0) < .35 * w:
+            out.add((fy, q))
+    return out
+
+
+def holes(table, part):
+    """앞뒤 분기에는 있는 사업부 줄이 그 분기에만 비었는데 합이 꼭 그만큼 어긋난 분기 -> {끝날: 까닭}. 총매출과 1할까지는 어긋나도 두기 때문에 따로 본다.
+
+    모자라면 표가 줄을 빠뜨린 것이고(이력이 NTT 지역통신·동양수산 「그 외」 를 석 달 표에서 놓쳤다), 앞 석 달들의 누계만큼 남으면 연간 표만
+    사업부를 다시 나눈 것이다 — 그 누계가 다른 줄의 결산 분기에 얹힌다(반다이남코 4Q22 — 크리에이션 143억 엔이 영상음악에 들어갔다)."""
+    rev = {e: {k: v[0] or 0 for k, v in t.items() if v[0] or v[1]} for e, t in table.items() if e in part}
+    es, out = sorted(rev), {}
+    big = lambda e, k: abs(table[e][k][1] or 0) / (sum(abs(v[1] or 0) for v in table[e].values()) or 1)                # noqa: E731 — 이익에서 차지하는 몫
+    for i, e in enumerate(es[1:], 1):
+        mine, tot = rev[e], sum(rev[e].values()) / part[e]
+        gone = {k: v for k, v in rev[es[i - 1]].items() if k not in mine}
+        if not gone or len(run_on([es[i - 1], e])) < 2:     # 앞 분기가 한 해 넘게 떨어져 있다
+            continue
+        ref = part[es[i - 1]]
+        for j in range(max(0, i - 3), i):                   # 남는다 — 그 해 앞 분기들의 합만큼
+            past = sum(rev[x].get(k, 0) for x in es[j:i] for k in gone)
+            if past > .01 * tot and abs((part[e] - 1) * tot - past) <= max(.03 * past, 2e6) and abs(ref - 1) < .01:
+                out[e] = f"연간 표만 나눔이 다름 {part[e]:.2f}"
+        back = next((x for x in es[i + 1:i + 6] if all(k in rev[x] for k in gone)), None)
+        if back and set(mine) <= set(rev[es[i - 1]]) | set(rev[back]) and abs(part[back] - ref) < .06:
+            lack = sum(rev[es[i - 1]][k] / sum(rev[es[i - 1]].values()) + rev[back][k] / sum(rev[back].values()) for k in gone) / 2 * ref
+            if lack > .05 or lack > .01 and sum(big(x, k) for x in (es[i - 1], back) for k in gone) > .2:
+                out.update({x: f"빈 줄 {lack:.0%}" for x in es[i:es.index(back)] if abs((ref + part[back]) / 2 - part[x] - lack) <= .4 * lack})
+    return out
+
+
 def clean(table, fin, basis, sure=(), fair=(), whole={}, log=None):
     """의심스러운 분기를 뺀다 -> (표, 까닭). 이익은 합 검산이 매출처럼 딱 떨어지지 않아 세 겹으로 본다."""
     say = (lambda e, w: log.append((e, w))) if log is not None else (lambda e, w: None)
@@ -1422,6 +1848,11 @@ def clean(table, fin, basis, sure=(), fair=(), whole={}, log=None):
             for t in out.values():
                 if k in t:
                     t[k] = (t[k][0], None)
+    # 매출 없는 줄 하나만 남은 분기 — 이력이 큰 줄을 다 놓친 표다(프리비트 2021~2023년 석 달 표는 「그 외 −4백만 엔」 뿐이었다)
+    for e, t in list(out.items()):
+        if len(t) < 2 and not any(v[0] for v in t.values()) and any(len(x) > 1 for x in out.values()):
+            say(e, "매출 없는 줄 하나뿐")
+            del out[e]
     # 매출은 있는데 이익이 빈 사업부가 큰 분기 — 사업부가 빠진 막대를 세우지 않는다(이력은 회사 고유 부문의 이익을 자주 못 담았다: 소지쯔)
     for e, t in list(out.items()):
         size = sum(abs(v[0] or 0) for v in t.values())
@@ -1439,9 +1870,14 @@ def clean(table, fin, basis, sure=(), fair=(), whole={}, log=None):
         if abs(r - 1) > .10 and not steady and not (e in sure and .5 <= r <= 1.5) and not (e in whole and whole[e][0] <= r <= whole[e][1]):
             say(e, f"매출 합 {r:.2f}")
             del out[e]
+    for e, w in holes(table, part).items():
+        if e in out and e not in whole:
+            say(e, w)
+            del out[e]
     # ② 본사 비용(이익 합 − 회사 이익)이 다른 분기와 동떨어진 칸
     aim = "ni" if basis in ("순이익", "조정 순이익") else "opi"
-    res = {e: sum(v[1] or 0 for v in t.values()) - fin[e][aim] for e, t in out.items() if (fin.get(e) or {}).get(aim) is not None}
+    res = {e: min((sum(v[1] or 0 for v in t.values()) - fin[e][k] for k in {aim, "opi"} if fin[e].get(k) is not None), key=abs)       # 순이익으로 바꾸기 전의 해는 영업이익이다(인펙스 2022년까지)
+           for e, t in out.items() if (fin.get(e) or {}).get(aim) is not None}
     if len(res) >= 6 and basis not in ("매출총이익", "공헌이익"):
         mid = median(res.values())
         mad = median(abs(r - mid) for r in res.values())
@@ -1450,6 +1886,8 @@ def clean(table, fin, basis, sure=(), fair=(), whole={}, log=None):
         ends = sorted(res)
         for i, e in enumerate(ends):
             if e in sure or e in whole and whole[e][0] == .5 or abs(res[e] - mid) <= max(8 * mad, .6 * size):
+                continue
+            if abs(res[e]) <= max(2e6, .03 * size):        # 부문 합이 회사 이익과 똑같다 — 본사 비용을 부문에 다 나눠 실은 해다(다이호공업 2025년~)
                 continue
             # 회사 이익만 튀고 사업부 합은 여느 분기 같으면 진짜 일회성이다(JT 2024-12 캐나다 충당금) — 사업부 쪽이 튄 칸만 뺀다
             side = [total[x] for x in ends[max(0, i - 4):i] + ends[i + 1:i + 5]]

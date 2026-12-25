@@ -21,14 +21,14 @@
 | `backfill_us.yml` | 손으로만 | `data/financials_backfill.json` — financials.json 에 직접 쓰면 numbers.yml 이 옛 판으로 덮는다(12/21 2,043곳 날아감). scrape_fin.py 가 시작할 때 같은 판(FIN_VER)·더 새것만 받아들인다. |
 | `fcst.yml` | 25분 루프 | `data/forecast.json` (연간 표 컨센서스) |
 | `cons.yml` | 하루 세 번(06:23·18:23·00:53 KST) 20분 | `data/nq_cons_auto.json` (다음 분기 매출 컨센서스 — 야후) |
-| `segments.yml` | 30분 | `data/segments_sec.json` · `data/segments_edgar.json` · `data/segments_fpi.json` · `data/financials_fpi.json` · `data/rpo_us.json` |
+| `segments.yml` | 30분 | `data/segments_sec.json` · `data/segments_edgar.json` · `data/segments_fpi.json` · `data/financials_fpi.json` · `data/rpo_us.json` · `data/acq_us.json` · `data/geo_year.json` |
 | `monthly.yml` | 10분 | `data/monthly_nums_jp.json` (월매출 수치 — 첨부 PDF) · `data/monthly_web_jp.json` (월매출 — 流通ニュース) · `data/monthly_ir_jp.json` (월매출 — 회사 IR) |
 | `segments_edinet.yml` | 하루 1번 | `data/segments_jp_hist.json` (EDINETDB_KEY 있을 때만 · 12/11 전엔 돌리는 워크플로가 없어 10월에 멈춰 있었다) |
 | `holders.yml` | 주 2회(월·목 19:47 UTC) | `data/holders.json` · `data/holders_watch.json` (주요 주주 표 — `scrape_holders_watch.py` 가 새 공시 난 회사를 찾고 `ai_holders.py` 가 그 회사만 Claude 로 다시 정리. **미국·한국만** — 일본은 주간 예약 세션이 `tools/ai/HOLDERS_JP_WEEK.md` 대로 같은 파일을 고친다(키 없이 InvestingWiki EDINET 목록 한 번으로 한 주치 5% 보고). holders.json 은 이 둘이 같이 쓰는 예외 — 시장이 달라 줄이 안 겹친다. 12/14) |
 | `geo_jp.yml` | 30분 + 이어달리기 | `data/geo_jp.json` (일본 지역별 매출·수주 — 최근 TDnet + 옛 JPX 보관소 거슬러 받기 + 수주·지역 둘째 규칙 다시 읽기, 세 갈래 · poppler 를 깐다. 12/24 의 `data/ord_txt_jp.json`·`ord_jp_hist.json`·`ord_mcp_jp.json` 은 읽기만 한다 — 어느 워크플로도 안 쓴다) |
 | `ai_seg.yml` | 30분 | `data/segments_aipr.json` (AI 사업부 판독 — 최근 분기 보도자료) |
 | `seg_hand_ai.yml` | 하루 세 번(10:17·18:17·22:17 KST) | `data/seg_hand_ai.json` (손값 홍콩 사업부의 새 반기 — `ai_seg_hand.py` 가 공고 PDF 를 AI 로 읽어 우리 이름으로. 12/17) |
-| `hand_next.yml` | 두 시간마다(19분) | `data/hand_next.json` (손값 `data/seg_hand` 뒤의 새 기간 — 사업부·지역·수주를 새 공시에서 저절로 잇는다. AI 없음, `hand_next.py`·`handread.py`. 12/24) |
+| `hand_next.yml` | 두 시간마다(19분) | `data/hand_next.json` (손값 `data/seg_hand` 뒤의 새 기간 — 사업부·지역·수주·사업부별 이익을 새 공시에서 저절로 잇는다. AI 없음, `hand_next.py`·`handread.py`. 12/24) |
 | `qa_jp.yml` | 하루 두 번(10:23·18:23 KST) + 이어달리기 · 12조각 동시 → `save` 가 합쳐 한 번 푸시 | `data/qa_jp.json` · `data/qa_ai_jp.json` · `data/qa/jp_*.json` (일본 결산설명회 질의응답 — 상세창 컨콜 탭) |
 | `qa_us.yml` | 하루 두 번(09:41·21:41 KST) + 이어달리기 | `data/qa_us.json` · `data/qa_us_ir.json`(회사 IR 대본) · `data/qa_ai_us.json` · `data/qa/us_*.json` (미국 컨콜 — 모틀리풀 원문, GPT 정리) |
 | `codex_refresh.yml` | 하루 한 번(06:17 KST) | Actions 캐시 `codex-auth-*` (코덱스 로그인 — 잠가 둔 auth.json, 공개 저장소라 커밋하지 않는다. 매일 일부러 갱신해 새 토큰 저장, 다른 코덱스 워크플로는 `.github/scripts/codex_auth.sh` 로 읽기만) |

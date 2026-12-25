@@ -4,9 +4,11 @@
 손으로 옮긴 사업부·지역·수주(seg·geo·ord)는 그 날에 멈춰 있다. 이름이 우리가 붙인 한글이라 수집기가 이어 줄 수도 없었다.
 그런데 새 공시에는 늘 '작년 같은 기간' 칸이 있고, 그 숫자를 우리는 이미 안다. **작년 숫자를 열쇠로 줄을 찾고 그 줄의 올해
 칸을 읽는다** — 이름은 전혀 안 본다(읽는 법과 검산은 handread.py, 세 시장이 한 벌).
+**사업부별 이익(sop)은 작년 이익과 작년 매출이 같은 표의 같은 칸에서 함께 맞을 때만** 읽는다(handsop.py). 이익은 합이 총매출과
+맞는지로 걸러지지 않고 부호가 갈려 우연히 맞기 쉬워서다.
 
   홍콩  data/earnings_hk.json 의 공고 PDF
-  미국  8-K(2.02) 첨부 보도자료 · 6-K · 10-Q·10-K·20-F 의 XBRL(기간이 꼬리표에 적혀 있어 가장 단단하다)
+  미국  8-K(2.02) 첨부 보도자료 · 6-K(이익 축은 본문까지) · 10-Q·10-K·20-F 의 XBRL(기간이 꼬리표에 적혀 있어 가장 단단하다)
   일본  JPX 상장회사 정보(www2.jpx.co.jp)의 결산단신·결산설명자료 PDF
 
 **안 맞으면 안 싣는다.** 까닭은 asked 에 적고, 같은 공시는 다시 받지 않는다(읽는 법 판 VER 이 오르면 다시 본다).
@@ -15,6 +17,7 @@
     python hand_next.py                          # 새 공시가 난 회사 전부
     python hand_next.py hk:01055 us:GD           # 몇 종목만
     python hand_next.py --replay hk 40           # 되짚기 시험: 마지막 기간을 뺀 손값으로 그 공시를 다시 읽어 견준다(저장 안 함)
+    python hand_next.py --replay hk 40 sop       # 한 축만(seg·geo·ord·sop)
 """
 import functools
 import json
@@ -33,6 +36,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 import handread as hr
+import handsop as hs
 from scrape_fin_intl import stocks_of
 
 HERE = Path(__file__).parent
@@ -165,7 +169,7 @@ class Axis:
 
     def upto(self, end):
         """end 앞의 기간만 남긴 사본(되짚기)."""
-        a = object.__new__(Axis)
+        a = object.__new__(type(self))
         a.__dict__.update(self.__dict__)
         a.per, a.rv = {e: v for e, v in self.per.items() if e < end}, {}
         return a
@@ -272,6 +276,78 @@ def read_axis(a, doc, end, rev):
     return None, whys[0] if whys else "앞 기간이 모자라 누계를 못 뺌"
 
 
+class OpAxis(Axis):
+    """사업부별 이익(sop) — 이익(per)과 나란히 그 표의 매출(rr)을 든다. 새 공시에서 줄을 찾는 열쇠가 둘이라야 해서다."""
+
+    def __init__(self, rec, ax="sop", more=()):
+        super().__init__(rec, ax, more)
+        self.cur = self.g.get("cur") or self.cur
+        self.rr = {}
+        for r in list(self.g.get("periods") or []) + list(more):
+            if r.get("months") == self.cad and r.get("end") in self.per and r["end"] not in self.rr:
+                self.rr[r["end"]] = {n: float(x) for n, x in (r.get("r") or {}).items() if x is not None}
+
+    def both(self, end, k):
+        """end 로 끝나는 k 칸의 (이익 합, 매출 합, 이익 폭, 매출 폭) 또는 None. 어느 기간에 이익이 빈 이름이 있으면 0 인지 못 옮긴 것인지
+        모르므로 None — 매출은 그 이름만 모르는 것(None)으로 둔다."""
+        es = [near(self.per, shift(end, -self.cad * i)) for i in range(k)]
+        if None in es or any(not self.per[e] or set(self.per[e]) != set(self.per[es[0]]) for e in es):
+            return None
+        ns = [n for n in self.g.get("names") or [] if n in self.per[es[0]]]
+        V = {n: round(sum(self.per[e][n] for e in es), 6) for n in ns}
+        R = {n: round(sum(self.rr[e][n] for e in es), 6) if all(n in self.rr.get(e, {}) for e in es) else None for n in ns}
+        w = lambda d: sum(min((hr.step_of(round(x, 6)) for x in d.get(e, {}).values() if x), default=0) for e in es)      # noqa: E731
+        return V, R, w(self.per), w(self.rr)
+
+
+def read_sop(a, doc, end, rev, seg=None):
+    """새 공시(doc)에서 end 로 끝나는 한 칸의 사업부별 이익·매출 -> ({"v", "r"}, 정보) 또는 (None, 까닭). 읽는 법과 검산은 handsop.py.
+    seg = 사업부 매출 축의 (작년 값표, 올해 값표) — 작년 매출이 그 축과 같은 이름은 올해도 같아야 한다."""
+    pend, whys = shift(end, -12), []
+    r1 = (a.both(pend, 1) or ({}, {}))[1]
+    same = {n: seg[1][n] for n, x in r1.items() if x and seg[0].get(n) and seg[1].get(n) and abs(seg[0][n] - x) <= 0.0005 * abs(x) + hr.step_of(x)} if seg else {}
+    for k in range(1, 12 // a.cad + 1):
+        P = a.both(pend, k)
+        if not P and k == 1:
+            return None, "작년 같은 기간 값이 없음"
+        B = a.both(shift(end, -a.cad), k - 1) if k > 1 else ({}, {}, 0, 0)
+        if not P or not B or k > 1 and set(B[0]) != set(P[0]):
+            whys.append("앞 기간의 줄이 비어 누계를 못 뺌")
+            break
+        V, R, ov, orr = P
+        for e in a.per:
+            x, y = a.per[e], a.rr.get(e) or {}
+            if shift(pend, 1) < e < shift(end, -1) and any(n not in V and (abs(x[n]) > 0.01 * sum(map(abs, x.values())) or y.get(n, 0) > 0.01 * sum(y.values())) for n in x):
+                return None, "작년엔 없던 사업부가 최근 기간에 있음"
+        known = []
+        for e in a.per:
+            for kk in range(1, 12 // a.cad + 1):
+                c = None if near([e], pend) and kk == k else a.both(e, kk)
+                if c:
+                    known.append(c[:2])
+        sr = sum(x for x in R.values() if x)
+        prs = [p for p in (rev.pairs(a.key, a.cur, end, pend, a.cad * k, True) if rev else []) if 0.5 <= sr / p[0] <= 1.5]
+        w = hs.Ask(V, R, ov, orr, known, prs, int(end[:4]), a.cad * k, a.key[:2], end, pend)
+        if k == 1:
+            w.seg = same
+        s, why = hs.answer(doc, w)
+        if not s:
+            whys.append(f"{a.cad * k}달: {why}")
+            continue
+        v, r = s["v"], s["r"]
+        if k > 1:
+            v, r = {n: x - B[0][n] for n, x in v.items()}, {n: x - B[1][n] for n, x in r.items() if B[1].get(n) is not None}
+            why = hs.odd(v, r, *a.both(pend, 1)[:2], rev.pairs(a.key, a.cur, end, pend, a.cad) if rev else [])
+            if why:
+                return None, why
+            if any(n in r and abs(r[n] - c) > 0.005 * abs(c) + hr.step_of(c) + 2 * k * s["res"] for n, c in same.items()):
+                return None, "사업부 매출 그림의 올해 값과 다름"
+        return {"v": {n: round(x, 6) for n, x in v.items()}, "r": {n: round(x, 6) for n, x in r.items()}}, \
+            {"k": k, "shape": s["shape"], "ev": sorted(s["ev"]), "sc": s["sc"], "line": s["where"], "chk": "매출" in s["ev"]}
+    whys.sort(key=lambda x: bool(re.search("글에 없음|XBRL 에 없음|한 표에|둘 미만|비어", x)))
+    return None, whys[0] if whys else "앞 기간이 모자라 누계를 못 뺌"
+
+
 def read_ord(a, src, end, prev=()):
     """수주·수주잔고 한 기간 -> ({이름: 백만}, 정보) 또는 (None, 까닭). src = (Doc, 원문 글),
     prev = [(기간 끝, 원문 글)] 바로 앞 기간과 작년 같은 기간의 공시(문장 규칙 시험용).
@@ -343,13 +419,14 @@ def read_ord(a, src, end, prev=()):
 # ══ 공시 받기 ══════════════════════════════════════════════════════════
 OUT = HERE / "data" / "hand_next.json"
 VER = 1                                                    # 읽는 법 판 — handread.py 를 넓히면 올린다(REDO_DAYS 안의 공시를 다시 본다)
+SVER = 1                                                   # 사업부별 이익(sop)만의 판 — handsop.py 를 넓히면 이것만 올린다(본 공시를 이 축만 다시 본다)
 SECS = int(os.environ.get("HANDNEXT_SECS", "1200"))
 REDO_DAYS = 45
 LATE = 130                                                 # 기간 끝 뒤 며칠까지의 공시를 그 기간 것으로 보나
 KEEP = 540                                                 # 본 공시 기록을 며칠 두나 — STALE + LATE 보다 길어야 지난 공시를 다시 받지 않는다
 STALE = 400                                                # 마지막 기간이 이보다 오래된 축은 기준이 끊긴 것 — 잇지 않는다
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
-AXES = ("seg", "geo", "ord")
+AXES = ("seg", "geo", "ord", "sop")
 T0 = time.time()
 
 
@@ -591,15 +668,19 @@ def sec_txt(cik, acc):
     raise RuntimeError(f"SEC 전문 못 받음: {err}")
 
 
-def ex99(cik, acc):
-    """제출 전문에서 보도자료(EX-99)만 글로."""
-    buf, out = sec_txt(cik, acc), []
+def ex99(cik, acc, body=False):
+    """제출 전문에서 보도자료(EX-99)만 글로. body=True 면 (그 글, 본문을 글로 만드는 함수|None) — 부문 주석을 6-K 본문에 적는 회사가 있다
+    (BP·페멕스·에퀴노르·KOF 따위 스물 남짓, 사업부별 이익만 거기까지 본다)."""
+    buf, out, main = sec_txt(cik, acc), [], []
     for m in re.finditer(rb"<DOCUMENT>\s*<TYPE>([^\r\n<]+)(.*?)(?=<DOCUMENT>|\Z)", buf, re.S):
-        if m.group(1).strip().startswith(b"EX-99"):
-            b = m.group(2)
-            j = b.find(b"<TEXT>")
+        t, b = m.group(1).strip(), m.group(2)
+        j = b.find(b"<TEXT>")
+        if t.startswith(b"EX-99"):
             out.append(html_text(b[j + 6:] if j >= 0 else b))
-    return "\n".join(out)
+        elif body and t.startswith(b"6-K"):
+            main.append(b[j + 6:] if j >= 0 else b)
+    t = "\n".join(out)
+    return (t, (lambda: "\n".join(map(html_text, main))) if sum(map(len, main)) > 20000 else None) if body else t
 
 
 def xbrl(cik, acc, cur):
@@ -655,17 +736,19 @@ def xbrl(cik, acc, cur):
 class Job:
     """한 회사 — 이을 축과 기간, 받을 공시."""
 
-    def __init__(self, rec, stored, only_end=None):
+    def __init__(self, rec, stored, only_end=None, axes=AXES):
         self.key, self.rec = rec["key"], rec
         self.mk, self.code = self.key.split(":", 1)
         self.ax, self.want, self.ends = {}, [], {}         # want = [(축, 기간 끝)], ends = 손값 뒤의 기간 끝 전부(이은 것까지)
         today = date.today()
-        for ax in AXES:
+        for ax in axes:
             if not (rec.get(ax) or {}).get("names") or not (rec.get(ax) or {}).get("periods"):
                 continue
-            a = Axis(rec, ax, (stored.get(ax) or {}).get("periods") or [])
+            a = (OpAxis if ax == "sop" else Axis)(rec, ax, (stored.get(ax) or {}).get("periods") or [])
             if not a.last or a.cad not in (3, 6):
                 continue
+            if ax == "sop" and sum(bool(x and a.rr.get(a.last, {}).get(n)) for n, x in a.per[a.last].items()) < 2:
+                continue                                   # 이익과 매출을 함께 아는 사업부가 둘은 있어야 열쇠가 된다
             if ax == "ord" and all("RPO" in n for n in rec[ax]["names"]):
                 continue
             self.ax[ax] = a
@@ -708,21 +791,22 @@ class Store:
         self.lock, self.n = threading.Lock(), {"공시": 0, "칸": 0, "실패": 0}
         self.why, self.saved = {}, time.time()
 
-    def done(self, url, d, come=lambda w: False):
-        """이미 본 공시인가. come("축:기간 끝") = 그때 없던 우리 총매출이 이제 왔나 — 왔으면 한 번 더 읽는다."""
+    def done(self, url, d, come=lambda w: False, sop=False):
+        """이미 본 공시인가(sop=True 면 사업부별 이익 축만 — 판이 따로다). come("축:기간 끝") = 그때 없던 우리 총매출이 이제 왔나 — 왔으면 한 번 더 읽는다."""
         a = self.asked.get(url)
         if not a:
             return False
         if a.get("err"):
             return a.get("n", 1) >= 4                      # 못 받은 것은 네 번까지
-        if any(come(w) for w in a.get("wait") or []):
+        if any(come(w) for w in a.get("wait") or [] if w.startswith("sop:") == sop):
             return False
-        return a.get("v") == VER or (date.today() - date.fromisoformat(d)).days > REDO_DAYS
+        return (a.get("s") == SVER if sop else a.get("v") == VER) or (date.today() - date.fromisoformat(d)).days > REDO_DAYS
 
     def rest(self, job, d, come):
         """이 발표(d)를 다 본 회사인가 — 발표 뒤 두 주가 지나서 한 번 더 봤고, 기다리던 총매출도 새로 안 왔으면 목록도 다시 안 묻는다."""
         k = self.look.get(job.key) or {}
-        return bool(d and k.get("d") == d and k.get("v") == VER and (date.fromisoformat(k["on"]) - date.fromisoformat(d)).days >= 14
+        return bool(d and k.get("d") == d and k.get("v") == VER and (k.get("s") == SVER or "sop" not in dict(job.want))
+                    and (date.fromisoformat(k["on"]) - date.fromisoformat(d)).days >= 14
                     and not any(come(w) for a in self.asked.values() if a.get("k") == job.key for w in a.get("wait") or []))
 
     def put(self, key, ax, rec):
@@ -742,15 +826,16 @@ class Store:
                 todo = [p for p in o["periods"] if not p.get("chk") and ax != "ord"]
                 if not todo or key not in recs:
                     continue
-                a = Axis(recs[key], ax, o["periods"])
+                op = ax == "sop"                           # 이익은 총매출과 못 견준다 — 함께 읽은 사업부 매출로 잰다(내부 매출이 섞여 조금 넓게)
+                a = (OpAxis if op else Axis)(recs[key], ax, o["periods"])
                 for p in todo:
-                    pend = shift(p["end"], -12)
-                    y = a.per.get(near(a.per, pend) or "")
-                    sp = sum(y.values()) if y else 0
+                    pend, now = shift(p["end"], -12), p.get("r") if op else p["v"]
+                    y = (a.rr if op else a.per).get(near(a.per, pend) or "")
+                    sp = sum(x for n, x in y.items() if not op or n in now) if y else 0
                     prs = [q for q in rev.pairs(key, a.cur, p["end"], pend, p["months"]) if sp and 0.5 <= sp / q[0] <= 1.5]
                     if not prs:
                         continue
-                    if min(abs(sum(p["v"].values()) / c / (sp / b) - 1) for b, c in prs) <= 0.006:
+                    if min(abs(sum(now.values()) / c / (sp / b) - 1) - (hs.slack(sp / b) if op else 0.006) for b, c in prs) <= 0:
                         p["chk"] = 1
                     else:
                         gone[key, ax] = p["end"]
@@ -763,10 +848,20 @@ class Store:
             print("총매출이 들어와 다시 재니 안 맞아 지운 값: " + " · ".join(f"{k} {ax} {e}" for (k, ax), e in sorted(gone.items())))
         return gone
 
-    def ask(self, url, d, **kw):
+    def ask(self, url, d, axs=(), come=lambda w: False, **kw):
+        """axs = 이번에 읽은 축. 안 읽은 축의 까닭과 아직 안 온 기다림은 전에 적은 대로 둔다(한 축만 다시 볼 때)."""
         with self.lock:
             a = self.asked.get(url) or {}
-            self.asked[url] = {"n": a.get("n", 0) + 1, "d": d, "v": VER, **kw}
+            r = {"n": a.get("n", 0) + 1, "d": d, "v": VER, **({"s": SVER} if "sop" in axs else {"s": a["s"]} if a.get("s") else {}), **kw}
+            if axs and not a.get("err"):
+                why = {x: y for x, y in (a.get("why") or {}).items() if x in AXES and x not in axs}
+                wait = [x for x in a.get("wait") or [] if x.split(":")[0] not in axs and not come(x)]
+                if why:
+                    r["why"] = {**why, **(r.get("why") or {})}
+                    r.pop("ok", None)
+                if wait:
+                    r["wait"] = wait + (r.get("wait") or [])
+            self.asked[url] = r
 
     def save(self, force=True):
         with self.lock:
@@ -790,14 +885,33 @@ def label_next(a, end):
     return f"{m.group(1)}{int(m.group(2)) + 1:02d}" if m else None
 
 
+def _seg_now(job, out, e):
+    """사업부 매출 축의 (작년, 올해) 값 — 이번에 같은 공시에서 읽었거나 이미 아는 것. 이익 표의 매출이 그 축과 같은 회사면 올해도 같아야 한다."""
+    a = job.ax.get("seg")
+    if not a:
+        return None
+    p, n = a.per.get(near(a.per, shift(e, -12)) or ""), a.per.get(near(a.per, e) or "") or (out.get("seg") or (None,))[0]
+    return (p, n) if p and n else None
+
+
 def read_doc(job, src, d, ends, rev, prev=()):
-    """받은 공시 하나 -> {축: (값 또는 None, 정보·까닭)}. src = Doc·Xb 와 원문 글."""
+    """받은 공시 하나 -> {축: (값 또는 None, 정보·까닭)}. src = Doc·Xb(보도자료가 없으면 None) · 원문 글 · 6-K 본문을 여는 함수(이익 축만)."""
     out = {}
-    doc, text = src
+    doc, text = src[:2]
     for ax, e in ends.items():
         a = job.ax[ax]
-        if ax == "ord":
-            out[ax] = read_ord(a, src, e, prev) if text else (None, "XBRL 에는 수주가 없음")
+        if ax == "sop":
+            v = read_sop(a, doc, e, rev, _seg_now(job, out, e)) if doc else (None, "")
+            b = src[2]() if len(src) > 2 and src[2] and v[0] is None else ""
+            if b:
+                v2 = read_sop(a, hr.Doc(b, True), e, rev, _seg_now(job, out, e))
+                v = v2 if v2[0] or not v[1] or re.search("글에 없음", v[1]) else v
+            if v[0] or v[1]:
+                out[ax] = v
+        elif not doc:
+            continue
+        elif ax == "ord":
+            out[ax] = read_ord(a, (doc, text), e, prev) if text else (None, "XBRL 에는 수주가 없음")
         else:
             out[ax] = read_axis(a, doc, e, rev)
     return out
@@ -821,9 +935,9 @@ def docs_of(job, cikmap):
     out = []
     for d, acc, f in us_docs(cik, since):
         if f in ("8-K", "6-K"):
-            def op(acc=acc):
-                t = ex99(cik, acc)
-                return (hr.Doc(t, True), t) if t.strip() else None
+            def op(acc=acc, body=f == "6-K" and "sop" in job.ax):
+                t, b = ex99(cik, acc, True) if body else (ex99(cik, acc), None)
+                return (hr.Doc(t, True) if t.strip() else None, t, b) if t.strip() or b else None
         else:
             def op(acc=acc):
                 x = xbrl(cik, acc, job.rec.get("cur"))
@@ -876,7 +990,8 @@ def one(job, st, rev, cikmap, left, force=False):
     for d, url, title, opn in docs_of(job, cikmap):
         ends = {ax: job.end_of(ax, d) for ax in job.ax}
         ends = {ax: e for ax, e in ends.items() if e and (ax, e) not in got and title_ok(job, ax, e, title)}
-        if not ends or not force and st.done(url, d, come):
+        ends = {ax: e for ax, e in ends.items() if force or not st.done(url, d, come, ax == "sop")}
+        if not ends:
             continue
         if left() < 25:
             return False
@@ -894,23 +1009,25 @@ def one(job, st, rev, cikmap, left, force=False):
             e, a = ends[ax], job.ax[ax]
             if v is None:
                 why[ax] = info
-                if ax != "ord" and not come(f"{ax}:{e}") and not re.search("글에 없음|XBRL 에 없음|둘 미만|같은 기간 값이", info):
+                if ax != "ord" and not come(f"{ax}:{e}") and not re.search("글에 없음|XBRL 에 없음|둘 미만|같은 기간 값이" + ("|한 표에|비어|최근 기간" if ax == "sop" else ""), info):
                     wait.append(f"{ax}:{e}")               # 우리 총매출이 아직 없어 못 가렸을 수 있다 — 들어오면 다시 연다
                 w = re.sub(r"\(.*", "", info)
                 st.why[w] = st.why.get(w, 0) + 1
                 continue
             pe = near(a.per, shift(e, -12))
-            r = {"end": e, "months": a.cad, "v": v, "src": f"{d} {title[:44]}" + (" — " + info["shape"] if "shape" in info else "")}
+            r = {"end": e, "months": a.cad, **(v if ax == "sop" else {"v": v}), "src": f"{d} {title[:44]}" + (" — " + info["shape"] if "shape" in info else "")}
             if label_next(a, e):
                 r["label"] = label_next(a, e)
             if info.get("chk"):
                 r["chk"] = 1                               # 우리 총매출과 맞음(없으면 총매출이 들어온 뒤 recheck 가 다시 잰다)
             st.put(job.key, ax, r)
             a.per[e], a.lab[e] = {n: float(x) for n, x in r["v"].items()}, r.get("label")
+            if ax == "sop":
+                a.rr[e] = {n: float(x) for n, x in r["r"].items()}
             miss = ax == "ord" and pe and [n for n in a.per[pe] if n not in r["v"] and "RPO" not in n]
             if not miss:                                   # 신규 수주만 읽혔으면 다음 공시에서 잔고를 더 찾는다
                 got.add((ax, e))
-        st.ask(url, d, k=job.key, **({"wait": wait} if wait else {}), **({"why": why} if why else {"ok": 1} if res else {"why": {"-": "글이 없는 공시"}}))
+        st.ask(url, d, tuple(ends), come, k=job.key, **({"wait": wait} if wait else {}), **({"why": why} if why else {"ok": 1} if res else {"why": {"-": "글이 없는 공시"}}))
         st.save(False)
     return True
 
@@ -978,7 +1095,7 @@ def main():
                 return
             try:
                 if one(j, st, rev, cikmap, left, bool(args)):
-                    st.look[j.key] = {"d": d, "on": date.today().isoformat(), "v": VER}
+                    st.look[j.key] = {"d": d, "on": date.today().isoformat(), "v": VER, "s": SVER}
                 bad = 0
             except NoCompany:
                 none.append(j.key)
@@ -1000,12 +1117,12 @@ def main():
 
 
 def replay(args):
-    """--replay [hk|us|jp|종목…] [회사 수] — 마지막 기간을 뺀 손값으로 그 기간 공시를 다시 읽어 손값과 견준다.
+    """--replay [hk|us|jp|종목…] [회사 수] [축…] — 마지막 기간을 뺀 손값으로 그 기간 공시를 다시 읽어 손값과 견준다.
     **두 번 읽는다**: 우리 총매출이 있을 때와, 공시가 막 나와 그 기간 총매출이 아직 없을 때(LateRev). 평소는 뒤쪽이다."""
     n = next((int(a) for a in args if a.isdigit() and len(a) < 4), 20)
-    mk, keys = {a for a in args if a in ("hk", "us", "jp")}, {a for a in args if ":" in a}
+    mk, keys, axes = {a for a in args if a in ("hk", "us", "jp")}, {a for a in args if ":" in a}, [a for a in AXES if a in args] or AXES
     ways, tot, left = {"총매출 있음": Rev(), "총매출 아직": LateRev()}, {}, lambda: SECS - (time.time() - T0)
-    js = [Job(r, {}, only_end=True) for r in hand_recs(keys)]
+    js = [Job(r, {}, only_end=True, axes=axes) for r in hand_recs(keys)]
     js = [j for j in js if j.want and (not mk or j.mk in mk) and (date.today() - date.fromisoformat(j.since)).days < 300]
     js = js[::max(1, len(js) // n)][:n]
     cikmap = {}
@@ -1015,7 +1132,8 @@ def replay(args):
     for j in js:
         if left() < 30:
             break
-        truth = {ax: next(p["v"] for p in j.rec[ax]["periods"] if p["end"] == e and p.get("months") == j.ax[ax].cad) for ax, e in j.want}
+        flat = lambda p: {**p["v"], **{"매출·" + n: x for n, x in (p.get("r") or {}).items()}}      # noqa: E731 — 이익 축은 함께 읽은 매출도 견준다
+        truth = {ax: flat(next(p for p in j.rec[ax]["periods"] if p["end"] == e and p.get("months") == j.ax[ax].cad)) for ax, e in j.want}
         ok, why = {w: {} for w in ways}, {w: {} for w in ways}
         try:
             for d, url, title, opn in docs_of(j, cikmap):
@@ -1030,7 +1148,7 @@ def replay(args):
                         if v is None:
                             why[w][ax] = info
                         else:
-                            ok[w][ax] = v
+                            ok[w][ax] = flat(v) if ax == "sop" else v
         except Exception as x:
             print(f"  ! {j.key}: {str(x)[:120]}")
         for w in ways:
@@ -1041,7 +1159,8 @@ def replay(args):
                     t[3] += 1
                     print(f"{j.key} {ax} {e} [{w}] 못 읽음 — {why[w].get(ax, '그 기간 공시를 못 찾음')}")
                     continue
-                v, tr = ok[w][ax], truth[ax]
+                v = ok[w][ax]
+                tr = {m: x for m, x in truth[ax].items() if m in v or not m.startswith("매출·")}
                 sm = sum(abs(x or 0) for x in tr.values())
                 bad = [(m, v.get(m), tr.get(m)) for m in {**v, **(tr if ax != "ord" else {})}
                        if abs((v.get(m) or 0) - (tr.get(m) or 0)) > max(0.006 * abs(tr.get(m) or 0), 0.0006 * sm) + 0.06]

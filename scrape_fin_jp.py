@@ -557,7 +557,7 @@ SEG_OP_TEXT = [(re.compile(p, re.I), b) for p, b in (
     (r"営業(利益|損益|損失)", "영업이익"), (r"経常(利益|損益|損失)", "경상이익"),
     (r"(財務|金融|利息)[^、。]{0,14}税(引)?前", "EBIT"),
     (r"税引前|税金等調整前|所得税前", "세전이익"),
-    (r"貢献利益|限界利益", "공헌이익"), (r"売上総利益|粗利", "매출총이익"),
+    (r"貢献利益|限界利益", "공헌이익"), (r"売上総利益から[^。]{0,40}(控除|除い|差し?引)", "영업이익"), (r"売上総利益|粗利", "매출총이익"),
     (r"純利益|純損益|純損失|(四半期|中間|当期)(利益|損益)", "순이익"))]
 SEG_OP_NOTE = re.compile(r"(?:セグメント|事業別|部門別)[^、。]{0,6}(?:利益|損益|損失)[^、。]{0,30}?(?:は|の(?:合計|算定|測定)[^、。]{0,12}は?)[、，]?([^。]{2,120})")
 IX_TR = re.compile(r"<tr\b.*?</tr>", re.S | re.I)
@@ -600,7 +600,12 @@ def seg_op_basis(tag, head="", label="", notes=()):
     told = say(head) or say(label)
     if k[1] != "부문이익":
         # 태그가 말한 종류를 믿되, 머리글이 '조정 뒤' 라고 적었으면 그쪽(태그는 표준 목록에서 가장 가까운 것을 골라 쓴 것이다)
-        return told if told and told.startswith("조정") and told.split()[-1] == k[1] else k[1]
+        if told and told.startswith("조정") and told.split()[-1] == k[1]:
+            return told
+        # 경상이익·세전이익 태그를 달아 놓고 각주에는 「営業利益と一致」 라고만 적은 회사(가나덴·초리·데리카푸즈 — 합도 영업이익과 같다)는 각주를 따른다
+        if k[1] in ("경상이익", "세전이익") and {b for n in notes for m in [SEG_OP_NOTE.search(n)] if m for b in [say(m.group(1))] if b} == {"영업이익"}:
+            return "영업이익"
+        return k[1]
     if told:
         return told
     for n in notes:
