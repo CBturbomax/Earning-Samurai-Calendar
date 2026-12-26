@@ -12740,6 +12740,8 @@ body.ph .md dt { font-size:13px; } body.ph .md dd { font-size:15px; }
 .mvtemp svg text { font-family:inherit; font-variant-numeric:tabular-nums; }
 #mnTip { position:fixed; z-index:60; display:none; pointer-events:none; padding:9px 13px; background:#0b1015; border:1px solid #4a5a67; color:#fff; font-size:17px; font-weight:700; line-height:1.55; white-space:nowrap; }
 #mnTip span { color:var(--sub); font-weight:600; margin-right:9px; }
+.bzl { display:flex; flex-wrap:wrap; gap:6px 24px; margin:0 0 8px; font-size:18px; font-weight:700; color:#fff; }
+.bzl i { display:inline-block; width:14px; height:14px; margin-right:8px; vertical-align:-1px; }
 #mnTip .bzt { min-width:220px; font-size:16px; line-height:1.5; }
 #mnTip .bzt > b { font-size:19px; font-weight:800; }
 #mnTip .bzt .m { color:#c9d4dc; font-weight:600; }
@@ -14022,6 +14024,9 @@ function mnY5Cards(list) {
    밑의 날짜 줄을 왼→오른쪽으로 끌면 그 기간, 오른→왼쪽은 바로 전 기간, 두 번 누르면 전체. */
 let mnBzD = null, mnBzR = null, mnBzBack = [];
 const MN_BZ0 = 2018 * 12;
+// 기여도 묶음 — 업종 12개를 그대로 쌓으면 색이 너무 많다. 마우스를 올리면 12개를 다 보여 준다.
+const MN_BZG = [['외식', '#E0702F', ['외식']], ['의류·백화점', '#3987E5', ['의류·잡화', '백화점']], ['슈퍼·드럭스토어·할인점', '#2BAA7C', ['슈퍼·편의점', '드럭스토어', '할인·생활용품']],
+  ['IT·기업 간 거래', '#9A73E0', ['IT·소프트웨어', '기업 간 거래']], ['그 외', '#7E8C98', []]];
 function mnBzCalc(all) {
   const N = MN_B - MN_BZ0 + 1, by = {}, mem = {}, S = D.monSect || {}, tot = Array.from({length:N}, () => [0, 0]), al = Array.from({length:N}, () => []), cos = new Set();
   for (const x of all) {
@@ -14041,8 +14046,11 @@ function mnBzCalc(all) {
   const med = v => { if (v.length < 3) return null; v.sort((a, b) => a - b); const h = v.length >> 1; return v.length % 2 ? v[h] : (v[h - 1] + v[h]) / 2; };
   const sec = Object.keys(by).filter(t => t !== '기타').map(t => { const m = by[t].map(med), l = ma(m), p = l.filter(v => v !== null).pop(); return {t, m, cs:mem[t].sort((a, b) => (b.cap || 0) - (a.cap || 0)), n:by[t].map(v => v.length), last:p === undefined ? null : p}; })
     .filter(o => o.last !== null).sort((a, b) => b.last - a.last);
+  // 기여도(%p) = 그 업종 회사들의 증가율 합 ÷ 전체 회사 수. 다 더하면 전체 평균. 한 회사가 흔들지 않게 ±50% 에서 자른다.
+  const ct = Object.keys(by).map(t => ({t, m:ma(by[t].map((v, i) => al[i].length < 30 ? null : v.reduce((q, z) => q + Math.max(-50, Math.min(50, z)), 0) / al[i].length))}));
+  const cg = MN_BZG.map(g => { const z = ct.filter(o => g[2].length ? g[2].includes(o.t) : !MN_BZG.some(h => h[2].includes(o.t))); return al.map((_, i) => z.length && z[0].m[i] !== null ? z.reduce((q, o) => q + o.m[i], 0) : null); });
   const gm = al.map(v => v.length < 30 ? null : med(v));
-  return {N, tot, gm, gr:ma(gm), up:ma(tot.map(q => q[1] < 30 ? null : q[0] / q[1] * 100)), sec, cos:cos.size};
+  return {N, tot, ct, cg, gm, gr:ma(gm), up:ma(tot.map(q => q[1] < 30 ? null : q[0] / q[1] * 100)), sec, cos:cos.size};
 }
 function mnBz(all) {
   const d = mnBzD = mnBzCalc(all), ph = Math.min(innerWidth, screen.width) < 760, [a, b] = mnBzR || [0, d.N - 1], n = b - a + 1;
@@ -14086,6 +14094,32 @@ function mnBz(all) {
   return '<div class="mvtemp"><svg viewBox="0 0 ' + W + ' ' + H + '" data-mnbz="' + id + '" role="img" aria-label="' + label + '">' + g + '<rect data-sel y="14" height="' + (H - 14) + '" width="0" fill="#FFB020" opacity=".18"/><path d="' + ln + '" fill="none" stroke="#FFB020" stroke-width="' + (ph ? 4 : 3.4) + '" stroke-linejoin="round"/>' + dots + tx +
     '<path data-x d="" stroke="#c9d4dc" stroke-width="1.5"/><rect data-ax x="' + x0 + '" y="' + bot + '" width="' + (W - x0) + '" height="' + (H - bot) + '" fill="transparent" style="cursor:ew-resize;touch-action:none"/></svg></div>';
   };
+  const stack = () => {                                    // 업종별 기여도 — 0 위아래로 쌓은 막대
+    const sum = sg => d.cg.reduce((q, m) => Array.from({length:n}, (_, j) => q[j] + Math.max(0, sg * (m[a + j] || 0))), Array(n).fill(0));
+    const hi = Math.ceil((Math.max(...sum(1), 4) + .5) / 5) * 5, lo = -Math.ceil((Math.max(...sum(-1)) + .5) / 5) * 5, Y = v => 14 + (hi - v) / (hi - lo) * (bot - 14), gap = Math.min(1.5, cw * .12);
+    let g = '', bars = MN_BZG.map(() => '');
+    for (let t = Math.ceil(lo / 10) * 10; t <= hi; t += 10) g += '<path d="M' + x0 + ' ' + Y(t) + 'H' + W + '" stroke="#26323c"/><text x="' + (x0 - 8) + '" y="' + (Y(t) + 6) + '" text-anchor="end" font-size="' + (ph ? 20 : 17) + '" font-weight="700" fill="#c9d4dc">' + t + '</text>';
+    for (let i = a; i <= b; i++) {
+      const k = MN_BZ0 + i, mo = k % 12 + 1, x = X(i) - cw / 2;
+      if (mo === 1 || i === a) {
+        const w = Math.min(12 - mo + 1, b - i + 1) * cw;
+        if (i > a) g += '<path d="M' + x.toFixed(1) + ' 14V' + (H - 4) + '" stroke="#2f3d49"/>';
+        if (w > 50) g += '<text x="' + (x + w / 2).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="' + (ph ? 22 : 18) + '" font-weight="800" fill="#fff">' + Math.floor(k / 12) + '</text>';
+      }
+      if (!ph && (cw >= 15 || mo % 3 === 0)) g += '<text x="' + X(i).toFixed(1) + '" y="' + (bot + 20) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#c9d4dc">' + mo + '</text>';
+      let p = 0, q = 0;
+      d.cg.forEach((m, j) => {
+        const v = m[i];
+        if (!v) return;
+        const y1 = v > 0 ? Y(p + v) : Y(q), y2 = v > 0 ? Y(p) : Y(q + v);
+        if (v > 0) p += v; else q += v;
+        bars[j] += 'M' + (x + gap).toFixed(2) + ' ' + y1.toFixed(1) + 'h' + (cw - 2 * gap).toFixed(2) + 'V' + y2.toFixed(1) + 'h-' + (cw - 2 * gap).toFixed(2) + 'z';
+      });
+    }
+    return '<div class="bzl"' + (ph ? ' style="font-size:30px"' : '') + '>' + MN_BZG.map(q => '<span><i style="background:' + q[1] + '"></i>' + q[0] + '</span>').join('') + '</div><div class="mvtemp"><svg viewBox="0 0 ' + W + ' ' + H + '" data-mnbz="c" role="img" aria-label="업종별로 전체 매출 증가율에 보탠 몫">' + g +
+      '<rect data-sel y="14" height="' + (H - 14) + '" width="0" fill="#FFB020" opacity=".18"/>' + bars.map((p, j) => '<path d="' + p + '" fill="' + MN_BZG[j][1] + '"/>').join('') + '<path d="M' + x0 + ' ' + Y(0).toFixed(1) + 'H' + W + '" stroke="#93a4b1" stroke-width="1.5"/>' +
+      '<path data-x d="" stroke="#c9d4dc" stroke-width="1.5"/><rect data-ax x="' + x0 + '" y="' + bot + '" width="' + (W - x0) + '" height="' + (H - bot) + '" fill="transparent" style="cursor:ew-resize;touch-action:none"/></svg></div>';
+  };
   const card = (o, z) => {
     const w = 360, h = 128, bw = w / n, t = 6, bt = h - 24, q = o.m.slice(a, b + 1).filter(v => v !== null).sort((x, y) => x - y);
     const at = f => q.length ? q[Math.round((q.length - 1) * f)] : 0, top = Math.max(8, at(.96) * 1.1), low = Math.max(-top * 1.6, Math.min(-top * .12, at(.04) * 1.1));
@@ -14107,6 +14141,7 @@ function mnBz(all) {
   };
   return '<div class="mvh"><b>일본 업황</b><span>월매출 내는 회사 ' + d.cos + '곳</span></div>' +
     '<div class="mvs">매출 증가율 <small>(전년동월비 중간값, 3개월 평균, %)</small></div>' + big(d.gr, 'g', '달마다 회사들의 매출 증가율 중간값') +
+    '<div class="mvs">업종별 기여도 <small>(전체 평균 증가율에 보탠 몫, 3개월 평균, %p)</small></div>' + stack() +
     '<div class="mvs">매출 증가 기업 비중 <small>(3개월 평균, %)</small></div>' + big(d.up, '', '달마다 매출이 1년 전보다 증가한 기업의 비중') +
     '<div class="mvs">업종별 매출 증가율 <small>(막대 = 전년동월비, 숫자 = 최근 3개월 평균, %)</small></div><div class="mvc">' + d.sec.map(card).join('') + '</div>';
 }
@@ -14143,11 +14178,14 @@ function mnTipMove(e) {
       v = mnHeatValue((id ? mnOvMap(mnOv(c).find(o => o.id === id)) : mnHeatRows(c)).get(mnPeriod(k)));
     tip.innerHTML = '<span>' + mnYm(k) + '</span>' + (v === null ? '자료 없음' : mnR(v));
   } else {
-    const d = mnBzD, z = s.dataset.mnbz, big = z === '' || z === 'g', i = d.a + Math.max(0, Math.min(d.n - 1, Math.floor(big ? (f * d.W - d.x0) / d.cw : f * d.n))), ym = '<span>' + mnYm(MN_BZ0 + i) + '</span>';
+    const d = mnBzD, z = s.dataset.mnbz, big = z === '' || z === 'g' || z === 'c', i = d.a + Math.max(0, Math.min(d.n - 1, Math.floor(big ? (f * d.W - d.x0) / d.cw : f * d.n))), ym = '<span>' + mnYm(MN_BZ0 + i) + '</span>';
     if (big) {
       const x = d.x0 + d.cw * (i - d.a + .5), v = z ? d.gr[i] : d.up[i], q = d.tot[i];
       s.querySelector('[data-x]').setAttribute('d', 'M' + x + ' 14V' + d.bot);
-      tip.innerHTML = ym + (v === null ? '자료 없음' : z ? mnR(v) + '<br><span>그 달</span>' + mnR(d.gm[i]) + ' <span>(' + q[1] + '곳)</span>' : Math.round(v) + '%<br><span>그 달</span>' + q[1] + '곳 중 ' + q[0] + '곳');
+      if (z === 'c') {
+        const w = d.ct.filter(o => o.m[i] !== null).sort((p, q) => q.m[i] - p.m[i]), pv = v => { const u = Math.round(v * 10) / 10; return (u > 0 ? '+' : u < 0 ? '-' : '') + Math.abs(u).toFixed(1); };
+        tip.innerHTML = '<div class="bzt"><b>' + mnYm(MN_BZ0 + i) + '</b><div class="m">전체 평균 <b>' + (w.length ? pv(w.reduce((q, o) => q + o.m[i], 0)) + '%' : '–') + '</b></div>' + w.map(o => { const u = Math.round(o.m[i] * 10) / 10; return '<div class="r"><i>' + esc(o.t) + '</i><b class="' + (u < 0 ? 'dn' : u > 0 ? 'up' : '') + '">' + pv(o.m[i]) + '%p</b></div>'; }).join('') + '</div>';
+      } else tip.innerHTML = ym + (v === null ? '자료 없음' : z ? mnR(v) + '<br><span>그 달</span>' + mnR(d.gm[i]) + ' <span>(' + q[1] + '곳)</span>' : Math.round(v) + '%<br><span>그 달</span>' + q[1] + '곳 중 ' + q[0] + '곳');
     } else {                                              // 업종 — 회사 수, 그 달 중간값, 시가총액 큰 순 대표 회사
       const o = d.sec[+z], k = e.clientY < b.top ? d.a + d.n - 1 : Math.max(d.a, Math.min(d.a + d.n - 1, i)), top = o.cs.slice(0, 8);
       tip.innerHTML = '<div class="bzt"><b>' + esc(o.t) + '</b> ' + o.cs.length + '곳<div class="m">' + mnYm(MN_BZ0 + k) + ' 중간값 <b>' + (o.m[k] === null ? '–' : mnR(o.m[k])) + '</b></div>' +
