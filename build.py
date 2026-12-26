@@ -12740,6 +12740,19 @@ body.ph .md dt { font-size:13px; } body.ph .md dd { font-size:15px; }
 .mvtemp svg text { font-family:inherit; font-variant-numeric:tabular-nums; }
 #mnTip { position:fixed; z-index:60; display:none; pointer-events:none; padding:9px 13px; background:#0b1015; border:1px solid #4a5a67; color:#fff; font-size:17px; font-weight:700; line-height:1.55; white-space:nowrap; }
 #mnTip span { color:var(--sub); font-weight:600; margin-right:9px; }
+#mnTip .bzt { min-width:220px; font-size:16px; line-height:1.5; }
+#mnTip .bzt > b { font-size:19px; font-weight:800; }
+#mnTip .bzt .m { color:#c9d4dc; font-weight:600; }
+#mnTip .bzt .m b { color:#fff; }
+#mnTip .bzt .r { display:flex; justify-content:space-between; gap:22px; }
+#mnTip .bzt .r i { font-style:normal; overflow:hidden; text-overflow:ellipsis; max-width:210px; }
+#mnTip .bzt .up { color:#F0435A; }
+#mnTip .bzt .dn { color:#7FD1A4; }
+#mnTip.ph { font-size:42px; padding:20px 28px; border-width:3px; }
+#mnTip.ph .bzt { font-size:40px; min-width:560px; }
+#mnTip.ph .bzt > b { font-size:48px; }
+#mnTip.ph .bzt .r { gap:44px; }
+#mnTip.ph .bzt .r i { max-width:460px; }
 #mnTop { margin-bottom:34px; }
 #mnTop .mnnews { margin:0 0 6px; }
 .mnboard { border:0; max-height:900px; }
@@ -14005,36 +14018,43 @@ function mnY5Cards(list) {
       '</span></span><span class="v' + (v < 0 ? ' dn' : '') + '">' + (v === null ? '—' : late + mnR(v)) + '</span></span>' + mnY5Svg(x.series, ph) + '</button>';
   }).join('') + '</div>' + (list.length > n ? '<button type="button" class="mvmore" data-mny5more>' + (mnY5Open ? '접기' : (list.length - n) + '곳 더보기') + '</button>' : '');
 }
-/* 일본 업황(회원님 12/25 시안 1·8번, 2018년부터) — 매출이 는 회사 비율 + 업종 카드. 업종은 data/monthly_sector_jp.json.
+/* 일본 업황(회원님 12/25 시안 1·8번, 2018년부터) — 매출 증가율(중간값)·매출 증가 기업 비중 + 업종 카드. 업종은 data/monthly_sector_jp.json.
    밑의 날짜 줄을 왼→오른쪽으로 끌면 그 기간, 오른→왼쪽은 바로 전 기간, 두 번 누르면 전체. */
 let mnBzD = null, mnBzR = null, mnBzBack = [];
 const MN_BZ0 = 2018 * 12;
 function mnBzCalc(all) {
-  const N = MN_B - MN_BZ0 + 1, by = {}, S = D.monSect || {}, tot = Array.from({length:N}, () => [0, 0]), cos = new Set();
+  const N = MN_B - MN_BZ0 + 1, by = {}, mem = {}, S = D.monSect || {}, tot = Array.from({length:N}, () => [0, 0]), al = Array.from({length:N}, () => []), cos = new Set();
   for (const x of all) {
     const t = S[x.code];
     if (!t) continue;
     const o = by[t] = by[t] || Array.from({length:N}, () => []);
+    let has = false;
     for (let i = 0; i < N; i++) {
       const v = mnHeatValue(x.series.get(mnPeriod(MN_BZ0 + i)));
+      if (v !== null) has = true;
       if (v === null) continue;
-      o[i].push(v); tot[i][1]++; if (v > 0) tot[i][0]++; cos.add(x.code);
+      o[i].push(v); al[i].push(v); tot[i][1]++; if (v > 0) tot[i][0]++; cos.add(x.code);
     }
+    if (has) (mem[t] = mem[t] || []).push(x);
   }
   const ma = a => a.map((_, i) => { const z = a.slice(Math.max(0, i - 2), i + 1); return z.length < 3 || z.includes(null) ? null : (z[0] + z[1] + z[2]) / 3; });
   const med = v => { if (v.length < 3) return null; v.sort((a, b) => a - b); const h = v.length >> 1; return v.length % 2 ? v[h] : (v[h - 1] + v[h]) / 2; };
-  const sec = Object.keys(by).filter(t => t !== '기타').map(t => { const m = by[t].map(med), l = ma(m), p = l.filter(v => v !== null).pop(); return {t, m, n:by[t].map(v => v.length), last:p === undefined ? null : p}; })
+  const sec = Object.keys(by).filter(t => t !== '기타').map(t => { const m = by[t].map(med), l = ma(m), p = l.filter(v => v !== null).pop(); return {t, m, cs:mem[t].sort((a, b) => (b.cap || 0) - (a.cap || 0)), n:by[t].map(v => v.length), last:p === undefined ? null : p}; })
     .filter(o => o.last !== null).sort((a, b) => b.last - a.last);
-  return {N, tot, up:ma(tot.map(q => q[1] < 30 ? null : q[0] / q[1] * 100)), sec, cos:cos.size};
+  const gm = al.map(v => v.length < 30 ? null : med(v));
+  return {N, tot, gm, gr:ma(gm), up:ma(tot.map(q => q[1] < 30 ? null : q[0] / q[1] * 100)), sec, cos:cos.size};
 }
 function mnBz(all) {
   const d = mnBzD = mnBzCalc(all), ph = Math.min(innerWidth, screen.width) < 760, [a, b] = mnBzR || [0, d.N - 1], n = b - a + 1;
   const W = ph ? 760 : 1180, H = ph ? 480 : 430, x0 = 58, cw = (W - x0 - 6) / n, bot = H - (ph ? 36 : 54);
-  const vs = d.up.slice(a, b + 1).filter(v => v !== null), lo = Math.max(0, Math.floor((Math.min(...vs, 60) - 5) / 10) * 10), hi = 100;
-  const X = i => x0 + cw * (i - a + .5), Y = v => 14 + (hi - v) / (hi - lo) * (bot - 14);
+  const X = i => x0 + cw * (i - a + .5);
   Object.assign(d, {a, n, x0, cw, W, H, bot});
+  const big = (U, id, label) => {                          // 꺾은선 하나 — id '' = 비중(0~100%), 'g' = 증가율
+  const vs = U.slice(a, b + 1).filter(v => v !== null), gr = id === 'g', st = gr ? 10 : 20;
+  const lo = gr ? Math.floor((Math.min(...vs, 0) - 1.5) / 10) * 10 : Math.max(0, Math.floor((Math.min(...vs, 60) - 5) / 10) * 10), hi = gr ? Math.ceil((Math.max(...vs, 5) + 2) / 5) * 5 : 100;
+  const Y = v => 14 + (hi - v) / (hi - lo) * (bot - 14);
   let g = '', ln = '', on = false, tx = '', dots = '';
-  for (let t = Math.ceil(lo / 20) * 20; t <= hi; t += 20) g += '<path d="M' + x0 + ' ' + Y(t) + 'H' + W + '" stroke="' + (t === 50 ? '#6a7b88' : '#26323c') + '"/><text x="' + (x0 - 8) + '" y="' + (Y(t) + 6) + '" text-anchor="end" font-size="' + (ph ? 20 : 17) + '" font-weight="700" fill="#c9d4dc">' + t + '%</text>';
+  for (let t = Math.ceil(lo / st) * st; t <= hi; t += st) g += '<path d="M' + x0 + ' ' + Y(t) + 'H' + W + '" stroke="' + (t === (gr ? 0 : 50) ? '#6a7b88' : '#26323c') + '"/><text x="' + (x0 - 8) + '" y="' + (Y(t) + 6) + '" text-anchor="end" font-size="' + (ph ? 20 : 17) + '" font-weight="700" fill="#c9d4dc">' + t + '%</text>';
   for (let i = a; i <= b; i++) {
     const k = MN_BZ0 + i, mo = k % 12 + 1;
     if (mo === 1 || i === a) {
@@ -14043,26 +14063,29 @@ function mnBz(all) {
       if (w > 50) g += '<text x="' + (X(i) - cw / 2 + w / 2).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="' + (ph ? 22 : 18) + '" font-weight="800" fill="#fff">' + Math.floor(k / 12) + '</text>';
     }
     if (!ph && (cw >= 15 || mo % 3 === 0)) g += '<text x="' + X(i).toFixed(1) + '" y="' + (bot + 20) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#c9d4dc">' + mo + '</text>';
-    const v = d.up[i];
+    const v = U[i];
     if (v === null) { on = false; continue; }
     ln += (on ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); on = true;
     if (!ph) dots += '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(v).toFixed(1) + '" r="2.8" fill="#FFB020"/>';
   }
   // 숫자 — 끝 · 꺾이는 곳 · 나머지 순으로 놓고, 자리가 겹치면 반대쪽, 그래도 겹치면 뺀다
-  const box = [], F = ph ? 21 : cw >= 18 ? 16 : 14, ext = i => { const v = d.up[i], z = d.up.slice(Math.max(a, i - 4), Math.min(b, i + 4) + 1).filter(x => x !== null); return v === Math.max(...z) || v === Math.min(...z); };
-  const seq = Array.from({length:n}, (_, j) => a + j).filter(i => d.up[i] !== null), lastI = seq[seq.length - 1];
+  const box = [], F = ph ? 21 : cw >= 18 ? 16 : 14, ext = i => { const v = U[i], z = U.slice(Math.max(a, i - 4), Math.min(b, i + 4) + 1).filter(x => x !== null); return v === Math.max(...z) || v === Math.min(...z); };
+  const seq = Array.from({length:n}, (_, j) => a + j).filter(i => U[i] !== null), lastI = seq[seq.length - 1];
   for (const i of [lastI, ...seq.filter(i => i !== lastI && ext(i)), ...seq.filter(i => i !== lastI && !ext(i))]) {
-    const v = d.up[i], p = d.up[i - 1], q = d.up[i + 1], up = p == null || q == null || v >= (p + q) / 2, f = i === lastI ? F * 1.35 : F, t = String(Math.round(v)), w = t.length * f * .58 + 4;
+    const v = U[i], p = U[i - 1], q = U[i + 1], up = p == null || q == null || v >= (p + q) / 2, f = i === lastI ? F * 1.35 : F, t = String(Math.round(v)), w = t.length * f * .58 + 4;
     const x = Math.min(X(i), W - w / 2);
     for (const side of up ? [1, 0] : [0, 1]) {
       const y = Y(v) + (side ? -9 : f + 5), r = [x - w / 2, y - f * .8, x + w / 2, y + 2];
       if (box.some(o => r[0] < o[2] && r[2] > o[0] && r[1] < o[3] && r[3] > o[1])) continue;
-      if (i !== lastI && seq.some(j => j !== i && X(j) > r[0] && X(j) < r[2] && Y(d.up[j]) > r[1] && Y(d.up[j]) < r[3])) continue;
+      if (i !== lastI && seq.some(j => j !== i && X(j) > r[0] && X(j) < r[2] && Y(U[j]) > r[1] && Y(U[j]) < r[3])) continue;
       box.push(r);
       tx += '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="middle" font-size="' + f.toFixed(1) + '" font-weight="800" fill="' + (i === lastI ? '#fff' : '#FFB020') + '" paint-order="stroke" stroke="#0f1419" stroke-width="4">' + t + '</text>';
       break;
     }
   }
+  return '<div class="mvtemp"><svg viewBox="0 0 ' + W + ' ' + H + '" data-mnbz="' + id + '" role="img" aria-label="' + label + '">' + g + '<rect data-sel y="14" height="' + (H - 14) + '" width="0" fill="#FFB020" opacity=".18"/><path d="' + ln + '" fill="none" stroke="#FFB020" stroke-width="' + (ph ? 4 : 3.4) + '" stroke-linejoin="round"/>' + dots + tx +
+    '<path data-x d="" stroke="#c9d4dc" stroke-width="1.5"/><rect data-ax x="' + x0 + '" y="' + bot + '" width="' + (W - x0) + '" height="' + (H - bot) + '" fill="transparent" style="cursor:ew-resize;touch-action:none"/></svg></div>';
+  };
   const card = (o, z) => {
     const w = 360, h = 128, bw = w / n, t = 6, bt = h - 24, q = o.m.slice(a, b + 1).filter(v => v !== null).sort((x, y) => x - y);
     const at = f => q.length ? q[Math.round((q.length - 1) * f)] : 0, top = Math.max(8, at(.96) * 1.1), low = Math.max(-top * 1.6, Math.min(-top * .12, at(.04) * 1.1));
@@ -14079,13 +14102,12 @@ function mnBz(all) {
       const c = Math.max(1.5, Math.abs(y(v) - y0)), gap = Math.min(.6, bw * .12);
       dd[i === d.N - 1 ? 2 : v >= 0 ? 0 : 1] += 'M' + (x + gap).toFixed(2) + ' ' + (v >= 0 ? y0 - c : y0).toFixed(1) + 'h' + (bw - 2 * gap).toFixed(2) + 'v' + c.toFixed(1) + 'h-' + (bw - 2 * gap).toFixed(2) + 'z';
     }
-    return '<div class="mvk y5 bz"><span class="t"><span class="n">' + esc(o.t) + '</span><span class="v' + (Math.round(o.last) < 0 ? ' dn' : '') + '"' + (Math.round(o.last) ? '' : ' style="color:#fff"') + '>' + mnR(o.last) + '</span></span><svg viewBox="0 0 ' + w + ' ' + h + '" data-mnbz="' + z + '" aria-hidden="true">' + ax +
+    return '<div class="mvk y5 bz" data-mnsec="' + z + '"><span class="t"><span class="n">' + esc(o.t) + '</span><span class="v' + (Math.round(o.last) < 0 ? ' dn' : '') + '"' + (Math.round(o.last) ? '' : ' style="color:#fff"') + '>' + mnR(o.last) + '</span></span><svg viewBox="0 0 ' + w + ' ' + h + '" data-mnbz="' + z + '" aria-hidden="true">' + ax +
       '<path d="' + dd[0] + '" fill="#C93B50"/><path d="' + dd[1] + '" fill="#4FA583"/><path d="' + dd[2] + '" fill="#FFB020"/><path d="M0 ' + y0.toFixed(1) + 'H' + w + '" stroke="#5a6b78"/></svg></div>';
   };
   return '<div class="mvh"><b>일본 업황</b><span>월매출 내는 회사 ' + d.cos + '곳</span></div>' +
-    '<div class="mvs">매출이 는 회사 비율 <small>(3개월 평균, %)</small></div>' +
-    '<div class="mvtemp"><svg viewBox="0 0 ' + W + ' ' + H + '" data-mnbz="" role="img" aria-label="달마다 매출이 1년 전보다 는 회사의 비율">' + g + '<rect data-sel y="14" height="' + (H - 14) + '" width="0" fill="#FFB020" opacity=".18"/><path d="' + ln + '" fill="none" stroke="#FFB020" stroke-width="' + (ph ? 4 : 3.4) + '" stroke-linejoin="round"/>' + dots + tx +
-    '<path data-x d="" stroke="#c9d4dc" stroke-width="1.5"/><rect data-ax x="' + x0 + '" y="' + bot + '" width="' + (W - x0) + '" height="' + (H - bot) + '" fill="transparent" style="cursor:ew-resize;touch-action:none"/></svg></div>' +
+    '<div class="mvs">매출 증가율 <small>(전년동월비 중간값, 3개월 평균, %)</small></div>' + big(d.gr, 'g', '달마다 회사들의 매출 증가율 중간값') +
+    '<div class="mvs">매출 증가 기업 비중 <small>(3개월 평균, %)</small></div>' + big(d.up, '', '달마다 매출이 1년 전보다 증가한 기업의 비중') +
     '<div class="mvs">업종별 매출 증가율 <small>(막대 = 전년동월비, 숫자 = 최근 3개월 평균, %)</small></div><div class="mvc">' + d.sec.map(card).join('') + '</div>';
 }
 (() => {                                                  // 날짜 줄 끌기
@@ -14104,33 +14126,39 @@ function mnBz(all) {
     s = null;
     if (i1 - i0 >= 5) { mnBzBack.push(mnBzR); set([i0, i1]); }
     else if (i0 - i1 >= 3) set(mnBzBack.length ? mnBzBack.pop() : null);
-    else { const r = document.querySelector('[data-mnbz=""] [data-sel]'); if (r) r.setAttribute('width', 0); }
+    else document.querySelectorAll('[data-mnbz] [data-sel]').forEach(r => r.setAttribute('width', 0));
   });
   addEventListener('dblclick', e => { if (e.target.closest && e.target.closest('[data-ax]')) { mnBzBack = []; set(null); } });
 })();
 function mnTipMove(e) {
   let tip = document.getElementById('mnTip');
-  const s = e.target.closest && e.target.closest('svg[data-mny5],svg[data-mnbz]');
+  const kc = e.target.closest && e.target.closest('[data-mnsec]');     // 업종 카드는 제목 위에서도 뜬다
+  const s = kc ? kc.querySelector('svg') : e.target.closest && e.target.closest('svg[data-mny5],svg[data-mnbz]');
   document.querySelectorAll('svg[data-mnbz] [data-x]').forEach(q => { if (!s || !s.contains(q)) q.setAttribute('d', ''); });
   if (!s) { if (tip) tip.style.display = 'none'; return; }
-  if (!tip) { tip = document.createElement('div'); tip.id = 'mnTip'; document.body.appendChild(tip); }
+  if (!tip) { tip = document.createElement('div'); tip.id = 'mnTip'; if (screen.width < 760 && innerWidth > 1000) tip.className = 'ph'; document.body.appendChild(tip); }
   const b = s.getBoundingClientRect(), f = (e.clientX - b.left) / b.width;
   if (s.hasAttribute('data-mny5')) {
     const i = Math.max(0, Math.min(59, Math.floor(f * 360 / 318 * 60))), k = MN_B - 59 + i, c = s.closest('[data-mcode]').dataset.mcode, id = s.dataset.mny5,
       v = mnHeatValue((id ? mnOvMap(mnOv(c).find(o => o.id === id)) : mnHeatRows(c)).get(mnPeriod(k)));
     tip.innerHTML = '<span>' + mnYm(k) + '</span>' + (v === null ? '자료 없음' : mnR(v));
   } else {
-    const d = mnBzD, z = s.dataset.mnbz, big = z === '', i = d.a + Math.max(0, Math.min(d.n - 1, Math.floor(big ? (f * d.W - d.x0) / d.cw : f * d.n))), ym = '<span>' + mnYm(MN_BZ0 + i) + '</span>';
+    const d = mnBzD, z = s.dataset.mnbz, big = z === '' || z === 'g', i = d.a + Math.max(0, Math.min(d.n - 1, Math.floor(big ? (f * d.W - d.x0) / d.cw : f * d.n))), ym = '<span>' + mnYm(MN_BZ0 + i) + '</span>';
     if (big) {
-      const x = d.x0 + d.cw * (i - d.a + .5), v = d.up[i], q = d.tot[i];
+      const x = d.x0 + d.cw * (i - d.a + .5), v = z ? d.gr[i] : d.up[i], q = d.tot[i];
       s.querySelector('[data-x]').setAttribute('d', 'M' + x + ' 14V' + d.bot);
-      tip.innerHTML = ym + (v === null ? '자료 없음' : Math.round(v) + '%<br><span>그 달</span>' + q[1] + '곳 중 ' + q[0] + '곳');
-    } else { const o = d.sec[+z]; tip.innerHTML = ym + (o.m[i] === null ? '자료 없음' : mnR(o.m[i]) + ' <span>(' + o.n[i] + '곳)</span>'); }
+      tip.innerHTML = ym + (v === null ? '자료 없음' : z ? mnR(v) + '<br><span>그 달</span>' + mnR(d.gm[i]) + ' <span>(' + q[1] + '곳)</span>' : Math.round(v) + '%<br><span>그 달</span>' + q[1] + '곳 중 ' + q[0] + '곳');
+    } else {                                              // 업종 — 회사 수, 그 달 중간값, 시가총액 큰 순 대표 회사
+      const o = d.sec[+z], k = e.clientY < b.top ? d.a + d.n - 1 : Math.max(d.a, Math.min(d.a + d.n - 1, i)), top = o.cs.slice(0, 8);
+      tip.innerHTML = '<div class="bzt"><b>' + esc(o.t) + '</b> ' + o.cs.length + '곳<div class="m">' + mnYm(MN_BZ0 + k) + ' 중간값 <b>' + (o.m[k] === null ? '–' : mnR(o.m[k])) + '</b></div>' +
+        top.map(x => { const v = mnHeatValue(x.series.get(mnPeriod(MN_BZ0 + k))); return '<div class="r"><i>' + esc(x.ko) + '</i><b class="' + (v === null ? '' : v < 0 ? 'dn' : 'up') + '">' + (v === null ? '–' : mnR(v)) + '</b></div>'; }).join('') +
+        (o.cs.length > top.length ? '<div class="m">외 ' + (o.cs.length - top.length) + '곳</div>' : '') + '</div>';
+    }
   }
   tip.style.display = 'block';
   const t = tip.getBoundingClientRect();
   tip.style.left = Math.max(6, Math.min(innerWidth - t.width - 6, e.clientX + 16)) + 'px';
-  tip.style.top = (e.clientY - t.height - 14 > 4 ? e.clientY - t.height - 14 : e.clientY + 18) + 'px';
+  tip.style.top = Math.max(4, Math.min(innerHeight - t.height - 4, e.clientY - t.height - 14 > 4 ? e.clientY - t.height - 14 : e.clientY + 18)) + 'px';
 }
 addEventListener('pointermove', mnTipMove, {passive:true});
 addEventListener('pointerdown', mnTipMove, {passive:true});
