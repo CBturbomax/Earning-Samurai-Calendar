@@ -7,10 +7,10 @@ import {windowMonths,change,priorYear} from '../../japan-exports/metrics.mjs';
 const root=new URL('../../',import.meta.url),text=path=>fs.readFileSync(new URL(path,root),'utf8');
 
 /* 뼈대 */
-const pages=['japan-exports/index.html','us-trade/index.html'],code=['board.mjs','items.mjs','highlights.mjs','chart.mjs','load.mjs'].map(f=>'trade-shared/'+f).concat(['japan-exports/','us-trade/'].flatMap(d=>[d+'app.js',d+'source.mjs']),'japan-exports/themes.mjs');
+const pages=['japan-exports/index.html','us-trade/index.html'],code=['board.mjs','items.mjs','highlights.mjs','chart.mjs','load.mjs','insight.mjs'].map(f=>'trade-shared/'+f).concat(['japan-exports/','us-trade/'].flatMap(d=>[d+'app.js',d+'source.mjs']),'japan-exports/themes.mjs');
 for(const page of pages){
  const html=text(page);
- for(const id of ['q','qlist','board','md','mdBox'])assert.ok(html.includes(`id="${id}"`),`${page} #${id}`);
+ for(const id of ['insight','q','qlist','board','md','mdBox'])assert.ok(html.includes(`id="${id}"`),`${page} #${id}`);
  assert.ok(html.includes('family=42dot+Sans')&&!/Pretendard|Noto/.test(html),'글꼴은 42dot Sans 하나');
  for(const [,path] of html.matchAll(/(?:href|src)="([^":#?]+\.(?:mjs|js|css|png))/g))assert.ok(fs.existsSync(new URL(path,new URL(page,root))),`${page} → ${path}`);
 }

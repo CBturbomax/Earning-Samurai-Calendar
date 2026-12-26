@@ -1,6 +1,6 @@
 /* 일본 수출 · 미국 수출입의 그림과 표 — 글자(SVG·HTML)만 만든다. 화면 없이도 시험할 수 있다.
    회원님 취향: 값은 가로로 · 크고 굵게 · 빠뜨리지 말고 · 겹치면 엇갈려서. 옆으로 미는 표 금지. */
-import {change,priorYear,windowMonths} from '../japan-exports/metrics.mjs?v=20261224';
+import {change,priorYear,windowMonths} from '../japan-exports/metrics.mjs?v=20261227';
 export const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const BAR='#5B9BD5',NOW='#FFB020',YOY='#ED7D31',GRID='#212c35',LINE='#3a4a57';
 const n1=v=>v.toFixed(1);

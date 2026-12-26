@@ -14,6 +14,11 @@ ROOT = Path(__file__).resolve().parents[1]
 KOREAN_NAMES = json.loads((ROOT/'enduse-ko.json').read_text(encoding='utf-8'))
 
 
+# 신고가가 아니어도 늘 남겨 둘 품목 — 화면 맨 위 「주목 종목」이 쓴다(japan-exports/scripts/insight.py)
+PAIRS = json.loads((ROOT.parent/'japan-exports/scripts/insight_pairs.json').read_text(encoding='utf-8'))
+WATCHED = {(flow, pair['id'][2:]) for flow, key in (('export', 'ex'), ('import', 'im')) for pair in PAIRS[key]}
+
+
 def korean_name(source_name):
     """'FRUITS,  FROZEN JUICES' 처럼 빈칸이 겹친 원이름도 같은 이름으로 본다. 모르는 이름은 원문 그대로."""
     return KOREAN_NAMES.get(' '.join(source_name.upper().split()), source_name)
@@ -48,7 +53,7 @@ def build_from_rows(rows_by_flow):
     latest_by_flow = {flow: max(month for item in series.values() for month in item['values']) for flow, series in sources.items()}
     latest = min(latest_by_flow.values())
     months = months_ending(latest, 60)
-    items, coverage = [], {}
+    items, watch, coverage = [], [], {}
     for flow, series in sources.items():
         reasons = {'incomplete': 0, 'invalidValue': 0}
         eligible = 0
@@ -70,6 +75,8 @@ def build_from_rows(rows_by_flow):
             record = ordered[-1] >= peak
             ratio = averages[-1]/avg_peak
             if not record and ratio < .95:
+                if (flow, code) in WATCHED:
+                    watch.append({'flow':flow,'code':code,'values':dict(zip(months,ordered))})
                 continue
             prior = sum(ordered[-15:-12])/3
             items.append({'id':f'us-{flow}-{code}', 'flow':flow, 'code':code,
@@ -89,7 +96,7 @@ def build_from_rows(rows_by_flow):
             'eligibleItems':sum(c['eligibleItems'] for c in coverage.values()),
             'excludedItems':sum(c['excludedItems'] for c in coverage.values()),
             'counts':{flow:{key:value for key,value in c.items() if key.endswith('Items')} for flow,c in coverage.items()},
-            'coverage':coverage,'items':items}
+            'coverage':coverage,'items':items,'watch':watch}
 
 def main():
     parser=argparse.ArgumentParser()

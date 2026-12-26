@@ -14,6 +14,7 @@ import re
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from collect import ROOT, MONTHS, fetch, listing, links_in
+import insight
 
 NOMENCLATURE = 'https://comtradeapi.un.org/files/v1/app/reference/{}.json'
 
@@ -91,7 +92,7 @@ def signal(values):
     return dict(record=record, ratio=ratio, growth=growth) if record or ratio >= 95 else None
 
 
-def screen(snapshots, latest, names, previous_names):
+def screen(snapshots, latest, names, previous_names, watched=()):
     months = months_ending(latest)
     by_year = {s['year']: s for s in snapshots}
     if len(by_year) != len(snapshots):
@@ -101,7 +102,7 @@ def screen(snapshots, latest, names, previous_names):
         if y not in by_year or by_year[y]['throughMonth'] < m:
             raise ValueError(f'Missing validated source month {ym}')
     codes = sorted({c for s in snapshots for c in s['values']})
-    items, excluded = [], []
+    items, excluded, watch = [], [], []
     eligible = 0
     for code in codes:
         if code not in names or code not in previous_names or ' '.join(names[code].lower().split()) != ' '.join(previous_names[code].lower().split()):
@@ -121,9 +122,11 @@ def screen(snapshots, latest, names, previous_names):
         hit = signal(list(values.values()))
         if hit:
             items.append(dict(id='jp-hs-'+code, code=code, name=names[code], values=values, **hit))
+        elif code in watched:                    # 신고가가 아니어도 「주목 종목」이 늘 쓰는 품목(insight.py)
+            watch.append(dict(code=code, values=values))
     items.sort(key=lambda x:(-x['record'], -x['ratio'], -(x['growth'] if x['growth'] is not None else -1e99)))
     return dict(totalItems=len(codes), eligibleItems=eligible, excludedItems=len(excluded),
-                exclusions=excluded, matchedItems=len(items), items=items, levels={str(n):dict(totalItems=sum(len(c)==n for c in codes), eligibleItems=sum(len(c)==n for c in codes)-sum(len(e['code'])==n for e in excluded), matchedItems=sum(len(i['code'])==n for i in items)) for n in (4,6)})
+                exclusions=excluded, matchedItems=len(items), items=items, watch=watch, levels={str(n):dict(totalItems=sum(len(c)==n for c in codes), eligibleItems=sum(len(c)==n for c in codes)-sum(len(e['code'])==n for e in excluded), matchedItems=sum(len(i['code'])==n for i in items)) for n in (4,6)})
 
 
 def nomenclature(version):
@@ -157,7 +160,7 @@ def run_collection():
                '3-month average wholly within 60 months. Zeros only for absent headings in validated national '
                'sources. Codes missing from either HS2017 or HS2022, or with changed official descriptions, excluded. Remaining headings can '
                'contain HS revision scope changes; no concordance adjustment. Confidential chapter aggregates excluded.',
-               **screen(snapshots, latest, names, previous))
+               **screen(snapshots, latest, names, previous, insight.codes('jp')))
     write_snapshot(doc)
     print(json.dumps({k:doc[k] for k in ['latestMonth','totalItems','eligibleItems','excludedItems','matchedItems']}))
     for item in doc['items'][:25]:
@@ -198,4 +201,7 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    try:
+        main()
+    finally:
+        insight.main()                           # 통계가 막힌 날에도 회사 새 분기는 반영한다

@@ -5,7 +5,7 @@
    - HS6 는 상위 HS4 가 같은 목록이나 더 센 목록에 있으면 그 안의 「세부 품목」이 된다 — 같은 수출을 두 번 세우지 않는다.
      상위가 근접인데 세부가 신고가면 세부를 신고가 목록에 따로 세운다(전에는 상위 밑에 숨어 안 보였다).
    - 주요 품목과 코드가 같은 발굴 품목은 하나로 합친다 — 신고가 목록에서 눌러도 나라별·단가까지 볼 수 있다. */
-import {standing} from './highlights.mjs?v=20261224';
+import {standing} from './highlights.mjs?v=20261227';
 
 /** '반다이남코 7832 / 포켓몬 등 복수 IP' → '반다이남코 7832', 'ASML ASML' → 'ASML', '상장사 미확인' → '' */
 export function companyText(...parts){

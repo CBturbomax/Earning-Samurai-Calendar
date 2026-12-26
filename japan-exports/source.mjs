@@ -2,10 +2,10 @@
    main.json(주요 품목 · 82개월 · 수량 · 나라 비중) + discovery.json(HS4·HS6 전체에서 신고가·근접)
    이름은 hs-ko.json(한글) → discovery-companies.json → 영문 원이름 순.
    관련 회사는 확인한 것만 잇는다 — HS6 에 상위 HS4 의 회사를 물려주지 않는다. */
-import {makeItem,combine,companyText,toRows,valueRows} from '../trade-shared/items.mjs?v=20261224';
-import {loadJson,loadAll,isSnapshot,isStatus,notices,checkedText} from '../trade-shared/load.mjs?v=20261224';
-import {esc} from '../trade-shared/chart.mjs?v=20261224';
-import {themes} from './themes.mjs?v=20261224';
+import {makeItem,combine,companyText,toRows,valueRows} from '../trade-shared/items.mjs?v=20261227';
+import {loadJson,loadAll,isSnapshot,isStatus,notices,checkedText} from '../trade-shared/load.mjs?v=20261227';
+import {esc} from '../trade-shared/chart.mjs?v=20261227';
+import {themes} from './themes.mjs?v=20261227';
 
 const parentCode=code=>code?.length===6?code.slice(0,4):null;
 export function build({main=null,discovery=null,names=null,companies=null,status=null,hitStatus=null}={}){
@@ -31,6 +31,7 @@ function rules(main,statuses){
 <dt>목록 크기</dt><dd>한 달 1 bil JPY 이상만 싣습니다. 더 작은 신고가 품목은 검색으로 찾습니다</dd>
 <dt>세부 품목</dt><dd>상위 품목이 같은 목록에 있으면 그 안에 묶습니다. 둘을 더하면 겹칩니다</dd>
 <dt>평균 단가</dt><dd>금액 ÷ 수량. 제품 구성과 환율에 따라서도 바뀝니다</dd>
+<dt>주목 종목</dt><dd>그 품목을 파는 회사 가운데, 품목과 회사 매출의 분기 증가율이 같이 움직인 곳(상관 0.6 이상 · 방향 일치 60% 이상). 새 통계와 새 실적이 나오면 다시 계산합니다</dd>
 <dt>관련 회사</dt><dd>그 품목을 만드는 대표 회사입니다. 품목 수출이 곧 회사 매출은 아닙니다</dd>
 <dt>자료</dt><dd>일본 재무성 무역통계, 수출 신고 금액. 해외 공장에서 만든 물량은 빠지고, 품목 분류(HS)가 바뀌면 앞뒤 범위가 다를 수 있습니다</dd>
 <dt>확인</dt><dd>${[checkedText(statuses),link(main?.sourceHome,'무역통계'),link(main?.calendar,'발표 일정')].filter(Boolean).join(' · ')}</dd></dl>
