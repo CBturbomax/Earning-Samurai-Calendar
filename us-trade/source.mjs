@@ -1,8 +1,8 @@
 /* 미국 수출입 자료 → 화면이 쓰는 품목. 값은 원자료(USD · 계절조정) 그대로 두고 환산은 화면에서만 한다.
    catalog.json + trade.json(주요 품목 · 72개월) + discovery.json(End-use 5자리 전체에서 5년 최고·근접).
    같은 코드라도 수출과 수입은 다른 품목이다 — 언제나 방향과 코드를 같이 본다. */
-import {makeItem,combine,companyText,valueRows} from '../trade-shared/items.mjs?v=20261224';
-import {loadJson,loadAll,isSnapshot,isStatus,notices,checkedText} from '../trade-shared/load.mjs?v=20261224';
+import {makeItem,combine,companyText,valueRows} from '../trade-shared/items.mjs?v=20261227';
+import {loadJson,loadAll,isSnapshot,isStatus,notices,checkedText} from '../trade-shared/load.mjs?v=20261227';
 
 export function build({trade=null,catalog=null,discovery=null,companies=null,status=null,hitStatus=null}={}){
  const ready=trade&&catalog,linked=companies||{},values=new Map((trade?.items||[]).map(i=>[i.id,i.values]));
@@ -18,6 +18,7 @@ export function build({trade=null,catalog=null,discovery=null,companies=null,sta
 }
 const rules=statuses=>`<dl><dt>5년 최고</dt><dd>최근 60개월 가운데 이번 달 금액이 가장 큰 품목</dd>
 <dt>최고치 근접</dt><dd>최근 3개월 평균이 5년 안 가장 높았던 3개월 평균의 95% 이상인 품목</dd>
+<dt>주목 종목</dt><dd>그 품목을 파는 회사 가운데, 품목과 회사 매출의 분기 증가율이 같이 움직인 곳(상관 0.6 이상 · 방향 일치 60% 이상). 새 통계와 새 실적이 나오면 다시 계산합니다</dd>
 <dt>관련 회사</dt><dd>그 품목을 만들거나 파는 대표 회사입니다. 품목 금액이 곧 회사 매출은 아닙니다</dd>
 <dt>자료</dt><dd>미국 인구조사국 월별 상품 무역, 계절조정 금액. 세계 전체만 나오고 나라별·수량은 없습니다</dd>
 <dt>확인</dt><dd>${[checkedText(statuses),'<a href="https://www.census.gov/foreign-trade/statistics/historical/seas.html" target="_blank" rel="noopener">원자료</a>','<a href="https://www.census.gov/foreign-trade/schedule.html" target="_blank" rel="noopener">발표 일정</a>'].filter(Boolean).join(' · ')}</dd></dl>`;

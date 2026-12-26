@@ -39,6 +39,13 @@ class DiscoveryTests(unittest.TestCase):
         self.assertFalse(near['record'])
         self.assertAlmostEqual(near['ratio'],95)
 
+    def test_watched_items_survive_without_a_high(self):
+        m = self.load()
+        low = [200]+[100]*59
+        result = m.build_from_rows({'import':self.rows({'11110':low,'12345':low}), 'export':self.rows({'11110':low,'12345':low})})
+        self.assertEqual(result['items'],[])
+        self.assertEqual([(w['flow'],w['code'],len(w['values'])) for w in result['watch']],[('export','11110',60)])
+
     def test_excludes_incomplete_negative_nonfinite_and_zero_peak(self):
         m = self.load()
         rows = self.rows({'11111':[100]*59+[None], '22222':[100]*59+[-1], '33333':[100]*59+[float('nan')], '44444':[0]*60, '55555':[100]*60})

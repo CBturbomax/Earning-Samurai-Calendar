@@ -1,9 +1,9 @@
 /* 일본 수출 · 미국 수출입 화면 — 목록 카드, 검색, 상세 창. 두 페이지는 자료(source.mjs)와 설정(app.js)만 다르다.
    위쪽은 글자(HTML)만 만드는 함수라 화면 없이 시험하고, 맨 아래 mount() 만 화면을 만진다. */
-import {lists,sorted,search,childrenOf,parentOf} from './items.mjs?v=20261224';
-import {standing} from './highlights.mjs?v=20261224';
-import {esc,pct,tone,amount,textWidth,spark,bars,growth,gutter,season,yearTable,windowMonths} from './chart.mjs?v=20261224';
-import {change,priorYear} from '../japan-exports/metrics.mjs?v=20261224';
+import {lists,sorted,search,childrenOf,parentOf} from './items.mjs?v=20261227';
+import {standing} from './highlights.mjs?v=20261227';
+import {esc,pct,tone,amount,textWidth,spark,bars,growth,gutter,season,yearTable,windowMonths} from './chart.mjs?v=20261227';
+import {change,priorYear} from '../japan-exports/metrics.mjs?v=20261227';
 const WORLD='WORLD';
 export const monthName=m=>`${m.slice(0,4)}년 ${+m.slice(5)}월`;
 

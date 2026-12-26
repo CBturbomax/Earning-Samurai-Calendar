@@ -39,6 +39,11 @@ class DiscoveryTests(unittest.TestCase):
         with self.assertRaises(ValueError):screen(snaps[1:],'2026-12',{'0101':'Horses'},{'0101':'Horses'})
         del snaps[1]['values']['0101']['2023-01']
         with self.assertRaises(ValueError):screen(snaps,'2026-12',{'0101':'Horses'},{'0101':'Horses'})
+    def test_watched_items_survive_without_a_high(self):
+        snaps=[dict(year=y,throughMonth=12,values={c:{f'{y}-{m:02}':9 if y==2022 else 1 for m in range(1,13)} for c in ('0101','0302')}) for y in range(2022,2027)]
+        names={'0101':'Horses','0302':'Fish'}
+        result=screen(snaps,'2026-12',names,names,{'0302'})
+        self.assertEqual((result['items'],[w['code'] for w in result['watch']]),([],['0302']))
     def test_changed_nomenclature_excluded(self):
         snaps=[dict(year=y,throughMonth=12,values={'0101':{f'{y}-{m:02}':1 for m in range(1,13)}}) for y in range(2022,2027)]
         result=screen(snaps,'2026-12',{'0101':'Horses and asses'},{'0101':'Horses'})

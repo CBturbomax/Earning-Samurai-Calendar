@@ -1,4 +1,4 @@
-import {windowMonths,change,priorYear,rollingGrowth} from '../japan-exports/metrics.mjs?v=20261224';
+import {windowMonths,change,priorYear,rollingGrowth} from '../japan-exports/metrics.mjs?v=20261227';
 const mean3=values=>values.slice(2).map((v,i)=>(values[i]+values[i+1]+v)/3);
 
 /** 최신월이 최근 60개월 안에서 어디쯤인가 — 금액 기준.
