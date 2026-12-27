@@ -12117,6 +12117,18 @@ td.dim { color:var(--mute); font-size:18px; }
 .cccore .it b { font-size:20px; font-weight:800; color:#fff; } .cccore .it span { font-size:18px; font-weight:700; color:#fff; line-height:1.55; }
 .cccore .it.g b { color:#FFCB05; } .cccore .it.w b { color:#ED7D31; }
 @media (max-width:600px) { .cccore .it { grid-template-columns:1fr; gap:2px; } .ccquo .qt { font-size:19px; } }
+/* 요약 | 전문 (12/27) — 전문은 누를 때 서버(/api/ts)가 받아 준다 */
+.ccmode { display:flex; margin:0 0 14px; }
+.ccmode button { font-family:inherit; font-size:18px; font-weight:800; padding:8px 22px; border:1px solid var(--line); background:#131a21; color:#b8c4d0; cursor:pointer; }
+.ccmode button + button { border-left:0; }
+.ccmode button.on { color:#0f1419; background:#FFCB05; border-color:#FFCB05; }
+.ccsum[hidden], .ccfull[hidden], .ccts[hidden] { display:none; }
+.ccts { display:grid; grid-template-columns:62px 1fr; gap:12px; border-top:1px solid var(--line); padding:14px 0; }
+.ccts .tag { text-align:center; font-size:16px; font-weight:800; border-radius:5px; padding:3px 0; height:fit-content; background:#1e2a35; color:#c9d4dc; }
+.ccts .tag.q { background:#1e3346; color:#9cc6ee; } .ccts .tag.a { background:#3a3214; color:#FFCB05; }
+.ccts .nm { font-size:19px; font-weight:800; color:#fff; margin-bottom:6px; } .ccts .nm span { color:#9cc6ee; font-size:17px; font-weight:700; margin-left:8px; }
+.ccts p { font-size:19px; line-height:1.65; margin:0 0 12px; overflow-wrap:anywhere; } .ccts p:last-child { margin-bottom:0; }
+@media (max-width:600px) { .ccts { grid-template-columns:1fr; gap:6px; } .ccts .tag { justify-self:start; padding:2px 10px; } .ccts .nm span { display:block; margin:2px 0 0; } }
 .ccqa .who { font-weight:800; color:#fff; margin-bottom:2px; } .ccqa .turn:first-of-type .tx { font-weight:700; color:#dbe7f0; }
 .ccsrc { background:#141c24; border-left:3px solid var(--a2); border-radius:10px; padding:12px 16px; margin:16px 0 0; font-size:18px; line-height:1.7; }
 .ccsrc a { color:#9cc6ee; font-weight:700; margin-right:12px; }
@@ -14849,6 +14861,28 @@ const ccQuo = e => (e.quotes || []).length ? '<div class="cchd">핵심</div><div
   '<div class="qc ' + (CCTAG[x.tag] || 'g') + '"' + (x.n ? ' data-ev="' + e.q + '" data-n="' + x.n + '"' : '') + '>' +
   '<div class="hd"><span class="tg">' + esc(x.tag || '주목') + '</span>' + (x.why ? '<b>' + esc(x.why) + '</b>' : '') + '</div>' +
   '<div class="qt">“' + ccTx(x.q) + '”</div>' + (x.who ? '<div class="by">' + esc(x.who) + '</div>' : '') + '</div>').join('') + '</div>' : '';
+/* 어닝콜 전문(12/27) — 원문 주소가 있는 분기에만 「요약 | 전문」이 뜬다. 한 번 받은 글은 담아 둔다. */
+const CCTS = /^https:\/\/www\.fool\.com\/earnings\/call-transcripts\//, ccTs = {};
+const ccTsUrl = e => RT && (e.src || []).find(u => CCTS.test(u)) || '';
+const CCWHO = { q: '질문', a: '답변', o: '사회자' };
+function ccTsHtml(d) {
+  const has = d.qa > 0;
+  return (has ? '<div class="ccchips"><button type="button" class="on" data-part="">전체</button><button type="button" data-part="p">경영진 발표</button><button type="button" data-part="q">질의응답</button></div>' : '') +
+    d.turns.map((t, i) => '<div class="ccts" data-part="' + (has && i >= d.qa ? 'q' : 'p') + '"><span class="tag ' + (t.k || '') + '">' + (CCWHO[t.k] || (has && i >= d.qa ? '발언' : '발표')) + '</span><div>' +
+      '<div class="nm">' + esc(t.s) + (t.r ? '<span>' + esc(t.r) + '</span>' : '') + '</div>' + t.p.map(x => '<p>' + esc(x) + '</p>').join('') + '</div></div>').join('');
+}
+function ccMode(btn) {
+  const p = btn.closest('.ccevp'), full = btn.dataset.m === 'full', box = p.querySelector('.ccfull'), u = box.dataset.u;
+  p.querySelectorAll('.ccmode button').forEach(b => b.classList.toggle('on', b === btn));
+  p.querySelector('.ccsum').hidden = full; box.hidden = !full;
+  if (!full || box.dataset.ok) return;
+  const put = d => { box.dataset.ok = 1; box.innerHTML = ccTsHtml(d); };
+  if (ccTs[u]) return put(ccTs[u]);
+  box.innerHTML = '<p class="dim">전문 불러오는 중…</p>';
+  fetch(RT + '/api/ts?u=' + encodeURIComponent(u)).then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(d => { ccTs[u] = d; put(d); })
+    .catch(() => { box.innerHTML = '<p class="dim">전문을 못 불러왔습니다. <a href="' + esc(u) + '" target="_blank" rel="noopener">원문 페이지 ↗</a></p>'; });
+}
 function ccHtml(k, j) {
   const evs = (j.events || []).slice().sort((a, b) => qkey(b.q) - qkey(a.q));
   if (!evs.length) return '<p class="dim">정리된 설명회가 없습니다.</p>';
@@ -14896,6 +14930,8 @@ function ccHtml(k, j) {
     const ts = []; (e.qa || []).forEach(x => { if (!ts.includes(x.t)) ts.push(x.t); });
     h += '<div class="ccevp" data-ev="' + e.q + '"' + (i ? ' hidden' : '') + '>' +
       '<div class="finhead">' + e.q + ' 실적' + (e.date ? ' · ' + esc(e.date.replace(/-/g, '/')) + ' 설명회' : '') + '</div>' +
+      (ccTsUrl(e) ? '<div class="ccmode"><button type="button" class="on" data-m="sum">요약</button><button type="button" data-m="full">전문</button></div>' +
+        '<div class="ccfull" data-u="' + esc(ccTsUrl(e)) + '" hidden></div>' : '') + '<div class="ccsum">' +
       ccQuo(e) + ccCore(e.core) +
       (!(e.qa || []).length ? '' : '<div class="ccchips"><button type="button" class="on" data-f="">전체 ' + (e.qa || []).length + '</button>' +
       ts.map(t => '<button type="button" data-f="' + esc(t) + '">' + esc(t) + '</button>').join('') + '</div>') +   // 발표자료만으로 정리한 칸은 문답이 없다(12/12)
@@ -14907,14 +14943,15 @@ function ccHtml(k, j) {
       (e.src || []).filter(u => /^https?:\/\//.test(u)).map((u, n) =>
         '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc((e.srcl || [])[n] || ('질의응답 원문' + ((e.src || []).length > 1 ? ' ' + (n + 1) : ''))) + ' ↗</a>').join(' ') +
       ((e.srcl || []).length > (e.src || []).filter(u => /^https?:\/\//.test(u)).length ? ' ' + e.srcl.slice((e.src || []).filter(u => /^https?:\/\//.test(u)).length).map(esc).join(' · ') : '') +
-      ' · AI 가 한글로 정리했습니다</div></div>';
+      ' · AI 가 한글로 정리했습니다</div></div></div>';
   });
   return h;
 }
 document.addEventListener('click', ev => {
-  const t = ev.target.closest('#mdTabs button, #mdCC .ccevt button, #mdCC .ccchips button, #mdCC .cctone tbody tr, #mdCC .cctl .lk, #mdCC .ccquo .qc[data-n]');
+  const t = ev.target.closest('#mdTabs button, #mdCC .ccmode button, #mdCC .ccevt button, #mdCC .ccchips button, #mdCC .cctone tbody tr, #mdCC .cctl .lk, #mdCC .ccquo .qc[data-n]');
   if (!t) return;
   if (t.closest('#mdTabs')) return ccTab(t.dataset.p);
+  if (t.closest('.ccmode')) return ccMode(t);
   const cc = document.getElementById('mdCC');
   const show = q => {
     cc.querySelectorAll('.ccevt button').forEach(b => b.classList.toggle('on', b.dataset.ev === q));
@@ -14930,12 +14967,17 @@ document.addEventListener('click', ev => {
   if (t.closest('.ccchips')) {
     const box = t.closest('.ccchips');
     box.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === t));
+    if (t.dataset.part != null) {          // 전문 — 경영진 발표 | 질의응답
+      box.parentNode.querySelectorAll('.ccts').forEach(d => { d.hidden = !!t.dataset.part && d.dataset.part !== t.dataset.part; });
+      return;
+    }
     box.parentNode.querySelectorAll('.ccqa').forEach(q => { q.hidden = !!t.dataset.f && q.dataset.t !== t.dataset.f; });
     return;
   }
   const p = show(t.dataset.ev);
   if (!p) return;
-  const all = p.querySelector('.ccchips button'); if (all) all.click();
+  const sum = p.querySelector('.ccmode button:not(.on)[data-m="sum"]'); if (sum) ccMode(sum);
+  const all = p.querySelector('.ccsum .ccchips button'); if (all) all.click();
   const th = t.dataset.th || '';
   const hit = (t.dataset.n && p.querySelectorAll('.ccqa')[+t.dataset.n - 1]) ||
     th && [...p.querySelectorAll('.ccqa')].find(q => q.dataset.t === th || q.textContent.includes(th)) || p;

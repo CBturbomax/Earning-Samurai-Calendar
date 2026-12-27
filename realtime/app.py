@@ -61,6 +61,7 @@ from markets import excluded, blocked, hk_too_small, unsplit, ETF_TITLE   # noqa
 
 import brief                       # noqa: E402
 # charts(matplotlib, 약 47MB)는 브라우저 그림이 실패할 때만 쓰는 예비 — 그때 불러온다(11/28).
+import transcript_us               # noqa: E402
 import pack                        # noqa: E402
 import shot                        # noqa: E402
 
@@ -4855,6 +4856,39 @@ def gz_cached(path, body):
     return z
 
 
+_TS = collections.OrderedDict()                                  # 어닝콜 전문 — 주소 -> 압축한 JSON. 최근 본 60건만(한 건 20KB 안팎)
+_TS_LOCK, _TS_WEB = threading.Lock(), threading.BoundedSemaphore(2)
+
+
+def transcript(u):
+    """상세창 컨콜 탭 「전문」 — 누를 때 원문 페이지를 받아 말한 사람 덩어리로 나눈다(12/27). 저장소에 쌓지 않는다(8천여 건이라 너무 크다).
+    모틀리풀 컨콜 주소만 받는다. 못 읽으면 None(담아 두지 않아 다음에 다시 받는다)."""
+    if not transcript_us.ok(u):
+        return None
+    with _TS_LOCK:
+        if u in _TS:
+            _TS.move_to_end(u)
+            return gzip.decompress(_TS[u])
+    if not _TS_WEB.acquire(timeout=20):
+        return None
+    try:
+        d = transcript_us.parse(transcript_us.fetch(u))
+    except Exception as e:                                       # noqa: BLE001
+        log("어닝콜 전문 실패", u[-70:], repr(e)[:100])
+        return None
+    finally:
+        _TS_WEB.release()
+    if not d:
+        log("어닝콜 전문 못 나눔", u[-70:])
+        return None
+    body = json.dumps(d, ensure_ascii=False, separators=(",", ":")).encode()
+    with _TS_LOCK:
+        _TS[u] = gzip.compress(body)
+        while len(_TS) > 60:
+            _TS.popitem(last=False)
+    return body
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *a):
         pass
@@ -4975,6 +5009,11 @@ class Handler(BaseHTTPRequestHandler):
                 out["err"] = repr(e)[:100]
             self.head()
             self.wfile.write(json.dumps(out, ensure_ascii=False).encode())
+        elif path == "/api/ts":                                  # 어닝콜 전문 — ?u=모틀리풀 원문 주소
+            u = (urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query).get("u") or [""])[0]
+            body = transcript(u)
+            self.head(200 if body else 502)
+            self.wfile.write(body or b'{"err":1}')
         elif path == "/api/jpfinraw":                            # 옛 결산단신 실적 누계 — 빌드가 1Q18 부터의 분기로 되돌려 잇는다
             self.head()
             with JH_LOCK:
