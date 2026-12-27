@@ -81,18 +81,22 @@ def items(db):
 
 
 def collect(now=None, get=fetch, say=print, secs=SECS):
-    """새 달이 나올 때까지는 여섯 시간마다, 나온 뒤에는 한 주에 한 번."""
+    """새 달이 나올 때까지는 여섯 시간마다, 나온 뒤에는 한 주에 한 번. 시간이 모자라 못 받은 칸은 다음 실행이 바로 잇는다."""
     now = now or dt.datetime.now(dt.timezone.utc)
     db = json.loads(OUT.read_text(encoding='utf-8')) if OUT.exists() else {}
     cells, picked = db.setdefault('cells', {}), db.setdefault('picked', {})
     closed = f'{(now.replace(day=1)-dt.timedelta(1)):%Y-%m}'
     names = [(f'{sido}|{hs}|{key}', sido, codes, hs, want) for key, parts in CELLS.items() for sido, codes, hs, want in parts]
     full = all(n[0] in cells for n in names) and max((m for v in cells.values() for m in v), default='') >= closed
-    if db.get('checkedAt') and now-dt.datetime.fromisoformat(db['checkedAt']) < (dt.timedelta(days=6) if full else dt.timedelta(hours=6)):
+    missing = [n for n in names if n[0] not in cells]
+    more = bool(db.get('checkedAt') and missing and db.get('more', True))
+    if db.get('checkedAt') and not more and now-dt.datetime.fromisoformat(db['checkedAt']) < (dt.timedelta(days=6) if full else dt.timedelta(hours=6)):
         return
-    start, failed = time.time(), 0
-    for name, sido, codes, hs, want in names:
-        if time.time()-start > secs or failed >= 3:
+    todo = missing if more else missing+[n for n in names if n[0] in cells]
+    start, failed, cut = time.time(), 0, False
+    for name, sido, codes, hs, want in todo:
+        cut = time.time()-start > secs
+        if cut or failed >= 3:
             break
         try:
             if name not in picked:
@@ -113,6 +117,7 @@ def collect(now=None, get=fetch, say=print, secs=SECS):
         except Exception as error:               # noqa: BLE001 — 앞의 값이 남는다
             failed += 1
             say(f'  ! {name} {error!r}'[:140])
+    db['more'] = cut and any(n[0] not in cells for n in names)
     db['checkedAt'] = now.isoformat(timespec='seconds')
     db['cells'] = {k: dict(sorted(v.items())) for k, v in sorted(cells.items())}
     OUT.write_text(json.dumps(db, separators=(',', ':'))+'\n', encoding='utf-8')

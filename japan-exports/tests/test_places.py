@@ -50,6 +50,24 @@ class Korea(unittest.TestCase):
         korea.collect(NOW+dt.timedelta(days=7), down, lambda *a: 0)
         self.assertEqual(json.loads(korea.OUT.read_text())['cells'], before)
 
+    def test_cells_cut_off_by_time_are_taken_up_by_the_next_run(self):
+        cells = {f'kx{n}': [('41', ('1',), '330499', 1200)] for n in (1, 2)}
+        with patch.object(korea, 'CELLS', cells):
+            clock = iter([0, 0, 999, 999, 999])
+            with patch.object(korea.time, 'time', lambda: next(clock)):
+                korea.collect(NOW, self.get({'1': 1}), lambda *a: 0, secs=10)
+            self.assertEqual(list(korea.items(json.loads(korea.OUT.read_text()))), ['kx1'])
+            asked = []
+
+            def get(*a):
+                asked.append(a)
+                return self.get({'1': 1})(*a)
+            korea.collect(NOW+dt.timedelta(minutes=30), get, lambda *a: 0)
+            self.assertEqual(list(korea.items(json.loads(korea.OUT.read_text()))), ['kx1', 'kx2'])
+            self.assertEqual(len(asked), 8)                    # 번호 확인 1 + 2020~2026
+            korea.collect(NOW+dt.timedelta(minutes=60), get, lambda *a: 0)
+            self.assertEqual(len(asked), 8)
+
     def test_error_answer(self):
         with self.assertRaises(ValueError):
             korea.parse({'searchresult': 'ERR'})
