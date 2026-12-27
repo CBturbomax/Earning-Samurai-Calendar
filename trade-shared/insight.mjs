@@ -1,7 +1,7 @@
 /* 화면 맨 위 「수출과 관련 종목」 — 품목 목록 · 월별 금액/전년비/주가 · 회사별 매출 상관 · 수출 증가율×주가 지도.
    자료는 japan-exports/scripts/insight.py 가 만든다. 위쪽은 글자(HTML)만 만드는 함수, 맨 아래 mountInsight() 만 화면을 만진다. */
-import {esc,pct,tone,amount,textWidth,place,gutter,frame,bars,growth,dateAxis,open as openSvg,yearLines} from './chart.mjs?v=20261227d';
-import {loadJson} from './load.mjs?v=20261227d';
+import {esc,pct,tone,amount,textWidth,place,gutter,frame,bars,growth,dateAxis,open as openSvg,yearLines} from './chart.mjs?v=20261227e';
+import {loadJson} from './load.mjs?v=20261227e';
 const ITEM='#5B9BD5',GOLD='#FFB020',SALES='#E0702F';
 /** 회사 색 — 목록 순서(상관 높은 순)대로 고정. */
 export const COLORS=[SALES,GOLD,'#8FD3C1','#B79CED','#E59BB8','#9fb0bd'];
@@ -114,6 +114,8 @@ export function matrixHtml(rows,on,co){
  const cols=[];for(const d of rows)for(const c of d.cos)if(!cols.some(x=>x.key===c.key))cols.push(c);
  return `<table class="ikm"><thead><tr><th></th>${cols.map(c=>`<th>${esc(c.co)}</th>`).join('')}</tr></thead><tbody>${rows.map(d=>`<tr class="${d.id===on?'on':''}"><th><button type="button" data-item="${esc(d.id)}" aria-pressed="${d.id===on}">${esc(d.name)} <i class="${tone(d.y3)}">${pct(d.y3)}</i></button></th>${cols.map(k=>{const c=d.cos.find(c=>c.key===k.key);return c?`<td><button type="button" data-item="${esc(d.id)}" data-co="${esc(c.key)}" aria-pressed="${d.id===on&&c.key===co}" style="background:rgba(255,176,32,${(Math.max(0,c.r-.3)*.75).toFixed(2)})">${c.r.toFixed(2)}</button></td>`:'<td></td>'}).join('')}</tr>`).join('')}</tbody></table>`;
 }
+/** 전사·사업부·지역 — 같은 회사를 어느 매출로 견주는지 고르는 단추. */
+export const basesHtml=(c,on)=>!c.by?'':[c,...c.by].map((b,i)=>`<button type="button" data-by="${i}" aria-pressed="${i===on}">${b.sales?esc(b.sales):'전사'} 매출 <strong>${b.r.toFixed(2)}</strong></button>`).join('');
 export function companiesHtml(d,on){
  return d.cos.map((c,i)=>`<button type="button" data-co="${esc(c.key)}" aria-pressed="${c.key===on}" class="${c.r<.6?'low':''}"><b>${esc(c.co)}</b><strong>${c.r.toFixed(2)}</strong><small>${grade(c.r)}</small><u><s style="width:${Math.max(0,Math.round(c.r*100))}%;background:${COLORS[i%COLORS.length]}"></s></u></button>`).join('');
 }
@@ -139,14 +141,14 @@ export function frameHtml(list,flow){
   `<div class="ils" role="group" aria-label="품목"></div>`+
   `<div class="ibx"><div class="itt"><h3 class="ict"></h3><p class="ird" aria-live="polite"></p></div><div class="ico" role="group" aria-label="회사 매출과의 상관"></div><div class="ikw"></div>`+
   `<div class="i2"><div class="imo"><h4>${f} 금액 <small class="un"></small></h4><div class="ip p1"></div><h4>${f} YoY <small>(%)</small></h4><div class="ip p2"></div><h4>주가 <span class="ilp"></span></h4><div class="ip p3"></div></div>`+
-  `<div class="ic"><h4 class="ich"></h4><p class="isc"></p><p class="ilg" aria-live="polite"></p><div class="ip"></div></div></div></div>`+
+  `<div class="ic"><h4 class="ich"></h4><div class="iby" role="group" aria-label="견줄 매출"></div><p class="isc"></p><p class="ilg" aria-live="polite"></p><div class="ip"></div></div></div></div>`+
   `<div class="ibp"><h3>매출 상관 높은 종목 <small>회사마다 가장 잘 맞는 품목 · 오른쪽은 품목 YoY</small></h3><div class="ibl" role="group" aria-label="매출 상관 높은 종목"></div></div></div>`;
 }
 
 /** flow() 가 지금 화면(jp·ex·im)을 알려 준다. units = 화면별 금액 단위 이름(자료는 100만으로 나눈다). */
 export async function mountInsight(el,{path,market,words,units}){
- let data=null,list=[],on='',co='',range=null,hist=[],span=null,past=[],drag=null;
- const $=s=>el.querySelector(s),word=()=>words[market()],item=()=>list.find(d=>d.id===on),pick=()=>{const d=item(),i=Math.max(0,d.cos.findIndex(c=>c.key===co));return {...d,...d.cos[i],color:COLORS[i%COLORS.length]}};
+ let data=null,list=[],on='',co='',by=0,range=null,hist=[],span=null,past=[],drag=null;
+ const $=s=>el.querySelector(s),word=()=>words[market()],item=()=>list.find(d=>d.id===on),pick=()=>{const d=item(),i=Math.max(0,d.cos.findIndex(c=>c.key===co));return {...d,...d.cos[i],...(by?d.cos[i].by?.[by-1]:null),color:COLORS[i%COLORS.length]}};
  const wide=s=>Math.floor($(s).clientWidth),shown=()=>shownQuarters(pick(),range,wide('.ic .ip'));
  const months=()=>{const all=monthsOfItem(item(),data.px);return span==='full'?all:span?all.filter(m=>m>=span[0]&&m<=span[1]):all.slice(-(wide('.p1')<520?13:25))};
  const legend=q=>{const d=pick();$('.ilg').innerHTML=nowHtml(d,q||(range&&range!=='full'?shown().at(-1):d.now[0]),word().split(' ').at(-1),d.color)};
@@ -160,7 +162,7 @@ export async function mountInsight(el,{path,market,words,units}){
   $('.ict').innerHTML=`${esc(d.name)} <span class="tag" style="background:${TONE[d.sig]}">${d.sig}</span>`;$('.un').textContent=`(${units[market()]})`;
   const kin=family(list,d),many=kin.length>1;$('.ico').innerHTML=many?'<span>세부 품목 × 회사 매출 상관</span>':`<span>매출 상관</span>${companiesHtml(d,d.key)}`;$('.ikw').innerHTML=many?matrixHtml(kin,on,d.key):'';
   $('.ich').innerHTML=`${f}과 <a href="../?co=${encodeURIComponent(d.key)}">${esc(d.co)}</a> 매출`;
-  $('.isc').innerHTML=`<b style="color:${d.color}">상관 ${d.r.toFixed(2)}</b><span>${grade(d.r)}</span><span>${d.n}개 분기 중 ${d.same}개 같은 방향</span>${d.lag?'<span>매출은 한 분기 뒤</span>':''}${d.whole==null?'':`<span>전사 매출 기준 ${d.whole.toFixed(2)}</span>`}`;
+  $('.isc').innerHTML=`<b style="color:${d.color}">상관 ${d.r.toFixed(2)}</b><span>${grade(d.r)}</span><span>${d.n}개 분기 중 ${d.same}개 같은 방향</span>${d.lag?'<span>매출은 한 분기 뒤</span>':''}`;$('.iby').innerHTML=basesHtml(d.cos.find(c=>c.key===d.key),by);
   $('.ilp').innerHTML=d.cos.map((c,i)=>{const p=data.px[c.key];return p?`<span style="color:${COLORS[i%COLORS.length]}">${esc(c.co)}${p[2]==null?'':' '+pct(p[2])}</span>`:''}).join('')+'<small>3개월 등락</small>';
   const top=bestHtml(list,on,d.key,innerWidth<=960?12:30);$('.ibl').innerHTML=top;$('.ibp').hidden=!top;
   $('.iz').innerHTML=zonesHtml(list,data.px,on,d.key,{flow:word(),show:innerWidth<=960?5:8});
@@ -170,10 +172,10 @@ export async function mountInsight(el,{path,market,words,units}){
   el.hidden=false;if(!$('.ig'))el.innerHTML=frameHtml(list,word());
   $('.ils').innerHTML=listHtml(leads(list),item().kin||on,innerWidth<=960?5:9);detail();
  };
- const turn=()=>{list=data?.[market()]||[];on=(groups(leads(list),1)[0][0]||list[0])?.id||'';co=item()?.cos[0].key||'';range=span=null;hist=[];past=[];el.innerHTML='';all()};
- const choose=(id,key)=>{const next=id?list.find(d=>d.id===id):item();if(!next||next.id===on&&(!key||key===co))return;const moved=next.id!==on;on=next.id;co=key||next.cos[0].key;if(moved){range=span=null;hist=[];past=[]}
+ const turn=()=>{list=data?.[market()]||[];on=(groups(leads(list),1)[0][0]||list[0])?.id||'';co=item()?.cos[0].key||'';by=0;range=span=null;hist=[];past=[];el.innerHTML='';all()};
+ const choose=(id,key)=>{const next=id?list.find(d=>d.id===id):item();if(!next||next.id===on&&(!key||key===co))return;const moved=next.id!==on;on=next.id;co=key||next.cos[0].key;by=0;if(moved){range=span=null;hist=[];past=[]}
   const f=el.querySelector('button:focus'),back=f?(f.dataset.item?`${f.closest('.ikw')?'.ikw':f.closest('.ibl')?'.ibl':f.closest('.iz')?'.iz':'.ils'} [data-item="${f.dataset.item}"]${f.dataset.co?`[data-co="${f.dataset.co}"]`:''}`:`.ico [data-co="${f.dataset.co}"]`):'';moved?all():detail();if(back)el.querySelector(back)?.focus({preventScroll:true})};
- el.addEventListener('click',e=>{const t=e.target.closest('[data-item],[data-co]');if(!t)return;choose(t.dataset.item,t.dataset.co);if(t.closest?.('.iz,.ibl'))$('.ibx').scrollIntoView({behavior:'smooth',block:'start'})});
+ el.addEventListener('click',e=>{const t=e.target.closest('[data-item],[data-co],[data-by]');if(!t)return;if(t.dataset.by){by=+t.dataset.by;range=null;hist=[];detail();return el.querySelector(`.iby [data-by="${by}"]`)?.focus({preventScroll:true})}choose(t.dataset.item,t.dataset.co);if(t.closest?.('.iz,.ibl'))$('.ibx').scrollIntoView({behavior:'smooth',block:'start'})});
  const col=(e,svg)=>{const r=svg.getBoundingClientRect(),s=svg.dataset;return Math.max(0,Math.min(s.n-1,Math.floor((e.clientX-r.left-s.left)/s.step)))};
  const mates=svg=>svg.closest('.imo')?[...el.querySelectorAll('.imo svg')]:[svg];
  const band=(svg,a,b,back)=>{for(const one of mates(svg)){const s=one.dataset,r=one.querySelector('.band');r.setAttribute('x',a==null?0:+s.left+s.step*Math.min(a,b));r.setAttribute('width',a==null?0:s.step*(Math.abs(b-a)+1));r.classList.toggle('back',!!back);one.querySelectorAll('text[data-i]').forEach(t=>t.classList.toggle('on',a!=null&&a===b&&+t.dataset.i===a))}};

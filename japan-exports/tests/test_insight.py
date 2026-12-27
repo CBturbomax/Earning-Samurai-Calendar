@@ -78,8 +78,20 @@ class Insight(unittest.TestCase):
         whole['seg']['jp:1'] = half
         co, _ = insight.company({**CO, 'sales': '시계'}, insight.yoy(insight.quarters(months())), 2026*4+3, whole)
         self.assertEqual((co['r'], co['n'], co['sales']), (1.0, 14, '시계'))
-        self.assertLess(co['whole'], 0)
-        self.assertNotIn('whole', insight.company(CO, insight.yoy(insight.quarters(months())), 2026*4+3, page())[0])
+        self.assertEqual([(b['sales'], b['r'] < 0, b['n']) for b in co['by']], [('', True, 14)])
+        self.assertNotIn('by', insight.company(CO, insight.yoy(insight.quarters(months())), 2026*4+3, page())[0])
+
+    def test_region_where_the_goods_are_sold(self):
+        flat, item, quarter = [300-v for v in WAVE], insight.yoy(insight.quarters(months())), 2026*4+3
+        block = {'names': ['일본', '미국', '유럽'], 'pts': [[f'{i%4+1}Q{21+i//4}', 300, v, v] for i, v in enumerate(WAVE)]}
+        p = page(flat, geo={'jp:1': block})
+        self.assertEqual([insight.region_of(p, 'jp:1', m) for m in ('im', 'ei', 'jp', 'ji', 'si')], ['지역:미국', '지역:유럽', '지역:해외 합계', '지역:일본', None])
+        co, _ = insight.company(CO, item, quarter, p, 'jp')
+        self.assertEqual((co['r'] < 0, [(b['sales'], b['r']) for b in co['by']]), (True, [('해외', 1.0)]))
+        self.assertEqual(insight.company({**CO, 'sales': '지역:해외 합계'}, item, quarter, p)[0]['sales'], '해외')
+        # 본국이 두 줄로 나뉘면 해외 합계를 어림하지 않는다
+        block['names'][1] = '일본(기타)'
+        self.assertIsNone(insight.region_of(p, 'jp:1', 'jp'))
 
     def test_finer_items_follow_their_parent(self):
         kin = {**ROW, 'id': 'b', 'kin': 'a', 'cos': [CO]}

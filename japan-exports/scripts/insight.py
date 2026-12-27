@@ -1,7 +1,7 @@
 """수출입 화면 맨 위 「수출과 관련 종목」 — 품목 통계가 그 품목을 파는 회사의 매출을 얼마나 대변하는지 매번 다시 잰다.
 
 짝(insight_pairs.json)은 사업 근거로 사람이 고르고, 숫자는 전부 여기서 계산한다. 상관이 낮은 회사도 그대로 싣는다(낮다는 것도 답이다).
-사업부를 고른 회사는 같은 분기의 전사 매출 상관(whole)도 같이 잰다. kin 이 있는 줄은 그 품목을 더 잘게 나눈 것이다(손목시계 → 기계식·쿼츠).
+전사·사업부·지역 매출 상관을 나란히 싣는다(by) — 지역은 그 품목이 팔리는 곳(REGION)이고, 수출은 해외 매출이다. kin 이 있는 줄은 그 품목을 더 잘게 나눈 것이다(손목시계 → 기계식·쿼츠).
   품목  japan-exports/data/detail.json.gz(HS6·9자리 전체) + main.json(주요 49개) · us-trade/data(주요 + 신고가 목록 + watch) · data/eu.json(유럽) · asean-trade/data/asean.json(동남아)
   회사  다 만들어진 index.html 의 실적 자료(realtime/pack.load_payload — 조각 판이어도 똑같이 읽는다)
   주가  data/px_s*.json 의 2년 주봉(px.yml, 평일 두 번)
@@ -25,6 +25,13 @@ SMALL = {'JPY': 150e9, 'USD': 1.5e9, 'EUR': 1.5e9, 'KRW': 1.5e12, 'CNY': 10e9, '
 
 
 FIRST = '2021-01'
+ABROAD = '해외 합계'
+SEA = '동남아|아세안|태국|인도네시아|말레이시아|필리핀'
+# 화면마다 견줄 지역 — 앞에 적은 것부터 찾는다
+REGION = {'im': ('미국', '북미', '미주|아메리카'), 'ei': ('유럽|EMEA',), 'si': (SEA, '아시아'), 'ji': ('일본',),
+          **{m: ('해외',) for m in ('jp', 'ex', 'ee', 'sx')}}
+HOME = {'jp': '일본|국내', 'us': '미국', 'kr': '한국|국내|대한민국'}
+
 
 def codes(market):
     """수집기가 신고가 여부와 상관없이 늘 남겨 둘 품목 코드."""
@@ -83,9 +90,35 @@ def sales_of(page, key, name):
         block = page['geo' if name.startswith('지역:') else 'seg'].get(key) or {}
         names, name = block.get('names') or [], name.removeprefix('지역:')
         if name not in names:
-            return None
+            return abroad(key, block) if name == ABROAD else None
         points, column = block['pts'], names.index(name)+1
     return {index(p[0]): p[column] for p in points if index(p[0]) and len(p) > column and p[column]} or None
+
+
+def abroad(key, block):
+    """지역 매출에서 본국 한 줄을 뺀 나머지 합. 본국 줄이 하나로 떨어지지 않으면 None — 어림하지 않는다."""
+    names, home = block.get('names') or [], HOME.get(key[:2])
+    mine = [i for i, n in enumerate(names, 1) if home and re.match(home, n)]
+    if len(mine) != 1:
+        return None
+    out = {}
+    for p in block['pts']:
+        rest = [v for i, v in enumerate(p) if i and i != mine[0] and v is not None]
+        if index(p[0]) and len(p) > mine[0] and p[mine[0]] and rest and sum(rest) > 0:
+            out[index(p[0])] = sum(rest)
+    return out or None
+
+
+def region_of(page, key, market):
+    """그 품목이 팔리는 곳의 지역 매출 이름('지역:…'). 회사가 나눠 내지 않으면 None."""
+    names = (page['geo'].get(key) or {}).get('names') or []
+    for want in REGION[market]:
+        for n in names:
+            if re.search(want, n) and not re.search(r'제외|외\)|비 미국|기타|조정', n) and not (want == '아시아' and '일본' in n):
+                return '지역:'+n
+        if want == '일본' and key.startswith('jp:') and '국내' in names:
+            return '지역:국내'
+    return '지역:'+ABROAD if REGION[market] == ('해외',) and sales_of(page, key, '지역:'+ABROAD) else None
 
 
 def is_small(page, key):
@@ -139,7 +172,7 @@ def monthly(weeks):
     return [keys[0], [last.get(k) for k in keys], r3]
 
 
-def company(pair, item, quarter, page):
+def company(pair, item, quarter, page, market='jp'):
     """품목 하나 × 회사 하나. 돌려주는 것: (화면에 실을 것 또는 None, 까닭)."""
     sales = sales_of(page, pair['key'], pair['sales'])
     if not sales:
@@ -150,16 +183,23 @@ def company(pair, item, quarter, page):
         return None, '견줄 분기 부족'
     if max(comp) < quarter-STALE:
         return None, '매출이 멈춤'
-    r, n, same = found
-    # 사업부 줄은 분기 구간이 짧기 쉽다 — 전사와 견줄 때는 사업부가 있는 분기만 쓴다
-    total = {t: v for t, v in yoy(sales_of(page, pair['key'], '전체') or {}).items() if t in comp} if pair['sales'] != '전체' else {}
-    whole = fit(item, total, pair['lag'])
-    return dict(co=pair['co'], key=pair['key'], sales=pair['sales'].removeprefix('지역:') if pair['sales'] != '전체' else '',
-                lag=pair['lag'], r=round(r, 2), n=n, same=same, **({'small': 1} if is_small(page, pair['key']) else {}), **({'whole': round(whole[0], 2)} if whole and whole[1] == n else {}),
-                comp={label(t): round(v*100) for t, v in sorted(comp.items()) if t >= min(item)}), ''
+    start, short = min(item), lambda name: '해외' if name == '지역:'+ABROAD else name.removeprefix('지역:') if name != '전체' else ''
+    line = lambda name, comp, got: dict(sales=short(name), r=round(got[0], 2), n=got[1], same=got[2],
+                                        comp={label(t): round(v*100) for t, v in sorted(comp.items()) if t >= start})
+    # 같은 회사를 전사·지역 매출로도 잰다. 분기 구간이 많이 다르면 견줄 수 없으니 뺀다
+    by = []
+    for name in dict.fromkeys(('전체', region_of(page, pair['key'], market))):
+        if not name or short(name) == short(pair['sales']):
+            continue
+        other = yoy(sales_of(page, pair['key'], name) or {})
+        got = fit(item, {t: v for t, v in other.items() if t in comp}, pair['lag'])
+        if got and got[1] >= found[1]-3 and max(other) >= quarter-STALE:
+            by.append(line(name, other, got))
+    return dict(co=pair['co'], key=pair['key'], lag=pair['lag'], **line(pair['sales'], comp, found),
+                **({'small': 1} if is_small(page, pair['key']) else {}), **({'by': by} if by else {})), ''
 
 
-def measure(row, months, page, say=print):
+def measure(row, months, page, say=print, market='jp'):
     """품목 하나를 잰다. 돌려주는 것: (화면에 실을 것 또는 None, 자료를 못 찾은 회사 수)."""
     if not months:
         say(f'  {row["name"]}: 품목 없음')
@@ -172,7 +212,7 @@ def measure(row, months, page, say=print):
         return None, len(row['cos'])
     cos, lost = [], 0
     for pair in row['cos']:
-        got, why = company(pair, item, quarter, page)
+        got, why = company(pair, item, quarter, page, market)
         if got:
             cos.append(got)
         else:
@@ -225,7 +265,7 @@ def build(pairs, items, page, weeks, say=print):
     for market, rows in pairs.items():
         good, lost, total = [], 0, sum(len(r['cos']) for r in rows)
         for row in rows:
-            got, miss = measure(row, items[market].get(row['id']), page, say)
+            got, miss = measure(row, items[market].get(row['id']), page, say, market)
             lost += miss
             if got:
                 good.append(got)
