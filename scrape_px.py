@@ -29,7 +29,7 @@ UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.3
 
 def sym(k):
     mkt, _, code = k.partition(":")
-    return {"us": code.replace(".", "-"), "jp": code + ".T", "hk": code.lstrip("0").zfill(4) + ".HK"}.get(mkt)
+    return {"us": code.replace(".", "-"), "jp": code + ".T", "hk": code.lstrip("0").zfill(4) + ".HK", "kr": code + ".KS"}.get(mkt)
 
 
 def get(url):
@@ -188,6 +188,17 @@ def main():
                 except Exception as e:                          # noqa: BLE001
                     print(f"  ! ETF {s} {e!r}"[:120])
                 time.sleep(SLEEP)
+        # 수출입 화면의 「관련 종목」 가운데 한국 회사(전부 코스피) — 스크리너에는 안 쓰므로 따로 둔다. 읽는 곳: japan-exports/scripts/insight.py
+        pairs = json.loads((HERE / "japan-exports/scripts/insight_pairs.json").read_text(encoding="utf-8"))
+        kr = db.setdefault("kr", {})
+        for k in sorted({c["key"] for rows in pairs.values() for r in rows for c in r["cos"] if c["key"].startswith("kr:")}):
+            try:
+                b = weeks_of(get(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym(k)}?range=2y&interval=1wk&events=div%2Csplits"))[-105:]
+                if len(b) > 60:
+                    kr[k] = [datetime.fromtimestamp(b[0][0], timezone.utc).date().isoformat(), [sig(c) for _, c, _ in b]]
+            except Exception as e:                              # noqa: BLE001
+                print(f"  ! {k} {e!r}"[:120])
+            time.sleep(SLEEP)
     OUT.write_text(json.dumps(db, separators=(",", ":")), encoding="utf-8")
     print(f"주가: 이번 {n:,} · 이 파일 {len(px):,}")
 

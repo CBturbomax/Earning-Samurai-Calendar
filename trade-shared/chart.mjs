@@ -1,6 +1,6 @@
 /* 일본 수출 · 미국 수출입의 그림과 표 — 글자(SVG·HTML)만 만든다. 화면 없이도 시험할 수 있다.
    회원님 취향: 값은 가로로 · 크고 굵게 · 빠뜨리지 말고 · 겹치면 엇갈려서. 옆으로 미는 표 금지. */
-import {change,priorYear,windowMonths} from '../japan-exports/metrics.mjs?v=20261227';
+import {change,priorYear,windowMonths} from '../japan-exports/metrics.mjs?v=20261227b';
 export const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const BAR='#5B9BD5',NOW='#FFB020',YOY='#ED7D31',GRID='#212c35',LINE='#3a4a57';
 const n1=v=>v.toFixed(1);
@@ -60,7 +60,7 @@ function yearBands(months){
  const out=[];months.forEach((m,i)=>{const y=m.slice(0,4),b=out.at(-1);if(b?.y===y)b.b=i;else out.push({y,a:i,b:i})});return out;
 }
 /** 아래 날짜 줄. 달 숫자 + 연도. 위에 안 보이는 칸(axhit)을 얹어 끌어서 기간을 고른다. */
-function dateAxis(months,f,y,width){
+export function dateAxis(months,f,y,width){
  let s='';const bands=yearBands(months),every=f.step>=17?1:f.step>=9?3:0;
  if(every)months.forEach((m,i)=>{const k=+m.slice(5);if(every===1||k%3===0)s+=`<text class="mo" x="${n1(f.x(i))}" y="${y+18}" text-anchor="middle">${k}</text>`});
  for(const b of bands){
@@ -71,8 +71,8 @@ function dateAxis(months,f,y,width){
  }
  return s+`<rect class="axhit" x="${f.left}" y="${y}" width="${n1(width-f.left-f.right)}" height="46"/>`;
 }
-const open=(width,height,f,n,label)=>`<svg class="plot" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" data-left="${f.left}" data-step="${f.step}" data-n="${n}" role="img" aria-label="${esc(label)}"><rect class="band" y="0" width="0" height="${height}"/>`;
-const yearLines=(months,f,y0,y1)=>yearBands(months).slice(1).map(b=>`<line x1="${n1(f.left+b.a*f.step)}" x2="${n1(f.left+b.a*f.step)}" y1="${y0}" y2="${y1}" stroke="${GRID}"/>`).join('');
+export const open=(width,height,f,n,label)=>`<svg class="plot" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" data-left="${f.left}" data-step="${f.step}" data-n="${n}" role="img" aria-label="${esc(label)}"><rect class="band" y="0" width="0" height="${height}"/>`;
+export const yearLines=(months,f,y0,y1)=>yearBands(months).slice(1).map(b=>`<line x1="${n1(f.left+b.a*f.step)}" x2="${n1(f.left+b.a*f.step)}" y1="${y0}" y2="${y1}" stroke="${GRID}"/>`).join('');
 
 /** 달마다 금액 막대. 맨 끝(최신) 달만 노랑. */
 export function bars({months,values,width,height=360,label='',latest,text=amount,left=gutter(values,width)}){
@@ -97,7 +97,7 @@ export function bars({months,values,width,height=360,label='',latest,text=amount
 }
 
 /** 전년비 선. 어쩌다 한두 달이 수백 배로 튀면 눈금을 잘라 나머지가 눌리지 않게 한다 — 잘린 점은 속을 비우고, 글자는 진짜 숫자다. */
-export function growth({months,values,width,height=250,label='',left=width<700?44:60}){
+export function growth({months,values,width,height=250,label='',left=width<700?44:60,color=YOY}){
  const f=frame(months,width,left),size=f.small?12:14,top=18,ok=values.filter(Number.isFinite);
  if(!ok.length)return `<p class="none">전년과 견줄 자료가 없습니다.</p>`;
  const mag=ok.map(Math.abs).sort((a,b)=>a-b),p90=mag[Math.floor((mag.length-1)*.9)],cap=Math.max(p90*4,100);
@@ -112,9 +112,9 @@ export function growth({months,values,width,height=250,label='',left=width<700?4
  let s=open(width,bottom+50,f,months.length,label)+yearLines(months,f,top,bottom);
  s+=`<line x1="${f.left}" x2="${width-f.right}" y1="${n1(y(0))}" y2="${n1(y(0))}" stroke="${LINE}"/><text class="tk" x="${f.left-8}" y="${n1(y(0)+5)}" text-anchor="end">0%</text>`;
  let d='',pen=false;values.forEach((v,i)=>{if(!Number.isFinite(v)){pen=false;return}d+=(pen?'L':'M')+n1(f.x(i))+','+n1(y(v));pen=true});
- s+=`<path d="${d}" fill="none" stroke="${YOY}" stroke-width="2.4" stroke-linejoin="round"/>`;
+ s+=`<path d="${d}" fill="none" stroke="${color}" stroke-width="2.4" stroke-linejoin="round"/>`;
  const r=f.step<9?1.8:3;
- values.forEach((v,i)=>{if(Number.isFinite(v))s+=`<circle class="dot" data-i="${i}" cx="${n1(f.x(i))}" cy="${n1(y(v))}" r="${r}" fill="${v>hi||v<lo?'#0f1419':YOY}" stroke="${YOY}"/>`});
+ values.forEach((v,i)=>{if(Number.isFinite(v))s+=`<circle class="dot" data-i="${i}" cx="${n1(f.x(i))}" cy="${n1(y(v))}" r="${r}" fill="${v>hi||v<lo?'#0f1419':color}" stroke="${color}"/>`});
  for(const l of list)s+=`<text class="gro${spots.has(l.i)?'':' vh'}" data-i="${l.i}" x="${n1(l.x)}" y="${n1(spots.get(l.i)??l.up)}" text-anchor="middle" font-size="${size}">${pct(values[l.i])}</text>`;
  return s+dateAxis(months,f,bottom,width)+'</svg>';
 }

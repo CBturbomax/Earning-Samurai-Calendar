@@ -1,58 +1,197 @@
 {
 "jp":[
-{"id": "memory", "name": "메모리 반도체", "co": "키옥시아", "key": "jp:285A", "sales": "전체", "lag": 0},
-{"id": "semiequip", "name": "반도체 제조장비", "co": "도쿄일렉트론", "key": "jp:8035", "sales": "전체", "lag": 0},
-{"id": "semi_testers", "name": "반도체 검사장비", "co": "어드밴테스트", "key": "jp:6857", "sales": "전체", "lag": 0},
-{"id": "wafer", "name": "실리콘 웨이퍼", "co": "섬코", "key": "jp:3436", "sales": "전체", "lag": 0},
-{"id": "340540", "name": "반도체 연마제", "co": "후지미", "key": "jp:5384", "sales": "전체", "lag": 0},
-{"id": "854290", "name": "반도체 패키지 부품", "co": "이비덴", "key": "jp:4062", "sales": "전자", "lag": 0},
-{"id": "mlcc", "name": "MLCC", "co": "무라타", "key": "jp:6981", "sales": "전체", "lag": 0},
-{"id": "853222", "name": "알루미늄 전해콘덴서", "co": "니치콘", "key": "jp:6996", "sales": "콘덴서", "lag": 1},
-{"id": "853690", "name": "커넥터", "co": "일본항공전자", "key": "jp:6807", "sales": "커넥터", "lag": 0},
-{"id": "7410", "name": "동박", "co": "미쓰이금속", "key": "jp:5706", "sales": "전체", "lag": 0},
-{"id": "391990", "name": "점착 필름", "co": "린텍", "key": "jp:7966", "sales": "전자·광학 관련", "lag": 1},
-{"id": "370790", "name": "포토레지스트", "co": "도쿄오카", "key": "jp:4186", "sales": "전체", "lag": 1},
-{"id": "fiber_cable", "name": "광섬유 케이블", "co": "후지쿠라", "key": "jp:5803", "sales": "정보통신", "lag": 0},
-{"id": "auto", "name": "승용차", "co": "마쓰다", "key": "jp:7261", "sales": "전체", "lag": 0},
-{"id": "trucks", "name": "트럭", "co": "이스즈", "key": "jp:7202", "sales": "전체", "lag": 0},
-{"id": "motorcycles", "name": "오토바이", "co": "야마하발동기", "key": "jp:7272", "sales": "랜드 모빌리티", "lag": 0},
-{"id": "excavators", "name": "굴착기", "co": "히타치건기", "key": "jp:6305", "sales": "건설기계비즈니스", "lag": 0},
-{"id": "machine_tools", "name": "공작기계", "co": "마키노", "key": "jp:6135", "sales": "전체", "lag": 0},
-{"id": "820770", "name": "절삭공구", "co": "오에스지", "key": "jp:6136", "sales": "전체", "lag": 0},
-{"id": "8481", "name": "밸브", "co": "SMC", "key": "jp:6273", "sales": "전체", "lag": 0},
-{"id": "robots", "name": "산업용 로봇", "co": "화낙", "key": "jp:6954", "sales": "로봇", "lag": 1},
-{"id": "watches", "name": "손목시계", "co": "시티즌", "key": "jp:7762", "sales": "전체", "lag": 0},
-{"id": "pens", "name": "필기구", "co": "파일럿", "key": "jp:7846", "sales": "전체", "lag": 0},
-{"id": "games", "name": "게임기", "co": "닌텐도", "key": "jp:7974", "sales": "전체", "lag": 0},
-{"id": "beauty", "name": "화장품", "co": "시세이도", "key": "jp:4911", "sales": "전체", "lag": 0},
-{"id": "fishing", "name": "낚시용품", "co": "글로브라이드", "key": "jp:7990", "sales": "전체", "lag": 1},
-{"id": "contact_lenses", "name": "콘택트렌즈", "co": "메니콘", "key": "jp:7780", "sales": "비전케어 사업", "lag": 1},
-{"id": "sake", "name": "사케", "co": "다카라", "key": "jp:2531", "sales": "지역:해외", "lag": 1},
-{"id": "toys", "name": "완구", "co": "반다이남코", "key": "jp:7832", "sales": "완구·취미", "lag": 0}
+{"id": "memory", "name": "메모리 반도체", "cos": [
+  {"co": "키옥시아", "key": "jp:285A", "sales": "전체", "lag": 0}]},
+{"id": "semiequip", "name": "반도체 제조장비", "cos": [
+  {"co": "도쿄일렉트론", "key": "jp:8035", "sales": "전체", "lag": 0},
+  {"co": "디스코", "key": "jp:6146", "sales": "전체", "lag": 0},
+  {"co": "스크린", "key": "jp:7735", "sales": "전체", "lag": 0},
+  {"co": "고쿠사이일렉트릭", "key": "jp:6525", "sales": "전체", "lag": 0}]},
+{"id": "semi_testers", "name": "반도체 검사장비", "cos": [
+  {"co": "어드밴테스트", "key": "jp:6857", "sales": "전체", "lag": 0},
+  {"co": "도쿄정밀", "key": "jp:7729", "sales": "반도체 제조장비", "lag": 0}]},
+{"id": "wafer", "name": "실리콘 웨이퍼", "cos": [
+  {"co": "신에쓰화학", "key": "jp:4063", "sales": "전자재료", "lag": 0},
+  {"co": "섬코", "key": "jp:3436", "sales": "전체", "lag": 0}]},
+{"id": "340540", "name": "반도체 연마제", "cos": [
+  {"co": "후지미", "key": "jp:5384", "sales": "전체", "lag": 0}]},
+{"id": "854290", "name": "반도체 패키지 부품", "cos": [
+  {"co": "이비덴", "key": "jp:4062", "sales": "전자", "lag": 0}]},
+{"id": "mlcc", "name": "MLCC", "cos": [
+  {"co": "무라타", "key": "jp:6981", "sales": "전체", "lag": 0},
+  {"co": "다이요유덴", "key": "jp:6976", "sales": "콘덴서", "lag": 0},
+  {"co": "TDK", "key": "jp:6762", "sales": "수동부품", "lag": 0},
+  {"co": "교세라", "key": "jp:6971", "sales": "전자부품", "lag": 0}]},
+{"id": "853222", "name": "알루미늄 전해콘덴서", "cos": [
+  {"co": "니치콘", "key": "jp:6996", "sales": "콘덴서", "lag": 1},
+  {"co": "니폰케미콘", "key": "jp:6997", "sales": "전체", "lag": 1}]},
+{"id": "853690", "name": "커넥터", "cos": [
+  {"co": "일본항공전자", "key": "jp:6807", "sales": "커넥터", "lag": 0},
+  {"co": "히로세전기", "key": "jp:6806", "sales": "전체", "lag": 0}]},
+{"id": "7410", "name": "동박", "cos": [
+  {"co": "미쓰이금속", "key": "jp:5706", "sales": "전체", "lag": 0}]},
+{"id": "391990", "name": "점착 필름", "cos": [
+  {"co": "린텍", "key": "jp:7966", "sales": "전자·광학 관련", "lag": 1},
+  {"co": "닛토덴코", "key": "jp:6988", "sales": "전체", "lag": 1}]},
+{"id": "370790", "name": "포토레지스트", "cos": [
+  {"co": "도쿄오카", "key": "jp:4186", "sales": "전체", "lag": 1},
+  {"co": "후지필름", "key": "jp:4901", "sales": "일렉트로닉스", "lag": 0}]},
+{"id": "fiber_cable", "name": "광섬유 케이블", "cos": [
+  {"co": "후지쿠라", "key": "jp:5803", "sales": "정보통신", "lag": 0},
+  {"co": "스미토모전기", "key": "jp:5802", "sales": "정보통신관련", "lag": 0},
+  {"co": "후루카와전기", "key": "jp:5801", "sales": "인프라", "lag": 0}]},
+{"id": "auto", "name": "승용차", "cos": [
+  {"co": "도요타", "key": "jp:7203", "sales": "전체", "lag": 0},
+  {"co": "닛산", "key": "jp:7201", "sales": "전체", "lag": 0},
+  {"co": "마쓰다", "key": "jp:7261", "sales": "전체", "lag": 0},
+  {"co": "혼다", "key": "jp:7267", "sales": "사륜(자동차)", "lag": 0},
+  {"co": "스즈키", "key": "jp:7269", "sales": "사륜(자동차)", "lag": 0},
+  {"co": "스바루", "key": "jp:7270", "sales": "전체", "lag": 0}]},
+{"id": "trucks", "name": "트럭", "cos": [
+  {"co": "이스즈", "key": "jp:7202", "sales": "전체", "lag": 0}]},
+{"id": "motorcycles", "name": "오토바이", "cos": [
+  {"co": "야마하발동기", "key": "jp:7272", "sales": "랜드 모빌리티", "lag": 0},
+  {"co": "혼다", "key": "jp:7267", "sales": "이륜(모터사이클)", "lag": 0}]},
+{"id": "excavators", "name": "굴착기", "cos": [
+  {"co": "히타치건기", "key": "jp:6305", "sales": "건설기계비즈니스", "lag": 0},
+  {"co": "고마쓰", "key": "jp:6301", "sales": "건설기계·차량", "lag": 0},
+  {"co": "다케우치", "key": "jp:6432", "sales": "전체", "lag": 0},
+  {"co": "구보타", "key": "jp:6326", "sales": "기계", "lag": 0}]},
+{"id": "machine_tools", "name": "공작기계", "cos": [
+  {"co": "화낙", "key": "jp:6954", "sales": "전체", "lag": 0},
+  {"co": "마키노", "key": "jp:6135", "sales": "전체", "lag": 0},
+  {"co": "오쿠마", "key": "jp:6103", "sales": "전체", "lag": 0},
+  {"co": "DMG모리", "key": "jp:6141", "sales": "전체", "lag": 0}]},
+{"id": "820770", "name": "절삭공구", "cos": [
+  {"co": "오에스지", "key": "jp:6136", "sales": "전체", "lag": 0},
+  {"co": "미쓰비시머티리얼", "key": "jp:5711", "sales": "가공", "lag": 0},
+  {"co": "스미토모전기", "key": "jp:5802", "sales": "산업소재 관련 외", "lag": 0}]},
+{"id": "8481", "name": "밸브", "cos": [
+  {"co": "SMC", "key": "jp:6273", "sales": "전체", "lag": 0},
+  {"co": "CKD", "key": "jp:6407", "sales": "기기 부문", "lag": 0},
+  {"co": "기쓰", "key": "jp:6498", "sales": "밸브 사업", "lag": 0}]},
+{"id": "robots", "name": "산업용 로봇", "cos": [
+  {"co": "화낙", "key": "jp:6954", "sales": "로봇", "lag": 1},
+  {"co": "야스카와전기", "key": "jp:6506", "sales": "로봇", "lag": 0},
+  {"co": "하모닉드라이브", "key": "jp:6324", "sales": "전체", "lag": 0}]},
+{"id": "watches", "name": "손목시계", "cos": [
+  {"co": "시티즌", "key": "jp:7762", "sales": "전체", "lag": 0},
+  {"co": "카시오", "key": "jp:6952", "sales": "전체", "lag": 0},
+  {"co": "세이코", "key": "jp:8050", "sales": "전체", "lag": 0}]},
+{"id": "pens", "name": "필기구", "cos": [
+  {"co": "파일럿", "key": "jp:7846", "sales": "전체", "lag": 0},
+  {"co": "미쓰비시연필", "key": "jp:7976", "sales": "전체", "lag": 0}]},
+{"id": "games", "name": "게임기", "cos": [
+  {"co": "닌텐도", "key": "jp:7974", "sales": "전체", "lag": 0},
+  {"co": "소니", "key": "jp:6758", "sales": "게임&네트워크서비스", "lag": 0}]},
+{"id": "beauty", "name": "화장품", "cos": [
+  {"co": "시세이도", "key": "jp:4911", "sales": "전체", "lag": 0},
+  {"co": "폴라오르비스", "key": "jp:4927", "sales": "전체", "lag": 0},
+  {"co": "가오", "key": "jp:4452", "sales": "화장품 사업", "lag": 0},
+  {"co": "고세", "key": "jp:4922", "sales": "전체", "lag": 0}]},
+{"id": "fishing", "name": "낚시용품", "cos": [
+  {"co": "글로브라이드", "key": "jp:7990", "sales": "전체", "lag": 1},
+  {"co": "시마노", "key": "jp:7309", "sales": "낚시용품", "lag": 0}]},
+{"id": "contact_lenses", "name": "콘택트렌즈", "cos": [
+  {"co": "메니콘", "key": "jp:7780", "sales": "비전케어 사업", "lag": 1},
+  {"co": "호야", "key": "jp:7741", "sales": "전체", "lag": 1}]},
+{"id": "sake", "name": "사케", "cos": [
+  {"co": "다카라", "key": "jp:2531", "sales": "지역:해외", "lag": 1}]},
+{"id": "toys", "name": "완구", "cos": [
+  {"co": "반다이남코", "key": "jp:7832", "sales": "완구·취미", "lag": 0},
+  {"co": "다카라토미", "key": "jp:7867", "sales": "전체", "lag": 0}]}
 ],
 "ex":[
-{"id": "ex11110", "name": "연료유", "co": "발레로", "key": "us:VLO", "sales": "정유", "lag": 0},
-{"id": "ex11120", "name": "석유제품", "co": "마라톤", "key": "us:MPC", "sales": "전체", "lag": 0},
-{"id": "ex11130", "name": "천연가스액(NGL)", "co": "원오크", "key": "us:OKE", "sales": "전체", "lag": 0},
-{"id": "ex11200", "name": "천연가스", "co": "셰니어", "key": "us:LNG", "sales": "액화천연가스(LNG)", "lag": 0},
-{"id": "ex21200", "name": "농기계", "co": "디어", "key": "us:DE", "sales": "전체", "lag": 0},
-{"id": "ex21180", "name": "반도체장비 등 산업기계", "co": "KLA", "key": "us:KLAC", "sales": "반도체 공정 제어", "lag": 1},
-{"id": "ex21400", "name": "통신장비", "co": "아리스타", "key": "us:ANET", "sales": "전체", "lag": 0},
-{"id": "ex21320", "name": "반도체", "co": "텍사스 인스트루먼트", "key": "us:TXN", "sales": "전체", "lag": 1},
-{"id": "ex22010", "name": "항공기 부품", "co": "트랜스다임", "key": "us:TDG", "sales": "기체", "lag": 0},
-{"id": "ex20000", "name": "발전기", "co": "커민스", "key": "us:CMI", "sales": "지역:미국", "lag": 0},
-{"id": "ex12210", "name": "구리", "co": "프리포트", "key": "us:FCX", "sales": "선재·정련", "lag": 0}
+{"id": "ex11110", "name": "연료유", "cos": [
+  {"co": "마라톤", "key": "us:MPC", "sales": "전체", "lag": 0},
+  {"co": "PBF에너지", "key": "us:PBF", "sales": "전체", "lag": 0},
+  {"co": "필립스66", "key": "us:PSX", "sales": "전체", "lag": 0},
+  {"co": "발레로", "key": "us:VLO", "sales": "정유", "lag": 0}]},
+{"id": "ex11120", "name": "석유제품", "cos": [
+  {"co": "필립스66", "key": "us:PSX", "sales": "전체", "lag": 0},
+  {"co": "마라톤", "key": "us:MPC", "sales": "전체", "lag": 0},
+  {"co": "발레로", "key": "us:VLO", "sales": "정유", "lag": 0},
+  {"co": "PBF에너지", "key": "us:PBF", "sales": "전체", "lag": 0}]},
+{"id": "ex11130", "name": "천연가스액(NGL)", "cos": [
+  {"co": "에너지트랜스퍼", "key": "us:ET", "sales": "NGL·정제제품 운송", "lag": 0},
+  {"co": "원오크", "key": "us:OKE", "sales": "전체", "lag": 0}]},
+{"id": "ex11200", "name": "천연가스", "cos": [
+  {"co": "EQT", "key": "us:EQT", "sales": "천연가스", "lag": 0},
+  {"co": "셰니어", "key": "us:LNG", "sales": "액화천연가스(LNG)", "lag": 0}]},
+{"id": "ex21200", "name": "농기계", "cos": [
+  {"co": "디어", "key": "us:DE", "sales": "전체", "lag": 0},
+  {"co": "CNH", "key": "us:CNH", "sales": "농업 장비", "lag": 0},
+  {"co": "애그코", "key": "us:AGCO", "sales": "전체", "lag": 0}]},
+{"id": "ex21180", "name": "반도체장비 등 산업기계", "cos": [
+  {"co": "KLA", "key": "us:KLAC", "sales": "반도체 공정 제어", "lag": 1},
+  {"co": "온투", "key": "us:ONTO", "sales": "전체", "lag": 0},
+  {"co": "램리서치", "key": "us:LRCX", "sales": "전체", "lag": 0},
+  {"co": "어플라이드", "key": "us:AMAT", "sales": "반도체 시스템", "lag": 0}]},
+{"id": "ex21400", "name": "통신장비", "cos": [
+  {"co": "아리스타", "key": "us:ANET", "sales": "전체", "lag": 0},
+  {"co": "시에나", "key": "us:CIEN", "sales": "전체", "lag": 0},
+  {"co": "시스코", "key": "us:CSCO", "sales": "제품", "lag": 0}]},
+{"id": "ex21320", "name": "반도체", "cos": [
+  {"co": "마이크론", "key": "us:MU", "sales": "전체", "lag": 0},
+  {"co": "텍사스인스트루먼트", "key": "us:TXN", "sales": "전체", "lag": 1},
+  {"co": "인텔", "key": "us:INTC", "sales": "전체", "lag": 0},
+  {"co": "아나로그디바이스", "key": "us:ADI", "sales": "전체", "lag": 0},
+  {"co": "엔비디아", "key": "us:NVDA", "sales": "전체", "lag": 0}]},
+{"id": "ex22010", "name": "항공기 부품", "cos": [
+  {"co": "트랜스다임", "key": "us:TDG", "sales": "기체", "lag": 0},
+  {"co": "헤이코", "key": "us:HEI", "sales": "항공 지원 그룹", "lag": 0},
+  {"co": "하우멧", "key": "us:HWM", "sales": "전체", "lag": 0}]},
+{"id": "ex20000", "name": "발전기", "cos": [
+  {"co": "커민스", "key": "us:CMI", "sales": "지역:미국", "lag": 0},
+  {"co": "제너랙", "key": "us:GNRC", "sales": "전체", "lag": 0},
+  {"co": "GE버노바", "key": "us:GEV", "sales": "전력", "lag": 0},
+  {"co": "캐터필러", "key": "us:CAT", "sales": "전력 에너지", "lag": 0}]},
+{"id": "ex12210", "name": "구리", "cos": [
+  {"co": "프리포트", "key": "us:FCX", "sales": "선재·정련", "lag": 0}]}
 ],
 "im":[
-{"id": "im21301", "name": "서버 부품·메모리 모듈", "co": "SK하이닉스", "key": "kr:000660", "sales": "DRAM", "lag": 0},
-{"id": "im21320", "name": "반도체", "co": "삼성전자", "key": "kr:005930", "sales": "지역:미주", "lag": 0},
-{"id": "im21300", "name": "서버·컴퓨터", "co": "델", "key": "us:DELL", "sales": "전체", "lag": 1},
-{"id": "im21400", "name": "광통신·네트워크 장비", "co": "루멘텀", "key": "us:LITE", "sales": "전체", "lag": 1},
-{"id": "im21610", "name": "의료기기", "co": "보스턴사이언티픽", "key": "us:BSX", "sales": "전체", "lag": 1},
-{"id": "im22020", "name": "항공기 엔진", "co": "하우멧", "key": "us:HWM", "sales": "전체", "lag": 0},
-{"id": "im20005", "name": "변압기 등 전기기기", "co": "HD현대일렉트릭", "key": "kr:267260", "sales": "전력기기", "lag": 1},
-{"id": "im12530", "name": "리튬 등 무기화학품", "co": "앨버말", "key": "us:ALB", "sales": "전체", "lag": 0},
-{"id": "im40120", "name": "화장품", "co": "아모레퍼시픽", "key": "kr:090430", "sales": "지역:북미", "lag": 1},
-{"id": "im40040", "name": "신발", "co": "크록스", "key": "us:CROX", "sales": "전체", "lag": 1}
+{"id": "im21301", "name": "서버 부품·메모리", "cos": [
+  {"co": "SK하이닉스", "key": "kr:000660", "sales": "DRAM", "lag": 0},
+  {"co": "시게이트", "key": "us:STX", "sales": "전체", "lag": 0},
+  {"co": "마이크론", "key": "us:MU", "sales": "전체", "lag": 0},
+  {"co": "웨스턴디지털", "key": "us:WDC", "sales": "전체", "lag": 0}]},
+{"id": "im21320", "name": "반도체", "cos": [
+  {"co": "삼성전자", "key": "kr:005930", "sales": "전체", "lag": 0},
+  {"co": "마이크론", "key": "us:MU", "sales": "전체", "lag": 0},
+  {"co": "SK하이닉스", "key": "kr:000660", "sales": "전체", "lag": 0},
+  {"co": "TSMC", "key": "us:TSM", "sales": "전체", "lag": 0}]},
+{"id": "im21300", "name": "서버·컴퓨터", "cos": [
+  {"co": "HPE", "key": "us:HPE", "sales": "전체", "lag": 1},
+  {"co": "델", "key": "us:DELL", "sales": "전체", "lag": 1},
+  {"co": "셀레스티카", "key": "us:CLS", "sales": "CCS", "lag": 0},
+  {"co": "슈퍼마이크로", "key": "us:SMCI", "sales": "전체", "lag": 0}]},
+{"id": "im21400", "name": "광통신·네트워크", "cos": [
+  {"co": "루멘텀", "key": "us:LITE", "sales": "전체", "lag": 1},
+  {"co": "파브리넷", "key": "us:FN", "sales": "전체", "lag": 0},
+  {"co": "셀레스티카", "key": "us:CLS", "sales": "전체", "lag": 0},
+  {"co": "시에나", "key": "us:CIEN", "sales": "전체", "lag": 0},
+  {"co": "코히런트", "key": "us:COHR", "sales": "전체", "lag": 0}]},
+{"id": "im21610", "name": "의료기기", "cos": [
+  {"co": "보스턴사이언티픽", "key": "us:BSX", "sales": "전체", "lag": 1},
+  {"co": "스트라이커", "key": "us:SYK", "sales": "전체", "lag": 0},
+  {"co": "메드트로닉", "key": "us:MDT", "sales": "전체", "lag": 0}]},
+{"id": "im22020", "name": "항공기 엔진", "cos": [
+  {"co": "하우멧", "key": "us:HWM", "sales": "전체", "lag": 0},
+  {"co": "RTX", "key": "us:RTX", "sales": "프랫앤휘트니", "lag": 0}]},
+{"id": "im20005", "name": "변압기 등 전기기기", "cos": [
+  {"co": "HD현대일렉트릭", "key": "kr:267260", "sales": "전력기기", "lag": 1},
+  {"co": "이튼", "key": "us:ETN", "sales": "전체", "lag": 0}]},
+{"id": "im12530", "name": "리튬 등 무기화학품", "cos": [
+  {"co": "앨버말", "key": "us:ALB", "sales": "전체", "lag": 0},
+  {"co": "SQM", "key": "us:SQM", "sales": "리튬·유도체", "lag": 0}]},
+{"id": "im40120", "name": "화장품", "cos": [
+  {"co": "아모레퍼시픽", "key": "kr:090430", "sales": "지역:북미", "lag": 1},
+  {"co": "에스티로더", "key": "us:EL", "sales": "전체", "lag": 0},
+  {"co": "엘프뷰티", "key": "us:ELF", "sales": "전체", "lag": 0}]},
+{"id": "im40040", "name": "신발", "cos": [
+  {"co": "크록스", "key": "us:CROX", "sales": "전체", "lag": 1},
+  {"co": "데커스", "key": "us:DECK", "sales": "전체", "lag": 0},
+  {"co": "온홀딩", "key": "us:ONON", "sales": "전체", "lag": 0},
+  {"co": "나이키", "key": "us:NKE", "sales": "전체", "lag": 0}]}
 ]
 }
