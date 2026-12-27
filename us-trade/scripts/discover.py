@@ -1,4 +1,4 @@
-"""Discover five-year highs across every Census five-digit End-use goods series."""
+"""Discover five-year highs across every Census five-digit End-use goods series; keep the rest in watch for company matching."""
 import argparse
 import datetime as dt
 import json
