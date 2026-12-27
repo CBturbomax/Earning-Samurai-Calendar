@@ -127,5 +127,19 @@
 {"id": "eiTHJPCNVN900211", "flow": "import", "name": "아시아산 교환렌즈", "reporters": ["EU27_2020"], "partner": "TH+JP+CN+VN", "codes": ["900211"], "group": "", "companies": ["캐논 7751"], "scope": ""},
 {"id": "eiCNJPVN950710", "flow": "import", "name": "아시아산 낚시용품", "reporters": ["EU27_2020"], "partner": "CN+JP+VN", "codes": ["950710", "950730", "950790"], "group": "", "companies": ["시마노 7309"], "scope": ""},
 {"id": "eiJP8703", "flow": "import", "name": "일본산 승용차", "reporters": ["EU27_2020"], "partner": "JP", "codes": ["8703"], "group": "", "companies": ["마쓰다 7261", "도요타 7203", "스바루 7270"], "scope": ""},
-{"id": "eiCH9101", "flow": "import", "name": "스위스 시계", "reporters": ["EU27_2020"], "partner": "CH", "codes": ["9101", "9102"], "group": "", "companies": ["LVMH MC", "에르메스 RMS"], "scope": ""}
+{"id": "eiCH9101", "flow": "import", "name": "스위스 시계", "reporters": ["EU27_2020"], "partner": "CH", "codes": ["9101", "9102"], "group": "", "companies": ["LVMH MC", "에르메스 RMS"], "scope": ""},
+{"id": "eiKR190230", "flow": "import", "name": "한국산 라면", "reporters": ["EU27_2020"], "partner": "KR", "codes": ["190230"], "group": "", "companies": ["삼양식품 003230", "농심 004370"], "scope": ""},
+{"id": "eiKR330410", "flow": "import", "name": "한국산 립 메이크업", "reporters": ["EU27_2020"], "partner": "KR", "codes": ["330410"], "group": "", "companies": ["코스맥스 192820"], "scope": ""},
+{"id": "eiKR330420", "flow": "import", "name": "한국산 아이 메이크업", "reporters": ["EU27_2020"], "partner": "KR", "codes": ["330420"], "group": "", "companies": ["코스맥스 192820"], "scope": ""},
+{"id": "eiKR300249", "flow": "import", "name": "한국산 보툴리눔 톡신", "reporters": ["EU27_2020"], "partner": "KR", "codes": ["300249"], "group": "", "companies": ["휴젤 145020", "대웅제약 069620", "메디톡스 086900"], "scope": ""},
+{"id": "eiKR901819", "flow": "import", "name": "한국산 체성분분석기 단독", "reporters": ["EU27_2020"], "partner": "KR", "codes": ["901819"], "group": "", "companies": ["인바디 041830"], "scope": ""},
+{"id": "eiKR901890", "flow": "import", "name": "한국산 의료·미용기기", "reporters": ["EU27_2020"], "partner": "KR", "codes": ["901890"], "group": "", "companies": ["클래시스 214150"], "scope": ""},
+{"id": "eiKR382219", "flow": "import", "name": "한국산 진단시약", "reporters": ["EU27_2020"], "partner": "KR", "codes": ["382219"], "group": "", "companies": ["아이센스 099190"], "scope": ""},
+{"id": "eiKR950300", "flow": "import", "name": "한국산 완구", "reporters": ["EU27_2020"], "partner": "KR", "codes": ["950300"], "group": "", "companies": ["오로라월드 039830"], "scope": ""},
+{"id": "eiKR961610", "flow": "import", "name": "한국산 화장품 펌프·분무기", "reporters": ["EU27_2020"], "partner": "KR", "codes": ["961610"], "group": "", "companies": ["펌텍코리아 251970"], "scope": ""},
+{"id": "eiKR190220", "flow": "import", "name": "한국산 만두", "reporters": ["EU27_2020"], "partner": "KR", "codes": ["190220"], "group": "", "companies": ["CJ제일제당 097950"], "scope": ""},
+{"id": "eiKR190590", "flow": "import", "name": "한국산 과자", "reporters": ["EU27_2020"], "partner": "KR", "codes": ["190590"], "group": "", "companies": ["롯데웰푸드 280360"], "scope": ""},
+{"id": "eiKR210390", "flow": "import", "name": "한국산 소스", "reporters": ["EU27_2020"], "partner": "KR", "codes": ["210390"], "group": "", "companies": ["삼양식품 003230", "오뚜기 007310"], "scope": ""},
+{"id": "eiKR220890", "flow": "import", "name": "한국산 소주·리큐어", "reporters": ["EU27_2020"], "partner": "KR", "codes": ["220890", "220870"], "group": "", "companies": ["하이트진로 000080", "롯데칠성 005300"], "scope": ""},
+{"id": "eiKR330510", "flow": "import", "name": "한국산 샴푸·두피케어", "reporters": ["EU27_2020"], "partner": "KR", "codes": ["330510", "330590"], "group": "", "companies": ["LG생활건강 051900"], "scope": ""}
 ]
