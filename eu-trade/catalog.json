@@ -114,5 +114,18 @@
 {"id": "eiEXT3102", "flow": "import", "name": "질소비료", "reporters": ["EU27_2020"], "partner": "EXT_EU27_2020", "codes": ["3102", "3105", "3104"], "group": "", "companies": ["ICL그룹 ICL", "모자이크 MOS", "CF인더스트리스홀딩스 CF", "뉴트리언 NTR"], "scope": ""},
 {"id": "eiEXT850760", "flow": "import", "name": "리튬이온 배터리", "reporters": ["EU27_2020"], "partner": "EXT_EU27_2020", "codes": ["850760"], "group": "", "companies": ["CATL 03750"], "scope": ""},
 {"id": "ee2710", "flow": "export", "name": "유럽 석유제품", "reporters": ["EU27_2020"], "partner": "EXT_EU27_2020", "codes": ["2710"], "group": "", "companies": ["PBF에너지 PBF", "셸 SHEL", "토탈에너지스 TTE", "발레로 VLO"], "scope": ""},
-{"id": "ee390410", "flow": "export", "name": "유럽 범용수지", "reporters": ["EU27_2020"], "partner": "EXT_EU27_2020", "codes": ["390410", "390110", "390120", "390210"], "group": "", "companies": ["다우 DOW", "라이온델바젤 LYB", "웨스트레이크 WLK"], "scope": ""}
+{"id": "ee390410", "flow": "export", "name": "유럽 범용수지", "reporters": ["EU27_2020"], "partner": "EXT_EU27_2020", "codes": ["390410", "390110", "390120", "390210"], "group": "", "companies": ["다우 DOW", "라이온델바젤 LYB", "웨스트레이크 WLK"], "scope": ""},
+{"id": "eeFR4202", "flow": "export", "name": "프랑스 가방", "reporters": ["FR"], "partner": "WORLD", "codes": ["4202"], "group": "", "companies": ["LVMH MC", "에르메스 RMS"], "scope": ""},
+{"id": "eeIT4202", "flow": "export", "name": "이탈리아 가방", "reporters": ["IT"], "partner": "WORLD", "codes": ["4202"], "group": "", "companies": ["케링 KER", "카프리 CPRI"], "scope": ""},
+{"id": "eeFR3303", "flow": "export", "name": "프랑스 향수", "reporters": ["FR"], "partner": "WORLD", "codes": ["3303"], "group": "", "companies": ["로레알 OR", "인터파퓸 ITP", "인터퍼퓸스 IPAR"], "scope": ""},
+{"id": "eeFR220410", "flow": "export", "name": "프랑스 샴페인", "reporters": ["FR"], "partner": "WORLD", "codes": ["220410"], "group": "", "companies": ["LVMH MC"], "scope": ""},
+{"id": "eeIT330410", "flow": "export", "name": "이탈리아 색조화장품", "reporters": ["IT"], "partner": "WORLD", "codes": ["330410", "330420", "330491", "330499"], "group": "", "companies": ["코티 COTY", "로레알 OR"], "scope": ""},
+{"id": "eeDE640299", "flow": "export", "name": "독일 샌들·가죽신발", "reporters": ["DE"], "partner": "WORLD", "codes": ["640299", "640399"], "group": "", "companies": ["버켄스탁홀딩스 BIRK"], "scope": ""},
+{"id": "eeNL871160", "flow": "export", "name": "네덜란드 전기자전거", "reporters": ["NL"], "partner": "WORLD", "codes": ["871160"], "group": "", "companies": ["시마노 7309"], "scope": ""},
+{"id": "eeNL9504", "flow": "export", "name": "네덜란드 게임기", "reporters": ["NL"], "partner": "WORLD", "codes": ["9504"], "group": "", "companies": ["소니 6758"], "scope": ""},
+{"id": "eiTW871499", "flow": "import", "name": "대만산 자전거부품", "reporters": ["EU27_2020"], "partner": "TW", "codes": ["871499", "871493", "871494"], "group": "", "companies": ["폭스팩토리 FOXF", "시마노 7309"], "scope": ""},
+{"id": "eiTHJPCNVN900211", "flow": "import", "name": "아시아산 교환렌즈", "reporters": ["EU27_2020"], "partner": "TH+JP+CN+VN", "codes": ["900211"], "group": "", "companies": ["캐논 7751"], "scope": ""},
+{"id": "eiCNJPVN950710", "flow": "import", "name": "아시아산 낚시용품", "reporters": ["EU27_2020"], "partner": "CN+JP+VN", "codes": ["950710", "950730", "950790"], "group": "", "companies": ["시마노 7309"], "scope": ""},
+{"id": "eiJP8703", "flow": "import", "name": "일본산 승용차", "reporters": ["EU27_2020"], "partner": "JP", "codes": ["8703"], "group": "", "companies": ["마쓰다 7261", "도요타 7203", "스바루 7270"], "scope": ""},
+{"id": "eiCH9101", "flow": "import", "name": "스위스 시계", "reporters": ["EU27_2020"], "partner": "CH", "codes": ["9101", "9102"], "group": "", "companies": ["LVMH MC", "에르메스 RMS"], "scope": ""}
 ]
