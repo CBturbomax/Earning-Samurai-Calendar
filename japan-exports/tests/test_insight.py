@@ -146,11 +146,11 @@ class Insight(unittest.TestCase):
 
     def test_pairs_file(self):
         pairs = json.loads(insight.PAIRS.read_text(encoding='utf-8'))
-        self.assertEqual(set(pairs), {'jp', 'ji', 'ex', 'im', 'ee', 'ei', 'sx', 'si'})
+        self.assertEqual(set(pairs), {'jp', 'ji', 'ex', 'im', 'ee', 'ei', 'sx', 'si', 'kx'})
         for rows in pairs.values():
             self.assertEqual(len({r['id'] for r in rows}), len(rows))
             for r in rows:
-                self.assertEqual(set(r)-{'kin', 'codes', 'keep', 'raw'}, {'id', 'name', 'cos'})
+                self.assertEqual(set(r)-{'kin', 'codes', 'keep', 'raw', 'cost', 'own'}, {'id', 'name', 'cos'})
                 self.assertIn(r.get('kin', r['id']), {x['id'] for x in rows if 'kin' not in x})
                 self.assertEqual(len({c['key'] for c in r['cos']}), len(r['cos']))
                 for c in r['cos']:
@@ -164,6 +164,35 @@ class Insight(unittest.TestCase):
         for market, flow in (('sx', 'export'), ('si', 'import')):
             self.assertEqual({asean.get(r['id']) for r in pairs[market]}, {flow})
         self.assertLessEqual({r['id'] for r in pairs['ji']}, {i['id'] for i in json.loads((insight.REPO/'japan-imports/catalog.json').read_text(encoding='utf-8'))})
+
+    def test_domestic_goods_use_only_the_home_entity(self):
+        geo = {'names': ['국내', '해외'], 'pts': [[f'{i%4+1}Q{21+i//4}', v, 300-v] for i, v in enumerate(WAVE)]}
+        item = insight.yoy(insight.quarters(months()))
+        for name, want in (('지역:국내', (1.0, '국내', False)), ('지역:해외', (True, None, True))):
+            p = page([300-v for v in WAVE])
+            p['fin']['kr:1'], p['geo'] = p['fin']['jp:1'], {'kr:1': geo}
+            co, _ = insight.company({'co': '가', 'key': 'kr:1', 'sales': name, 'lag': 0}, item, 2026*4+3, p, 'ei')
+            if want[1]:
+                self.assertEqual((co['r'], co['sales'], 'by' in co), want)
+
+    def test_every_company_has_a_sector(self):
+        sectors = json.loads(insight.SECTORS.read_text(encoding='utf-8'))
+        every = [k for keys in sectors.values() for k in keys]
+        self.assertEqual(len(every), len(set(every)))
+        keys = {c['key'] for rows in json.loads(insight.PAIRS.read_text(encoding='utf-8')).values() for r in rows for c in r['cos']}
+        self.assertEqual(keys-set(every), set())
+
+    def test_one_weak_sign_keeps_a_company_out_of_the_strong_group(self):
+        def out(y=(30, 20), sig='강세', comp=12, op=(1, 1, 1, 1, 2), to=(), **more):
+            rows = [dict(id=str(i), name=str(i), month='2026-11', y3=v, was=10, sig=sig if i == 0 else '강세', v=[i], to=list(to) if i == 0 else [],
+                         cos=[dict(co='가', key='jp:1', r=.8, comp={'3Q26': comp})], **(more if i == 0 else {})) for i, v in enumerate(y)]
+            return insight.verdicts({'jp': rows, 'amt': {'jp:1': {'op': ['1Q25', list(op)]}}}, {'소비재': ['jp:1']})
+        state = lambda **k: out(**k)[0]['state']
+        self.assertEqual((state(), out()[0]['sec'], out()[0]['op']), (3, '소비재', 100))
+        for change in (dict(y=(30, -5)), dict(y=(30, 4)), dict(sig='둔화'), dict(comp=-1), dict(comp=3), dict(op=(3, 1, 1, 1, 2)), dict(to=[['미국', -3, 5, 40]])):
+            self.assertEqual(state(**change), 1, change)
+        self.assertEqual(state(y=(-9, -5), sig='부진'), 0)
+        self.assertEqual(len(out(cost=1)[0]['ev']), 1)
 
     def test_split_codes_are_added_only_when_all_are_there(self):
         table = {'a': {'2026-01': 1, '2026-02': 2}, 'b': {'2026-02': 3}}
