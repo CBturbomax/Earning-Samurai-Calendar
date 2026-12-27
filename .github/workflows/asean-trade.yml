@@ -9,6 +9,7 @@ on:
     paths:
       - 'asean-trade/scripts/**'
       - 'asean-trade/codes.txt'
+      - 'asean-trade/origins.txt'
       - 'asean-trade/catalog.json'
       - '.github/workflows/asean-trade.yml'
 permissions:

@@ -48,6 +48,29 @@ class Comtrade(unittest.TestCase):
         self.assertEqual(c.series({'places': ['MY'], 'codes': ['a'], 'flow': 'import'}, have), {'2025-01': 7})
         self.assertEqual(c.series({'places': ['MY', 'TH'], 'codes': ['a'], 'flow': 'export'}, have), {'2025-01': 11})
 
+    def test_origins(self):
+        seen = []
+
+        def get(path, q):
+            seen.append((q['cmdCode'], q['partnerCode'], q['flowCode']))
+            return [row('3304', 'M', 7, partnerCode=410), row('3304', 'M', 3, partnerCode=392)] if q['partnerCode'] != '0' else [row('9102')]
+        got = c.month_cells('MY', '2026-01', ['9102', '3304@'], get)
+        self.assertEqual(got, {'9102': {'X': 5}, '3304@KR': {'M': 7}, '3304@JP': {'M': 3}})
+        self.assertEqual(seen, [('9102', '0', 'X,M,RX'), ('3304', '410,392,156,251,842', 'M')])
+        self.assertEqual(c.series({'places': ['MY'], 'codes': ['3304'], 'flow': 'import', 'origin': 'KR'}, {'MY': {'2026-01': {'v': got}}}), {'2026-01': 7})
+        with self.assertRaises(ValueError):
+            c.month_cells('MY', '2026-01', ['3304@'], lambda p, q: [row('3304', 'M', 7, partnerCode=36)])
+
+    def test_new_codes_only(self):
+        def get(path, q):
+            if path.startswith('getDA'):
+                return [{'reporterCode': q['reporterCode'], 'period': 202601, 'lastReleased': 'a'}]
+            self.assertEqual(q['cmdCode'], '8415')
+            return [row('8415', reporterCode=q['reporterCode'])]
+        have = {p: {'2026-01': {'at': 'a', 'codes': ['9102'], 'v': {'9102': {'X': 1}}}} for p in c.REPORTERS}
+        c.refresh(have, ['8415', '9102'], 99, get, lambda *a: None)
+        self.assertEqual(have['MY']['2026-01']['v'], {'9102': {'X': 1}, '8415': {'X': 5}})
+
 
 if __name__ == '__main__':
     unittest.main()
