@@ -75,9 +75,10 @@ def series(item, rows, full):
     out = {}
     for reporter in item['reporters']:
         own = {}
-        for code in item['codes']:
-            for month, value in rows.get((reporter, item['partner'], code), {}).items():
-                own[month] = own.get(month, 0)+value
+        for origin in item['partner'].split('+'):
+            for code in item['codes']:
+                for month, value in rows.get((reporter, origin, code), {}).items():
+                    own[month] = own.get(month, 0)+value
         if reporter == UNION:
             own = {m: v for m, v in own.items() if m in full[item['flow']]}
         out = {m: out[m]+v for m, v in own.items() if m in out} if out else own
@@ -101,7 +102,8 @@ def snapshot(catalog, get=fetch):
     asks = {}
     for item in catalog:
         for reporter in item['reporters']:
-            asks.setdefault((item['flow'], item['partner'], reporter), set()).update(item['codes'])
+            for origin in item['partner'].split('+'):
+                asks.setdefault((item['flow'], origin, reporter), set()).update(item['codes'])
     found = {flow: {} for flow in FLOWS}
     jobs = [(flow, partner, reporter, sorted(codes)[i:i+40]) for (flow, partner, reporter), codes in sorted(asks.items())
             for i in range(0, len(codes), 40)]

@@ -24,6 +24,11 @@ class EuropeTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 europe.parse(bad)
 
+    def test_origins_can_be_added(self):
+        rows = {('DE', 'CN', '9102'): {'2026-08': 3}, ('DE', 'TH', '9102'): {'2026-08': 4}}
+        item = {'reporters': ['DE'], 'partner': 'CN+TH', 'codes': ['9102'], 'flow': 'import'}
+        self.assertEqual(europe.series(item, rows, {}), {'2026-08': 7})
+
     def test_union_months_wait_for_the_large_countries(self):
         rows = {(r, 'WORLD', '8708'): {'2026-08': 1, **({} if r == 'DE' else {'2026-09': 1})} for r in europe.MEMBERS}
         self.assertEqual(europe.full_months(rows), {'2026-08'})

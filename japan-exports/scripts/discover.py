@@ -16,6 +16,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from collect import ROOT, MONTHS, fetch, listing, links_in
 import europe
+import imports
 import insight
 
 NOMENCLATURE = 'https://comtradeapi.un.org/files/v1/app/reference/{}.json'
@@ -225,4 +226,5 @@ if __name__ == '__main__':
         main()
     finally:
         europe.collect()
+        imports.collect()
         insight.main()                           # 통계가 막힌 날에도 회사 새 분기는 반영한다
