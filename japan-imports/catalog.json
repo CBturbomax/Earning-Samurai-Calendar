@@ -30,5 +30,17 @@
 {"id": "ji848620", "name": "반도체 제조장비", "partner": "WORLD", "codes": ["848620"], "group": "", "companies": ["램리서치 LRCX"], "scope": ""},
 {"id": "ji854129", "name": "전력 트랜지스터", "partner": "WORLD", "codes": ["854129"], "group": "", "companies": ["인피니언 IFX"], "scope": ""},
 {"id": "jiMYTHCN854239", "name": "아시아산 IC", "partner": "113+111+105", "codes": ["854239"], "group": "", "companies": ["르네사스 6723", "로옴 6963"], "scope": ""},
-{"id": "ji852872", "name": "텔레비전", "partner": "WORLD", "codes": ["852872"], "group": "", "companies": ["빅카메라 3048"], "scope": ""}
+{"id": "ji852872", "name": "텔레비전", "partner": "WORLD", "codes": ["852872"], "group": "", "companies": ["빅카메라 3048"], "scope": ""},
+{"id": "jiKR190230", "name": "한국산 라면", "partner": "103", "codes": ["190230"], "group": "", "companies": ["삼양식품 003230", "농심 004370"], "scope": ""},
+{"id": "jiKR330410", "name": "한국산 립 메이크업", "partner": "103", "codes": ["330410"], "group": "", "companies": ["코스맥스 192820"], "scope": ""},
+{"id": "jiKR330420", "name": "한국산 아이 메이크업", "partner": "103", "codes": ["330420"], "group": "", "companies": ["코스맥스 192820"], "scope": ""},
+{"id": "jiKR300249", "name": "한국산 보툴리눔 톡신", "partner": "103", "codes": ["300249"], "group": "", "companies": ["휴젤 145020", "대웅제약 069620", "메디톡스 086900"], "scope": ""},
+{"id": "jiKR901819", "name": "한국산 체성분분석기 단독", "partner": "103", "codes": ["901819"], "group": "", "companies": ["인바디 041830"], "scope": ""},
+{"id": "jiKR901890", "name": "한국산 의료·미용기기", "partner": "103", "codes": ["901890"], "group": "", "companies": ["클래시스 214150"], "scope": ""},
+{"id": "jiKR950300", "name": "한국산 완구", "partner": "103", "codes": ["950300"], "group": "", "companies": ["오로라월드 039830"], "scope": ""},
+{"id": "jiKR961610", "name": "한국산 화장품 펌프·분무기", "partner": "103", "codes": ["961610"], "group": "", "companies": ["펌텍코리아 251970"], "scope": ""},
+{"id": "jiKR190220", "name": "한국산 만두", "partner": "103", "codes": ["190220"], "group": "", "companies": ["CJ제일제당 097950"], "scope": ""},
+{"id": "jiKR190590", "name": "한국산 과자", "partner": "103", "codes": ["190590"], "group": "", "companies": ["롯데웰푸드 280360"], "scope": ""},
+{"id": "jiKR210390", "name": "한국산 소스", "partner": "103", "codes": ["210390"], "group": "", "companies": ["삼양식품 003230", "오뚜기 007310"], "scope": ""},
+{"id": "jiKR220890", "name": "한국산 소주·리큐어", "partner": "103", "codes": ["220890", "220870"], "group": "", "companies": ["하이트진로 000080", "롯데칠성 005300"], "scope": ""}
 ]
