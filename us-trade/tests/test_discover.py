@@ -44,7 +44,7 @@ class DiscoveryTests(unittest.TestCase):
         low = [200]+[100]*59
         result = m.build_from_rows({'import':self.rows({'11110':low,'12345':low}), 'export':self.rows({'11110':low,'12345':low})})
         self.assertEqual(result['items'],[])
-        self.assertEqual([(w['flow'],w['code'],len(w['values'])) for w in result['watch']],[('export','11110',60),('export','12345',60)])
+        self.assertEqual([(w['flow'],w['code'],len(w['values'])) for w in result['watch']],[(f,c,60) for f in ('import','export') for c in ('11110','12345')])
 
     def test_excludes_incomplete_negative_nonfinite_and_zero_peak(self):
         m = self.load()
