@@ -6,6 +6,7 @@ HS4 headings introduced/removed by HS2022 are excluded from comparisons.
 """
 import csv
 import datetime as dt
+import gzip
 import hashlib
 import html
 import io
@@ -14,6 +15,7 @@ import re
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from collect import ROOT, MONTHS, fetch, listing, links_in
+import europe
 import insight
 
 NOMENCLATURE = 'https://comtradeapi.un.org/files/v1/app/reference/{}.json'
@@ -25,7 +27,7 @@ def months_ending(latest, count=60):
     return [f'{n // 12}-{n % 12 + 1:02}' for n in range(end-count+1, end+1)]
 
 
-def parse_national(text, year, through_month):
+def parse_national(text, year, through_month, widths=(4, 6)):
     reader = csv.DictReader(io.StringIO(text.lstrip('\ufeff')))
     required = {'HS', 'Year', 'Exp or Imp'} | {'Value-'+m for m in MONTHS[:through_month]}
     if not reader.fieldnames or not required.issubset(reader.fieldnames):
@@ -51,7 +53,7 @@ def parse_national(text, year, through_month):
             continue
         if not re.fullmatch(r'\d{9}', code):
             raise ValueError(f'Invalid HS code {code}')
-        for width in (4, 6):
+        for width in widths:
             out = values.setdefault(code[:width], {})
             for month, value in enumerate(amounts, 1):
                 ym = f'{year}-{month:02}'
@@ -69,12 +71,13 @@ def collect_national(job):
         raise ValueError(f'{year}: expected exactly one national source')
     meta = sources[0]
     blob = fetch(meta['url'])
-    values, confidential, rows = parse_national(blob.decode('utf-8-sig'), year, month)
+    text = blob.decode('utf-8-sig')
+    values, confidential, rows = parse_national(text, year, month)
     # A truncated CSV can parse cleanly; reject implausibly small national tables.
     if rows < 4000 or len(values) < 1000:
         raise ValueError(f'{year}: national source appears incomplete: {rows} rows')
     return dict(year=year, throughMonth=month, values=values,
-                confidentialRows=confidential, sourceRows=rows,
+                detail=parse_national(text, year, month, (9,))[0], confidentialRows=confidential, sourceRows=rows,
                 source={**meta, 'sha256': hashlib.sha256(blob).hexdigest(), 'bytes':len(blob)})
 
 
@@ -129,6 +132,22 @@ def screen(snapshots, latest, names, previous_names, watched=()):
                 exclusions=excluded, matchedItems=len(items), items=items, watch=watch, levels={str(n):dict(totalItems=sum(len(c)==n for c in codes), eligibleItems=sum(len(c)==n for c in codes)-sum(len(e['code'])==n for e in excluded), matchedItems=sum(len(i['code'])==n for i in items)) for n in (4,6)})
 
 
+def write_detail(snapshots, latest):
+    """HS6 · 9자리 전체의 월별 금액(천 엔, 월 최고 5천만 엔 이상)을 접어 둔다 — 회사와 맞는 품목을 찾을 때 쓴다."""
+    months = [m for y in sorted(s['year'] for s in snapshots) for m in (f'{y}-{n:02}' for n in range(1, 13)) if m <= latest]
+    table = {}
+    for s in snapshots:
+        for part in (s['values'], s['detail']):
+            for code, values in part.items():
+                if len(code) > 4:
+                    table.setdefault(code, {}).update(values)
+    rows = {c: [v.get(m, 0) for m in months] for c, v in sorted(table.items()) if max(v.values()) >= 50000}
+    blob = gzip.compress(json.dumps({'months': months, 'values': rows}, separators=(',', ':')).encode(), 9, mtime=0)
+    target = ROOT/'data'/'detail.json.gz'
+    if not target.exists() or target.read_bytes() != blob:
+        target.write_bytes(blob)
+
+
 def nomenclature(version):
     doc = json.loads(fetch(NOMENCLATURE.format(version)))
     names = {r['id']: re.sub(r'^\d{4,6}\s*-\s*', '', r['text'])
@@ -162,6 +181,8 @@ def run_collection():
                'contain HS revision scope changes; no concordance adjustment. Confidential chapter aggregates excluded.',
                **screen(snapshots, latest, names, previous, insight.codes('jp')))
     write_snapshot(doc)
+    write_detail(snapshots, latest)
+    europe.survey(sorted(c for c in names if len(c) == 4))
     print(json.dumps({k:doc[k] for k in ['latestMonth','totalItems','eligibleItems','excludedItems','matchedItems']}))
     for item in doc['items'][:25]:
         print(item['code'], item['name'], item['record'], round(item['ratio'],1), item['growth'])
