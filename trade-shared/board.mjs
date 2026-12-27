@@ -1,9 +1,9 @@
 /* 일본 수출 · 미국 수출입 화면 — 목록 카드, 검색, 상세 창. 두 페이지는 자료(source.mjs)와 설정(app.js)만 다르다.
    위쪽은 글자(HTML)만 만드는 함수라 화면 없이 시험하고, 맨 아래 mount() 만 화면을 만진다. */
-import {lists,sorted,search,childrenOf,parentOf} from './items.mjs?v=20261227c';
-import {standing} from './highlights.mjs?v=20261227c';
-import {esc,pct,tone,amount,textWidth,spark,bars,growth,gutter,season,yearTable,windowMonths} from './chart.mjs?v=20261227c';
-import {change,priorYear} from '../japan-exports/metrics.mjs?v=20261227c';
+import {lists,sorted,search,childrenOf,parentOf} from './items.mjs?v=20261227d';
+import {standing} from './highlights.mjs?v=20261227d';
+import {esc,pct,tone,amount,textWidth,spark,bars,growth,gutter,season,yearTable,windowMonths} from './chart.mjs?v=20261227d';
+import {change,priorYear} from '../japan-exports/metrics.mjs?v=20261227d';
 const WORLD='WORLD';
 export const monthName=m=>`${m.slice(0,4)}년 ${+m.slice(5)}월`;
 
@@ -30,15 +30,15 @@ export function standText(s){
  if(!s.record)return `최고치의 <b>${Math.floor(100+s.over)}%</b>`;
  return Math.round(s.over)?`직전 최고 대비 <b class="${tone(s.over)}">${pct(s.over)}</b>`:'직전 최고와 비슷';
 }
-export function cardHtml(item,scale){
+export function cardHtml(item,scale,latest=item.latest){
  const s=item.stand,months=windowMonths(item.latest,60);
  return `<button type="button" class="zc" data-open="${esc(item.id)}"><span class="t"><b title="${esc(item.name)}">${esc(item.name)}</b><i class="${tone(s.yoy)}">${pct(s.yoy)}</i></span>`+
-  `<span class="s"><b>${amount(s.now==null?null:s.now/scale)}</b><span>${standText(s)}</span></span>${spark(months.map(m=>item.rows[m]?.value))}<span class="co">${esc(item.companies)}</span></button>`;
+  `<span class="s"><b>${amount(s.now==null?null:s.now/scale)}</b><span>${standText(s)}</span>${item.latest<latest?`<span>${+item.latest.slice(5)}월</span>`:''}</span>${spark(months.map(m=>item.rows[m]?.value))}<span class="co">${esc(item.companies)}</span></button>`;
 }
-export function gridHtml(items,{scale,show,more=false,empty}){
+export function gridHtml(items,{scale,show,more=false,empty,latest}){
  if(!items.length)return empty?`<p class="none">${esc(empty)}</p>`:'';
  const cut=more?items:items.slice(0,show);
- return `<div class="zg">${cut.map(i=>cardHtml(i,scale)).join('')}</div>${items.length>cut.length?`<button type="button" class="zm" data-more>나머지 ${items.length-cut.length}개<i></i></button>`:''}`;
+ return `<div class="zg">${cut.map(i=>cardHtml(i,scale,latest)).join('')}</div>${items.length>cut.length?`<button type="button" class="zm" data-more>나머지 ${items.length-cut.length}개<i></i></button>`:''}`;
 }
 const seg=(name,label,list,on)=>`<span class="zs" role="group" aria-label="${label}">${list.map(([k,t])=>`<button type="button" data-${name}="${esc(k)}" aria-pressed="${k===on}">${t}</button>`).join('')}</span>`;
 
@@ -58,14 +58,14 @@ export function pageHtml(cfg,data,S){
    else items=items.filter(i=>rows[i.id]).map(i=>({...i,rows:rows[i.id],stand:standing(rows[i.id],i.latest)}));
   }
  }
- const latest=items[0]?.latest||data.latest[S.flow]||'',nation=mainish&&S.country!==WORLD?data.countries.find(([c])=>c===S.country)?.[1]:'';
+ const latest=items.map(i=>i.latest).sort().at(-1)||data.latest[S.flow]||'',nation=mainish&&S.country!==WORLD?data.countries.find(([c])=>c===S.country)?.[1]:'';
  const tab3=(k,lost)=>[k,`${cfg.tabs[k]} <b>${lost?'—':all[k].length}</b>`],tabs=[tab3('record',data.lost.hits),tab3('near',data.lost.hits),tab3('main',data.lost.mains),...(fav.length||tab==='fav'?[['fav',`관심 <b>${fav.length}</b>`]]:[])];
  const filters=mainish&&(cfg.groups||data.countries?.length)?`<div class="zf">${tab==='main'&&cfg.groups?seg('group','분류',[['전체','전체'],...cfg.groups.map(g=>[g,g])],S.group):''}${data.countries?.length?`<label class="zsel"><select data-country aria-label="${cfg.words[S.flow]} 대상국"><option value="${WORLD}">세계 전체</option>${data.countries.map(([c,n])=>`<option value="${esc(c)}"${c===S.country?' selected':''}>${esc(n)}</option>`).join('')}</select></label>`:''}</div>`:'';
  const lost=tab==='record'||tab==='near'?data.lost.hits:data.lost.mains;      // 못 받은 자료는 위의 경고가 말한다 — 「0개 · 없습니다」로 보이면 안 된다
  const empty=lost?'':failed||(tab==='fav'?'품목을 열고 별을 누르면 여기에 모입니다.':tab==='main'?'해당하는 품목이 없습니다.':`이번 달 ${cfg.tabs[tab]} 품목이 없습니다.`);
  return `<div class="zt"><h1>${title}</h1><i>${latest?monthName(latest)+' · ':''}${nation?esc(nation)+' · ':''}단위: ${unit}</i><span class="ctl">${seg('sort','정렬',[['value','금액순'],['growth','증가율순']],S.sort)}${seg('tab','목록',tabs,tab)}</span></div>`+
   data.warnings.map(w=>`<p class="warn" role="status">${esc(w)}</p>`).join('')+filters+
-  (busy?`<div class="zg" aria-hidden="true">${'<span class="zc wait"></span>'.repeat(12)}</div>`:gridHtml(failed?[]:sorted(items,S.sort),{scale,show:cfg.show||12,more:S.more,empty}))+
+  (busy?`<div class="zg" aria-hidden="true">${'<span class="zc wait"></span>'.repeat(12)}</div>`:gridHtml(failed?[]:sorted(items,S.sort),{scale,show:cfg.show||12,more:S.more,empty,latest}))+
   `<details class="rules"><summary>자료 · 계산 기준</summary>${data.rules}</details>`;
 }
 

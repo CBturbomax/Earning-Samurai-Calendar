@@ -1,7 +1,7 @@
 /* 화면 맨 위 「수출과 관련 종목」 — 품목 목록 · 월별 금액/전년비/주가 · 회사별 매출 상관 · 수출 증가율×주가 지도.
    자료는 japan-exports/scripts/insight.py 가 만든다. 위쪽은 글자(HTML)만 만드는 함수, 맨 아래 mountInsight() 만 화면을 만진다. */
-import {esc,pct,tone,amount,textWidth,place,gutter,frame,bars,growth,dateAxis,open as openSvg,yearLines} from './chart.mjs?v=20261227c';
-import {loadJson} from './load.mjs?v=20261227c';
+import {esc,pct,tone,amount,textWidth,place,gutter,frame,bars,growth,dateAxis,open as openSvg,yearLines} from './chart.mjs?v=20261227d';
+import {loadJson} from './load.mjs?v=20261227d';
 const ITEM='#5B9BD5',GOLD='#FFB020',SALES='#E0702F';
 /** 회사 색 — 목록 순서(상관 높은 순)대로 고정. */
 export const COLORS=[SALES,GOLD,'#8FD3C1','#B79CED','#E59BB8','#9fb0bd'];
@@ -74,9 +74,12 @@ export function priceSvg(d,px,{months,width,height,left,on}){
 /** 종목 네 칸 — 수출이 강한지 꺾였는지 × 주가가 석 달 동안 올랐는지. 회사마다 상관이 가장 높은 품목 하나로 가른다. */
 export const ZONES=[['둘 다 좋음','강함 · 주가 상승','#ff5c5c'],['주가만 약세','강함 · 주가 하락',GOLD],['주의','둔화 · 주가 상승','#ff8a3d'],['둘 다 약세','둔화 · 주가 하락','#4c9aff']];
 const STRONG=['가속','강세','회복'],WEAK=['둔화','부진'];
+const newest=list=>list.map(d=>d.month).sort().at(-1);
+/** 발표가 다른 품목보다 넉 달 넘게 늦은 나라(태국)는 지금 상황을 말해 주지 못하므로 네 칸·강한/꺾인 목록에서 뺀다. 상관 목록에는 달을 붙여 남긴다. */
+export const fresh=list=>{const m=newest(list);return list.filter(d=>gap(d.month,m)<=4)};
 export function zones(list,px,min=.7){
  const best=new Map(),out=[[],[],[],[]];
- for(const d of list)if(!d.raw)for(const c of d.cos)if(c.r>=min&&px[c.key]?.[2]!=null&&c.r>(best.get(c.key)?.c.r??0))best.set(c.key,{d,c});
+ for(const d of fresh(list))if(!d.raw)for(const c of d.cos)if(c.r>=min&&px[c.key]?.[2]!=null&&c.r>(best.get(c.key)?.c.r??0))best.set(c.key,{d,c});
  for(const {d,c} of best.values()){
   const good=STRONG.includes(d.sig)&&d.y3>=5;if(!px[c.key][2]||!good&&!WEAK.includes(d.sig))continue;
   const price=px[c.key][2];out[(good?0:2)+(price>0?0:1)].push({d,c,price,step:d.y3-d.was});
@@ -94,7 +97,8 @@ export function zonesHtml(list,px,on,co,{flow,show}){
 
 const period=m=>{const y=+m.slice(0,4),b=+m.slice(5),a=(b+9)%12+1;return a>b?`${y-1}년 ${a}월~${y}년 ${b}월`:`${y}년 ${a}~${b}월`};
 /** 목록 두 묶음 — 잘 나가는 품목(증가율 큰 순), 꺾인 품목(둔화 먼저, 많이 꺾인 순). */
-export function groups(list,show){
+export function groups(all,show){
+ const list=fresh(all);
  const slow={둔화:0,부진:1};
  return [list.filter(d=>d.sig==='가속'||d.sig==='강세').slice(0,show),list.filter(d=>d.sig in slow).sort((a,b)=>slow[a.sig]-slow[b.sig]||(a.y3-a.was)-(b.y3-b.was)).slice(0,show)];
 }
@@ -121,7 +125,7 @@ export function bestPairs(list){
 }
 /** 중소형(연 매출 기준, insight.py 의 SMALL)을 먼저 — 덜 알려졌지만 통계로 매출이 보이는 회사를 따로 모은다. */
 export function bestHtml(list,on,co,show){
- const all=bestPairs(list),cell=({d,c})=>`<button type="button" data-item="${esc(d.id)}" data-co="${esc(c.key)}" aria-pressed="${d.id===on&&c.key===co}"><b>${esc(c.co)}</b><strong>${c.r.toFixed(2)}</strong><small>${esc(d.name)}${c.sales?' · '+esc(c.sales):''}</small><i class="${tone(d.y3)}">${pct(d.y3)}</i></button>`;
+ const all=bestPairs(list),now=new Set(fresh(list)),cell=({d,c})=>`<button type="button" data-item="${esc(d.id)}" data-co="${esc(c.key)}" aria-pressed="${d.id===on&&c.key===co}"><b>${esc(c.co)}</b><strong>${c.r.toFixed(2)}</strong><small>${esc(d.name)}${c.sales?' · '+esc(c.sales):''}${now.has(d)?'':` · ${+d.month.slice(5)}월`}</small><i class="${tone(d.y3)}">${pct(d.y3)}</i></button>`;
  return [['중소형주',all.filter(p=>p.c.small)],['대형주',all.filter(p=>!p.c.small)]].filter(([,rows])=>rows.length).map(([name,rows])=>`<h4>${name}</h4><div class="ibg">${rows.slice(0,show).map(cell).join('')}</div>`).join('');
 }
 export function nowHtml(d,q,flow,color=COLORS[0]){
@@ -130,7 +134,7 @@ export function nowHtml(d,q,flow,color=COLORS[0]){
 }
 export function frameHtml(list,flow){
  const f=flow.split(' ').at(-1);
- return `<div class="ih"><h2>${flow}과 관련 종목</h2><i>${period(list[0].month)} YoY</i></div><div class="ig">`+
+ return `<div class="ih"><h2>${flow}과 관련 종목</h2><i>${period(newest(list))} YoY</i></div><div class="ig">`+
   `<div class="ia"><h3>종목별 ${f}과 주가 <small>최근 3개월 기준 · 매출 상관 0.7 이상</small></h3><div class="iz"></div></div>`+
   `<div class="ils" role="group" aria-label="품목"></div>`+
   `<div class="ibx"><div class="itt"><h3 class="ict"></h3><p class="ird" aria-live="polite"></p></div><div class="ico" role="group" aria-label="회사 매출과의 상관"></div><div class="ikw"></div>`+
@@ -189,7 +193,7 @@ export async function mountInsight(el,{path,market,words,units}){
  el.addEventListener('dblclick',e=>{const h=e.target.closest?.('.ibx .axhit');if(!h)return;if(h.closest('.imo')){span='full';past=[];monthly()}else{range='full';hist=[];quarterly()}});
  addEventListener('hashchange',()=>data&&turn());
  addEventListener('resize',(()=>{let t=0,w=innerWidth;return ()=>{if(innerWidth===w||!list.length)return;w=innerWidth;clearTimeout(t);t=setTimeout(all,120)}})());
- try{data=await loadJson(path,d=>d?.px&&Array.isArray(d[market()])&&['jp','ji','ex','im','ee','ei'].every(k=>(d[k]||[]).every(i=>i.cos?.length)))}
+ try{data=await loadJson(path,d=>d?.px&&Array.isArray(d[market()])&&['jp','ji','ex','im','ee','ei','sx','si'].every(k=>(d[k]||[]).every(i=>i.cos?.length)))}
  catch{el.innerHTML='<p class="warn" role="status">관련 종목 자료를 불러오지 못했습니다. 새로고침해 주세요.</p>';return}
  turn();document.fonts?.ready?.then(()=>list.length&&all());
 }

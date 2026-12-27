@@ -1,4 +1,4 @@
-/* 네 페이지의 app.js 를 흉내 낸 화면에서 실제로 돌린다 — 첫 화면, 목록·방향 바꾸기, 검색, 상세 창, 관심, 자료 실패. */
+/* 다섯 페이지의 app.js 를 흉내 낸 화면에서 실제로 돌린다 — 첫 화면, 목록·방향 바꾸기, 검색, 상세 창, 관심, 자료 실패. */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 let base,elements=new Map(),broken=()=>false;const on={},saved={};
@@ -55,6 +55,10 @@ await start('eu-trade','#export');
 assert.ok(board().includes('<h1>유럽 수출</h1>')&&board().includes('mil EUR')&&filled());press('#board',{tab:'main'});assert.ok(cards()>0&&pairs().includes('data-item'));
 go('#import');assert.ok(board().includes('<h1>유럽 수입</h1>')&&cards()>0&&pairs().includes('data-item'));
 
+await start('asean-trade','#export');
+assert.ok(board().includes('<h1>동남아 수출</h1>')&&board().includes('mil USD')&&filled()&&pairs().includes('data-item'));press('#board',{tab:'main'});assert.ok(cards()>0);
+go('#import');press('#board',{tab:'main'});assert.ok(board().includes('<h1>동남아 수입</h1>')&&cards()>0&&pairs().includes('data-item'));
+
 await start('japan-imports');
 assert.ok(board().includes('<h1>일본 수입</h1>')&&board().includes('bil JPY')&&filled()&&pairs().includes('data-item'));press('#board',{tab:'main'});assert.ok(cards()>0);
 
@@ -63,4 +67,4 @@ assert.ok(board().includes('<h1>일본 수출</h1>')&&board().includes('단위: 
 press('#board',{tab:'main'});assert.equal(cards(),12);press('#board',{more:''});assert.equal(cards(),49);press('#board',{group:'소비재'});assert.ok(cards()<49&&cards()>0);
 press('#board',{open:'memory'});assert.ok(element('#mdBox').innerHTML.includes('data-metric="price"')&&plot().includes('bil JPY'));press('#md',{metric:'price'});assert.ok(plot().includes('평균 단가')&&plot().includes('엔/개'));
 press('#md',{nation:'106'});for(let i=0;i<100&&plot().includes('불러오는 중');i++)await new Promise(r=>setTimeout(r,10));assert.ok(element('#mdNow').innerHTML.includes('대만')&&plot().includes('<svg'));
-console.log('네 페이지 실행: 첫 화면 · 방향 · 검색 · 상세 · 관심 · 나라 · 자료 실패 통과');
+console.log('다섯 페이지 실행: 첫 화면 · 방향 · 검색 · 상세 · 관심 · 나라 · 자료 실패 통과');
