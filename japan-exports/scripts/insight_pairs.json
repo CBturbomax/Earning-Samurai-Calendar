@@ -299,7 +299,7 @@
   {"id": "eeFR3303", "name": "프랑스 향수", "cos": [{"co": "로레알", "key": "eu:OR", "sales": "전체", "lag": 0}, {"co": "인터파퓸", "key": "eu:ITP", "sales": "전체", "lag": 1}, {"co": "인터퍼퓸스", "key": "us:IPAR", "sales": "지역:서유럽", "lag": 0}]},
   {"id": "eeFR220410", "name": "프랑스 샴페인", "cos": [{"co": "LVMH", "key": "eu:MC", "sales": "전체", "lag": 0}]},
   {"id": "eeIT330410", "name": "이탈리아 색조화장품", "cos": [{"co": "코티", "key": "us:COTY", "sales": "전체", "lag": 1}, {"co": "로레알", "key": "eu:OR", "sales": "전체", "lag": 0}]},
-  {"id": "eeDE640299", "name": "독일 샌들", "cos": [{"co": "버켄스탁홀딩스", "key": "us:BIRK", "sales": "도매(B2B)", "lag": 1}]},
+  {"id": "eeDE640299", "name": "독일 샌들·가죽신발", "cos": [{"co": "버켄스탁홀딩스", "key": "us:BIRK", "sales": "도매(B2B)", "lag": 1}]},
   {"id": "eeNL871160", "name": "네덜란드 전기자전거", "cos": [{"co": "시마노", "key": "jp:7309", "sales": "전체", "lag": 0}]},
   {"id": "eeNL9504", "name": "네덜란드 게임기", "cos": [{"co": "소니", "key": "jp:6758", "sales": "게임&네트워크서비스", "lag": 0}]}
  ],
