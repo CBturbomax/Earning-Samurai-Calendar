@@ -87,11 +87,17 @@ class Insight(unittest.TestCase):
         p = page(flat, geo={'jp:1': block})
         self.assertEqual([insight.region_of(p, 'jp:1', m) for m in ('im', 'ei', 'jp', 'ji', 'si')], ['지역:미국', '지역:유럽', '지역:해외 합계', '지역:일본', None])
         co, _ = insight.company(CO, item, quarter, p, 'jp')
-        self.assertEqual((co['r'] < 0, [(b['sales'], b['r']) for b in co['by']]), (True, [('해외', 1.0)]))
+        self.assertEqual((co['sales'], co['r'], [(b['sales'], b['r'] < 0) for b in co['by']]), ('해외', 1.0, [('', True)]))   # 전사가 안 맞고 지역이 맞으면 지역으로
         self.assertEqual(insight.company({**CO, 'sales': '지역:해외 합계'}, item, quarter, p)[0]['sales'], '해외')
         # 본국이 두 줄로 나뉘면 해외 합계를 어림하지 않는다
         block['names'][1] = '일본(기타)'
         self.assertIsNone(insight.region_of(p, 'jp:1', 'jp'))
+
+    def test_lower_of_the_whole_period_and_since_2023(self):
+        item = {2022*4+i: v for i, v in enumerate([.9, .8, .9, .7]+[.1, -.1]*7)}
+        rebound = {t: (v if t < insight.AFTER else -v) for t, v in item.items()}
+        self.assertGreater(insight.fit(item, rebound, 0)[0], .6)
+        self.assertEqual(round(insight.steady(item, rebound, 0)[0], 6), -1)
 
     def test_finer_items_follow_their_parent(self):
         kin = {**ROW, 'id': 'b', 'kin': 'a', 'cos': [CO]}
