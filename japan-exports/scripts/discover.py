@@ -18,6 +18,7 @@ from collect import ROOT, MONTHS, fetch, listing, links_in
 import europe
 import imports
 import insight
+import prices
 
 NOMENCLATURE = 'https://comtradeapi.un.org/files/v1/app/reference/{}.json'
 
@@ -227,4 +228,8 @@ if __name__ == '__main__':
     finally:
         europe.collect()
         imports.collect()
+        try:
+            prices.collect()
+        except Exception as error:               # 주가는 앞의 값이 남는다 — 통계 저장을 막지 않는다
+            print(f'월말 주가 실패: {error!r}')
         insight.main()                           # 통계가 막힌 날에도 회사 새 분기는 반영한다
