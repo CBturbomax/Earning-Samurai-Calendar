@@ -1,4 +1,4 @@
-/* 두 페이지의 app.js 를 흉내 낸 화면에서 실제로 돌린다 — 첫 화면, 목록·방향 바꾸기, 검색, 상세 창, 관심, 자료 실패. */
+/* 네 페이지의 app.js 를 흉내 낸 화면에서 실제로 돌린다 — 첫 화면, 목록·방향 바꾸기, 검색, 상세 창, 관심, 자료 실패. */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 let base,elements=new Map(),broken=()=>false;const on={},saved={};
@@ -35,7 +35,7 @@ const pairs=()=>element('#insight .ils').innerHTML;
 const part=s=>element('#insight '+s).innerHTML,choose=dataset=>element('#insight').handlers.click.forEach(f=>f({target:{closest:()=>({dataset})}}));
 assert.ok(pairs().includes('연료유')&&!pairs().includes('광통신'),'관련 종목도 방향을 따라 바뀐다');
 {const id=[...pairs().matchAll(/data-item="([^"]+)"/g)][1][1];choose({item:id});assert.ok(pairs().includes(`data-item="${id}" aria-pressed="true"`));
- for(const s of ['.p1','.p2','.p3','.ic .ip','.ia .ip'])assert.ok(part(s).includes('<svg'),s);assert.ok(part('.ia .ip').includes('class="on"'),'고른 품목을 지도도 짚는다');
+ for(const s of ['.p1','.p2','.p3','.ic .ip'])assert.ok(part(s).includes('<svg'),s);assert.equal((part('.iz').match(/<section/g)||[]).length,4,'종목 네 칸');
  const co=[...part('.ico').matchAll(/data-co="([^"]+)"/g)].at(-1)[1];choose({co});assert.ok(part('.ico').includes(`data-co="${co}" aria-pressed="true"`)&&part('.ich').includes(encodeURIComponent(co))&&/상관 -?\d\.\d\d/.test(part('.isc')),'회사를 누르면 상관과 선이 바뀐다')}
 assert.ok(type('LNG').includes('data-open'));assert.ok(type('not-matched').includes('찾는 품목이 없습니다'));type('');assert.equal(element('#qlist').hidden,true);
 
@@ -51,9 +51,16 @@ assert.ok(board().includes('5년 최고 목록 자료를 불러오지 못했습�
 await start('us-trade','#import',path=>path.includes('insight'));assert.ok(element('#insight').innerHTML.includes('관련 종목 자료를 불러오지 못했습니다')&&filled());
 await start('us-trade','#import',path=>path.endsWith('status.json'));assert.ok(board().includes('확인하지 못했습니다')&&filled());
 
+await start('eu-trade','#export');
+assert.ok(board().includes('<h1>유럽 수출</h1>')&&board().includes('mil EUR')&&filled());press('#board',{tab:'main'});assert.ok(cards()>0&&pairs().includes('data-item'));
+go('#import');assert.ok(board().includes('<h1>유럽 수입</h1>')&&cards()>0&&pairs().includes('data-item'));
+
+await start('japan-imports');
+assert.ok(board().includes('<h1>일본 수입</h1>')&&board().includes('bil JPY')&&filled()&&pairs().includes('data-item'));press('#board',{tab:'main'});assert.ok(cards()>0);
+
 await start('japan-exports');
 assert.ok(board().includes('<h1>일본 수출</h1>')&&board().includes('단위: bil JPY')&&filled());
 press('#board',{tab:'main'});assert.equal(cards(),12);press('#board',{more:''});assert.equal(cards(),49);press('#board',{group:'소비재'});assert.ok(cards()<49&&cards()>0);
 press('#board',{open:'memory'});assert.ok(element('#mdBox').innerHTML.includes('data-metric="price"')&&plot().includes('bil JPY'));press('#md',{metric:'price'});assert.ok(plot().includes('평균 단가')&&plot().includes('엔/개'));
 press('#md',{nation:'106'});for(let i=0;i<100&&plot().includes('불러오는 중');i++)await new Promise(r=>setTimeout(r,10));assert.ok(element('#mdNow').innerHTML.includes('대만')&&plot().includes('<svg'));
-console.log('두 페이지 실행: 첫 화면 · 방향 · 검색 · 상세 · 관심 · 나라 · 자료 실패 통과');
+console.log('네 페이지 실행: 첫 화면 · 방향 · 검색 · 상세 · 관심 · 나라 · 자료 실패 통과');

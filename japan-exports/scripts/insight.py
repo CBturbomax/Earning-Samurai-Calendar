@@ -179,13 +179,14 @@ def measure(row, months, page, say=print):
             lost += 1
             say(f'  {row["name"]} → {pair["co"]}: {why}')
     cos.sort(key=lambda c: -c['r'])
-    if not cos or cos[0]['r'] < MIN_R and not row.get('kin'):
+    # keep = 상관이 낮아도 보고 싶어 하신 품목(미국 화장품 수입과 에이피알·실리콘투) — 낮으면 낮다고 보여 준다
+    if not cos or cos[0]['r'] < MIN_R and not (row.get('kin') or row.get('keep')):
         say(f'  {row["name"]}: 상관 {MIN_R} 이상인 회사가 없음')
         return None, lost
     first = (int(month[5:])-1)//3*3+1
     shown = [back(month, i) for i in range(MONTHS-1, -1, -1)]
     shown = [m for m in shown if m >= min(months)]
-    return dict(id=row['id'], name=row['name'], **({'kin': row['kin']} if row.get('kin') else {}), month=month, y3=three[0], was=three[3],
+    return dict(id=row['id'], name=row['name'], **({k: row[k] for k in ('kin', 'raw') if row.get(k)}), month=month, y3=three[0], was=three[3],
                 sig=signal(three[0], three[3], max(v for v in three if v is not None), last),
                 v=[months.get(m) for m in shown], g=[grow(months, [m]) for m in shown],
                 now=[label(quarter), grow(months, [f'{month[:4]}-{m:02d}' for m in range(first, int(month[5:])+1)])],
