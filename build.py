@@ -12441,6 +12441,7 @@ body.ph .topbar { position:relative; }
   border:0; white-space:nowrap; }
 .samurai-nav a:first-child { margin-left:-20px; }
 .samurai-nav a[aria-current="page"] { color:var(--a3); font-weight:800; border:0; box-shadow:inset 0 -4px 0 var(--a3); }
+@media (min-width:901px) and (max-width:1500px) { .samurai-nav a { padding:0 13px; } .samurai-nav a:first-child { margin-left:-13px; } }
 .lab { font-size:18px; font-weight:700; color:var(--a3); margin:0 0 6px; }
 /* 방금 발표 — 가로 다섯 칸. 오른쪽 글을 누르면 72시간치가 다 펼쳐진다. */
 .feed { margin:0 0 40px; }
@@ -12913,6 +12914,8 @@ h2 .meta { font-size:18px; letter-spacing:0; line-height:1.5; color:var(--sub); 
   <a href="#bdMeta">시장 현황판</a>
   <a href="japan-exports/">일본 수출</a>
   <a href="japan-imports/">일본 수입</a>
+  <a href="asean-trade/#export">동남아 수출</a>
+  <a href="asean-trade/#import">동남아 수입</a>
   <a href="eu-trade/#import">유럽 수입</a>
   <a href="eu-trade/#export">유럽 수출</a>
   <a href="us-trade/#import">미국 수입</a>

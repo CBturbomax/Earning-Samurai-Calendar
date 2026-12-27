@@ -1,4 +1,4 @@
-/* 일본 수출 · 일본 수입 · 미국 수출입 · 유럽 수출입은 같은 틀을 쓴다 — 네 index.html 의 뼈대와 그림을 본다. */
+/* 일본 수출 · 일본 수입 · 미국 · 유럽 · 동남아 수출입은 같은 틀을 쓴다 — 다섯 index.html 의 뼈대와 그림을 본다. */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {pct,amount,tone,place,ticks,bars,growth,season,yearTable} from '../../trade-shared/chart.mjs';
@@ -7,7 +7,7 @@ import {windowMonths,change,priorYear} from '../../japan-exports/metrics.mjs';
 const root=new URL('../../',import.meta.url),text=path=>fs.readFileSync(new URL(path,root),'utf8');
 
 /* 뼈대 */
-const pages=['japan-exports/index.html','us-trade/index.html','eu-trade/index.html','japan-imports/index.html'],code=['board.mjs','items.mjs','highlights.mjs','chart.mjs','load.mjs','insight.mjs','plain.mjs'].map(f=>'trade-shared/'+f).concat(['japan-exports/','us-trade/','eu-trade/','japan-imports/'].flatMap(d=>[d+'app.js',d+'source.mjs']),'japan-exports/themes.mjs');
+const pages=['japan-exports/index.html','us-trade/index.html','eu-trade/index.html','japan-imports/index.html','asean-trade/index.html'],code=['board.mjs','items.mjs','highlights.mjs','chart.mjs','load.mjs','insight.mjs','plain.mjs'].map(f=>'trade-shared/'+f).concat(['japan-exports/','us-trade/','eu-trade/','japan-imports/','asean-trade/'].flatMap(d=>[d+'app.js',d+'source.mjs']),'japan-exports/themes.mjs');
 for(const page of pages){
  const html=text(page);
  for(const id of ['insight','q','qlist','board','md','mdBox'])assert.ok(html.includes(`id="${id}"`),`${page} #${id}`);

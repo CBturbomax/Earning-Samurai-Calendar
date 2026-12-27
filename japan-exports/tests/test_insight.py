@@ -98,7 +98,7 @@ class Insight(unittest.TestCase):
 
     def test_pairs_file(self):
         pairs = json.loads(insight.PAIRS.read_text(encoding='utf-8'))
-        self.assertEqual(set(pairs), {'jp', 'ji', 'ex', 'im', 'ee', 'ei'})
+        self.assertEqual(set(pairs), {'jp', 'ji', 'ex', 'im', 'ee', 'ei', 'sx', 'si'})
         for rows in pairs.values():
             self.assertEqual(len({r['id'] for r in rows}), len(rows))
             for r in rows:
@@ -112,6 +112,9 @@ class Insight(unittest.TestCase):
         europe = {i['id']: i['flow'] for i in json.loads((insight.REPO/'eu-trade/catalog.json').read_text(encoding='utf-8'))}
         for market, flow in (('ee', 'export'), ('ei', 'import')):
             self.assertEqual({europe.get(r['id']) for r in pairs[market]}, {flow})
+        asean = {i['id']: i['flow'] for i in json.loads((insight.REPO/'asean-trade/catalog.json').read_text(encoding='utf-8'))}
+        for market, flow in (('sx', 'export'), ('si', 'import')):
+            self.assertEqual({asean.get(r['id']) for r in pairs[market]}, {flow})
         self.assertLessEqual({r['id'] for r in pairs['ji']}, {i['id'] for i in json.loads((insight.REPO/'japan-imports/catalog.json').read_text(encoding='utf-8'))})
 
     def test_split_codes_are_added_only_when_all_are_there(self):

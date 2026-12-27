@@ -2,7 +2,7 @@
 
 짝(insight_pairs.json)은 사업 근거로 사람이 고르고, 숫자는 전부 여기서 계산한다. 상관이 낮은 회사도 그대로 싣는다(낮다는 것도 답이다).
 사업부를 고른 회사는 같은 분기의 전사 매출 상관(whole)도 같이 잰다. kin 이 있는 줄은 그 품목을 더 잘게 나눈 것이다(손목시계 → 기계식·쿼츠).
-  품목  japan-exports/data/detail.json.gz(HS6·9자리 전체) + main.json(주요 49개) · us-trade/data(주요 + 신고가 목록 + watch) · data/eu.json(유럽)
+  품목  japan-exports/data/detail.json.gz(HS6·9자리 전체) + main.json(주요 49개) · us-trade/data(주요 + 신고가 목록 + watch) · data/eu.json(유럽) · asean-trade/data/asean.json(동남아)
   회사  다 만들어진 index.html 의 실적 자료(realtime/pack.load_payload — 조각 판이어도 똑같이 읽는다)
   주가  data/px_s*.json 의 2년 주봉(px.yml, 평일 두 번)
 결과는 japan-exports/data/insight.json 한 장(jp 일본 수출 · ex 미국 수출 · im 미국 수입 · px 주가). 주인은 japan-exports.yml.
@@ -215,9 +215,9 @@ def items_of(pairs):
             jp[row['id']] = add(jp, row['codes'])
     # 2021년부터만 — 2020년 봄 봉쇄와 그 반동이 들어가면 무관한 회사까지 상관이 높게 나온다
     since = lambda path: {i['id']: {m: v for m, v in i['values'].items() if m >= FIRST} for i in read(path)['items']} if (REPO/path).exists() else {}
-    eu, ji = since('japan-exports/data/eu.json'), since('japan-exports/data/imports.json')
+    eu, ji, asean = (since(f) for f in ('japan-exports/data/eu.json', 'japan-exports/data/imports.json', 'asean-trade/data/asean.json'))
     # 발표월이 어긋나면 품목마다 가진 마지막 달로 잰다
-    return {'jp': jp, 'ji': ji, 'ex': us, 'im': us, 'ee': eu, 'ei': eu}
+    return {'jp': jp, 'ji': ji, 'ex': us, 'im': us, 'ee': eu, 'ei': eu, 'sx': asean, 'si': asean}
 
 
 def build(pairs, items, page, weeks, say=print):
@@ -254,8 +254,8 @@ def main():
     page = load_payload((REPO/'index.html').read_text(encoding='utf-8'), dir_get(REPO))
     pairs = json.loads(PAIRS.read_text(encoding='utf-8'))
     items = items_of(pairs)
-    # 유럽·일본 수입을 한 번도 받지 못했을 때도 나머지는 갱신한다
-    pairs = {k: v for k, v in pairs.items() if k not in ('ee', 'ei', 'ji') or (v and items[k])}
+    # 유럽·일본 수입·동남아를 한 번도 받지 못했을 때도 나머지는 갱신한다
+    pairs = {k: v for k, v in pairs.items() if k not in ('ee', 'ei', 'ji', 'sx', 'si') or (v and items[k])}
     text = json.dumps(build(pairs, items, page, prices()), ensure_ascii=False, separators=(',', ':'))+'\n'
     if not TARGET.exists() or TARGET.read_text(encoding='utf-8') != text:
         temp = TARGET.with_suffix('.tmp')
