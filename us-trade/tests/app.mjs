@@ -16,7 +16,7 @@ Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{getIte
 let turn=0;
 async function start(folder,hash='',fail=()=>false){
  elements=new Map();for(const k in on)delete on[k];document.documentElement=element('html');history.state=null;location.hash=hash;broken=fail;base=new URL(`../../${folder}/`,import.meta.url);
- element('#insight').querySelector=s=>element('#insight '+s);
+ element('#insight').querySelector=s=>s.includes(':focus')?null:element('#insight '+s);
  await import(`../../${folder}/app.js?run=${++turn}`);
  for(let i=0;i<200&&board().includes('불러오는 중');i++)await new Promise(r=>setTimeout(r,10));
  assert.ok(!board().includes('불러오는 중'));
@@ -32,8 +32,11 @@ assert.ok(board().includes('<h1>미국 수입</h1>')&&board().includes('단위: 
 press('#board',{tab:'main'});assert.equal(cards(),8);assert.ok(board().includes('세면용품·화장품')&&board().includes('TSMC')&&!board().includes('보잉'));
 go('#export');assert.ok(board().includes('<h1>미국 수출</h1>')&&board().includes('민간 항공기')&&board().includes('셰니어')&&!board().includes('TSMC'));assert.equal(cards(),8,'방향을 바꿔도 고른 목록이 남는다');
 const pairs=()=>element('#insight .ils').innerHTML;
-assert.ok(pairs().includes('발레로')&&!pairs().includes('SK하이닉스'),'주목 종목도 방향을 따라 바뀐다');
-{const k=[...pairs().matchAll(/data-k="([^"]+)"/g)][1][1];element('#insight').handlers.click.forEach(f=>f({target:{closest:()=>({dataset:{k}})}}));assert.ok(element('#insight .ict').innerHTML.includes(encodeURIComponent(k))&&element('#insight .ic .ip').innerHTML.includes('<svg')&&element('#insight .ia .ip').innerHTML.includes(`data-k="${k}" class="on"`),'고른 종목을 선과 지도가 같이 짚는다')}
+const part=s=>element('#insight '+s).innerHTML,choose=dataset=>element('#insight').handlers.click.forEach(f=>f({target:{closest:()=>({dataset})}}));
+assert.ok(pairs().includes('연료유')&&!pairs().includes('광통신'),'관련 종목도 방향을 따라 바뀐다');
+{const id=[...pairs().matchAll(/data-item="([^"]+)"/g)][1][1];choose({item:id});assert.ok(pairs().includes(`data-item="${id}" aria-pressed="true"`));
+ for(const s of ['.p1','.p2','.p3','.ic .ip','.ia .ip'])assert.ok(part(s).includes('<svg'),s);assert.ok(part('.ia .ip').includes('class="on"'),'고른 품목을 지도도 짚는다');
+ const co=[...part('.ico').matchAll(/data-co="([^"]+)"/g)].at(-1)[1];choose({co});assert.ok(part('.ico').includes(`data-co="${co}" aria-pressed="true"`)&&part('.ich').includes(encodeURIComponent(co))&&/상관 -?\d\.\d\d/.test(part('.isc')),'회사를 누르면 상관과 선이 바뀐다')}
 assert.ok(type('LNG').includes('data-open'));assert.ok(type('not-matched').includes('찾는 품목이 없습니다'));type('');assert.equal(element('#qlist').hidden,true);
 
 const id=board().match(/data-open="([^"]+)"/)[1];press('#board',{open:id});
@@ -45,7 +48,7 @@ go('#import');assert.ok(!board().includes('data-tab="fav" aria-pressed="true"')&
 
 await start('us-trade','#import',path=>path.includes('discovery'));
 assert.ok(board().includes('5년 최고 목록 자료를 불러오지 못했습니다')&&board().includes('5년 최고 <b>—</b>'));press('#board',{tab:'main'});assert.equal(cards(),8,'한쪽 자료가 막혀도 다른 쪽은 보인다');
-await start('us-trade','#import',path=>path.includes('insight'));assert.ok(element('#insight').innerHTML.includes('주목 종목 자료를 불러오지 못했습니다')&&filled());
+await start('us-trade','#import',path=>path.includes('insight'));assert.ok(element('#insight').innerHTML.includes('관련 종목 자료를 불러오지 못했습니다')&&filled());
 await start('us-trade','#import',path=>path.endsWith('status.json'));assert.ok(board().includes('확인하지 못했습니다')&&filled());
 
 await start('japan-exports');
