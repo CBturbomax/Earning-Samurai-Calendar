@@ -1,0 +1,43 @@
+name: 동남아 수출입 갱신
+# 나라가 새로 내거나 고친 달만 받는다. 주인 파일은 asean-trade/data 하나(상관·종목 판은 japan-exports.yml 이 잰다).
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'asean-trade/scripts/**'
+      - 'asean-trade/codes.txt'
+      - '.github/workflows/asean-trade.yml'
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: asean-trade
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        id: code
+        timeout-minutes: 5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 수집기 검증
+        id: tests
+        run: python -m unittest discover -s asean-trade/tests -v
+      - name: 동남아 다섯 나라 신고 자료
+        run: python asean-trade/scripts/comtrade.py 3000
+      - name: 저장
+        if: ${{ !cancelled() && steps.tests.outcome == 'success' }}
+        run: bash japan-exports/scripts/save.sh "동남아 수출입 통계 확인 [skip ci]" asean-trade/data
+      - name: GitHub Pages 새 데이터 반영
+        if: ${{ !cancelled() && steps.tests.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: gh api --method POST "repos/$GH_REPO/pages/builds"
