@@ -1,4 +1,4 @@
-"""Discover five-year highs across every Census five-digit End-use goods series."""
+"""Discover five-year highs across every Census five-digit End-use goods series; keep the rest in watch for company matching."""
 import argparse
 import datetime as dt
 import json
@@ -14,11 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 KOREAN_NAMES = json.loads((ROOT/'enduse-ko.json').read_text(encoding='utf-8'))
 
 
-# 신고가가 아니어도 늘 남겨 둘 품목 — 화면 맨 위 「주목 종목」이 쓴다(japan-exports/scripts/insight.py)
-PAIRS = json.loads((ROOT.parent/'japan-exports/scripts/insight_pairs.json').read_text(encoding='utf-8'))
-WATCHED = {(flow, pair['id'][2:]) for flow, key in (('export', 'ex'), ('import', 'im')) for pair in PAIRS[key]}
-
-
+# 신고가가 아닌 품목도 watch 에 전부 남긴다 — 맨 위 「관련 종목」(japan-exports/scripts/insight.py)이 회사 매출과 맞춰 본다
 def korean_name(source_name):
     """'FRUITS,  FROZEN JUICES' 처럼 빈칸이 겹친 원이름도 같은 이름으로 본다. 모르는 이름은 원문 그대로."""
     return KOREAN_NAMES.get(' '.join(source_name.upper().split()), source_name)
@@ -75,8 +71,8 @@ def build_from_rows(rows_by_flow):
             record = ordered[-1] >= peak
             ratio = averages[-1]/avg_peak
             if not record and ratio < .95:
-                if (flow, code) in WATCHED:
-                    watch.append({'flow':flow,'code':code,'values':dict(zip(months,ordered))})
+                watch.append({'flow':flow,'code':code,'name':korean_name(source['name']),
+                              'values':{month:round(value) for month,value in zip(months,ordered)}})
                 continue
             prior = sum(ordered[-15:-12])/3
             items.append({'id':f'us-{flow}-{code}', 'flow':flow, 'code':code,
