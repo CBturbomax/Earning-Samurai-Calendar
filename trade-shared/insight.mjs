@@ -1,7 +1,7 @@
 /* 화면 맨 위 「수출과 관련 종목」 — 품목 목록 · 월별 금액/전년비/주가 · 회사별 매출 상관 · 수출 증가율×주가 지도.
    자료는 japan-exports/scripts/insight.py 가 만든다. 위쪽은 글자(HTML)만 만드는 함수, 맨 아래 mountInsight() 만 화면을 만진다. */
-import {esc,pct,tone,amount,textWidth,place,gutter,frame,bars,growth,dateAxis,open as openSvg,yearLines} from './chart.mjs?v=20261227e';
-import {loadJson} from './load.mjs?v=20261227e';
+import {esc,pct,tone,amount,textWidth,place,gutter,frame,bars,growth,dateAxis,open as openSvg,yearLines} from './chart.mjs?v=20261227f';
+import {loadJson} from './load.mjs?v=20261227f';
 const ITEM='#5B9BD5',GOLD='#FFB020',SALES='#E0702F';
 /** 회사 색 — 목록 순서(상관 높은 순)대로 고정. */
 export const COLORS=[SALES,GOLD,'#8FD3C1','#B79CED','#E59BB8','#9fb0bd'];
@@ -114,10 +114,12 @@ export function matrixHtml(rows,on,co){
  const cols=[];for(const d of rows)for(const c of d.cos)if(!cols.some(x=>x.key===c.key))cols.push(c);
  return `<table class="ikm"><thead><tr><th></th>${cols.map(c=>`<th>${esc(c.co)}</th>`).join('')}</tr></thead><tbody>${rows.map(d=>`<tr class="${d.id===on?'on':''}"><th><button type="button" data-item="${esc(d.id)}" aria-pressed="${d.id===on}">${esc(d.name)} <i class="${tone(d.y3)}">${pct(d.y3)}</i></button></th>${cols.map(k=>{const c=d.cos.find(c=>c.key===k.key);return c?`<td><button type="button" data-item="${esc(d.id)}" data-co="${esc(c.key)}" aria-pressed="${d.id===on&&c.key===co}" style="background:rgba(255,176,32,${(Math.max(0,c.r-.3)*.75).toFixed(2)})">${c.r.toFixed(2)}</button></td>`:'<td></td>'}).join('')}</tr>`).join('')}</tbody></table>`;
 }
+/** 어느 매출인지 늘 이름을 붙인다: 전사 매출 · 화장품부문 매출 · 유럽 매출. */
+export const saleName=c=>`${esc(c.sales||'전사')} 매출`;
 /** 전사·사업부·지역 — 같은 회사를 어느 매출로 견주는지 고르는 단추. */
-export const basesHtml=(c,on)=>!c.by?'':[c,...c.by].map((b,i)=>`<button type="button" data-by="${i}" aria-pressed="${i===on}">${b.sales?esc(b.sales):'전사'} 매출 <strong>${b.r.toFixed(2)}</strong></button>`).join('');
+export const basesHtml=(c,on)=>!c.by?'':[c,...c.by].map((b,i)=>`<button type="button" data-by="${i}" aria-pressed="${i===on}">${saleName(b)} <strong>${b.r.toFixed(2)}</strong></button>`).join('');
 export function companiesHtml(d,on){
- return d.cos.map((c,i)=>`<button type="button" data-co="${esc(c.key)}" aria-pressed="${c.key===on}" class="${c.r<.6?'low':''}"><b>${esc(c.co)}</b><strong>${c.r.toFixed(2)}</strong><small>${grade(c.r)}</small><u><s style="width:${Math.max(0,Math.round(c.r*100))}%;background:${COLORS[i%COLORS.length]}"></s></u></button>`).join('');
+ return d.cos.map((c,i)=>`<button type="button" data-co="${esc(c.key)}" aria-pressed="${c.key===on}" class="${c.r<.6?'low':''}"><b>${esc(c.co)}</b><em>${saleName(c)}</em><strong>${c.r.toFixed(2)}</strong><small>${grade(c.r)}</small><u><s style="width:${Math.max(0,Math.round(c.r*100))}%;background:${COLORS[i%COLORS.length]}"></s></u></button>`).join('');
 }
 /** 품목 하나만 봐도 매출이 보이는 회사 — 회사마다 가장 잘 맞는 품목·사업부 하나, 상관 0.8 이상을 높은 순으로. */
 export function bestPairs(list){
@@ -127,12 +129,12 @@ export function bestPairs(list){
 }
 /** 중소형(연 매출 기준, insight.py 의 SMALL)을 먼저 — 덜 알려졌지만 통계로 매출이 보이는 회사를 따로 모은다. */
 export function bestHtml(list,on,co,show){
- const all=bestPairs(list),now=new Set(fresh(list)),cell=({d,c})=>`<button type="button" data-item="${esc(d.id)}" data-co="${esc(c.key)}" aria-pressed="${d.id===on&&c.key===co}"><b>${esc(c.co)}</b><strong>${c.r.toFixed(2)}</strong><small>${esc(d.name)}${c.sales?' · '+esc(c.sales):''}${now.has(d)?'':` · ${+d.month.slice(5)}월`}</small><i class="${tone(d.y3)}">${pct(d.y3)}</i></button>`;
+ const all=bestPairs(list),now=new Set(fresh(list)),cell=({d,c})=>`<button type="button" data-item="${esc(d.id)}" data-co="${esc(c.key)}" aria-pressed="${d.id===on&&c.key===co}"><b>${esc(c.co)}</b><strong>${c.r.toFixed(2)}</strong><small>${esc(d.name)} · ${saleName(c)}${now.has(d)?'':` · ${+d.month.slice(5)}월`}</small><i class="${tone(d.y3)}">${pct(d.y3)}</i></button>`;
  return [['중소형주',all.filter(p=>p.c.small)],['대형주',all.filter(p=>!p.c.small)]].filter(([,rows])=>rows.length).map(([name,rows])=>`<h4>${name}</h4><div class="ibg">${rows.slice(0,show).map(cell).join('')}</div>`).join('');
 }
 export function nowHtml(d,q,flow,color=COLORS[0]){
  const v=itemAt(d,q),c=d.comp[q];
- return `<span class="a">${flow} YoY <b>${v==null?'':pct(v)}</b></span><span class="b" style="color:${color}">${d.sales?esc(d.sales)+' ':''}매출 YoY <b>${c==null?'':pct(c)}</b></span><em>${q}</em>`;
+ return `<span class="a">${flow} YoY <b>${v==null?'':pct(v)}</b></span><span class="b" style="color:${color}">${saleName(d)} YoY <b>${c==null?'':pct(c)}</b></span><em>${q}</em>`;
 }
 export function frameHtml(list,flow){
  const f=flow.split(' ').at(-1);
@@ -161,7 +163,7 @@ export async function mountInsight(el,{path,market,words,units}){
  const detail=()=>{const d=pick(),f=word().split(' ').at(-1);
   $('.ict').innerHTML=`${esc(d.name)} <span class="tag" style="background:${TONE[d.sig]}">${d.sig}</span>`;$('.un').textContent=`(${units[market()]})`;
   const kin=family(list,d),many=kin.length>1;$('.ico').innerHTML=many?'<span>세부 품목 × 회사 매출 상관</span>':`<span>매출 상관</span>${companiesHtml(d,d.key)}`;$('.ikw').innerHTML=many?matrixHtml(kin,on,d.key):'';
-  $('.ich').innerHTML=`${f}과 <a href="../?co=${encodeURIComponent(d.key)}">${esc(d.co)}</a> 매출`;
+  $('.ich').innerHTML=`${f}과 <a href="../?co=${encodeURIComponent(d.key)}">${esc(d.co)}</a> ${saleName(d)}`;
   $('.isc').innerHTML=`<b style="color:${d.color}">상관 ${d.r.toFixed(2)}</b><span>${grade(d.r)}</span><span>${d.n}개 분기 중 ${d.same}개 같은 방향</span>${d.lag?'<span>매출은 한 분기 뒤</span>':''}`;$('.iby').innerHTML=basesHtml(d.cos.find(c=>c.key===d.key),by);
   $('.ilp').innerHTML=d.cos.map((c,i)=>{const p=data.px[c.key];return p?`<span style="color:${COLORS[i%COLORS.length]}">${esc(c.co)}${p[2]==null?'':' '+pct(p[2])}</span>`:''}).join('')+'<small>3개월 등락</small>';
   const top=bestHtml(list,on,d.key,innerWidth<=960?12:30);$('.ibl').innerHTML=top;$('.ibp').hidden=!top;
