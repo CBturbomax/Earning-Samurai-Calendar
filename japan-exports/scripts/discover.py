@@ -182,7 +182,6 @@ def run_collection():
                **screen(snapshots, latest, names, previous, insight.codes('jp')))
     write_snapshot(doc)
     write_detail(snapshots, latest)
-    europe.survey(sorted(c for c in names if len(c) == 4))
     print(json.dumps({k:doc[k] for k in ['latestMonth','totalItems','eligibleItems','excludedItems','matchedItems']}))
     for item in doc['items'][:25]:
         print(item['code'], item['name'], item['record'], round(item['ratio'],1), item['growth'])
@@ -225,4 +224,5 @@ if __name__ == '__main__':
     try:
         main()
     finally:
+        europe.collect()
         insight.main()                           # 통계가 막힌 날에도 회사 새 분기는 반영한다
