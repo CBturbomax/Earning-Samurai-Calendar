@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts'))
 import insight
+import prices
 
 WAVE = [100, 110, 90, 130, 150, 120, 80, 100, 140, 160, 130, 90, 70, 120, 170, 200, 180, 150, 130, 160, 210, 260, 240, 200]
 
@@ -65,6 +66,35 @@ class Insight(unittest.TestCase):
         first, values, r3 = insight.monthly(weeks()['jp:1'])
         self.assertEqual((first, len(values), values[-1]), ('2026-05', 7, 129))
         self.assertEqual(r3, round((129/116-1)*100))
+
+    def test_long_prices_give_two_more_correlations(self):
+        long = {'jp:1': ['2021-01', [v for v in WAVE for _ in range(3)]]}
+        out = insight.build({'jp': [ROW]}, {'jp': {'a': months()}}, page(), {}, long=long, **QUIET)
+        co = out['jp'][0]['cos'][0]
+        self.assertEqual((co['pi'], co['ps'], 'of' in co), (1, 1, False))
+        self.assertEqual(out['amt']['jp:1'][''][0], '1Q21')
+        self.assertNotIn('pi', insight.build({'jp': [ROW]}, {'jp': {'a': months()}}, page(), weeks(), **QUIET)['jp'][0]['cos'][0])
+
+    def test_route(self):
+        catalog = {'x': {'partner': 'ID+JP+CN'}, 'y': {'places': ['TH']}, 'z': {'reporters': ['FR'], 'partner': 'WORLD'}}
+        for market, row, want in (('ei', {'id': 'x', 'name': '아시아산 피아노'}, ['인도네시아·일본·중국', '유럽', '피아노']),
+                                  ('sx', {'id': 'y', 'name': '태국 베어링'}, ['태국', '전 세계', '베어링']),
+                                  ('ee', {'id': 'z', 'name': '프랑스 샴페인'}, ['프랑스', '전 세계', '샴페인']),
+                                  ('jp', {'id': '1', 'name': '게임기'}, ['일본', '전 세계', '게임기'])):
+            self.assertEqual(insight.route(row, market, catalog), want)
+        for path, markets in (('eu-trade', ('ee', 'ei')), ('japan-imports', ('ji',)), ('asean-trade', ('sx', 'si'))):
+            table = {i['id']: i for i in json.loads((insight.REPO/path/'catalog.json').read_text(encoding='utf-8'))}
+            for market in markets:
+                for row in json.loads(insight.PAIRS.read_text(encoding='utf-8'))[market]:
+                    self.assertTrue(all(insight.route(row, market, table)))
+
+    def test_monthly_closes(self):
+        chart = {'meta': {'currency': 'JPY', 'gmtoffset': 32400}, 'timestamp': [1609426800, 1612105200, 1612500000],
+                 'indicators': {'quote': [{'close': [10, 20, 21]}]}}
+        self.assertEqual(prices.closes(chart, 'JPY'), ['2021-01', [10, 21]])
+        self.assertIsNone(prices.closes(chart, 'USD'))
+        keys = {c['key'] for rows in json.loads(insight.PAIRS.read_text(encoding='utf-8')).values() for r in rows for c in r['cos']}
+        self.assertEqual([k for k in keys if not prices.symbol(k)], [])
 
     def test_segment_and_region_columns(self):
         block = {'names': ['가', '나'], 'pts': [['1Q24', 1, 2], ['2Q24', 3, None]]}
