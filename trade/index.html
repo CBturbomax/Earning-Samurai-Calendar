@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>수출입으로 본 종목 · 어닝사무라이</title>
+<meta name="description" content="일본·동남아·유럽·미국·한국 수출입과 매출·영업이익이 함께 강한 종목">
+<meta name="theme-color" content="#0f1419">
+<link rel="icon apple-touch-icon" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../trade-shared/board.css?v=20261227g">
+<link rel="modulepreload" href="../trade-shared/chart.mjs?v=20261227g">
+<link rel="modulepreload" href="../trade-shared/load.mjs?v=20261227g">
+<link rel="modulepreload" href="../trade-shared/insight.mjs?v=20261227g">
+<link rel="modulepreload" href="picks.mjs?v=20261227g">
+</head>
+<body>
+<header class="topbar"><div class="in">
+<a class="brand" href="../"><img src="../logo.png" width="52" height="52" alt="">Earning <em>Samurai</em> <small>by CB</small></a>
+<div class="find" role="search">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5.5 5.5"/></svg>
+  <input type="search" id="q" autocomplete="off" spellcheck="false" aria-label="종목 검색" placeholder="종목 검색">
+  </div>
+</div></header>
+<nav class="samurai-nav" aria-label="어닝사무라이 메뉴">
+  <a href="../">실적 캘린더</a>
+  <a href="../#cmpMeta">실적 비교</a>
+  <a href="../#mnMeta">일본 월매출</a>
+  <a href="../#bdMeta">시장 현황판</a>
+  <a href="../trade/" aria-current="page">수출입</a>
+</nav>
+<nav class="trade-nav" aria-label="수출입 메뉴">
+  <a href="./" aria-current="page">종목</a>
+  <a href="../japan-exports/">일본 수출</a>
+  <a href="../japan-imports/">일본 수입</a>
+  <a href="../asean-trade/#export">동남아 수출</a>
+  <a href="../asean-trade/#import">동남아 수입</a>
+  <a href="../eu-trade/#import">유럽 수입</a>
+  <a href="../eu-trade/#export">유럽 수출</a>
+  <a href="../us-trade/#import">미국 수입</a>
+  <a href="../us-trade/#export">미국 수출</a>
+</nav>
+<main id="picks" class="picks" aria-label="종목"><noscript><p class="none">이 화면은 자바스크립트를 켜야 보입니다.</p></noscript></main>
+<script type="module" src="app.js?v=20261227g"></script>
+</body>
+</html>

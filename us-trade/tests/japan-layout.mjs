@@ -1,6 +1,7 @@
 /* 일본 수출 · 일본 수입 · 미국 · 유럽 · 동남아 수출입은 같은 틀을 쓴다 — 다섯 index.html 의 뼈대와 그림을 본다. */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import './picks.mjs';
 import {pct,amount,tone,place,ticks,bars,growth,season,yearTable} from '../../trade-shared/chart.mjs';
 import {monthsOf} from '../../trade-shared/board.mjs';
 import {windowMonths,change,priorYear} from '../../japan-exports/metrics.mjs';
@@ -14,10 +15,10 @@ for(const page of pages){
  assert.ok(html.includes('family=42dot+Sans')&&!/Pretendard|Noto/.test(html),'글꼴은 42dot Sans 하나');
  for(const [,path] of html.matchAll(/(?:href|src)="([^":#?]+\.(?:mjs|js|css|png))/g))assert.ok(fs.existsSync(new URL(path,new URL(page,root))),`${page} → ${path}`);
 }
-const menu=html=>[...html.match(/<nav[\s\S]*?<\/nav>/)[0].matchAll(/<a[^>]*>([^<]+)<\/a>/g)].map(m=>m[1]);
-for(const page of pages)assert.deepEqual(menu(text(pages[0])),menu(text(page)),page+' 메뉴가 같다');
+const menu=html=>[...html.match(/<nav[\s\S]*<\/nav>/)[0].matchAll(/<a[^>]*>([^<]+)<\/a>/g)].map(m=>m[1]);
+for(const page of [...pages,'trade/index.html'])assert.deepEqual(menu(text(pages[0])),menu(text(page)),page+' 메뉴가 같다');
 // 꼬리표가 하나라도 다르면 브라우저가 옛 조각과 새 조각을 섞어 쓴다.
-const tags=new Set([...pages,...code].flatMap(f=>[...text(f).matchAll(/\.(?:mjs|js|css)\?v=([\w-]+)/g)].map(m=>m[1])));
+const tags=new Set([...pages,'trade/index.html','trade/app.js','trade/picks.mjs',...code].flatMap(f=>[...text(f).matchAll(/\.(?:mjs|js|css)\?v=([\w-]+)/g)].map(m=>m[1])));
 assert.equal(tags.size,1,'꼬리표(?v=)는 전부 같아야 한다: '+[...tags]);
 for(const f of code)assert.doesNotMatch(text(f),/from '\.[^'?]+'/,f+' 의 import 에 꼬리표가 빠졌다');
 
