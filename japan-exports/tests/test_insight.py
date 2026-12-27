@@ -102,7 +102,7 @@ class Insight(unittest.TestCase):
         for rows in pairs.values():
             self.assertEqual(len({r['id'] for r in rows}), len(rows))
             for r in rows:
-                self.assertEqual(set(r)-{'kin', 'codes'}, {'id', 'name', 'cos'})
+                self.assertEqual(set(r)-{'kin', 'codes', 'keep', 'raw'}, {'id', 'name', 'cos'})
                 self.assertIn(r.get('kin', r['id']), {x['id'] for x in rows if 'kin' not in x})
                 self.assertEqual(len({c['key'] for c in r['cos']}), len(r['cos']))
                 for c in r['cos']:

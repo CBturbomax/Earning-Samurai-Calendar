@@ -12912,8 +12912,11 @@ h2 .meta { font-size:18px; letter-spacing:0; line-height:1.5; color:var(--sub); 
   <a href="#mnMeta">일본 월매출</a>
   <a href="#bdMeta">시장 현황판</a>
   <a href="japan-exports/">일본 수출</a>
-  <a href="us-trade/#export">미국 수출</a>
+  <a href="japan-imports/">일본 수입</a>
+  <a href="eu-trade/#import">유럽 수입</a>
+  <a href="eu-trade/#export">유럽 수출</a>
   <a href="us-trade/#import">미국 수입</a>
+  <a href="us-trade/#export">미국 수출</a>
 </nav>
 <div class="wrap">
 

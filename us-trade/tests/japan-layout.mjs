@@ -1,4 +1,4 @@
-/* 일본 수출과 미국 수출입은 같은 틀을 쓴다 — 두 index.html 의 뼈대와 그림을 본다. */
+/* 일본 수출 · 일본 수입 · 미국 수출입 · 유럽 수출입은 같은 틀을 쓴다 — 네 index.html 의 뼈대와 그림을 본다. */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {pct,amount,tone,place,ticks,bars,growth,season,yearTable} from '../../trade-shared/chart.mjs';
@@ -7,7 +7,7 @@ import {windowMonths,change,priorYear} from '../../japan-exports/metrics.mjs';
 const root=new URL('../../',import.meta.url),text=path=>fs.readFileSync(new URL(path,root),'utf8');
 
 /* 뼈대 */
-const pages=['japan-exports/index.html','us-trade/index.html'],code=['board.mjs','items.mjs','highlights.mjs','chart.mjs','load.mjs','insight.mjs'].map(f=>'trade-shared/'+f).concat(['japan-exports/','us-trade/'].flatMap(d=>[d+'app.js',d+'source.mjs']),'japan-exports/themes.mjs');
+const pages=['japan-exports/index.html','us-trade/index.html','eu-trade/index.html','japan-imports/index.html'],code=['board.mjs','items.mjs','highlights.mjs','chart.mjs','load.mjs','insight.mjs','plain.mjs'].map(f=>'trade-shared/'+f).concat(['japan-exports/','us-trade/','eu-trade/','japan-imports/'].flatMap(d=>[d+'app.js',d+'source.mjs']),'japan-exports/themes.mjs');
 for(const page of pages){
  const html=text(page);
  for(const id of ['insight','q','qlist','board','md','mdBox'])assert.ok(html.includes(`id="${id}"`),`${page} #${id}`);
@@ -15,7 +15,7 @@ for(const page of pages){
  for(const [,path] of html.matchAll(/(?:href|src)="([^":#?]+\.(?:mjs|js|css|png))/g))assert.ok(fs.existsSync(new URL(path,new URL(page,root))),`${page} → ${path}`);
 }
 const menu=html=>[...html.match(/<nav[\s\S]*?<\/nav>/)[0].matchAll(/<a[^>]*>([^<]+)<\/a>/g)].map(m=>m[1]);
-assert.deepEqual(menu(text(pages[0])),menu(text(pages[1])),'두 페이지의 메뉴가 같다');
+for(const page of pages)assert.deepEqual(menu(text(pages[0])),menu(text(page)),page+' 메뉴가 같다');
 // 꼬리표가 하나라도 다르면 브라우저가 옛 조각과 새 조각을 섞어 쓴다.
 const tags=new Set([...pages,...code].flatMap(f=>[...text(f).matchAll(/\.(?:mjs|js|css)\?v=([\w-]+)/g)].map(m=>m[1])));
 assert.equal(tags.size,1,'꼬리표(?v=)는 전부 같아야 한다: '+[...tags]);
