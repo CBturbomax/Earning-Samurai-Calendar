@@ -251,7 +251,6 @@
   {"id": "im41010", "name": "유리·도자 식기", "cos": [{"co": "헬렌오브트로이", "key": "us:HELE", "sales": "전체", "lag": 0}, {"co": "라이프타임브랜즈", "key": "us:LCUT", "sales": "전체", "lag": 0}, {"co": "뉴웰", "key": "us:NWL", "sales": "지역:북미", "lag": 0}]},
   {"id": "im41020", "name": "조리도구", "cos": [{"co": "해밀턴비치", "key": "us:HBB", "sales": "전체", "lag": 0}, {"co": "샤크닌자", "key": "us:SN", "sales": "조리 가전", "lag": 1}, {"co": "헬렌오브트로이", "key": "us:HELE", "sales": "전체", "lag": 0}]},
   {"id": "im41120", "name": "완구·게임·스포츠용품", "cos": [{"co": "잭스퍼시픽", "key": "us:JAKK", "sales": "전체", "lag": 0}, {"co": "펀코", "key": "us:FNKO", "sales": "전체", "lag": 0}, {"co": "마텔", "key": "us:MAT", "sales": "전체", "lag": 0}]},
-  {"id": "im41200", "name": "TV·영상기기", "cos": [{"co": "로쿠", "key": "us:ROKU", "sales": "전체", "lag": 0}]},
   {"id": "im00000", "name": "커피 생두", "cos": [{"co": "스머커", "key": "us:SJM", "sales": "미국 소매 커피", "lag": 1}, {"co": "스타벅스", "key": "us:SBUX", "sales": "채널 개발", "lag": 1}], "cost": 1},
   {"id": "im00190", "name": "와인·맥주", "cos": [{"co": "콘스텔레이션", "key": "us:STZ", "sales": "전체", "lag": 0}]}
  ],
@@ -467,7 +466,7 @@
   {"id": "siID8541", "name": "인도네시아 다이오드·트랜지스터", "cos": [{"co": "비쉐이인터테크놀로지", "key": "us:VSH", "sales": "지역:아메리카", "lag": 0}, {"co": "로옴", "key": "jp:6963", "sales": "전체", "lag": 0}, {"co": "ST마이크로", "key": "us:STM", "sales": "전체", "lag": 0}]},
   {"id": "siID854232", "name": "인도네시아 메모리", "cos": [{"co": "마이크론", "key": "us:MU", "sales": "전체", "lag": 0}, {"co": "SK하이닉스", "key": "kr:000660", "sales": "전체", "lag": 0}, {"co": "키옥시아", "key": "jp:285A", "sales": "전체", "lag": 0}]},
   {"id": "siID6403_6404_6402", "name": "인도네시아 신발", "cos": [{"co": "아식스", "key": "jp:7936", "sales": "코어 퍼포먼스 스포츠", "lag": 1}, {"co": "미즈노", "key": "jp:8022", "sales": "지역:아시아·오세아니아", "lag": 1}, {"co": "온홀딩", "key": "us:ONON", "sales": "전체", "lag": 1}]},
-  {"id": "siPH6203_6204", "name": "필리핀 바지·재킷", "cos": [{"co": "패스트리테일링", "key": "jp:9983", "sales": "지역:유니클로 한국·동남아·호주", "lag": 0}, {"co": "양품계획", "key": "jp:7453", "sales": "동남아시아·오세아니아", "lag": 0}]},
+  {"id": "siPH6203_6204", "name": "필리핀 바지·재킷", "cos": [{"co": "패스트리테일링", "key": "jp:9983", "sales": "지역:유니클로 한국·동남아·호주", "lag": 0}]},
   {"id": "siPH6403_6404_6402", "name": "필리핀 신발", "cos": [{"co": "나이키", "key": "us:NKE", "sales": "전체", "lag": 1}, {"co": "언더아머", "key": "us:UAA", "sales": "지역:EMEA(유럽·중동·아프리카)", "lag": 1}, {"co": "미즈노", "key": "jp:8022", "sales": "지역:아시아·오세아니아", "lag": 1}, {"co": "아식스", "key": "jp:7936", "sales": "코어 퍼포먼스 스포츠", "lag": 1}]},
   {"id": "siPH854239", "name": "필리핀 반도체", "cos": [{"co": "NXP", "key": "us:NXPI", "sales": "지역:중국 제외 아태", "lag": 0}, {"co": "앰코테크놀로지", "key": "us:AMKR", "sales": "주력 제품", "lag": 0}, {"co": "ASE", "key": "us:ASX", "sales": "ATM", "lag": 0}]},
   {"id": "siPH9030", "name": "필리핀 계측기·검사장비", "cos": [{"co": "코후", "key": "us:COHU", "sales": "전체", "lag": 0}, {"co": "키사이트테크놀로지스", "key": "us:KEYS", "sales": "전체", "lag": 0}, {"co": "테라다인", "key": "us:TER", "sales": "지역:아메리카", "lag": 0}]},
