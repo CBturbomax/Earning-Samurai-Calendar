@@ -19,6 +19,8 @@ CATALOG, TARGET = ROOT/'catalog.json', ROOT/'data'/'asean.json'
 BASE = 'https://comtradeapi.un.org/public/v1/'
 REPORTERS = {'MY': 458, 'ID': 360, 'TH': 764, 'PH': 608}
 FLOWS = ('X', 'M', 'RX')
+# 어느 나라에서 사 왔는지까지 나눠 받는 상대국(수입만). 품목 뒤에 '@'를 붙여 물으면 '3304@KR' 처럼 나라별로 담긴다
+ORIGINS = {'KR': 410, 'JP': 392, 'CN': 156, 'FR': 251, 'US': 842}
 SINCE, CAP, PACK, GAP = '2021-01', 500, 160, 1.3
 
 
@@ -59,21 +61,25 @@ def released(place, get=ask):
 
 
 def month_cells(place, month, codes, get=ask):
-    """한 나라 한 달 {품목: {X·M·RX: 달러}}"""
-    out = {}
-    for i in range(0, len(codes), PACK):
-        part = codes[i:i+PACK]
-        rows = get('preview/C/M/HS', {'reporterCode': REPORTERS[place], 'period': month.replace('-', ''), 'cmdCode': ','.join(part), 'flowCode': ','.join(FLOWS),
-                                      'partnerCode': 0, 'partner2Code': 0, 'customsCode': 'C00', 'motCode': 0})
+    """한 나라 한 달 {품목: {X·M·RX: 달러}}, '@' 를 붙인 품목은 {품목@나라: {M: 달러}}"""
+    out, names = {}, {v: k for k, v in ORIGINS.items()}
+    world, split = [c for c in codes if '@' not in c], [c[:-1] for c in codes if c.endswith('@')]
+    packs = [(world[i:i+PACK], FLOWS, [0]) for i in range(0, len(world), PACK)]
+    wide = (CAP-1)//len(ORIGINS)
+    packs += [(split[i:i+wide], ('M',), list(ORIGINS.values())) for i in range(0, len(split), wide)]
+    for part, flows, partners in packs:
+        rows = get('preview/C/M/HS', {'reporterCode': REPORTERS[place], 'period': month.replace('-', ''), 'cmdCode': ','.join(part), 'flowCode': ','.join(flows),
+                                      'partnerCode': ','.join(map(str, partners)), 'partner2Code': 0, 'customsCode': 'C00', 'motCode': 0})
         if len(rows) >= CAP:
             raise ValueError('Comtrade answer truncated')
         for row in rows:
-            code, flow, value = row['cmdCode'], row['flowCode'], row['primaryValue']
-            if row['reporterCode'] != REPORTERS[place] or str(row['period']) != month.replace('-', '') or row['partnerCode'] != 0 or code not in part or flow not in FLOWS:
+            code, flow, value, partner = row['cmdCode'], row['flowCode'], row['primaryValue'], row['partnerCode']
+            if row['reporterCode'] != REPORTERS[place] or str(row['period']) != month.replace('-', '') or partner not in partners or code not in part or flow not in flows:
                 raise ValueError('Unexpected Comtrade row')
-            if not isinstance(value, (int, float)) or value < 0 or flow in out.get(code, {}):
+            key = code if partner == 0 else f'{code}@{names[partner]}'
+            if not isinstance(value, (int, float)) or value < 0 or flow in out.get(key, {}):
                 raise ValueError('Invalid or duplicate Comtrade value')
-            out.setdefault(code, {})[flow] = round(value)
+            out.setdefault(key, {})[flow] = round(value)
     return out
 
 
@@ -97,10 +103,13 @@ def refresh(have, codes, limit, get=ask, say=print, clock=time.monotonic):
             left += 1
             continue
         try:
-            got = month_cells(place, month, codes, get)
-            if not got:
+            old = have[place].get(month)
+            # 나라가 고쳐 내지 않은 달은 새로 더한 품목만 묻는다
+            keep = old if old and old['at'] == at else {'codes': [], 'v': {}}
+            got = month_cells(place, month, [c for c in codes if c not in keep['codes']], get)
+            if not got and not keep['v']:
                 raise ValueError('Empty month '+month)
-            have[place][month] = {'at': at, 'codes': codes, 'v': got}
+            have[place][month] = {'at': at, 'codes': codes, 'v': {**keep['v'], **got}}
         except Exception as error:
             bad[place] = f'{type(error).__name__} {str(error)[:120]}'
             left += 1
@@ -142,7 +151,7 @@ def series(item, have):
     out = {}
     months = set.intersection(*(set(have.get(p, {})) for p in item['places']))
     for month in sorted(months):
-        parts = [value(have[p][month], c, item['flow'], p, month) for p in item['places'] for c in item['codes']]
+        parts = [value(have[p][month], c+('@'+item['origin'] if item.get('origin') else ''), item['flow'], p, month) for p in item['places'] for c in item['codes']]
         if None not in parts:
             out[month] = sum(parts)
     return out
@@ -164,7 +173,7 @@ def snapshot(catalog, have):
 
 
 def main():
-    codes = sorted(set((ROOT/'codes.txt').read_text().split()))
+    codes = sorted(set((ROOT/'codes.txt').read_text().split()) | {c+'@' for c in (ROOT/'origins.txt').read_text().split()})
     have = load()
     left, bad = refresh(have, codes, int(sys.argv[1]) if len(sys.argv) > 1 else 900)
     save(have)
