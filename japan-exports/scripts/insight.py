@@ -1,13 +1,15 @@
 """수출입 화면 맨 위 「수출과 관련 종목」 — 품목 통계가 그 품목을 파는 회사의 매출을 얼마나 대변하는지 매번 다시 잰다.
 
 짝(insight_pairs.json)은 사업 근거로 사람이 고르고, 숫자는 전부 여기서 계산한다. 상관이 낮은 회사도 그대로 싣는다(낮다는 것도 답이다).
-  품목  japan-exports/data(주요 49개 + 신고가 목록 + watch) · us-trade/data(같음)
+사업부를 고른 회사는 같은 분기의 전사 매출 상관(whole)도 같이 잰다. kin 이 있는 줄은 그 품목을 더 잘게 나눈 것이다(손목시계 → 기계식·쿼츠).
+  품목  japan-exports/data/detail.json.gz(HS6·9자리 전체) + main.json(주요 49개) · us-trade/data(주요 + 신고가 목록 + watch) · data/eu.json(유럽)
   회사  다 만들어진 index.html 의 실적 자료(realtime/pack.load_payload — 조각 판이어도 똑같이 읽는다)
   주가  data/px_s*.json 의 2년 주봉(px.yml, 평일 두 번)
 결과는 japan-exports/data/insight.json 한 장(jp 일본 수출 · ex 미국 수출 · im 미국 수입 · px 주가). 주인은 japan-exports.yml.
 상관은 분기 전년비끼리, 10쌍 이상일 때만. 품목은 상관 0.6 이상인 회사가 한 곳은 있어야 싣는다.
 """
 import datetime as dt
+import gzip
 import json
 import re
 import statistics as st
@@ -18,11 +20,21 @@ REPO = Path(__file__).resolve().parents[2]
 PAIRS = Path(__file__).with_name('insight_pairs.json')
 TARGET = REPO/'japan-exports'/'data'/'insight.json'
 MIN_N, MIN_R, STALE, MONTHS = 10, .6, 3, 60
+# 최근 네 분기 매출이 이보다 작으면 중소형 — 화면에서 따로 모아 보여 준다
+SMALL = {'JPY': 150e9, 'USD': 1.5e9, 'EUR': 1.5e9, 'KRW': 1.5e12, 'CNY': 10e9, 'HKD': 10e9}
 
 
 def codes(market):
     """수집기가 신고가 여부와 상관없이 늘 남겨 둘 품목 코드."""
-    return {p['id'].removeprefix(market) for p in json.loads(PAIRS.read_text(encoding='utf-8'))[market]}
+    return {c for p in json.loads(PAIRS.read_text(encoding='utf-8'))[market] for c in p.get('codes') or [p['id'].removeprefix(market)]}
+
+
+def add(table, wanted):
+    """여러 코드를 더한 {달: 값}. 하나라도 없으면 None — 몇 개만 더한 값을 품목 전체인 것처럼 쓰지 않는다."""
+    if any(c not in table for c in wanted):
+        return None
+    months = set.intersection(*(set(table[c]) for c in wanted))
+    return {m: sum(table[c][m] for c in wanted) for m in months}
 
 
 def label(t):
@@ -72,6 +84,12 @@ def sales_of(page, key, name):
             return None
         points, column = block['pts'], names.index(name)+1
     return {index(p[0]): p[column] for p in points if index(p[0]) and len(p) > column and p[column]} or None
+
+
+def is_small(page, key):
+    sales = sales_of(page, key, '전체') or {}
+    year = [sales[t] for t in sorted(sales)[-4:]]
+    return len(year) == 4 and sum(year) < SMALL.get((page['fin'].get(key) or {}).get('cur'), 0)
 
 
 def back(month, n):
@@ -131,8 +149,11 @@ def company(pair, item, quarter, page):
     if max(comp) < quarter-STALE:
         return None, '매출이 멈춤'
     r, n, same = found
+    # 사업부 줄은 분기 구간이 짧기 쉽다 — 전사와 견줄 때는 사업부가 있는 분기만 쓴다
+    total = {t: v for t, v in yoy(sales_of(page, pair['key'], '전체') or {}).items() if t in comp} if pair['sales'] != '전체' else {}
+    whole = fit(item, total, pair['lag'])
     return dict(co=pair['co'], key=pair['key'], sales=pair['sales'].removeprefix('지역:') if pair['sales'] != '전체' else '',
-                lag=pair['lag'], r=round(r, 2), n=n, same=same,
+                lag=pair['lag'], r=round(r, 2), n=n, same=same, **({'small': 1} if is_small(page, pair['key']) else {}), **({'whole': round(whole[0], 2)} if whole and whole[1] == n else {}),
                 comp={label(t): round(v*100) for t, v in sorted(comp.items()) if t >= min(item)}), ''
 
 
@@ -156,24 +177,28 @@ def measure(row, months, page, say=print):
             lost += 1
             say(f'  {row["name"]} → {pair["co"]}: {why}')
     cos.sort(key=lambda c: -c['r'])
-    if not cos or cos[0]['r'] < MIN_R:
+    if not cos or cos[0]['r'] < MIN_R and not row.get('kin'):
         say(f'  {row["name"]}: 상관 {MIN_R} 이상인 회사가 없음')
         return None, lost
     first = (int(month[5:])-1)//3*3+1
     shown = [back(month, i) for i in range(MONTHS-1, -1, -1)]
     shown = [m for m in shown if m >= min(months)]
-    return dict(id=row['id'], name=row['name'], month=month, y3=three[0], was=three[3],
+    return dict(id=row['id'], name=row['name'], **({'kin': row['kin']} if row.get('kin') else {}), month=month, y3=three[0], was=three[3],
                 sig=signal(three[0], three[3], max(v for v in three if v is not None), last),
                 v=[months.get(m) for m in shown], g=[grow(months, [m]) for m in shown],
                 now=[label(quarter), grow(months, [f'{month[:4]}-{m:02d}' for m in range(first, int(month[5:])+1)])],
                 item={label(t): round(v*100) for t, v in sorted(item.items())}, cos=cos), lost
 
 
-def items_of():
-    """화면별 품목 월별 값 {짝의 id: {달: 값}} 과 최신 달."""
+def items_of(pairs):
+    """화면별 품목 월별 값 {짝의 id: {달: 값}}."""
     read = lambda path: json.loads((REPO/path).read_text(encoding='utf-8'))
     main, hits = read('japan-exports/data/main.json'), read('japan-exports/data/discovery.json')
     jp = {i['code']: i['values'] for i in hits['items']+hits.get('watch', [])}
+    detail = REPO/'japan-exports/data/detail.json.gz'
+    if detail.exists():
+        doc = json.loads(gzip.decompress(detail.read_bytes()))
+        jp.update({c: dict(zip(doc['months'], v)) for c, v in doc['values'].items()})
     jp.update({i['id']: dict(zip(main['months'], i['value'])) for i in main['items']})
     trade, found = read('us-trade/data/trade.json'), read('us-trade/data/discovery.json')
     flow = {'export': 'ex', 'import': 'im'}
@@ -182,8 +207,12 @@ def items_of():
     for i in read('us-trade/catalog.json'):
         if len(i['codes']) == 1:
             us[flow[i['flow']]+i['codes'][0]] = values[i['id']]
+    for row in pairs['jp']:
+        if row.get('codes'):
+            jp[row['id']] = add(jp, row['codes'])
+    eu = {i['id']: i['values'] for i in read('japan-exports/data/eu.json')['items']} if (REPO/'japan-exports/data/eu.json').exists() else {}
     # 발표월이 어긋나면 품목마다 가진 마지막 달로 잰다
-    return {'jp': jp, 'ex': us, 'im': us}
+    return {'jp': jp, 'ex': us, 'im': us, 'ee': eu, 'ei': eu}
 
 
 def build(pairs, items, page, weeks, say=print):
@@ -195,6 +224,10 @@ def build(pairs, items, page, weeks, say=print):
             lost += miss
             if got:
                 good.append(got)
+        # 큰 품목이 빠졌으면 세부 품목은 혼자 설 수 있을 때만(상관 기준) 남긴다
+        here = {g['id'] for g in good}
+        good = [g if g.get('kin') in here or 'kin' not in g else {k: v for k, v in g.items() if k != 'kin'}
+                for g in good if g.get('kin', g['id']) in here or g['cos'][0]['r'] >= MIN_R]
         # 자료를 못 찾은 회사가 많으면 우리 쪽이 망가진 것 — 빈 화면으로 덮지 않는다
         if lost*3 > total or not good:
             raise ValueError(f'{market}: 회사 {total}곳 가운데 {lost}곳의 자료를 못 찾음')
@@ -214,7 +247,12 @@ def main():
     sys.path.insert(0, str(REPO))
     from realtime.pack import dir_get, load_payload
     page = load_payload((REPO/'index.html').read_text(encoding='utf-8'), dir_get(REPO))
-    text = json.dumps(build(json.loads(PAIRS.read_text(encoding='utf-8')), items_of(), page, prices()), ensure_ascii=False, separators=(',', ':'))+'\n'
+    pairs = json.loads(PAIRS.read_text(encoding='utf-8'))
+    items = items_of(pairs)
+    # 유럽을 한 번도 받지 못했을 때도 일본·미국은 갱신한다
+    if not items['ee']:
+        pairs = {k: v for k, v in pairs.items() if k not in ('ee', 'ei')}
+    text = json.dumps(build(pairs, items, page, prices()), ensure_ascii=False, separators=(',', ':'))+'\n'
     if not TARGET.exists() or TARGET.read_text(encoding='utf-8') != text:
         temp = TARGET.with_suffix('.tmp')
         temp.write_text(text, encoding='utf-8')

@@ -72,6 +72,23 @@ class Insight(unittest.TestCase):
         self.assertEqual(insight.sales_of(p, 'jp:1', '나'), {2024*4: 2})
         self.assertEqual(insight.sales_of(p, 'jp:1', '지역:가'), {2024*4: 1, 2024*4+1: 3})
 
+    def test_segment_is_compared_with_the_whole_company_on_the_same_quarters(self):
+        half = {'names': ['시계'], 'pts': [[f'{i%4+1}Q{21+i//4}', v] for i, v in enumerate(WAVE)][6:]}
+        whole = page([300-v for v in WAVE])
+        whole['seg']['jp:1'] = half
+        co, _ = insight.company({**CO, 'sales': '시계'}, insight.yoy(insight.quarters(months())), 2026*4+3, whole)
+        self.assertEqual((co['r'], co['n'], co['sales']), (1.0, 14, '시계'))
+        self.assertLess(co['whole'], 0)
+        self.assertNotIn('whole', insight.company(CO, insight.yoy(insight.quarters(months())), 2026*4+3, page())[0])
+
+    def test_finer_items_follow_their_parent(self):
+        kin = {**ROW, 'id': 'b', 'kin': 'a', 'cos': [CO]}
+        rows = insight.build({'jp': [ROW, kin]}, {'jp': {'a': months(), 'b': months()}}, page(), weeks(), **QUIET)['jp']
+        self.assertEqual([r.get('kin') for r in rows], [None, 'a'])
+        flat = months([300-v for v in WAVE])
+        rows = insight.build({'jp': [ROW, kin]}, {'jp': {'a': flat, 'b': months()}}, page(), weeks(), **QUIET)['jp']
+        self.assertEqual([(r['id'], r.get('kin')) for r in rows], [('b', None)])
+
     def test_lost_sources_never_overwrite(self):
         with self.assertRaises(ValueError):
             insight.build({'jp': [ROW, {**ROW, 'id': 'b'}]}, {'jp': {'a': months()}}, page(), weeks(), **QUIET)
@@ -81,16 +98,25 @@ class Insight(unittest.TestCase):
 
     def test_pairs_file(self):
         pairs = json.loads(insight.PAIRS.read_text(encoding='utf-8'))
-        self.assertEqual(set(pairs), {'jp', 'ex', 'im'})
+        self.assertEqual(set(pairs), {'jp', 'ex', 'im', 'ee', 'ei'})
         for rows in pairs.values():
             self.assertEqual(len({r['id'] for r in rows}), len(rows))
             for r in rows:
-                self.assertEqual(set(r), {'id', 'name', 'cos'})
+                self.assertEqual(set(r)-{'kin', 'codes'}, {'id', 'name', 'cos'})
+                self.assertIn(r.get('kin', r['id']), {x['id'] for x in rows if 'kin' not in x})
                 self.assertEqual(len({c['key'] for c in r['cos']}), len(r['cos']))
                 for c in r['cos']:
                     self.assertEqual(set(c), {'co', 'key', 'sales', 'lag'})
         self.assertIn('340540', insight.codes('jp'))
         self.assertIn('11110', insight.codes('ex'))
+        europe = {i['id']: i['flow'] for i in json.loads((insight.REPO/'eu-trade/catalog.json').read_text(encoding='utf-8'))}
+        for market, flow in (('ee', 'export'), ('ei', 'import')):
+            self.assertEqual({europe.get(r['id']) for r in pairs[market]}, {flow})
+
+    def test_split_codes_are_added_only_when_all_are_there(self):
+        table = {'a': {'2026-01': 1, '2026-02': 2}, 'b': {'2026-02': 3}}
+        self.assertEqual(insight.add(table, ['a', 'b']), {'2026-02': 5})
+        self.assertIsNone(insight.add(table, ['a', 'c']))
 
 
 if __name__ == '__main__':
