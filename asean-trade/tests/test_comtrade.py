@@ -39,7 +39,14 @@ class Comtrade(unittest.TestCase):
         old = {'at': 'a', 'codes': ['9102'], 'v': {'9102': {'X': 1}}}
         have = {'MY': {'2026-01': old}}
         left, bad = c.refresh(have, ['9102'], 99, get, lambda *a: None)
-        self.assertEqual((have['MY']['2026-01'], left, len(bad)), (old, 5, 5))
+        self.assertEqual((have['MY']['2026-01'], left, len(bad)), (old, 4, 4))
+
+    def test_series(self):
+        have = {'MY': {'2024-12': {'v': {'a': {'X': 10, 'RX': 2}}}, '2025-01': {'v': {'a': {'X': 10, 'RX': 2, 'M': 7}}}, '2025-02': {'v': {}}},
+                'TH': {'2025-01': {'v': {'a': {'X': 3, 'RX': 1}}}}}
+        self.assertEqual(c.series({'places': ['MY'], 'codes': ['a'], 'flow': 'export'}, have), {'2024-12': 10, '2025-01': 8})
+        self.assertEqual(c.series({'places': ['MY'], 'codes': ['a'], 'flow': 'import'}, have), {'2025-01': 7})
+        self.assertEqual(c.series({'places': ['MY', 'TH'], 'codes': ['a'], 'flow': 'export'}, have), {'2025-01': 11})
 
 
 if __name__ == '__main__':

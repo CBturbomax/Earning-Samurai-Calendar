@@ -1,4 +1,4 @@
-"""동남아 다섯 나라가 직접 신고한 월별 수출입 — UN Comtrade 공개 미리보기 API(키 없음). 표준 라이브러리만.
+"""동남아 네 나라가 직접 신고한 월별 수출입 — UN Comtrade 공개 미리보기 API(키 없음). 표준 라이브러리만.
 
 한 번에 500줄까지만 주고 넘치면 조용히 잘린다 → 나라 × 달 × 품목 묶음마다 따로 묻고, 500줄이 차면 실패로 본다.
 나라가 새로 내거나 고친 달(getDA 의 lastReleased)만 다시 받는다. 응답에 없는 품목은 빈 칸으로 둔다(0 으로 채우지 않는다).
@@ -14,9 +14,10 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CELLS, STATE = ROOT/'data'/'cells.json.gz', ROOT/'data'/'status.json'
+CELLS, STATE = ROOT/'data'/'cells.json.gz', ROOT/'data'/'asean-status.json'
+CATALOG, TARGET = ROOT/'catalog.json', ROOT/'data'/'asean.json'
 BASE = 'https://comtradeapi.un.org/public/v1/'
-REPORTERS = {'MY': 458, 'TH': 764, 'ID': 360, 'PH': 608, 'SG': 702}
+REPORTERS = {'MY': 458, 'ID': 360, 'TH': 764, 'PH': 608}
 FLOWS = ('X', 'M', 'RX')
 SINCE, CAP, PACK, GAP = '2021-01', 500, 160, 1.3
 
@@ -126,15 +127,58 @@ def save(have):
     CELLS.write_bytes(gzip.compress(json.dumps({'asked': asked, 'cells': cells}, separators=(',', ':'), sort_keys=True).encode(), 9, mtime=0))
 
 
+def value(cell, code, flow, place, month):
+    """수출은 재수출까지 더한 총수출. 말레이시아는 2025년부터 재수출을 총수출에 한 번 더 얹어 내서 한 번 뺀다."""
+    got = cell['v'].get(code, {})
+    total = got.get('X' if flow == 'export' else 'M')
+    if total is None or flow == 'import' or place != 'MY' or month < '2025-01':
+        return total
+    left = total-got.get('RX', 0)
+    return left if left > 0 else None
+
+
+def series(item, have):
+    """품목 하나의 {달: 달러}. 나라나 코드가 하나라도 빈 달은 비운다 — 덜 모인 합을 싣지 않는다."""
+    out = {}
+    months = set.intersection(*(set(have.get(p, {})) for p in item['places']))
+    for month in sorted(months):
+        parts = [value(have[p][month], c, item['flow'], p, month) for p in item['places'] for c in item['codes']]
+        if None not in parts:
+            out[month] = sum(parts)
+    return out
+
+
+def snapshot(catalog, have):
+    items, bad = [], []
+    for item in catalog:
+        values = series(item, have)
+        if len(values) < 48:
+            bad.append(item['id'])
+        else:
+            items.append({'id': item['id'], 'values': values})
+    if not items or len(bad)*10 > len(catalog):
+        raise ValueError('Items incomplete: '+' '.join(bad[:8]))
+    if bad:
+        print('  자료 부족:', ' '.join(bad))
+    return {'latestMonth': max(max(i['values']) for i in items), 'unit': 'USD', 'adjustment': 'none', 'classification': 'HS', 'source': 'https://comtradeplus.un.org/', 'items': items}
+
+
 def main():
     codes = sorted(set((ROOT/'codes.txt').read_text().split()))
     have = load()
     left, bad = refresh(have, codes, int(sys.argv[1]) if len(sys.argv) > 1 else 900)
     save(have)
-    STATE.write_text(json.dumps({'ok': not bad, 'left': left, 'checkedAt': dt.datetime.now(dt.timezone.utc).isoformat(),
-                                 'latest': {p: max(m) for p, m in have.items() if m}, **({'error': bad} if bad else {})}, ensure_ascii=False)+'\n')
-    if len(bad) == len(REPORTERS):
-        sys.exit('모든 나라 실패')
+    status = {'ok': not bad, 'left': left, 'checkedAt': dt.datetime.now(dt.timezone.utc).isoformat(), **({'error': bad} if bad else {})}
+    try:
+        if CATALOG.exists():
+            doc = snapshot(json.loads(CATALOG.read_text(encoding='utf-8')), have)
+            TARGET.write_text(json.dumps(doc, separators=(',', ':'))+'\n')
+            status['latestMonth'] = doc['latestMonth']
+    except ValueError as error:
+        status.update(ok=False, error=str(error))
+    STATE.write_text(json.dumps(status, ensure_ascii=False)+'\n')
+    if not status['ok']:
+        sys.exit(f'실패: {status["error"]}')
 
 
 if __name__ == '__main__':
