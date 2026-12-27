@@ -17,41 +17,20 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: 🔎 GPM 빈 회사 원가 태그 2(12/21)
-        continue-on-error: true
+      - name: 원문 샘플
         run: |
           python3 - > /tmp/probe.txt 2>&1 <<'PY'
-          import json, os, re, time, urllib.request
-          UA = {"User-Agent": os.environ["SEC_UA"]}
-          def get(u):
-              time.sleep(0.15)
-              return json.loads(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read())
-          tick = {v["ticker"]: v["cik_str"] for v in get("https://www.sec.gov/files/company_tickers.json").values()}
-          pat = re.compile(r"Cost|Gross", re.I); no = re.compile(r"Amortized|Lease|Treasury|Debt|Benefit|Restructur|Capitaliz|Severance|Pension|Acquisition|Investment|Issuance|Integration|Inventory|Contract", re.I)
-          for s in "SYY KVUE WDAY CDNS QRVO CARR CMG ALC NOMD PYPL TECH HUM CHTR ROKU FOX".split():
-              cik = tick.get(s)
-              if not cik:
-                  print(s, "no cik"); continue
-              try:
-                  facts = get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json")["facts"]
-              except Exception as e:
-                  print(s, "fail", e); continue
-              rows = []
-              for ns, f in facts.items():
-                  for name, node in f.items():
-                      if not pat.search(name) or no.search(name):
-                          continue
-                      for u, usd in (node.get("units") or {}).items():
-                          q = [x for x in usd if "Q" in (x.get("frame") or "")]
-                          if len(q) >= 4:
-                              yrs = sorted({x["frame"][2:6] for x in q})
-                              rows.append((len(q), f"{ns}:{name}[{u}]", yrs[0] + "-" + yrs[-1]))
-              rows.sort(reverse=True)
-              print(s, " | ".join(f"{n}:{c}({y})" for c, n, y in rows[:10]))
+          import gzip, json, time, sys
+          sys.path.insert(0, ".")
+          from scrape_qa_us import get
+          out = {}
+          for u in ["https://www.fool.com/earnings/call-transcripts/2026/11/18/nvidia-nvda-q3-2027-earnings-call-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/11/02/apple-aapl-q4-2026-earnings-call-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/12/11/costco-cost-q1-2027-earnings-call-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/10/30/roblox-rblx-q3-2026-earnings-call-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/02/25/nvidia-nvda-q4-2026-earnings-call-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/01/29/apple-aapl-q1-2026-earnings-call-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/12/04/samsara-iot-q3-2027-earnings-call-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/10/28/dana-dan-q3-2026-earnings-call-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/05/01/proto-labs-prlb-q1-2026-earnings-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/02/11/upexi-upxi-q2-2026-earnings-call-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/02/12/bgc-group-bgc-q4-2025-earnings-call-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/12/07/american-eagle-aeo-q3-2026-earnings-call-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/11/06/under-armour-uaa-q2-2027-earnings-call-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/05/28/kohls-kss-q1-2026-earnings-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/08/12/inovio-ino-q2-2026-earnings-call-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/08/12/griffon-gff-q3-2026-earnings-call-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/09/30/uranium-energy-uec-q4-2026-earnings-call-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/05/05/unitil-utl-q1-2026-earnings-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/08/19/red-robin-rrgb-q2-2026-earnings-call-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/08/03/euronet-eeft-q2-2026-earnings-call-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/11/09/immunovant-imvt-q2-2027-earnings-call-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/02/03/8x8-eght-q3-2026-earnings-call-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/10/22/robert-half-rhi-q3-2026-earnings-call-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/05/05/agco-q1-2026-earnings-call-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/08/12/beta-beta-q2-2026-earnings-call-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/02/18/eqt-eqt-q4-2025-earnings-call-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/02/10/aramark-armk-q1-2026-earnings-call-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/08/03/altria-mo-q2-2026-earnings-call-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/08/03/amneal-amrx-q2-2026-earnings-call-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/11/02/ethos-life-q3-2026-earnings-call-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/07/16/unitedhealth-unh-q2-2026-earnings-call-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/03/16/rf-industries-rfil-q1-2026-earnings-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/08/11/spacex-spcx-q2-2026-earnings-call-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/10/22/rollins-rol-q3-2026-earnings-call-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/05/05/teradata-tdc-q1-2026-earnings-call-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/08/21/deere-de-q3-2026-earnings-call-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/05/06/insulet-podd-q1-2026-earnings-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/02/03/church-dwight-chd-q4-2025-earnings-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/11/05/apa-corp-apa-q3-2026-earnings-call-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/04/21/quest-dgx-q1-2026-earnings-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/05/01/weave-weav-q1-2026-earnings-call-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/08/07/hni-hni-q2-2026-earnings-call-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/05/13/kornit-krnt-q1-2026-earnings-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/03/04/stevanato-stvn-q4-2025-earnings-call-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/05/06/mntn-mntn-q1-2026-earnings-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/11/24/semtech-smtc-q3-2027-earnings-call-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/05/08/xometry-xmtr-q1-2026-earnings-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/03/13/remitly-rely-q4-2025-earnings-call-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/08/12/paycom-payc-q2-2026-earnings-call-transcript/", "https://www.fool.com/earnings/call-transcripts/2026/03/12/vivid-seats-seat-q4-2025-earnings-call-transcript/"]:
+              t = get(u); out[u] = t; print(len(t), u); time.sleep(0.4)
+          gzip.open("/tmp/pages.json.gz", "wt").write(json.dumps(out))
           PY
       - name: 결과를 probe-out 가지에
         if: always()
         run: |
           cd /tmp && rm -rf po && mkdir po && cd po && git init -q
-          cp /tmp/probe.txt . ; git add . && git -c user.name=bot -c user.email=b@b commit -qm probe
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/probe-out
+          cp /tmp/probe.txt /tmp/pages.json.gz . ; git add . && git -c user.name=bot -c user.email=b@b commit -qm probe
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/claude/probe-out-ts
