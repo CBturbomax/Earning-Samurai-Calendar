@@ -24,6 +24,8 @@ MIN_N, MIN_R, STALE, MONTHS = 10, .6, 3, 60
 SMALL = {'JPY': 150e9, 'USD': 1.5e9, 'EUR': 1.5e9, 'KRW': 1.5e12, 'CNY': 10e9, 'HKD': 10e9}
 
 
+FIRST = '2021-01'
+
 def codes(market):
     """수집기가 신고가 여부와 상관없이 늘 남겨 둘 품목 코드."""
     return {c for p in json.loads(PAIRS.read_text(encoding='utf-8'))[market] for c in p.get('codes') or [p['id'].removeprefix(market)]}
@@ -210,9 +212,11 @@ def items_of(pairs):
     for row in pairs['jp']:
         if row.get('codes'):
             jp[row['id']] = add(jp, row['codes'])
-    eu = {i['id']: i['values'] for i in read('japan-exports/data/eu.json')['items']} if (REPO/'japan-exports/data/eu.json').exists() else {}
+    # 2021년부터만 — 2020년 봄 봉쇄와 그 반동이 들어가면 무관한 회사까지 상관이 높게 나온다
+    since = lambda path: {i['id']: {m: v for m, v in i['values'].items() if m >= FIRST} for i in read(path)['items']} if (REPO/path).exists() else {}
+    eu, ji = since('japan-exports/data/eu.json'), since('japan-exports/data/imports.json')
     # 발표월이 어긋나면 품목마다 가진 마지막 달로 잰다
-    return {'jp': jp, 'ex': us, 'im': us, 'ee': eu, 'ei': eu}
+    return {'jp': jp, 'ji': ji, 'ex': us, 'im': us, 'ee': eu, 'ei': eu}
 
 
 def build(pairs, items, page, weeks, say=print):
@@ -249,9 +253,8 @@ def main():
     page = load_payload((REPO/'index.html').read_text(encoding='utf-8'), dir_get(REPO))
     pairs = json.loads(PAIRS.read_text(encoding='utf-8'))
     items = items_of(pairs)
-    # 유럽을 한 번도 받지 못했을 때도 일본·미국은 갱신한다
-    if not items['ee']:
-        pairs = {k: v for k, v in pairs.items() if k not in ('ee', 'ei')}
+    # 유럽·일본 수입을 한 번도 받지 못했을 때도 나머지는 갱신한다
+    pairs = {k: v for k, v in pairs.items() if k not in ('ee', 'ei', 'ji') or (v and items[k])}
     text = json.dumps(build(pairs, items, page, prices()), ensure_ascii=False, separators=(',', ':'))+'\n'
     if not TARGET.exists() or TARGET.read_text(encoding='utf-8') != text:
         temp = TARGET.with_suffix('.tmp')
