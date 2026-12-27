@@ -478,7 +478,8 @@
 },
 "2587": {
 "pages": [
-"https://www.suntory.com/softdrink/ir/index.html"
+"https://www.suntory.co.jp/softdrink/ir/library_earnings/",
+"https://www.suntory.co.jp/softdrink/ir/library/"
 ],
 "pres": [],
 "qa": []
@@ -508,7 +509,9 @@
 },
 "2659": {
 "pages": [
-"https://www.san-a.co.jp/ir/data"
+"https://www.san-a.co.jp/ir/data/",
+"https://www.san-a.co.jp/ir/settle/",
+"https://www.san-a.co.jp/ir/calendar/"
 ],
 "pres": [],
 "qa": []
@@ -580,6 +583,16 @@
 "url": "https://www.palgroup.holdings/wp/wp-content/uploads/2025/10/c901bbea80ba2a3ef080c4442aed1da2.pdf"
 }
 ],
+"qa": []
+},
+"2730": {
+"pages": [
+"https://www.edion.co.jp/en/ir/library/tanshin",
+"https://www.edion.co.jp/ir-news/tanshin?year=2025",
+"https://www.edion.co.jp/en/ir-news/event",
+"https://www.edion.co.jp/en/ir-news"
+],
+"pres": [],
 "qa": []
 },
 "2782": {
@@ -683,7 +696,7 @@
 "pages": [
 "https://www.biccamera.co.jp/ir/library/materials/",
 "https://www.biccamera.co.jp/ir/library/results/",
-"https://www.biccamera.co.jp/ir/library/"
+"https://www.biccamera.co.jp/ir/library/index.html"
 ],
 "pres": [],
 "qa": []
@@ -921,7 +934,10 @@
 },
 "3349": {
 "pages": [
-"https://www.cosmospc.co.jp/ir/ir_financial/"
+"https://www.cosmospc.co.jp/ir/",
+"https://www.cosmospc.co.jp/ir/ir_new/",
+"https://www.cosmospc.co.jp/ir/ir_new/2026/",
+"https://www.cosmospc.co.jp/ir/ir_schedule/"
 ],
 "pres": [],
 "qa": []
@@ -1155,8 +1171,8 @@
 },
 "4661": {
 "pages": [
-"https://www.olc.co.jp/ja/ir/library/presentations.html",
-"https://www.olc.co.jp/ja/ir/reports/presentations.html"
+"https://www.olc.co.jp/ja/ir/reports/presentations.html",
+"https://www.olc.co.jp/ja/ir/library/presentations.html"
 ],
 "pres": [],
 "qa": []
@@ -1355,7 +1371,10 @@
 },
 "6752": {
 "pages": [
-"https://holdings.panasonic/jp/corporate/investors/presentation.html"
+"https://holdings.panasonic/jp/corporate/investors/release.html",
+"https://holdings.panasonic/jp/corporate/investors/news.html",
+"https://holdings.panasonic/jp/corporate/investors/calendar.html",
+"https://holdings.panasonic/jp/corporate/investors/presentations/ir-day-2026.html"
 ],
 "pres": [],
 "qa": []
@@ -1363,7 +1382,9 @@
 "6758": {
 "pages": [
 "https://www.sony.com/ja/SonyInfo/IR/library/presen/er/archive.html",
-"https://www.sony.com/ja/SonyInfo/IR/library/er/"
+"https://www.sony.com/ja/SonyInfo/IR/library/er/archive.html",
+"https://www.sony.com/ja/SonyInfo/IR/library/er/",
+"https://www.sony.com/en/SonyInfo/IR/library/er/archive.html"
 ],
 "pres": [],
 "qa": []
@@ -1503,8 +1524,40 @@
 "https://www.ryohin-keikaku.jp/ir/finance_results/briefing_materials/",
 "https://www.ryohin-keikaku.jp/en/ir/ir-presentation"
 ],
-"pres": [],
-"qa": []
+"pres": [
+{
+"date": "2026-10-14",
+"label": "2026年8月期 期末決算 決算説明会資料",
+"url": "https://ssl4.eir-parts.net/doc/7453/ir_material_for_fiscal_ym12/213995/00.pdf"
+},
+{
+"date": "2026-04-10",
+"label": "2026年8月期　上期決算　決算説明会資料",
+"url": "https://ssl4.eir-parts.net/doc/7453/ir_material_for_fiscal_ym1/201536/00.pdf"
+},
+{
+"date": "2026-01-14",
+"label": "2026年8月期　第1四半期決算　決算説明会資料",
+"url": "https://ssl4.eir-parts.net/doc/7453/ir_material_for_fiscal_ym1/195394/00.pdf"
+},
+{
+"date": "2025-10-10",
+"label": "2025年8月期 決算説明会資料",
+"url": "https://ssl4.eir-parts.net/doc/7453/ir_material_for_fiscal_ym1/188276/00.pdf"
+}
+],
+"qa": [
+{
+"date": "",
+"label": "2026年8月期　上期決算　決算説明会　質疑応答要旨",
+"url": "https://ssl4.eir-parts.net/doc/7453/ir_material_for_fiscal_ym1/201588/00.pdf"
+},
+{
+"date": "",
+"label": "2026年8月期　第1四半期決算　決算説明会　質疑応答要旨",
+"url": "https://ssl4.eir-parts.net/doc/7453/ir_material_for_fiscal_ym1/195396/00.pdf"
+}
+]
 },
 "7532": {
 "pages": [
@@ -1661,10 +1714,15 @@
 "7630": {
 "pages": [
 "https://www.ichibanya.jp/ir/library/explanation/",
-"https://www.ichibanya.jp/ir/library/",
-"https://www.ichibanya.jp/ir/finance/"
+"https://www.ichibanya.jp/ir/library/"
 ],
-"pres": [],
+"pres": [
+{
+"date": "2026-04-09",
+"label": "2026年2月期 決算説明会資料",
+"url": "https://newspicks.com/company/SPD34T6IDH1MF037/resources/v2/companies/SPD34T6IDH1MF037/financialResults/2026-04-09/b789ee34-545a-41ae-92d7-539a757ce5c7.pdf"
+}
+],
 "qa": []
 },
 "7649": {
@@ -2265,9 +2323,15 @@
 },
 "9831": {
 "pages": [
-"https://www.yamada-holdings.jp/ir/"
+"https://www.yamada-holdings.jp/ir/presentation.html"
 ],
-"pres": [],
+"pres": [
+{
+"date": "2026-08-06",
+"label": "2027年３月期 第１四半期決算説明会資料",
+"url": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20260806/20260804508637.pdf"
+}
+],
 "qa": []
 },
 "9861": {
@@ -2370,18 +2434,18 @@
 "2502": "2026-12-12",
 "2503": "2026-12-12",
 "2579": "2026-12-12|2",
-"2587": "2026-12-20|3",
+"2587": "2026-12-27|3",
 "2602": "2026-12-12",
-"2659": "2026-12-20|3",
+"2659": "2026-12-27|3",
 "2702": "2026-12-12|2",
 "2726": "2026-12-12|2",
-"2730": "2026-12-20|3",
+"2730": "2026-12-27|3",
 "2782": "2026-12-12",
 "2802": "2026-12-12",
 "2811": "2026-12-12",
 "2914": "2026-12-12",
 "3046": "2026-12-12|2",
-"3048": "2026-12-20|3",
+"3048": "2026-12-27|3",
 "3050": "2026-12-12|2",
 "3087": "2026-12-12|2",
 "3088": "2026-12-12|2",
@@ -2391,7 +2455,7 @@
 "3191": "2026-12-12|2",
 "3197": "2026-12-12",
 "3222": "2026-12-12",
-"3349": "2026-12-20|3",
+"3349": "2026-12-27|3",
 "3391": "2026-12-12",
 "3397": "2026-12-12|2",
 "3543": "2026-12-12|2",
@@ -2401,29 +2465,29 @@
 "417A": "2026-12-12",
 "4385": "2026-12-12",
 "456A": "2026-12-12",
-"4661": "2026-12-20|3",
+"4661": "2026-12-27|3",
 "4666": "2026-12-20|3",
 "4676": "2026-12-12",
 "4680": "2026-12-12",
-"4686": "2026-12-20|3",
+"4686": "2026-12-27|3",
 "4751": "2026-12-12|2",
 "4922": "2026-12-12",
 "4927": "2026-12-12",
 "581A": "2026-12-12",
 "6750": "2026-12-12",
-"6752": "2026-12-20|3",
-"6758": "2026-12-20|3",
+"6752": "2026-12-27|3",
+"6758": "2026-12-27|3",
 "6952": "2026-12-12",
 "7201": "2026-12-12",
 "7261": "2026-12-12",
 "7272": "2026-12-12",
-"7453": "2026-12-20|3",
+"7453": "2026-12-27|3",
 "7532": "2026-12-12",
 "7550": "2026-12-12|2",
 "7581": "2026-12-13|3",
 "7611": "2026-12-12|2",
 "7616": "2026-12-12|2",
-"7630": "2026-12-20|3",
+"7630": "2026-12-27|3",
 "7649": "2026-12-20|3",
 "7780": "2026-12-12|2",
 "7806": "2026-12-12|2",
@@ -2449,7 +2513,7 @@
 "9684": "2026-12-12",
 "9697": "2026-12-12",
 "9766": "2026-12-12|2",
-"9831": "2026-12-20|3",
+"9831": "2026-12-27|3",
 "9861": "2026-12-12|2",
 "9936": "2026-12-12",
 "9974": "2026-12-12",
