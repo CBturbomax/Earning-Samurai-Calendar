@@ -16,7 +16,7 @@ FIRST, SECS, SLEEP = '2021-01', 200, .25
 # 유럽 거래소 표시와 코스닥은 열쇠만으로 알 수 없다
 EU = {'IFX': 'DE', 'BEI': 'DE', 'SRT3': 'DE', 'PUM': 'DE', 'ADS': 'DE', 'PRY': 'MI', 'ABBN': 'SW',
       **{c: 'PA' for c in ('MC', 'RMS', 'KER', 'OR', 'ITP', 'STMPA', 'NEX')}}
-KOSDAQ = {'257720', '041830'}
+KOSDAQ = {'257720', '041830', '145020', '214150', '086900', '214450', '241710', '251970', '099190'}
 MONEY = {'us': 'USD', 'jp': 'JPY', 'hk': 'HKD', 'kr': 'KRW', 'eu': 'EUR'}
 
 

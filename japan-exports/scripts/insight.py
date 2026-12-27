@@ -4,8 +4,9 @@
 전사·사업부·지역 매출 상관을 나란히 싣는다(by) — 지역은 그 품목이 팔리는 곳(REGION)이고, 수출은 해외 매출이다. kin 이 있는 줄은 그 품목을 더 잘게 나눈 것이다(손목시계 → 기계식·쿼츠).
   품목  japan-exports/data/detail.json.gz(HS6·9자리 전체) + main.json(주요 49개) · us-trade/data(주요 + 신고가 목록 + watch) · data/eu.json(유럽) · asean-trade/data/asean.json(동남아)
   회사  다 만들어진 index.html 의 실적 자료(realtime/pack.load_payload — 조각 판이어도 똑같이 읽는다)
+  한국  japan-exports/data/korea.json(공장·본사 신고지별 수출, korea.py) · 행선지 dest.json(dest.py)
   주가  data/px_s*.json 의 2년 주봉(px.yml, 평일 두 번) · japan-exports/data/prices.json 의 5년 월봉(prices.py)
-결과는 japan-exports/data/insight.json 한 장(jp 일본 수출 · ex 미국 수출 · im 미국 수입 · px 주가). 주인은 japan-exports.yml.
+결과는 japan-exports/data/insight.json 한 장(jp 일본 수출 · ex 미국 수출 · im 미국 수입 · kx 한국 회사별 수출 · px 주가 · co 회사별 종합). 주인은 japan-exports.yml.
 상관은 분기 전년비끼리, 10쌍 이상일 때만. 품목은 상관 0.6 이상인 회사가 한 곳은 있어야 싣는다.
 """
 import datetime as dt
@@ -15,6 +16,8 @@ import re
 import statistics as st
 import sys
 from pathlib import Path
+
+import korea
 
 REPO = Path(__file__).resolve().parents[2]
 PAIRS = Path(__file__).with_name('insight_pairs.json')
@@ -34,7 +37,8 @@ ABROAD = '해외 합계'
 SEA = '동남아|아세안|태국|인도네시아|말레이시아|필리핀'
 # 화면마다 견줄 지역 — 앞에 적은 것부터 찾는다
 REGION = {'im': ('미국', '북미', '미주|아메리카'), 'ei': ('유럽|EMEA',), 'si': (SEA, '아시아'), 'ji': ('일본',),
-          **{m: ('해외',) for m in ('jp', 'ex', 'ee', 'sx')}}
+          **{m: ('해외',) for m in ('jp', 'ex', 'ee', 'sx', 'kx')}}
+SECTORS = Path(__file__).with_name('insight_sectors.json')
 HOME = {'jp': '일본|국내', 'us': '미국', 'kr': '한국|국내|대한민국'}
 
 
@@ -203,7 +207,7 @@ def route(row, market, catalog):
     """(어디에서, 어디로, 품목) — 화면에 「일본 → 유럽 · 게임기」로 적는다."""
     c, places = catalog.get(row['id']) or {}, lambda codes: '·'.join(PLACE[x] for x in codes)
     partner = (c.get('partner') or 'WORLD').split('+')
-    ends = {'jp': lambda: ('일본', '전 세계'), 'ex': lambda: ('미국', '전 세계'), 'im': lambda: ('전 세계', '미국'),
+    ends = {'kx': lambda: ('한국', '전 세계'), 'jp': lambda: ('일본', '전 세계'), 'ex': lambda: ('미국', '전 세계'), 'im': lambda: ('전 세계', '미국'),
             'ji': lambda: (places(partner), '일본'), 'ei': lambda: (places(partner), '유럽'), 'ee': lambda: (places(c['reporters']), places(partner)),
             'sx': lambda: (places(c['places']), '전 세계'), 'si': lambda: (places(c['origin'].split('+')) if c.get('origin') else '전 세계', places(c['places']))}
     names = '|'.join(sorted({*PLACE.values(), '아시아', '유럽', '동남아'}, key=len, reverse=True))
@@ -235,8 +239,10 @@ def company(pair, item, quarter, page, market='jp'):
                                         comp={label(t): round(v*100) for t, v in sorted(comp.items()) if t >= start})
     # 같은 회사를 전사·지역 매출로도 잰다. 분기 구간이 많이 다르면 견줄 수 없으니 뺀다
     overlap = lambda table: sum(t+pair['lag'] in table for t in item)
-    by = []
-    for name in dict.fromkeys(('전체', region_of(page, pair['key'], market))):
+    by, where = [], region_of(page, pair['key'], market)
+    # 그 나라에서 만들어 내보내는 물건은 본국 법인 매출로만 잰다(코스맥스 한국산 스킨케어 = 국내 매출). 해외 공장 매출이 섞인 전사와 견주지 않는다
+    made = re.match(f"지역:(?:{HOME.get(pair['key'][:2], '-')})", pair['sales'])
+    for name in () if made else dict.fromkeys(('전체', where)):
         if not name or short(name) == short(pair['sales']):
             continue
         other = yoy(sales_of(page, pair['key'], name) or {})
@@ -244,8 +250,10 @@ def company(pair, item, quarter, page, market='jp'):
         if got and overlap(other) >= overlap(comp)-3 and max(other) >= quarter-STALE:
             by.append(line(name, other, got))
     main = line(pair['sales'], comp, found)
-    better = max(by, key=lambda b: b['r'], default=main)
-    if main['r'] < MIN_R <= better['r']:
+    # 지역 매출을 나눠 내는 회사는 그 물건이 팔리는 지역이 먼저다. 그것으로 읽히지 않을 때만 가장 잘 맞는 매출로 바꾼다
+    better = next((b for b in by if b['of'] == where and b['r'] >= MIN_R), None) if pair['sales'] == '전체' else None
+    better = better or (max(by, key=lambda b: b['r'], default=main) if main['r'] < MIN_R else main)
+    if better is not main and better['r'] >= MIN_R:
         by[by.index(better)], main = main, better
     if main['r'] < LOW and fit(item, comp, pair['lag'])[0] >= .6:
         return None, f'2023년 이후 상관 {main["r"]}'
@@ -273,14 +281,15 @@ def measure(row, months, page, say=print, market='jp'):
             lost += 1
             say(f'  {row["name"]} → {pair["co"]}: {why}')
     cos.sort(key=lambda c: -c['r'])
+    # own = 그 회사 공장·본사가 신고한 수출이라 상관과 상관없이 그 회사 것이다
     # keep = 상관이 낮아도 보고 싶어 하신 품목(미국 화장품 수입과 에이피알·실리콘투) — 낮으면 낮다고 보여 준다
-    if not cos or cos[0]['r'] < MIN_R and not (row.get('kin') or row.get('keep')):
+    if not cos or cos[0]['r'] < MIN_R and not (row.get('kin') or row.get('keep') or row.get('own')):
         say(f'  {row["name"]}: 상관 {MIN_R} 이상인 회사가 없음')
         return None, lost
     first = (int(month[5:])-1)//3*3+1
     shown = [back(month, i) for i in range(MONTHS-1, -1, -1)]
     shown = [m for m in shown if m >= min(months)]
-    return dict(id=row['id'], name=row['name'], **({k: row[k] for k in ('kin', 'raw') if row.get(k)}), month=month, y3=three[0], was=three[3],
+    return dict(id=row['id'], name=row['name'], **({k: row[k] for k in ('kin', 'raw', 'own') if row.get(k)}), month=month, y3=three[0], was=three[3],
                 sig=signal(three[0], three[3], max(v for v in three if v is not None), last),
                 v=[months.get(m) for m in shown], g=[grow(months, [m]) for m in shown],
                 now=[label(quarter), grow(months, [f'{month[:4]}-{m:02d}' for m in range(first, int(month[5:])+1)])],
@@ -311,7 +320,9 @@ def items_of(pairs):
     since = lambda path: {i['id']: {m: v for m, v in i['values'].items() if m >= FIRST} for i in read(path)['items']} if (REPO/path).exists() else {}
     eu, ji, asean = (since(f) for f in ('japan-exports/data/eu.json', 'japan-exports/data/imports.json', 'asean-trade/data/asean.json'))
     # 발표월이 어긋나면 품목마다 가진 마지막 달로 잰다
-    return {'jp': jp, 'ji': ji, 'ex': us, 'im': us, 'ee': eu, 'ei': eu, 'sx': asean, 'si': asean}
+    kx = korea.items(read('japan-exports/data/korea.json')) if (REPO/'japan-exports/data/korea.json').exists() else {}
+    kx = {k: {m: v for m, v in t.items() if m >= FIRST} for k, t in kx.items()}
+    return {'kx': kx, 'jp': jp, 'ji': ji, 'ex': us, 'im': us, 'ee': eu, 'ei': eu, 'sx': asean, 'si': asean}
 
 
 def compare(out, page, weeks, long):
@@ -329,13 +340,72 @@ def compare(out, page, weeks, long):
             got = steady({t: v for t, v in yoy(sales).items() if t >= index('1Q22')}, rise.get(c['key'], {}), 0)
             if got:
                 base['ps'] = round(got[0], 2)
+        for name, column in (('', 1), ('op', 2)):    # 전사 매출과 영업이익은 늘 싣는다
+            points = {index(p[0]): p[column] for p in (page['fin'].get(c['key']) or {}).get('points') or []
+                      if len(p) > column and p[column] is not None and (index(p[0]) or 0) >= index('1Q21')}
+            if points:
+                amt[c['key']].setdefault(name, [label(min(points)), [float(f'{points[t]/1e6:.5g}') if t in points else None for t in range(min(points), max(points)+1)]])
         got = steady({index(q): v/100 for q, v in item['item'].items() if index(q) >= index('1Q22')}, rise.get(c['key'], {}), 0)
         if got:
             c['pi'] = round(got[0], 2)
     return px, amt
 
 
-def build(pairs, items, page, weeks, say=print, long=None, catalog=None):
+def places_of(row, places, total):
+    """행선지별 석 달 전년비 — [[이름, 전년비, 석 달 전의 그것, 최근 1년 비중]…], 비중 10% 이상. 합이 품목 값과 다르면 싣지 않는다."""
+    whole, month = (places or {}).get('전체') or {}, row['month']
+    year, three = [back(month, i) for i in range(12)], lambda t, k: grow(t, [back(month, k+i) for i in range(3)])
+    if any(not whole.get(m) or abs(whole[m]/(total.get(m) or 1)-1) > .001 for m in year):
+        return []
+    size, out = sum(whole[m] for m in year), []
+    for name, t in places.items():
+        share = sum(t.get(m, 0) for m in year)/size*100
+        if name != '전체' and share >= 10 and three(t, 0) is not None:
+            out.append([name, three(t, 0), three(t, 3), round(share)])
+    return sorted(out, key=lambda x: -x[3])
+
+
+GOOD, BAD = ('가속', '강세', '회복', '보합'), ('둔화', '부진')
+
+
+def verdicts(out, sectors):
+    """회사마다 관련 지표를 모두 모아 한 방향인지 본다 — 품목(상관 0.5 이상) · 행선지 · 견준 매출 · 영업이익.
+    state: 3 모두 강함 · 1 엇갈림 · 0 모두 꺾임. 하나라도 꺾였으면 3 이 될 수 없다."""
+    where = {k: s for s, keys in sectors.items() for k in keys}
+    newest = max(r['month'] for m in MARKETS for r in out.get(m, []))
+    late = back(newest, 4)
+    found = {}
+    for m in MARKETS:
+        for row in out.get(m, []):
+            for c in row['cos']:
+                if (c['r'] >= MIN_R or row.get('own')) and row['month'] >= late and not row.get('cost'):
+                    found.setdefault(c['key'], []).append((m, row, c))
+    rows = []
+    for key, lines in found.items():
+        lines.sort(key=lambda x: (-x[2]['r'], x[1]['id']))
+        lines = [x for i, x in enumerate(lines) if all(x[1]['v'] != y[1]['v'] for y in lines[:i])]    # 상위·하위 코드가 같은 품목
+        marks = [1 if r['sig'] in GOOD and r['y3'] >= 10 else -1 if r['sig'] in BAD or r['y3'] < 0 else 0 for _, r, _ in lines]
+        first = lines[0]
+        ways = [1 if y >= 5 else -1 if y < 0 else 0 for _, r, _ in lines for _, y, _, _ in r.get('to', [])]
+        sales = list(first[2]['comp'].values())[-1]
+        op = out['amt'].get(key, {}).get('op')
+        now, old = (op[1][-1], op[1][-5]) if op and len(op[1]) > 4 else (None, None)
+        gain = None if now is None or old is None else round((now/old-1)*100) if old > 0 else None
+        profit = 0 if now is None or old is None else 1 if now > 0 and now >= old*1.05 else -1 if now < old else 0
+        every = marks+ways+[1 if sales >= 5 else -1 if sales < 0 else 0]
+        state = 3 if min(marks) > 0 and min(every) >= 0 and every[-1] > 0 and profit >= 0 else 0 if max(marks) < 0 else 1
+        mean = st.mean(max(-50, min(100, r['y3'])) for _, r, _ in lines)
+        speed = st.mean(max(-30, min(30, r['y3']-r['was'])) for _, r, _ in lines)
+        score = min(len(lines), 3)*8+mean*.3+speed*.3+first[2]['r']*15+max(0, min(100, gain or 0))*.1+min(60, max(0, sales))*.15+(5 if profit > 0 else 0)+(25 if where.get(key) in ('소비재', '의료·바이오') else 0)    # 소비재·의료를 앞에 둔다
+        rows.append(dict(key=key, co=first[2]['co'], sec=where.get(key, '기타'), state=state, score=round(score, 1), op=gain,
+                         ev=[[m, r['id'], v] for (m, r, _), v in zip(lines, marks)]))
+    return sorted(rows, key=lambda x: (-x['state'], -x['score']))
+
+
+MARKETS = ('jp', 'ji', 'ex', 'im', 'ee', 'ei', 'sx', 'si', 'kx')
+
+
+def build(pairs, items, page, weeks, say=print, long=None, catalog=None, places=None):
     out = {}
     for market, rows in pairs.items():
         good, lost, total = [], 0, sum(len(r['cos']) for r in rows)
@@ -351,12 +421,19 @@ def build(pairs, items, page, weeks, say=print, long=None, catalog=None):
         # 자료를 못 찾은 회사가 많으면 우리 쪽이 망가진 것 — 빈 화면으로 덮지 않는다
         if lost*3 > total or not good:
             raise ValueError(f'{market}: 회사 {total}곳 가운데 {lost}곳의 자료를 못 찾음')
+        cost = {r['id'] for r in rows if r.get('cost')}
         for g in good:
+            if g['id'] in cost:                      # 사 오는 원료 — 금액이 늘면 비용이 느는 것이라 종합에서 뺀다
+                g['cost'] = 1
+            to = places_of(g, (places or {}).get(g['id']), items[market][g['id']]) if market == 'jp' else []
+            if to:
+                g['to'] = to
             g['route'] = route(g, market, catalog or {})
         out[market] = sorted(good, key=lambda x: -x['y3'])
         say(f'  {market}: 품목 {len(good)}/{len(rows)}')
     keys = sorted({c['key'] for m in out.values() for i in m for c in i['cos']})
     out['px'], out['amt'] = compare(out, page, weeks, long or {})
+    out['co'] = verdicts(out, json.loads(SECTORS.read_text(encoding='utf-8')))
     bare = [k for k in keys if k not in out['px'] and not k.startswith('kr:')]
     if len(bare)*3 > len(keys):
         raise ValueError(f'주가를 못 찾은 회사 {len(bare)}/{len(keys)}')
@@ -367,16 +444,17 @@ def build(pairs, items, page, weeks, say=print, long=None, catalog=None):
 
 def main():
     sys.path.insert(0, str(REPO))
+    import dest                                   # dest 가 이 파일을 쓰므로 여기서 읽는다
     from realtime.pack import dir_get, load_payload
     page = load_payload((REPO/'index.html').read_text(encoding='utf-8'), dir_get(REPO))
     pairs = json.loads(PAIRS.read_text(encoding='utf-8'))
     items = items_of(pairs)
     # 유럽·일본 수입·동남아를 한 번도 받지 못했을 때도 나머지는 갱신한다
-    pairs = {k: v for k, v in pairs.items() if k not in ('ee', 'ei', 'ji', 'sx', 'si') or (v and items[k])}
+    pairs = {k: v for k, v in pairs.items() if k not in ('ee', 'ei', 'ji', 'sx', 'si', 'kx') or (v and items[k])}
     saved = lambda path: json.loads((REPO/path).read_text(encoding='utf-8')) if (REPO/path).exists() else {}
     catalog = {i['id']: i for path in ('eu-trade', 'japan-imports', 'asean-trade') for i in saved(path+'/catalog.json')}
     long = saved('japan-exports/data/prices.json').get('m', {})
-    text = json.dumps(build(pairs, items, page, prices(), long=long, catalog=catalog), ensure_ascii=False, separators=(',', ':'))+'\n'
+    text = json.dumps(build(pairs, items, page, prices(), long=long, catalog=catalog, places=dest.table()), ensure_ascii=False, separators=(',', ':'))+'\n'
     if not TARGET.exists() or TARGET.read_text(encoding='utf-8') != text:
         temp = TARGET.with_suffix('.tmp')
         temp.write_text(text, encoding='utf-8')
