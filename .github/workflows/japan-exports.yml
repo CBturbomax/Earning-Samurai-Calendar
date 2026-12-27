@@ -41,18 +41,7 @@ jobs:
         if: always()
         shell: bash
         run: |
-          set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add japan-exports/data
-          if ! git diff --cached --quiet; then
-            git commit -m "일본 수출 공식 통계 확인 [skip ci]"
-            for attempt in 1 2 3; do
-              git pull --rebase origin main
-              if git push origin HEAD:main; then break; fi
-              if [ "$attempt" = 3 ]; then exit 1; fi
-            done
-          fi
+          bash japan-exports/scripts/save.sh "일본 수출 공식 통계 확인 [skip ci]"
       - name: GitHub Pages 새 데이터 반영
         if: always()
         env:
@@ -74,21 +63,12 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           set +e
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           while [ $(( $(date +%s) - T0 )) -lt 1800 ]; do
             if timeout 90 python japan-exports/scripts/watch.py; then
               echo "새 달 — 바로 수집한다"
               python japan-exports/scripts/collect.py && python japan-exports/scripts/discover.py
-              git add japan-exports/data
-              if ! git diff --cached --quiet; then
-                git commit -qm "일본 수출 새 달 반영 [skip ci]"
-                for a in 1 2 3 4 5; do
-                  timeout 120 git pull -q --rebase origin main && timeout 120 git push -q origin HEAD:main && break
-                  git rebase --abort 2>/dev/null; sleep $((a*3))
-                done
+              bash japan-exports/scripts/save.sh "일본 수출 새 달 반영 [skip ci]" &&
                 gh api --method POST "repos/$GH_REPO/pages/builds" >/dev/null || true
-              fi
             fi
             sleep 60
           done
