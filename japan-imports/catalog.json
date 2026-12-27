@@ -42,5 +42,6 @@
 {"id": "jiKR190220", "name": "한국산 만두", "partner": "103", "codes": ["190220"], "group": "", "companies": ["CJ제일제당 097950"], "scope": ""},
 {"id": "jiKR190590", "name": "한국산 과자", "partner": "103", "codes": ["190590"], "group": "", "companies": ["롯데웰푸드 280360"], "scope": ""},
 {"id": "jiKR210390", "name": "한국산 소스", "partner": "103", "codes": ["210390"], "group": "", "companies": ["삼양식품 003230", "오뚜기 007310"], "scope": ""},
-{"id": "jiKR220890", "name": "한국산 소주·리큐어", "partner": "103", "codes": ["220890", "220870"], "group": "", "companies": ["하이트진로 000080", "롯데칠성 005300"], "scope": ""}
+{"id": "jiKR220890", "name": "한국산 소주·리큐어", "partner": "103", "codes": ["220890", "220870"], "group": "", "companies": ["하이트진로 000080", "롯데칠성 005300"], "scope": ""},
+{"id": "jiKR330499", "name": "한국산 스킨케어", "partner": "103", "codes": ["330499"], "group": "", "companies": ["코스맥스 192820", "달바글로벌 483650"], "scope": ""}
 ]
