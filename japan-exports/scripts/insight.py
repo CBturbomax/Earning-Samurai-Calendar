@@ -19,12 +19,13 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 PAIRS = Path(__file__).with_name('insight_pairs.json')
 TARGET = REPO/'japan-exports'/'data'/'insight.json'
-MIN_N, MIN_R, STALE, MONTHS = 10, .6, 3, 60
+MIN_N, MIN_R, LOW, STALE, MONTHS = 10, .5, .4, 3, 60
 # 최근 네 분기 매출이 이보다 작으면 중소형 — 화면에서 따로 모아 보여 준다
 SMALL = {'JPY': 150e9, 'USD': 1.5e9, 'EUR': 1.5e9, 'KRW': 1.5e12, 'CNY': 10e9, 'HKD': 10e9}
 
 
 FIRST = '2021-01'
+AFTER = 2023*4   # 1Q23. 이 앞의 YoY 에는 봉쇄 해제 반등이 섞여 있다
 ABROAD = '해외 합계'
 SEA = '동남아|아세안|태국|인도네시아|말레이시아|필리핀'
 # 화면마다 견줄 지역 — 앞에 적은 것부터 찾는다
@@ -80,6 +81,13 @@ def fit(item, sales, lag):
     if not st.pstdev(a) or not st.pstdev(b):
         return None
     return st.correlation(a, b), len(ts), sum((x > 0) == (y > 0) for x, y in zip(a, b))
+
+
+
+def steady(item, sales, lag):
+    """전 기간과 2023년 이후를 따로 재서 낮은 쪽. 2022년 봉쇄 해제 반등만으로 높게 나온 짝을 거른다."""
+    whole, since = fit(item, sales, lag), fit({t: v for t, v in item.items() if t >= AFTER}, sales, lag)
+    return min(whole, since, key=lambda f: f[0]) if whole and since else whole
 
 
 def sales_of(page, key, name):
@@ -172,30 +180,46 @@ def monthly(weeks):
     return [keys[0], [last.get(k) for k in keys], r3]
 
 
+# 회사가 영어로만 적는 사업부·지역 이름을 화면에서는 한글로
+HANGUL = {'Footwear': '신발', 'Fashion & Leather Goods': '패션·가죽', 'Watches': '시계', 'Watches & Jewelry': '시계·주얼리',
+          'Luxe': '럭셔리', 'Consumer Products': '대중 화장품', 'Americas': '미주', 'Europe': '유럽', 'EMEA': '유럽·중동·아프리카'}
+
+
 def company(pair, item, quarter, page, market='jp'):
     """품목 하나 × 회사 하나. 돌려주는 것: (화면에 실을 것 또는 None, 까닭)."""
     sales = sales_of(page, pair['key'], pair['sales'])
     if not sales:
         return None, '매출 없음'
     comp = yoy(sales)
-    found = fit(item, comp, pair['lag'])
+    found = steady(item, comp, pair['lag'])
     if not found:
         return None, '견줄 분기 부족'
     if max(comp) < quarter-STALE:
         return None, '매출이 멈춤'
-    start, short = min(item), lambda name: '해외' if name == '지역:'+ABROAD else name.removeprefix('지역:') if name != '전체' else ''
+    start = min(item)
+
+    def short(name):
+        name = name.removeprefix('지역:')
+        return {'전체': '', ABROAD: '해외'}.get(name, HANGUL.get(name, name))
     line = lambda name, comp, got: dict(sales=short(name), r=round(got[0], 2), n=got[1], same=got[2],
                                         comp={label(t): round(v*100) for t, v in sorted(comp.items()) if t >= start})
     # 같은 회사를 전사·지역 매출로도 잰다. 분기 구간이 많이 다르면 견줄 수 없으니 뺀다
+    overlap = lambda table: sum(t+pair['lag'] in table for t in item)
     by = []
     for name in dict.fromkeys(('전체', region_of(page, pair['key'], market))):
         if not name or short(name) == short(pair['sales']):
             continue
         other = yoy(sales_of(page, pair['key'], name) or {})
-        got = fit(item, {t: v for t, v in other.items() if t in comp}, pair['lag'])
-        if got and got[1] >= found[1]-3 and max(other) >= quarter-STALE:
+        got = steady(item, {t: v for t, v in other.items() if t in comp}, pair['lag'])
+        if got and overlap(other) >= overlap(comp)-3 and max(other) >= quarter-STALE:
             by.append(line(name, other, got))
-    return dict(co=pair['co'], key=pair['key'], lag=pair['lag'], **line(pair['sales'], comp, found),
+    main = line(pair['sales'], comp, found)
+    better = max(by, key=lambda b: b['r'], default=main)
+    if main['r'] < MIN_R <= better['r']:
+        by[by.index(better)], main = main, better
+    if main['r'] < LOW and fit(item, comp, pair['lag'])[0] >= .6:
+        return None, f'2023년 이후 상관 {main["r"]}'
+    return dict(co=pair['co'], key=pair['key'], lag=pair['lag'], **main,
                 **({'small': 1} if is_small(page, pair['key']) else {}), **({'by': by} if by else {})), ''
 
 
