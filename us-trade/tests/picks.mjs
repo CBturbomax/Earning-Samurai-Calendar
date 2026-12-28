@@ -4,7 +4,7 @@ import {existsSync,readFileSync} from 'node:fs';
 import {pairOf,cardHtml,tabsHtml,sectorsHtml,find,inSector,inState} from '../../trade/picks.mjs';
 import {corr,wordOf,saleLines,tapeOf,tapeBox,tapeSvg,endsSvg,plan,spanOf,mi,qi} from '../../trade-shared/tape.mjs';
 import {nation,placeHtml} from '../../trade/flags.mjs';
-import {turnRows,turnsHtml,record,spread,QUARTERS} from '../../trade/turns.mjs';
+import {WATCH,watchRows,watchHtml,turnRows,turnsHtml,record,spread,QUARTERS} from '../../trade/turns.mjs';
 // 달마다 1억 유로씩 늘 같은 수입 → 분기 3억 유로 = 3.3억 달러 = 4,950억원. 매출은 분기 9,900억원
 const v=Array.from({length:60},()=>1e8),d={id:'x',name:'한국산 라면',route:['한국','유럽','라면'],month:'2026-10',y3:40,was:20,sig:'가속',v,g:v.map((_,i)=>i<12?null:40),item:{'2Q26':20,'3Q26':30},now:['4Q26',40],
  cos:[{co:'가나',key:'kr:1',sales:'국내',r:.8,lead:1,lag:1,comp:{'1Q26':10,'2Q26':20,'3Q26':33}}]};
@@ -43,5 +43,5 @@ assert.deepEqual(spread([t,{...t,key:'b'}]).map(a=>a.length),[1,1]);assert.equal
 const real='japan-exports/data/insight.json';
 if(existsSync(real)&&existsSync('data/fx_q.json')){const doc={...JSON.parse(readFileSync(real)),fx:JSON.parse(readFileSync('data/fx_q.json')).rates};let n=0;
  for(const r of doc.co)r.ev.forEach((_,i)=>{assert.ok(!/NaN|undefined|Infinity/.test(cardHtml(r,doc,i,phone)),r.key);n++});assert.ok(n>300);
- const all=turnRows(doc);for(const small of [true,false])assert.ok(!/NaN|undefined|Infinity/.test(turnsHtml(all,small,{c:99})))}
+ const all=turnRows(doc),watch=watchRows(doc,all);assert.ok(watch.length>0&&watch.length<=WATCH.length,'늘 보이는 소비재 짝');assert.ok(watch.every(r=>r.sec==='소비재'&&r.times>=5));for(const small of [true,false]){const html=watchHtml(watch,small,{at:'w0',html:'<p>연 차트</p>'});assert.ok(!/NaN|undefined|Infinity/.test(html)&&html.includes('data-slot="w0"><p>연 차트</p>'));for(const r of watch)assert.ok(!turnsHtml(all,small,{c:99},null,small,watch).includes(`data-open="${r.key}" data-at="c`),'위에 나온 회사는 신호 차트에서 겹치지 않는다')}for(const small of [true,false])assert.ok(!/NaN|undefined|Infinity/.test(turnsHtml(all,small,{c:99})))}
 console.log('수출입 한 화면: 단위 · 차트 · 갈래 · 검색 통과');
