@@ -1,10 +1,10 @@
 /* 수출입 한 화면 — 회사마다 가장 잘 맞는 수출입을 그 회사 매출·주가와 한 차트(trade-shared/tape.mjs)에 겹친다.
    무엇을 먼저 보일지(ev 순서)와 갈래(state·lead)는 japan-exports/scripts/insight.py 의 verdicts() 가 정한다. */
-import {esc,pct,tone} from '../trade-shared/chart.mjs?v=20261228e';
-import {loadJson} from '../trade-shared/load.mjs?v=20261228e';
-import {FLOW,wordOf,tapeOf,tapeBox,tapeSvg,headHtml,mountTapes} from '../trade-shared/tape.mjs?v=20261228e';
-import {placeHtml} from './flags.mjs?v=20261228e';
-import {turnRows,turnsHtml} from './turns.mjs?v=20261228e';
+import {esc,pct,tone} from '../trade-shared/chart.mjs?v=20261228f';
+import {loadJson} from '../trade-shared/load.mjs?v=20261228f';
+import {FLOW,wordOf,tapeOf,tapeBox,tapeSvg,headHtml,mountTapes} from '../trade-shared/tape.mjs?v=20261228f';
+import {placeHtml} from './flags.mjs?v=20261228f';
+import {turnRows,turnsHtml} from './turns.mjs?v=20261228f';
 export const STATES=[[3,'모두 강함','#ff5c5c'],[1,'엇갈림','#FFB020'],[0,'모두 꺾임','#4c9aff'],[9,'매출에 선행','#8FD3C1']];
 /** 시장이 이미 다 아는 AI·반도체 하드웨어와, 시세를 따라가는 원자재는 처음 화면에서 뺀다. */
 export const SECTORS=['소비재','의료·바이오','자동차','산업재'],APART=['에너지·원자재','AI·반도체'];
@@ -27,7 +27,7 @@ export async function mountPicks(el,{path,rates,input}){
  el.innerHTML=`<div class="ih"><h1>수출입으로 본 종목</h1><i>${+last.slice(0,4)}년 ${+last.slice(5)}월까지</i></div><div class="pse" role="group" aria-label="업종"></div><div class="tnw"></div><div class="izt" role="group" aria-label="판정"></div><div class="tks0"></div><div class="izm"></div>`;
  const list=$('.tks0'),box=()=>tapeBox(list.clientWidth-(innerWidth<=600?28:46),innerWidth);
  const card=row=>{const on=chosen.get(row.key)||0,t=tapes.get(row.key),keep=t?.on===on?t:{on,z:tapeOf(pairOf(row,data,on),data),span:null,past:[]};keep.box=box();tapes.set(row.key,keep);return cardHtml(row,data,on,keep.box,keep)};
- const top=()=>{const shown=input?.value.trim()?[]:turns.filter(t=>inSector(t,sec));$('.tnw').innerHTML=turnsHtml(shown,innerWidth<=600,grow,open&&{at:open.at,html:card(data.co.find(r=>r.key===open.key))})+(shown.length?'<h2 class="tnh">종목별 차트</h2>':'')};
+ const top=()=>{const shown=input?.value.trim()?[]:turns.filter(t=>inSector(t,sec));$('.tnw').innerHTML=turnsHtml(shown,innerWidth<=600,grow,open&&{at:open.at,html:card(data.co.find(r=>r.key===open.key))},innerWidth<=1000)+(shown.length?'<h2 class="tnh">종목별 차트</h2>':'')};
  const draw=()=>{const found=find(data.co,input?.value||''),rows=found||data.co.filter(r=>inState(r,state)&&inSector(r,sec)),show=5*(more+1);deck=rows.slice(0,show);
   $('.izt').innerHTML=tabsHtml(data.co,found?null:state,sec);$('.pse').innerHTML=sectorsHtml(found?null:sec);
   list.innerHTML=deck.map(card).join('')||'<p class="izo">해당 종목 없음</p>';
