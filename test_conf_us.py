@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """콘퍼런스 수집(conf_us.py) 회귀 검사 — 망을 쓰지 않는다."""
 import unittest
-from datetime import date
+from datetime import date, timedelta
 from unittest import mock
 
 import conf_us as C
@@ -29,11 +29,10 @@ class TestConf(unittest.TestCase):
             self.assertEqual(C.script("x"), "")                    # 덜 온 대본은 쓰지 않는다
 
     def test_merge(self):
-        ev = lambda i: {"id": str(i), "date": f"2026-12-{i:02d}"}
-        cur = {"events": [ev(i) for i in range(1, C.KEEP + 1)]}
-        got = C.merge(cur, ev(20))
-        self.assertEqual((len(got), got[0]["id"], got[-1]["id"]), (C.KEEP, "20", "2"))
-        self.assertEqual(len(C.merge({"events": got}, ev(20))), C.KEEP)
+        ev = lambda i: {"id": str(i), "date": (date(2026, 1, 1) + timedelta(days=i)).isoformat()}
+        got = C.merge({"events": [ev(i) for i in range(1, C.KEEP + 1)]}, ev(200))
+        self.assertEqual((len(got), got[0]["id"], got[-1]["id"]), (C.KEEP, "200", "2"))
+        self.assertEqual(len(C.merge({"events": got}, ev(200))), C.KEEP)
 
 
 if __name__ == "__main__":

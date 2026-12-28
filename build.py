@@ -12103,6 +12103,7 @@ td.dim { color:var(--mute); font-size:18px; }
 .ccmode { display:flex; margin:0 0 16px; }
 .ccmode button { font-family:inherit; font-size:18px; font-weight:800; padding:8px 22px; border:1px solid var(--line); background:#131a21; color:#b8c4d0; cursor:pointer; }
 .ccmode button + button { border-left:0; }
+.ccone + .ccone { border-top:2px solid var(--line); margin-top:32px; padding-top:26px; }
 .ccmode button.on { color:#0f1419; background:#FFCB05; border-color:#FFCB05; }
 .ccchips { margin:4px 0 12px; }
 .ccchips button { font-family:inherit; font-size:18px; font-weight:700; padding:6px 13px; border-radius:20px;
@@ -14886,13 +14887,14 @@ const ccQas = e => {
 };
 /* 콘퍼런스(12/28) — 「Data by Equibles」 링크는 이용 조건이라 정리마다 바로 붙여 둔다(지우거나 nofollow 를 달지 말 것). */
 function confHtml(j) {
-  const evs = (j.events || []).map(e => Object.assign({}, e, { q: e.id }));
+  const evs = (j.events || []).slice().sort((a, b) => a.date < b.date ? 1 : -1);
   if (!evs.length) return '<p class="dim">정리된 콘퍼런스가 없습니다.</p>';
-  const day = e => esc(e.date.slice(2).replace(/-/g, '/'));
-  return '<div class="ccevt">' + evs.map((e, i) => '<button type="button" data-ev="' + esc(e.id) + '"' + (i ? '' : ' class="on"') + '>' + day(e) + ' ' + esc(e.conf) + '</button>').join('') + '</div>' +
-    evs.map((e, i) => '<div class="ccevp" data-ev="' + esc(e.id) + '"' + (i ? ' hidden' : '') + '><div class="finhead">' + esc(e.conf) + ' · ' + day(e) + '</div>' +
-      ccQuo(e) + ccCore(e.core) + ccQas(e) +
-      '<div class="ccsrc"><b>출처</b> · ' + esc(e.title) + ' · <a href="https://equibles.com" target="_blank" rel="noopener">Data by Equibles</a>AI 가 한글로 정리했습니다</div></div>').join('');
+  // 분기별로 쌓는다 — 열린 날의 달력 분기(실적 콜의 분기 단추와 같은 모양). 한 분기에 여러 건이면 최신부터 이어 붙인다.
+  const qs = []; evs.forEach(e => { const q = Math.ceil(+e.date.slice(5, 7) / 3) + 'Q' + e.date.slice(2, 4); if (!qs.length || qs[qs.length - 1].q !== q) qs.push({ q, l: [] }); qs[qs.length - 1].l.push(e); });
+  return '<div class="ccevt">' + qs.map((g, i) => '<button type="button" data-ev="' + g.q + '"' + (i ? '' : ' class="on"') + '>' + g.q + '</button>').join('') + '</div>' +
+    qs.map((g, i) => '<div class="ccevp" data-ev="' + g.q + '"' + (i ? ' hidden' : '') + '>' + g.l.map(e => '<div class="ccone"><div class="finhead">' + esc(e.conf) + ' · ' + esc(e.date.replace(/-/g, '/')) + '</div>' +
+      ccQuo(Object.assign({}, e, { q: g.q })) + ccCore(e.core) + ccQas(e) +
+      '<div class="ccsrc"><b>출처</b> · ' + esc(e.title) + ' · <a href="https://equibles.com" target="_blank" rel="noopener">Data by Equibles</a>AI 가 한글로 정리했습니다</div></div>').join('') + '</div>').join('');
 }
 function ccHtml(k, j) {
   const evs = (j.events || []).slice().sort((a, b) => qkey(b.q) - qkey(a.q));
@@ -14974,7 +14976,7 @@ document.addEventListener('click', ev => {
     box.parentNode.querySelectorAll('.ccqa').forEach(q => { q.hidden = !!t.dataset.f && q.dataset.t !== t.dataset.f; });
     return;
   }
-  const p = show(t.dataset.ev);
+  const p = t.closest('.ccone') || show(t.dataset.ev);      // 콘퍼런스는 한 분기에 여러 건 — 누른 그 건 안에서 찾는다
   if (!p) return;
   const all = p.querySelector('.ccchips button'); if (all) all.click();
   const th = t.dataset.th || '';
