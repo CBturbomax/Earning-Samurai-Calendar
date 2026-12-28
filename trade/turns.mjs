@@ -1,8 +1,8 @@
 /* 수출입으로 본 종목의 맨 위 — 매출 발표 전 분기의 수출입이 뚜렷이 빨라지거나 꺾였고, 그럴 때 매출 방향을 잘 맞혀 온 회사.
    위: 둔화·가속 신호별 차트, 아래: 적중 기록(회사마다 한 줄). 신호를 고르는 규칙은 japan-exports/scripts/insight.py 의 turns(). */
-import {esc,pct,tone} from '../trade-shared/chart.mjs?v=20261228g';
-import {wordOf,saleLines,wide,qi,ql} from '../trade-shared/tape.mjs?v=20261228g';
-import {flag,nation,tick,placeHtml} from './flags.mjs?v=20261228g';
+import {esc,pct,tone} from '../trade-shared/chart.mjs?v=20261228h';
+import {wordOf,saleLines,wide,qi,ql} from '../trade-shared/tape.mjs?v=20261228h';
+import {flag,nation,tick,placeHtml} from './flags.mjs?v=20261228h';
 export const QUARTERS=20,TURN=10,RIGHT=.7,TIMES=5;
 const ITEM='#5B9BD5',NAME='#8cc4f7',SALES='#E0702F',SNAME='#ff8f4d',GOLD='#FFB020',MUTE='#9fb0bd',UP='#ff5c5c',DOWN='#4c9aff';
 const cut=v=>Math.max(-50,Math.min(120,v)),hue=up=>up?UP:DOWN;
