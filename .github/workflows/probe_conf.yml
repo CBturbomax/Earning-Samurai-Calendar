@@ -1,0 +1,20 @@
+# 시험용 — 이 작업 가지에서만 돈다. Equibles 에 콘퍼런스 대본이 얼마나 있는지 센다(저장소에 쓰지 않는다).
+name: 콘퍼런스 출처 시험
+on:
+  push:
+    branches: [claude/sharp-mccarthy-8v8ce9]
+    paths: [tools/probe_conf.py]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - env:
+          EQUIBLES_KEY: ${{ secrets.EQUIBLES_KEY }}
+        run: python tools/probe_conf.py
