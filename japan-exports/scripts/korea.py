@@ -15,12 +15,13 @@ from pathlib import Path
 OUT = Path(__file__).resolve().parents[1]/'data'/'korea.json'
 URL = 'https://tradedata.go.kr/cts/hmpg/retrieveTradeRegion.do'
 FIRST, SECS, SINCE, UNTIL = 2020, 240, '2025-12', '2026-11'
+SEOUL = [str(n) for n in range(100, 159) if n != 138]          # 송파구 번호를 몰라 서울 번호를 차례로 대 본다 — 확인값과 맞는 것만 쓴다
 # 품목 id: [(시도, 시군구 번호 후보, HS6, 확인값)]
 CELLS = {
     'kx003230': [('48', ('627',), '190230', 614553), ('51', ('220',), '190230', 504287), ('52', ('570',), '190230', 121338)],
     'kx004370': [('26', ('617',), '190230', 234148), ('47', ('730',), '190230', 52471)],
     'kx007310': [('41', ('450', '459'), '190230', 103946)],
-    'kx278470': [('11', ('138', '710'), '330499', 915646)],
+    'kx278470': [('11', ('138', '710', *SEOUL), '330499', 915646)],
     'kx192820': [('41', ('445',), '330499', 298405)],
     'kx161890': [('36', ('339', '110'), '330499', 101186)],
     'kx241710': [('43', ('369',), '330499', 102222)],
@@ -81,6 +82,11 @@ def items(db):
     return out
 
 
+def mark(row):
+    """대 본 번호까지 적어 둔다 — 후보를 고치면 여섯 시간을 기다리지 않고 다시 받는다."""
+    return f'{row[0]}|{len(row[2])}:{row[2][0]}'
+
+
 def collect(now=None, get=fetch, say=print, secs=SECS):
     """새 달이 나올 때까지는 여섯 시간마다, 나온 뒤에는 한 주에 한 번. 시간이 모자라 못 받은 칸은 다음 실행이 바로 잇는다."""
     now = now or dt.datetime.now(dt.timezone.utc)
@@ -91,7 +97,7 @@ def collect(now=None, get=fetch, say=print, secs=SECS):
     full = all(n[0] in cells for n in names) and max((m for v in cells.values() for m in v), default='') >= closed
     missing = [n for n in names if n[0] not in cells]
     tried = set(db.get('tried', []))             # 새로 적은 칸은 여섯 시간을 기다리지 않고 바로 받는다
-    more = bool(db.get('checkedAt') and missing and (db.get('more', True) or any(n[0] not in tried for n in missing)))
+    more = bool(db.get('checkedAt') and missing and (db.get('more', True) or any(mark(n) not in tried for n in missing)))
     if db.get('checkedAt') and not more and now-dt.datetime.fromisoformat(db['checkedAt']) < (dt.timedelta(days=6) if full else dt.timedelta(hours=6)):
         return
     todo = missing if more else missing+[n for n in names if n[0] in cells]
@@ -100,22 +106,26 @@ def collect(now=None, get=fetch, say=print, secs=SECS):
         cut = time.time()-start > secs
         if cut or failed >= 3:
             break
-        tried.add(name)
         try:
             if name not in picked:
+                sums = []
                 for code in codes:
-                    if matches(get(sido, code, hs, SINCE.replace('-', ''), UNTIL.replace('-', '')), want):
+                    months = get(sido, code, hs, SINCE.replace('-', ''), UNTIL.replace('-', ''))
+                    sums.append(f'{code}={sum(months.values())}')
+                    if matches(months, want):
                         picked[name] = code
                         break
                     time.sleep(.4)
                 else:
-                    say(f'  ! {name} 확인값과 맞는 시군구 번호가 없음')
+                    say(f'  ! {name} 확인값과 맞는 시군구 번호가 없음 (확인값 {want}): '+' '.join(sums))
+                    tried.add(mark((name, sido, codes)))
                     continue
             old, table = cells.get(name) or {}, {}
             for year in range(now.year-1 if old else FIRST, now.year+1):
                 table.update(get(sido, picked[name], hs, f'{year}01', min(f'{year}12', closed.replace('-', ''))))
                 time.sleep(.4)
             cells[name] = {**old, **table}
+            tried.add(mark((name, sido, codes)))
             failed = 0
         except Exception as error:               # noqa: BLE001 — 앞의 값이 남는다
             failed += 1
