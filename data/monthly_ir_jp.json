@@ -5,7 +5,7 @@
   "8267": {
    "page": "https://www.aeon.info/ir/library/monthly/",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-28T06:19:47+00:00"
+   "parse_miss": "2026-12-28T06:56:33+00:00"
   },
   "3086": {
    "page": "https://www.j-front-retailing.com/ir/finance/monthly.html",
@@ -54,7 +54,7 @@
   },
   "3097": {
    "page": "https://www.monogatari.co.jp/ir/date/",
-   "fetch_failed": "2026-12-28T06:19:47+00:00"
+   "fetch_failed": "2026-12-28T06:56:33+00:00"
   },
   "3197": {
    "page": "https://corp.skylark.co.jp/ir/financial/performance/"
@@ -80,7 +80,7 @@
   "8237": {
    "page": "https://www.matsuya.com/corp/ir/monthly-highlight/",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-28T04:46:09+00:00"
+   "parse_miss": "2026-12-28T06:56:33+00:00"
   },
   "3399": {
    "miss": "2026-12-27"
@@ -105,11 +105,11 @@
   },
   "8142": {
    "page": "https://www.to-ho.co.jp/ir/flash.html",
-   "parse_miss": "2026-12-28T06:02:36+00:00"
+   "parse_miss": "2026-12-28T06:56:33+00:00"
   },
   "3093": {
    "page": "https://www.treasurefactory.co.jp/ir/monthly.html",
-   "parse_miss": "2026-12-28T06:02:36+00:00"
+   "parse_miss": "2026-12-28T06:56:33+00:00"
   },
   "9861": {
    "page": "https://www.yoshinoya-holdings.com/ir/report/yoshinoya/",
@@ -118,12 +118,12 @@
   "3387": {
    "page": "https://www.createrestaurants.com/",
    "found": "2026-10-16",
-   "parse_miss": "2026-12-28T04:46:09+00:00"
+   "parse_miss": "2026-12-28T06:56:33+00:00"
   },
   "7581": {
    "page": "https://www.saizeriya.co.jp/",
    "found": "2026-11-14",
-   "parse_miss": "2026-12-28T04:46:09+00:00"
+   "parse_miss": "2026-12-28T06:56:33+00:00"
   },
   "3050": {
    "page": "https://www.dcm-hldgs.co.jp/grp/ir/performance/monthly-report.html",
@@ -149,7 +149,7 @@
   },
   "3222": {
    "page": "https://www.usmh.co.jp/ir/monthly_reports",
-   "parse_miss": "2026-12-28T06:19:47+00:00"
+   "parse_miss": "2026-12-28T06:56:33+00:00"
   },
   "7532": {
    "page": "https://ppih.co.jp/ir/highlight/monthly/",
@@ -233,7 +233,7 @@
   },
   "2502": {
    "page": "https://www.asahigroup-holdings.com/en/ir/financial_data/monthly_data/",
-   "parse_miss": "2026-12-28T06:19:47+00:00"
+   "parse_miss": "2026-12-28T06:56:33+00:00"
   },
   "2590": {
    "page": "https://www.dydo-ghd.co.jp/ir/data/monthly_report/",
@@ -257,7 +257,7 @@
   "2654": {
    "page": "https://www.asmo1.co.jp",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-28T06:02:36+00:00"
+   "parse_miss": "2026-12-28T06:56:33+00:00"
   },
   "2659": {
    "miss": "2026-12-27"
@@ -267,7 +267,7 @@
   },
   "2669": {
    "page": "https://www.kanemi-foods.co.jp/ir/monthly.html",
-   "parse_miss": "2026-12-28T06:02:36+00:00"
+   "parse_miss": "2026-12-28T06:56:33+00:00"
   },
   "2670": {
    "page": "https://www.abc-mart.co.jp/ir/getsujijoho.html",
@@ -336,7 +336,7 @@
   "2782": {
    "page": "https://www.seria-group.com",
    "found": "2026-11-27",
-   "parse_miss": "2026-12-28T04:46:09+00:00"
+   "parse_miss": "2026-12-28T06:56:33+00:00"
   },
   "2789": {
    "miss": "2026-12-27"
@@ -353,7 +353,7 @@
   "2792": {
    "page": "https://www.honeys.co.jp/ir/data",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-28T06:02:36+00:00"
+   "parse_miss": "2026-12-28T06:56:33+00:00"
   },
   "2818": {
    "page": "https://www.pietro.co.jp",
@@ -362,7 +362,7 @@
   "2910": {
    "page": "https://www.rockfield.co.jp/ir/library/monthly/",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-28T06:02:36+00:00"
+   "parse_miss": "2026-12-28T06:56:33+00:00"
   },
   "2926": {
    "miss": "2026-12-27"
@@ -370,7 +370,7 @@
   "2991": {
    "page": "https://landnet.co.jp/25651/",
    "found": "2026-10-22",
-   "parse_miss": "2026-12-28T04:46:09+00:00"
+   "parse_miss": "2026-12-28T06:56:33+00:00"
   },
   "3028": {
    "miss": "2026-12-27"
@@ -396,7 +396,7 @@
   },
   "3058": {
    "page": "https://ir.sanyodo.co.jp/ir/irnews.html",
-   "parse_miss": "2026-12-28T06:02:36+00:00"
+   "parse_miss": "2026-12-28T06:56:33+00:00"
   },
   "3064": {
    "miss": "2026-12-27"
@@ -409,7 +409,7 @@
   "3069": {
    "page": "https://j-fla.com/ir/monthly/",
    "found": "2026-09-28",
-   "parse_miss": "2026-12-28T04:46:09+00:00"
+   "parse_miss": "2026-12-28T06:56:33+00:00"
   },
   "3077": {
    "page": "https://www.horiifood.co.jp/ir/library/prospectus.cgi?id=18"
@@ -425,7 +425,7 @@
   "3087": {
    "page": "https://www.doutor.co.jp/ir/library/monthly/",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-28T06:19:47+00:00"
+   "parse_miss": "2026-12-28T06:56:33+00:00"
   },
   "3135": {
    "miss": "2026-12-27"
@@ -456,12 +456,12 @@
   "3193": {
    "page": "https://eternal-hospitality.co.jp",
    "found": "2026-12-01",
-   "parse_miss": "2026-12-28T04:46:09+00:00"
+   "parse_miss": "2026-12-28T06:56:33+00:00"
   },
   "3196": {
    "page": "https://ir.hotland.co.jp/policy/monthlyinfo/",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-28T06:02:36+00:00"
+   "parse_miss": "2026-12-28T06:56:33+00:00"
   },
   "3199": {
    "page": "https://watahan.co.jp/ir/trends.html",
@@ -527,7 +527,7 @@
   },
   "3591": {
    "page": "https://www.wacoalholdings.jp/ir/monthlydata/",
-   "parse_miss": "2026-12-28T06:19:47+00:00"
+   "parse_miss": "2026-12-28T06:56:33+00:00"
   },
   "9962": {
    "page": "https://www.misumi.co.jp/ir/library/monthly_sales",
@@ -591,12 +591,12 @@
   "9627": {
    "page": "https://www.ainj.co.jp/corporate/ir/",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-28T06:19:47+00:00"
+   "parse_miss": "2026-12-28T06:56:33+00:00"
   },
   "7630": {
    "page": "https://www.ichibanya.jp/ir/finance/monthly/",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-28T06:19:47+00:00"
+   "parse_miss": "2026-12-28T06:56:33+00:00"
   },
   "2154": {
    "page": "https://www.openupgroup.co.jp",
@@ -886,7 +886,7 @@
   "4015": {
    "page": "https://www.arara.com/ir/",
    "found": "2026-12-12",
-   "parse_miss": "2026-12-28T04:46:09+00:00"
+   "parse_miss": "2026-12-28T06:56:33+00:00"
   },
   "9206": {
    "page": "https://www.starflyer.jp/starflyer/ir/traffic_figures/",
@@ -942,12 +942,12 @@
   "8798": {
    "page": "https://www.advancecreate.co.jp/ir/topics/monthly_report/",
    "found": "2026-09-29",
-   "parse_miss": "2026-12-28T04:46:09+00:00"
+   "parse_miss": "2026-12-28T06:56:33+00:00"
   },
   "386A": {
    "page": "https://www.machioka.co.jp/ir/reports.html",
    "found": "2026-10-22",
-   "parse_miss": "2026-12-28T04:46:09+00:00"
+   "parse_miss": "2026-12-28T06:56:33+00:00"
   },
   "9223": {
    "miss": "2026-12-27"
@@ -961,7 +961,7 @@
   "9835": {
    "page": "https://www.juntendo.co.jp/ir/ir-library/monthly/",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-28T06:02:36+00:00"
+   "parse_miss": "2026-12-28T06:56:33+00:00"
   },
   "3461": {
    "miss": "2026-12-27"
@@ -989,7 +989,7 @@
   },
   "3317": {
    "page": "https://www.fgarden.co.jp/ir/index.php",
-   "parse_miss": "2026-12-28T06:02:36+00:00"
+   "parse_miss": "2026-12-28T06:56:33+00:00"
   },
   "7640": {
    "miss": "2026-12-27"
@@ -1029,7 +1029,7 @@
   "7138": {
    "page": "https://www.torico-corp.com",
    "found": "2026-11-06",
-   "parse_miss": "2026-12-28T04:46:09+00:00"
+   "parse_miss": "2026-12-28T06:56:33+00:00"
   },
   "9399": {
    "miss": "2026-12-27"
@@ -1040,7 +1040,7 @@
   "4679": {
    "page": "https://www.taya.co.jp/ir/library/monthly.html",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-28T06:02:36+00:00"
+   "parse_miss": "2026-12-28T06:56:33+00:00"
   },
   "7601": {
    "page": "https://www.poplar-cvs.co.jp",
@@ -1052,7 +1052,7 @@
   "7062": {
    "page": "https://fureasu.jp/ir/highlight/",
    "found": "2026-12-21",
-   "parse_miss": "2026-12-28T04:46:09+00:00"
+   "parse_miss": "2026-12-28T06:56:33+00:00"
   },
   "3910": {
    "miss": "2026-12-27"
@@ -1072,7 +1072,7 @@
   },
   "1379": {
    "page": "https://www.hokto-kinoko.co.jp/corporate/ir/gyouseki/sokuhou/",
-   "parse_miss": "2026-12-28T04:46:09+00:00"
+   "parse_miss": "2026-12-28T06:56:33+00:00"
   },
   "9616": {
    "page": "https://www.kyoritsugroup.co.jp/ir/library/?category=16",
@@ -1108,7 +1108,7 @@
   },
   "3195": {
    "page": "https://www.genepa.com/ir/",
-   "parse_miss": "2026-12-28T06:02:36+00:00"
+   "parse_miss": "2026-12-28T06:56:33+00:00"
   },
   "7585": {
    "page": "https://kannanmaru.co.jp/"
@@ -1128,7 +1128,7 @@
   },
   "9936": {
    "page": "https://ir.ohsho.co.jp/ir/library/monthly.html",
-   "parse_miss": "2026-12-28T06:19:47+00:00"
+   "parse_miss": "2026-12-28T06:56:33+00:00"
   },
   "4776": {
    "miss": "2026-12-27"
@@ -1170,28 +1170,28 @@
   },
   "9020": {
    "page": "https://www.jreast.co.jp/company/ir/library/monthly/",
-   "fetch_failed": "2026-12-28T06:19:47+00:00"
+   "fetch_failed": "2026-12-28T06:56:33+00:00"
   },
   "7453": {
    "page": "https://www.ryohin-keikaku.jp/ir/monthly",
-   "fetch_failed": "2026-12-28T06:19:47+00:00"
+   "fetch_failed": "2026-12-28T06:56:33+00:00"
   },
   "2752": {
-   "fetch_failed": "2026-12-28T06:19:47+00:00"
+   "fetch_failed": "2026-12-28T06:56:33+00:00"
   },
   "9251": {
    "fetch_failed": "2026-12-28T06:19:47+00:00"
   },
   "2735": {
-   "fetch_failed": "2026-12-28T06:02:36+00:00"
+   "fetch_failed": "2026-12-28T06:56:33+00:00"
   },
   "8165": {
-   "fetch_failed": "2026-12-28T06:19:47+00:00"
+   "fetch_failed": "2026-12-28T06:56:33+00:00"
   },
   "8200": {
    "page": "https://www.ringerhut.co.jp/ir/release/monthly.php",
    "found": "2026-12-21",
-   "parse_miss": "2026-12-28T04:46:09+00:00"
+   "parse_miss": "2026-12-28T06:56:33+00:00"
   },
   "4343": {
    "miss": "2026-12-27"
@@ -1210,7 +1210,7 @@
   "3010": {
    "page": "https://www.polaris-holdings.com/ir_performance/",
    "found": "2026-12-21",
-   "parse_miss": "2026-12-28T04:46:09+00:00"
+   "parse_miss": "2026-12-28T06:56:33+00:00"
   },
   "6238": {
    "page": "https://www.furyu.jp/ir/",
@@ -1231,7 +1231,7 @@
   "4058": {
    "page": "https://toyokumo.co.jp/ir/monthly-info",
    "found": "2026-10-17",
-   "parse_miss": "2026-12-28T04:46:09+00:00"
+   "parse_miss": "2026-12-28T06:56:33+00:00"
   },
   "7554": {
    "miss": "2026-12-27"
@@ -1242,7 +1242,7 @@
   "428A": {
    "page": "https://www.cypress-holdings.co.jp/company/ir/library/monthly/",
    "found": "2026-10-20",
-   "parse_miss": "2026-12-28T04:46:09+00:00"
+   "parse_miss": "2026-12-28T06:56:33+00:00"
   },
   "7678": {
    "miss": "2026-12-27"
@@ -1250,7 +1250,7 @@
   "6571": {
    "page": "https://www.qbnet.jp/ir/library/monthly/",
    "found": "2026-10-17",
-   "parse_miss": "2026-12-28T04:46:09+00:00"
+   "parse_miss": "2026-12-28T06:56:33+00:00"
   },
   "9145": {
    "miss": "2026-12-27"
@@ -1276,7 +1276,7 @@
   "556A": {
    "page": "https://corp.inuneko-seikatsu.co.jp/press/20261029_pr/",
    "found": "2026-10-31",
-   "parse_miss": "2026-12-28T04:46:09+00:00"
+   "parse_miss": "2026-12-28T06:56:33+00:00"
   },
   "5888": {
    "page": "https://www.daiwa-cycle.co.jp",
@@ -1291,7 +1291,7 @@
   "9876": {
    "page": "https://www.cox-online.co.jp/ir/library/data.html",
    "found": "2026-12-21",
-   "parse_miss": "2026-12-28T04:46:09+00:00"
+   "parse_miss": "2026-12-28T06:56:33+00:00"
   },
   "7127": {
    "miss": "2026-12-27"
@@ -1313,7 +1313,7 @@
   "7112": {
    "page": "https://www.cube-co.com/ja/news/mark-lona/mark-lona-23w_sdgs.html",
    "found": "2026-10-17",
-   "parse_miss": "2026-12-28T04:46:09+00:00"
+   "parse_miss": "2026-12-28T06:56:33+00:00"
   },
   "9941": {
    "page": "https://www.taiyo-bussan.co.jp/2026/ir/2027%e5%b9%b4%ef%bc%99%e6%9c%88%e6%9c%9f%ef%bc%91%ef%bc%91%e6%9c%88%e5%ba%a6%e3%80%80%e6%9c%88%e6%ac%a1%e6%a5%ad%e7%b8%be%ef%bc%88%e5%a3%b2%e4%b8%8a%e9%ab%98%ef%bc%89%e9%80%9f%e5%a0%b1%e3%82%92/",
@@ -1322,7 +1322,7 @@
   "2687": {
    "page": "https://www.cvs-bayarea.co.jp/ir/monthly/",
    "found": "2026-10-23",
-   "parse_miss": "2026-12-28T04:46:09+00:00"
+   "parse_miss": "2026-12-28T06:56:33+00:00"
   },
   "7043": {
    "miss": "2026-12-27"
@@ -1333,12 +1333,12 @@
   "4911": {
    "page": "https://corp.shiseido.com",
    "found": "2026-11-10",
-   "parse_miss": "2026-12-28T04:46:09+00:00"
+   "parse_miss": "2026-12-28T06:56:33+00:00"
   },
   "2124": {
    "page": "https://corp.jac-recruitment.jp",
    "found": "2026-12-19",
-   "parse_miss": "2026-12-28T04:46:09+00:00"
+   "parse_miss": "2026-12-28T06:56:33+00:00"
   },
   "3237": {
    "page": "https://intrance.jp/ir/2027%e5%b9%b4%ef%bc%93%e6%9c%88%e6%9c%9f11%e6%9c%88%e5%ba%a6-%ef%bd%87%ef%bd%90%ef%bd%95%e3%82%b5%e3%83%bc%e3%83%90%e8%b2%a9%e5%a3%b2-%e6%9c%88%e6%ac%a1%e5%8f%97%e6%b3%a8%e9%80%9f%e5%a0%b1/",
@@ -2175,7 +2175,7 @@
      "doc": "https://www.nitorihd.co.jp/ir/performance/sales.html"
     }
    },
-   "ts": "2026-12-28T06:19:47+00:00"
+   "ts": "2026-12-28T06:56:33+00:00"
   },
   "9983": {
    "name": "ファストリ",
@@ -28996,7 +28996,7 @@
      "doc": "https://www.arcs-g.co.jp/ir/monthly-performance/index.html"
     }
    },
-   "ts": "2026-12-28T06:19:47+00:00"
+   "ts": "2026-12-28T06:56:33+00:00"
   },
   "7532": {
    "name": "ＰＰＩＨ",
@@ -29013,7 +29013,7 @@
      "doc": "https://ppih.co.jp/ir/highlight/monthly/"
     }
    },
-   "ts": "2026-12-28T06:19:47+00:00",
+   "ts": "2026-12-28T06:56:33+00:00",
    "pdf_ts": "2026-12-27T01:04:05+00:00",
    "pdf": {
     "2018-01": {
@@ -41502,7 +41502,7 @@
      "doc": "https://www.mrmaxhd.co.jp/ir/ir-library/monthly/"
     }
    },
-   "ts": "2026-12-28T06:02:36+00:00",
+   "ts": "2026-12-28T06:56:33+00:00",
    "pdf_ts": "2026-12-28T00:58:50+00:00",
    "pdf": {
     "2022-04": {
@@ -42568,7 +42568,7 @@
      "doc": "https://www.royal-holdings.co.jp/ir/finance/sales/"
     }
    },
-   "ts": "2026-12-28T06:19:47+00:00"
+   "ts": "2026-12-28T06:56:33+00:00"
   },
   "7561": {
    "name": "ハークスレイホールディングス",
@@ -45863,7 +45863,7 @@
    "name": "ブックオフＧＨＤ",
    "page": "https://www.bookoffgroup.co.jp/",
    "months": {},
-   "ts": "2026-12-28T06:02:36+00:00",
+   "ts": "2026-12-28T06:56:33+00:00",
    "pdf_ts": "2026-12-28T01:36:27+00:00",
    "pdf": {
     "2026-08": {
@@ -47036,7 +47036,7 @@
    "name": "チヨダ",
    "page": "https://www.chiyodagrp.co.jp/ir/",
    "months": {},
-   "ts": "2026-12-28T06:02:36+00:00",
+   "ts": "2026-12-28T06:56:33+00:00",
    "updated": "2026-11-04",
    "pdf_ts": "2026-12-28T00:58:50+00:00",
    "pdf": {
@@ -61733,14 +61733,14 @@
      "doc": "https://www.village-v.co.jp/company/ir/sales_trend/"
     }
    },
-   "ts": "2026-12-28T06:02:36+00:00",
+   "ts": "2026-12-28T06:56:33+00:00",
    "pdf_ts": "2026-12-27T02:04:43+00:00"
   },
   "9973": {
    "name": "ＫＯＺＯホールディングス",
    "page": "https://kozohd.co.jp",
    "months": {},
-   "ts": "2026-12-28T06:02:36+00:00",
+   "ts": "2026-12-28T06:56:33+00:00",
    "pdf_ts": "2026-12-28T01:17:36+00:00",
    "pdf": {
     "2021-01": {
@@ -67750,7 +67750,7 @@
    "name": "ポプラ",
    "page": "https://www.poplar-cvs.co.jp",
    "months": {},
-   "ts": "2026-12-28T06:02:36+00:00",
+   "ts": "2026-12-28T06:56:33+00:00",
    "pdf_ts": "2026-12-28T01:17:36+00:00",
    "pdf": {
     "2026-03": {
@@ -71349,7 +71349,7 @@
      "doc": "https://www.createsdhd.co.jp/ir/monthly/"
     }
    },
-   "ts": "2026-12-28T06:19:47+00:00"
+   "ts": "2026-12-28T06:56:33+00:00"
   },
   "8273": {
    "name": "イズミ",
@@ -72514,7 +72514,7 @@
      "doc": "https://ssl4.eir-parts.net/V4Public/eir/8153/ja/announcement/announcement_24.js"
     }
    },
-   "ts": "2026-12-28T06:19:47+00:00"
+   "ts": "2026-12-28T06:56:33+00:00"
   },
   "7643": {
    "name": "ダイイチ",
@@ -76913,36 +76913,36 @@
    "name": "パレモ・ＨＤ",
    "page": "https://palemo.co.jp/news/finance",
    "months": {},
-   "ts": "2026-12-28T06:02:36+00:00",
-   "pdf_ts": "2026-12-28T01:17:36+00:00",
+   "ts": "2026-12-28T06:56:33+00:00",
+   "pdf_ts": "2026-12-28T06:56:33+00:00",
    "pdf": {
     "2026-03": {
-     "doc": "https://palemo.co.jp/wp-content/uploads/2026/03/月次売上高前年比情報に関するお知らせ202603.pdf",
+     "doc": "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
      "yoy": 101.6,
      "metric": "売上高"
     },
     "2026-04": {
-     "doc": "https://palemo.co.jp/wp-content/uploads/2026/04/月次売上高前年比情報に関するお知らせ202604.pdf",
+     "doc": "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
      "yoy": 98.2,
      "metric": "売上高"
     },
     "2026-05": {
-     "doc": "https://palemo.co.jp/wp-content/uploads/2026/05/月次売上高前年比情報に関するお知らせ202605.pdf",
+     "doc": "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
      "yoy": 98.8,
      "metric": "売上高"
     },
     "2026-06": {
-     "doc": "https://palemo.co.jp/wp-content/uploads/2026/06/月次売上高前年比情報に関するお知らせ202606-1.pdf",
+     "doc": "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
      "yoy": 94.1,
      "metric": "売上高"
     },
     "2026-07": {
-     "doc": "https://palemo.co.jp/wp-content/uploads/2026/07/月次売上高前年比情報に関するお知らせ202607.pdf",
+     "doc": "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
      "yoy": 87.3,
      "metric": "売上高"
     },
     "2026-08": {
-     "doc": "https://palemo.co.jp/wp-content/uploads/2026/08/月次売上高前年比情報に関するお知らせ202608.pdf",
+     "doc": "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
      "yoy": 94.4,
      "metric": "売上高"
     },
@@ -77007,12 +77007,12 @@
      "metric": "売上高"
     },
     "2026-09": {
-     "doc": "https://palemo.co.jp/wp-content/uploads/2026/09/月次売上高前年比情報に関するお知らせ202609.pdf",
+     "doc": "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
      "yoy": 98.0,
      "metric": "売上高"
     },
     "2026-10": {
-     "doc": "https://palemo.co.jp/wp-content/uploads/2026/10/月次売上高前年比情報に関するお知らせ202610.pdf",
+     "doc": "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
      "yoy": 92.7,
      "metric": "売上高"
     },
@@ -77092,7 +77092,7 @@
      "metric": "売上高"
     },
     "2026-11": {
-     "doc": "https://palemo.co.jp/wp-content/uploads/2026/11/月次売上高前年比情報に関するお知らせ202611.pdf",
+     "doc": "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
      "yoy": 89.0,
      "metric": "売上高"
     }
@@ -77101,33 +77101,33 @@
     "売上高": {
      "2026-03": [
       101.6,
-      "https://palemo.co.jp/wp-content/uploads/2026/04/月次売上高前年比情報に関するお知らせ202604.pdf",
-      "2026-05-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2026-04": [
       98.2,
-      "https://palemo.co.jp/wp-content/uploads/2026/04/月次売上高前年比情報に関するお知らせ202604.pdf",
-      "2026-05-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2026-05": [
       98.8,
-      "https://palemo.co.jp/wp-content/uploads/2026/05/月次売上高前年比情報に関するお知らせ202605.pdf",
-      "2026-06-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2026-06": [
       94.1,
-      "https://palemo.co.jp/wp-content/uploads/2026/06/月次売上高前年比情報に関するお知らせ202606-1.pdf",
-      "2026-07-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2026-07": [
       87.3,
-      "https://palemo.co.jp/wp-content/uploads/2026/07/月次売上高前年比情報に関するお知らせ202607.pdf",
-      "2026-08-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2026-08": [
       94.4,
-      "https://palemo.co.jp/wp-content/uploads/2026/08/月次売上高前年比情報に関するお知らせ202608.pdf",
-      "2026-09-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2025-03": [
       84.9,
@@ -77213,33 +77213,33 @@
     "客数": {
      "2026-03": [
       98.6,
-      "https://palemo.co.jp/wp-content/uploads/2026/04/月次売上高前年比情報に関するお知らせ202604.pdf",
-      "2026-05-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2026-04": [
       98.4,
-      "https://palemo.co.jp/wp-content/uploads/2026/04/月次売上高前年比情報に関するお知らせ202604.pdf",
-      "2026-05-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2026-05": [
       102.1,
-      "https://palemo.co.jp/wp-content/uploads/2026/05/月次売上高前年比情報に関するお知らせ202605.pdf",
-      "2026-06-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2026-06": [
       97.9,
-      "https://palemo.co.jp/wp-content/uploads/2026/06/月次売上高前年比情報に関するお知らせ202606-1.pdf",
-      "2026-07-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2026-07": [
       89.1,
-      "https://palemo.co.jp/wp-content/uploads/2026/07/月次売上高前年比情報に関するお知らせ202607.pdf",
-      "2026-08-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2026-08": [
       97.7,
-      "https://palemo.co.jp/wp-content/uploads/2026/08/月次売上高前年比情報に関するお知らせ202608.pdf",
-      "2026-09-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2025-03": [
       78.7,
@@ -77325,33 +77325,33 @@
     "客単価": {
      "2026-03": [
       103.0,
-      "https://palemo.co.jp/wp-content/uploads/2026/04/月次売上高前年比情報に関するお知らせ202604.pdf",
-      "2026-05-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2026-04": [
       99.8,
-      "https://palemo.co.jp/wp-content/uploads/2026/04/月次売上高前年比情報に関するお知らせ202604.pdf",
-      "2026-05-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2026-05": [
       96.8,
-      "https://palemo.co.jp/wp-content/uploads/2026/05/月次売上高前年比情報に関するお知らせ202605.pdf",
-      "2026-06-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2026-06": [
       96.1,
-      "https://palemo.co.jp/wp-content/uploads/2026/06/月次売上高前年比情報に関するお知らせ202606-1.pdf",
-      "2026-07-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2026-07": [
       98.0,
-      "https://palemo.co.jp/wp-content/uploads/2026/07/月次売上高前年比情報に関するお知らせ202607.pdf",
-      "2026-08-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2026-08": [
       96.6,
-      "https://palemo.co.jp/wp-content/uploads/2026/08/月次売上高前年比情報に関するお知らせ202608.pdf",
-      "2026-09-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2025-03": [
       107.9,
@@ -77437,33 +77437,33 @@
     "売上高#2": {
      "2026-03": [
       103.8,
-      "https://palemo.co.jp/wp-content/uploads/2026/04/月次売上高前年比情報に関するお知らせ202604.pdf",
-      "2026-05-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2026-04": [
       100.6,
-      "https://palemo.co.jp/wp-content/uploads/2026/04/月次売上高前年比情報に関するお知らせ202604.pdf",
-      "2026-05-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2026-05": [
       99.7,
-      "https://palemo.co.jp/wp-content/uploads/2026/05/月次売上高前年比情報に関するお知らせ202605.pdf",
-      "2026-06-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2026-06": [
       92.7,
-      "https://palemo.co.jp/wp-content/uploads/2026/06/月次売上高前年比情報に関するお知らせ202606-1.pdf",
-      "2026-07-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2026-07": [
       90.3,
-      "https://palemo.co.jp/wp-content/uploads/2026/07/月次売上高前年比情報に関するお知らせ202607.pdf",
-      "2026-08-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2026-08": [
       101.2,
-      "https://palemo.co.jp/wp-content/uploads/2026/08/月次売上高前年比情報に関するお知らせ202608.pdf",
-      "2026-09-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2025-03": [
       94.3,
@@ -77514,33 +77514,33 @@
     "存客数": {
      "2026-03": [
       104.2,
-      "https://palemo.co.jp/wp-content/uploads/2026/04/月次売上高前年比情報に関するお知らせ202604.pdf",
-      "2026-05-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2026-04": [
       103.7,
-      "https://palemo.co.jp/wp-content/uploads/2026/04/月次売上高前年比情報に関するお知らせ202604.pdf",
-      "2026-05-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2026-05": [
       104.2,
-      "https://palemo.co.jp/wp-content/uploads/2026/05/月次売上高前年比情報に関するお知らせ202605.pdf",
-      "2026-06-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2026-06": [
       97.5,
-      "https://palemo.co.jp/wp-content/uploads/2026/06/月次売上高前年比情報に関するお知らせ202606-1.pdf",
-      "2026-07-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2026-07": [
       92.6,
-      "https://palemo.co.jp/wp-content/uploads/2026/07/月次売上高前年比情報に関するお知らせ202607.pdf",
-      "2026-08-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2026-08": [
       105.8,
-      "https://palemo.co.jp/wp-content/uploads/2026/08/月次売上高前年比情報に関するお知らせ202608.pdf",
-      "2026-09-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2025-03": [
       87.4,
@@ -77606,33 +77606,33 @@
     "客単価#2": {
      "2026-03": [
       99.6,
-      "https://palemo.co.jp/wp-content/uploads/2026/04/月次売上高前年比情報に関するお知らせ202604.pdf",
-      "2026-05-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2026-04": [
       97.0,
-      "https://palemo.co.jp/wp-content/uploads/2026/04/月次売上高前年比情報に関するお知らせ202604.pdf",
-      "2026-05-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2026-05": [
       95.7,
-      "https://palemo.co.jp/wp-content/uploads/2026/05/月次売上高前年比情報に関するお知らせ202605.pdf",
-      "2026-06-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2026-06": [
       95.1,
-      "https://palemo.co.jp/wp-content/uploads/2026/06/月次売上高前年比情報に関するお知らせ202606-1.pdf",
-      "2026-07-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2026-07": [
       97.5,
-      "https://palemo.co.jp/wp-content/uploads/2026/07/月次売上高前年比情報に関するお知らせ202607.pdf",
-      "2026-08-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2026-08": [
       95.7,
-      "https://palemo.co.jp/wp-content/uploads/2026/08/月次売上高前年比情報に関するお知らせ202608.pdf",
-      "2026-09-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2025-03": [
       107.9,
@@ -77698,33 +77698,33 @@
     "期末店舗数": {
      "2026-03": [
       224.0,
-      "https://palemo.co.jp/wp-content/uploads/2026/04/月次売上高前年比情報に関するお知らせ202604.pdf",
-      "2026-05-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2026-04": [
       224.0,
-      "https://palemo.co.jp/wp-content/uploads/2026/04/月次売上高前年比情報に関するお知らせ202604.pdf",
-      "2026-05-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2026-05": [
       226.0,
-      "https://palemo.co.jp/wp-content/uploads/2026/05/月次売上高前年比情報に関するお知らせ202605.pdf",
-      "2026-06-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2026-06": [
       226.0,
-      "https://palemo.co.jp/wp-content/uploads/2026/06/月次売上高前年比情報に関するお知らせ202606-1.pdf",
-      "2026-07-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2026-07": [
       228.0,
-      "https://palemo.co.jp/wp-content/uploads/2026/07/月次売上高前年比情報に関するお知らせ202607.pdf",
-      "2026-08-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2026-08": [
       227.0,
-      "https://palemo.co.jp/wp-content/uploads/2026/08/月次売上高前年比情報に関するお知らせ202608.pdf",
-      "2026-09-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2025-03": [
       242.0,
@@ -77760,13 +77760,13 @@
     "売上高#3": {
      "2026-09": [
       98.0,
-      "https://palemo.co.jp/wp-content/uploads/2026/10/月次売上高前年比情報に関するお知らせ202610.pdf",
-      "2026-11-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2026-10": [
       92.7,
-      "https://palemo.co.jp/wp-content/uploads/2026/10/月次売上高前年比情報に関するお知らせ202610.pdf",
-      "2026-11-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2025-09": [
       97.0,
@@ -77800,20 +77800,20 @@
      ],
      "2026-11": [
       89.0,
-      "https://palemo.co.jp/wp-content/uploads/2026/11/月次売上高前年比情報に関するお知らせ202611.pdf",
-      "2026-12-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ]
     },
     "客数#2": {
      "2026-09": [
       99.2,
-      "https://palemo.co.jp/wp-content/uploads/2026/10/月次売上高前年比情報に関するお知らせ202610.pdf",
-      "2026-11-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2026-10": [
       93.2,
-      "https://palemo.co.jp/wp-content/uploads/2026/10/月次売上高前年比情報に関するお知らせ202610.pdf",
-      "2026-11-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2025-09": [
       91.7,
@@ -77877,20 +77877,20 @@
      ],
      "2026-11": [
       90.6,
-      "https://palemo.co.jp/wp-content/uploads/2026/11/月次売上高前年比情報に関するお知らせ202611.pdf",
-      "2026-12-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ]
     },
     "客単価#3": {
      "2026-09": [
       98.8,
-      "https://palemo.co.jp/wp-content/uploads/2026/10/月次売上高前年比情報に関するお知らせ202610.pdf",
-      "2026-11-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2026-10": [
       99.5,
-      "https://palemo.co.jp/wp-content/uploads/2026/10/月次売上高前年比情報に関するお知らせ202610.pdf",
-      "2026-11-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2025-09": [
       105.8,
@@ -77939,20 +77939,20 @@
      ],
      "2026-11": [
       98.2,
-      "https://palemo.co.jp/wp-content/uploads/2026/11/月次売上高前年比情報に関するお知らせ202611.pdf",
-      "2026-12-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ]
     },
     "売上高#4": {
      "2026-09": [
       97.6,
-      "https://palemo.co.jp/wp-content/uploads/2026/10/月次売上高前年比情報に関するお知らせ202610.pdf",
-      "2026-11-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2026-10": [
       92.9,
-      "https://palemo.co.jp/wp-content/uploads/2026/10/月次売上高前年比情報に関するお知らせ202610.pdf",
-      "2026-11-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2025-09": [
       101.3,
@@ -77986,20 +77986,20 @@
      ],
      "2026-11": [
       87.9,
-      "https://palemo.co.jp/wp-content/uploads/2026/11/月次売上高前年比情報に関するお知らせ202611.pdf",
-      "2026-12-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ]
     },
     "存客数#2": {
      "2026-09": [
       99.2,
-      "https://palemo.co.jp/wp-content/uploads/2026/10/月次売上高前年比情報に関するお知らせ202610.pdf",
-      "2026-11-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2026-10": [
       93.2,
-      "https://palemo.co.jp/wp-content/uploads/2026/10/月次売上高前年比情報に関するお知らせ202610.pdf",
-      "2026-11-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2025-09": [
       97.6,
@@ -78033,20 +78033,20 @@
      ],
      "2026-11": [
       89.2,
-      "https://palemo.co.jp/wp-content/uploads/2026/11/月次売上高前年比情報に関するお知らせ202611.pdf",
-      "2026-12-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ]
     },
     "客単価#4": {
      "2026-09": [
       98.4,
-      "https://palemo.co.jp/wp-content/uploads/2026/10/月次売上高前年比情報に関するお知らせ202610.pdf",
-      "2026-11-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2026-10": [
       99.7,
-      "https://palemo.co.jp/wp-content/uploads/2026/10/月次売上高前年比情報に関するお知らせ202610.pdf",
-      "2026-11-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2025-09": [
       103.8,
@@ -78095,20 +78095,20 @@
      ],
      "2026-11": [
       98.5,
-      "https://palemo.co.jp/wp-content/uploads/2026/11/月次売上高前年比情報に関するお知らせ202611.pdf",
-      "2026-12-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ]
     },
     "期末店舗数#2": {
      "2026-09": [
       227.0,
-      "https://palemo.co.jp/wp-content/uploads/2026/10/月次売上高前年比情報に関するお知らせ202610.pdf",
-      "2026-11-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2026-10": [
       226.0,
-      "https://palemo.co.jp/wp-content/uploads/2026/10/月次売上高前年比情報に関するお知らせ202610.pdf",
-      "2026-11-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ],
      "2025-09": [
       233.0,
@@ -78142,8 +78142,8 @@
      ],
      "2026-11": [
       228.0,
-      "https://palemo.co.jp/wp-content/uploads/2026/11/月次売上高前年比情報に関するお知らせ202611.pdf",
-      "2026-12-01"
+      "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
+      "2026-12-28"
      ]
     },
     "全売上高": {
@@ -78448,7 +78448,7 @@
    "name": "スターシーズ",
    "page": "https://starseeds.co.jp",
    "months": {},
-   "ts": "2026-12-28T06:02:36+00:00",
+   "ts": "2026-12-28T06:56:33+00:00",
    "pdf_ts": "2026-12-22T01:16:40+00:00",
    "pdf": {
     "2026-03": {
@@ -81181,7 +81181,7 @@
    "name": "ヨンドシーホールディングス",
    "page": "https://yondoshi.co.jp",
    "months": {},
-   "ts": "2026-12-28T06:02:36+00:00",
+   "ts": "2026-12-28T06:56:33+00:00",
    "pdf_ts": "2026-12-28T00:39:37+00:00",
    "pdf": {
     "2026-05": {
@@ -81283,7 +81283,7 @@
    "name": "バローホールディングス",
    "page": "https://valorholdings.co.jp/ir/finance/",
    "months": {},
-   "ts": "2026-12-28T06:19:47+00:00",
+   "ts": "2026-12-28T06:56:33+00:00",
    "pdf_ts": "2026-12-28T00:01:32+00:00",
    "pdf": {
     "2026-03": {
@@ -82158,7 +82158,7 @@
      "doc": "https://www.the-fuji.com/company/ir/monthly/"
     }
    },
-   "ts": "2026-12-28T06:19:47+00:00"
+   "ts": "2026-12-28T06:56:33+00:00"
   },
   "7516": {
    "name": "コーナン商事",
@@ -85581,7 +85581,7 @@
      "doc": "https://japanir.jp/wp-content/uploads/2026/10/8267-20261013-05.pdf"
     }
    },
-   "ts": "2026-12-28T06:19:47+00:00"
+   "ts": "2026-12-28T06:56:33+00:00"
   },
   "4666": {
    "name": "パーク２４",
@@ -87215,7 +87215,7 @@
      "doc": "https://kabubiz.com/getuji/getuji_stock.php?c=7630"
     }
    },
-   "ts": "2026-12-28T06:19:47+00:00"
+   "ts": "2026-12-28T06:56:33+00:00"
   },
   "2502": {
    "name": "アサヒグループ",
@@ -87226,7 +87226,7 @@
      "doc": "https://www.asahigroup-holdings.com/pdf/en/ir/financial_data/monthly_data/2026/09.pdf"
     }
    },
-   "ts": "2026-12-28T06:19:47+00:00",
+   "ts": "2026-12-28T06:56:33+00:00",
    "pdf_ts": "2026-12-28T00:01:32+00:00"
   },
   "2678": {
@@ -88244,30 +88244,30 @@
      "doc": "https://www.fgarden.co.jp/common/sysfile/irs/ID00000168binary1.pdf?1791879056"
     }
    },
-   "ts": "2026-12-28T06:02:36+00:00",
-   "pdf_ts": "2026-12-28T06:02:36+00:00",
+   "ts": "2026-12-28T06:56:33+00:00",
+   "pdf_ts": "2026-12-28T06:56:33+00:00",
    "series": {
     "対比": {
      "2026-10": [
       107.4,
-      "https://www.fgarden.co.jp/common/sysfile/irs/ID00000173binary1.pdf?1798437897",
+      "https://www.fgarden.co.jp/common/sysfile/irs/ID00000173binary1.pdf?1798441252",
       "2026-12-28"
      ],
      "2026-11": [
       94.1,
-      "https://www.fgarden.co.jp/common/sysfile/irs/ID00000173binary1.pdf?1798437897",
+      "https://www.fgarden.co.jp/common/sysfile/irs/ID00000173binary1.pdf?1798441252",
       "2026-12-28"
      ]
     },
     "対比#2": {
      "2026-10": [
       109.6,
-      "https://www.fgarden.co.jp/common/sysfile/irs/ID00000173binary1.pdf?1798437897",
+      "https://www.fgarden.co.jp/common/sysfile/irs/ID00000173binary1.pdf?1798441252",
       "2026-12-28"
      ],
      "2026-11": [
       95.4,
-      "https://www.fgarden.co.jp/common/sysfile/irs/ID00000173binary1.pdf?1798437897",
+      "https://www.fgarden.co.jp/common/sysfile/irs/ID00000173binary1.pdf?1798441252",
       "2026-12-28"
      ]
     }
@@ -88306,7 +88306,7 @@
      "doc": "https://www.baroque-global.com/jp/notice/download/428/7583"
     }
    },
-   "ts": "2026-12-28T06:02:36+00:00",
+   "ts": "2026-12-28T06:56:33+00:00",
    "pdf_ts": "2026-12-28T00:58:50+00:00",
    "pdf": {
     "2026-03": {
@@ -111553,7 +111553,7 @@
      "doc": "https://www.lifecorp.jp/company/ir/financial/monthly/"
     }
    },
-   "ts": "2026-12-28T06:19:47+00:00",
+   "ts": "2026-12-28T06:56:33+00:00",
    "pdf_ts": "2026-12-28T00:39:37+00:00",
    "pdf": {
     "2024-08": {
@@ -111760,7 +111760,7 @@
      "doc": "https://www.ainj.co.jp/corporate/assets/upload/news/monthly_report_202608_English_Consolidated.pdf"
     }
    },
-   "ts": "2026-12-28T06:19:47+00:00",
+   "ts": "2026-12-28T06:56:33+00:00",
    "pdf_ts": "2026-12-28T00:01:32+00:00"
   },
   "7585": {
@@ -111776,7 +111776,7 @@
      "doc": "https://kannanmaru.co.jp/wp-content/uploads/2026/09/202608MonthlyFlashReport.pdf"
     }
    },
-   "ts": "2026-12-28T06:02:36+00:00",
+   "ts": "2026-12-28T06:56:33+00:00",
    "pdf_ts": "2026-12-28T01:17:36+00:00",
    "pdf": {
     "2026-07": {
@@ -114948,7 +114948,7 @@
      "doc": "https://www.release.tdnet.info/inbs/140120261002545594.pdf"
     }
    },
-   "ts": "2026-12-28T06:02:36+00:00"
+   "ts": "2026-12-28T06:56:33+00:00"
   },
   "3160": {
    "name": "大光",
@@ -115003,7 +115003,7 @@
      "doc": "https://thg-hd.com/wp/wp-content/uploads/2026/10/2026年9月の月次売上高（速報）に関するお知らせ.pdf#new_tab"
     }
    },
-   "ts": "2026-12-28T06:02:36+00:00",
+   "ts": "2026-12-28T06:56:33+00:00",
    "pdf_ts": "2026-12-28T01:17:36+00:00",
    "pdf": {
     "2026-04": {
@@ -115084,8 +115084,8 @@
      "doc": "https://www.release.tdnet.info/inbs/140120261005546082.pdf"
     }
    },
-   "ts": "2026-12-28T04:46:09+00:00",
-   "pdf_ts": "2026-12-28T04:46:09+00:00",
+   "ts": "2026-12-28T06:56:33+00:00",
+   "pdf_ts": "2026-12-28T06:56:33+00:00",
    "pdf": {
     "2025-01": {
      "doc": "https://contents.xj-storage.jp/xcontents/AS02676/4329d4e6/37aa/455b/b9d8/89fd9055214c/140120260805510399.pdf",
@@ -115935,7 +115935,7 @@
      "doc": "https://ir.hamayuu.co.jp/ja/ir/news/news-7041927872435864695/main/0/link/pdffile.pdf"
     }
    },
-   "ts": "2026-12-28T06:02:36+00:00",
+   "ts": "2026-12-28T06:56:33+00:00",
    "pdf_ts": "2026-12-28T01:17:36+00:00",
    "pdf": {
     "2026-08": {
@@ -116472,7 +116472,7 @@
      "doc": "https://www.juntendo.co.jp/article_source/data/news/files/99cd5124165f6a8103cf12fee75a87d72759096e.pdf"
     }
    },
-   "ts": "2026-12-28T06:02:36+00:00",
+   "ts": "2026-12-28T06:56:33+00:00",
    "pdf_ts": "2026-12-28T01:17:36+00:00",
    "series": {
     "ホームセンター": {
@@ -117426,7 +117426,7 @@
      "doc": "https://www.asmo1.co.jp/wp-content/uploads/2026/09/2026%E5%B9%B48%E6%9C%88%E5%BA%A6%E3%80%80%E6%9C%88%E6%AC%A1%E5%AE%9F%E7%B8%BE%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B.pdf"
     }
    },
-   "ts": "2026-12-28T06:02:36+00:00",
+   "ts": "2026-12-28T06:56:33+00:00",
    "pdf_ts": "2026-12-28T01:17:36+00:00",
    "series": {
     "アスモ": {
@@ -117636,7 +117636,7 @@
      "doc": "https://amiyakitei.co.jp/prd/wordpress/wp-content/uploads/2026/10/連結月次売上前年比較推移表_202609.pdf"
     }
    },
-   "ts": "2026-12-28T06:02:36+00:00",
+   "ts": "2026-12-28T06:56:33+00:00",
    "pdf_ts": "2026-12-28T00:58:50+00:00",
    "pdf": {
     "2026-04": {
@@ -121454,7 +121454,7 @@
      "doc": "https://www.doutor.co.jp/about_us/ir/report/monthly/pdf/20261013100709.pdf"
     }
    },
-   "ts": "2026-12-28T06:19:47+00:00"
+   "ts": "2026-12-28T06:56:33+00:00"
   },
   "3195": {
    "name": "ジェネレーションパス",
@@ -121501,7 +121501,7 @@
      "doc": "https://contents.xj-storage.jp/xcontents/AS02643/60489e12/10d5/4786/9a6e/e4aac44f8a95/140120260915536656.pdf"
     }
    },
-   "ts": "2026-12-28T06:02:36+00:00"
+   "ts": "2026-12-28T06:56:33+00:00"
   },
   "3370": {
    "name": "フジタコーポレーション",
@@ -122451,7 +122451,7 @@
      "doc": "https://www.wacoalholdings.jp/ir/monthlydata/"
     }
    },
-   "ts": "2026-12-28T06:19:47+00:00",
+   "ts": "2026-12-28T06:56:33+00:00",
    "pdf_ts": "2026-12-28T00:01:32+00:00",
    "series": {
     "（株）ワコール": {
@@ -130216,7 +130216,7 @@
      "doc": "https://www.release.tdnet.info/inbs/140120261002545058.pdf"
     }
    },
-   "ts": "2026-12-28T06:19:47+00:00"
+   "ts": "2026-12-28T06:56:33+00:00"
   },
   "2695": {
    "name": "くら寿司",
@@ -130279,7 +130279,7 @@
      "doc": "https://ssl4.eir-parts.net/doc/8142/announcement4/124861/00.pdf"
     }
    },
-   "ts": "2026-12-28T06:02:36+00:00"
+   "ts": "2026-12-28T06:56:33+00:00"
   },
   "3222": {
    "name": "ＵＳＭＨ",
@@ -130310,7 +130310,7 @@
      "doc": "https://www.usmh.co.jp/ir/monthly_reports"
     }
    },
-   "ts": "2026-12-28T06:19:47+00:00"
+   "ts": "2026-12-28T06:56:33+00:00"
   },
   "3612": {
    "name": "ワールド",
@@ -130479,7 +130479,7 @@
      "doc": "https://www2.jpx.co.jp/disc/26690/140120261006546432.pdf"
     }
    },
-   "ts": "2026-12-28T06:02:36+00:00"
+   "ts": "2026-12-28T06:56:33+00:00"
   },
   "2722": {
    "name": "ＩＫホールディングス",
@@ -130502,7 +130502,7 @@
      "doc": "https://www.ai-kei.co.jp/files/434514dce0441379e16d07ed01296877.pdf"
     }
    },
-   "ts": "2026-12-28T06:02:36+00:00",
+   "ts": "2026-12-28T06:56:33+00:00",
    "pdf_ts": "2026-12-28T01:17:36+00:00",
    "pdf": {
     "2025-12": {
@@ -130571,7 +130571,7 @@
      "doc": "https://www.honeys.co.jp/ir/data"
     }
    },
-   "ts": "2026-12-28T06:02:36+00:00"
+   "ts": "2026-12-28T06:56:33+00:00"
   },
   "3196": {
    "name": "ホットランドホールディングス",
@@ -130614,7 +130614,7 @@
      "doc": "https://ir.hotland.co.jp/policy/monthlyinfo/"
     }
    },
-   "ts": "2026-12-28T06:02:36+00:00"
+   "ts": "2026-12-28T06:56:33+00:00"
   },
   "3395": {
    "name": "サンマルクホールディングス",
@@ -130677,7 +130677,7 @@
      "doc": "https://contents.xj-storage.jp/xcontents/AS03932/ae3b9608/46b5/495a/870a/b2eb58fc7efc/20261008151516158s.pdf"
     }
    },
-   "ts": "2026-12-28T06:02:36+00:00",
+   "ts": "2026-12-28T06:56:33+00:00",
    "pdf_ts": "2026-12-28T01:17:36+00:00"
   },
   "6073": {
@@ -130841,7 +130841,7 @@
      "doc": "https://www.people-kk.co.jp/global-image/units/upfiles/205321-1-20260917172552_b6aaba410e6540.pdf"
     }
    },
-   "ts": "2026-12-28T06:02:36+00:00",
+   "ts": "2026-12-28T06:56:33+00:00",
    "pdf_ts": "2026-12-27T01:04:05+00:00",
    "pdf": {
     "2024-01": {
@@ -131167,7 +131167,7 @@
      "doc": "https://www.treasurefactory.co.jp/ir/monthly.html"
     }
    },
-   "ts": "2026-12-28T06:02:36+00:00"
+   "ts": "2026-12-28T06:56:33+00:00"
   },
   "8279": {
    "name": "ヤオコー",
@@ -134738,7 +134738,7 @@
      "doc": "https://www.rockfield.co.jp/ir/library/monthly/"
     }
    },
-   "ts": "2026-12-28T06:02:36+00:00"
+   "ts": "2026-12-28T06:56:33+00:00"
   },
   "3077": {
    "name": "ホリイフード",
@@ -135960,7 +135960,7 @@
      "doc": "https://contents.xj-storage.jp/xcontents/AS99965/5f8b2cae/33d3/4679/a620/69265d365b2f/140120261008548139.pdf"
     }
    },
-   "ts": "2026-12-28T06:02:36+00:00",
+   "ts": "2026-12-28T06:56:33+00:00",
    "pdf_ts": "2026-12-28T00:58:50+00:00",
    "pdf": {
     "2025-04": {
@@ -146490,7 +146490,7 @@
      "doc": "https://www.komeri.bit.or.jp/ir/monthlytrend/"
     }
    },
-   "ts": "2026-12-28T06:19:47+00:00",
+   "ts": "2026-12-28T06:56:33+00:00",
    "pdf_ts": "2026-12-28T00:01:32+00:00",
    "pdf": {
     "2026-04": {
@@ -149353,7 +149353,7 @@
      "doc": "https://www.okuwa.net/ir/monthly/"
     }
    },
-   "ts": "2026-12-28T06:02:36+00:00",
+   "ts": "2026-12-28T06:56:33+00:00",
    "updated": "2026-12-28"
   },
   "7679": {
@@ -150383,7 +150383,7 @@
    "name": "フェスタリアホールディングス",
    "page": "https://www.festaria.co.jp/company/ir/",
    "months": {},
-   "ts": "2026-12-28T06:02:36+00:00",
+   "ts": "2026-12-28T06:56:33+00:00",
    "pdf_ts": "2026-12-28T01:17:36+00:00",
    "pdf": {
     "2026-09": {
@@ -152154,7 +152154,7 @@
    "name": "太洋物産",
    "page": "https://www.taiyo-bussan.co.jp/2026/ir/2027%e5%b9%b4%ef%bc%99%e6%9c%88%e6%9c%9f%ef%bc%91%ef%bc%91%e6%9c%88%e5%ba%a6%e3%80%80%e6%9c%88%e6%ac%a1%e6%a5%ad%e7%b8%be%ef%bc%88%e5%a3%b2%e4%b8%8a%e9%ab%98%ef%bc%89%e9%80%9f%e5%a0%b1%e3%82%92/",
    "months": {},
-   "ts": "2026-12-28T06:02:36+00:00",
+   "ts": "2026-12-28T06:56:33+00:00",
    "pdf_ts": "2026-12-28T01:17:36+00:00",
    "pdf": {
     "2026-10": {
@@ -152174,7 +152174,7 @@
  "note": "회사가 제 사이트에 올린 월차 표에서 읽는다. 값은 전년동월비(%)뿐이고 금액은 없다. 회계연도가 적힌 표는 그 해로 읽으므로 옛 회계연도 표를 함께 싣는 회사는 이력이 길다.",
  "companies": 185,
  "months": 3720,
- "ts": "2026-12-28T06:49:02+00:00",
+ "ts": "2026-12-28T07:06:35+00:00",
  "done": [
   "https://amiyakitei.co.jp/prd/wordpress/wp-content/uploads/2025/04/●連結開示-202503.pdf",
   "https://amiyakitei.co.jp/prd/wordpress/wp-content/uploads/2026/04/monthly_newsflash1097.pdf",
@@ -152970,6 +152970,7 @@
   "https://palemo.co.jp/wp-content/uploads/2026/09/月次売上高前年比情報に関するお知らせ202609.pdf",
   "https://palemo.co.jp/wp-content/uploads/2026/10/月次売上高前年比情報に関するお知らせ202610.pdf",
   "https://palemo.co.jp/wp-content/uploads/2026/11/月次売上高前年比情報に関するお知らせ202611.pdf",
+  "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf",
   "https://ppih.co.jp/ir/highlight/monthly/pdf/month_2006.pdf",
   "https://ppih.co.jp/ir/highlight/monthly/pdf/month_2007.pdf",
   "https://ppih.co.jp/ir/highlight/monthly/pdf/month_2008.pdf",
@@ -165777,43 +165778,43 @@
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/ee27e852/8907/40b7/91ea/fdd977e14949/140120191001403374.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/3ab31288/f134/4287/9f33/ac136d9c233e/140120190902493622.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/442203b3/d091/415e/a366/15a181fab256/140120190801480848.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/078757f1/ec82/4de6/83bb/8ae4c5d2cdf8/140120190701465437.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/7e8aff10/0d67/4622/bfbb/f786dde0f416/140120190603444543.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/f782615a/d198/4095/a17a/0073113d06ba/140120190507415055.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/5ba5b604/563b/4f7d/b0fc/d87b32691099/140120190401498733.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/eae55571/0fcc/42c6/9bc2/637817684851/140120190301484677.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/bf157890/b82a/4126/914a/5b9f05ad84f1/140120190201468063.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/1c9cdd14/5348/432a/ba32/bbbd4bd362b7/140120190104456448.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://contents.xj-storage.jp/xcontents/AS91042/6aa94cdf/84d7/489e/9ba8/acd6e220dff5/140120180410408284.pdf": {
    "reason": "표없음",
@@ -194546,6 +194547,22 @@
   "https://www.fgarden.co.jp/common/sysfile/irs/ID00000166binary1.pdf?1798437897": {
    "reason": "표없음",
    "day": "2026-12-28"
+  },
+  "https://www.fgarden.co.jp/common/sysfile/irs/ID00000173binary1.pdf?1798441252": {
+   "reason": "표없음",
+   "day": "2026-12-28"
+  },
+  "https://www.fgarden.co.jp/common/sysfile/irs/ID00000171binary1.pdf?1798441252": {
+   "reason": "표없음",
+   "day": "2026-12-28"
+  },
+  "https://www.fgarden.co.jp/common/sysfile/irs/ID00000168binary1.pdf?1798441252": {
+   "reason": "표없음",
+   "day": "2026-12-28"
+  },
+  "https://www.fgarden.co.jp/common/sysfile/irs/ID00000166binary1.pdf?1798441252": {
+   "reason": "표없음",
+   "day": "2026-12-28"
   }
  },
  "pdf_months": 4375,
@@ -194870,23 +194887,23 @@
  },
  "cursor": 56,
  "attempts": {
-  "9020": "2026-12-28T06:19:47+00:00",
-  "7453": "2026-12-28T06:19:47+00:00",
-  "8237": "2026-12-28T04:46:09+00:00",
-  "1379": "2026-12-28T04:46:09+00:00",
-  "2752": "2026-12-28T06:19:47+00:00",
+  "9020": "2026-12-28T06:56:33+00:00",
+  "7453": "2026-12-28T06:56:33+00:00",
+  "8237": "2026-12-28T06:56:33+00:00",
+  "1379": "2026-12-28T06:56:33+00:00",
+  "2752": "2026-12-28T06:56:33+00:00",
   "9251": "2026-12-28T06:19:47+00:00",
-  "2735": "2026-12-28T06:02:36+00:00",
-  "3069": "2026-12-28T04:46:09+00:00",
-  "8165": "2026-12-28T06:19:47+00:00",
-  "8798": "2026-12-28T04:46:09+00:00",
+  "2735": "2026-12-28T06:56:33+00:00",
+  "3069": "2026-12-28T06:56:33+00:00",
+  "8165": "2026-12-28T06:56:33+00:00",
+  "8798": "2026-12-28T06:56:33+00:00",
   "9983": "2026-12-28T06:39:01+00:00",
   "3382": "2026-12-28T06:39:01+00:00",
-  "8267": "2026-12-28T06:19:47+00:00",
-  "2502": "2026-12-28T06:19:47+00:00",
-  "7532": "2026-12-28T06:19:47+00:00",
+  "8267": "2026-12-28T06:56:33+00:00",
+  "2502": "2026-12-28T06:56:33+00:00",
+  "7532": "2026-12-28T06:56:33+00:00",
   "7550": "2026-12-28T06:39:01+00:00",
-  "9843": "2026-12-28T06:19:47+00:00",
+  "9843": "2026-12-28T06:56:33+00:00",
   "9021": "2026-12-28T06:39:01+00:00",
   "3563": "2026-12-28T06:39:01+00:00",
   "3099": "2026-12-28T06:39:01+00:00",
@@ -194900,7 +194917,7 @@
   "9142": "2026-12-28T06:39:01+00:00",
   "9831": "2026-12-28T06:39:01+00:00",
   "3189": "2026-12-27T00:05:32+00:00",
-  "4015": "2026-12-28T04:46:09+00:00",
+  "4015": "2026-12-28T06:56:33+00:00",
   "6059": "2026-12-27T00:05:32+00:00",
   "352A": "2026-12-27T00:05:32+00:00",
   "4880": "2026-12-27T00:05:32+00:00",
@@ -194908,7 +194925,7 @@
   "4019": "2026-12-27T00:05:32+00:00",
   "4177": "2026-12-27T00:05:32+00:00",
   "9854": "2026-12-27T00:05:32+00:00",
-  "386A": "2026-12-28T04:46:09+00:00",
+  "386A": "2026-12-28T06:56:33+00:00",
   "7625": "2026-12-27T00:05:32+00:00",
   "9223": "2026-12-27T00:05:32+00:00",
   "7544": "2026-12-27T00:05:32+00:00",
@@ -194920,12 +194937,12 @@
   "2997": "2026-12-27T00:05:32+00:00",
   "7422": "2026-12-27T00:05:32+00:00",
   "6548": "2026-12-27T00:05:32+00:00",
-  "2736": "2026-12-28T06:02:36+00:00",
+  "2736": "2026-12-28T06:56:33+00:00",
   "6537": "2026-12-27T00:05:32+00:00",
-  "7138": "2026-12-28T04:46:09+00:00",
+  "7138": "2026-12-28T06:56:33+00:00",
   "9399": "2026-12-27T00:05:32+00:00",
   "7615": "2026-12-27T00:05:32+00:00",
-  "7062": "2026-12-28T04:46:09+00:00",
+  "7062": "2026-12-28T06:56:33+00:00",
   "2926": "2026-12-27T00:05:32+00:00",
   "3910": "2026-12-27T00:05:32+00:00",
   "3174": "2026-12-27T00:05:32+00:00",
@@ -194953,21 +194970,21 @@
   "9759": "2026-12-28T06:39:01+00:00",
   "7616": "2026-12-28T06:39:01+00:00",
   "3050": "2026-12-28T06:39:01+00:00",
-  "3097": "2026-12-28T06:19:47+00:00",
-  "8194": "2026-12-28T06:19:47+00:00",
-  "3148": "2026-12-28T06:19:47+00:00",
+  "3097": "2026-12-28T06:56:33+00:00",
+  "8194": "2026-12-28T06:56:33+00:00",
+  "3148": "2026-12-28T06:56:33+00:00",
   "8273": "2026-12-28T06:39:01+00:00",
-  "9627": "2026-12-28T06:19:47+00:00",
-  "9948": "2026-12-28T06:19:47+00:00",
-  "9956": "2026-12-28T06:19:47+00:00",
+  "9627": "2026-12-28T06:56:33+00:00",
+  "9948": "2026-12-28T06:56:33+00:00",
+  "9956": "2026-12-28T06:56:33+00:00",
   "7476": "2026-12-26T00:03:20+00:00",
-  "3591": "2026-12-28T06:19:47+00:00",
-  "8218": "2026-12-28T06:19:47+00:00",
+  "3591": "2026-12-28T06:56:33+00:00",
+  "8218": "2026-12-28T06:56:33+00:00",
   "7685": "2026-12-27T00:05:32+00:00",
-  "7630": "2026-12-28T06:19:47+00:00",
-  "8278": "2026-12-28T06:19:47+00:00",
-  "3222": "2026-12-28T06:19:47+00:00",
-  "9936": "2026-12-28T06:19:47+00:00",
+  "7630": "2026-12-28T06:56:33+00:00",
+  "8278": "2026-12-28T06:56:33+00:00",
+  "3222": "2026-12-28T06:56:33+00:00",
+  "9936": "2026-12-28T06:56:33+00:00",
   "8214": "2026-12-28T06:19:47+00:00",
   "2685": "2026-12-28T06:39:01+00:00",
   "9022": "2026-12-27T00:05:32+00:00",
@@ -194976,7 +194993,7 @@
   "3092": "2026-12-27T00:05:32+00:00",
   "1878": "2026-12-27T00:05:32+00:00",
   "9023": "2026-12-27T00:05:32+00:00",
-  "3387": "2026-12-28T04:46:09+00:00",
+  "3387": "2026-12-28T06:56:33+00:00",
   "3048": "2026-12-27T00:05:32+00:00",
   "8282": "2026-12-27T00:05:32+00:00",
   "2659": "2026-12-27T00:05:32+00:00",
@@ -195014,7 +195031,7 @@
   "8927": "2026-12-27T00:05:32+00:00",
   "2652": "2026-12-27T00:05:32+00:00",
   "3979": "2026-12-27T00:05:32+00:00",
-  "2991": "2026-12-28T04:46:09+00:00",
+  "2991": "2026-12-28T06:56:33+00:00",
   "2764": "2026-12-27T00:05:32+00:00",
   "369A": "2026-12-27T00:05:32+00:00",
   "4193": "2026-12-27T00:05:32+00:00",
@@ -195025,20 +195042,20 @@
   "3088": "2026-12-27T00:05:32+00:00",
   "8227": "2026-12-27T03:18:45+00:00",
   "3349": "2026-12-27T00:05:32+00:00",
-  "7581": "2026-12-28T04:46:09+00:00",
-  "2782": "2026-12-28T04:46:09+00:00",
+  "7581": "2026-12-28T06:56:33+00:00",
+  "2782": "2026-12-28T06:56:33+00:00",
   "4776": "2026-12-27T00:05:32+00:00",
   "3046": "2026-12-27T00:05:32+00:00",
   "7177": "2026-12-28T06:39:01+00:00",
-  "3087": "2026-12-28T06:19:47+00:00",
+  "3087": "2026-12-28T06:56:33+00:00",
   "2695": "2026-12-28T06:39:01+00:00",
   "7516": "2026-12-28T06:19:47+00:00",
   "3543": "2026-12-28T06:39:01+00:00",
-  "8179": "2026-12-28T06:19:47+00:00",
+  "8179": "2026-12-28T06:56:33+00:00",
   "9974": "2026-12-28T06:39:01+00:00",
   "8276": "2026-12-28T06:39:01+00:00",
   "9166": "2026-12-28T06:19:47+00:00",
-  "8153": "2026-12-28T06:19:47+00:00",
+  "8153": "2026-12-28T06:56:33+00:00",
   "9039": "2026-12-28T06:39:01+00:00",
   "9832": "2026-12-28T06:39:01+00:00",
   "3612": "2026-12-28T06:39:01+00:00",
@@ -195053,7 +195070,7 @@
   "2678": "2026-12-28T06:39:01+00:00",
   "8016": "2026-12-28T06:39:01+00:00",
   "9997": "2026-12-27T00:05:32+00:00",
-  "6036": "2026-12-28T04:46:09+00:00",
+  "6036": "2026-12-28T06:56:33+00:00",
   "8198": "2026-12-28T06:39:01+00:00",
   "6627": "2026-12-28T06:19:47+00:00",
   "2653": "2026-12-28T00:01:32+00:00",
@@ -195069,7 +195086,7 @@
   "9900": "2026-12-28T06:19:47+00:00",
   "3817": "2026-12-28T06:19:47+00:00",
   "8163": "2026-12-28T06:19:47+00:00",
-  "8200": "2026-12-28T04:46:09+00:00",
+  "8200": "2026-12-28T06:56:33+00:00",
   "7412": "2026-12-28T06:19:47+00:00",
   "4343": "2026-12-27T00:05:32+00:00",
   "3395": "2026-12-28T06:19:47+00:00",
@@ -195082,50 +195099,50 @@
   "7480": "2026-12-27T00:05:32+00:00",
   "212A": "2026-12-27T00:05:32+00:00",
   "8281": "2026-12-28T06:39:01+00:00",
-  "9278": "2026-12-28T06:02:36+00:00",
-  "3093": "2026-12-28T06:02:36+00:00",
-  "8142": "2026-12-28T06:02:36+00:00",
-  "3010": "2026-12-28T04:46:09+00:00",
-  "8008": "2026-12-28T06:02:36+00:00",
-  "3196": "2026-12-28T06:02:36+00:00",
-  "2792": "2026-12-28T06:02:36+00:00",
+  "9278": "2026-12-28T06:56:33+00:00",
+  "3093": "2026-12-28T06:56:33+00:00",
+  "8142": "2026-12-28T06:56:33+00:00",
+  "3010": "2026-12-28T06:56:33+00:00",
+  "8008": "2026-12-28T06:56:33+00:00",
+  "3196": "2026-12-28T06:56:33+00:00",
+  "2792": "2026-12-28T06:56:33+00:00",
   "6238": "2026-12-28T06:39:01+00:00",
   "8011": "2026-12-28T06:19:47+00:00",
-  "2669": "2026-12-28T06:02:36+00:00",
+  "2669": "2026-12-28T06:56:33+00:00",
   "2674": "2026-12-28T05:21:19+00:00",
-  "2910": "2026-12-28T06:02:36+00:00",
+  "2910": "2026-12-28T06:56:33+00:00",
   "7522": "2026-12-28T06:39:01+00:00",
-  "8185": "2026-12-28T06:02:36+00:00",
-  "8217": "2026-12-28T06:02:36+00:00",
+  "8185": "2026-12-28T06:56:33+00:00",
+  "8217": "2026-12-28T06:56:33+00:00",
   "7475": "2026-12-28T06:19:47+00:00",
   "2305": "2026-12-28T06:19:47+00:00",
   "7679": "2026-12-28T06:19:47+00:00",
   "7596": "2026-12-28T06:19:47+00:00",
   "7683": "2026-12-26T03:38:51+00:00",
-  "2753": "2026-12-28T06:02:36+00:00",
+  "2753": "2026-12-28T06:56:33+00:00",
   "7823": "2026-12-28T06:19:47+00:00",
   "2461": "2026-12-28T06:19:47+00:00",
-  "4058": "2026-12-28T04:46:09+00:00",
+  "4058": "2026-12-28T06:56:33+00:00",
   "3179": "2026-12-27T00:05:32+00:00",
-  "8203": "2026-12-28T06:02:36+00:00",
+  "8203": "2026-12-28T06:56:33+00:00",
   "2294": "2026-12-28T06:19:47+00:00",
-  "3199": "2026-12-28T06:02:36+00:00",
-  "3548": "2026-12-28T06:02:36+00:00",
+  "3199": "2026-12-28T06:56:33+00:00",
+  "3548": "2026-12-28T06:56:33+00:00",
   "7554": "2026-12-27T00:05:32+00:00",
   "7185": "2026-12-27T00:05:32+00:00",
   "9990": "2026-12-28T06:19:47+00:00",
   "3178": "2026-12-28T06:19:47+00:00",
   "3547": "2026-12-27T00:05:32+00:00",
-  "428A": "2026-12-28T04:46:09+00:00",
+  "428A": "2026-12-28T06:56:33+00:00",
   "7678": "2026-12-27T00:05:32+00:00",
   "3068": "2026-12-28T06:19:47+00:00",
   "7643": "2026-12-28T06:19:47+00:00",
   "3329": "2026-12-28T06:19:47+00:00",
   "3544": "2026-12-28T06:19:47+00:00",
   "5892": "2026-12-28T06:39:01+00:00",
-  "6571": "2026-12-28T04:46:09+00:00",
+  "6571": "2026-12-28T06:56:33+00:00",
   "7562": "2026-12-28T06:19:47+00:00",
-  "3193": "2026-12-28T04:46:09+00:00",
+  "3193": "2026-12-28T06:56:33+00:00",
   "6045": "2026-12-28T06:39:01+00:00",
   "3542": "2026-12-28T06:19:47+00:00",
   "274A": "2026-12-28T06:19:47+00:00",
@@ -195139,7 +195156,7 @@
   "6073": "2026-12-28T06:19:47+00:00",
   "7646": "2026-12-28T06:39:01+00:00",
   "9993": "2026-12-28T06:39:01+00:00",
-  "3083": "2026-12-28T06:02:36+00:00",
+  "3083": "2026-12-28T06:56:33+00:00",
   "8207": "2026-12-28T06:39:01+00:00",
   "3030": "2026-12-28T06:39:01+00:00",
   "3082": "2026-12-28T06:39:01+00:00",
@@ -195153,13 +195170,13 @@
   "6561": "2026-12-27T00:05:32+00:00",
   "9890": "2026-12-28T06:39:01+00:00",
   "3077": "2026-12-28T06:19:47+00:00",
-  "556A": "2026-12-28T04:46:09+00:00",
+  "556A": "2026-12-28T06:56:33+00:00",
   "7610": "2026-12-28T06:19:47+00:00",
   "3160": "2026-12-28T06:19:47+00:00",
   "7604": "2026-12-28T06:19:47+00:00",
-  "7682": "2026-12-28T06:02:36+00:00",
+  "7682": "2026-12-28T06:56:33+00:00",
   "7494": "2026-12-28T06:39:01+00:00",
-  "2769": "2026-12-28T06:02:36+00:00",
+  "2769": "2026-12-28T06:56:33+00:00",
   "5888": "2026-12-28T06:39:01+00:00",
   "2311": "2026-12-28T06:19:47+00:00",
   "3566": "2026-12-27T00:05:32+00:00",
@@ -195167,64 +195184,64 @@
   "7506": "2026-12-27T00:05:32+00:00",
   "245A": "2026-12-27T00:05:32+00:00",
   "7049": "2026-12-27T00:05:32+00:00",
-  "9876": "2026-12-28T04:46:09+00:00",
+  "9876": "2026-12-28T06:56:33+00:00",
   "9904": "2026-12-27T00:05:32+00:00",
-  "9973": "2026-12-28T06:02:36+00:00",
-  "2654": "2026-12-28T06:02:36+00:00",
-  "3058": "2026-12-28T06:02:36+00:00",
+  "9973": "2026-12-28T06:56:33+00:00",
+  "2654": "2026-12-28T06:56:33+00:00",
+  "3058": "2026-12-28T06:56:33+00:00",
   "7127": "2026-12-27T00:05:32+00:00",
   "7370": "2026-12-27T00:05:32+00:00",
   "7918": "2026-12-28T05:04:12+00:00",
-  "3317": "2026-12-28T06:02:36+00:00",
-  "9835": "2026-12-28T06:02:36+00:00",
+  "3317": "2026-12-28T06:56:33+00:00",
+  "9835": "2026-12-28T06:56:33+00:00",
   "3181": "2026-12-27T00:05:32+00:00",
   "150A": "2026-12-27T00:05:32+00:00",
-  "3195": "2026-12-28T06:02:36+00:00",
+  "3195": "2026-12-28T06:56:33+00:00",
   "3690": "2026-12-27T00:05:32+00:00",
   "7640": "2026-12-27T00:05:32+00:00",
-  "3358": "2026-12-28T06:02:36+00:00",
-  "7112": "2026-12-28T04:46:09+00:00",
+  "3358": "2026-12-28T06:56:33+00:00",
+  "7112": "2026-12-28T06:56:33+00:00",
   "8166": "2026-12-27T00:05:32+00:00",
   "138A": "2026-12-27T00:05:32+00:00",
-  "2722": "2026-12-28T06:02:36+00:00",
+  "2722": "2026-12-28T06:56:33+00:00",
   "2789": "2026-12-27T00:05:32+00:00",
   "7603": "2026-12-28T00:01:32+00:00",
   "7359": "2026-12-27T02:42:55+00:00",
-  "9941": "2026-12-28T06:02:36+00:00",
-  "2687": "2026-12-28T04:46:09+00:00",
+  "9941": "2026-12-28T06:56:33+00:00",
+  "2687": "2026-12-28T06:56:33+00:00",
   "7043": "2026-12-27T00:05:32+00:00",
   "3557": "2026-12-27T00:05:32+00:00",
-  "4679": "2026-12-28T06:02:36+00:00",
-  "7601": "2026-12-28T06:02:36+00:00",
-  "2778": "2026-12-28T06:02:36+00:00",
+  "4679": "2026-12-28T06:56:33+00:00",
+  "7601": "2026-12-28T06:56:33+00:00",
+  "2778": "2026-12-28T06:56:33+00:00",
   "3370": "2026-12-28T06:19:47+00:00",
-  "7585": "2026-12-28T06:02:36+00:00",
-  "7865": "2026-12-28T06:02:36+00:00",
+  "7585": "2026-12-28T06:56:33+00:00",
+  "7865": "2026-12-28T06:56:33+00:00",
   "8279": "2026-12-28T06:39:01+00:00",
   "4565": "2026-12-26T00:03:20+00:00",
-  "4911": "2026-12-28T04:46:09+00:00",
-  "2124": "2026-12-28T04:46:09+00:00",
+  "4911": "2026-12-28T06:56:33+00:00",
+  "2124": "2026-12-28T06:56:33+00:00",
   "3237": "2026-12-28T05:04:12+00:00",
   "6072": "2026-12-26T00:03:20+00:00"
  },
  "pdf_turns": {
-  "9020": "2026-12-28T06:19:47+00:00",
-  "7453": "2026-12-28T06:19:47+00:00",
-  "8237": "2026-12-28T04:46:09+00:00",
-  "1379": "2026-12-28T04:46:09+00:00",
-  "2752": "2026-12-28T06:19:47+00:00",
+  "9020": "2026-12-28T06:56:33+00:00",
+  "7453": "2026-12-28T06:56:33+00:00",
+  "8237": "2026-12-28T06:56:33+00:00",
+  "1379": "2026-12-28T06:56:33+00:00",
+  "2752": "2026-12-28T06:56:33+00:00",
   "9251": "2026-12-28T06:19:47+00:00",
-  "2735": "2026-12-28T06:02:36+00:00",
-  "3069": "2026-12-28T04:46:09+00:00",
-  "8165": "2026-12-28T06:19:47+00:00",
-  "8798": "2026-12-28T04:46:09+00:00",
+  "2735": "2026-12-28T06:56:33+00:00",
+  "3069": "2026-12-28T06:56:33+00:00",
+  "8165": "2026-12-28T06:56:33+00:00",
+  "8798": "2026-12-28T06:56:33+00:00",
   "9983": "2026-12-28T06:39:01+00:00",
   "3382": "2026-12-28T06:39:01+00:00",
-  "8267": "2026-12-28T06:19:47+00:00",
-  "2502": "2026-12-28T06:19:47+00:00",
-  "7532": "2026-12-28T06:19:47+00:00",
+  "8267": "2026-12-28T06:56:33+00:00",
+  "2502": "2026-12-28T06:56:33+00:00",
+  "7532": "2026-12-28T06:56:33+00:00",
   "7550": "2026-12-28T06:39:01+00:00",
-  "9843": "2026-12-28T06:19:47+00:00",
+  "9843": "2026-12-28T06:56:33+00:00",
   "9021": "2026-12-28T06:39:01+00:00",
   "3563": "2026-12-28T06:39:01+00:00",
   "3099": "2026-12-28T06:39:01+00:00",
@@ -195238,7 +195255,7 @@
   "9142": "2026-12-28T06:39:01+00:00",
   "9831": "2026-12-28T06:39:01+00:00",
   "3189": "2026-12-27T00:05:32+00:00",
-  "4015": "2026-12-28T04:46:09+00:00",
+  "4015": "2026-12-28T06:56:33+00:00",
   "6059": "2026-12-27T00:05:32+00:00",
   "352A": "2026-12-27T00:05:32+00:00",
   "4880": "2026-12-27T00:05:32+00:00",
@@ -195246,7 +195263,7 @@
   "4019": "2026-12-27T00:05:32+00:00",
   "4177": "2026-12-27T00:05:32+00:00",
   "9854": "2026-12-27T00:05:32+00:00",
-  "386A": "2026-12-28T04:46:09+00:00",
+  "386A": "2026-12-28T06:56:33+00:00",
   "7625": "2026-12-27T00:05:32+00:00",
   "9223": "2026-12-27T00:05:32+00:00",
   "7544": "2026-12-27T00:05:32+00:00",
@@ -195258,12 +195275,12 @@
   "2997": "2026-12-27T00:05:32+00:00",
   "7422": "2026-12-27T00:05:32+00:00",
   "6548": "2026-12-27T00:05:32+00:00",
-  "2736": "2026-12-28T06:02:36+00:00",
+  "2736": "2026-12-28T06:56:33+00:00",
   "6537": "2026-12-27T00:05:32+00:00",
-  "7138": "2026-12-28T04:46:09+00:00",
+  "7138": "2026-12-28T06:56:33+00:00",
   "9399": "2026-12-27T00:05:32+00:00",
   "7615": "2026-12-27T00:05:32+00:00",
-  "7062": "2026-12-28T04:46:09+00:00",
+  "7062": "2026-12-28T06:56:33+00:00",
   "2926": "2026-12-27T00:05:32+00:00",
   "3910": "2026-12-27T00:05:32+00:00",
   "3174": "2026-12-27T00:05:32+00:00",
@@ -195291,21 +195308,21 @@
   "9759": "2026-12-28T06:39:01+00:00",
   "7616": "2026-12-28T06:39:01+00:00",
   "3050": "2026-12-28T06:39:01+00:00",
-  "3097": "2026-12-28T06:19:47+00:00",
-  "8194": "2026-12-28T06:19:47+00:00",
-  "3148": "2026-12-28T06:19:47+00:00",
+  "3097": "2026-12-28T06:56:33+00:00",
+  "8194": "2026-12-28T06:56:33+00:00",
+  "3148": "2026-12-28T06:56:33+00:00",
   "8273": "2026-12-28T06:39:01+00:00",
-  "9627": "2026-12-28T06:19:47+00:00",
-  "9948": "2026-12-28T06:19:47+00:00",
-  "9956": "2026-12-28T06:19:47+00:00",
+  "9627": "2026-12-28T06:56:33+00:00",
+  "9948": "2026-12-28T06:56:33+00:00",
+  "9956": "2026-12-28T06:56:33+00:00",
   "7476": "2026-12-26T00:03:20+00:00",
-  "3591": "2026-12-28T06:19:47+00:00",
-  "8218": "2026-12-28T06:19:47+00:00",
+  "3591": "2026-12-28T06:56:33+00:00",
+  "8218": "2026-12-28T06:56:33+00:00",
   "7685": "2026-12-27T00:05:32+00:00",
-  "7630": "2026-12-28T06:19:47+00:00",
-  "8278": "2026-12-28T06:19:47+00:00",
-  "3222": "2026-12-28T06:19:47+00:00",
-  "9936": "2026-12-28T06:19:47+00:00",
+  "7630": "2026-12-28T06:56:33+00:00",
+  "8278": "2026-12-28T06:56:33+00:00",
+  "3222": "2026-12-28T06:56:33+00:00",
+  "9936": "2026-12-28T06:56:33+00:00",
   "8214": "2026-12-28T06:19:47+00:00",
   "2685": "2026-12-28T06:39:01+00:00",
   "9022": "2026-12-27T00:05:32+00:00",
@@ -195314,7 +195331,7 @@
   "3092": "2026-12-27T00:05:32+00:00",
   "1878": "2026-12-27T00:05:32+00:00",
   "9023": "2026-12-27T00:05:32+00:00",
-  "3387": "2026-12-28T04:46:09+00:00",
+  "3387": "2026-12-28T06:56:33+00:00",
   "3048": "2026-12-27T00:05:32+00:00",
   "8282": "2026-12-27T00:05:32+00:00",
   "2659": "2026-12-27T00:05:32+00:00",
@@ -195352,7 +195369,7 @@
   "8927": "2026-12-27T00:05:32+00:00",
   "2652": "2026-12-27T00:05:32+00:00",
   "3979": "2026-12-27T00:05:32+00:00",
-  "2991": "2026-12-28T04:46:09+00:00",
+  "2991": "2026-12-28T06:56:33+00:00",
   "2764": "2026-12-27T00:05:32+00:00",
   "369A": "2026-12-27T00:05:32+00:00",
   "4193": "2026-12-27T00:05:32+00:00",
@@ -195363,20 +195380,20 @@
   "3088": "2026-12-27T00:05:32+00:00",
   "8227": "2026-12-27T03:18:45+00:00",
   "3349": "2026-12-27T00:05:32+00:00",
-  "7581": "2026-12-28T04:46:09+00:00",
-  "2782": "2026-12-28T04:46:09+00:00",
+  "7581": "2026-12-28T06:56:33+00:00",
+  "2782": "2026-12-28T06:56:33+00:00",
   "4776": "2026-12-27T00:05:32+00:00",
   "3046": "2026-12-27T00:05:32+00:00",
   "7177": "2026-12-28T06:39:01+00:00",
-  "3087": "2026-12-28T06:19:47+00:00",
+  "3087": "2026-12-28T06:56:33+00:00",
   "2695": "2026-12-28T06:39:01+00:00",
   "7516": "2026-12-28T06:19:47+00:00",
   "3543": "2026-12-28T06:39:01+00:00",
-  "8179": "2026-12-28T06:19:47+00:00",
+  "8179": "2026-12-28T06:56:33+00:00",
   "9974": "2026-12-28T06:39:01+00:00",
   "8276": "2026-12-28T06:39:01+00:00",
   "9166": "2026-12-28T06:19:47+00:00",
-  "8153": "2026-12-28T06:19:47+00:00",
+  "8153": "2026-12-28T06:56:33+00:00",
   "9039": "2026-12-28T06:39:01+00:00",
   "9832": "2026-12-28T06:39:01+00:00",
   "3612": "2026-12-28T06:39:01+00:00",
@@ -195391,7 +195408,7 @@
   "2678": "2026-12-28T06:39:01+00:00",
   "8016": "2026-12-28T06:39:01+00:00",
   "9997": "2026-12-27T00:05:32+00:00",
-  "6036": "2026-12-28T04:46:09+00:00",
+  "6036": "2026-12-28T06:56:33+00:00",
   "8198": "2026-12-28T06:39:01+00:00",
   "6627": "2026-12-28T06:19:47+00:00",
   "2653": "2026-12-28T00:01:32+00:00",
@@ -195407,7 +195424,7 @@
   "9900": "2026-12-28T06:19:47+00:00",
   "3817": "2026-12-28T06:19:47+00:00",
   "8163": "2026-12-28T06:19:47+00:00",
-  "8200": "2026-12-28T04:46:09+00:00",
+  "8200": "2026-12-28T06:56:33+00:00",
   "7412": "2026-12-28T06:19:47+00:00",
   "4343": "2026-12-27T00:05:32+00:00",
   "3395": "2026-12-28T06:19:47+00:00",
@@ -195420,50 +195437,50 @@
   "7480": "2026-12-27T00:05:32+00:00",
   "212A": "2026-12-27T00:05:32+00:00",
   "8281": "2026-12-28T06:39:01+00:00",
-  "9278": "2026-12-28T06:02:36+00:00",
-  "3093": "2026-12-28T06:02:36+00:00",
-  "8142": "2026-12-28T06:02:36+00:00",
-  "3010": "2026-12-28T04:46:09+00:00",
-  "8008": "2026-12-28T06:02:36+00:00",
-  "3196": "2026-12-28T06:02:36+00:00",
-  "2792": "2026-12-28T06:02:36+00:00",
+  "9278": "2026-12-28T06:56:33+00:00",
+  "3093": "2026-12-28T06:56:33+00:00",
+  "8142": "2026-12-28T06:56:33+00:00",
+  "3010": "2026-12-28T06:56:33+00:00",
+  "8008": "2026-12-28T06:56:33+00:00",
+  "3196": "2026-12-28T06:56:33+00:00",
+  "2792": "2026-12-28T06:56:33+00:00",
   "6238": "2026-12-28T06:39:01+00:00",
   "8011": "2026-12-28T06:19:47+00:00",
-  "2669": "2026-12-28T06:02:36+00:00",
+  "2669": "2026-12-28T06:56:33+00:00",
   "2674": "2026-12-28T05:21:19+00:00",
-  "2910": "2026-12-28T06:02:36+00:00",
+  "2910": "2026-12-28T06:56:33+00:00",
   "7522": "2026-12-28T06:39:01+00:00",
-  "8185": "2026-12-28T06:02:36+00:00",
-  "8217": "2026-12-28T06:02:36+00:00",
+  "8185": "2026-12-28T06:56:33+00:00",
+  "8217": "2026-12-28T06:56:33+00:00",
   "7475": "2026-12-28T06:19:47+00:00",
   "2305": "2026-12-28T06:19:47+00:00",
   "7679": "2026-12-28T06:19:47+00:00",
   "7596": "2026-12-28T06:19:47+00:00",
   "7683": "2026-12-26T03:38:51+00:00",
-  "2753": "2026-12-28T06:02:36+00:00",
+  "2753": "2026-12-28T06:56:33+00:00",
   "7823": "2026-12-28T06:19:47+00:00",
   "2461": "2026-12-28T06:19:47+00:00",
-  "4058": "2026-12-28T04:46:09+00:00",
+  "4058": "2026-12-28T06:56:33+00:00",
   "3179": "2026-12-27T00:05:32+00:00",
-  "8203": "2026-12-28T06:02:36+00:00",
+  "8203": "2026-12-28T06:56:33+00:00",
   "2294": "2026-12-28T06:19:47+00:00",
-  "3199": "2026-12-28T06:02:36+00:00",
-  "3548": "2026-12-28T06:02:36+00:00",
+  "3199": "2026-12-28T06:56:33+00:00",
+  "3548": "2026-12-28T06:56:33+00:00",
   "7554": "2026-12-27T00:05:32+00:00",
   "7185": "2026-12-27T00:05:32+00:00",
   "9990": "2026-12-28T06:19:47+00:00",
   "3178": "2026-12-28T06:19:47+00:00",
   "3547": "2026-12-27T00:05:32+00:00",
-  "428A": "2026-12-28T04:46:09+00:00",
+  "428A": "2026-12-28T06:56:33+00:00",
   "7678": "2026-12-27T00:05:32+00:00",
   "3068": "2026-12-28T06:19:47+00:00",
   "7643": "2026-12-28T06:19:47+00:00",
   "3329": "2026-12-28T06:19:47+00:00",
   "3544": "2026-12-28T06:19:47+00:00",
   "5892": "2026-12-28T06:39:01+00:00",
-  "6571": "2026-12-28T04:46:09+00:00",
+  "6571": "2026-12-28T06:56:33+00:00",
   "7562": "2026-12-28T06:19:47+00:00",
-  "3193": "2026-12-28T04:46:09+00:00",
+  "3193": "2026-12-28T06:56:33+00:00",
   "6045": "2026-12-28T06:39:01+00:00",
   "3542": "2026-12-28T06:19:47+00:00",
   "274A": "2026-12-28T06:19:47+00:00",
@@ -195477,7 +195494,7 @@
   "6073": "2026-12-28T06:19:47+00:00",
   "7646": "2026-12-28T06:39:01+00:00",
   "9993": "2026-12-28T06:39:01+00:00",
-  "3083": "2026-12-28T06:02:36+00:00",
+  "3083": "2026-12-28T06:56:33+00:00",
   "8207": "2026-12-28T06:39:01+00:00",
   "3030": "2026-12-28T06:39:01+00:00",
   "3082": "2026-12-28T06:39:01+00:00",
@@ -195491,13 +195508,13 @@
   "6561": "2026-12-27T00:05:32+00:00",
   "9890": "2026-12-28T06:39:01+00:00",
   "3077": "2026-12-28T06:19:47+00:00",
-  "556A": "2026-12-28T04:46:09+00:00",
+  "556A": "2026-12-28T06:56:33+00:00",
   "7610": "2026-12-28T06:19:47+00:00",
   "3160": "2026-12-28T06:19:47+00:00",
   "7604": "2026-12-28T06:19:47+00:00",
-  "7682": "2026-12-28T06:02:36+00:00",
+  "7682": "2026-12-28T06:56:33+00:00",
   "7494": "2026-12-28T06:39:01+00:00",
-  "2769": "2026-12-28T06:02:36+00:00",
+  "2769": "2026-12-28T06:56:33+00:00",
   "5888": "2026-12-28T06:39:01+00:00",
   "2311": "2026-12-28T06:19:47+00:00",
   "3566": "2026-12-27T00:05:32+00:00",
@@ -195505,43 +195522,43 @@
   "7506": "2026-12-27T00:05:32+00:00",
   "245A": "2026-12-27T00:05:32+00:00",
   "7049": "2026-12-27T00:05:32+00:00",
-  "9876": "2026-12-28T04:46:09+00:00",
+  "9876": "2026-12-28T06:56:33+00:00",
   "9904": "2026-12-27T00:05:32+00:00",
-  "9973": "2026-12-28T06:02:36+00:00",
-  "2654": "2026-12-28T06:02:36+00:00",
-  "3058": "2026-12-28T06:02:36+00:00",
+  "9973": "2026-12-28T06:56:33+00:00",
+  "2654": "2026-12-28T06:56:33+00:00",
+  "3058": "2026-12-28T06:56:33+00:00",
   "7127": "2026-12-27T00:05:32+00:00",
   "7370": "2026-12-27T00:05:32+00:00",
   "7918": "2026-12-28T05:04:12+00:00",
-  "3317": "2026-12-28T06:02:36+00:00",
-  "9835": "2026-12-28T06:02:36+00:00",
+  "3317": "2026-12-28T06:56:33+00:00",
+  "9835": "2026-12-28T06:56:33+00:00",
   "3181": "2026-12-27T00:05:32+00:00",
   "150A": "2026-12-27T00:05:32+00:00",
-  "3195": "2026-12-28T06:02:36+00:00",
+  "3195": "2026-12-28T06:56:33+00:00",
   "3690": "2026-12-27T00:05:32+00:00",
   "7640": "2026-12-27T00:05:32+00:00",
-  "3358": "2026-12-28T06:02:36+00:00",
-  "7112": "2026-12-28T04:46:09+00:00",
+  "3358": "2026-12-28T06:56:33+00:00",
+  "7112": "2026-12-28T06:56:33+00:00",
   "8166": "2026-12-27T00:05:32+00:00",
   "138A": "2026-12-27T00:05:32+00:00",
-  "2722": "2026-12-28T06:02:36+00:00",
+  "2722": "2026-12-28T06:56:33+00:00",
   "2789": "2026-12-27T00:05:32+00:00",
   "7603": "2026-12-28T00:01:32+00:00",
   "7359": "2026-12-27T02:42:55+00:00",
-  "9941": "2026-12-28T06:02:36+00:00",
-  "2687": "2026-12-28T04:46:09+00:00",
+  "9941": "2026-12-28T06:56:33+00:00",
+  "2687": "2026-12-28T06:56:33+00:00",
   "7043": "2026-12-27T00:05:32+00:00",
   "3557": "2026-12-27T00:05:32+00:00",
-  "4679": "2026-12-28T06:02:36+00:00",
-  "7601": "2026-12-28T06:02:36+00:00",
-  "2778": "2026-12-28T06:02:36+00:00",
+  "4679": "2026-12-28T06:56:33+00:00",
+  "7601": "2026-12-28T06:56:33+00:00",
+  "2778": "2026-12-28T06:56:33+00:00",
   "3370": "2026-12-28T06:19:47+00:00",
-  "7585": "2026-12-28T06:02:36+00:00",
-  "7865": "2026-12-28T06:02:36+00:00",
+  "7585": "2026-12-28T06:56:33+00:00",
+  "7865": "2026-12-28T06:56:33+00:00",
   "8279": "2026-12-28T06:39:01+00:00",
   "4565": "2026-12-26T00:03:20+00:00",
-  "4911": "2026-12-28T04:46:09+00:00",
-  "2124": "2026-12-28T04:46:09+00:00",
+  "4911": "2026-12-28T06:56:33+00:00",
+  "2124": "2026-12-28T06:56:33+00:00",
   "3237": "2026-12-28T05:04:12+00:00",
   "6072": "2026-12-26T00:03:20+00:00"
  },
@@ -196543,7 +196560,7 @@
   "https://contents.xj-storage.jp/xcontents/AS02676/3fe9f9f5/c67d/4578/944f/26235ff8e83d/140120170403434000.pdf": "2026-10-30",
   "https://contents.xj-storage.jp/xcontents/AS02676/10dbfe6f/71aa/4ad8/906c/905e8e191bb0/140120170301410197.pdf": "2026-11-23",
   "https://contents.xj-storage.jp/xcontents/AS02676/30280c44/6255/4ecf/80b2/8f788e703624/140120161001404879.pdf": "2026-11-23",
-  "https://contents.xj-storage.jp/xcontents/AS02676/841bcd61/d547/4800/b924/90ed4e1548a4/140120160701441577.pdf": "2026-12-27",
+  "https://contents.xj-storage.jp/xcontents/AS02676/841bcd61/d547/4800/b924/90ed4e1548a4/140120160701441577.pdf": "2026-12-28",
   "https://contents.xj-storage.jp/contents/AS91042/T/PDF-GENERAL/140120130710089040.pdf": "2026-10-30",
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-7.pdf": "2026-12-28",
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2024-11.pdf": "2026-10-31",
@@ -196823,7 +196840,7 @@
   "https://contents.xj-storage.jp/xcontents/AS93479/60e5928a/9560/48a6/84a8/018e3e4d65d5/140120201203431177.pdf": "2026-11-23",
   "https://contents.xj-storage.jp/xcontents/AS93479/33448ff5/4f63/4c07/aa0f/cf29cc67a885/140120201113424284.pdf": "2026-11-23",
   "https://contents.xj-storage.jp/xcontents/AS02676/0dc58bf3/1ec9/4363/9692/1b85fc5f1805/140120160901486665.pdf": "2026-11-23",
-  "https://contents.xj-storage.jp/xcontents/AS02676/f623e8fd/2a33/4c05/a0b4/998383833328/140120160801463991.pdf": "2026-12-27",
+  "https://contents.xj-storage.jp/xcontents/AS02676/f623e8fd/2a33/4c05/a0b4/998383833328/140120160801463991.pdf": "2026-12-28",
   "https://contents.xj-storage.jp/xcontents/AS02676/363d6b4a/0fce/47d4/a910/21cd7e41df1e/140120160601409056.pdf": "2026-11-23",
   "https://contents.xj-storage.jp/xcontents/AS02676/38578e1b/3267/4cdc/abd3/9240394b5d6e/140120160502474032.pdf": "2026-11-23",
   "https://contents.xj-storage.jp/xcontents/AS02676/dda5117b/9149/4260/b65b/f6bc023e8c4a/140120160401449116.pdf": "2026-11-23",
@@ -197460,7 +197477,8 @@
   "https://www.horiifood.co.jp/ir/library/prospectus.cgi?mode=download&id=27&file_id=1": "2026-12-28",
   "https://www.taiyo-bussan.co.jp/wp-content/uploads/2026/12/20261217gyouseki.pdf": "2026-12-28",
   "https://ssl4.eir-parts.net/doc/2311/tdnet/2934457/00.pdf": "2026-12-28",
-  "https://www.palgroup.holdings/wp/wp-content/uploads/2026/12/54b1b0a9c51a66514024d276400897d4.pdf": "2026-12-28"
+  "https://www.palgroup.holdings/wp/wp-content/uploads/2026/12/54b1b0a9c51a66514024d276400897d4.pdf": "2026-12-28",
+  "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf": "2026-12-28"
  },
  "series_seen": {
   "https://ssl4.eir-parts.net/doc/9278/tdnet/2906758/00.pdf": 1,
@@ -205904,6 +205922,11 @@
   "https://www.fgarden.co.jp/common/sysfile/irs/ID00000173binary1.pdf?1798437897": 1,
   "https://www.fgarden.co.jp/common/sysfile/irs/ID00000171binary1.pdf?1798437897": 1,
   "https://www.fgarden.co.jp/common/sysfile/irs/ID00000168binary1.pdf?1798437897": 1,
-  "https://www.fgarden.co.jp/common/sysfile/irs/ID00000166binary1.pdf?1798437897": 1
+  "https://www.fgarden.co.jp/common/sysfile/irs/ID00000166binary1.pdf?1798437897": 1,
+  "https://www.fgarden.co.jp/common/sysfile/irs/ID00000173binary1.pdf?1798441252": 1,
+  "https://www.fgarden.co.jp/common/sysfile/irs/ID00000171binary1.pdf?1798441252": 1,
+  "https://www.fgarden.co.jp/common/sysfile/irs/ID00000168binary1.pdf?1798441252": 1,
+  "https://www.fgarden.co.jp/common/sysfile/irs/ID00000166binary1.pdf?1798441252": 1,
+  "https://palemo.co.jp/wp-content/uploads/2026/12/月次売上高前年比情報に関するお知らせ202612.pdf": 1
  }
 }
