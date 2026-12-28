@@ -194,6 +194,29 @@ class Insight(unittest.TestCase):
         self.assertEqual(state(y=(-9, -5), sig='부진'), 0)
         self.assertEqual(len(out(cost=1)[0]['ev']), 1)
 
+    def test_a_quarter_ahead_is_marked_only_when_clearly_better(self):
+        wave = [0, 30, 10, 60, -20, 45, 5, 70, -10, 35, 15, 55, -25, 40, 20, 65, -15, 50]
+        start, item = 2022*4, {}
+        item = {start+i: v/100 for i, v in enumerate(wave)}
+        def page(shift):
+            level, points = {t: 1000 for t in range(start-8, start)}, []
+            for i in range(len(wave)):
+                level[start+i] = level[start+i-4]*(1+(wave[i-shift] if i >= shift else 0)/100)
+            return {'fin': {'jp:1': {'points': [[insight.label(t), v] for t, v in level.items()], 'cur': 'JPY'}}, 'seg': {}, 'geo': {}}
+        pair = {'co': '가', 'key': 'jp:1', 'sales': '전체', 'lag': 0}
+        same, _ = insight.company(pair, item, max(item), page(0))
+        late, _ = insight.company(pair, item, max(item), page(1))
+        self.assertEqual((same['lag'], same.get('lead'), late['lag'], late.get('lead')), (0, None, 1, 1))
+
+    def test_size_against_the_matched_sales(self):
+        row = {'month': '2026-10', 'v': [1000]*16}    # 천 엔 → 분기 300만 엔
+        amt = {'cur': 'JPY', '': ['1Q25', [6]*7], '해외': ['1Q25', [3]*7]}
+        rates = {'JPY': {f'{y}-{m:02d}': 150 for y in (2025, 2026) for m in (3, 6, 9, 12)}}
+        self.assertAlmostEqual(insight.cover(row, 'jp', amt, '해외', rates), 1)
+        self.assertIsNone(insight.cover(row, 'jp', amt, '해외', {}))
+        self.assertEqual((insight.weight(amt, '해외'), insight.weight(amt, '')), (.5, 1))
+        self.assertGreater(insight.rank({'r': .7}, .7), insight.rank({'r': .75}, 30))
+
     def test_split_codes_are_added_only_when_all_are_there(self):
         table = {'a': {'2026-01': 1, '2026-02': 2}, 'b': {'2026-02': 3}}
         self.assertEqual(insight.add(table, ['a', 'b']), {'2026-02': 5})
