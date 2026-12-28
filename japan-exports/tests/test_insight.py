@@ -165,6 +165,11 @@ class Insight(unittest.TestCase):
             self.assertEqual({asean.get(r['id']) for r in pairs[market]}, {flow})
         self.assertLessEqual({r['id'] for r in pairs['ji']}, {i['id'] for i in json.loads((insight.REPO/'japan-imports/catalog.json').read_text(encoding='utf-8'))})
 
+    def test_a_segment_bigger_than_the_company_is_not_a_base(self):
+        # 에이피알 「화장품부문」은 계열사끼리 거래까지 더해 전사보다 크다(3Q26 1.0조 대 0.77조) — 전사로만 잰다
+        pairs = json.loads(insight.PAIRS.read_text(encoding='utf-8'))
+        self.assertEqual({c['sales'] for rows in pairs.values() for r in rows for c in r['cos'] if c['key'] == 'kr:278470'}, {'전체'})
+
     def test_domestic_goods_use_only_the_home_entity(self):
         geo = {'names': ['국내', '해외'], 'pts': [[f'{i%4+1}Q{21+i//4}', v, 300-v] for i, v in enumerate(WAVE)]}
         item = insight.yoy(insight.quarters(months()))
