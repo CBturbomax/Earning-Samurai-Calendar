@@ -409,7 +409,7 @@ GOOD, BAD = ('가속', '강세', '회복', '보합'), ('둔화', '부진')
 
 def verdicts(out, sectors, rates=None):
     """회사마다 관련 지표를 모두 모아 한 방향인지 본다 — 품목(상관 0.5 이상) · 행선지 · 견준 매출 · 영업이익.
-    state: 3 모두 강함 · 1 엇갈림 · 0 모두 꺾임. 하나라도 꺾였으면 3 이 될 수 없다."""
+    state: 3 모두 강함 · 1 엇갈림 · 0 모두 꺾임 · -1 매출과의 상관이 낮아(LOW 미만) 갈래에 넣지 않음. 하나라도 꺾였으면 3 이 될 수 없다."""
     where = {k: s for s, keys in sectors.items() for k in keys}
     newest = max(r['month'] for m in MARKETS for r in out.get(m, []))
     late = back(newest, 4)
@@ -436,6 +436,8 @@ def verdicts(out, sectors, rates=None):
         profit = 0 if now is None or old is None else 1 if now > 0 and now >= old*1.05 else -1 if now < old else 0
         every = marks+ways+[1 if sales >= 5 else -1 if sales < 0 else 0]
         state = 3 if min(marks) > 0 and min(every) >= 0 and every[-1] > 0 and profit >= 0 else 0 if max(marks) < 0 else 1
+        if state == 3 and first[2]['r'] < LOW:    # 수출만 좋고 매출과는 따로 논다 — 갈래에 넣지 않고 검색에서만 보인다
+            state = -1
         mean = st.mean(max(-50, min(100, r['y3'])) for _, r, _ in lines)
         speed = st.mean(max(-30, min(30, r['y3']-r['was'])) for _, r, _ in lines)
         score = min(len(lines), 3)*8+mean*.3+speed*.3+first[2]['r']*15+max(0, min(100, gain or 0))*.1+min(60, max(0, sales))*.15+(5 if profit > 0 else 0)+(25 if where.get(key) in ('소비재', '의료·바이오') else 0)    # 소비재·의료를 앞에 둔다

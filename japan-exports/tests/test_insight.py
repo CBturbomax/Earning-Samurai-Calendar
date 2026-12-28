@@ -188,15 +188,17 @@ class Insight(unittest.TestCase):
         self.assertEqual(keys-set(every), set())
 
     def test_one_weak_sign_keeps_a_company_out_of_the_strong_group(self):
-        def out(y=(30, 20), sig='강세', comp=12, op=(1, 1, 1, 1, 2), to=(), **more):
+        def out(y=(30, 20), sig='강세', comp=12, op=(1, 1, 1, 1, 2), to=(), r=.8, **more):
             rows = [dict(id=str(i), name=str(i), month='2026-11', y3=v, was=10, sig=sig if i == 0 else '강세', v=[i], to=list(to) if i == 0 else [],
-                         cos=[dict(co='가', key='jp:1', r=.8, comp={'3Q26': comp})], **(more if i == 0 else {})) for i, v in enumerate(y)]
+                         cos=[dict(co='가', key='jp:1', r=r, comp={'3Q26': comp})], **(more if i == 0 else {})) for i, v in enumerate(y)]
             return insight.verdicts({'jp': rows, 'amt': {'jp:1': {'op': ['1Q25', list(op)]}}}, {'소비재': ['jp:1']})
         state = lambda **k: out(**k)[0]['state']
         self.assertEqual((state(), out()[0]['sec'], out()[0]['op']), (3, '소비재', 100))
         for change in (dict(y=(30, -5)), dict(y=(30, 4)), dict(sig='둔화'), dict(comp=-1), dict(comp=3), dict(op=(3, 1, 1, 1, 2)), dict(to=[['미국', -3, 5, 40]])):
             self.assertEqual(state(**change), 1, change)
         self.assertEqual(state(y=(-9, -5), sig='부진'), 0)
+        # 매출과 상관이 낮으면 모두 강해도 갈래에서 뺀다(코스메카코리아·롯데웰푸드)
+        self.assertEqual((state(r=.18, own=1, y=(30,)), state(r=.4, own=1, y=(30,))), (-1, 3))
         self.assertEqual(len(out(cost=1)[0]['ev']), 1)
 
     def test_a_quarter_ahead_is_marked_only_when_clearly_better(self):

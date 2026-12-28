@@ -18,6 +18,7 @@ const pc=boxOf(1600,1680),phone=boxOf(343,390);assert.ok(!pc.stack&&phone.stack&
 for(const box of [pc,phone]){const card=cardHtml(row,data,0,box,true);
  for(const word of ['<i>한국</i>','<i>유럽</i>','라면','0.8','50%','국내 매출 대비 수출','매출 +33%','수출 +40%','매출보다 1개 분기 선행','모두 강함','../?co=kr%3A1'])assert.ok(card.includes(word),word);
  assert.ok(!/NaN|undefined|Infinity/.test(card))}
+assert.ok(!/undefined|<em/.test(cardHtml({...row,state:-1},data,0,pc,true)),'갈래에 없는 회사도 검색하면 나온다');
 const bare=cardHtml(row,{...data,px:{},fx:null},0,pc);assert.ok(bare.includes('</svg>')&&!/NaN|undefined|Infinity|대비/.test(bare),'주가·환율이 없어도 카드는 나오고 비율은 비운다');
 assert.equal(flowOf({...row},{...data,fx:{EUR:{},KRW:year(1500)}}).cover,null);
 assert.equal(wordOf('ei',{route:['전 세계','유럽','x']}),'수입');assert.equal(wordOf('im',{}),'수입');
