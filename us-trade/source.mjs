@@ -1,8 +1,8 @@
 /* 미국 수출입 자료 → 화면이 쓰는 품목. 값은 원자료(USD · 계절조정) 그대로 두고 환산은 화면에서만 한다.
    catalog.json + trade.json(주요 품목 · 72개월) + discovery.json(End-use 5자리 전체에서 5년 최고·근접).
    같은 코드라도 수출과 수입은 다른 품목이다 — 언제나 방향과 코드를 같이 본다. */
-import {makeItem,combine,companyText,valueRows} from '../trade-shared/items.mjs?v=20261228f';
-import {loadJson,loadAll,isSnapshot,isStatus,notices,checkedText} from '../trade-shared/load.mjs?v=20261228f';
+import {makeItem,combine,companyText,valueRows} from '../trade-shared/items.mjs?v=20261228g';
+import {loadJson,loadAll,isSnapshot,isStatus,notices,checkedText} from '../trade-shared/load.mjs?v=20261228g';
 
 export function build({trade=null,catalog=null,discovery=null,companies=null,status=null,hitStatus=null}={}){
  const ready=trade&&catalog,linked=companies||{},values=new Map((trade?.items||[]).map(i=>[i.id,i.values]));
