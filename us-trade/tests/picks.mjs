@@ -4,6 +4,7 @@ import {existsSync,readFileSync} from 'node:fs';
 import {pairOf,cardHtml,tabsHtml,sectorsHtml,find,inSector,inState} from '../../trade/picks.mjs';
 import {corr,wordOf,saleLines,tapeOf,tapeBox,tapeSvg,endsSvg,plan,spanOf,mi,qi} from '../../trade-shared/tape.mjs';
 import {nation,placeHtml} from '../../trade/flags.mjs';
+import {strongRows,strongHtml,panels} from '../../trade/strong.mjs';
 import {turnRows,turnsHtml,record,spread,QUARTERS} from '../../trade/turns.mjs';
 // 달마다 1억 유로씩 늘 같은 수입 → 분기 3억 유로 = 3.3억 달러 = 4,950억원. 매출은 분기 9,900억원
 const v=Array.from({length:60},()=>1e8),d={id:'x',name:'한국산 라면',route:['한국','유럽','라면'],month:'2026-10',y3:40,was:20,sig:'가속',v,g:v.map((_,i)=>i<12?null:40),item:{'2Q26':20,'3Q26':30},now:['4Q26',40],
@@ -39,9 +40,15 @@ assert.deepEqual(turnRows(turned(wave(5,30))),[],'늘 틀려 온 회사는 싣�
 for(const small of [true,false]){const html=turnsHtml([t],small,{},{at:'c10',html:'<p>연 차트</p>'});
  for(const word of ['매출 방향 적중 기록','<b>6</b>/6','가속 신호','국내 매출','라면 수출','data-open="kr:1"','data-slot="c10"><p>연 차트</p>','>1Q22<','>4Q26<'])assert.ok(html.includes(word),word);assert.ok(!/NaN|undefined|Infinity/.test(html)&&!html.includes('둔화 신호'));assert.equal((html.match(/class="ok"/g)||[]).length,6)}
 assert.deepEqual(spread([t,{...t,key:'b'}]).map(a=>a.length),[1,1]);assert.equal(turnsHtml([],false),'');
+// 첫머리: 이번 분기 수출입 · 전사 매출 · 영업이익이 모두 강한 회사만
+const grown=(a,b)=>['3Q25',[a,a,a,a,b]],firm=(over={},total=grown(100,150),op=grown(10,20),more={})=>({...data,...more,ei:[{...d,...over}],amt:{'kr:1':{cur:'KRW','':total,op,'국내':grown(60,90)}}});
+const [s]=strongRows(firm());assert.deepEqual([s.now,s.sales,s.profit,s.q,s.sq,s.score],[40,50,100,'4Q26','3Q26',40]);
+for(const [why,doc] of [['수출입이 약함',firm({now:['4Q26',19]})],['수출입이 꺾임',firm({item:{'3Q26':80}})],['매출이 약함',firm({},grown(100,110))],['적자에서 벗어난 이익은 YoY 가 없다',firm({},undefined,grown(-5,20))],['그 매출이 회사의 20% 미만',firm({},grown(1000,1500))],['이번 분기 한 달이라도 약함',firm({g:v.map((_,i)=>i===59?5:40)})],['둔화 신호',firm({},undefined,undefined,{turn:[{key:'kr:1',up:0}]})]])assert.deepEqual(strongRows(doc),[],why);
+{const doc=firm(),four=panels(s,doc);assert.deepEqual([four.flow.length,four.sales.length,four.from],[60,20,mi('2022-01')]);assert.ok(Math.abs(four.sales[18].v-.1)<1e-9);
+ const html=strongHtml([s],doc,0,{at:'s0',html:'<p>연 차트</p>'});for(const word of ['data-open="kr:1"','data-slot="s0"><p>연 차트</p>','수출 4Q26','매출 3Q26','영업이익 3Q26','+100%','>2022년<'.replace('20',''),'2026년 10월'.slice(2)])assert.ok(html.includes(word),word);assert.ok(!/NaN|undefined|Infinity/.test(html));assert.equal(strongHtml([],doc),'')}
 // 실제 자료: 모든 회사의 모든 품목이 깨지지 않고, 나라 이름마다 국기가 있다
 const real='japan-exports/data/insight.json';
 if(existsSync(real)&&existsSync('data/fx_q.json')){const doc={...JSON.parse(readFileSync(real)),fx:JSON.parse(readFileSync('data/fx_q.json')).rates};let n=0;
  for(const r of doc.co)r.ev.forEach((_,i)=>{assert.ok(!/NaN|undefined|Infinity/.test(cardHtml(r,doc,i,phone)),r.key);n++});assert.ok(n>300);
- const all=turnRows(doc);for(const small of [true,false])assert.ok(!/NaN|undefined|Infinity/.test(turnsHtml(all,small,{c:99})))}
+ const strong=strongRows(doc);assert.ok(!/NaN|undefined|Infinity/.test(strongHtml(strong,doc,99)));const all=turnRows(doc);for(const small of [true,false])assert.ok(!/NaN|undefined|Infinity/.test(turnsHtml(all,small,{c:99})))}
 console.log('수출입 한 화면: 단위 · 차트 · 갈래 · 검색 통과');
