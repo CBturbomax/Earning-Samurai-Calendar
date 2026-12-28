@@ -1,8 +1,8 @@
 /* 화면 맨 위 「수출과 관련 종목」 — 종목 카드 · 품목 목록 · 고른 품목과 회사. 차트는 모두 tape.mjs 한 가지다.
    자료는 japan-exports/scripts/insight.py 가 만든다. 위쪽은 글자(HTML)만 만드는 함수, 맨 아래 mountInsight() 만 화면을 만진다. */
-import {esc,pct,tone} from './chart.mjs?v=20261228e';
-import {loadJson} from './load.mjs?v=20261228e';
-import {saleName as named,corr,tapeOf,tapeBox,tapeSvg,headHtml,mountTapes} from './tape.mjs?v=20261228e';
+import {esc,pct,tone} from './chart.mjs?v=20261228f';
+import {loadJson} from './load.mjs?v=20261228f';
+import {saleName as named,corr,tapeOf,tapeBox,tapeSvg,headHtml,mountTapes} from './tape.mjs?v=20261228f';
 const GOLD='#FFB020',SALES='#E0702F';
 /** 회사 색 — 목록 순서(상관관계 높은 순)대로 고정. */
 export const COLORS=[SALES,GOLD,'#8FD3C1','#B79CED','#E59BB8','#9fb0bd'];
