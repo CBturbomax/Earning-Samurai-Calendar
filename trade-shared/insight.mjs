@@ -1,7 +1,7 @@
 /* 화면 맨 위 「수출과 관련 종목」 — 품목 목록 · 월별 금액/전년비/주가 · 회사별 매출 상관 · 수출 증가율×주가 지도.
    자료는 japan-exports/scripts/insight.py 가 만든다. 위쪽은 글자(HTML)만 만드는 함수, 맨 아래 mountInsight() 만 화면을 만진다. */
-import {esc,pct,tone,amount,textWidth,place,gutter,frame,bars,growth,dateAxis,open as openSvg,yearLines} from './chart.mjs?v=20261227g';
-import {loadJson} from './load.mjs?v=20261227g';
+import {esc,pct,tone,amount,textWidth,place,gutter,frame,bars,growth,dateAxis,open as openSvg,yearLines} from './chart.mjs?v=20261228a';
+import {loadJson} from './load.mjs?v=20261228a';
 const ITEM='#5B9BD5',GOLD='#FFB020',SALES='#E0702F';
 /** 회사 색 — 목록 순서(상관 높은 순)대로 고정. */
 export const COLORS=[SALES,GOLD,'#8FD3C1','#B79CED','#E59BB8','#9fb0bd'];
