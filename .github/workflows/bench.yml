@@ -6,13 +6,14 @@ permissions:
   contents: read
 jobs:
   bench:
-    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 14
     strategy:
       fail-fast: false
       matrix:
         include:
+          - {id: earn-last, tool: run, prof: "", runs: 4, jobs: "before/earn:/before/earn/ after/earn:/after/earn/"}
+          - {id: look-earn, tool: look, prof: "", runs: 1, vv: "before,after", jobs: "earn"}
           - {id: bot, tool: bot, prof: "", runs: 1, jobs: ""}
     steps:
       - uses: actions/checkout@v4
