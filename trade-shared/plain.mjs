@@ -1,7 +1,7 @@
 /* 품목 목록(catalog.json) + 월별 금액 하나로 된 자료 → 화면이 쓰는 품목. 유럽 수출입 · 일본 수입이 함께 쓴다.
    값은 원자료 그대로 두고 환산은 화면에서만 한다. 품목마다 최신 달이 다를 수 있어 품목이 가진 마지막 달로 읽는다. */
-import {makeItem,companyText,valueRows} from './items.mjs?v=20261228h';
-import {loadJson,loadAll,isSnapshot,isStatus,notices,checkedText} from './load.mjs?v=20261228h';
+import {makeItem,companyText,valueRows} from './items.mjs?v=20261228i';
+import {loadJson,loadAll,isSnapshot,isStatus,notices,checkedText} from './load.mjs?v=20261228i';
 
 export function build({trade=null,catalog=null,status=null},{scope,credit,home}){
  const ready=trade&&catalog,values=new Map((trade?.items||[]).map(i=>[i.id,i.values]));
