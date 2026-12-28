@@ -15,7 +15,7 @@ for(const k of bad.slice(0,5)){const A=got.before[k],B=got.after[k];let i=0;whil
 // 월매출 칸 → 창 맨 위 한 줄이 남는가
 const c=await b.newContext({viewport:{width:1440,height:900},ignoreHTTPSErrors:true});const o={};
 for(const v of ['before','after']){const p=await c.newPage();await p.route(/railway\.app/,r=>r.abort());await p.route(/data\/co\//,async r=>{await new Promise(z=>setTimeout(z,600));r.continue();});await p.goto(base+'/'+v+'/earn/',{waitUntil:'load'});
- await p.waitForFunction(()=>document.querySelectorAll('#mnList .mncell').length>40,null,{timeout:30000});
+ await p.waitForFunction(()=>typeof D_FULL!=='undefined'&&D_FULL);await p.waitForTimeout(1500);await p.evaluate(()=>{const b=document.querySelector('[data-mnform="table"]');b&&b.click();});await p.waitForFunction(()=>document.querySelectorAll('#mnList .mncell').length>40,null,{timeout:30000});
  await p.evaluate(()=>[...document.querySelectorAll('#mnList .mncell')][30].click());await p.waitForTimeout(2500);
  o[v]=await p.evaluate(()=>({top:document.getElementById('mdFin').firstElementChild?.textContent.slice(0,120),all:document.querySelector('#mdBack .md').textContent.length}));
  await p.evaluate(()=>closeModal());await p.waitForTimeout(1500);o[v].closed=await p.evaluate(()=>document.getElementById('mdBack').hidden);}

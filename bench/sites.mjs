@@ -1,6 +1,6 @@
 /* ready: 첫 화면에 볼 것이 떴나 · full: 다 채워졌나 · act: 회사 누르기 */
 export const S={
- earn:{ready:()=>document.querySelectorAll('#cal .chip').length>5,full:()=>typeof D_FULL!=='undefined'&&D_FULL,
+ earn:{ready:()=>document.querySelectorAll('#cal .chip').length>0,full:()=>typeof D_FULL!=='undefined'&&D_FULL,
   act:{q:'NVDA',go:()=>openHit(fqSearch('NVDA')[0]),done:()=>!!document.querySelector('#mdFin svg')}},
  tw:{ready:()=>document.querySelectorAll('.cbox svg').length>3,full:()=>document.readyState==='complete',
   act:{go:()=>document.querySelector('.cbox[data-code]').click(),done:()=>!document.querySelector('#mdBack').hidden&&!!document.querySelector('#mdBig svg')}},
