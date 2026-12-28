@@ -1,19 +1,22 @@
 # -*- coding: utf-8 -*-
 """미국 회사 **콘퍼런스 발언**(증권사 콘퍼런스·대담) — Equibles API 로 대본을 받아 AI 가 한글로 정리한다. 상세창 컨콜 탭의 「콘퍼런스」.
 
-약속(Equibles 이용 조건 — docs/notes/qa.md 「콘퍼런스」)
-  - API 로만 받는다. 웹페이지는 긁지 않는다. 정리를 사이트에 보이는 것은 **Pro 요금제가 살아 있는 동안만**.
-  - 화면의 정리 바로 옆에 「Data by Equibles」 링크를 단다(build.py 의 confHtml). 대본 원문은 저장소에 두지 않는다(정리만).
+약속(Equibles 이용 조건 — docs/notes/qa.md 「콘퍼런스」): **무료 열쇠는 혼자 보는 용도만.** 저장소와 사이트가 공개라서
+  - 정리와 장부를 `CONF_PASS` 로 잠가(AES) 올린다. 비밀번호를 아는 회원님만 화면에서 연다. **잠그지 않은 글을 저장소에 두지 않는다.**
+  - 로그도 공개다 — 회사·행사 이름·대본·AI 답을 찍지 않고 건수만 찍는다.
+  - API 로만 받는다(웹페이지는 긁지 않는다). 하루 100건 한도라 한 번에 REQS 건까지만 묻고, 지난 1년은 여러 날에 나눠 채운다.
 
 대상: 소비재·B2C·인터넷 5조 원↑(`ai_qa_us.consumer`) + 시총 1,000억 달러↑.
-쓰는 파일: `data/conf/us_<티커>.json`(최근 KEEP 건) · `data/conf_us.json`(장부 — 할 일·물어본 것).
+쓰는 파일: `data/conf/us_<티커>.txt`(회사별 정리, 잠김) · `data/conf_us.txt`(장부, 잠김 — 할 일·물어본 것).
 
-    EQUIBLES_KEY=... python conf_us.py            # 새 콘퍼런스 찾기 + 정리(시간·횟수 예산 안에서)
+    EQUIBLES_KEY=... CONF_PASS=... python conf_us.py            # 새 콘퍼런스 찾기 + 정리(시간·횟수 예산 안에서)
     CONF_DRY=1 python conf_us.py                  # 저장하지 않고 건수만 찍는다(공개 로그라 글은 안 찍는다)
 """
+import base64
 import json
 import os
 import re
+import subprocess
 import sys
 import threading
 import time
@@ -26,7 +29,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 DIR = HERE / "data" / "conf"
-LEDGER = HERE / "data" / "conf_us.json"
+LEDGER = HERE / "data" / "conf_us.txt"
 API = "https://api.equibles.com/v1/"
 TYPES = ("Conference", "FiresideChat")
 VER = 1
@@ -34,6 +37,8 @@ KEEP = 40                                       # 회사마다 쌓아 둘 건수
 DAYS = int(os.environ.get("CONF_DAYS", "365"))  # 처음에 거슬러 볼 날수(네 분기)
 SECS = int(os.environ.get("CONF_SECS", "1500"))
 MAX_CALLS = int(os.environ.get("CONF_MAX", "120"))
+REQS = int(os.environ.get("CONF_REQS", "45"))    # 한 번 돌 때 API 요청 수 — 무료 하루 100건을 두 번에 나눈다
+ITER = 300000                                   # 비밀번호 늘리기 횟수 — build.py 의 confOpen 과 같아야 한다
 WORKERS = int(os.environ.get("CONF_WORKERS", "4"))
 BIG = 100                                       # 십억 달러 — 업종과 상관없이 싣는 큰 회사
 CHARS = 60000
@@ -63,17 +68,30 @@ PROMPT = """아래는 미국 상장사 「{name}」({code}) 경영진이 {day} �
 """
 
 
+class Budget(RuntimeError):
+    """요청 한도·열쇠 문제 — 여기서 멈추고 다음 번에 잇는다."""
+
+
+USED, _UL = [0], threading.Lock()
+
+
 def api(path, **q):
     """한 번 받기. 열쇠가 틀리거나 한도를 넘으면 까닭을 그대로 올린다 — 조용한 0건을 만들지 않는다."""
     url = API + path + ("?" + urllib.parse.urlencode(q) if q else "")
     req = urllib.request.Request(url, headers={"Authorization": "Bearer " + os.environ["EQUIBLES_KEY"].strip(), "User-Agent": "transcript-reader/1.0"})
     for i in range(3):
+        with _UL:
+            if USED[0] >= REQS:
+                raise Budget(f"이번 몫 {REQS}건을 다 썼다")
+            USED[0] += 1
         try:
             with urllib.request.urlopen(req, timeout=40) as r:
                 return json.loads(r.read())
         except urllib.error.HTTPError as e:
+            if e.code in (401, 402, 403, 429):
+                raise Budget(f"HTTP {e.code}") from None
             if e.code < 500 or i == 2:
-                raise RuntimeError(f"HTTP {e.code} {path}: {e.read()[:200].decode('utf-8', 'replace')}") from None
+                raise RuntimeError(f"HTTP {e.code}") from None
         except (urllib.error.URLError, TimeoutError):
             if i == 2:
                 raise
@@ -90,17 +108,17 @@ def windows(since, until):
     return out
 
 
-def recent(since, until):
+def recent(a, b):
+    """한 구간(31일 안쪽)의 콘퍼런스 목록 전부."""
     rows = []
-    for a, b in windows(since, until):
-        for typ in TYPES:
-            off = 0
-            while True:
-                d = api("investor-events/recent", since=a, until=b, eventType=typ, minMarketCap=3500000000, limit=100, offset=off)
-                rows += d["data"]
-                off += 100
-                if not (d.get("meta") or {}).get("hasMore"):
-                    break
+    for typ in TYPES:
+        off = 0
+        while True:
+            d = api("investor-events/recent", since=a, until=b, eventType=typ, minMarketCap=3500000000, limit=100, offset=off)
+            rows += d["data"]
+            off += 100
+            if not (d.get("meta") or {}).get("hasMore"):
+                break
     return rows
 
 
@@ -138,41 +156,74 @@ def merge(cur, ev):
     return sorted(evs, key=lambda e: (e["date"], e["id"]), reverse=True)[:KEEP]
 
 
+def _ssl(data, *mode):
+    r = subprocess.run(["openssl", "enc", *mode, "-aes-256-cbc", "-pbkdf2", "-iter", str(ITER), "-md", "sha256", "-pass", "env:CONF_PASS"],
+                       input=data, capture_output=True)
+    if r.returncode:
+        raise RuntimeError("잠금 풀기 실패 — CONF_PASS 가 바뀌었거나 파일이 깨졌다")
+    return r.stdout
+
+
+def seal(obj):
+    """잠근 글(base64) — build.py 의 confOpen 이 같은 방식으로 연다."""
+    return base64.b64encode(_ssl(json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode(), "-salt")).decode()
+
+
+def unseal(txt):
+    return json.loads(_ssl(base64.b64decode(txt), "-d"))
+
+
+def load(p, default):
+    """없으면 default. 있는데 못 열면 멈춘다 — 비밀번호가 바뀐 채로 덮어써서 쌓은 것을 날리지 않게."""
+    return unseal(p.read_text(encoding="utf-8")) if p.exists() else default
+
+
 def main():
-    if not os.environ.get("EQUIBLES_KEY", "").strip():
-        sys.exit("EQUIBLES_KEY 가 없다 — 저장소 Secrets 에 넣어야 돈다")
+    for k in ("EQUIBLES_KEY", "CONF_PASS"):
+        if not os.environ.get(k, "").strip():
+            sys.exit(f"{k} 가 없다 — 저장소 Secrets 에 넣어야 돈다")
+    if len(os.environ["CONF_PASS"]) < 12:
+        sys.exit("CONF_PASS 가 너무 짧다 — 잠근 파일이 공개라 12자 이상이어야 한다")
     import ai_qa_us as A
     import ai_seg
     from ai_qa_jp import _norm, clean, parse
     dry = bool(os.environ.get("CONF_DRY"))
     want = lambda c: A.consumer(c) or A._cap(c) >= BIG
-    try:
-        led = json.loads(LEDGER.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        led = {}
-    if led.get("v") != VER:
-        led = {"v": VER, "asked": {}, "fail": {}, "todo": []}
+    led = load(LEDGER, {"v": VER, "asked": {}, "fail": {}, "todo": []})
     today = datetime.now(timezone.utc).date()
-    # 대본이 며칠 늦게 붙는 행사가 있어 늘 14일을 겹쳐 본다
-    since = date.fromisoformat(led["seen"]) - timedelta(days=14) if led.get("seen") else today - timedelta(days=DAYS)
-    rows = recent(since, today + timedelta(days=1))
-    if not rows and (today - since).days > 60:
-        sys.exit("두 달 넘게 봤는데 0건 — 받는 쪽이 고장이다")
-    have = {t["id"] for t in led["todo"]}
-    new = [t for t in pick(rows, want, led["asked"], today.isoformat()) if t["id"] not in have]
-    led["todo"] = sorted(led["todo"] + new, key=lambda t: t["d"], reverse=True)
-    # 회사마다 최신 KEEP 건 밖은 정리해도 버려진다
-    n, todo = {}, []
-    for t in led["todo"]:
-        n[t["c"]] = n.get(t["c"], 0) + 1
-        if n[t["c"]] <= KEEP and (led["fail"].get(t["id"]) or 0) < 3:
-            todo.append(t)
-    led["todo"] = todo
-    led["seen"] = today.isoformat()
-    print(f"콘퍼런스 {len(rows)}건 찾음 · 우리 회사 새것 {len(new)} · 정리할 것 {len(todo)}건 {len({t['c'] for t in todo})}곳")
+    end = today + timedelta(days=1)
+
+    def look(a, b):
+        rows = recent(a.isoformat(), b.isoformat())
+        have = {t["id"] for t in led["todo"]}
+        new = [t for t in pick(rows, want, led["asked"], today.isoformat()) if t["id"] not in have]
+        led["todo"] = sorted(led["todo"] + new, key=lambda t: t["d"], reverse=True)
+        print(f"목록 {a}~{b}: {len(rows)}건 · 우리 회사 새것 {len(new)}")
+        return rows
+
+    stop = ""
+    try:
+        # 새것 — 대본이 며칠 늦게 붙어 늘 14일을 겹쳐 본다(오래 쉬었으면 30일씩 잘라서)
+        since = date.fromisoformat(led["seen"]) - timedelta(days=14) if led.get("seen") else end - timedelta(days=30)
+        n = sum(len(look(date.fromisoformat(a), date.fromisoformat(b))) for a, b in windows(since, end))
+        if not n and not led.get("seen"):
+            sys.exit("한 달 치를 봤는데 0건 — 받는 쪽이 고장이다")
+        led["seen"] = today.isoformat()
+        led.setdefault("back", since.isoformat())
+        # 지난 1년 — 할 일이 거의 비었을 때만 30일씩 더 거슬러 간다
+        back, floor = date.fromisoformat(led["back"]), today - timedelta(days=DAYS)
+        if back > floor and len(led["todo"]) < REQS:
+            a = max(floor, back - timedelta(days=30))
+            look(a, back)
+            led["back"] = a.isoformat()
+    except Budget as e:
+        stop = str(e)
+    led["todo"] = [t for t in led["todo"] if (led["fail"].get(t["id"]) or 0) < 3]
+    todo = list(led["todo"])
     names = json.loads((HERE / "data" / "qa_us.json").read_text(encoding="utf-8")).get("names") or {}
-    DIR.mkdir(exist_ok=True)
-    lock, cnt, t0 = threading.Lock(), {"calls": 0, "ok": 0, "stop": ""}, time.time()
+    if not dry:
+        DIR.mkdir(exist_ok=True)
+    lock, cnt, t0 = threading.Lock(), {"calls": 0, "ok": 0, "bad": 0, "stop": stop}, time.time()
 
     def one(t):
         with lock:
@@ -180,61 +231,55 @@ def main():
                 return
             cnt["calls"] += 1
 
+        def halt(why):                                      # 한도 — 이 건의 잘못이 아니니 실패로 세지 않는다
+            with lock:
+                cnt["stop"] = why
+                cnt["calls"] -= 1
+
         def fail(why):
             with lock:
                 led["fail"][t["id"]] = (led["fail"].get(t["id"]) or 0) + 1
-            print(f"  {t['c']} {t['d']}: {why}"[:260])
+                cnt["bad"] += 1
+            print("  ✗", why)
         try:
             text = script(t["id"])[:CHARS]
+        except Budget as e:
+            return halt(str(e))
         except Exception as e:                              # noqa: BLE001
-            if re.search(r"HTTP (?:401|402|403|429)", str(e)):
-                with lock:
-                    cnt["stop"] = str(e)[:200]
-                return
-            return fail(repr(e))
+            return fail("대본 받기 " + type(e).__name__)
         if len(text) < 4000:
             return fail(f"대본이 짧다({len(text):,}자)")
         try:
             ans = parse(ai_seg.claude(PROMPT.format(name=names.get(t["c"], t["n"]), code=t["c"], day=t["d"], title=t["t"], text=text)))
-        except ai_seg.Limited as e:
-            with lock:
-                cnt["stop"] = f"AI 한도 — {e}"[:200]
-            return
+        except ai_seg.Limited:
+            return halt("AI 한도")
         except Exception as e:                              # noqa: BLE001
-            return fail(repr(e))
-        got, why = clean(ans, _norm(text))
+            return fail("AI 답 " + type(e).__name__)
+        got, _why = clean(ans, _norm(text))
         if not got:
-            return fail("탈락 — " + why)
+            return fail("검사 탈락")
         ko = re.sub(r"\s+", " ", str(ans.get("conf") or "")).strip()[:40]
         ev = {"id": t["id"], "date": t["d"], "title": t["t"], "conf": ko if re.search(r"[가-힣]", ko) else t["t"][:60],
               **{k: got[k] for k in ("core", "quotes", "qa")}}
         with lock:
+            if not dry:
+                p = DIR / f"us_{t['c']}.txt"
+                p.write_text(seal({"code": t["c"], "events": merge(load(p, {}), ev)}), encoding="utf-8")
             led["asked"][t["id"]] = t["d"]
             led["todo"] = [x for x in led["todo"] if x["id"] != t["id"]]
             cnt["ok"] += 1
-            if not dry:
-                p = DIR / f"us_{t['c']}.json"
-                try:
-                    cur = json.loads(p.read_text(encoding="utf-8"))
-                except (OSError, ValueError):
-                    cur = {}
-                p.write_text(json.dumps({"code": t["c"], "events": merge(cur, ev)}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-        print(f"  ✓ {t['c']} {t['d']} 문답 {len(got['qa'])} · 발언 {len(got['quotes'])} · 핵심 {len(got['core'])} · 숫자 탈락 {got['dropped']} · 이름 {'한글' if ev['conf'] == ko else '원문'}")
+        print(f"  ✓ 문답 {len(got['qa'])} · 발언 {len(got['quotes'])} · 핵심 {len(got['core'])} · 숫자 탈락 {got['dropped']}")
 
     with ThreadPoolExecutor(WORKERS) as ex:
         list(ex.map(one, todo))
     if cnt["stop"]:
         print("  ! 멈춤:", cnt["stop"])
-    keep = (today - timedelta(days=400)).isoformat()
+    keep = (today - timedelta(days=DAYS + 60)).isoformat()
     led["asked"] = {k: v for k, v in led["asked"].items() if v >= keep}
-    led["ts"] = datetime.now(timezone.utc).isoformat(timespec="minutes")
     if not dry:
-        LEDGER.write_text(json.dumps(led, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-        left = [t for t in led["todo"] if (led["fail"].get(t["id"]) or 0) < 3]
-        with open(os.environ.get("GITHUB_OUTPUT", os.devnull), "a", encoding="utf-8") as f:
-            f.write(f"more={1 if left and cnt['ok'] and not cnt['stop'] else 0}\n")
-    print(f"콘퍼런스 정리: 물어본 {cnt['calls']} · 실은 {cnt['ok']} · 남은 {len(led['todo'])}")
-    if cnt["calls"] and not cnt["ok"]:
+        LEDGER.write_text(seal(led), encoding="utf-8")
+    print(f"콘퍼런스 정리: 물어본 {cnt['calls']} · 실은 {cnt['ok']} · 실패 {cnt['bad']} · 남은 {len(led['todo'])} · API {USED[0]}건 · 거슬러 본 곳 {led.get('back')}")
+    if cnt["bad"] and not cnt["ok"]:
         sys.exit("한 건도 못 실었다")
 
 

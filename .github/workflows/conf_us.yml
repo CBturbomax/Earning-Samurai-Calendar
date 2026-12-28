@@ -1,6 +1,6 @@
 # 미국 회사 콘퍼런스 발언 — Equibles API 로 대본을 받아 클로드가 한글로 정리한다(conf_us.py).
-# **이 워크플로가 data/conf_us.json · data/conf/us_*.json 의 주인이다.**
-# 정리를 사이트에 보이는 것은 Equibles Pro 요금제가 살아 있는 동안만 허락된다 — Pro 를 끊으면 이 워크플로를 끈다(docs/notes/qa.md 「콘퍼런스」).
+# **이 워크플로가 data/conf_us.txt · data/conf/us_*.txt 의 주인이다.**
+# 무료 열쇠라 혼자 보는 용도만 된다 — 정리는 CONF_PASS 로 잠가 올리고, 공개 로그에는 건수만 찍는다(docs/notes/qa.md 「콘퍼런스」).
 name: 미국 콘퍼런스
 
 on:
@@ -10,7 +10,6 @@ on:
 
 permissions:
   contents: write
-  actions: write
 
 concurrency:
   group: confus-${{ github.ref_name }}
@@ -23,6 +22,7 @@ jobs:
     timeout-minutes: 45
     env:
       EQUIBLES_KEY: ${{ secrets.EQUIBLES_KEY }}
+      CONF_PASS: ${{ secrets.CONF_PASS }}
       AI_MODEL: opus
       AI_ENGINE: claude
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -40,7 +40,6 @@ jobs:
       - name: Claude CLI
         run: npm install -g @anthropic-ai/claude-code >/dev/null 2>&1 && claude --version
       - name: 🎤 콘퍼런스 찾기 + 한글 정리
-        id: ai
         timeout-minutes: 32
         run: |
           set -o pipefail
@@ -50,9 +49,4 @@ jobs:
         if: always()
         run: |
           bash .github/scripts/save_owned.sh "미국 콘퍼런스 $(date -u +%F' '%H:%M) [skip ci]" \
-            data/conf_us.json data/conf/us_*.json
-      - name: 다음 실행(남은 것이 있으면 이어달리기)
-        if: always() && steps.ai.outputs.more == '1'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run conf_us.yml --repo "${{ github.repository }}" --ref main || true
+            data/conf_us.txt data/conf/us_*.txt

@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """콘퍼런스 수집(conf_us.py) 회귀 검사 — 망을 쓰지 않는다."""
+import base64
 import unittest
 from datetime import date, timedelta
 from unittest import mock
@@ -33,6 +34,26 @@ class TestConf(unittest.TestCase):
         got = C.merge({"events": [ev(i) for i in range(1, C.KEEP + 1)]}, ev(200))
         self.assertEqual((len(got), got[0]["id"], got[-1]["id"]), (C.KEEP, "200", "2"))
         self.assertEqual(len(C.merge({"events": got}, ev(200))), C.KEEP)
+
+    def test_seal(self):
+        with mock.patch.dict("os.environ", {"CONF_PASS": "test-pass-123456"}):
+            s = C.seal({"code": "KO", "x": "비밀 글"})
+            self.assertNotIn("비밀 글".encode(), base64.b64decode(s))
+            self.assertEqual(C.unseal(s)["x"], "비밀 글")
+        with mock.patch.dict("os.environ", {"CONF_PASS": "wrong-pass-123456"}):
+            with self.assertRaises((RuntimeError, ValueError)):
+                C.unseal(s)                                        # 비밀번호가 바뀌면 덮어쓰지 않고 멈춘다
+
+    def test_budget(self):
+        with mock.patch.dict("os.environ", {"EQUIBLES_KEY": "x"}), mock.patch.object(C, "USED", [C.REQS]):
+            with self.assertRaises(C.Budget):
+                C.api("investor-events/recent")
+
+    def test_no_leak(self):
+        src = (C.HERE / "conf_us.py").read_text(encoding="utf-8")
+        for line in src.splitlines():
+            if "print(" in line:
+                self.assertNotRegex(line, r"\bt\[|text|ans\b(?!w)|_why")  # 공개 로그에 회사·대본을 찍지 않는다
 
 
 if __name__ == "__main__":
