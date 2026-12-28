@@ -16333,7 +16333,7 @@ function segRender(id) {
   const vis = j => has(j) && !off.has(j);
   const allV = pts.flatMap(r => r.slice(1).filter(v => v != null));
   const usdLike = sg.usd || cur === 'USD';   // 미국 회사(달러 그대로)도 같은 기준 — 12/21
-  const usdBig = usdLike && Math.max(...pts.map(r => r.slice(1).reduce((x, v) => x + (v > 0 ? v : 0), 0)), 0) >= BIL_USD;   // 분기 합 30억 달러↑ 는 bil(실적 그림과 같은 기준, 12/21)
+  const usdBig = usdLike && Math.max(...pts.map(r => r.slice(1).reduce((x, v) => x + (v > 0 ? v : 0), 0)), 0) >= BIL_USD;   // 분기 합 100억 달러↑ 는 bil(실적 그림과 같은 기준, 12/21)
   const U = sg.kpi ? { div: 1, ko: sg.unit || '' } :
     usdLike ? (usdBig ? { div: 1e9, ko: 'bil USD' } : { div: 1e6, ko: 'mil USD' }) : unitFor(Math.max(...allV.filter((v, k) => true), 1), cur);
   // sg.ci: 이름마다 색 번호(때가 안 겹치는 옛·새 이름은 같은 색을 나눠 쓴다 — 실리콘투 15개 지역) · sg.marks: 기준 바뀐 자리 점선
@@ -16463,7 +16463,7 @@ function sopRender(id) {
   // 단위 — 합이 아니라 **가장 큰 조각**으로 고른다(적자도 크기로): 시(SE)는 합이 10억 달러를 넘어도 조각은 몇 억이라 bil 이면 죄다 0.2·0.3 이 된다.
   // mil 로 적은 숫자가 막대 안에 가로로 드는 데까지 mil — 분기 그림은 칸이 좁아 세 자리까지(10억부터 bil), 반기 그림은 넓어 매출 그림(unitFor)대로 간다.
   const one = Math.max(1, ...pts.map(r => Math.max(...r.slice(1).map(v => Math.abs(v || 0))))), H = /H/.test(pts[0][0]);
-  const bil = one >= (!H ? 1e9 : cur === 'USD' ? 1e10 : 1e11);
+  const bil = one >= (cur === 'USD' ? BIL_USD : !H ? 1e9 : 1e11);
   const U = cur === 'KRW' ? (one >= 1e12 ? { div: 1e12, ko: '조 원' } : { div: 1e8, ko: '억 원' }) : !H && one >= 1e13 ? { div: 1e12, ko: 'tril ' + cur }
     : { div: bil ? 1e9 : 1e6, ko: (bil ? 'bil ' : 'mil ') + cur };       // 다섯 자리는 칸에 안 든다(포스코 28,035억 — 실적 차트처럼 1조부터 조 원 · 에코페트롤 11,878 bil COP)
   const top = segLines(names, pts, vis, { vals: (i, j) => pts[i][j + 1] == null ? null : pts[i][j + 1] / U.div, fmt: netN, net: 1, endLab: true, colors, marks, K, rank,
@@ -16578,16 +16578,16 @@ function netBars(names, pts, opt, S, g) {
     pts.forEach((r, i) => {
       const v = opt.vals(i, j);
       if (!v) return;
-      const a = v > 0 ? pu[i] : pd[i], q = esc(r[0]), x = cx(i), txt = opt.fmt(v);
+      const a = v > 0 ? pu[i] : pd[i], q = esc(r[0]), x = cx(i), txt = opt.fmt(v), t4 = bw < 40 && /^-?\d,\d{3}$/.test(txt), tin = t4 ? txt.replace(',', '') : txt;   // 네 자리는 조각 안에서만 쉼표를 뺀다 — 글씨가 덜 줄어든다
       if (v > 0) pu[i] += v; else pd[i] += v;
       const ya = y(Math.max(a, a + v)), h = Math.max(0.6, y(Math.min(a, a + v)) - ya), mid = ya + h / 2;
       s += '<rect data-q="' + q + '" x="' + (x - bw / 2).toFixed(1) + '" y="' + ya.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) +
         '" fill="' + c + '" style="stroke:#0b0f14;stroke-width:1"><title>' + esc(nm) + ' ' + q + ' ' + opt.tip(i, j) + '</title></rect>';
       lm = mid;
       if (solo && S.tot[i] != null) return;                                  // 한 줄만 켜면 위에 적는 합계가 곧 그 값이다
-      const f = Math.min(FS - 2, F, Math.floor(Math.min((bw - 2) / netEm(txt), (h - 2) / 0.78) / K * 10) / 10);
-      if (f >= (K > 1 ? 7.5 : 8)) { box.push([x, mid + f * K * 0.36, netEm(txt) * f * K - 2, f * K]); s += '<text data-q="' + q + '" x="' + x.toFixed(1) + '" y="' + (mid + f * K * 0.36).toFixed(1) + '" text-anchor="middle" style="font-size:' + f +
-        'px;font-weight:800;fill:#0b0f14;stroke:none;pointer-events:none">' + txt + '</text>'; }
+      const f = Math.min(FS - 2, F, Math.floor(Math.min((bw - (t4 ? 1 : 2)) / netEm(tin), (h - 2) / 0.78) / K * 10) / 10);
+      if (f >= (K > 1 ? 7.5 : 8)) { box.push([x, mid + f * K * 0.36, netEm(tin) * f * K - 2, f * K]); s += '<text data-q="' + q + '" x="' + x.toFixed(1) + '" y="' + (mid + f * K * 0.36).toFixed(1) + '" text-anchor="middle" style="font-size:' + f +
+        'px;font-weight:800;fill:#0b0f14;stroke:none;pointer-events:none">' + tin + '</text>'; }
       else {                                                                 // 분기를 짚으면 막대 오른쪽(끝 두 칸은 왼쪽)에, 한 줄을 강조하면 제 칸 안 조각 바로 바깥에(--x·--y, .vc)
         const L = i > n - 3 ? -1 : 1, fh = Math.max(10, Math.min(FS - 2, Math.floor((step - 2) / netEm(txt) / K))), hx = bw / 2 + 2;
         h2 += '<text class="vn vh vc" data-q="' + q + '" x="' + (x + hx * L).toFixed(1) + '" y="' + (mid + fh * K * 0.36).toFixed(1) + '"' + (L < 0 ? ' text-anchor="end"' : '') +
@@ -16661,7 +16661,7 @@ document.addEventListener('click', e => {
    도요타는 bil JPY(13,525), 산리오는 mil JPY(55,500) 가 된다. */
 /* **k(천) 단위는 어떤 경우에도 쓰지 않는다 — 제일 작은 눈금은 mil**(회원님 12/17 트위스트 바이오: "어떤 경우에도 k usd 로는 하지마라 mil USD로 해라").
    작은 회사는 21.6 · 9.2 처럼 작은 수가 되지만 fmtN 이 두 자리부터 소수점을 뗀다. 주당 값(USD/주)은 unitFor 를 안 탄다. */
-const BIL_USD = 3e9;   // 분기 매출 최고가 30억 달러 넘는 회사만 bil USD — 인사이트(17억)가 0.52·0.45 로 보였다(회원님 12/28)
+const BIL_USD = 1e10;   // 분기 매출 최고가 100억 달러 넘는 거대 회사만 bil USD — 0.52·1.5 는 견주기 불편하다(회원님 12/28)
 const SCALES = [[1e12, 'tril'], [1e9, 'bil'], [1e6, 'mil']];
 function unitFor(max, cur) {
   if (cur === 'KRW') return { div: 1e8, ko: '억 원' };   // 회원님 12/9: 한국 실적은 억 원으로(국내 관행)
@@ -16959,7 +16959,7 @@ function finChart(f, rg) {
   const rmaxRaw = Math.max(...pts.map(p => p[1]), 1);
   // 막대 숫자는 두~네 자리로 — 5자리(25,908 mil JPY)면 칸이 좁아 겹친다. 10 이상이 되는 가장 큰 단위(25.9 bil JPY).
   const hitU = SCALES.find(([d]) => rmaxRaw / d >= 10) || SCALES[SCALES.length - 1];
-  // 분기 매출 30억 달러↑(BIL_USD)는 bil USD — 어도비 6,760 처럼 4자리 mil 숫자가 옆 막대와 붙었다(회원님 12/21 「큰 회사만 bil」)
+  // 분기 매출 100억 달러↑(BIL_USD)는 bil USD — 어도비 6,760 처럼 4자리 mil 숫자가 옆 막대와 붙었다(회원님 12/21 「큰 회사만 bil」)
   const U = (f.usd || (f.cur || 'USD') === 'USD') ? (rmaxRaw >= BIL_USD ? { div: 1e9, ko: 'bil USD' } : { div: 1e6, ko: 'mil USD' }) : f.cur === 'KRW' ? (rmaxRaw >= 1e12 ? { div: 1e12, ko: '조 원' } : { div: 1e8, ko: '억 원' })  // 한국은 억 원(회원님 12/9) — 분기 1조 넘는 회사는 조 원(7자리 숫자가 겹쳐서)
     : { div: hitU[0], ko: (hitU[1] ? hitU[1] + ' ' : '') + (f.cur || 'USD') };
   const sc = v => v / U.div;
@@ -17064,7 +17064,15 @@ function finChart(f, rg) {
     PL.push(lbx(x, best, t, fs));
     return best;
   };
-  if (GP.length && revOn) pts.forEach((p, i) => PL.push(lbx(cx(i), ry(Math.max(sc(p[1]), 0)) - 6, fmtN(sc(p[1])), 14)));
+  // 매출 숫자 자리 — 네 자리(1,674)는 칸보다 넓다. 글씨를 줄이는 대신, 옆 숫자와 닿는 것만 한 칸 걸러 한 줄 위로 올린다.
+  const revB = pts.map(p => ry(Math.max(sc(p[1]), 0)) - 6), rw = pts.map(p => netEm(fmtN(sc(p[1]))) * 14 - 1);
+  const revY = revB.map((y, i) => {
+    if ((pts.length - 1 - i) % 2 === 0 || !rw.some(w => w > step * 1.2)) return y;
+    const near = [i - 1, i + 1].filter(k => revB[k] != null && (rw[i] + rw[k]) / 2 > step + 1).map(k => revB[k]).sort((a, b) => b - a);
+    near.forEach(b => { if (Math.abs(b - y) < 11.5) y = b - 12; });
+    return y;
+  });
+  if (GP.length && revOn) pts.forEach((p, i) => PL.push(lbx(cx(i), revY[i], fmtN(sc(p[1])), 14)));
   const gpTy = {};
   if (gy) GP.forEach(o => { const y = gy(o[1]); gpTy[o[0]] = lpick(cx(o[0]), pcN(o[1]), 16, [y - 10, y - 29, y + 22, y - 48]); });
   const opmAt = {};
@@ -17084,13 +17092,12 @@ function finChart(f, rg) {
     // 이익률 선이 막대 꼭대기를 지나가는 자리에서는 숫자끼리 겹친다. 막대 안에
     // 넣어 보려 했더니 막대가 글자보다 좁아 잘렸다. 글자에 바탕색 테두리를 둘러
     // 무엇 위에 놓이든 읽히게 한다(paint-order).
-    const bt = v >= 1000 ? String(Math.round(v)) : fmtN(v), bf = v >= 1000 ? Math.max(11, Math.min(14, step * 0.46)).toFixed(1) : 14, bs = v >= 1000 ? '-0.5px;stroke-width:2px' : '-0.3px';   // 네 자리는 쉼표 없이 조금 작게 — 옆 막대 숫자와 안 붙는다
-    const ty = y1 - 6;   // 막대 바로 위에 정갈하게(회원님 12/10: 조금 겹쳐도 괜찮다 — 들쭉날쭉 올리지 말 것)
+    const bt = fmtN(v), ty = revY[i];   // 막대 바로 위. 네 자리 숫자가 옆 숫자와 닿을 때만 한 칸 걸러 한 줄 위로(revY)
     if (i === iE) {         // 가이던스 — 점선 테두리의 옅은 노란 막대, 숫자도 노랑
       bars += '<rect x="' + x.toFixed(1) + '" y="' + ry(v).toFixed(1) + '" width="' + (step * 0.68).toFixed(1) + '" height="' + h.toFixed(1) +
         '" style="fill:rgba(255,203,5,.22);stroke:#FFCB05;stroke-width:1.6;stroke-dasharray:5 3"/>' +
         '<text class="vn rev" x="' + cx(i).toFixed(1) + '" y="' + ty.toFixed(1) +
-        '" text-anchor="middle" style="font-size:' + bf + 'px;font-weight:800;letter-spacing:' + bs + ';fill:#FFCB05">' + bt + '</text>' +
+        '" text-anchor="middle" style="font-size:14px;font-weight:800;letter-spacing:-0.3px;fill:#FFCB05">' + bt + '</text>' +
         // 무엇인지 막대 위에 적는다(회원님 12/11) — 회사 전망이면 「가이던스」, 애널리스트 평균이면 「컨센」
         '<text x="' + cx(i).toFixed(1) + '" y="' + (T1 - 14) +   // 노란 띠 맨 위 — 옆 막대 숫자와 안 겹치게
         '" text-anchor="middle" style="font-size:12px;font-weight:800;fill:#FFCB05;paint-order:stroke;stroke:#0f1419;stroke-width:3px">' + (NQ[2] === 'cons' ? '컨센' : '가이던스') + '</text>';
@@ -17099,7 +17106,7 @@ function finChart(f, rg) {
     bars += '<rect class="fb" data-q="' + esc(p[0]) + '" x="' + x.toFixed(1) + '" y="' + y1.toFixed(1) +
       '" width="' + (step * 0.68).toFixed(1) + '" height="' + h.toFixed(1) + '"/>' +
       '<text class="vn rev" x="' + cx(i).toFixed(1) +
-      '" y="' + ty.toFixed(1) + '" text-anchor="middle" style="font-size:' + bf + 'px;font-weight:800;letter-spacing:' + bs + '">' + bt + '</text>';
+      '" y="' + ty.toFixed(1) + '" text-anchor="middle" style="font-size:14px;font-weight:800;letter-spacing:-0.3px">' + bt + '</text>';
   });
   const rAxis = !revOn ? '' : [0, rmax / 2, rmax].map(v =>
     '<line class="fz" x1="' + L + '" y1="' + ry(v).toFixed(1) + '" x2="' + (W - R) +
