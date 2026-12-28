@@ -2,10 +2,10 @@
    main.json(주요 품목 · 82개월 · 수량 · 나라 비중) + discovery.json(HS4·HS6 전체에서 신고가·근접)
    이름은 hs-ko.json(한글) → discovery-companies.json → 영문 원이름 순.
    관련 회사는 확인한 것만 잇는다 — HS6 에 상위 HS4 의 회사를 물려주지 않는다. */
-import {makeItem,combine,companyText,toRows,valueRows} from '../trade-shared/items.mjs?v=20261228f';
-import {loadJson,loadAll,isSnapshot,isStatus,notices,checkedText} from '../trade-shared/load.mjs?v=20261228f';
-import {esc} from '../trade-shared/chart.mjs?v=20261228f';
-import {themes} from './themes.mjs?v=20261228f';
+import {makeItem,combine,companyText,toRows,valueRows} from '../trade-shared/items.mjs?v=20261228g';
+import {loadJson,loadAll,isSnapshot,isStatus,notices,checkedText} from '../trade-shared/load.mjs?v=20261228g';
+import {esc} from '../trade-shared/chart.mjs?v=20261228g';
+import {themes} from './themes.mjs?v=20261228g';
 
 const parentCode=code=>code?.length===6?code.slice(0,4):null;
 export function build({main=null,discovery=null,names=null,companies=null,status=null,hitStatus=null}={}){

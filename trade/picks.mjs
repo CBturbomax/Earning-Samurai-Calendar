@@ -1,10 +1,10 @@
 /* 수출입 한 화면 — 회사마다 가장 잘 맞는 수출입을 그 회사 매출·주가와 한 차트(trade-shared/tape.mjs)에 겹친다.
    무엇을 먼저 보일지(ev 순서)와 갈래(state·lead)는 japan-exports/scripts/insight.py 의 verdicts() 가 정한다. */
-import {esc,pct,tone} from '../trade-shared/chart.mjs?v=20261228f';
-import {loadJson} from '../trade-shared/load.mjs?v=20261228f';
-import {FLOW,wordOf,tapeOf,tapeBox,tapeSvg,headHtml,mountTapes} from '../trade-shared/tape.mjs?v=20261228f';
-import {placeHtml} from './flags.mjs?v=20261228f';
-import {turnRows,turnsHtml} from './turns.mjs?v=20261228f';
+import {esc,pct,tone} from '../trade-shared/chart.mjs?v=20261228g';
+import {loadJson} from '../trade-shared/load.mjs?v=20261228g';
+import {FLOW,wordOf,tapeOf,tapeBox,tapeSvg,headHtml,mountTapes} from '../trade-shared/tape.mjs?v=20261228g';
+import {placeHtml} from './flags.mjs?v=20261228g';
+import {turnRows,turnsHtml} from './turns.mjs?v=20261228g';
 export const STATES=[[3,'모두 강함','#ff5c5c'],[1,'엇갈림','#FFB020'],[0,'모두 꺾임','#4c9aff'],[9,'매출에 선행','#8FD3C1']];
 /** 시장이 이미 다 아는 AI·반도체 하드웨어와, 시세를 따라가는 원자재는 처음 화면에서 뺀다. */
 export const SECTORS=['소비재','의료·바이오','자동차','산업재'],APART=['에너지·원자재','AI·반도체'];

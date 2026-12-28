@@ -1,8 +1,8 @@
 /* 수출입으로 본 종목의 맨 위 — 매출 발표 전 분기의 수출입이 뚜렷이 빨라지거나 꺾였고, 그럴 때 매출 방향을 잘 맞혀 온 회사.
-   위: 적중 기록(회사마다 한 줄), 아래: 둔화·가속 신호별 차트. 신호를 고르는 규칙은 japan-exports/scripts/insight.py 의 turns(). */
-import {esc,pct,tone} from '../trade-shared/chart.mjs?v=20261228f';
-import {wordOf,saleLines,wide,qi,ql} from '../trade-shared/tape.mjs?v=20261228f';
-import {flag,nation,tick,placeHtml} from './flags.mjs?v=20261228f';
+   위: 둔화·가속 신호별 차트, 아래: 적중 기록(회사마다 한 줄). 신호를 고르는 규칙은 japan-exports/scripts/insight.py 의 turns(). */
+import {esc,pct,tone} from '../trade-shared/chart.mjs?v=20261228g';
+import {wordOf,saleLines,wide,qi,ql} from '../trade-shared/tape.mjs?v=20261228g';
+import {flag,nation,tick,placeHtml} from './flags.mjs?v=20261228g';
 export const QUARTERS=20,TURN=10,RIGHT=.7,TIMES=5;
 const ITEM='#5B9BD5',NAME='#8cc4f7',SALES='#E0702F',SNAME='#ff8f4d',GOLD='#FFB020',MUTE='#9fb0bd',UP='#ff5c5c',DOWN='#4c9aff';
 const cut=v=>Math.max(-50,Math.min(120,v)),hue=up=>up?UP:DOWN;
@@ -60,10 +60,10 @@ export const miniHtml=(r,small,at)=>`<article class="tm" data-open="${esc(r.key)
 /** more: 더 펼친 횟수, open: {at,html} — 눌러서 연 회사의 큰 차트를 그 줄 바로 아래에 놓는다. */
 export function turnsHtml(rows,small,more={},open=null,tight=small){
  if(!rows.length)return '';const slot=at=>`<div class="tno" data-slot="${at}">${open?.at===at?open.html:''}</div>`,n=3*(1+(more.c||0));
- const sides=[[0,'매출 둔화 신호'],[1,'매출 가속 신호']].map(([up,name])=>({up,name,all:spread(rows.filter(r=>r.up===up)).flat()})).filter(s=>s.all.length),head=s=>`<h2>${s.name} <i class="${s.up?'up':'dn'}">${s.up?'▲':'▼'}</i></h2>`;
+ const sides=[[1,'매출 가속 신호'],[0,'매출 둔화 신호']].map(([up,name])=>({up,name,all:spread(rows.filter(r=>r.up===up)).flat()})).filter(s=>s.all.length),head=s=>`<h2>${s.name} <i class="${s.up?'up':'dn'}">${s.up?'▲':'▼'}</i></h2>`;
  let body='';
  if(small||sides.length<2)for(const s of sides)body+=head(s)+s.all.slice(0,n).map((r,i)=>miniHtml(r,small,`c${s.up}${small?i:i>>1}`)+(small||i%2||i===Math.min(n,s.all.length)-1?slot(`c${s.up}${small?i:i>>1}`):'')).join('');
  else{body=sides.map(head).join('');for(let i=0;i<n&&sides.some(s=>s.all[i]);i++)body+=sides.map(s=>s.all[i]?miniHtml(s.all[i],small,`c${i}`):'<div class="gap"></div>').join('')+slot(`c${i}`)}
  const left=sides.reduce((a,s)=>a+Math.max(0,s.all.length-n),0);
- return boardHtml(rows,small,tight)+slot('board')+`<div class="tnm${sides.length<2?' one':''}">${body}</div>${left?`<p class="tnx"><button type="button" data-grow="c">더 보기 <b>${left}</b></button></p>`:''}`;
+ return `<div class="tnm${sides.length<2?' one':''}">${body}</div>${left?`<p class="tnx"><button type="button" data-grow="c">더 보기 <b>${left}</b></button></p>`:''}`+boardHtml(rows,small,tight)+slot('board');
 }
