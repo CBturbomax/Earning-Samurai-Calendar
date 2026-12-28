@@ -6071,7 +6071,7 @@ except (OSError, ValueError):
     SEG_KO_FILE = {}
 # payload 뒤쪽에 싣는 것(상세창·스크리너 자료). 화면은 이 앞까지만 오면 먼저 뜬다 — docs/notes/screen.md 「빨리 열기」
 LATE_KEYS = ("fin", "seg", "sop", "geo", "ann", "sur", "holders", "desc", "descKo", "ord", "briefs", "fcst", "px", "board",
-             "qa", "acq", "segNone", "geo2", "geoy", "kpi", "gpKr")
+             "qa", "conf", "acq", "segNone", "geo2", "geoy", "kpi", "gpKr")
 
 
 def split_payload(p):
@@ -6291,6 +6291,20 @@ def load_qa(keys):
             continue
         if ev:
             out[k] = ev[0]["q"]
+    return out
+
+
+def load_conf(keys):
+    """콘퍼런스 정리가 있는 종목 → 건수(12/28, conf_us.py). 알맹이는 data/conf/us_<코드>.json — 컨콜 탭에서 「콘퍼런스」를 누를 때만 받는다."""
+    out = {}
+    for p in sorted((HERE / "data" / "conf").glob("us_*.json")):
+        k = "us:" + p.stem[3:]
+        try:
+            n = len(json.loads(p.read_text(encoding="utf-8")).get("events") or [])
+        except ValueError:
+            continue
+        if n and k in keys:
+            out[k] = n
     return out
 
 
@@ -11280,6 +11294,7 @@ def build():
         "holders": load_holders(on_screen),
         "px": load_px(on_screen),
         "qa": load_qa(on_screen),
+        "conf": load_conf(on_screen),
         "board": load_board(packed),
         "desc": {k: v["t"] for k, v in DESC.items()
                  if v.get("t") and k in on_screen and k not in DESC_KO},
@@ -12084,6 +12099,11 @@ td.dim { color:var(--mute); font-size:18px; }
   background:#0b1015; color:#c9d4dc; border:1px solid var(--line); cursor:pointer; }
 .ccevt button.on { border-color:#FFCB05; color:#0f1419; background:#FFCB05; }
 .ccevp[hidden], .ccqa[hidden] { display:none; }
+/* 실적 콜 | 콘퍼런스 (12/28) */
+.ccmode { display:flex; margin:0 0 16px; }
+.ccmode button { font-family:inherit; font-size:18px; font-weight:800; padding:8px 22px; border:1px solid var(--line); background:#131a21; color:#b8c4d0; cursor:pointer; }
+.ccmode button + button { border-left:0; }
+.ccmode button.on { color:#0f1419; background:#FFCB05; border-color:#FFCB05; }
 .ccchips { margin:4px 0 12px; }
 .ccchips button { font-family:inherit; font-size:18px; font-weight:700; padding:6px 13px; border-radius:20px;
   background:#0b1015; color:#c9d4dc; border:1px solid var(--line); cursor:pointer; }
@@ -14797,10 +14817,10 @@ function openModal(k, dt) {
 /* ── 컨콜 탭(12/11) ──────────────────────────────────────────
    결산설명회 질의응답을 AI 가 한글로 정리한 것. 알맹이는 data/qa/<시장>_<코드>.json 에 있고 탭을 누를 때만 받는다.
    D.qa 에 있는 종목에만 탭이 보인다. 분기별 톤 표: 자신 있음(진한 파랑) · 중립 · 자신 없음(옅은) — 회원님이 정한 색. */
-var CC = { k: null, j: {}, tab: 'fin' };
+var CC = { k: null, j: {}, tab: 'fin', m: 'qa' };
 function ccReset(k) {
-  CC.k = k; CC.tab = 'fin';
-  const has = !!(k && D.qa && D.qa[k]);
+  CC.k = k; CC.tab = 'fin'; CC.m = k && D.conf && D.conf[k] && !(D.qa && D.qa[k]) ? 'conf' : 'qa';
+  const has = !!(k && (D.qa && D.qa[k] || D.conf && D.conf[k]));
   const tabs = document.getElementById('mdTabs');
   tabs.hidden = !has;
   tabs.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.p === 'fin'));
@@ -14816,12 +14836,19 @@ function ccTab(p) {
   document.querySelector('#mdBack .md').scrollTop = 0;
   const cc = document.getElementById('mdCC'); cc.hidden = p !== 'cc';
   if (p !== 'cc') return;
-  const k = CC.k, f = k.replace(':', '_');
-  if (CC.j[k]) { cc.innerHTML = ccHtml(k, CC.j[k]); return; }
-  cc.innerHTML = '<p class="dim">불러오는 중…</p>';
-  fetch('./data/qa/' + encodeURIComponent(f) + '.json?t=' + Math.floor(Date.now() / 6e5)).then(r => r.ok ? r.json() : Promise.reject(r.status))
-    .then(j => { CC.j[k] = j; if (CC.k === k && CC.tab === 'cc') cc.innerHTML = ccHtml(k, j); })
-    .catch(() => { if (CC.k === k) cc.innerHTML = '<p class="dim">컨콜 정리를 못 불러왔습니다.</p>'; });
+  ccLoad();
+}
+/* 실적 콜(data/qa)과 콘퍼런스(data/conf) — 둘 다 있는 회사에만 단추가 뜬다. 자료는 누를 때 받는다. */
+function ccLoad() {
+  const k = CC.k, m = CC.m, id = m + '/' + k, cc = document.getElementById('mdCC');
+  const bar = D.qa && D.qa[k] && D.conf && D.conf[k] ? '<div class="ccmode"><button type="button" data-m="qa"' + (m === 'qa' ? ' class="on"' : '') + '>실적 콜</button><button type="button" data-m="conf"' + (m === 'conf' ? ' class="on"' : '') + '>콘퍼런스</button></div>' : '';
+  const put = h => { if (CC.k === k && CC.m === m && CC.tab === 'cc') cc.innerHTML = bar + h; };
+  const draw = j => put(m === 'conf' ? confHtml(j) : ccHtml(k, j));
+  if (CC.j[id]) return draw(CC.j[id]);
+  put('<p class="dim">불러오는 중…</p>');
+  fetch('./data/' + m + '/' + encodeURIComponent(k.replace(':', '_')) + '.json?t=' + Math.floor(Date.now() / 6e5)).then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(j => { CC.j[id] = j; draw(j); })
+    .catch(() => put('<p class="dim">' + (m === 'conf' ? '콘퍼런스' : '컨콜') + ' 정리를 못 불러왔습니다.</p>'));
 }
 function ccQs(last, n) {               // last 를 끝으로 하는 연속 n 분기(오래된 것부터)
   const m = /^(\d)Q(\d\d)$/.exec(last); if (!m) return [];
@@ -14849,6 +14876,24 @@ const ccQuo = e => (e.quotes || []).length ? '<div class="cchd">핵심</div><div
   '<div class="qc ' + (CCTAG[x.tag] || 'g') + '"' + (x.n ? ' data-ev="' + e.q + '" data-n="' + x.n + '"' : '') + '>' +
   '<div class="hd"><span class="tg">' + esc(x.tag || '주목') + '</span>' + (x.why ? '<b>' + esc(x.why) + '</b>' : '') + '</div>' +
   '<div class="qt">“' + ccTx(x.q) + '”</div>' + (x.who ? '<div class="by">' + esc(x.who) + '</div>' : '') + '</div>').join('') + '</div>' : '';
+const ccQas = e => {
+  const ts = []; (e.qa || []).forEach(x => { if (!ts.includes(x.t)) ts.push(x.t); });
+  return (!(e.qa || []).length ? '' : '<div class="ccchips"><button type="button" class="on" data-f="">전체 ' + (e.qa || []).length + '</button>' +
+      ts.map(t => '<button type="button" data-f="' + esc(t) + '">' + esc(t) + '</button>').join('') + '</div>') +   // 발표자료만으로 정리한 칸은 문답이 없다(12/12)
+      (e.qa || []).map((x, n) => '<div class="ccqa" data-t="' + esc(x.t) + '"><div class="qhd"><span class="qn">Q' + (n + 1) + '</span><span class="tp">' + esc(x.t) + '</span></div>' +
+        '<div class="turn"><span class="tag q">질문</span><div class="tx">' + ccTx(x.q) + '</div></div>' +
+        '<div class="turn"><span class="tag a">답변</span><div class="tx">' + ccAns(x) + '</div></div></div>').join('');
+};
+/* 콘퍼런스(12/28) — 「Data by Equibles」 링크는 이용 조건이라 정리마다 바로 붙여 둔다(지우거나 nofollow 를 달지 말 것). */
+function confHtml(j) {
+  const evs = (j.events || []).map(e => Object.assign({}, e, { q: e.id }));
+  if (!evs.length) return '<p class="dim">정리된 콘퍼런스가 없습니다.</p>';
+  const day = e => esc(e.date.slice(2).replace(/-/g, '/'));
+  return '<div class="ccevt">' + evs.map((e, i) => '<button type="button" data-ev="' + esc(e.id) + '"' + (i ? '' : ' class="on"') + '>' + day(e) + ' ' + esc(e.conf) + '</button>').join('') + '</div>' +
+    evs.map((e, i) => '<div class="ccevp" data-ev="' + esc(e.id) + '"' + (i ? ' hidden' : '') + '><div class="finhead">' + esc(e.conf) + ' · ' + day(e) + '</div>' +
+      ccQuo(e) + ccCore(e.core) + ccQas(e) +
+      '<div class="ccsrc"><b>출처</b> · ' + esc(e.title) + ' · <a href="https://equibles.com" target="_blank" rel="noopener">Data by Equibles</a>AI 가 한글로 정리했습니다</div></div>').join('');
+}
 function ccHtml(k, j) {
   const evs = (j.events || []).slice().sort((a, b) => qkey(b.q) - qkey(a.q));
   if (!evs.length) return '<p class="dim">정리된 설명회가 없습니다.</p>';
@@ -14893,15 +14938,10 @@ function ccHtml(k, j) {
   h += '<div class="finhead">설명회별 질의응답</div><div class="ccevt">' +
     evs.map((e, i) => '<button type="button" data-ev="' + e.q + '"' + (i ? '' : ' class="on"') + '>' + e.q + '</button>').join('') + '</div>';
   evs.forEach((e, i) => {
-    const ts = []; (e.qa || []).forEach(x => { if (!ts.includes(x.t)) ts.push(x.t); });
     h += '<div class="ccevp" data-ev="' + e.q + '"' + (i ? ' hidden' : '') + '>' +
       '<div class="finhead">' + e.q + ' 실적' + (e.date ? ' · ' + esc(e.date.replace(/-/g, '/')) + ' 설명회' : '') + '</div>' +
       ccQuo(e) + ccCore(e.core) +
-      (!(e.qa || []).length ? '' : '<div class="ccchips"><button type="button" class="on" data-f="">전체 ' + (e.qa || []).length + '</button>' +
-      ts.map(t => '<button type="button" data-f="' + esc(t) + '">' + esc(t) + '</button>').join('') + '</div>') +   // 발표자료만으로 정리한 칸은 문답이 없다(12/12)
-      (e.qa || []).map((x, n) => '<div class="ccqa" data-t="' + esc(x.t) + '"><div class="qhd"><span class="qn">Q' + (n + 1) + '</span><span class="tp">' + esc(x.t) + '</span></div>' +
-        '<div class="turn"><span class="tag q">질문</span><div class="tx">' + ccTx(x.q) + '</div></div>' +
-        '<div class="turn"><span class="tag a">답변</span><div class="tx">' + ccAns(x) + '</div></div></div>').join('') +
+      ccQas(e) +
       // 출처 이름(srcl)과 출처 종류(srcnote) — 한국은 컨콜 원문이 없으면 증권사 리포트·기사로 채운다(12/12 회원님). 원문이 아님을 숨기지 않는다.
       '<div class="ccsrc"><b>출처</b> · ' + (e.srcnote ? '<span style="color:#f0a030">' + esc(e.srcnote) + '</span> · ' : '') +
       (e.src || []).filter(u => /^https?:\/\//.test(u)).map((u, n) =>
@@ -14912,9 +14952,10 @@ function ccHtml(k, j) {
   return h;
 }
 document.addEventListener('click', ev => {
-  const t = ev.target.closest('#mdTabs button, #mdCC .ccevt button, #mdCC .ccchips button, #mdCC .cctone tbody tr, #mdCC .cctl .lk, #mdCC .ccquo .qc[data-n]');
+  const t = ev.target.closest('#mdTabs button, #mdCC .ccmode button, #mdCC .ccevt button, #mdCC .ccchips button, #mdCC .cctone tbody tr, #mdCC .cctl .lk, #mdCC .ccquo .qc[data-n]');
   if (!t) return;
   if (t.closest('#mdTabs')) return ccTab(t.dataset.p);
+  if (t.closest('.ccmode')) { CC.m = t.dataset.m; return ccLoad(); }
   const cc = document.getElementById('mdCC');
   const show = q => {
     cc.querySelectorAll('.ccevt button').forEach(b => b.classList.toggle('on', b.dataset.ev === q));
