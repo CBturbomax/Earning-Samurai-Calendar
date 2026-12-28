@@ -20,6 +20,7 @@ CELLS = {
     'kx003230': [('48', ('627',), '190230', 614553), ('51', ('220',), '190230', 504287), ('52', ('570',), '190230', 121338)],
     'kx004370': [('26', ('617',), '190230', 234148), ('47', ('730',), '190230', 52471)],
     'kx007310': [('41', ('450', '459'), '190230', 103946)],
+    'kx278470': [('11', ('138', '710'), '330499', 915646)],
     'kx192820': [('41', ('445',), '330499', 298405)],
     'kx161890': [('36', ('339', '110'), '330499', 101186)],
     'kx241710': [('43', ('369',), '330499', 102222)],
@@ -89,7 +90,8 @@ def collect(now=None, get=fetch, say=print, secs=SECS):
     names = [(f'{sido}|{hs}|{key}', sido, codes, hs, want) for key, parts in CELLS.items() for sido, codes, hs, want in parts]
     full = all(n[0] in cells for n in names) and max((m for v in cells.values() for m in v), default='') >= closed
     missing = [n for n in names if n[0] not in cells]
-    more = bool(db.get('checkedAt') and missing and db.get('more', True))
+    tried = set(db.get('tried', []))             # 새로 적은 칸은 여섯 시간을 기다리지 않고 바로 받는다
+    more = bool(db.get('checkedAt') and missing and (db.get('more', True) or any(n[0] not in tried for n in missing)))
     if db.get('checkedAt') and not more and now-dt.datetime.fromisoformat(db['checkedAt']) < (dt.timedelta(days=6) if full else dt.timedelta(hours=6)):
         return
     todo = missing if more else missing+[n for n in names if n[0] in cells]
@@ -98,6 +100,7 @@ def collect(now=None, get=fetch, say=print, secs=SECS):
         cut = time.time()-start > secs
         if cut or failed >= 3:
             break
+        tried.add(name)
         try:
             if name not in picked:
                 for code in codes:
@@ -118,6 +121,7 @@ def collect(now=None, get=fetch, say=print, secs=SECS):
             failed += 1
             say(f'  ! {name} {error!r}'[:140])
     db['more'] = cut and any(n[0] not in cells for n in names)
+    db['tried'] = sorted(tried)
     db['checkedAt'] = now.isoformat(timespec='seconds')
     db['cells'] = {k: dict(sorted(v.items())) for k, v in sorted(cells.items())}
     OUT.write_text(json.dumps(db, separators=(',', ':'))+'\n', encoding='utf-8')

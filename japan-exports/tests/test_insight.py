@@ -154,7 +154,7 @@ class Insight(unittest.TestCase):
                 self.assertIn(r.get('kin', r['id']), {x['id'] for x in rows if 'kin' not in x})
                 self.assertEqual(len({c['key'] for c in r['cos']}), len(r['cos']))
                 for c in r['cos']:
-                    self.assertEqual(set(c), {'co', 'key', 'sales', 'lag'})
+                    self.assertEqual(set(c)-{'main'}, {'co', 'key', 'sales', 'lag'})
         self.assertIn('340540', insight.codes('jp'))
         self.assertIn('11110', insight.codes('ex'))
         europe = {i['id']: i['flow'] for i in json.loads((insight.REPO/'eu-trade/catalog.json').read_text(encoding='utf-8'))}
@@ -200,6 +200,16 @@ class Insight(unittest.TestCase):
         # 매출과 상관이 낮으면 모두 강해도 갈래에서 뺀다(코스메카코리아·롯데웰푸드)
         self.assertEqual((state(r=.18, own=1, y=(30,)), state(r=.4, own=1, y=(30,))), (-1, 3))
         self.assertEqual(len(out(cost=1)[0]['ev']), 1)
+
+    def test_the_main_business_comes_before_a_better_match(self):
+        def row(i, r, **more):
+            return dict(id=i, name=i, month='2026-11', y3=30, was=10, sig='강세', v=[r], to=[], own=1, cos=[dict(co='가', key='jp:1', r=r, comp={'3Q26': 12}, **more)])
+        got = insight.verdicts({'jp': [row('기기', .8), row('화장품', .1, main=1)], 'amt': {}}, {'소비재': ['jp:1']})[0]
+        self.assertEqual(([e[1] for e in got['ev']], got['state']), (['화장품', '기기'], 3))
+        pairs = json.loads(insight.PAIRS.read_text(encoding='utf-8'))
+        mains = [c['key'] for rows in pairs.values() for r in rows for c in r['cos'] if c.get('main')]
+        self.assertEqual(len(mains), len(set(mains)))
+        self.assertIn('kr:278470', mains)
 
     def test_a_quarter_ahead_is_marked_only_when_clearly_better(self):
         wave = [0, 30, 10, 60, -20, 45, 5, 70, -10, 35, 15, 55, -25, 40, 20, 65, -15, 50]

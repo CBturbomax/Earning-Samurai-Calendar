@@ -50,6 +50,16 @@ class Korea(unittest.TestCase):
         korea.collect(NOW+dt.timedelta(days=7), down, lambda *a: 0)
         self.assertEqual(json.loads(korea.OUT.read_text())['cells'], before)
 
+    def test_a_new_company_does_not_wait_six_hours(self):
+        one, two = ({f'kx{n}': [('41', ('1',), '330499', want)] for n, want in rows} for rows in (((1, 1200),), ((1, 1200), (2, 9))))
+        with patch.object(korea, 'CELLS', one):
+            korea.collect(NOW, self.get({'1': 1}), lambda *a: 0)
+        asked = []
+        with patch.object(korea, 'CELLS', two):
+            for minutes in (30, 60):                           # 두 번째에는 이미 안 맞는 것으로 확인됐으니 다시 묻지 않는다
+                korea.collect(NOW+dt.timedelta(minutes=minutes), lambda *a: asked.append(a) or self.get({'1': 1})(*a), lambda *a: 0)
+        self.assertEqual(len(asked), 1)
+
     def test_cells_cut_off_by_time_are_taken_up_by_the_next_run(self):
         cells = {f'kx{n}': [('41', ('1',), '330499', 1200)] for n in (1, 2)}
         with patch.object(korea, 'CELLS', cells):

@@ -267,10 +267,10 @@ def against(pair, item, quarter, page, market='jp'):
     better = better or (max(by, key=lambda b: b['r'], default=main) if main['r'] < MIN_R else main)
     if better is not main and better['r'] >= MIN_R:
         by[by.index(better)], main = main, better
-    if main['r'] < LOW and fit(item, comp, pair['lag'])[0] >= .6:
+    if main['r'] < LOW and not pair.get('main') and fit(item, comp, pair['lag'])[0] >= .6:
         return None, f'2023년 이후 상관 {main["r"]}'
     return dict(co=pair['co'], key=pair['key'], lag=pair['lag'], **main,
-                **({'small': 1} if is_small(page, pair['key']) else {}), **({'by': by} if by else {})), ''
+                **({'small': 1} if is_small(page, pair['key']) else {}), **({'main': 1} if pair.get('main') else {}), **({'by': by} if by else {})), ''
 
 
 def measure(row, months, page, say=print, market='jp'):
@@ -424,7 +424,7 @@ def verdicts(out, sectors, rates=None):
         amt = out['amt'].get(key, {})
         worth = lambda x: rank(x[2], cover(x[1], x[0], amt, x[2].get('sales', ''), rates or {}), weight(amt, x[2].get('sales', '')), x[1].get('own'))
         fits = lambda x: .02 <= (cover(x[1], x[0], amt, x[2].get('sales', ''), rates or {}) or 0) <= 5    # 회사 매출과 견줄 만한 크기일 때만 '먼저 움직인다'고 한다
-        lines.sort(key=lambda x: (-worth(x), x[1]['id']))
+        lines.sort(key=lambda x: (-x[2].get('main', 0), -worth(x), x[1]['id']))    # 주력 품목(main)이 상관보다 먼저 — 에이피알은 미용기기가 아니라 화장품
         lines = [x for i, x in enumerate(lines) if all(x[1]['v'] != y[1]['v'] for y in lines[:i])]    # 상위·하위 코드가 같은 품목
         marks = [1 if r['sig'] in GOOD and r['y3'] >= 10 else -1 if r['sig'] in BAD or r['y3'] < 0 else 0 for _, r, _ in lines]
         first = lines[0]
@@ -436,7 +436,7 @@ def verdicts(out, sectors, rates=None):
         profit = 0 if now is None or old is None else 1 if now > 0 and now >= old*1.05 else -1 if now < old else 0
         every = marks+ways+[1 if sales >= 5 else -1 if sales < 0 else 0]
         state = 3 if min(marks) > 0 and min(every) >= 0 and every[-1] > 0 and profit >= 0 else 0 if max(marks) < 0 else 1
-        if state == 3 and first[2]['r'] < LOW:    # 수출만 좋고 매출과는 따로 논다 — 갈래에 넣지 않고 검색에서만 보인다
+        if state == 3 and max(c['r'] for _, _, c in lines) < LOW:    # 수출만 좋고 매출과는 따로 논다 — 갈래에 넣지 않고 검색에서만 보인다
             state = -1
         mean = st.mean(max(-50, min(100, r['y3'])) for _, r, _ in lines)
         speed = st.mean(max(-30, min(30, r['y3']-r['was'])) for _, r, _ in lines)
