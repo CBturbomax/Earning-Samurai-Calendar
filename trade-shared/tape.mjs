@@ -1,7 +1,7 @@
 /* 수출입 화면이 모두 함께 쓰는 한 장짜리 차트 — 위: 달마다 수출입 금액(막대) · 분기 매출(주황 가로줄) · 월말 주가(흰 선), 아래: 두 YoY(꺾은선).
    금액은 수출입과 매출 모두 mil USD(그 분기 평균 환율). YoY 는 환율이 섞이지 않게 원래 통화로 센 값이다. 처음에는 최근 5년. */
-import {esc,pct} from './chart.mjs?v=20261228d';
-import {flag,nation,tick,placeHtml} from '../trade/flags.mjs?v=20261228d';
+import {esc,pct} from './chart.mjs?v=20261228e';
+import {flag,nation,tick,placeHtml} from '../trade/flags.mjs?v=20261228e';
 export const FLOW={jp:'수출',ex:'수출',ee:'수출',sx:'수출',kx:'수출',ji:'수입',im:'수입',ei:'수입',si:'수입'};
 const CUR={jp:'JPY',ji:'JPY',ee:'EUR',ei:'EUR'};   // 통계의 통화. 나머지는 달러
 export const SPAN=60;

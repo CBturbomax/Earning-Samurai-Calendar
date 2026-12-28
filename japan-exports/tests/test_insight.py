@@ -201,6 +201,17 @@ class Insight(unittest.TestCase):
         self.assertEqual((state(r=.18, own=1, y=(30,)), state(r=.4, own=1, y=(30,))), (-1, 3))
         self.assertEqual(len(out(cost=1)[0]['ev']), 1)
 
+    def test_turns_need_a_clear_and_steady_change(self):
+        def got(y=40, before=10, g=(38, 42), r=.8, done='3Q26', now='4Q26', own=1):
+            row = dict(id='x', name='x', month='2026-11', own=own, item={done: before}, now=[now, y], g=[0]*58+list(g), v=[1]*60,
+                       cos=[dict(co='가', key='jp:1', r=r, sales='', comp={done: 5})])
+            return [(t['up'], t['was'], t['now']) for t in insight.turns({'jp': [row], 'co': [dict(key='jp:1', ev=[['jp', 'x', 1]])], 'amt': {}})]
+        self.assertEqual(got(), [(1, ['3Q26', 10], ['4Q26', 40])])
+        self.assertEqual(got(y=-5, before=20, g=(-3, -7)), [(0, ['3Q26', 20], ['4Q26', -5])])
+        # 조금 바뀜 · 한 달만 튐 · 매출과 따로 감 · 이미 매출이 나온 분기 · 금액을 견줄 수 없음
+        for change in (dict(y=15, g=(15, 15)), dict(g=(75, 5)), dict(r=.5), dict(done='4Q26'), dict(own=0)):
+            self.assertEqual(got(**change), [], change)
+
     def test_the_main_business_comes_before_a_better_match(self):
         def row(i, r, **more):
             return dict(id=i, name=i, month='2026-11', y3=30, was=10, sig='강세', v=[r], to=[], own=1, cos=[dict(co='가', key='jp:1', r=r, comp={'3Q26': 12}, **more)])

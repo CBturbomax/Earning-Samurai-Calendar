@@ -446,6 +446,35 @@ def verdicts(out, sectors, rates=None):
     return sorted(rows, key=lambda x: (-x['state'], -x['score']))
 
 
+TURN, SURE, HEAVY = 10, .65, .2
+
+
+def turns(out, rates=None):
+    """매출이 아직 안 나온 분기의 수출입이 지난 발표 분기보다 뚜렷이(TURN %p) 빨라졌거나 꺾인 회사 — 화면 맨 위의 「빨라짐 · 꺾임」.
+    회사마다 주력 품목 하나(없으면 가장 잘 맞는 것)로만 보고, 매출과 같이 가고(SURE) 그 매출이 회사에서 작지 않을 때(HEAVY)만 싣는다.
+    한 달만 튄 것을 막으려고 그 분기에 나온 달이 모두 같은 쪽이어야 한다."""
+    rows, table = [], {(m, r['id']): r for m in MARKETS for r in out.get(m, [])}
+    for co in out['co']:
+        key, amt, lines = co['key'], out['amt'].get(co['key'], {}), []
+        for m, name, _ in co['ev']:
+            row = table[m, name]
+            lines.append((m, row, next(c for c in row['cos'] if c['key'] == key)))
+        market, row, c = max(lines, key=lambda x: (x[2].get('main', 0), x[2]['r']))
+        done, (now, y) = list(c['comp'])[-1], row['now']
+        before, ahead = row['item'].get(done), index(now)-index(done)
+        if c['r'] < SURE or not 1 <= ahead <= 2 or None in (before, y) or c['sales'] and weight(amt, c['sales']) < HEAVY:
+            continue
+        ratio = cover(row, market, amt, c['sales'], rates or {})
+        if not row.get('own') and not (ratio and .1 <= ratio <= 5):
+            continue
+        months = [g for g in row['g'][-((int(row['month'][5:])-1) % 3+1):] if g is not None]
+        up = y-before >= TURN and y >= TURN and min(months, default=-99) >= before+TURN*.8
+        down = before-y >= TURN and y <= TURN*1.5 and max(months, default=999) <= before-TURN*.8
+        if up or down:
+            rows.append(dict(key=key, ev=[market, row['id']], up=int(up), was=[done, before], now=[now, y], score=round(min(abs(y-before), 50)*c['r'], 1)))
+    return sorted(rows, key=lambda x: -x['score'])
+
+
 MARKETS = ('jp', 'ji', 'ex', 'im', 'ee', 'ei', 'sx', 'si', 'kx')
 
 
@@ -478,6 +507,7 @@ def build(pairs, items, page, weeks, say=print, long=None, catalog=None, places=
     keys = sorted({c['key'] for m in out.values() for i in m for c in i['cos']})
     out['px'], out['amt'] = compare(out, page, weeks, long or {})
     out['co'] = verdicts(out, json.loads(SECTORS.read_text(encoding='utf-8')), rates)
+    out['turn'] = turns(out, rates)
     bare = [k for k in keys if k not in out['px'] and not k.startswith('kr:')]
     if len(bare)*3 > len(keys):
         raise ValueError(f'주가를 못 찾은 회사 {len(bare)}/{len(keys)}')
