@@ -16333,7 +16333,7 @@ function segRender(id) {
   const vis = j => has(j) && !off.has(j);
   const allV = pts.flatMap(r => r.slice(1).filter(v => v != null));
   const usdLike = sg.usd || cur === 'USD';   // 미국 회사(달러 그대로)도 같은 기준 — 12/21
-  const usdBig = usdLike && Math.max(...pts.map(r => r.slice(1).reduce((x, v) => x + (v > 0 ? v : 0), 0)), 0) >= 1e9;   // 분기 합 10억 달러↑ 는 bil(실적 그림과 같은 기준, 12/21)
+  const usdBig = usdLike && Math.max(...pts.map(r => r.slice(1).reduce((x, v) => x + (v > 0 ? v : 0), 0)), 0) >= BIL_USD;   // 분기 합 30억 달러↑ 는 bil(실적 그림과 같은 기준, 12/21)
   const U = sg.kpi ? { div: 1, ko: sg.unit || '' } :
     usdLike ? (usdBig ? { div: 1e9, ko: 'bil USD' } : { div: 1e6, ko: 'mil USD' }) : unitFor(Math.max(...allV.filter((v, k) => true), 1), cur);
   // sg.ci: 이름마다 색 번호(때가 안 겹치는 옛·새 이름은 같은 색을 나눠 쓴다 — 실리콘투 15개 지역) · sg.marks: 기준 바뀐 자리 점선
@@ -16661,6 +16661,7 @@ document.addEventListener('click', e => {
    도요타는 bil JPY(13,525), 산리오는 mil JPY(55,500) 가 된다. */
 /* **k(천) 단위는 어떤 경우에도 쓰지 않는다 — 제일 작은 눈금은 mil**(회원님 12/17 트위스트 바이오: "어떤 경우에도 k usd 로는 하지마라 mil USD로 해라").
    작은 회사는 21.6 · 9.2 처럼 작은 수가 되지만 fmtN 이 두 자리부터 소수점을 뗀다. 주당 값(USD/주)은 unitFor 를 안 탄다. */
+const BIL_USD = 3e9;   // 분기 매출 최고가 30억 달러 넘는 회사만 bil USD — 인사이트(17억)가 0.52·0.45 로 보였다(회원님 12/28)
 const SCALES = [[1e12, 'tril'], [1e9, 'bil'], [1e6, 'mil']];
 function unitFor(max, cur) {
   if (cur === 'KRW') return { div: 1e8, ko: '억 원' };   // 회원님 12/9: 한국 실적은 억 원으로(국내 관행)
@@ -16958,8 +16959,8 @@ function finChart(f, rg) {
   const rmaxRaw = Math.max(...pts.map(p => p[1]), 1);
   // 막대 숫자는 두~네 자리로 — 5자리(25,908 mil JPY)면 칸이 좁아 겹친다. 10 이상이 되는 가장 큰 단위(25.9 bil JPY).
   const hitU = SCALES.find(([d]) => rmaxRaw / d >= 10) || SCALES[SCALES.length - 1];
-  // 분기 매출 10억 달러↑ 는 bil USD — 어도비 6,760 처럼 4자리 mil 숫자가 옆 막대와 붙었다(회원님 12/21 「큰 회사만 bil」)
-  const U = (f.usd || (f.cur || 'USD') === 'USD') ? (rmaxRaw >= 1e9 ? { div: 1e9, ko: 'bil USD' } : { div: 1e6, ko: 'mil USD' }) : f.cur === 'KRW' ? (rmaxRaw >= 1e12 ? { div: 1e12, ko: '조 원' } : { div: 1e8, ko: '억 원' })  // 한국은 억 원(회원님 12/9) — 분기 1조 넘는 회사는 조 원(7자리 숫자가 겹쳐서)
+  // 분기 매출 30억 달러↑(BIL_USD)는 bil USD — 어도비 6,760 처럼 4자리 mil 숫자가 옆 막대와 붙었다(회원님 12/21 「큰 회사만 bil」)
+  const U = (f.usd || (f.cur || 'USD') === 'USD') ? (rmaxRaw >= BIL_USD ? { div: 1e9, ko: 'bil USD' } : { div: 1e6, ko: 'mil USD' }) : f.cur === 'KRW' ? (rmaxRaw >= 1e12 ? { div: 1e12, ko: '조 원' } : { div: 1e8, ko: '억 원' })  // 한국은 억 원(회원님 12/9) — 분기 1조 넘는 회사는 조 원(7자리 숫자가 겹쳐서)
     : { div: hitU[0], ko: (hitU[1] ? hitU[1] + ' ' : '') + (f.cur || 'USD') };
   const sc = v => v / U.div;
 
@@ -17083,12 +17084,13 @@ function finChart(f, rg) {
     // 이익률 선이 막대 꼭대기를 지나가는 자리에서는 숫자끼리 겹친다. 막대 안에
     // 넣어 보려 했더니 막대가 글자보다 좁아 잘렸다. 글자에 바탕색 테두리를 둘러
     // 무엇 위에 놓이든 읽히게 한다(paint-order).
+    const bt = v >= 1000 ? String(Math.round(v)) : fmtN(v), bf = v >= 1000 ? Math.max(11, Math.min(14, step * 0.46)).toFixed(1) : 14, bs = v >= 1000 ? '-0.5px;stroke-width:2px' : '-0.3px';   // 네 자리는 쉼표 없이 조금 작게 — 옆 막대 숫자와 안 붙는다
     const ty = y1 - 6;   // 막대 바로 위에 정갈하게(회원님 12/10: 조금 겹쳐도 괜찮다 — 들쭉날쭉 올리지 말 것)
     if (i === iE) {         // 가이던스 — 점선 테두리의 옅은 노란 막대, 숫자도 노랑
       bars += '<rect x="' + x.toFixed(1) + '" y="' + ry(v).toFixed(1) + '" width="' + (step * 0.68).toFixed(1) + '" height="' + h.toFixed(1) +
         '" style="fill:rgba(255,203,5,.22);stroke:#FFCB05;stroke-width:1.6;stroke-dasharray:5 3"/>' +
         '<text class="vn rev" x="' + cx(i).toFixed(1) + '" y="' + ty.toFixed(1) +
-        '" text-anchor="middle" style="font-size:14px;font-weight:800;letter-spacing:-0.3px;fill:#FFCB05">' + fmtN(v) + '</text>' +
+        '" text-anchor="middle" style="font-size:' + bf + 'px;font-weight:800;letter-spacing:' + bs + ';fill:#FFCB05">' + bt + '</text>' +
         // 무엇인지 막대 위에 적는다(회원님 12/11) — 회사 전망이면 「가이던스」, 애널리스트 평균이면 「컨센」
         '<text x="' + cx(i).toFixed(1) + '" y="' + (T1 - 14) +   // 노란 띠 맨 위 — 옆 막대 숫자와 안 겹치게
         '" text-anchor="middle" style="font-size:12px;font-weight:800;fill:#FFCB05;paint-order:stroke;stroke:#0f1419;stroke-width:3px">' + (NQ[2] === 'cons' ? '컨센' : '가이던스') + '</text>';
@@ -17097,7 +17099,7 @@ function finChart(f, rg) {
     bars += '<rect class="fb" data-q="' + esc(p[0]) + '" x="' + x.toFixed(1) + '" y="' + y1.toFixed(1) +
       '" width="' + (step * 0.68).toFixed(1) + '" height="' + h.toFixed(1) + '"/>' +
       '<text class="vn rev" x="' + cx(i).toFixed(1) +
-      '" y="' + ty.toFixed(1) + '" text-anchor="middle" style="font-size:14px;font-weight:800;letter-spacing:-0.3px">' + fmtN(v) + '</text>';
+      '" y="' + ty.toFixed(1) + '" text-anchor="middle" style="font-size:' + bf + 'px;font-weight:800;letter-spacing:' + bs + '">' + bt + '</text>';
   });
   const rAxis = !revOn ? '' : [0, rmax / 2, rmax].map(v =>
     '<line class="fz" x1="' + L + '" y1="' + ry(v).toFixed(1) + '" x2="' + (W - R) +
