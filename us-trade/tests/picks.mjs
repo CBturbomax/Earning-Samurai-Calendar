@@ -4,6 +4,7 @@ import {existsSync,readFileSync} from 'node:fs';
 import {pairOf,cardHtml,tabsHtml,sectorsHtml,find,inSector,inState} from '../../trade/picks.mjs';
 import {corr,wordOf,saleLines,tapeOf,tapeBox,tapeSvg,endsSvg,plan,spanOf,mi,qi} from '../../trade-shared/tape.mjs';
 import {nation,placeHtml} from '../../trade/flags.mjs';
+import {turnRows,turnsHtml,groupOf,spread,QUARTERS} from '../../trade/turns.mjs';
 // 달마다 1억 유로씩 늘 같은 수입 → 분기 3억 유로 = 3.3억 달러 = 4,950억원. 매출은 분기 9,900억원
 const v=Array.from({length:60},()=>1e8),d={id:'x',name:'한국산 라면',route:['한국','유럽','라면'],month:'2026-10',y3:40,was:20,sig:'가속',v,g:v.map((_,i)=>i<12?null:40),item:{'2Q26':20,'3Q26':30},now:['4Q26',40],
  cos:[{co:'가나',key:'kr:1',sales:'국내',r:.8,lead:1,lag:1,comp:{'1Q26':10,'2Q26':20,'3Q26':33}}]};
@@ -28,10 +29,17 @@ assert.deepEqual([nation('us:STM'),nation('jp:6866'),nation('eu:MC'),nation('us:
 assert.ok(placeHtml('중국·베트남',14,true).includes('class="sr"'));
 assert.ok(!inSector(ai,'')&&inSector(ai,'AI·반도체')&&inSector(row,''),'처음 화면에는 AI·반도체가 없다');
 assert.ok(inState(row,9)&&inState(row,3)&&!inState(ai,9));
-assert.match(tabsHtml(data.co,3,''),/모두 강함 <b>1</);assert.match(sectorsHtml(data.co,'',1),/AI·반도체 <b>1</);
+assert.match(tabsHtml(data.co,3,''),/모두 강함 <b>1</);assert.match(sectorsHtml(''),/>AI·반도체</);
 assert.equal(find(data.co,' '),null);assert.deepEqual(find(data.co,'다 라'),[ai]);
+// 맨 위: 매출이 아직 안 나온 분기에 빨라진 곳 · 꺾인 곳. 어느 매출인지 이름을 적고, 안 나온 매출은 값 대신 「발표 전」
+const turned={...data,turn:[{key:'kr:1',ev:['ei','x'],up:1,was:['3Q26',30],now:['4Q26',40],score:8}]},[t]=turnRows(turned);
+assert.deepEqual([t.qs.length,t.qs.at(-1),t.last,t.item.at(-1),t.sales.at(-1),groupOf(t)],[QUARTERS,'4Q26',11,40,null,'b']);
+for(const small of [true,false]){const html=turnsHtml([t],small,{},{at:'b',html:'<p>연 차트</p>'});
+ for(const word of ['수출입 빨라짐','발표 전','국내 매출 YoY','라면 수출','data-open="kr:1"','data-slot="b"><p>연 차트</p>','>4Q23<','>4Q26<'])assert.ok(html.includes(word),word);assert.ok(!/NaN|undefined|Infinity/.test(html)&&!html.includes('꺾임'))}
+assert.equal(groupOf({...t,p3:1}),null);assert.deepEqual(spread([t,{...t,key:'b'}]).map(a=>a.length),[1,1]);assert.equal(turnsHtml([],false),'');assert.deepEqual(turnRows(data),[],'아직 자료에 없으면 비운다');
 // 실제 자료: 모든 회사의 모든 품목이 깨지지 않고, 나라 이름마다 국기가 있다
 const real='japan-exports/data/insight.json';
 if(existsSync(real)&&existsSync('data/fx_q.json')){const doc={...JSON.parse(readFileSync(real)),fx:JSON.parse(readFileSync('data/fx_q.json')).rates};let n=0;
- for(const r of doc.co)r.ev.forEach((_,i)=>{assert.ok(!/NaN|undefined|Infinity/.test(cardHtml(r,doc,i,phone)),r.key);n++});assert.ok(n>300)}
+ for(const r of doc.co)r.ev.forEach((_,i)=>{assert.ok(!/NaN|undefined|Infinity/.test(cardHtml(r,doc,i,phone)),r.key);n++});assert.ok(n>300);
+ const all=turnRows(doc);for(const small of [true,false])assert.ok(!/NaN|undefined|Infinity/.test(turnsHtml(all,small,{a:99,b:99,c:99,d:99})))}
 console.log('수출입 한 화면: 단위 · 차트 · 갈래 · 검색 통과');
