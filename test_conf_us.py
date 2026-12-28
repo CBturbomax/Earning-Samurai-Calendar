@@ -36,13 +36,13 @@ class TestConf(unittest.TestCase):
         self.assertEqual(len(C.merge({"events": got}, ev(200))), C.KEEP)
 
     def test_seal(self):
-        with mock.patch.dict("os.environ", {"CONF_PASS": "test-pass-123456"}):
+        with mock.patch.dict("os.environ", {"EQUIBLES_KEY": "test-key-1234567890"}):
             s = C.seal({"code": "KO", "x": "비밀 글"})
             self.assertNotIn("비밀 글".encode(), base64.b64decode(s))
             self.assertEqual(C.unseal(s)["x"], "비밀 글")
-        with mock.patch.dict("os.environ", {"CONF_PASS": "wrong-pass-123456"}):
+        with mock.patch.dict("os.environ", {"EQUIBLES_KEY": "other-key-1234567890"}):
             with self.assertRaises((RuntimeError, ValueError)):
-                C.unseal(s)                                        # 비밀번호가 바뀌면 덮어쓰지 않고 멈춘다
+                C.unseal(s)                                        # 열쇠가 바뀌면 덮어쓰지 않고 멈춘다
 
     def test_budget(self):
         with mock.patch.dict("os.environ", {"EQUIBLES_KEY": "x"}), mock.patch.object(C, "USED", [C.REQS]):

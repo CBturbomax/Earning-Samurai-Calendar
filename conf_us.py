@@ -2,17 +2,18 @@
 """미국 회사 **콘퍼런스 발언**(증권사 콘퍼런스·대담) — Equibles API 로 대본을 받아 AI 가 한글로 정리한다. 상세창 컨콜 탭의 「콘퍼런스」.
 
 약속(Equibles 이용 조건 — docs/notes/qa.md 「콘퍼런스」): **무료 열쇠는 혼자 보는 용도만.** 저장소와 사이트가 공개라서
-  - 정리와 장부를 `CONF_PASS` 로 잠가(AES) 올린다. 비밀번호를 아는 회원님만 화면에서 연다. **잠그지 않은 글을 저장소에 두지 않는다.**
+  - 정리와 장부를 잠가(AES) 올린다. 열쇠는 EQUIBLES_KEY 에서 만들어 내고(`lock_key`), 전용 링크를 누른 회원님 기기에서만 열린다. **잠그지 않은 글을 저장소에 두지 않는다.**
   - 로그도 공개다 — 회사·행사 이름·대본·AI 답을 찍지 않고 건수만 찍는다.
   - API 로만 받는다(웹페이지는 긁지 않는다). 하루 100건 한도라 한 번에 REQS 건까지만 묻고, 지난 1년은 여러 날에 나눠 채운다.
 
 대상: 소비재·B2C·인터넷 5조 원↑(`ai_qa_us.consumer`) + 시총 1,000억 달러↑.
 쓰는 파일: `data/conf/us_<티커>.txt`(회사별 정리, 잠김) · `data/conf_us.txt`(장부, 잠김 — 할 일·물어본 것).
 
-    EQUIBLES_KEY=... CONF_PASS=... python conf_us.py            # 새 콘퍼런스 찾기 + 정리(시간·횟수 예산 안에서)
+    EQUIBLES_KEY=... python conf_us.py            # 새 콘퍼런스 찾기 + 정리(시간·횟수 예산 안에서)
     CONF_DRY=1 python conf_us.py                  # 저장하지 않고 건수만 찍는다(공개 로그라 글은 안 찍는다)
 """
 import base64
+import hmac
 import json
 import os
 import re
@@ -38,7 +39,7 @@ DAYS = int(os.environ.get("CONF_DAYS", "365"))  # 처음에 거슬러 볼 날수
 SECS = int(os.environ.get("CONF_SECS", "1500"))
 MAX_CALLS = int(os.environ.get("CONF_MAX", "120"))
 REQS = int(os.environ.get("CONF_REQS", "45"))    # 한 번 돌 때 API 요청 수 — 무료 하루 100건을 두 번에 나눈다
-ITER = 300000                                   # 비밀번호 늘리기 횟수 — build.py 의 confOpen 과 같아야 한다
+ITER = 10000                                    # 열쇠 늘리기 횟수 — build.py 의 confOpen 과 같아야 한다
 WORKERS = int(os.environ.get("CONF_WORKERS", "4"))
 BIG = 100                                       # 십억 달러 — 업종과 상관없이 싣는 큰 회사
 CHARS = 60000
@@ -156,11 +157,17 @@ def merge(cur, ev):
     return sorted(evs, key=lambda e: (e["date"], e["id"]), reverse=True)[:KEEP]
 
 
+def lock_key():
+    """잠금 열쇠 — Equibles 열쇠에서 한 방향으로 만든다(시크릿을 하나 더 넣지 않게). Equibles 열쇠를 바꾸면 이것도 바뀐다."""
+    k = os.environ["EQUIBLES_KEY"].strip().encode()
+    return base64.urlsafe_b64encode(hmac.new(k, b"earning-samurai conference lock v1", "sha256").digest()).decode().rstrip("=")
+
+
 def _ssl(data, *mode):
-    r = subprocess.run(["openssl", "enc", *mode, "-aes-256-cbc", "-pbkdf2", "-iter", str(ITER), "-md", "sha256", "-pass", "env:CONF_PASS"],
-                       input=data, capture_output=True)
+    r = subprocess.run(["openssl", "enc", *mode, "-aes-256-cbc", "-pbkdf2", "-iter", str(ITER), "-md", "sha256", "-pass", "env:CONF_LOCK"],
+                       input=data, capture_output=True, env={**os.environ, "CONF_LOCK": lock_key()})
     if r.returncode:
-        raise RuntimeError("잠금 풀기 실패 — CONF_PASS 가 바뀌었거나 파일이 깨졌다")
+        raise RuntimeError("잠금 풀기 실패 — EQUIBLES_KEY 가 바뀌었거나 파일이 깨졌다")
     return r.stdout
 
 
@@ -179,11 +186,8 @@ def load(p, default):
 
 
 def main():
-    for k in ("EQUIBLES_KEY", "CONF_PASS"):
-        if not os.environ.get(k, "").strip():
-            sys.exit(f"{k} 가 없다 — 저장소 Secrets 에 넣어야 돈다")
-    if len(os.environ["CONF_PASS"]) < 12:
-        sys.exit("CONF_PASS 가 너무 짧다 — 잠근 파일이 공개라 12자 이상이어야 한다")
+    if len(os.environ.get("EQUIBLES_KEY", "").strip()) < 16:
+        sys.exit("EQUIBLES_KEY 가 없거나 너무 짧다 — 저장소 Secrets 에 넣어야 돈다")
     import ai_qa_us as A
     import ai_seg
     from ai_qa_jp import _norm, clean, parse

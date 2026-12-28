@@ -6295,7 +6295,7 @@ def load_qa(keys):
 
 
 def load_conf(keys):
-    """콘퍼런스 정리가 있는 종목(12/28, conf_us.py). 알맹이는 비밀번호로 잠근 data/conf/us_<코드>.txt — 컨콜 탭에서 「콘퍼런스」를 누를 때만 받는다."""
+    """콘퍼런스 정리가 있는 종목(12/28, conf_us.py). 알맹이는 잠근 data/conf/us_<코드>.txt — 컨콜 탭에서 「콘퍼런스」를 누를 때만 받는다."""
     out = {}
     for p in sorted((HERE / "data" / "conf").glob("us_*.txt")):
         k = "us:" + p.stem[3:]
@@ -12099,10 +12099,6 @@ td.dim { color:var(--mute); font-size:18px; }
 .ccmode { display:flex; margin:0 0 16px; }
 .ccmode button { font-family:inherit; font-size:18px; font-weight:800; padding:8px 22px; border:1px solid var(--line); background:#131a21; color:#b8c4d0; cursor:pointer; }
 .ccmode button + button { border-left:0; }
-.cclock { display:flex; gap:10px; flex-wrap:wrap; align-items:center; font-size:18px; }
-.cclock input { font:inherit; flex:0 1 260px; min-width:0; padding:9px 14px; background:#0b1015; color:#fff; border:1px solid var(--line); }
-.cclock button { font:inherit; font-weight:800; padding:9px 20px; border:0; background:#FFCB05; color:#0f1419; cursor:pointer; }
-.cclock b { color:#ED7D31; }
 .ccone + .ccone { border-top:2px solid var(--line); margin-top:32px; padding-top:26px; }
 .ccmode button.on { color:#0f1419; background:#FFCB05; border-color:#FFCB05; }
 .ccchips { margin:4px 0 12px; }
@@ -14818,10 +14814,11 @@ function openModal(k, dt) {
 /* ── 컨콜 탭(12/11) ──────────────────────────────────────────
    결산설명회 질의응답을 AI 가 한글로 정리한 것. 알맹이는 data/qa/<시장>_<코드>.json 에 있고 탭을 누를 때만 받는다.
    D.qa 에 있는 종목에만 탭이 보인다. 분기별 톤 표: 자신 있음(진한 파랑) · 중립 · 자신 없음(옅은) — 회원님이 정한 색. */
-var CC = { k: null, j: {}, tab: 'fin', m: 'qa' };
+var CC = { k: null, j: {}, tab: 'fin', m: 'qa', pw: '' };
+const hasConf = k => !!(CC.pw && k && D.conf && D.conf[k]);
 function ccReset(k) {
-  CC.k = k; CC.tab = 'fin'; CC.m = k && D.conf && D.conf[k] && !(D.qa && D.qa[k]) ? 'conf' : 'qa';
-  const has = !!(k && (D.qa && D.qa[k] || D.conf && D.conf[k]));
+  CC.k = k; CC.tab = 'fin'; CC.m = hasConf(k) && !(D.qa && D.qa[k]) ? 'conf' : 'qa';
+  const has = !!(k && D.qa && D.qa[k] || hasConf(k));
   const tabs = document.getElementById('mdTabs');
   tabs.hidden = !has;
   tabs.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.p === 'fin'));
@@ -14842,43 +14839,31 @@ function ccTab(p) {
 /* 실적 콜(data/qa)과 콘퍼런스(data/conf) — 둘 다 있는 회사에만 단추가 뜬다. 자료는 누를 때 받는다. */
 function ccLoad() {
   const k = CC.k, m = CC.m, id = m + '/' + k, cc = document.getElementById('mdCC');
-  const bar = D.qa && D.qa[k] && D.conf && D.conf[k] ? '<div class="ccmode"><button type="button" data-m="qa"' + (m === 'qa' ? ' class="on"' : '') + '>실적 콜</button><button type="button" data-m="conf"' + (m === 'conf' ? ' class="on"' : '') + '>콘퍼런스</button></div>' : '';
+  const bar = D.qa && D.qa[k] && hasConf(k) ? '<div class="ccmode"><button type="button" data-m="qa"' + (m === 'qa' ? ' class="on"' : '') + '>실적 콜</button><button type="button" data-m="conf"' + (m === 'conf' ? ' class="on"' : '') + '>콘퍼런스</button></div>' : '';
   const put = h => { if (CC.k === k && CC.m === m && CC.tab === 'cc') cc.innerHTML = bar + h; };
   const draw = j => put(m === 'conf' ? confHtml(j) : ccHtml(k, j));
   if (CC.j[id]) return draw(CC.j[id]);
   put('<p class="dim">불러오는 중…</p>');
-  if (m === 'conf') return confLoad(k, id, put);
-  fetch('./data/' + m + '/' + encodeURIComponent(k.replace(':', '_')) + '.json?t=' + Math.floor(Date.now() / 6e5)).then(r => r.ok ? r.json() : Promise.reject(r.status))
+  fetch('./data/' + m + '/' + encodeURIComponent(k.replace(':', '_')) + (m === 'conf' ? '.txt?t=' : '.json?t=') + Math.floor(Date.now() / 6e5)).then(r => !r.ok ? Promise.reject(r.status) : m === 'conf' ? r.text().then(x => confOpen(x, CC.pw)) : r.json())
     .then(j => { CC.j[id] = j; draw(j); })
-    .catch(() => put('<p class="dim">컨콜 정리를 못 불러왔습니다.</p>'));
+    .catch(() => put('<p class="dim">' + (m === 'conf' ? '콘퍼런스' : '컨콜') + ' 정리를 못 불러왔습니다.</p>'));
 }
-/* 콘퍼런스는 회원님만 본다 — 파일이 비밀번호로 잠겨 있다(conf_us.py 의 seal: openssl aes-256-cbc · PBKDF2-SHA256).
-   한 번 맞으면 이 기기에 기억한다. */
+/* 콘퍼런스는 회원님만 본다 — 파일이 잠겨 있고(conf_us.py 의 seal: openssl aes-256-cbc · PBKDF2-SHA256) 전용 링크(주소 끝 #k=…)를
+   기기마다 한 번 누르면 열쇠를 기억한다. 열쇠가 없는 사람에게는 단추도 안 보인다. 간판 주소(earning-samurai.github.io)도 열쇠를 기억했다 넘겨준다. */
 async function confOpen(txt, pw) {
   const b = Uint8Array.from(atob(txt.trim()), c => c.charCodeAt(0));          // "Salted__" + 소금 8 + 잠근 글
   const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']);
-  const kv = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: b.slice(8, 16), iterations: 300000 }, base, 384);
+  const kv = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: b.slice(8, 16), iterations: 10000 }, base, 384);
   const key = await crypto.subtle.importKey('raw', kv.slice(0, 32), 'AES-CBC', false, ['decrypt']);
   return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-CBC', iv: kv.slice(32) }, key, b.slice(16))));
 }
-async function confLoad(k, id, put, typed) {
-  let txt, pw = typed || '';
-  if (!pw) try { pw = localStorage.getItem('esConf') || ''; } catch (e) {}
-  try {
-    const r = await fetch('./data/conf/' + encodeURIComponent(k.replace(':', '_')) + '.txt?t=' + Math.floor(Date.now() / 6e5));
-    if (!r.ok) throw r.status;
-    txt = await r.text();
-  } catch (e) { return put('<p class="dim">콘퍼런스 정리를 못 불러왔습니다.</p>'); }
-  if (pw) try {
-    const j = await confOpen(txt, pw);
-    try { localStorage.setItem('esConf', pw); } catch (e) {}
-    CC.j[id] = j;
-    return put(confHtml(j));
-  } catch (e) {}
-  put('<form class="cclock"><input type="password" autocomplete="current-password" aria-label="비밀번호" placeholder="비밀번호"><button type="submit">열기</button>' + (typed ? '<b>비밀번호가 다릅니다</b>' : '') + '</form>');
-  const f = document.querySelector('#mdCC .cclock'); if (!f) return;
-  f.addEventListener('submit', ev => { ev.preventDefault(); const v = f.querySelector('input').value; if (v) confLoad(k, id, put, v); });
+function confTake() {                       // 주소의 #k=… 를 받아 기억하고 주소에서는 지운다
+  const m = /^#k=([\w-]{20,})$/.exec(location.hash);
+  if (m) { CC.pw = m[1]; try { localStorage.setItem('esConf', CC.pw); } catch (e) {} history.replaceState(null, '', location.pathname + location.search); }
+  else if (!CC.pw) try { CC.pw = localStorage.getItem('esConf') || ''; } catch (e) {}
 }
+confTake();
+addEventListener('hashchange', confTake);
 function ccQs(last, n) {               // last 를 끝으로 하는 연속 n 분기(오래된 것부터)
   const m = /^(\d)Q(\d\d)$/.exec(last); if (!m) return [];
   let q = +m[1], y = +m[2]; const out = [];

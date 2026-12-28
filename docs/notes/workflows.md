@@ -31,7 +31,7 @@
 | `hand_next.yml` | 두 시간마다(19분) | `data/geo_year_asia.json`(일본·홍콩 연간 지역, `scrape_geo_asia.py`) · `data/hand_next.json` (손값 `data/seg_hand` 뒤의 새 기간 — 사업부·지역·수주·사업부별 이익을 새 공시에서 저절로 잇는다. AI 없음, `hand_next.py`·`handread.py`. 12/24) |
 | `qa_jp.yml` | 하루 두 번(10:23·18:23 KST) + 이어달리기 · 12조각 동시 → `save` 가 합쳐 한 번 푸시 | `data/qa_jp.json` · `data/qa_ai_jp.json` · `data/qa/jp_*.json` (일본 결산설명회 질의응답 — 상세창 컨콜 탭) |
 | `qa_us.yml` | 하루 두 번(09:41·21:41 KST) + 이어달리기 | `data/qa_us.json` · `data/qa_us_ir.json`(회사 IR 대본) · `data/qa_ai_us.json` · `data/qa/us_*.json` (미국 컨콜 — 모틀리풀 원문, GPT 정리) |
-| `conf_us.yml` | 하루 두 번(12:23·00:23 KST) | `data/conf_us.txt` · `data/conf/us_*.txt` (미국 콘퍼런스 발언 — Equibles 무료 API, 클로드 정리, 비밀번호로 잠김) |
+| `conf_us.yml` | 하루 두 번(12:23·00:23 KST) | `data/conf_us.txt` · `data/conf/us_*.txt` (미국 콘퍼런스 발언 — Equibles 무료 API, 클로드 정리, 잠김) |
 | `codex_refresh.yml` | 하루 한 번(06:17 KST) | Actions 캐시 `codex-auth-*` (코덱스 로그인 — 잠가 둔 auth.json, 공개 저장소라 커밋하지 않는다. 매일 일부러 갱신해 새 토큰 저장, 다른 코덱스 워크플로는 `.github/scripts/codex_auth.sh` 로 읽기만) |
 | `ai_fpi.yml` | **손으로만**(자동 꺼 둠) | `data/fpi_pr.json` (외국 기업 6-K 보도자료 — 분기 총매출·사업부) |
 | `cf.yml` | 두 시간마다 + 이어달리기(처음 한 번) | `data/cashflow.json` (미국 현금흐름 — 조정 EBITDA·FCF·FCF−SBC 마진 차트 재료, SEC companyfacts. 12/17) |
