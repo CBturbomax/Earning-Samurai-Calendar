@@ -1,0 +1,51 @@
+# 미국 회사 콘퍼런스 발언 — Equibles API 로 대본을 받아 클로드가 한글로 정리한다(conf_us.py).
+# **이 워크플로가 data/conf_us.txt · data/conf/us_*.txt 의 주인이다.**
+# 무료 열쇠라 혼자 보는 용도만 된다 — 정리는 잠가 올리고, 공개 로그에는 건수만 찍는다(docs/notes/qa.md 「콘퍼런스」).
+name: 미국 콘퍼런스
+
+on:
+  schedule:
+    - cron: '23 3,15 * * *'      # 12:23·00:23 KST — qa_us(09:41·21:41)와 클로드 한도를 같이 쓰지 않게 띄운다
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: confus-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  conf:
+    runs-on: ubuntu-latest
+    if: github.ref_name == 'main'
+    timeout-minutes: 45
+    env:
+      EQUIBLES_KEY: ${{ secrets.EQUIBLES_KEY }}
+      AI_MODEL: opus
+      AI_ENGINE: claude
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      TOK1: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      TOK2: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN_2 }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: 최신 main 으로 맞춘다
+        run: |
+          git fetch --depth=1 origin main
+          git reset --hard FETCH_HEAD
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Claude CLI
+        run: npm install -g @anthropic-ai/claude-code >/dev/null 2>&1 && claude --version
+      - name: 🎤 콘퍼런스 찾기 + 한글 정리
+        timeout-minutes: 32
+        run: |
+          set -o pipefail
+          W=$PWD; (cd /tmp && python "$W/conf_us.py") | tee "$RUNNER_TEMP/conf.log"      # 저장소 밖에서 — 저장소 안내문이 프롬프트에 붙지 않게
+          { echo '### 미국 콘퍼런스'; echo '```'; tail -30 "$RUNNER_TEMP/conf.log"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: 저장소에 반영
+        if: always()
+        run: |
+          bash .github/scripts/save_owned.sh "미국 콘퍼런스 $(date -u +%F' '%H:%M) [skip ci]" \
+            data/conf_us.txt data/conf/us_*.txt
