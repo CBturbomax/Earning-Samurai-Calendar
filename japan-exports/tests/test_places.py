@@ -59,9 +59,9 @@ class Korea(unittest.TestCase):
             for minutes in (30, 60):                           # 두 번째에는 이미 안 맞는 것으로 확인됐으니 다시 묻지 않는다
                 korea.collect(NOW+dt.timedelta(minutes=minutes), lambda *a: asked.append(a) or self.get({'1': 1})(*a), lambda *a: 0)
         self.assertEqual(len(asked), 1)
-        two['kx2'] = [('41', ('7', '8'), '330499', 24)]         # 번호 후보를 고치면 바로 다시 받는다
+        two['kx2'] = [('41', ('7', '8'), '330499', 2400)]         # 번호 후보를 고치면 바로 다시 받는다
         with patch.object(korea, 'CELLS', two):
-            korea.collect(NOW+dt.timedelta(minutes=90), self.get({'1': 1, '8': 2}), lambda *a: 0)
+            korea.collect(NOW+dt.timedelta(minutes=90), self.get({'1': 1, '7': 5, '8': 2}), lambda *a: 0)
         self.assertEqual(json.loads(korea.OUT.read_text())['picked']['41|330499|kx2'], '8')
 
     def test_cells_cut_off_by_time_are_taken_up_by_the_next_run(self):
