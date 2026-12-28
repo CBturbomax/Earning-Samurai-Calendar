@@ -1,7 +1,7 @@
 /* 수출입 한 화면(trade/) — 종목 한 줄의 숫자·그림과 갈래. */
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
-import {flowOf,cardHtml,tabsHtml,sectorsHtml,find,inSector,inState,share,corr,spread,wordOf,boxOf} from '../../trade/picks.mjs';
+import {flowOf,cardHtml,tabsHtml,sectorsHtml,find,inSector,inState,share,corr,spread,wordOf,boxOf,saleLines} from '../../trade/picks.mjs';
 import {nation,placeHtml} from '../../trade/flags.mjs';
 // 달마다 1억 유로씩 늘 같은 수입 → 분기 3억 유로 = 3.3억 달러 = 4,950억원. 매출은 분기 9,900억원
 const v=Array.from({length:60},()=>1e8),d={id:'x',name:'한국산 라면',route:['한국','유럽','라면'],month:'2026-10',y3:40,was:20,sig:'가속',v,g:[],item:{'2Q26':20,'3Q26':30},now:['4Q26',40],
@@ -16,7 +16,7 @@ assert.ok(Math.abs(f.cover-.5)<1e-6);assert.ok(Math.abs(f.tail.at-(q('3Q26').t+1
 assert.equal(q('4Q26').px,161);assert.equal(q('4Q26').py,Math.round((161/149-1)*100));
 const pc=boxOf(1600,1680),phone=boxOf(343,390);assert.ok(!pc.stack&&phone.stack&&!boxOf(740,800).stack);
 for(const box of [pc,phone]){const card=cardHtml(row,data,0,box,true);
- for(const word of ['<i>한국</i>','<i>유럽</i>','라면','0.8','50%','국내 매출 대비 수출','매출 +33%','수출 +40%','매출보다 1개 분기 선행','모두 강함','../?co=kr%3A1'])assert.ok(card.includes(word),word);
+ for(const word of ['<i>한국</i>','<i>유럽</i>','라면','0.8','50%','국내 매출 대비 수출','>국내 매출</text>','>+33%</text>','수출 +40%','매출보다 1개 분기 선행','모두 강함','../?co=kr%3A1'])assert.ok(card.includes(word),word);
  assert.ok(!/NaN|undefined|Infinity/.test(card))}
 assert.ok(!/undefined|<em/.test(cardHtml({...row,state:-1},data,0,pc,true)),'갈래에 없는 회사도 검색하면 나온다');
 const bare=cardHtml(row,{...data,px:{},fx:null},0,pc);assert.ok(bare.includes('</svg>')&&!/NaN|undefined|Infinity|대비/.test(bare),'주가·환율이 없어도 카드는 나오고 비율은 비운다');
@@ -24,6 +24,7 @@ assert.equal(flowOf({...row},{...data,fx:{EUR:{},KRW:year(1500)}}).cover,null);
 assert.equal(wordOf('ei',{route:['전 세계','유럽','x']}),'수입');assert.equal(wordOf('im',{}),'수입');
 assert.deepEqual([share(null),share(.004),share(.72),share(1.89),share(32.4),corr(.71),corr(.96)],['','1% 미만','72%','189%','32배','0.7','0.96']);
 const s=spread([{y:10},{y:12},{y:11}],20,5,100).map(a=>a.y);assert.ok(s[1]-s[0]>19&&s[2]-s[1]>19&&s[0]>=5);
+assert.deepEqual([saleLines({sales:''},120,19),saleLines({sales:'지역:유럽'.slice(3)},120,19)],[['전사 매출'],['유럽 매출']]);assert.equal(saleLines({sales:'엔터테인먼트·테크놀로지&서비스'},120,19).length,2);
 assert.deepEqual([nation('us:STM'),nation('jp:6866'),nation('eu:MC'),nation('us:NKE')],['CH','JP','FR','US']);
 assert.ok(placeHtml('중국·베트남',14,true).includes('class="sr"'));
 assert.ok(!inSector(ai,'')&&inSector(ai,'AI·반도체')&&inSector(row,''),'처음 화면에는 AI·반도체가 없다');
