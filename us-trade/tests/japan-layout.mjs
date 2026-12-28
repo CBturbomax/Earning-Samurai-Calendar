@@ -8,7 +8,7 @@ import {windowMonths,change,priorYear} from '../../japan-exports/metrics.mjs';
 const root=new URL('../../',import.meta.url),text=path=>fs.readFileSync(new URL(path,root),'utf8');
 
 /* 뼈대 */
-const pages=['japan-exports/index.html','us-trade/index.html','eu-trade/index.html','japan-imports/index.html','asean-trade/index.html'],code=['board.mjs','items.mjs','highlights.mjs','chart.mjs','load.mjs','insight.mjs','plain.mjs'].map(f=>'trade-shared/'+f).concat(['japan-exports/','us-trade/','eu-trade/','japan-imports/','asean-trade/'].flatMap(d=>[d+'app.js',d+'source.mjs']),'japan-exports/themes.mjs');
+const pages=['japan-exports/index.html','us-trade/index.html','eu-trade/index.html','japan-imports/index.html','asean-trade/index.html'],code=['board.mjs','items.mjs','highlights.mjs','chart.mjs','load.mjs','insight.mjs','tape.mjs','plain.mjs'].map(f=>'trade-shared/'+f).concat(['japan-exports/','us-trade/','eu-trade/','japan-imports/','asean-trade/'].flatMap(d=>[d+'app.js',d+'source.mjs']),'japan-exports/themes.mjs');
 for(const page of pages){
  const html=text(page);
  for(const id of ['insight','q','qlist','board','md','mdBox'])assert.ok(html.includes(`id="${id}"`),`${page} #${id}`);
@@ -18,7 +18,7 @@ for(const page of pages){
 const menu=html=>[...html.match(/<nav[\s\S]*<\/nav>/)[0].matchAll(/<a[^>]*>([^<]+)<\/a>/g)].map(m=>m[1]);
 for(const page of [...pages,'trade/index.html'])assert.deepEqual(menu(text(pages[0])),menu(text(page)),page+' 메뉴가 같다');
 // 꼬리표가 하나라도 다르면 브라우저가 옛 조각과 새 조각을 섞어 쓴다.
-const tags=new Set([...pages,'trade/index.html','trade/app.js','trade/picks.mjs',...code].flatMap(f=>[...text(f).matchAll(/\.(?:mjs|js|css)\?v=([\w-]+)/g)].map(m=>m[1])));
+const tags=new Set([...pages,'trade/index.html','trade/app.js','trade/picks.mjs','trade/flags.mjs',...code].flatMap(f=>[...text(f).matchAll(/\.(?:mjs|js|css)\?v=([\w-]+)/g)].map(m=>m[1])));
 assert.equal(tags.size,1,'꼬리표(?v=)는 전부 같아야 한다: '+[...tags]);
 for(const f of code)assert.doesNotMatch(text(f),/from '\.[^'?]+'/,f+' 의 import 에 꼬리표가 빠졌다');
 

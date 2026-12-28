@@ -1,6 +1,7 @@
 /* 다섯 페이지의 app.js 를 흉내 낸 화면에서 실제로 돌린다 — 첫 화면, 목록·방향 바꾸기, 검색, 상세 창, 관심, 자료 실패. */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {corr,saleName} from '../../trade-shared/tape.mjs';
 let base,elements=new Map(),broken=()=>false;const on={},saved={};
 function element(id){
  if(!elements.has(id))elements.set(id,{innerHTML:'',value:'',hidden:false,clientWidth:1428,handlers:{},attributes:{},classList:{add(){},remove(){}},
@@ -35,10 +36,10 @@ const pairs=()=>element('#insight .ils').innerHTML;
 const part=s=>element('#insight '+s).innerHTML,choose=dataset=>element('#insight').handlers.click.forEach(f=>f({target:{closest:()=>({dataset})}}));
 assert.ok(pairs().includes('연료유')&&!pairs().includes('광통신'),'관련 종목도 방향을 따라 바뀐다');
 {const id=[...pairs().matchAll(/data-item="([^"]+)"/g)][1][1];choose({item:id});assert.ok(pairs().includes(`data-item="${id}" aria-pressed="true"`));
- for(const s of ['.p1','.p2','.p3','.ic .ip'])assert.ok(part(s).includes('<svg'),s);assert.ok(part('.iz').includes('<article')&&part('.iz').includes('class="irt"')&&part('.iz').includes('·매출 <b>'),'종목 카드: 경로·상관');assert.equal((part('.izt').match(/data-tab/g)||[]).length,5,'종목 갈래');
- const co=[...part('.ico').matchAll(/data-co="([^"]+)"/g)].at(-1)[1];choose({co});assert.ok(part('.ico').includes(`data-co="${co}" aria-pressed="true"`)&&part('.ich').includes(encodeURIComponent(co))&&/상관 -?\d\.\d\d/.test(part('.isc')),'회사를 누르면 상관과 선이 바뀐다')}
+ assert.ok(part('.ibc').includes('<svg class="tp"'));for(const s of ['<article','class="tr"','<span>상관관계</span>','mil USD','수출 YoY','매출 YoY'])assert.ok(part('.iz').includes(s),'종목 카드: '+s);assert.ok(!part('.iz').includes('bil JPY'),'수출입과 매출은 같은 단위');assert.equal((part('.izt').match(/data-tab/g)||[]).length,5,'종목 갈래');
+ const co=[...part('.ico').matchAll(/data-co="([^"]+)"/g)].at(-1)[1];choose({co});assert.ok(part('.ico').includes(`data-co="${co}" aria-pressed="true"`)&&part('.ibc').includes(encodeURIComponent(co))&&/<b>-?\d\.\d+<\/b><span>상관관계/.test(part('.ibc')),'회사를 누르면 상관과 선이 바뀐다')}
 // 견줄 매출(전사·지역)을 바꾸면 상관과 선이 같이 바뀐다
-{const d=JSON.parse(fs.readFileSync(new URL('../japan-exports/data/insight.json',base),'utf8')).ex.find(d=>!d.kin&&d.cos.some(c=>c.by));if(d){const c=d.cos.find(c=>c.by);choose({item:d.id,co:c.key});choose({by:'1'});assert.ok(part('.isc').includes(`상관 ${c.by[0].r.toFixed(2)}`)&&part('.iby').includes('data-by="1" aria-pressed="true"'));assert.ok(part('.ich').includes(`</a> ${c.by[0].sales||'전사'} 매출`),'무슨 매출인지 제목에 적는다')}}
+{const d=JSON.parse(fs.readFileSync(new URL('../japan-exports/data/insight.json',base),'utf8')).ex.find(d=>!d.kin&&d.cos.some(c=>c.by));if(d){const c=d.cos.find(c=>c.by);choose({item:d.id,co:c.key});choose({by:'1'});assert.ok(part('.ibc').includes(`<b>${corr(c.by[0].r)}</b><span>상관관계`)&&part('.iby').includes('data-by="1" aria-pressed="true"'));assert.ok(part('.iby').includes(`${saleName(c.by[0])}`),'무슨 매출인지 적는다')}}
 assert.ok(type('LNG').includes('data-open'));assert.ok(type('not-matched').includes('찾는 품목이 없습니다'));type('');assert.equal(element('#qlist').hidden,true);
 
 const id=board().match(/data-open="([^"]+)"/)[1];press('#board',{open:id});
