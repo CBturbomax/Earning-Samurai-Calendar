@@ -37,7 +37,7 @@
   "3563": {
    "page": "https://food-and-life.co.jp/investor/monthly-information",
    "found": "2026-12-17",
-   "parse_miss": "2026-12-28T04:08:01+00:00"
+   "parse_miss": "2026-12-28T04:46:09+00:00"
   },
   "7564": {
    "page": "https://www.workman.co.jp/news/workmanfair",
@@ -80,7 +80,7 @@
   "8237": {
    "page": "https://www.matsuya.com/corp/ir/monthly-highlight/",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-28T02:34:20+00:00"
+   "parse_miss": "2026-12-28T04:46:09+00:00"
   },
   "3399": {
    "miss": "2026-12-27"
@@ -118,12 +118,12 @@
   "3387": {
    "page": "https://www.createrestaurants.com/",
    "found": "2026-10-16",
-   "parse_miss": "2026-12-28T02:34:20+00:00"
+   "parse_miss": "2026-12-28T04:46:09+00:00"
   },
   "7581": {
    "page": "https://www.saizeriya.co.jp/",
    "found": "2026-11-14",
-   "parse_miss": "2026-12-28T02:34:20+00:00"
+   "parse_miss": "2026-12-28T04:46:09+00:00"
   },
   "3050": {
    "page": "https://www.dcm-hldgs.co.jp/grp/ir/performance/monthly-report.html",
@@ -157,7 +157,7 @@
   },
   "8279": {
    "page": "https://www.bluezonesholdings.co.jp/ir/finance/monthly.html",
-   "parse_miss": "2026-12-28T03:50:30+00:00"
+   "parse_miss": "2026-12-28T04:46:09+00:00"
   },
   "7616": {
    "page": "https://www.colowide.co.jp/ir/sale/",
@@ -166,7 +166,7 @@
   "3099": {
    "page": "https://www.imhds.co.jp/corporate/ir/finance/monthly-report.html",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-28T04:08:01+00:00"
+   "parse_miss": "2026-12-28T04:46:09+00:00"
   },
   "9021": {
    "page": "https://www.westjr.co.jp/company/ir/finance/monthly/"
@@ -210,7 +210,7 @@
   },
   "2294": {
    "page": "https://www.kakiyasuhonten.co.jp/ir/financial/month.php",
-   "parse_miss": "2026-12-28T03:50:30+00:00"
+   "parse_miss": "2026-12-28T04:46:09+00:00"
   },
   "2305": {
    "page": "https://ir.studio-alice.co.jp/ja/Finance/MonthlyReport.html",
@@ -229,7 +229,7 @@
   "2461": {
    "page": "https://www.fancs.com/news/376546549/",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-28T03:50:30+00:00"
+   "parse_miss": "2026-12-28T04:46:09+00:00"
   },
   "2502": {
    "page": "https://www.asahigroup-holdings.com/en/ir/financial_data/monthly_data/",
@@ -279,7 +279,7 @@
   },
   "2678": {
    "page": "https://www.askul.co.jp/corp/investor/finance/",
-   "fetch_failed": "2026-12-28T03:50:30+00:00"
+   "fetch_failed": "2026-12-28T04:46:09+00:00"
   },
   "2681": {
    "miss": "2026-12-27"
@@ -313,7 +313,7 @@
   "274A": {
    "page": "https://ir-gardengroup.jp/",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-28T03:50:30+00:00"
+   "parse_miss": "2026-12-28T04:46:09+00:00"
   },
   "2750": {
    "miss": "2026-12-27"
@@ -336,7 +336,7 @@
   "2782": {
    "page": "https://www.seria-group.com",
    "found": "2026-11-27",
-   "parse_miss": "2026-12-28T02:34:20+00:00"
+   "parse_miss": "2026-12-28T04:46:09+00:00"
   },
   "2789": {
    "miss": "2026-12-27"
@@ -370,7 +370,7 @@
   "2991": {
    "page": "https://landnet.co.jp/25651/",
    "found": "2026-10-22",
-   "parse_miss": "2026-12-28T02:34:20+00:00"
+   "parse_miss": "2026-12-28T04:46:09+00:00"
   },
   "3028": {
    "miss": "2026-12-27"
@@ -378,7 +378,7 @@
   "3030": {
    "page": "https://www.pub-hub.co.jp/ir/month.html",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-28T03:50:30+00:00"
+   "parse_miss": "2026-12-28T04:46:09+00:00"
   },
   "3034": {
    "miss": "2026-12-27"
@@ -386,7 +386,7 @@
   "3038": {
    "page": "https://www.kobebussan.co.jp/ir/monthly.php",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-28T04:08:01+00:00"
+   "parse_miss": "2026-12-28T04:46:09+00:00"
   },
   "3046": {
    "miss": "2026-12-27"
@@ -404,12 +404,12 @@
   "3068": {
    "page": "https://www.wdi.co.jp/ir/monthly.html",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-28T03:50:30+00:00"
+   "parse_miss": "2026-12-28T04:46:09+00:00"
   },
   "3069": {
    "page": "https://j-fla.com/ir/monthly/",
    "found": "2026-09-28",
-   "parse_miss": "2026-12-28T02:34:20+00:00"
+   "parse_miss": "2026-12-28T04:46:09+00:00"
   },
   "3077": {
    "page": "https://www.horiifood.co.jp/ir/library/prospectus.cgi?id=18"
@@ -456,7 +456,7 @@
   "3193": {
    "page": "https://eternal-hospitality.co.jp",
    "found": "2026-12-01",
-   "parse_miss": "2026-12-28T02:34:20+00:00"
+   "parse_miss": "2026-12-28T04:46:09+00:00"
   },
   "3196": {
    "page": "https://ir.hotland.co.jp/policy/monthlyinfo/",
@@ -508,7 +508,7 @@
   },
   "3544": {
    "page": "https://satudora-hd.co.jp/ir/monthly/",
-   "fetch_failed": "2026-12-28T03:50:30+00:00"
+   "parse_miss": "2026-12-28T04:46:09+00:00"
   },
   "3547": {
    "miss": "2026-12-27"
@@ -543,7 +543,7 @@
   },
   "9142": {
    "page": "https://www.jrkyushu.co.jp/company/ir/finance/monthly/",
-   "fetch_failed": "2026-12-28T04:08:01+00:00"
+   "fetch_failed": "2026-12-28T04:46:09+00:00"
   },
   "8985": {
    "page": "https://www.jhrth.co.jp/ja/portfolio/review.html",
@@ -630,7 +630,7 @@
   "9039": {
    "page": "https://www.hikkoshi-sakai.co.jp",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-28T03:50:30+00:00"
+   "parse_miss": "2026-12-28T04:46:09+00:00"
   },
   "9166": {
    "page": "https://genda.jp/2026/09/16/monthly-report-2609/",
@@ -639,7 +639,7 @@
   },
   "3612": {
    "page": "https://corp.world.co.jp/ir/library/monthly/",
-   "parse_miss": "2026-12-28T03:50:30+00:00"
+   "parse_miss": "2026-12-28T04:46:09+00:00"
   },
   "8153": {
    "page": "https://www.mos.co.jp/company/ir/library/monthly_info/",
@@ -654,7 +654,7 @@
   },
   "7513": {
    "page": "https://www.kojima.net/corporation/ir/bulletin.html",
-   "parse_miss": "2026-12-28T03:50:30+00:00"
+   "parse_miss": "2026-12-28T04:46:09+00:00"
   },
   "8255": {
    "page": "https://www.axial-r.com/ir/monthlysalestrends/",
@@ -833,7 +833,7 @@
   },
   "7686": {
    "page": "https://www.hitomile.co.jp/ir/monthly_report.html",
-   "fetch_failed": "2026-12-28T03:50:30+00:00"
+   "parse_miss": "2026-12-28T04:46:09+00:00"
   },
   "9993": {
    "page": "https://yamazawa.co.jp/ir/term-month.html"
@@ -841,7 +841,7 @@
   "8207": {
    "page": "https://www.teng.co.jp/ir/ir.html",
    "found": "2026-10-13",
-   "parse_miss": "2026-12-28T03:50:30+00:00"
+   "parse_miss": "2026-12-28T04:46:09+00:00"
   },
   "369A": {
    "miss": "2026-12-27"
@@ -885,7 +885,7 @@
   "4015": {
    "page": "https://www.arara.com/ir/",
    "found": "2026-12-12",
-   "parse_miss": "2026-12-28T02:34:20+00:00"
+   "parse_miss": "2026-12-28T04:46:09+00:00"
   },
   "9206": {
    "page": "https://www.starflyer.jp/starflyer/ir/traffic_figures/",
@@ -941,12 +941,12 @@
   "8798": {
    "page": "https://www.advancecreate.co.jp/ir/topics/monthly_report/",
    "found": "2026-09-29",
-   "parse_miss": "2026-12-28T02:34:20+00:00"
+   "parse_miss": "2026-12-28T04:46:09+00:00"
   },
   "386A": {
    "page": "https://www.machioka.co.jp/ir/reports.html",
    "found": "2026-10-22",
-   "parse_miss": "2026-12-28T02:34:20+00:00"
+   "parse_miss": "2026-12-28T04:46:09+00:00"
   },
   "9223": {
    "miss": "2026-12-27"
@@ -1028,7 +1028,7 @@
   "7138": {
    "page": "https://www.torico-corp.com",
    "found": "2026-11-06",
-   "parse_miss": "2026-12-28T02:34:20+00:00"
+   "parse_miss": "2026-12-28T04:46:09+00:00"
   },
   "9399": {
    "miss": "2026-12-27"
@@ -1051,7 +1051,7 @@
   "7062": {
    "page": "https://fureasu.jp/ir/highlight/",
    "found": "2026-12-21",
-   "parse_miss": "2026-12-28T02:34:20+00:00"
+   "parse_miss": "2026-12-28T04:46:09+00:00"
   },
   "3910": {
    "miss": "2026-12-27"
@@ -1071,7 +1071,7 @@
   },
   "1379": {
    "page": "https://www.hokto-kinoko.co.jp/corporate/ir/gyouseki/sokuhou/",
-   "parse_miss": "2026-12-28T02:34:20+00:00"
+   "parse_miss": "2026-12-28T04:46:09+00:00"
   },
   "9616": {
    "page": "https://www.kyoritsugroup.co.jp/ir/library/?category=16",
@@ -1103,7 +1103,7 @@
   },
   "3080": {
    "page": "https://jason.co.jp/ir/monthly_information_2027_2",
-   "parse_miss": "2026-12-28T03:50:30+00:00"
+   "parse_miss": "2026-12-28T04:46:09+00:00"
   },
   "3195": {
    "page": "https://www.genepa.com/ir/",
@@ -1149,7 +1149,7 @@
   },
   "7512": {
    "page": "https://www.aeon-hokkaido.jp/corporation/month/",
-   "parse_miss": "2026-12-28T03:50:30+00:00"
+   "parse_miss": "2026-12-28T04:46:09+00:00"
   },
   "9842": {
    "page": "https://www.arclands.co.jp/ja/ir/library/getsuji.html",
@@ -1179,7 +1179,7 @@
    "fetch_failed": "2026-12-28T04:27:42+00:00"
   },
   "9251": {
-   "fetch_failed": "2026-12-28T03:50:30+00:00"
+   "fetch_failed": "2026-12-28T04:46:09+00:00"
   },
   "2735": {
    "fetch_failed": "2026-12-28T04:08:01+00:00"
@@ -1190,7 +1190,7 @@
   "8200": {
    "page": "https://www.ringerhut.co.jp/ir/release/monthly.php",
    "found": "2026-12-21",
-   "parse_miss": "2026-12-28T02:34:20+00:00"
+   "parse_miss": "2026-12-28T04:46:09+00:00"
   },
   "4343": {
    "miss": "2026-12-27"
@@ -1209,7 +1209,7 @@
   "3010": {
    "page": "https://www.polaris-holdings.com/ir_performance/",
    "found": "2026-12-21",
-   "parse_miss": "2026-12-28T02:34:20+00:00"
+   "parse_miss": "2026-12-28T04:46:09+00:00"
   },
   "6238": {
    "page": "https://www.furyu.jp/ir/",
@@ -1230,7 +1230,7 @@
   "4058": {
    "page": "https://toyokumo.co.jp/ir/monthly-info",
    "found": "2026-10-17",
-   "parse_miss": "2026-12-28T02:34:20+00:00"
+   "parse_miss": "2026-12-28T04:46:09+00:00"
   },
   "7554": {
    "miss": "2026-12-27"
@@ -1241,7 +1241,7 @@
   "428A": {
    "page": "https://www.cypress-holdings.co.jp/company/ir/library/monthly/",
    "found": "2026-10-20",
-   "parse_miss": "2026-12-28T02:34:20+00:00"
+   "parse_miss": "2026-12-28T04:46:09+00:00"
   },
   "7678": {
    "miss": "2026-12-27"
@@ -1249,7 +1249,7 @@
   "6571": {
    "page": "https://www.qbnet.jp/ir/library/monthly/",
    "found": "2026-10-17",
-   "parse_miss": "2026-12-28T02:34:20+00:00"
+   "parse_miss": "2026-12-28T04:46:09+00:00"
   },
   "9145": {
    "miss": "2026-12-27"
@@ -1275,7 +1275,7 @@
   "556A": {
    "page": "https://corp.inuneko-seikatsu.co.jp/press/20261029_pr/",
    "found": "2026-10-31",
-   "parse_miss": "2026-12-28T02:34:20+00:00"
+   "parse_miss": "2026-12-28T04:46:09+00:00"
   },
   "5888": {
    "page": "https://www.daiwa-cycle.co.jp",
@@ -1290,7 +1290,7 @@
   "9876": {
    "page": "https://www.cox-online.co.jp/ir/library/data.html",
    "found": "2026-12-21",
-   "parse_miss": "2026-12-28T02:34:20+00:00"
+   "parse_miss": "2026-12-28T04:46:09+00:00"
   },
   "7127": {
    "miss": "2026-12-27"
@@ -1312,7 +1312,7 @@
   "7112": {
    "page": "https://www.cube-co.com/ja/news/mark-lona/mark-lona-23w_sdgs.html",
    "found": "2026-10-17",
-   "parse_miss": "2026-12-28T02:34:20+00:00"
+   "parse_miss": "2026-12-28T04:46:09+00:00"
   },
   "9941": {
    "page": "https://www.taiyo-bussan.co.jp/2026/ir/2027%e5%b9%b4%ef%bc%99%e6%9c%88%e6%9c%9f%ef%bc%91%ef%bc%91%e6%9c%88%e5%ba%a6%e3%80%80%e6%9c%88%e6%ac%a1%e6%a5%ad%e7%b8%be%ef%bc%88%e5%a3%b2%e4%b8%8a%e9%ab%98%ef%bc%89%e9%80%9f%e5%a0%b1%e3%82%92/",
@@ -1321,7 +1321,7 @@
   "2687": {
    "page": "https://www.cvs-bayarea.co.jp/ir/monthly/",
    "found": "2026-10-23",
-   "parse_miss": "2026-12-28T02:34:20+00:00"
+   "parse_miss": "2026-12-28T04:46:09+00:00"
   },
   "7043": {
    "miss": "2026-12-27"
@@ -1332,12 +1332,12 @@
   "4911": {
    "page": "https://corp.shiseido.com",
    "found": "2026-11-10",
-   "parse_miss": "2026-12-28T02:34:20+00:00"
+   "parse_miss": "2026-12-28T04:46:09+00:00"
   },
   "2124": {
    "page": "https://corp.jac-recruitment.jp",
    "found": "2026-12-19",
-   "parse_miss": "2026-12-28T02:34:20+00:00"
+   "parse_miss": "2026-12-28T04:46:09+00:00"
   },
   "3237": {
    "page": "https://intrance.jp/ir/2027%e5%b9%b4%ef%bc%93%e6%9c%88%e6%9c%9f11%e6%9c%88%e5%ba%a6-%ef%bd%87%ef%bd%90%ef%bd%95%e3%82%b5%e3%83%bc%e3%83%90%e8%b2%a9%e5%a3%b2-%e6%9c%88%e6%ac%a1%e5%8f%97%e6%b3%a8%e9%80%9f%e5%a0%b1/",
@@ -2180,7 +2180,7 @@
    "name": "ファストリ",
    "page": "https://www.fastretailing.com/jp/ir/monthly/",
    "months": {},
-   "ts": "2026-12-28T04:08:01+00:00",
+   "ts": "2026-12-28T04:46:09+00:00",
    "updated": "2026-12-02",
    "pdf_ts": "2026-12-28T00:39:37+00:00",
    "pdf": {
@@ -8763,7 +8763,7 @@
      "doc": "https://www.7andi.com/ir/financial/monthly_highlight.html"
     }
    },
-   "ts": "2026-12-28T04:08:01+00:00",
+   "ts": "2026-12-28T04:46:09+00:00",
    "updated": "2026-12-15"
   },
   "3563": {
@@ -8891,7 +8891,7 @@
      "doc": "https://food-and-life.co.jp/investor/monthly-information"
     }
    },
-   "ts": "2026-12-28T04:08:01+00:00",
+   "ts": "2026-12-28T04:46:09+00:00",
    "pdf_ts": "2026-10-31T02:38:43+00:00"
   },
   "7564": {
@@ -28883,7 +28883,7 @@
      "doc": "https://www.onward-hd.co.jp/ir/finance/monthly.html"
     }
    },
-   "ts": "2026-12-28T03:50:30+00:00"
+   "ts": "2026-12-28T04:46:09+00:00"
   },
   "9948": {
    "name": "アークス",
@@ -39725,7 +39725,7 @@
    "name": "きちりホールディングス",
    "page": "https://www.kichiri.co.jp/news/2026/ir/4173/",
    "months": {},
-   "ts": "2026-12-28T03:50:30+00:00",
+   "ts": "2026-12-28T04:46:09+00:00",
    "pdf_ts": "2026-12-28T00:58:50+00:00",
    "pdf": {
     "2025-07": {
@@ -40955,7 +40955,7 @@
    "name": "小田急電鉄",
    "page": "https://www.odakyu.jp",
    "months": {},
-   "ts": "2026-12-28T04:08:01+00:00",
+   "ts": "2026-12-28T04:46:09+00:00",
    "pdf_ts": "2026-12-26T00:43:08+00:00",
    "pdf": {
     "2026-04": {
@@ -42794,7 +42794,7 @@
      "doc": "https://www.hurxley.co.jp/ir_information/month/"
     }
    },
-   "ts": "2026-12-28T03:50:30+00:00"
+   "ts": "2026-12-28T04:46:09+00:00"
   },
   "7416": {
    "name": "はるやまホールディングス",
@@ -43463,7 +43463,7 @@
      "doc": "https://www.hmry.jp/ir/library/monthly/?y=2027"
     }
    },
-   "ts": "2026-12-28T03:50:30+00:00"
+   "ts": "2026-12-28T04:46:09+00:00"
   },
   "7494": {
    "name": "コナカ",
@@ -43694,14 +43694,14 @@
      "doc": "https://www.konaka.co.jp/ir/getsuji_-2027.html"
     }
    },
-   "ts": "2026-12-28T03:50:30+00:00",
+   "ts": "2026-12-28T04:46:09+00:00",
    "pdf_ts": "2026-12-10T01:16:37+00:00"
   },
   "9021": {
    "name": "ＪＲ西日本",
    "page": "https://www.westjr.co.jp/company/ir/finance/monthly/",
    "months": {},
-   "ts": "2026-12-28T04:08:01+00:00",
+   "ts": "2026-12-28T04:46:09+00:00",
    "pdf_ts": "2026-12-28T00:01:32+00:00",
    "pdf": {
     "2026-05": {
@@ -44206,7 +44206,7 @@
      "doc": "https://corp.skylark.co.jp/ir/financial/performance/"
     }
    },
-   "ts": "2026-12-28T04:08:01+00:00"
+   "ts": "2026-12-28T04:46:09+00:00"
   },
   "9142": {
    "name": "ＪＲ九州",
@@ -44827,7 +44827,7 @@
    "name": "Ｊｏｓｈｉｎ",
    "page": "https://www.joshin.co.jp",
    "months": {},
-   "ts": "2026-12-28T03:50:30+00:00",
+   "ts": "2026-12-28T04:46:09+00:00",
    "pdf_ts": "2026-12-28T00:22:05+00:00",
    "pdf": {
     "2026-04": {
@@ -47242,7 +47242,7 @@
    "name": "アートネイチャー",
    "page": "https://corp.artnature.co.jp/ja/ir/finance/monthly_info.html",
    "months": {},
-   "ts": "2026-12-28T03:50:30+00:00",
+   "ts": "2026-12-28T04:46:09+00:00",
    "pdf_ts": "2026-12-28T00:58:50+00:00",
    "pdf": {
     "2026-04": {
@@ -51837,7 +51837,7 @@
    "name": "チムニー",
    "page": "https://www.chimney.co.jp/ir/sales/",
    "months": {},
-   "ts": "2026-12-28T03:50:30+00:00",
+   "ts": "2026-12-28T04:46:09+00:00",
    "pdf_ts": "2026-12-28T03:50:30+00:00",
    "pdf": {
     "2026-04": {
@@ -52602,7 +52602,7 @@
    "name": "サックスバーホールディングス",
    "page": "https://www.sacs-bar.co.jp/news/csr2868/",
    "months": {},
-   "ts": "2026-12-28T03:50:30+00:00",
+   "ts": "2026-12-28T04:46:09+00:00",
    "pdf_ts": "2026-10-28T18:11:04+00:00",
    "pdf": {
     "2025-06": {
@@ -52909,13 +52909,13 @@
      "doc": "https://www.vega-c.com/ir/library/monthly-report/"
     }
    },
-   "ts": "2026-12-28T03:50:30+00:00"
+   "ts": "2026-12-28T04:46:09+00:00"
   },
   "2818": {
    "name": "ピエトロ",
    "page": "https://www.pietro.co.jp",
    "months": {},
-   "ts": "2026-12-28T03:50:30+00:00",
+   "ts": "2026-12-28T04:46:09+00:00",
    "pdf_ts": "2026-12-28T00:58:50+00:00",
    "pdf": {
     "2026-04": {
@@ -52964,8 +52964,8 @@
    "name": "高島屋",
    "page": "https://www.takashimaya.co.jp/corp/topics/",
    "months": {},
-   "ts": "2026-12-28T04:08:01+00:00",
-   "pdf_ts": "2026-12-28T04:08:01+00:00",
+   "ts": "2026-12-28T04:46:09+00:00",
+   "pdf_ts": "2026-12-28T04:46:09+00:00",
    "pdf": {
     "2026-07": {
      "doc": "https://www.takashimaya.co.jp/base/corp/topics/260803a.pdf",
@@ -53539,7 +53539,7 @@
    "name": "ペッパーフードサービス",
    "page": "https://www.pepper-fs.co.jp/ir/monthly_report/library.php",
    "months": {},
-   "ts": "2026-12-28T03:50:30+00:00",
+   "ts": "2026-12-28T04:46:09+00:00",
    "pdf_ts": "2026-12-28T00:58:50+00:00",
    "pdf": {
     "2026-01": {
@@ -56647,7 +56647,7 @@
    "name": "ハンズマン",
    "page": "https://www.handsman.co.jp/ir/sales_report",
    "months": {},
-   "ts": "2026-12-28T03:50:30+00:00",
+   "ts": "2026-12-28T04:46:09+00:00",
    "pdf_ts": "2026-12-26T02:03:46+00:00",
    "pdf": {
     "2017-07": {
@@ -68605,13 +68605,13 @@
      "doc": "https://www.tsuruha-hd.co.jp/ir/report/"
     }
    },
-   "ts": "2026-12-28T04:08:01+00:00"
+   "ts": "2026-12-28T04:46:09+00:00"
   },
   "2670": {
    "name": "ＡＢＣマート",
    "page": "https://www.abc-mart.co.jp/ir/getsujijoho.html",
    "months": {},
-   "ts": "2026-12-28T04:08:01+00:00",
+   "ts": "2026-12-28T04:46:09+00:00",
    "pdf_ts": "2026-12-28T00:39:37+00:00",
    "pdf": {
     "2020-03": {
@@ -69708,7 +69708,7 @@
    "name": "Ｊフロント",
    "page": "https://www.j-front-retailing.com/ir/finance/monthly.html",
    "months": {},
-   "ts": "2026-12-28T04:08:01+00:00",
+   "ts": "2026-12-28T04:46:09+00:00",
    "updated": "2025-11-12",
    "pdf_ts": "2026-12-28T00:39:37+00:00",
    "pdf": {
@@ -72519,7 +72519,7 @@
    "name": "ダイイチ",
    "page": "https://www.daiichi-d.co.jp/ir/monthly-report",
    "months": {},
-   "ts": "2026-12-28T03:50:30+00:00",
+   "ts": "2026-12-28T04:46:09+00:00",
    "updated": "2026-12-01",
    "pdf_ts": "2026-12-28T00:58:50+00:00",
    "pdf": {
@@ -72610,7 +72610,7 @@
    "name": "東和フード",
    "page": "https://www.towafood-net.co.jp/investor/monthly/",
    "months": {},
-   "ts": "2026-12-28T03:50:30+00:00",
+   "ts": "2026-12-28T04:46:09+00:00",
    "pdf_ts": "2026-12-28T00:58:50+00:00",
    "pdf": {
     "2025-10": {
@@ -82663,7 +82663,7 @@
    "name": "オートバックス",
    "page": "https://www.autobacs.co.jp/ja/ir/finance/monthly_report.html",
    "months": {},
-   "ts": "2026-12-28T03:50:30+00:00",
+   "ts": "2026-12-28T04:46:09+00:00",
    "pdf_ts": "2026-12-28T00:22:05+00:00",
    "pdf": {
     "2026-04": {
@@ -84438,7 +84438,7 @@
    "name": "アークランズ",
    "page": "https://www.arclands.co.jp/ja/ir/library/getsuji.html",
    "months": {},
-   "ts": "2026-12-28T03:50:30+00:00",
+   "ts": "2026-12-28T04:46:09+00:00",
    "pdf_ts": "2026-12-28T00:22:05+00:00",
    "pdf": {
     "2025-03": {
@@ -85662,7 +85662,7 @@
      "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-9.pdf"
     }
    },
-   "ts": "2026-12-28T03:50:30+00:00",
+   "ts": "2026-12-28T04:46:09+00:00",
    "pdf_ts": "2026-12-28T00:22:05+00:00",
    "pdf": {
     "2026-03": {
@@ -88177,7 +88177,7 @@
      "doc": "https://ircms.irstreet.com/contents/data_file.php?template=1565&brand=87&data=501690&filename=pdf_file.pdf"
     }
    },
-   "ts": "2026-12-28T03:50:30+00:00"
+   "ts": "2026-12-28T04:46:09+00:00"
   },
   "3080": {
    "name": "ジェーソン",
@@ -88212,7 +88212,7 @@
      "doc": "https://jason.co.jp/wptest/wp-content/uploads/2026/10/2027年2月期_202609.png"
     }
    },
-   "ts": "2026-12-28T03:50:30+00:00"
+   "ts": "2026-12-28T04:46:09+00:00"
   },
   "3317": {
    "name": "フライングガーデン",
@@ -89391,7 +89391,7 @@
      "doc": "https://contents.xj-storage.jp/xcontents/AS09313/4f02161d/b9ef/4720/bff5/78c4e68f762f/140120260812518741.pdf"
     }
    },
-   "ts": "2026-12-28T03:50:30+00:00",
+   "ts": "2026-12-28T04:46:09+00:00",
    "pdf_ts": "2026-12-28T00:58:50+00:00",
    "pdf": {
     "2025-04": {
@@ -90252,7 +90252,7 @@
      "doc": "https://tdnet-pdf.kabutan.jp/20260603/140120260603561631.pdf"
     }
    },
-   "ts": "2026-12-28T03:50:30+00:00",
+   "ts": "2026-12-28T04:46:09+00:00",
    "pdf_ts": "2026-12-28T00:58:50+00:00",
    "pdf": {
     "2025-04": {
@@ -106436,7 +106436,7 @@
      "doc": "https://contents.xj-storage.jp/xcontents/AS81590/c7ab06bc/7fb9/400c/a551/7bc78ccd60ea/140120261007546987.pdf"
     }
    },
-   "ts": "2026-12-28T03:50:30+00:00",
+   "ts": "2026-12-28T04:46:09+00:00",
    "pdf_ts": "2026-12-28T00:39:37+00:00",
    "pdf": {
     "2021-02": {
@@ -112178,7 +112178,7 @@
      "doc": "https://www.zensho.co.jp/jp/ir/finance/monthly/sukiya/"
     }
    },
-   "ts": "2026-12-28T04:08:01+00:00",
+   "ts": "2026-12-28T04:46:09+00:00",
    "updated": "2026-12-03"
   },
   "3608": {
@@ -113108,7 +113108,7 @@
      "doc": "https://www.kobebussan.co.jp/ir/monthly.php"
     }
    },
-   "ts": "2026-12-28T04:08:01+00:00"
+   "ts": "2026-12-28T04:46:09+00:00"
   },
   "262A": {
    "name": "インターメスティック",
@@ -114916,7 +114916,7 @@
      "doc": "https://www.release.tdnet.info/inbs/140120261007547012.pdf"
     }
    },
-   "ts": "2026-12-28T03:50:30+00:00"
+   "ts": "2026-12-28T04:46:09+00:00"
   },
   "3058": {
    "name": "三洋堂ホールディングス",
@@ -115083,8 +115083,8 @@
      "doc": "https://www.release.tdnet.info/inbs/140120261005546082.pdf"
     }
    },
-   "ts": "2026-12-28T02:34:20+00:00",
-   "pdf_ts": "2026-12-28T02:34:20+00:00",
+   "ts": "2026-12-28T04:46:09+00:00",
+   "pdf_ts": "2026-12-28T04:46:09+00:00",
    "pdf": {
     "2025-01": {
      "doc": "https://contents.xj-storage.jp/xcontents/AS02676/4329d4e6/37aa/455b/b9d8/89fd9055214c/140120260805510399.pdf",
@@ -116126,7 +116126,7 @@
      "doc": "https://www.release.tdnet.info/inbs/140120261008547779.pdf"
     }
    },
-   "ts": "2026-12-28T03:50:30+00:00",
+   "ts": "2026-12-28T04:46:09+00:00",
    "pdf_ts": "2026-12-28T00:22:05+00:00",
    "pdf": {
     "2025-09": {
@@ -116421,7 +116421,7 @@
      "doc": "https://www.hikkoshi-sakai.co.jp/ir/news/2026/ou63ua0000001561-att/20261005_202609_sokuhou.pdf"
     }
    },
-   "ts": "2026-12-28T03:50:30+00:00",
+   "ts": "2026-12-28T04:46:09+00:00",
    "pdf_ts": "2026-12-24T00:03:24+00:00",
    "series": {
     "その他": {
@@ -117379,7 +117379,7 @@
      "doc": "https://ssl4.eir-parts.net/doc/2294/tdnet/2882896/00.pdf"
     }
    },
-   "ts": "2026-12-28T03:50:30+00:00"
+   "ts": "2026-12-28T04:46:09+00:00"
   },
   "2593": {
    "name": "伊藤園",
@@ -121398,7 +121398,7 @@
      "doc": "https://ssl4.eir-parts.net/doc/3068/ir_material1/272959/00.pdf"
     }
    },
-   "ts": "2026-12-28T03:50:30+00:00"
+   "ts": "2026-12-28T04:46:09+00:00"
   },
   "3087": {
    "name": "ドトール・日レスＨＤ",
@@ -129921,7 +129921,7 @@
      "doc": "https://www.rentracks.co.jp/ir/finance/others.html"
     }
    },
-   "ts": "2026-12-28T03:50:30+00:00"
+   "ts": "2026-12-28T04:46:09+00:00"
   },
   "7512": {
    "name": "イオン北海",
@@ -129956,7 +129956,7 @@
      "doc": "https://japanir.jp/wp-content/uploads/2026/10/8267-20261013-05.pdf"
     }
    },
-   "ts": "2026-12-28T03:50:30+00:00"
+   "ts": "2026-12-28T04:46:09+00:00"
   },
   "7604": {
    "name": "梅の花グループ",
@@ -130006,7 +130006,7 @@
      "doc": "https://ssl4.eir-parts.net/doc/7686/tdnet/2883694/00.pdf"
     }
    },
-   "ts": "2026-12-28T02:52:04+00:00"
+   "ts": "2026-12-28T04:46:09+00:00"
   },
   "8207": {
    "name": "テンアライド",
@@ -130033,7 +130033,7 @@
      "doc": "https://www.teng.co.jp/ir/e33ae10ba8b47180afa67db60d0d7e479531a1a1.pdf"
     }
    },
-   "ts": "2026-12-28T03:50:30+00:00",
+   "ts": "2026-12-28T04:46:09+00:00",
    "pdf_ts": "2026-12-27T01:43:25+00:00"
   },
   "8985": {
@@ -130344,7 +130344,7 @@
      "doc": "https://ssl4.eir-parts.net/doc/3612/tdnet/2891535/00.pdf"
     }
    },
-   "ts": "2026-12-28T03:50:30+00:00"
+   "ts": "2026-12-28T04:46:09+00:00"
   },
   "2311": {
    "name": "エプコ",
@@ -130708,7 +130708,7 @@
      "doc": "https://contents.xj-storage.jp/xcontents/60730/21c5e1da/157b/4bdc/a051/9b8dcbd93988/140120261003545596.pdf"
     }
    },
-   "ts": "2026-12-28T03:50:30+00:00",
+   "ts": "2026-12-28T04:46:09+00:00",
    "pdf_ts": "2026-12-28T00:58:50+00:00",
    "pdf": {
     "2026-04": {
@@ -130798,7 +130798,7 @@
      "doc": "https://www.kojima.net/corporation/ir/pdf/bulletin_20261005.pdf"
     }
    },
-   "ts": "2026-12-28T03:50:30+00:00"
+   "ts": "2026-12-28T04:46:09+00:00"
   },
   "7610": {
    "name": "テイツー",
@@ -131221,7 +131221,7 @@
      "doc": "https://www.bluezonesholdings.co.jp/ir/finance/monthly.html"
     }
    },
-   "ts": "2026-12-28T03:50:30+00:00"
+   "ts": "2026-12-28T04:46:09+00:00"
   },
   "3099": {
    "name": "三越伊勢丹ＨＤ",
@@ -131232,7 +131232,7 @@
      "doc": "https://pdf.irpocket.com/C3099/xoA3/IjHJ/Xv5y/jV94.pdf"
     }
    },
-   "ts": "2026-12-28T04:08:01+00:00",
+   "ts": "2026-12-28T04:46:09+00:00",
    "pdf_ts": "2026-12-13T00:36:36+00:00"
   },
   "2461": {
@@ -131272,7 +131272,7 @@
      "doc": "https://files.microcms-assets.io/assets/d45caef7ee5f48168c423fe98204dea1/a7289ab7761147819cac18a24d2e9fcd/260915_JP_Monthly%20Business%20Perfomance%20Report.pdf"
     }
    },
-   "ts": "2026-12-28T03:50:30+00:00",
+   "ts": "2026-12-28T04:46:09+00:00",
    "pdf_ts": "2026-12-27T00:44:17+00:00"
   },
   "2674": {
@@ -142183,7 +142183,7 @@
      "doc": "https://ssl4.eir-parts.net/doc/3544/ir_material_for_fiscal_ym/213475/00.pdf"
     }
    },
-   "ts": "2026-12-28T02:52:04+00:00"
+   "ts": "2026-12-28T04:46:09+00:00"
   },
   "4680": {
    "name": "ラウンドワン",
@@ -142564,7 +142564,7 @@
      "doc": "https://www.plant-co.jp/ir/monthly.html"
     }
    },
-   "ts": "2026-12-28T03:50:30+00:00",
+   "ts": "2026-12-28T04:46:09+00:00",
    "pdf_ts": "2026-12-28T00:58:50+00:00",
    "pdf": {
     "2024-10": {
@@ -148605,7 +148605,7 @@
      "doc": "https://yamazawa.co.jp/ir/term-month.html"
     }
    },
-   "ts": "2026-12-28T03:50:30+00:00"
+   "ts": "2026-12-28T04:46:09+00:00"
   },
   "8715": {
    "name": "アニコムホールディングス",
@@ -149402,7 +149402,7 @@
    "name": "日産証券グループ",
    "page": "https://www.nissansec-g.co.jp",
    "months": {},
-   "ts": "2026-12-28T03:50:30+00:00",
+   "ts": "2026-12-28T04:46:09+00:00",
    "pdf_ts": "2026-12-28T01:59:06+00:00",
    "pdf": {
     "2026-04": {
@@ -149496,7 +149496,7 @@
    "name": "ＤＡＩＷＡ ＣＹＣＬＥ",
    "page": "https://www.daiwa-cycle.co.jp",
    "months": {},
-   "ts": "2026-12-28T03:50:30+00:00",
+   "ts": "2026-12-28T04:46:09+00:00",
    "pdf_ts": "2026-12-28T00:39:37+00:00",
    "pdf": {
     "2026-02": {
@@ -150357,7 +150357,7 @@
      "doc": "https://www.mcd-holdings.co.jp/ir/library_result/sales_report/"
     }
    },
-   "ts": "2026-12-28T04:08:01+00:00"
+   "ts": "2026-12-28T04:46:09+00:00"
   },
   "9946": {
    "name": "ミニストップ",
@@ -152173,7 +152173,7 @@
  "note": "회사가 제 사이트에 올린 월차 표에서 읽는다. 값은 전년동월비(%)뿐이고 금액은 없다. 회계연도가 적힌 표는 그 해로 읽으므로 옛 회계연도 표를 함께 싣는 회사는 이력이 길다.",
  "companies": 185,
  "months": 3720,
- "ts": "2026-12-28T04:37:43+00:00",
+ "ts": "2026-12-28T04:57:09+00:00",
  "done": [
   "https://amiyakitei.co.jp/prd/wordpress/wp-content/uploads/2025/04/●連結開示-202503.pdf",
   "https://amiyakitei.co.jp/prd/wordpress/wp-content/uploads/2026/04/monthly_newsflash1097.pdf",
@@ -163208,135 +163208,135 @@
   },
   "https://www.takashimaya.co.jp/base/corp/topics/210816a.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://www.takashimaya.co.jp/base/corp/topics/210816b.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://www.takashimaya.co.jp/base/corp/topics/210804a.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://www.takashimaya.co.jp/base/corp/topics/210802a.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://www.takashimaya.co.jp/base/corp/topics/210802b.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://www.takashimaya.co.jp/base/corp/topics/210715a.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://www.takashimaya.co.jp/base/corp/topics/210715b.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://www.takashimaya.co.jp/base/corp/topics/210701a.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://www.takashimaya.co.jp/base/corp/topics/210701b.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://www.takashimaya.co.jp/base/corp/topics/210629a.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://www.takashimaya.co.jp/base/corp/topics/210625b.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://www.takashimaya.co.jp/file/210525z.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://www.takashimaya.co.jp/base/corp/topics/210617a.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://www.takashimaya.co.jp/base/corp/topics/210615a.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://www.takashimaya.co.jp/base/corp/topics/210615b.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://www.takashimaya.co.jp/base/corp/topics/210601a.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://www.takashimaya.co.jp/base/corp/topics/210601b.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://www.takashimaya.co.jp/base/corp/topics/210517a.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://www.takashimaya.co.jp/base/corp/topics/210517b.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://www.takashimaya.co.jp/base/corp/topics/210506a.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://www.takashimaya.co.jp/base/corp/topics/210506b.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://www.takashimaya.co.jp/base/corp/topics/210416a.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://www.takashimaya.co.jp/base/corp/topics/210415a.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://www.takashimaya.co.jp/base/corp/topics/210415b.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://www.takashimaya.co.jp/base/corp/topics/210412b.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://www.takashimaya.co.jp/base/corp/topics/210412c.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://www.takashimaya.co.jp/base/corp/topics/210401a.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://www.takashimaya.co.jp/base/corp/topics/210401b.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://www.takashimaya.co.jp/base/corp/topics/210316a.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://www.takashimaya.co.jp/base/corp/topics/210315a.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://www.takashimaya.co.jp/base/corp/topics/210315b.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://www.takashimaya.co.jp/base/corp/topics/210301a.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://www.takashimaya.co.jp/base/corp/topics/210301b.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://contents.xj-storage.jp/xcontents/AS93479/2b0b5dca/2f99/49f3/b016/eb2a6f470e82/20250326184713997s.pdf": {
    "reason": "표없음",
@@ -163396,15 +163396,15 @@
   },
   "https://www.takashimaya.co.jp/base/corp/topics/210216s.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://www.takashimaya.co.jp/base/corp/topics/210215u.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://www.takashimaya.co.jp/base/corp/topics/210215t.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://www.takashimaya.co.jp/base/corp/topics/210201r.pdf": {
    "reason": "표없음",
@@ -163540,43 +163540,43 @@
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/53ff9c85/d803/4162/8c31/08ce2ce80e61/140120220901527445.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/43aa6ae5/bd97/4e2c/91c5/e73ec6649a14/140120220805513279.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/26bf3fe5/59d4/4baa/97ac/04b6fe3f26f6/140120220801508938.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/346b635b/65bc/4878/bb81/f264f01e21ec/140120220701593684.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/787d8624/a2f2/4383/aac6/e28c1e471b97/140120220601566944.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/6ad8958f/aef9/46a3/94b2/2ab268bf5b1c/140120220502532779.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/0eb683af/2f28/4de7/8ec3/626a46bb5bc7/140120220401516293.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/bc377d85/135a/4e09/829d/52b1e9abbf9d/140120220201577438.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/21e62e80/ac98/463b/91d8/9aa8a1f0fa79/140120220201577440.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/aa160157/2a3e/436e/99e3/00eb66f57d4b/140120220104563376.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://www.sra-hd.co.jp/Portals/0/ir/negotiable/houkoku201402.pdf": {
    "reason": "표없음",
@@ -165152,75 +165152,75 @@
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/d7df8c7c/f707/4d6c/a045/9eac57f1efef/140120211201444884.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/9a166036/f760/4e91/b222/6436b366564d/140120211101422004.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/c169f362/b21c/4f7f/bca3/57bb771d722f/140120211001405859.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/2450356e/5192/430a/8332/864ac81ad2cc/140120210830491605.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/f23cda90/cdfd/48db/9eb9/675a5d4181de/140120210802476196.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/29776381/9356/4599/84f9/0ba3224c3fa7/140120210701460858.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/3de209a5/ad45/48d7/a634/8d2a7ac3fac4/140120210601436459.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/ec6dc92f/3da4/4bed/8006/171a513fcc3e/140120210506405799.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/a93d8f88/a245/43ef/b881/94bcb5d4d58e/140120210401488831.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/f3fe0a7a/e3d0/4502/92f2/78e056b0626c/140120210301471470.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/2634df87/a24a/4a79/a2c0/91cfcfc00bc7/140120210201452620.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/385481f7/ec0f/49dd/aceb/c6743dffe7fe/140120210104440381.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/d2597485/f719/41a3/9c0d/29f8957f8b0f/140120201201430181.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/fdb7628b/e623/4c0b/b948/326e4d1cd9b2/140120201102413657.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/1744e835/0930/4f31/b8a1/6189556d0ff8/140120200930498429.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/e1a65cb6/fc60/4020/8eab/aacd098ef05b/140120200901487822.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/879cca99/6c49/407a/8bde/ee1beed48c44/140120200803472428.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/17bf5151/b450/4c07/a7b5/79b32cb2394f/140120200630455975.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://www.takashimaya.co.jp/base/corp/topics/1602152.pdf": {
    "reason": "표없음",
@@ -165744,35 +165744,35 @@
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/efd09744/23fe/4d50/afbd/e58f41ed13b6/140120200601431569.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/0c63d1c4/e6ad/4276/8e82/447cc9e5fb59/140120200501403778.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/0eb04267/a9b4/4729/bc28/edd8c0566916/140120200401488463.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/57c4be3e/ad85/4c8f/b891/019b0819acf9/140120200302472531.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/e21a874f/6e47/43c0/8ef7/3baf875af469/140120200203455791.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/4b24cde3/5a69/4cef/b1f9/4146cbb9d7fb/140120200104443029.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/8af333a0/58d6/4ae7/8980/9bfe3f750396/140120191202432719.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/70557052/877e/4fff/8107/26b0cfc63f8a/140120191101417931.pdf": {
    "reason": "표없음",
-   "day": "2026-12-25"
+   "day": "2026-12-28"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/ee27e852/8907/40b7/91ea/fdd977e14949/140120191001403374.pdf": {
    "reason": "표없음",
@@ -194839,35 +194839,35 @@
  "attempts": {
   "9020": "2026-12-28T04:27:42+00:00",
   "7453": "2026-12-28T04:27:42+00:00",
-  "8237": "2026-12-28T02:34:20+00:00",
-  "1379": "2026-12-28T02:34:20+00:00",
+  "8237": "2026-12-28T04:46:09+00:00",
+  "1379": "2026-12-28T04:46:09+00:00",
   "2752": "2026-12-28T04:27:42+00:00",
-  "9251": "2026-12-28T03:50:30+00:00",
+  "9251": "2026-12-28T04:46:09+00:00",
   "2735": "2026-12-28T04:08:01+00:00",
-  "3069": "2026-12-28T02:34:20+00:00",
+  "3069": "2026-12-28T04:46:09+00:00",
   "8165": "2026-12-28T04:27:42+00:00",
-  "8798": "2026-12-28T02:34:20+00:00",
-  "9983": "2026-12-28T04:08:01+00:00",
-  "3382": "2026-12-28T04:08:01+00:00",
+  "8798": "2026-12-28T04:46:09+00:00",
+  "9983": "2026-12-28T04:46:09+00:00",
+  "3382": "2026-12-28T04:46:09+00:00",
   "8267": "2026-12-28T04:27:42+00:00",
   "2502": "2026-12-28T04:27:42+00:00",
   "7532": "2026-12-28T04:27:42+00:00",
-  "7550": "2026-12-28T04:08:01+00:00",
+  "7550": "2026-12-28T04:46:09+00:00",
   "9843": "2026-12-28T04:27:42+00:00",
-  "9021": "2026-12-28T04:08:01+00:00",
-  "3563": "2026-12-28T04:08:01+00:00",
-  "3099": "2026-12-28T04:08:01+00:00",
-  "3391": "2026-12-28T04:08:01+00:00",
-  "3197": "2026-12-28T04:08:01+00:00",
-  "2670": "2026-12-28T04:08:01+00:00",
-  "3086": "2026-12-28T04:08:01+00:00",
-  "3038": "2026-12-28T04:08:01+00:00",
-  "8233": "2026-12-28T04:08:01+00:00",
-  "9007": "2026-12-28T04:08:01+00:00",
-  "9142": "2026-12-28T04:08:01+00:00",
+  "9021": "2026-12-28T04:46:09+00:00",
+  "3563": "2026-12-28T04:46:09+00:00",
+  "3099": "2026-12-28T04:46:09+00:00",
+  "3391": "2026-12-28T04:46:09+00:00",
+  "3197": "2026-12-28T04:46:09+00:00",
+  "2670": "2026-12-28T04:46:09+00:00",
+  "3086": "2026-12-28T04:46:09+00:00",
+  "3038": "2026-12-28T04:46:09+00:00",
+  "8233": "2026-12-28T04:46:09+00:00",
+  "9007": "2026-12-28T04:46:09+00:00",
+  "9142": "2026-12-28T04:46:09+00:00",
   "9831": "2026-12-28T04:27:42+00:00",
   "3189": "2026-12-27T00:05:32+00:00",
-  "4015": "2026-12-28T02:34:20+00:00",
+  "4015": "2026-12-28T04:46:09+00:00",
   "6059": "2026-12-27T00:05:32+00:00",
   "352A": "2026-12-27T00:05:32+00:00",
   "4880": "2026-12-27T00:05:32+00:00",
@@ -194875,7 +194875,7 @@
   "4019": "2026-12-27T00:05:32+00:00",
   "4177": "2026-12-27T00:05:32+00:00",
   "9854": "2026-12-27T00:05:32+00:00",
-  "386A": "2026-12-28T02:34:20+00:00",
+  "386A": "2026-12-28T04:46:09+00:00",
   "7625": "2026-12-27T00:05:32+00:00",
   "9223": "2026-12-27T00:05:32+00:00",
   "7544": "2026-12-27T00:05:32+00:00",
@@ -194889,16 +194889,16 @@
   "6548": "2026-12-27T00:05:32+00:00",
   "2736": "2026-12-28T04:08:01+00:00",
   "6537": "2026-12-27T00:05:32+00:00",
-  "7138": "2026-12-28T02:34:20+00:00",
+  "7138": "2026-12-28T04:46:09+00:00",
   "9399": "2026-12-27T00:05:32+00:00",
   "7615": "2026-12-27T00:05:32+00:00",
-  "7062": "2026-12-28T02:34:20+00:00",
+  "7062": "2026-12-28T04:46:09+00:00",
   "2926": "2026-12-27T00:05:32+00:00",
   "3910": "2026-12-27T00:05:32+00:00",
   "3174": "2026-12-27T00:05:32+00:00",
   "3287": "2026-12-27T00:05:32+00:00",
   "3064": "2026-12-27T00:05:32+00:00",
-  "2702": "2026-12-28T04:08:01+00:00",
+  "2702": "2026-12-28T04:46:09+00:00",
   "8985": "2026-12-28T04:27:42+00:00",
   "7649": "2026-12-27T03:00:04+00:00",
   "8963": "2026-12-28T04:27:42+00:00",
@@ -194943,7 +194943,7 @@
   "3092": "2026-12-27T00:05:32+00:00",
   "1878": "2026-12-27T00:05:32+00:00",
   "9023": "2026-12-27T00:05:32+00:00",
-  "3387": "2026-12-28T02:34:20+00:00",
+  "3387": "2026-12-28T04:46:09+00:00",
   "3048": "2026-12-27T00:05:32+00:00",
   "8282": "2026-12-27T00:05:32+00:00",
   "2659": "2026-12-27T00:05:32+00:00",
@@ -194981,7 +194981,7 @@
   "8927": "2026-12-27T00:05:32+00:00",
   "2652": "2026-12-27T00:05:32+00:00",
   "3979": "2026-12-27T00:05:32+00:00",
-  "2991": "2026-12-28T02:34:20+00:00",
+  "2991": "2026-12-28T04:46:09+00:00",
   "2764": "2026-12-27T00:05:32+00:00",
   "369A": "2026-12-27T00:05:32+00:00",
   "4193": "2026-12-27T00:05:32+00:00",
@@ -194992,8 +194992,8 @@
   "3088": "2026-12-27T00:05:32+00:00",
   "8227": "2026-12-27T03:18:45+00:00",
   "3349": "2026-12-27T00:05:32+00:00",
-  "7581": "2026-12-28T02:34:20+00:00",
-  "2782": "2026-12-28T02:34:20+00:00",
+  "7581": "2026-12-28T04:46:09+00:00",
+  "2782": "2026-12-28T04:46:09+00:00",
   "4776": "2026-12-27T00:05:32+00:00",
   "3046": "2026-12-27T00:05:32+00:00",
   "7177": "2026-12-28T04:27:42+00:00",
@@ -195006,22 +195006,22 @@
   "8276": "2026-12-28T04:27:42+00:00",
   "9166": "2026-12-28T04:08:01+00:00",
   "8153": "2026-12-28T04:08:01+00:00",
-  "9039": "2026-12-28T03:50:30+00:00",
-  "9832": "2026-12-28T03:50:30+00:00",
-  "3612": "2026-12-28T03:50:30+00:00",
-  "9842": "2026-12-28T03:50:30+00:00",
-  "7545": "2026-12-28T03:50:30+00:00",
-  "7512": "2026-12-28T03:50:30+00:00",
-  "7513": "2026-12-28T03:50:30+00:00",
+  "9039": "2026-12-28T04:46:09+00:00",
+  "9832": "2026-12-28T04:46:09+00:00",
+  "3612": "2026-12-28T04:46:09+00:00",
+  "9842": "2026-12-28T04:46:09+00:00",
+  "7545": "2026-12-28T04:46:09+00:00",
+  "7512": "2026-12-28T04:46:09+00:00",
+  "7513": "2026-12-28T04:46:09+00:00",
   "9887": "2026-12-27T00:05:32+00:00",
   "8255": "2026-12-28T04:27:42+00:00",
   "7611": "2026-12-27T00:05:32+00:00",
-  "8173": "2026-12-28T03:50:30+00:00",
-  "2678": "2026-12-28T03:50:30+00:00",
-  "8016": "2026-12-28T03:50:30+00:00",
+  "8173": "2026-12-28T04:46:09+00:00",
+  "2678": "2026-12-28T04:46:09+00:00",
+  "8016": "2026-12-28T04:46:09+00:00",
   "9997": "2026-12-27T00:05:32+00:00",
-  "6036": "2026-12-28T02:34:20+00:00",
-  "8198": "2026-12-28T03:50:30+00:00",
+  "6036": "2026-12-28T04:46:09+00:00",
+  "8198": "2026-12-28T04:46:09+00:00",
   "6627": "2026-12-28T04:08:01+00:00",
   "2653": "2026-12-28T00:01:32+00:00",
   "9279": "2026-12-28T04:08:01+00:00",
@@ -195036,7 +195036,7 @@
   "9900": "2026-12-28T04:08:01+00:00",
   "3817": "2026-12-28T04:08:01+00:00",
   "8163": "2026-12-28T04:08:01+00:00",
-  "8200": "2026-12-28T02:34:20+00:00",
+  "8200": "2026-12-28T04:46:09+00:00",
   "7412": "2026-12-28T04:08:01+00:00",
   "4343": "2026-12-27T00:05:32+00:00",
   "3395": "2026-12-28T04:08:01+00:00",
@@ -195052,7 +195052,7 @@
   "9278": "2026-12-28T04:08:01+00:00",
   "3093": "2026-12-28T04:08:01+00:00",
   "8142": "2026-12-28T04:08:01+00:00",
-  "3010": "2026-12-28T02:34:20+00:00",
+  "3010": "2026-12-28T04:46:09+00:00",
   "8008": "2026-12-28T04:08:01+00:00",
   "3196": "2026-12-28T04:08:01+00:00",
   "2792": "2026-12-28T04:08:01+00:00",
@@ -195070,71 +195070,71 @@
   "7596": "2026-12-28T04:27:42+00:00",
   "7683": "2026-12-26T03:38:51+00:00",
   "2753": "2026-12-28T04:08:01+00:00",
-  "7823": "2026-12-28T03:50:30+00:00",
-  "2461": "2026-12-28T03:50:30+00:00",
-  "4058": "2026-12-28T02:34:20+00:00",
+  "7823": "2026-12-28T04:46:09+00:00",
+  "2461": "2026-12-28T04:46:09+00:00",
+  "4058": "2026-12-28T04:46:09+00:00",
   "3179": "2026-12-27T00:05:32+00:00",
   "8203": "2026-12-28T04:08:01+00:00",
-  "2294": "2026-12-28T03:50:30+00:00",
+  "2294": "2026-12-28T04:46:09+00:00",
   "3199": "2026-12-28T04:08:01+00:00",
   "3548": "2026-12-28T04:08:01+00:00",
   "7554": "2026-12-27T00:05:32+00:00",
   "7185": "2026-12-27T00:05:32+00:00",
-  "9990": "2026-12-28T03:50:30+00:00",
-  "3178": "2026-12-28T03:50:30+00:00",
+  "9990": "2026-12-28T04:46:09+00:00",
+  "3178": "2026-12-28T04:46:09+00:00",
   "3547": "2026-12-27T00:05:32+00:00",
-  "428A": "2026-12-28T02:34:20+00:00",
+  "428A": "2026-12-28T04:46:09+00:00",
   "7678": "2026-12-27T00:05:32+00:00",
-  "3068": "2026-12-28T03:50:30+00:00",
-  "7643": "2026-12-28T03:50:30+00:00",
-  "3329": "2026-12-28T03:50:30+00:00",
-  "3544": "2026-12-28T03:50:30+00:00",
-  "5892": "2026-12-28T03:50:30+00:00",
-  "6571": "2026-12-28T02:34:20+00:00",
-  "7562": "2026-12-28T03:50:30+00:00",
-  "3193": "2026-12-28T02:34:20+00:00",
-  "6045": "2026-12-28T03:50:30+00:00",
-  "3542": "2026-12-28T03:50:30+00:00",
-  "274A": "2026-12-28T03:50:30+00:00",
+  "3068": "2026-12-28T04:46:09+00:00",
+  "7643": "2026-12-28T04:46:09+00:00",
+  "3329": "2026-12-28T04:46:09+00:00",
+  "3544": "2026-12-28T04:46:09+00:00",
+  "5892": "2026-12-28T04:46:09+00:00",
+  "6571": "2026-12-28T04:46:09+00:00",
+  "7562": "2026-12-28T04:46:09+00:00",
+  "3193": "2026-12-28T04:46:09+00:00",
+  "6045": "2026-12-28T04:46:09+00:00",
+  "3542": "2026-12-28T04:46:09+00:00",
+  "274A": "2026-12-28T04:46:09+00:00",
   "3415": "2026-12-27T00:05:32+00:00",
-  "3053": "2026-12-28T03:50:30+00:00",
-  "7561": "2026-12-28T03:50:30+00:00",
-  "7686": "2026-12-28T03:50:30+00:00",
+  "3053": "2026-12-28T04:46:09+00:00",
+  "7561": "2026-12-28T04:46:09+00:00",
+  "7686": "2026-12-28T04:46:09+00:00",
   "3175": "2026-12-27T00:05:32+00:00",
   "9145": "2026-12-27T00:05:32+00:00",
-  "2818": "2026-12-28T03:50:30+00:00",
-  "6073": "2026-12-28T03:50:30+00:00",
-  "7646": "2026-12-28T03:50:30+00:00",
-  "9993": "2026-12-28T03:50:30+00:00",
+  "2818": "2026-12-28T04:46:09+00:00",
+  "6073": "2026-12-28T04:46:09+00:00",
+  "7646": "2026-12-28T04:46:09+00:00",
+  "9993": "2026-12-28T04:46:09+00:00",
   "3083": "2026-12-28T04:08:01+00:00",
-  "8207": "2026-12-28T03:50:30+00:00",
-  "3030": "2026-12-28T03:50:30+00:00",
-  "3082": "2026-12-28T03:50:30+00:00",
+  "8207": "2026-12-28T04:46:09+00:00",
+  "3030": "2026-12-28T04:46:09+00:00",
+  "3082": "2026-12-28T04:46:09+00:00",
   "7134": "2026-12-27T00:05:32+00:00",
   "9245": "2026-12-27T00:05:32+00:00",
-  "7636": "2026-12-28T03:50:30+00:00",
-  "3080": "2026-12-28T03:50:30+00:00",
+  "7636": "2026-12-28T04:46:09+00:00",
+  "3080": "2026-12-28T04:46:09+00:00",
   "7416": "2026-12-27T11:42:52+00:00",
-  "7514": "2026-12-28T03:50:30+00:00",
-  "8705": "2026-12-28T03:50:30+00:00",
+  "7514": "2026-12-28T04:46:09+00:00",
+  "8705": "2026-12-28T04:46:09+00:00",
   "6561": "2026-12-27T00:05:32+00:00",
   "9890": "2026-12-28T04:27:42+00:00",
   "3077": "2026-12-28T04:27:42+00:00",
-  "556A": "2026-12-28T02:34:20+00:00",
+  "556A": "2026-12-28T04:46:09+00:00",
   "7610": "2026-12-28T04:27:42+00:00",
   "3160": "2026-12-28T04:27:42+00:00",
   "7604": "2026-12-28T04:27:42+00:00",
   "7682": "2026-12-28T04:08:01+00:00",
-  "7494": "2026-12-28T03:50:30+00:00",
+  "7494": "2026-12-28T04:46:09+00:00",
   "2769": "2026-12-28T04:08:01+00:00",
-  "5888": "2026-12-28T03:50:30+00:00",
+  "5888": "2026-12-28T04:46:09+00:00",
   "2311": "2026-12-28T04:27:42+00:00",
   "3566": "2026-12-27T00:05:32+00:00",
-  "7674": "2026-12-28T03:50:30+00:00",
+  "7674": "2026-12-28T04:46:09+00:00",
   "7506": "2026-12-27T00:05:32+00:00",
   "245A": "2026-12-27T00:05:32+00:00",
   "7049": "2026-12-27T00:05:32+00:00",
-  "9876": "2026-12-28T02:34:20+00:00",
+  "9876": "2026-12-28T04:46:09+00:00",
   "9904": "2026-12-27T00:05:32+00:00",
   "9973": "2026-12-28T04:08:01+00:00",
   "2654": "2026-12-28T04:08:01+00:00",
@@ -195150,7 +195150,7 @@
   "3690": "2026-12-27T00:05:32+00:00",
   "7640": "2026-12-27T00:05:32+00:00",
   "3358": "2026-12-28T04:08:01+00:00",
-  "7112": "2026-12-28T02:34:20+00:00",
+  "7112": "2026-12-28T04:46:09+00:00",
   "8166": "2026-12-27T00:05:32+00:00",
   "138A": "2026-12-27T00:05:32+00:00",
   "2722": "2026-12-28T04:08:01+00:00",
@@ -195158,7 +195158,7 @@
   "7603": "2026-12-28T00:01:32+00:00",
   "7359": "2026-12-27T02:42:55+00:00",
   "9941": "2026-12-28T04:08:01+00:00",
-  "2687": "2026-12-28T02:34:20+00:00",
+  "2687": "2026-12-28T04:46:09+00:00",
   "7043": "2026-12-27T00:05:32+00:00",
   "3557": "2026-12-27T00:05:32+00:00",
   "4679": "2026-12-28T04:08:01+00:00",
@@ -195167,45 +195167,45 @@
   "3370": "2026-12-28T04:27:42+00:00",
   "7585": "2026-12-28T04:08:01+00:00",
   "7865": "2026-12-28T04:08:01+00:00",
-  "8279": "2026-12-28T03:50:30+00:00",
+  "8279": "2026-12-28T04:46:09+00:00",
   "4565": "2026-12-26T00:03:20+00:00",
-  "4911": "2026-12-28T02:34:20+00:00",
-  "2124": "2026-12-28T02:34:20+00:00",
+  "4911": "2026-12-28T04:46:09+00:00",
+  "2124": "2026-12-28T04:46:09+00:00",
   "3237": "2026-12-28T02:52:04+00:00",
   "6072": "2026-12-26T00:03:20+00:00"
  },
  "pdf_turns": {
   "9020": "2026-12-28T04:27:42+00:00",
   "7453": "2026-12-28T04:27:42+00:00",
-  "8237": "2026-12-28T02:34:20+00:00",
-  "1379": "2026-12-28T02:34:20+00:00",
+  "8237": "2026-12-28T04:46:09+00:00",
+  "1379": "2026-12-28T04:46:09+00:00",
   "2752": "2026-12-28T04:27:42+00:00",
-  "9251": "2026-12-28T03:50:30+00:00",
+  "9251": "2026-12-28T04:46:09+00:00",
   "2735": "2026-12-28T04:08:01+00:00",
-  "3069": "2026-12-28T02:34:20+00:00",
+  "3069": "2026-12-28T04:46:09+00:00",
   "8165": "2026-12-28T04:27:42+00:00",
-  "8798": "2026-12-28T02:34:20+00:00",
-  "9983": "2026-12-28T04:08:01+00:00",
-  "3382": "2026-12-28T04:08:01+00:00",
+  "8798": "2026-12-28T04:46:09+00:00",
+  "9983": "2026-12-28T04:46:09+00:00",
+  "3382": "2026-12-28T04:46:09+00:00",
   "8267": "2026-12-28T04:27:42+00:00",
   "2502": "2026-12-28T04:27:42+00:00",
   "7532": "2026-12-28T04:27:42+00:00",
-  "7550": "2026-12-28T04:08:01+00:00",
+  "7550": "2026-12-28T04:46:09+00:00",
   "9843": "2026-12-28T04:27:42+00:00",
-  "9021": "2026-12-28T04:08:01+00:00",
-  "3563": "2026-12-28T04:08:01+00:00",
-  "3099": "2026-12-28T04:08:01+00:00",
-  "3391": "2026-12-28T04:08:01+00:00",
-  "3197": "2026-12-28T04:08:01+00:00",
-  "2670": "2026-12-28T04:08:01+00:00",
-  "3086": "2026-12-28T04:08:01+00:00",
-  "3038": "2026-12-28T04:08:01+00:00",
-  "8233": "2026-12-28T04:08:01+00:00",
-  "9007": "2026-12-28T04:08:01+00:00",
-  "9142": "2026-12-28T04:08:01+00:00",
+  "9021": "2026-12-28T04:46:09+00:00",
+  "3563": "2026-12-28T04:46:09+00:00",
+  "3099": "2026-12-28T04:46:09+00:00",
+  "3391": "2026-12-28T04:46:09+00:00",
+  "3197": "2026-12-28T04:46:09+00:00",
+  "2670": "2026-12-28T04:46:09+00:00",
+  "3086": "2026-12-28T04:46:09+00:00",
+  "3038": "2026-12-28T04:46:09+00:00",
+  "8233": "2026-12-28T04:46:09+00:00",
+  "9007": "2026-12-28T04:46:09+00:00",
+  "9142": "2026-12-28T04:46:09+00:00",
   "9831": "2026-12-28T04:27:42+00:00",
   "3189": "2026-12-27T00:05:32+00:00",
-  "4015": "2026-12-28T02:34:20+00:00",
+  "4015": "2026-12-28T04:46:09+00:00",
   "6059": "2026-12-27T00:05:32+00:00",
   "352A": "2026-12-27T00:05:32+00:00",
   "4880": "2026-12-27T00:05:32+00:00",
@@ -195213,7 +195213,7 @@
   "4019": "2026-12-27T00:05:32+00:00",
   "4177": "2026-12-27T00:05:32+00:00",
   "9854": "2026-12-27T00:05:32+00:00",
-  "386A": "2026-12-28T02:34:20+00:00",
+  "386A": "2026-12-28T04:46:09+00:00",
   "7625": "2026-12-27T00:05:32+00:00",
   "9223": "2026-12-27T00:05:32+00:00",
   "7544": "2026-12-27T00:05:32+00:00",
@@ -195227,16 +195227,16 @@
   "6548": "2026-12-27T00:05:32+00:00",
   "2736": "2026-12-28T04:08:01+00:00",
   "6537": "2026-12-27T00:05:32+00:00",
-  "7138": "2026-12-28T02:34:20+00:00",
+  "7138": "2026-12-28T04:46:09+00:00",
   "9399": "2026-12-27T00:05:32+00:00",
   "7615": "2026-12-27T00:05:32+00:00",
-  "7062": "2026-12-28T02:34:20+00:00",
+  "7062": "2026-12-28T04:46:09+00:00",
   "2926": "2026-12-27T00:05:32+00:00",
   "3910": "2026-12-27T00:05:32+00:00",
   "3174": "2026-12-27T00:05:32+00:00",
   "3287": "2026-12-27T00:05:32+00:00",
   "3064": "2026-12-27T00:05:32+00:00",
-  "2702": "2026-12-28T04:08:01+00:00",
+  "2702": "2026-12-28T04:46:09+00:00",
   "8985": "2026-12-28T04:27:42+00:00",
   "7649": "2026-12-27T03:00:04+00:00",
   "8963": "2026-12-28T04:27:42+00:00",
@@ -195281,7 +195281,7 @@
   "3092": "2026-12-27T00:05:32+00:00",
   "1878": "2026-12-27T00:05:32+00:00",
   "9023": "2026-12-27T00:05:32+00:00",
-  "3387": "2026-12-28T02:34:20+00:00",
+  "3387": "2026-12-28T04:46:09+00:00",
   "3048": "2026-12-27T00:05:32+00:00",
   "8282": "2026-12-27T00:05:32+00:00",
   "2659": "2026-12-27T00:05:32+00:00",
@@ -195319,7 +195319,7 @@
   "8927": "2026-12-27T00:05:32+00:00",
   "2652": "2026-12-27T00:05:32+00:00",
   "3979": "2026-12-27T00:05:32+00:00",
-  "2991": "2026-12-28T02:34:20+00:00",
+  "2991": "2026-12-28T04:46:09+00:00",
   "2764": "2026-12-27T00:05:32+00:00",
   "369A": "2026-12-27T00:05:32+00:00",
   "4193": "2026-12-27T00:05:32+00:00",
@@ -195330,8 +195330,8 @@
   "3088": "2026-12-27T00:05:32+00:00",
   "8227": "2026-12-27T03:18:45+00:00",
   "3349": "2026-12-27T00:05:32+00:00",
-  "7581": "2026-12-28T02:34:20+00:00",
-  "2782": "2026-12-28T02:34:20+00:00",
+  "7581": "2026-12-28T04:46:09+00:00",
+  "2782": "2026-12-28T04:46:09+00:00",
   "4776": "2026-12-27T00:05:32+00:00",
   "3046": "2026-12-27T00:05:32+00:00",
   "7177": "2026-12-28T04:27:42+00:00",
@@ -195344,22 +195344,22 @@
   "8276": "2026-12-28T04:27:42+00:00",
   "9166": "2026-12-28T04:08:01+00:00",
   "8153": "2026-12-28T04:08:01+00:00",
-  "9039": "2026-12-28T03:50:30+00:00",
-  "9832": "2026-12-28T03:50:30+00:00",
-  "3612": "2026-12-28T03:50:30+00:00",
-  "9842": "2026-12-28T03:50:30+00:00",
-  "7545": "2026-12-28T03:50:30+00:00",
-  "7512": "2026-12-28T03:50:30+00:00",
-  "7513": "2026-12-28T03:50:30+00:00",
+  "9039": "2026-12-28T04:46:09+00:00",
+  "9832": "2026-12-28T04:46:09+00:00",
+  "3612": "2026-12-28T04:46:09+00:00",
+  "9842": "2026-12-28T04:46:09+00:00",
+  "7545": "2026-12-28T04:46:09+00:00",
+  "7512": "2026-12-28T04:46:09+00:00",
+  "7513": "2026-12-28T04:46:09+00:00",
   "9887": "2026-12-27T00:05:32+00:00",
   "8255": "2026-12-28T04:27:42+00:00",
   "7611": "2026-12-27T00:05:32+00:00",
-  "8173": "2026-12-28T03:50:30+00:00",
-  "2678": "2026-12-28T03:50:30+00:00",
-  "8016": "2026-12-28T03:50:30+00:00",
+  "8173": "2026-12-28T04:46:09+00:00",
+  "2678": "2026-12-28T04:46:09+00:00",
+  "8016": "2026-12-28T04:46:09+00:00",
   "9997": "2026-12-27T00:05:32+00:00",
-  "6036": "2026-12-28T02:34:20+00:00",
-  "8198": "2026-12-28T03:50:30+00:00",
+  "6036": "2026-12-28T04:46:09+00:00",
+  "8198": "2026-12-28T04:46:09+00:00",
   "6627": "2026-12-28T04:08:01+00:00",
   "2653": "2026-12-28T00:01:32+00:00",
   "9279": "2026-12-28T04:08:01+00:00",
@@ -195374,7 +195374,7 @@
   "9900": "2026-12-28T04:08:01+00:00",
   "3817": "2026-12-28T04:08:01+00:00",
   "8163": "2026-12-28T04:08:01+00:00",
-  "8200": "2026-12-28T02:34:20+00:00",
+  "8200": "2026-12-28T04:46:09+00:00",
   "7412": "2026-12-28T04:08:01+00:00",
   "4343": "2026-12-27T00:05:32+00:00",
   "3395": "2026-12-28T04:08:01+00:00",
@@ -195390,7 +195390,7 @@
   "9278": "2026-12-28T04:08:01+00:00",
   "3093": "2026-12-28T04:08:01+00:00",
   "8142": "2026-12-28T04:08:01+00:00",
-  "3010": "2026-12-28T02:34:20+00:00",
+  "3010": "2026-12-28T04:46:09+00:00",
   "8008": "2026-12-28T04:08:01+00:00",
   "3196": "2026-12-28T04:08:01+00:00",
   "2792": "2026-12-28T04:08:01+00:00",
@@ -195408,71 +195408,71 @@
   "7596": "2026-12-28T04:27:42+00:00",
   "7683": "2026-12-26T03:38:51+00:00",
   "2753": "2026-12-28T04:08:01+00:00",
-  "7823": "2026-12-28T03:50:30+00:00",
-  "2461": "2026-12-28T03:50:30+00:00",
-  "4058": "2026-12-28T02:34:20+00:00",
+  "7823": "2026-12-28T04:46:09+00:00",
+  "2461": "2026-12-28T04:46:09+00:00",
+  "4058": "2026-12-28T04:46:09+00:00",
   "3179": "2026-12-27T00:05:32+00:00",
   "8203": "2026-12-28T04:08:01+00:00",
-  "2294": "2026-12-28T03:50:30+00:00",
+  "2294": "2026-12-28T04:46:09+00:00",
   "3199": "2026-12-28T04:08:01+00:00",
   "3548": "2026-12-28T04:08:01+00:00",
   "7554": "2026-12-27T00:05:32+00:00",
   "7185": "2026-12-27T00:05:32+00:00",
-  "9990": "2026-12-28T03:50:30+00:00",
-  "3178": "2026-12-28T03:50:30+00:00",
+  "9990": "2026-12-28T04:46:09+00:00",
+  "3178": "2026-12-28T04:46:09+00:00",
   "3547": "2026-12-27T00:05:32+00:00",
-  "428A": "2026-12-28T02:34:20+00:00",
+  "428A": "2026-12-28T04:46:09+00:00",
   "7678": "2026-12-27T00:05:32+00:00",
-  "3068": "2026-12-28T03:50:30+00:00",
-  "7643": "2026-12-28T03:50:30+00:00",
-  "3329": "2026-12-28T03:50:30+00:00",
-  "3544": "2026-12-28T03:50:30+00:00",
-  "5892": "2026-12-28T03:50:30+00:00",
-  "6571": "2026-12-28T02:34:20+00:00",
-  "7562": "2026-12-28T03:50:30+00:00",
-  "3193": "2026-12-28T02:34:20+00:00",
-  "6045": "2026-12-28T03:50:30+00:00",
-  "3542": "2026-12-28T03:50:30+00:00",
-  "274A": "2026-12-28T03:50:30+00:00",
+  "3068": "2026-12-28T04:46:09+00:00",
+  "7643": "2026-12-28T04:46:09+00:00",
+  "3329": "2026-12-28T04:46:09+00:00",
+  "3544": "2026-12-28T04:46:09+00:00",
+  "5892": "2026-12-28T04:46:09+00:00",
+  "6571": "2026-12-28T04:46:09+00:00",
+  "7562": "2026-12-28T04:46:09+00:00",
+  "3193": "2026-12-28T04:46:09+00:00",
+  "6045": "2026-12-28T04:46:09+00:00",
+  "3542": "2026-12-28T04:46:09+00:00",
+  "274A": "2026-12-28T04:46:09+00:00",
   "3415": "2026-12-27T00:05:32+00:00",
-  "3053": "2026-12-28T03:50:30+00:00",
-  "7561": "2026-12-28T03:50:30+00:00",
-  "7686": "2026-12-28T03:50:30+00:00",
+  "3053": "2026-12-28T04:46:09+00:00",
+  "7561": "2026-12-28T04:46:09+00:00",
+  "7686": "2026-12-28T04:46:09+00:00",
   "3175": "2026-12-27T00:05:32+00:00",
   "9145": "2026-12-27T00:05:32+00:00",
-  "2818": "2026-12-28T03:50:30+00:00",
-  "6073": "2026-12-28T03:50:30+00:00",
-  "7646": "2026-12-28T03:50:30+00:00",
-  "9993": "2026-12-28T03:50:30+00:00",
+  "2818": "2026-12-28T04:46:09+00:00",
+  "6073": "2026-12-28T04:46:09+00:00",
+  "7646": "2026-12-28T04:46:09+00:00",
+  "9993": "2026-12-28T04:46:09+00:00",
   "3083": "2026-12-28T04:08:01+00:00",
-  "8207": "2026-12-28T03:50:30+00:00",
-  "3030": "2026-12-28T03:50:30+00:00",
-  "3082": "2026-12-28T03:50:30+00:00",
+  "8207": "2026-12-28T04:46:09+00:00",
+  "3030": "2026-12-28T04:46:09+00:00",
+  "3082": "2026-12-28T04:46:09+00:00",
   "7134": "2026-12-27T00:05:32+00:00",
   "9245": "2026-12-27T00:05:32+00:00",
-  "7636": "2026-12-28T03:50:30+00:00",
-  "3080": "2026-12-28T03:50:30+00:00",
+  "7636": "2026-12-28T04:46:09+00:00",
+  "3080": "2026-12-28T04:46:09+00:00",
   "7416": "2026-12-27T11:42:52+00:00",
-  "7514": "2026-12-28T03:50:30+00:00",
-  "8705": "2026-12-28T03:50:30+00:00",
+  "7514": "2026-12-28T04:46:09+00:00",
+  "8705": "2026-12-28T04:46:09+00:00",
   "6561": "2026-12-27T00:05:32+00:00",
   "9890": "2026-12-28T04:27:42+00:00",
   "3077": "2026-12-28T04:27:42+00:00",
-  "556A": "2026-12-28T02:34:20+00:00",
+  "556A": "2026-12-28T04:46:09+00:00",
   "7610": "2026-12-28T04:27:42+00:00",
   "3160": "2026-12-28T04:27:42+00:00",
   "7604": "2026-12-28T04:27:42+00:00",
   "7682": "2026-12-28T04:08:01+00:00",
-  "7494": "2026-12-28T03:50:30+00:00",
+  "7494": "2026-12-28T04:46:09+00:00",
   "2769": "2026-12-28T04:08:01+00:00",
-  "5888": "2026-12-28T03:50:30+00:00",
+  "5888": "2026-12-28T04:46:09+00:00",
   "2311": "2026-12-28T04:27:42+00:00",
   "3566": "2026-12-27T00:05:32+00:00",
-  "7674": "2026-12-28T03:50:30+00:00",
+  "7674": "2026-12-28T04:46:09+00:00",
   "7506": "2026-12-27T00:05:32+00:00",
   "245A": "2026-12-27T00:05:32+00:00",
   "7049": "2026-12-27T00:05:32+00:00",
-  "9876": "2026-12-28T02:34:20+00:00",
+  "9876": "2026-12-28T04:46:09+00:00",
   "9904": "2026-12-27T00:05:32+00:00",
   "9973": "2026-12-28T04:08:01+00:00",
   "2654": "2026-12-28T04:08:01+00:00",
@@ -195488,7 +195488,7 @@
   "3690": "2026-12-27T00:05:32+00:00",
   "7640": "2026-12-27T00:05:32+00:00",
   "3358": "2026-12-28T04:08:01+00:00",
-  "7112": "2026-12-28T02:34:20+00:00",
+  "7112": "2026-12-28T04:46:09+00:00",
   "8166": "2026-12-27T00:05:32+00:00",
   "138A": "2026-12-27T00:05:32+00:00",
   "2722": "2026-12-28T04:08:01+00:00",
@@ -195496,7 +195496,7 @@
   "7603": "2026-12-28T00:01:32+00:00",
   "7359": "2026-12-27T02:42:55+00:00",
   "9941": "2026-12-28T04:08:01+00:00",
-  "2687": "2026-12-28T02:34:20+00:00",
+  "2687": "2026-12-28T04:46:09+00:00",
   "7043": "2026-12-27T00:05:32+00:00",
   "3557": "2026-12-27T00:05:32+00:00",
   "4679": "2026-12-28T04:08:01+00:00",
@@ -195505,10 +195505,10 @@
   "3370": "2026-12-28T04:27:42+00:00",
   "7585": "2026-12-28T04:08:01+00:00",
   "7865": "2026-12-28T04:08:01+00:00",
-  "8279": "2026-12-28T03:50:30+00:00",
+  "8279": "2026-12-28T04:46:09+00:00",
   "4565": "2026-12-26T00:03:20+00:00",
-  "4911": "2026-12-28T02:34:20+00:00",
-  "2124": "2026-12-28T02:34:20+00:00",
+  "4911": "2026-12-28T04:46:09+00:00",
+  "2124": "2026-12-28T04:46:09+00:00",
   "3237": "2026-12-28T02:52:04+00:00",
   "6072": "2026-12-26T00:03:20+00:00"
  },
