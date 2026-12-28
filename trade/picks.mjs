@@ -1,9 +1,9 @@
 /* 수출입 한 화면 — 회사마다 가장 잘 맞는 수출입을 그 회사 매출·주가와 견준다. 「규모」(금액을 매출과 같은 눈금에)와 「YoY」.
    PC 는 한 줄에 한 회사로 두 그림을 나란히, 폰은 위아래로 붙인다. 무엇을 먼저 보일지(ev 순서)와 갈래(state·lead)는 japan-exports/scripts/insight.py 의 verdicts() 가 정한다. */
-import {esc,pct,tone,amount} from '../trade-shared/chart.mjs?v=20261228b';
-import {loadJson} from '../trade-shared/load.mjs?v=20261228b';
-import {shift} from '../trade-shared/insight.mjs?v=20261228b';
-import {flag,nation,tick,placeHtml} from './flags.mjs?v=20261228b';
+import {esc,pct,tone,amount} from '../trade-shared/chart.mjs?v=20261228c';
+import {loadJson} from '../trade-shared/load.mjs?v=20261228c';
+import {shift} from '../trade-shared/insight.mjs?v=20261228c';
+import {flag,nation,tick,placeHtml} from './flags.mjs?v=20261228c';
 export const FLOW={jp:'수출',ex:'수출',ee:'수출',sx:'수출',kx:'수출',ji:'수입',im:'수입',ei:'수입',si:'수입'};
 const CUR={jp:'JPY',ji:'JPY',ee:'EUR',ei:'EUR'};   // 나머지는 달러
 export const STATES=[[3,'모두 강함','#ff5c5c'],[1,'엇갈림','#FFB020'],[0,'모두 꺾임','#4c9aff'],[9,'매출에 선행','#8FD3C1']];
@@ -35,22 +35,30 @@ export function flowOf(row,data,on=0){
 const money=(v,cur)=>cur==='JPY'?`${amount(v/1e3)} bil JPY`:cur==='KRW'?`${amount(v/100)}억원`:`${amount(v)} mil ${cur}`;
 const priceText=v=>v>=100?Math.round(v).toLocaleString('ko-KR'):v.toFixed(1);
 /** 회사가 길게 적는 사업부 이름은 줄인다. 어느 매출인지는 늘 적는다. */
-export const saleName=c=>`${(c.sales||'전사').replace(/부문$|사업부$| 사업$|비즈니스$/,'').replace('크리에이션 관련 기기&서비스','크리에이션 기기')} 매출`;
+export const saleName=c=>`${(c.sales||'전사').replace(/부문$|사업부$| 사업$|비즈니스$/,'').replace(/^EMEA\((.+)\)$/,'$1').replace('크리에이션 관련 기기&서비스','크리에이션 기기')} 매출`;
 export const corr=r=>r>=.95?r.toFixed(2):r.toFixed(1);
 export const share=v=>v==null?'':v>=2?`${amount(v)}배`:v<.01?'1% 미만':`${Math.round(v*100)}%`;
 
 const n1=v=>(+v).toFixed(1),line=(pts,color,w)=>pts.length>1?`<polyline fill="none" stroke="${color}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" points="${pts.map(p=>p.map(n1).join(',')).join(' ')}"/>`:'',dot=(p,r,color)=>`<circle cx="${n1(p[0])}" cy="${n1(p[1])}" r="${r}" fill="${color}"/>`;
-/** 선 끝 이름들이 서로 닿지 않게 벌린다. */
+/** 선 끝 이름들이 서로 닿지 않게 벌린다. y 는 묶음의 한가운데, n 은 줄 수(없으면 한 줄). */
 export function spread(list,gap,top,bottom){
- const a=list.toSorted((p,q)=>p.y-q.y);
- for(let k=0;k<60;k++)for(let i=1;i<a.length;i++){const d=a[i].y-a[i-1].y;if(d<gap){a[i].y+=(gap-d)/2;a[i-1].y-=(gap-d)/2}}
- for(let i=0,m=top;i<a.length;i++,m=a[i-1].y+gap)a[i].y=Math.max(a[i].y,m);
- for(let i=a.length-1,m=bottom;i>=0;i--,m=a[i+1]?.y-gap)a[i].y=Math.min(a[i].y,m);
+ const a=list.toSorted((p,q)=>p.y-q.y),half=x=>(x.n||1)*gap/2,need=i=>half(a[i-1])+half(a[i]);
+ for(let k=0;k<60;k++)for(let i=1;i<a.length;i++){const d=need(i)-(a[i].y-a[i-1].y);if(d>0){a[i].y+=d/2;a[i-1].y-=d/2}}
+ for(let i=0;i<a.length;i++)a[i].y=Math.max(a[i].y,i?a[i-1].y+need(i):top+half(a[i])-gap/2);
+ for(let i=a.length-1;i>=0;i--)a[i].y=Math.min(a[i].y,i<a.length-1?a[i+1].y-need(i+1):bottom-half(a[i])+gap/2);
  return a;
+}
+/** 글자 폭 어림(글자 크기 1 기준). */
+const wide=t=>[...t].reduce((a,c)=>a+(/[가-힣]/.test(c)?.92:/[ ,.·()]/.test(c)?.32:/[A-Z&%+]/.test(c)?.74:.62),0);
+/** 어느 매출인지를 선 옆에 그대로 적는다 — 한 줄에 안 들어가면 낱말에서 끊어 두 줄로. */
+export function saleLines(c,room,size){
+ const t=saleName(c);if(wide(t)*size<=room)return [t];
+ const parts=t.split(/(?<=[ ·&(])/),cuts=parts.slice(1).map((_,i)=>[parts.slice(0,i+1).join('').trim(),parts.slice(i+1).join('').trim()]);
+ return cuts.toSorted((a,b)=>Math.max(...a.map(wide))-Math.max(...b.map(wide)))[0]||[t];
 }
 /** 두 그림이 함께 쓰는 자리 — 가로는 늘 분기. */
 export function stage(f,kind,{width,height,small,axis}){
- const size=small?17:19,left=kind==='yoy'?(small?46:52):small?46:4,right=small?102:118,top=8,bottom=height-(axis?28:8),step=(width-left-right)/COUNT,x=t=>left+(t-f.rows[0].t+.5)*step;
+ const size=small?17:19,left=kind==='yoy'?(small?46:52):small?46:4,right=small?106:136,top=8,bottom=height-(axis?28:8),step=(width-left-right)/COUNT,x=t=>left+(t-f.rows[0].t+.5)*step;
  let y,hi=0,lo=0;
  if(kind==='size'){hi=Math.max(...f.rows.flatMap(r=>[r.item||0,r.sales||0]))||1;y=v=>bottom-v/hi*(bottom-top)*.95}
  else{const cap=v=>Math.max(-60,Math.min(300,v)),v=[...f.rows.flatMap(r=>[r.iy,r.sy]),f.tail?.v].filter(v=>v!=null).map(cap);hi=Math.max(10,...v);lo=Math.min(0,...v);y=v=>top+6+(hi-cap(v))/(hi-lo)*(bottom-top-14)}
@@ -59,19 +67,18 @@ export function stage(f,kind,{width,height,small,axis}){
 }
 /** 선·막대 끝의 이름. at 을 주면 그 분기의 값. */
 export function labels(f,s,at){
- const r=at==null?null:f.rows[at],yoy=s.kind==='yoy',lastOf=k=>f.rows.findLast(r=>r[k]!=null),list=[],add=(text,y,color)=>list.push({text,y:y+s.size*.36,color});
+ const r=at==null?null:f.rows[at],yoy=s.kind==='yoy',lastOf=k=>f.rows.findLast(r=>r[k]!=null),list=[],X=s.width-s.right+(s.small?6:9),room=s.right-(s.small?8:11),add=(text,y,color)=>{const t=[text].flat();list.push({t,n:t.length,y:y+s.size*.36,color})},name=saleLines(f.c,room,s.size);
  if(!r){
   const i=lastOf(yoy?'iy':'item'),l=lastOf(yoy?'sy':'sales'),p=f.line.at(-1);
   if(p)add('주가',s.py(p[1]),'#fff');
-  if(l)add(yoy?`매출 ${pct(l.sy)}`:'매출',yoy?s.y(l.sy):s.y(l.sales)+(i&&i.item>l.sales?s.size*.4:0),SALES);
+  if(l)add(yoy?[...name,pct(l.sy)]:name,yoy?s.y(l.sy):s.y(l.sales)+(i&&i.item>l.sales?s.size*.4:0),SALES);
   if(i||f.tail&&yoy){const v=yoy?f.tail?.v??i.iy:i.item;add(yoy?`${f.flow} ${pct(v)}`:f.flow,s.y(v),NAME)}
  }else{
   const iy=r.iy??(f.tail&&Math.ceil(f.tail.at)===r.t?f.tail.v:null);
-  if(yoy){if(r.py!=null)add(`주가 ${pct(r.py)}`,s.py(r.px),'#fff');if(r.sy!=null)add(`매출 ${pct(r.sy)}`,s.y(r.sy),SALES);if(iy!=null)add(`${f.flow} ${pct(iy)}`,s.y(iy),NAME)}
-  else{if(r.px!=null)add(priceText(r.px),s.py(r.px),'#fff');if(r.sales!=null)add(money(r.sales,f.cur),s.y(r.sales),SALES);if(r.item!=null)add(money(r.item,f.cur),s.y(r.item),NAME)}
+  if(yoy){if(r.py!=null)add(`주가 ${pct(r.py)}`,s.py(r.px),'#fff');if(r.sy!=null)add([...name,pct(r.sy)],s.y(r.sy),SALES);if(iy!=null)add(`${f.flow} ${pct(iy)}`,s.y(iy),NAME)}
+  else{if(r.px!=null)add(priceText(r.px),s.py(r.px),'#fff');if(r.sales!=null)add([...name,money(r.sales,f.cur)],s.y(r.sales),SALES);if(r.item!=null)add(money(r.item,f.cur),s.y(r.item),NAME)}
  }
- const X=s.width-s.right+(s.small?6:9),room=s.right-8,wide=t=>[...t].reduce((a,c)=>a+(/[가-힣]/.test(c)?.92:c===' '||c===','||c==='.'?.3:.62),0);
- return spread(list,s.size+4,s.top+s.size*.8,s.bottom).map(l=>`<text x="${X}" y="${n1(l.y)}" font-size="${n1(Math.min(s.size,room/wide(l.text)))}" class="v" style="fill:${l.color}">${l.text}</text>`).join('')+
+ return spread(list,s.size+4,s.top+s.size*.8,s.bottom).map(l=>l.t.map((t,k)=>`<text x="${X}" y="${n1(l.y+(k-(l.n-1)/2)*(s.size+4))}" font-size="${n1(Math.min(s.size,room/wide(t)))}" class="v" style="fill:${l.color}">${esc(t)}</text>`).join('')).join('')+
   (r?`<line x1="${n1(s.x(r.t))}" x2="${n1(s.x(r.t))}" y1="${s.top}" y2="${s.bottom}" stroke="#FFB020" stroke-width="1.500"/>`+(s.axis?`<rect x="${n1(s.x(r.t)-36)}" y="${s.bottom+4}" width="72" height="22" fill="#18212a"/><text x="${n1(s.x(r.t))}" y="${s.bottom+20}" text-anchor="middle" font-size="16" class="v" style="fill:#FFB020">${r.q}</text>`:''):'');
 }
 const open=(f,s,name)=>`<svg class="il" viewBox="0 0 ${s.width} ${s.height}" width="${s.width}" height="${s.height}" data-kind="${s.kind}" data-left="${n1(s.left)}" data-step="${s.step.toFixed(3)}" role="img" aria-label="${esc(name)}">`;
