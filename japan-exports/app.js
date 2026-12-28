@@ -1,6 +1,6 @@
-import {mount} from '../trade-shared/board.mjs?v=20261228a';
-import {load,country} from './source.mjs?v=20261228a';
-import {mountInsight} from '../trade-shared/insight.mjs?v=20261228a';
+import {mount} from '../trade-shared/board.mjs?v=20261228b';
+import {load,country} from './source.mjs?v=20261228b';
+import {mountInsight} from '../trade-shared/insight.mjs?v=20261228b';
 mountInsight(document.querySelector('#insight'),{path:'data/insight.json',market:()=>'jp',words:{jp:'일본 수출'},units:{jp:'bil JPY'}});
 mount({flows:{export:'일본 수출'},words:{export:'수출'},flow:()=>'export',load,country,floor:1e6,show:12,
  tabs:{record:'5년 신고가',near:'신고가 근접',main:'주요 품목'},groups:['반도체·전자','소비재','산업재'],

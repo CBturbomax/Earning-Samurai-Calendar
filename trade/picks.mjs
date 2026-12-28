@@ -1,9 +1,9 @@
 /* 수출입 한 화면 — 회사마다 가장 잘 맞는 수출입을 그 회사 매출·주가와 견준다. 「규모」(금액을 매출과 같은 눈금에)와 「YoY」.
    PC 는 한 줄에 한 회사로 두 그림을 나란히, 폰은 위아래로 붙인다. 무엇을 먼저 보일지(ev 순서)와 갈래(state·lead)는 japan-exports/scripts/insight.py 의 verdicts() 가 정한다. */
-import {esc,pct,tone,amount} from '../trade-shared/chart.mjs?v=20261228a';
-import {loadJson} from '../trade-shared/load.mjs?v=20261228a';
-import {shift} from '../trade-shared/insight.mjs?v=20261228a';
-import {flag,nation,tick,placeHtml} from './flags.mjs?v=20261228a';
+import {esc,pct,tone,amount} from '../trade-shared/chart.mjs?v=20261228b';
+import {loadJson} from '../trade-shared/load.mjs?v=20261228b';
+import {shift} from '../trade-shared/insight.mjs?v=20261228b';
+import {flag,nation,tick,placeHtml} from './flags.mjs?v=20261228b';
 export const FLOW={jp:'수출',ex:'수출',ee:'수출',sx:'수출',kx:'수출',ji:'수입',im:'수입',ei:'수입',si:'수입'};
 const CUR={jp:'JPY',ji:'JPY',ee:'EUR',ei:'EUR'};   // 나머지는 달러
 export const STATES=[[3,'모두 강함','#ff5c5c'],[1,'엇갈림','#FFB020'],[0,'모두 꺾임','#4c9aff'],[9,'매출에 선행','#8FD3C1']];
@@ -96,7 +96,7 @@ export const stages=(f,box)=>[stage(f,'size',{width:box.width,height:box.size,sm
 export function cardHtml(row,data,on,box,badge=false){
  const f=flowOf(row,data,on),{d,c,flow}=f,[a,b]=stages(f,box),state=STATES.find(s=>s[0]===row.state),name=d.route?.[2]||d.name,title=`${row.co} ${name} ${flow}`;
  const chips=row.ev.length>1?`<div class="tkf" role="group" aria-label="${esc(row.co)} 관련 수출입">${row.ev.map(([m,id],i)=>{const d=data[m].find(d=>d.id===id),r=d.route;return `<button type="button" data-line="${i}" aria-pressed="${i===on}">${r?`${placeHtml(r[0],14,true)}<u>→</u>${placeHtml(r[1],14,true)}`:''}<b>${esc(r?.[2]||d.name)}</b><strong class="${tone(d.y3)}">${pct(d.y3)}</strong></button>`}).join('')}</div>`:'';
- return `<article class="tk" data-key="${esc(row.key)}"><div class="tki"><header>${flag(nation(row.key),22)}<a href="../?co=${encodeURIComponent(row.key)}">${esc(row.co)}</a><small>${esc(tick(row.key))}</small>${badge?`<em style="--z:${state[2]}">${state[1]}</em>`:''}</header>`+
+ return `<article class="tk" data-key="${esc(row.key)}"><div class="tki"><header>${flag(nation(row.key),22)}<a href="../?co=${encodeURIComponent(row.key)}">${esc(row.co)}</a><small>${esc(tick(row.key))}</small>${badge&&state?`<em style="--z:${state[2]}">${state[1]}</em>`:''}</header>`+
   `<p class="tkr">${d.route?`${placeHtml(d.route[0],19)}<u>→</u>${placeHtml(d.route[1],19)}`:''}<b>${esc(name)}</b></p>`+
   `<p class="tkn${+corr(c.r)>=.7?'':' lo'}"><b>${corr(c.r)}</b><span>상관</span></p>${row.lead&&c.lead?'<p class="tkl">매출보다 1개 분기 선행</p>':''}`+
   (f.cover==null?'':`<p class="tks"><b>${share(f.cover)}</b><span>${esc(saleName(c))} 대비 ${flow}</span></p>`)+`</div>`+
