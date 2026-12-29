@@ -13,8 +13,8 @@ from pathlib import Path
 
 from realtime import pack
 
-# 실시간 서버(railway 가지)가 조각을 읽을 줄 아는 판으로 바뀐 뒤에 True 로 — 옛 서버는 조각을 몰라 이력이 비게 된다(12/24)
-ON = False
+# 서버(railway 가지)가 조각을 읽는 판으로 바뀐 뒤에 켰다. 끄면(False) 예전처럼 통짜 페이지로 돌아간다.
+ON = True
 N = 256
 # 화면이 **그 회사 하나**를 볼 때만 쓰는 것. 여기 없는 큰 묶음은 페이지에 그대로 실린다(여러 회사를 한꺼번에 훑는 것은 넣지 말 것 —
 # gpKr 은 실적 비교가 통째로 쓰고, board 는 현황판이다).

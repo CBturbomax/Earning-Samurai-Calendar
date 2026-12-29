@@ -47,4 +47,4 @@
 | 차트 모양·통화 표기 | `build.py`의 `finChart` / `segChart` / `CUR` |
 | 상세창 **연간 표**(컨센서스·PER·PBR·PSR) | 수집 `scrape_fcst.py` → `data/forecast.json`, 싣기 `build.py` 의 `pack_fcst`, 그리기 `fcstTable`. 무료 범위: 직전년도 실적·당해 매출/영업이익/순이익·차기 매출/EPS. 차기·차차기 매출·영업이익·순이익은 **Business Insider** 종목 페이지 Estimates 표(`bi` 주소, `by` 표 — 미국은 티커, 일본·홍콩은 영문 이름 검색 + ISIN 국가, 당해/차기 매출이 stockanalysis 와 ±12% 안일 때만 채택, 매출이 비면 순이익·EPS 로 대조). 검색어는 여러 꼴(전체·군더더기 뗀·앞 두 낱말·첫 낱말)로 넣고 이름 낱말 겹침으로 고른다. 미국도 티커 주소가 없으면 이름 검색. **소형주까지 전 종목**(MIN_CAP 0, 1만여)이라 제 워크플로 `fcst.yml`(25분·6갈래 병렬·이어달리기)이 돈다. 재무 통화가 주가 통화와 다르면(위안 보고 홍콩주) caps.json 환율로 옮긴다. BI 가 없으면 미국은 나스닥 연간 EPS(`ny`)로 순이익만. MarketScreener·finanzen.net 403, IFIS 503(2026-10 실측). 결산 끝났는데 발표 전인 해(소스가 est=0 으로 줌)는 숫자가 천 단위로 안 떨어지면 추정으로 돌린다(`pack_fcst`) |
 
-`index.html`은 **직접 고치지 않는다.** `build.py`가 덮어쓴다.
+`index.html`·`data/co/`는 **직접 고치지 않는다.** `build.py`가 덮어쓴다(나누는 규칙은 `lite_page.py`).

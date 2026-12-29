@@ -13050,9 +13050,9 @@ let D_FULL = false;                       // 뒤쪽 자료까지 다 왔나 — 
 const LZ = D.lz || null, LZ_ST = {};      // 조각 번호 → 1(받음) · Promise(받는 중)
 const lzNo = k => { let h = 0; for (let i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) % 65521; return h % LZ.v.length; };
 const coReady = k => !LZ || LZ_ST[lzNo(k)] === 1;
-function coNeed(k) {
+function coNeed(k, pr) {
   if (coReady(k)) return Promise.resolve();
-  const n = lzNo(k), get = again => fetch('./data/co/' + (n < 16 ? '0' : '') + n.toString(16) + '.json?v=' + LZ.v[n])
+  const n = lzNo(k), get = again => fetch('./data/co/' + (n < 16 ? '0' : '') + n.toString(16) + '.json?v=' + LZ.v[n], { priority: pr || 'high' })
     .then(r => r.ok ? r.json() : Promise.reject(r.status))
     .catch(e => again ? new Promise(ok => setTimeout(ok, 700)).then(() => get(0)) : Promise.reject(e));
   return LZ_ST[n] = LZ_ST[n] || get(1).then(j => {
@@ -13061,6 +13061,23 @@ function coNeed(k) {
     RTC.splice(0).forEach(e => { if (coReady(e.mkt + ':' + e.code)) { try { rtCo(e); } catch (_) {} } else RTC.push(e); });   // 자료보다 먼저 온 실시간 실적
   }).catch(e => { LZ_ST[n] = 0; throw e; });
 }
+/* 첫 화면이 다 뜨면 나머지 회사 자료를 뒤에서 조용히 받아 둔다(회원님 12/29 "회사 누를때 빠른게 중요한건데") — 누르는 순간엔 이미 와 있게.
+   보이는 주의 회사부터. 급한 것(누른 회사)이 먼저 가게 한 번에 셋씩, 낮은 순위로 받는다. 데이터 아끼기를 켠 기기는 안 받는다. */
+function coAll() {
+  if (!LZ || (navigator.connection || {}).saveData) return;
+  const at = new Map(), add = k => { const n = lzNo(k); if (!at.has(n)) at.set(n, k); };
+  document.querySelectorAll('#cal [data-key]').forEach(e => add(e.dataset.key));
+  ROWS.concat(NODATE).forEach(r => add(keyOf(r)));
+  const q = [...at.values()], next = () => {
+    let k;
+    while ((k = q.shift()) && coReady(k));
+    if (k) mdIdle(() => coNeed(k, 'low').catch(() => {}).then(next));
+  };
+  next(); next(); next();
+}
+/* 상세창에 늘 나오는 글자들. 글꼴은 글자 묶음마다 파일이 따로라, 처음 누를 때 받으면 다 그린 창을 글꼴이 올 때마다 통째로 다시 앉힌다 —
+   첫 화면 뒤에 미리 받아 둔다(기기에 남아서 한 번이면 된다). 회사 상세창 398곳 가운데 스무 곳에 하나꼴로 나오는 글자를 뽑았다(12/29). */
+const MD_CH = '실적컨콜닫기시가총액원억이매출공단위장성률처정보업종목익전영대별누사산도차분년해직당순비막환나스부제조지리합계회국미중본는서라자타용재외소케주센역프수식일무준신표상아즈로다브통품진트웃돈경관바엔결고어닛유요쿄예핑마왜랬율니인에뀜드치명체동화럽잔을뉴개를욕판반의료블하토발그약랙한록터연카최러만생티크술레모오근북세금션테헬운루설등님딩구와변콩및홍포간문파임뱅코과홀디피달건양솔우너내행있권선은입룹캐쓰노태남융팅플먼털호베랜메학력들광형배방습증투급던류으거규웨련래더템네버츠질안향퍼널창르속평물함험클데음각저야애글독밀셔머커슈키받눔페';
 const coHint = k => { if (k && !coReady(k)) coNeed(k).catch(() => {}); };      // 누를 것 같으면 미리
 if (LZ) {
   LZ.per.forEach(x => { D[x] = {}; });
@@ -14509,10 +14526,10 @@ function openMonthly(code) {
   const a1 = document.getElementById('mdLink1'), a2 = document.getElementById('mdLink2');
   a1.textContent = L[0]; a1.href = L[1];
   a2.textContent = L[2]; a2.href = L[3];
-  document.getElementById('mdFin').innerHTML = monthlyBlock(code);
+  mdPut(key, [monthlyBlock(code)].values(), 'new');
   mdTopUp(key);
   ccReset(null);
-  document.getElementById('mdBack').hidden = false;
+  mdShow();
 }
 
 let gMkt = '';
@@ -14734,8 +14751,76 @@ function mdGo() {                                // 기다리던 상세창의 �
   mdWait = null;
   if (mdKey === w[0]) openModal(w[0], w[1]);      // 닫으면 mdKey 가 비므로 다시 뜨지 않는다
 }
+/* ── 상세창 그림 넣기 — 보이는 것부터(회원님 12/29 "회사 누를때 빠른게 중요한건데") ──
+   누르면 첫 화면 몫만 바로 그리고, 나머지는 화면에 뜬 뒤 한 덩어리씩 잇는다(mdPump). 같은 회사를 다시 그릴 때
+   (실시간 주가가 왔을 때 · 범례를 끌 때 · 기간을 끌 때)는 글이 달라진 덩어리만 갈아 끼운다 — 보던 자리와 끈 범례가 그대로 남는다.
+   **#mdFin 의 innerHTML 을 직접 쓰지 말 것** — mdPut 이 무엇이 들어 있는지 알아야 한다. 까닭·숫자는 docs/notes/screen.md 「빨리 누르기」. */
+let MDP = null;                                  // { k 회사, it 남은 덩어리, p [[글, 요소들]…] 지금 것, old 앞에 그린 것, at 이 뒤에 붙인다, end 다 되면 할 일 }
+const mdSame = (a, b) => a === b || Math.abs(a.length - b.length) < 99 && a.replace(/data-sid="sg\d+"/g, '') === b.replace(/data-sid="sg\d+"/g, '');
+function* mdGen(m, code) { yield* finGen(m, code); if (m === 'jp') yield monthlyBlock(code); }
+function mdClear() { MDP = null; for (const id of ['mdList', 'mdFin']) document.getElementById(id).innerHTML = ''; }
+/* 덩어리 하나를 만들어 제자리에 넣는다. 반환: 새로 넣은 요소들 · 0 첫 화면 끝 · null 다 끝남 */
+function mdStep(P) {
+  const x = P.it.next(), el = document.getElementById('mdFin');
+  if (x.done) { P.old.slice(P.p.length).forEach(o => o[1].forEach(n => n.remove())); P.old = []; P.it = null; return null; }
+  if (x.value === 0) return 0;
+  const h = x.value || '', o = P.old[P.p.length];
+  if (P.at && P.at.parentNode !== el) P.at = P.p.flatMap(c => c[1]).filter(n => n.parentNode === el).pop() || null;      // 주가가 없는 회사는 그 칸을 뺀다(pxFill)
+  let c = o, out = [];
+  if (!o || !mdSame(o[0], h)) {
+    const t = document.createElement('template');
+    t.innerHTML = h;
+    c = [h, out = [...t.content.childNodes]];
+    P.at ? P.at.after(...out) : el.prepend(...out);
+    if (o) o[1].forEach(n => n.remove());
+  } else o[1].forEach(n => n.classList && n.classList.contains('ghslot') && delete n.dataset.done);      // 가이던스는 서버에서 새로 왔을 수 있다 — ghFill 이 다시 본다
+  P.p.push(c);
+  for (const n of c[1]) if (n.parentNode === el) P.at = n;
+  return out;
+}
+function mdPut(k, it, how) {                     // how: 'new' 새 회사 — 첫 화면부터 · 'all' 바뀐 곳만 지금 다 · 'again' 바뀐 곳만 나눠서
+  const el = document.getElementById('mdFin'), Q = MDP;
+  if (how !== 'new' && !(Q && Q.k === k)) how = 'new';
+  if (how === 'new') { if (PH) phFit(); el.textContent = ''; }      // 보이는 화면의 크기는 창을 채우기 전에 잰다 — 채운 뒤 재면 그 자리에서 창 전체를 한 번 더 앉힌다
+  const P = MDP = { k, it, p: [], old: how === 'new' ? [] : Q.p.concat(Q.old.slice(Q.p.length)), at: null, end: how === 'new' ? null : Q.end };
+  if (how !== 'new' && mdTop && mdTop[1].parentNode === el) P.at = mdTop[1];
+  const all = how === 'all' || how === 'new' && navigator.webdriver;      // 그림 찍는 서버(텔레그램)는 한 번에 다 그린 창을 찍는다
+  let r = [];
+  if (how !== 'again') while ((r = mdStep(P)) !== null) if (r === 0 && !all) break;
+  if (P.it) mdPump(P); else mdEnd(P);
+}
+function mdPump(P) {
+  requestAnimationFrame(() => setTimeout(() => {
+    if (MDP !== P || !P.it) return;
+    const t = performance.now();
+    let r = [];
+    try { do r = mdStep(P); while (r !== null && !(r && r.length) && performance.now() - t < 8); }      // 그대로 둔 덩어리는 거저라 이어서
+    catch (e) { r = null; P.it = null; setTimeout(() => { throw e; }); }      // 아래쪽 그림 하나가 틀려도 위는 그대로 둔다
+    if (r && r.length && PH) phFitWide(r);
+    if (P.it) mdPump(P); else mdEnd(P);
+  }));
+}
+function mdEnd(P) { const f = P.end; P.end = null; if (f) mdIdle(f); }
+const mdIdle = f => window.requestIdleCallback ? requestIdleCallback(f, { timeout: 1200 }) : setTimeout(f, 60);
+function mdFlush() {                             // 남은 것을 지금 다 — 창을 닫거나 다 그려진 창이 필요할 때
+  const P = MDP;
+  if (!P) return;
+  const n = [];
+  while (P.it) { const r = mdStep(P); if (r) n.push(...r); }
+  if (n.length && PH) phFitWide(n);
+  const f = P.end; P.end = null; if (f) f();
+}
+/* 창을 보이게 하고 맨 위로. 크기를 재는 일은 여기서 한 번에 몰아 한다 — 고치고 재고를 번갈아 하면 그때마다 창 전체를 다시 앉힌다 */
+function mdShow() {
+  const back = document.getElementById('mdBack'), md = back.querySelector('.md');
+  back.hidden = false;
+  if (PH) { phOpenSet(); phFitWide([...document.getElementById('mdFin').children]); }
+  // 새 회사는 늘 맨 위에서 — 앞 회사를 내려 보던 자리에서 시작하던 것(회원님 11/29). 그림이 늦게 차도 한 번 더.
+  md.scrollTop = 0;
+  requestAnimationFrame(() => { md.scrollTop = 0; });
+}
 let mdTop = null;                                // 창이 다 그려지면 맨 위에 붙일 한 줄(월매출 칸을 눌렀을 때) — [종목, 줄]
-function mdTopUp(k) { const t = mdTop; if (t && t[0] === k) { mdTop = null; document.getElementById('mdFin').prepend(t[1]); } }
+function mdTopUp(k) { if (mdTop && mdTop[0] === k) document.getElementById('mdFin').prepend(mdTop[1]); else mdTop = null; }      // 주가가 와서 창을 다시 그려도 남는다. 닫거나 다른 회사를 열면 비운다
 /* 상세창 위 한 줄(이름·코드)과 정보 칸 — openModal·openMonthly 가 같이 쓴다 */
 function mdHead(m, name, code, sub) {
   const t = document.getElementById('mdTitle'), s = document.getElementById('mdSub');
@@ -14768,12 +14853,12 @@ function openModal(k, dt) {
     const shell = () => {
       if (mdKey !== k || !mdWait || mdWait[0] !== k) return;
       mdHead(r[9], r[2], r[1], '불러오는 중…');
-      for (const id of ['mdList', 'mdFin']) document.getElementById(id).innerHTML = '';
+      mdClear();
       document.getElementById('mdTabs').hidden = true;
       document.getElementById('mdBack').hidden = false;
     };
     // 닫힌 창에 남은 앞 회사 그림은 먼저 비운다 — 텔레그램 그림을 찍는 서버가 앞 회사 것을 찍지 않게
-    if (document.getElementById('mdBack').hidden) for (const id of ['mdList', 'mdFin']) document.getElementById(id).innerHTML = '';
+    if (document.getElementById('mdBack').hidden) mdClear();
     if (D_FULL) setTimeout(shell, 150); else shell();      // 조각은 대개 이 안에 온다 — 빈 창을 먼저 그렸다 다시 그리면 두 번 일이다
     coNeed(k).then(mdGo, () => {
       shell();
@@ -14800,15 +14885,12 @@ function openModal(k, dt) {
   a2.textContent = L[2]; a2.href = L[3];
   if (!MD_FIN || MD_FIN[0] !== m || MD_FIN[1] !== code) FIN_OFF = new Set();
   MD_FIN = [m, code];
-  document.getElementById('mdFin').innerHTML =
-    finBlock(m, code) + (m === 'jp' ? monthlyBlock(code) : '');
+  const again = MDP && MDP.k === k && !document.getElementById('mdBack').hidden;      // 열어 둔 그 회사 창 — 실시간 주가·새 실적이 왔다
+  mdPut(k, mdGen(m, code), again ? 'again' : 'new');
+  if (again) { if (CC.k !== k) ccReset(k); return; }
   mdTopUp(k);
-  if (CC.k !== k || document.getElementById('mdBack').hidden) ccReset(k);
-  document.getElementById('mdBack').hidden = false;
-  // 새 회사는 늘 맨 위에서 — 앞 회사를 내려 보던 자리에서 시작하던 것(회원님 11/29). 그림이 늦게 차도 한 번 더.
-  const mdEl = document.querySelector('#mdBack .md');
-  mdEl.scrollTop = 0;
-  requestAnimationFrame(() => { mdEl.scrollTop = 0; });
+  ccReset(k);
+  mdShow();
 }
 
 /* ── 컨콜 탭(12/11) ──────────────────────────────────────────
@@ -14832,6 +14914,7 @@ function ccTab(p) {
   document.getElementById('mdFin').hidden = p !== 'fin';
   document.getElementById('mdList').hidden = p !== 'fin';
   document.querySelector('#mdBack .md').scrollTop = 0;
+  if (p === 'fin' && PH) phFitWide([...document.getElementById('mdFin').children]);      // 가려진 동안 이어 그린 그림은 크기를 못 쟀다
   const cc = document.getElementById('mdCC'); cc.hidden = p !== 'cc';
   if (p !== 'cc') return;
   ccLoad();
@@ -15206,16 +15289,18 @@ function pxSlot(key) {
   setTimeout(() => pxFill(key), 0);
   return '<div class="pxslot finwrap" data-key="' + key + '"></div>';
 }
+const PXQ = {};                                  // 받는 중인 주가
 function pxFill(key) {
-  const el = document.querySelector('.pxslot[data-key="' + key + '"]');
-  if (!el) return;
-  const go = () => { el.innerHTML = pxRender(key); };
+  const at = () => document.querySelector('.pxslot[data-key="' + key + '"]'), go = () => { const el = at(); if (el) el.innerHTML = pxRender(key); };
+  if (!at() || at().firstChild || PXQ[key]) return;      // 같은 창을 다시 그릴 때 이미 있는 그림은 그대로 둔다
   if (PX[key] && PX[key].pts) return go();
-  fetch(RT + '/api/px?key=' + encodeURIComponent(key)).then(r => r.json()).then(j => {
-    if (!j || !(j.pts || []).length) { el.remove(); return; }
+  PXQ[key] = 1;
+  const no = () => { const el = at(); if (el) el.remove(); };
+  fetch(RT + '/api/px?key=' + encodeURIComponent(key)).finally(() => { delete PXQ[key]; }).then(r => r.json()).then(j => {
+    if (!j || !(j.pts || []).length) { no(); return; }
     PX[key] = { pts: j.pts, ev: j.ev || [], cur: j.cur || '', range: '1년', sel: null };
     go();
-  }).catch(() => el.remove());
+  }).catch(no);
 }
 const fmtP = v => v === 0 ? '0' : Math.abs(v) >= 1000 ? Math.round(v).toLocaleString() : Math.abs(v) >= 100 ? v.toFixed(0) : v.toFixed(1);
 function niceStep(x) { const p = Math.pow(10, Math.floor(Math.log10(x || 1))); for (const m of [1, 2, 2.5, 5, 10]) if (p * m >= x) return p * m; return p * 10; }
@@ -15388,7 +15473,10 @@ document.addEventListener('click', e => {
   });
   document.addEventListener('pointerup', () => { drag = null; });
 })();
-function finBlock(m, code) {
+/* 상세창 그림을 위에서부터 한 덩어리씩 만든다 — 창은 첫 화면 몫(0 이 나올 때까지)만 먼저 그린다(mdPut · docs/notes/screen.md 「빨리 누르기」).
+   덩어리 하나는 태그가 닫힌 글이어야 한다. */
+const finBlock = (m, code) => [...finGen(m, code)].filter(Boolean).join('');
+function* finGen(m, code) {
   const key = m + ':' + code;
   const f0 = D.fin[key];
   const MKT_CUR0 = { jp: 'JPY', hk: 'HKD', kr: 'KRW', eu: 'EUR' };
@@ -15396,22 +15484,26 @@ function finBlock(m, code) {
   const f = usdFin(f0), sg = usdSeg(D.seg[key], cur0);
   GPM_AT = finGpm(key, f0);                 // 실적 차트 GPM 선(회원님 12/21) — GP 파일은 상세창을 열 때 받는다
   const hb = holdersBox(key), ft = fcstTable(m, code);
-  const biz = bizLine(m, code) + (hb ? '<div class="fcrow">' + ft + hb + '</div>' : ft) + pxSlot(key);
+  yield bizLine(m, code);
+  yield hb ? '<div class="fcrow">' + ft + hb + '</div>' : ft;
+  yield pxSlot(key);
   const tools = finTools(cur0, !!(D.seg[key] || (D.geo && D.geo[key])));
   // 실적 수치가 없어도 부문은 있을 수 있다. 그때 통화를 'USD' 로 박아 두면
   // 일본 회사의 엔화 막대에 '단위: bil USD' 라고 적히는 거짓말이 된다.
   const MKT_CUR = { jp: 'JPY', hk: 'HKD', kr: 'KRW' };
   SEG_AXIS = null; SEG_RG = null;
-  if (!f) return biz + (sg
-    ? tools + '<div class="finwrap">' + segChart(sg, sg.usd ? 'USD' : MKT_CUR[m] || 'USD') + sopChart(key, cur0) + '</div>'
-    : '<p class="finnote">이 종목은 아직 실적 수치를 받지 않았습니다. ' +
-      '시가총액 큰 종목부터 채우는 중입니다.</p>');
-  let html = biz;
-  html += surpChart(key, f);                               // EPS 상자 대신 서프라이즈 막대(회원님 11/03)
+  if (!f) {
+    yield sg
+      ? tools + '<div class="finwrap">' + segChart(sg, sg.usd ? 'USD' : MKT_CUR[m] || 'USD') + sopChart(key, cur0) + '</div>'
+      : '<p class="finnote">이 종목은 아직 실적 수치를 받지 않았습니다. ' +
+        '시가총액 큰 종목부터 채우는 중입니다.</p>';
+    return;
+  }
+  yield surpChart(key, f);                               // EPS 상자 대신 서프라이즈 막대(회원님 11/03)
   // 최신 분기를 SEC 10-Q 가 아니라 발표 당일 8-K 보도자료에서 읽었다면 그렇다고 적는다.
   if (false && f.prLast) {   // 회원님 12/12 "미니멀하게" — 8-K 안내 줄은 뺀다
     const p = f.prLast;
-    html += '<p class="finnote prnote">⚡ 최신 분기(' + esc(p.end.slice(0, 7)) + ' 종료)는 ' +
+    yield '<p class="finnote prnote">⚡ 최신 분기(' + esc(p.end.slice(0, 7)) + ' 종료)는 ' +
       '<b>발표 당일 8-K 보도자료</b>에서 읽은 값입니다 · 전년 같은 분기가 SEC 공식 수치와 맞는지 대조함' +
       (p.eps != null ? ' · GAAP 희석 EPS <b>' + esc(String(p.eps)) + '</b>' : '') +
       (p.url ? ' · <a target="_blank" rel="noopener" href="' + esc(p.url) + '">원문 ↗</a>' : '') + '</p>';
@@ -15447,58 +15539,57 @@ function finBlock(m, code) {
   const sa = rg && !FINRG.full && !FINRG.w ? cmpQi(FINRG.a) : null, sb = sa != null ? cmpQi(FINRG.b) : null;
   SEG_RG = rg ? [sa != null && sa <= rg[0] ? sa : rgOpen[0] ? -1e9 : rg[0],
     sb != null && sb < FINRG_UI[0] ? sb : rgOpen[1] ? 1e9 : rg[1]] : null;
-  html += tools;
-  if (pts.length >= 2) html += finChart(f, rg) + mgChart(f0);
+  yield tools;
+  if (pts.length >= 2) { yield finChart(f, rg); yield 0; yield mgChart(f0); }      // 0 = 여기까지가 첫 화면
   // 반기에만 이익을 내는 유럽 회사 — 위는 분기 매출, 아래에 반기 매출·영업이익률을 따로(회원님 12/9 '분기 매출 + 반기 이익')
   if (f.half && (f.half.points || []).length >= 2)
-    html += '<h4 class="finh">반기 매출 · 영업이익률 <span class="dim">(이익은 반기에만 발표)</span></h4>' + (GPM_AT = null, finChart(f.half));
+    yield '<h4 class="finh">반기 매출 · 영업이익률 <span class="dim">(이익은 반기에만 발표)</span></h4>' + (GPM_AT = null, finChart(f.half));
   if (pts.length >= 2) {}
   else if (f.freq === 'A')
-    html += '<p class="finnote">이 종목은 <b>분기 실적을 못 구했습니다.</b> ' +
+    yield '<p class="finnote">이 종목은 <b>분기 실적을 못 구했습니다.</b> ' +
             '연 1회만 공시하는 회사이거나 아직 분기 자료를 받지 못한 경우입니다. ' +
             '(연간 수치는 추세를 볼 수 없어 싣지 않습니다.)</p>';
   // 인수로 매출이 뛴 분기(미국 · SEC '사업 인수 지출' 확인 — 회원님 11/03 닥터페퍼)
-  if (D.acq && D.acq[key]) html += '<p class="finnote">🔀 <b>인수로 매출이 뛴 분기</b> — ' + D.acq[key].map(a =>
+  if (D.acq && D.acq[key]) yield '<p class="finnote">🔀 <b>인수로 매출이 뛴 분기</b> — ' + D.acq[key].map(a =>
     esc(a[0]) + ' (사업 인수 지출 약 ' + (a[1] >= 1e8 ? Math.round(a[1] / 1e8).toLocaleString() + '억' : Math.round(a[1] / 1e6) + '백만') + ' 달러)').join(' · ') +
     '. 이 분기 전년비에는 인수한 회사 매출이 들어 있습니다.</p>';
   else if (pts.length === 1) {
     const p = pts[0], U = curOf(f.cur);
-    html += '<p class="finnote">받은 분기가 <b>' + esc(p[0]) + '</b> 하나뿐이라 ' +
+    yield '<p class="finnote">받은 분기가 <b>' + esc(p[0]) + '</b> 하나뿐이라 ' +
             '추세를 그리지 못했습니다. (매출 ' + p[1].toLocaleString() + ' ' +
             esc(U.ko) + ')</p>';
   }
   // 사업부별은 매출·성장률 아래에 붙인다. 큰 그림을 먼저 보고 쪼개 보는 순서다.
-  if (sg) html += segChart(sg, f.cur || 'USD');
+  if (sg) yield segChart(sg, f.cur || 'USD');
   // 분기 사업부보다 옛 해를 반기로 길게(우시앱텍 1H18~ — 옛 분기 보고서엔 사업부 표가 없다, 12/17)
   if (sg && D.seg[key] && D.seg[key].h) { const sh = usdSeg(Object.assign({}, D.seg[key].h), cur0);
     const rg0 = SEG_RG; SEG_RG = null;                 // 위 기간 고르기(분기)에 안 묶는다 — 1H18 부터 다(12/17)
-    if (sh) html += segChart(Object.assign(sh, { ax: '반기 사업부', marks: (sh.marks || []).filter(m => m[1]) }), f.cur || 'USD');
+    if (sh) yield segChart(Object.assign(sh, { ax: '반기 사업부', marks: (sh.marks || []).filter(m => m[1]) }), f.cur || 'USD');
     SEG_RG = rg0; }
-  html += sopChart(key, cur0, f.freq);                     // 사업부별 이익(누적 막대) · 이익률(꺾은선) — 회원님 12/24
+  yield sopChart(key, cur0, f.freq);                     // 사업부별 이익(누적 막대) · 이익률(꺾은선) — 회원님 12/24
   const sn = D.segNone && D.segNone[key];
-  if (!sg && sn && sn.s) html += '<p class="finnote">이 회사는 <b>사업부를 나누지 않습니다</b> — 결산단신에 「単一セグメント」' +
+  if (!sg && sn && sn.s) yield '<p class="finnote">이 회사는 <b>사업부를 나누지 않습니다</b> — 결산단신에 「単一セグメント」' +
     '(단일 사업부라 세그먼트 정보 생략)로 적혀 있어 사업부별 매출이 공시되지 않습니다.</p>';
-  else if (!sg && sn && sn.d) html += '<p class="finnote">사업부별 매출 <b>공시 없음</b> — 원문(' + sn.d.map(esc).join(' · ') +
+  else if (!sg && sn && sn.d) yield '<p class="finnote">사업부별 매출 <b>공시 없음</b> — 원문(' + sn.d.map(esc).join(' · ') +
     ')에 사업부·지역 표가 없었습니다.</p>';
   // 지역별 매출 · 수주 — 사업부 그림과 같은 꼴(숫자 + YoY, 범례로 끄고 켬). 회원님 11/02.
   const gg = usdSeg(D.geo && D.geo[key], cur0), og = usdSeg(D.ord && D.ord[key], cur0);
-  if (gg) html += segChart(gg, f.cur || 'USD');
+  if (gg) yield segChart(gg, f.cur || 'USD');
   const g2 = usdSeg(D.geo2 && D.geo2[key], cur0);   // 회사 IR 의 자세한 지역(휴젤 톡신·필러, 12/23)
-  if (g2) html += segChart(g2, f.cur || 'USD');
+  if (g2) yield segChart(g2, f.cur || 'USD');
   const gy = D.geoy && D.geoy[key];                 // 분기에 지역을 안 내는 회사 — 연간 막대(회원님 12/25). 늘 쌓은 막대로
-  if (gy) { const g = usdYear(gy); html += segDraw(g, g.names, g.pts, g.usd ? 'USD' : gy.cur, ''); }
-  if (og) html += segChart(og, f.cur || 'USD');
+  if (gy) { const g = usdYear(gy); yield segDraw(g, g.names, g.pts, g.usd ? 'USD' : gy.cur, ''); }
+  if (og) yield segChart(og, f.cur || 'USD');
   // 운영 지표(매장 수·회원 수 — 회원님 12/15 핏이지) — 지표마다 그림 하나. 단위가 돈이 아니라 환산하지 않는다.
   // 값이 증가율인 지표(pctv — 메타 광고 Q·P, 12/23)는 매출용 규칙(4배 뛰면 기준 바뀜 등)을 안 거치고 바로 그린다
-  ((D.kpi && D.kpi[key]) || []).forEach(k => { const g = Object.assign({ kpi: 1 }, k);
-    html += k.pctv ? segDraw(g, k.names, onAxis(k.pts, k.names.length), '', '') : segChart(g, ''); });
+  for (const k of (D.kpi && D.kpi[key]) || []) { const g = Object.assign({ kpi: 1 }, k);
+    yield k.pctv ? segDraw(g, k.names, onAxis(k.pts, k.names.length), '', '') : segChart(g, ''); }
   // 사업부·지역 그림 밑에도 같은 기간 막대 — 맨 위까지 올라가지 않고 고치게(회원님 12/10)
   // 사업부·지역 밑 기간 막대도 뺐다(12/12) — 각 차트의 분기 글씨 줄로 고른다
-  html += rtSegBlock(key);
-  if (m === 'jp' || m === 'us') { html += '<div class="ghslot" data-key="' + key + '"></div>'; setTimeout(ghFill, 0); }
+  yield rtSegBlock(key);
+  if (m === 'jp' || m === 'us') { yield '<div class="ghslot" data-key="' + key + '"></div>'; setTimeout(ghFill, 0); }
   // 맨 아래 실적 브리핑 — 차트를 못 읽고 지나가도 요점은 남게.
-  html += briefBlock(key, f0, D.seg[key]);   // 브리핑 글은 원래 통화 그대로
-  return html || '<p class="finnote">받아둔 수치가 없습니다.</p>';
+  yield briefBlock(key, f0, D.seg[key]);   // 브리핑 글은 원래 통화 그대로
 }
 
 /* ── 실적 브리핑 ─────────────────────────────────────────────
@@ -15767,7 +15858,7 @@ function ghFill() {
   if (!slots.length) return;
   const go = () => slots.forEach(el => {
     el.dataset.done = 1;
-    const key = el.dataset.key, m = key.split(':')[0];
+    const key = el.dataset.key, m = key.split(':')[0], put = h => { if (el.ghWas !== h) el.innerHTML = el.ghWas = h; };
     const g = JSON.parse(JSON.stringify(Object.assign({}, (GH || {})[key] || {}, GHS[key] || {})));   // 서버에서 방금 받은 것이 이긴다
     if (GQS[key]) g._q = GQS[key];
     if (GRS[key]) g._r = GRS[key];
@@ -15775,11 +15866,11 @@ function ghFill() {
     ((F && F.y) || []).forEach(y => { if (!y[5] && y[1] && g[y[0].slice(0, 7)]) g[y[0].slice(0, 7)]['실제'] = g[y[0].slice(0, 7)]['실제'] || [y[1], y[2]]; });
     if (!g._q && Object.entries(g).filter(([k]) => k !== '_q' && k !== '_r').reduce((n, [, v]) => n + Object.keys(v).filter(s => s !== '실제').length, 0) < 3) {
       // 원문을 다 찾아봐도 연간 전망이 없는 회사(키엔스·디스코…) — 비어 보이면 수집 실패로 읽히니 그렇다고 적는다
-      if (NOG[key]) el.innerHTML = '<div class="finwrap"><div class="finhead">가이던스 변천</div><p class="finnote">' +
-        esc(NOG[key]) + '입니다. 결산단신 원문에 연간 실적 전망이 없습니다.</p></div>';
+      if (NOG[key]) put('<div class="finwrap"><div class="finhead">가이던스 변천</div><p class="finnote">' +
+        esc(NOG[key]) + '입니다. 결산단신 원문에 연간 실적 전망이 없습니다.</p></div>');
       return;
     }
-    try { el.innerHTML = tgGuide(g, '', m, key); } catch (e) {}
+    try { put(tgGuide(g, '', m, key)); } catch (e) {}
   });
   if (GH) return go();
   fetch('./data/guide_site.json?t=' + Math.floor(Date.now() / 6e5)).then(r => r.json())
@@ -16900,7 +16991,7 @@ function finRgSet(o) {
   if (!MD_FIN) return;
   const el = document.getElementById('mdFin'), keep = [];
   for (let p = el; p; p = p.parentElement) if (p.scrollTop) keep.push([p, p.scrollTop]);
-  el.innerHTML = finBlock(MD_FIN[0], MD_FIN[1]) + (MD_FIN[0] === 'jp' ? monthlyBlock(MD_FIN[1]) : '');
+  mdPut(MD_FIN.join(':'), mdGen(MD_FIN[0], MD_FIN[1]), 'all');
   keep.forEach(([p, t]) => { p.scrollTop = t; });
 }
 /* 실적 차트의 GPM(회원님 12/21) — 빌드가 같은 소스의 GP÷매출로 셈해 f.gpm = [첫 분기 이름, 글자열] 로 싣는다
@@ -17216,7 +17307,10 @@ function finChart(f, rg) {
     '<div class="finlegend"><span class="lg yoy">매출 성장률 (YoY)</span>' +
     '<span class="src">' + (f.opmNote ? esc(f.opmNote) + ' · ' : '') + '출처 ' + (SRC_KO[f.src || 'sec'] || '회사 공시') + '</span></div></div>';
 }
-function closeModal() { document.getElementById('mdBack').hidden = true; mdKey = mdTop = null; }
+function closeModal() {
+  document.getElementById('mdBack').hidden = true; mdKey = mdTop = null;
+  if (MDP) { MDP.it = null; const f = MDP.end; MDP.end = null; if (f) f(); }      // 덜 그린 것은 그만두고, 미뤄 둔 달력 옮기기만 지금
+}
 document.getElementById('mdClose').onclick = closeModal;
 document.getElementById('mdX').onclick = () => closeModal();
 document.getElementById('mdBack').onclick = e => {
@@ -17302,7 +17396,7 @@ document.addEventListener('click', e => {
       }
       const k = 'jp:' + mrow.dataset.mcode;
       mdTop = [k, note];
-      if (D_FULL && coReady(k)) mdTopUp(k);            // 아니면 자료가 와서 창이 그려질 때 붙는다
+      if (D_FULL && coReady(k)) mdTopUp(k);            // 아니면 자료가 와서 창이 그려질 때 붙는다(mdKey 가 k 인 동안)
     }
     return;
   }
@@ -17950,9 +18044,11 @@ function openHit(x) {
   const r = x.r, m = r[9];
   if (!picked.has(m)) { picked = new Set([m]); refresh(); }
   const w = r[0] ? mondayOf(slotOf(r)) : '';       // 발표일 없는 회사는 달력을 옮기지 않는다
-  if (w && D.weeks.includes(w) && w !== week) go(w);
+  const mv = w && D.weeks.includes(w) && w !== week ? () => { if (w !== week) go(w); } : null;
   fq.value = ''; fqClose(); fq.blur();
   openModal(x.k, r[0] ? slotOf(r) : '');
+  if (!mv) return;
+  if (MDP && MDP.k === x.k && MDP.it) MDP.end = mv; else mdIdle(mv);      // 뒤에 가린 달력은 창을 다 그린 뒤에 옮긴다
 }
 
 /* ── 폰 모드 — 돋보기 → 폰 크기 검색 → 폰 크기 상세창(회원님 11/28) ──────────
@@ -17961,23 +18057,23 @@ function openHit(x) {
 const PH = (matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) <= 820) || /[?&]ph=1/.test(location.search);
 const phFindL = document.getElementById('phFindL'), phq = document.getElementById('phq'),
       phRes = document.getElementById('phRes');
-let phHits = [];
+let phHits = [], phWas = '';
 function phFit() {
   const vv = window.visualViewport;
   const vw = vv ? vv.width : innerWidth, vh = vv ? vv.height : innerHeight;
   const sw = innerWidth > innerHeight ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);   // 지금 방향의 폰 폭
-  const z = Math.max(1, vw / sw), st = document.documentElement.style;
-  st.setProperty('--phz', z);
-  st.setProperty('--phx', (vv ? vv.offsetLeft : 0) + 'px');
-  st.setProperty('--phy', (vv ? vv.offsetTop : 0) + 'px');
-  st.setProperty('--phvw', vw + 'px');
-  st.setProperty('--phvh', vh + 'px');
-  st.setProperty('--phw', (vw / z) + 'px');
-  st.setProperty('--phh', (vh / z) + 'px');
+  const z = Math.max(1, vw / sw);
+  // 값은 쓰는 칸에만, 달라졌을 때만 적는다(12/29) — 문서 뿌리에 적으면 뒤에 가린 달력까지 매번 다시 셈한다
+  const v = { '--phz': z, '--phx': (vv ? vv.offsetLeft : 0) + 'px', '--phy': (vv ? vv.offsetTop : 0) + 'px',
+    '--phvw': vw + 'px', '--phvh': vh + 'px', '--phw': (vw / z) + 'px', '--phh': (vh / z) + 'px' }, j = JSON.stringify(v);
+  if (j === phWas) return;
+  phWas = j;
+  document.querySelectorAll('.phlayer, .phlayer > *, #mdBack, #mdBack .md').forEach(e => { for (const n in v) e.style.setProperty(n, v[n]); });
 }
 function phDraw() {
   const q = phq.value.trim();
   phHits = fqSearch(q);
+  clearTimeout(fqHint); fqHint = setTimeout(() => phHits.slice(0, 3).forEach(x => coHint(x.k)), 200);
   phRes.innerHTML = !q ? '<div class="fqnone">회사 이름이나 코드를 넣으세요.</div>' : !phHits.length
     ? '<div class="fqnone">찾는 종목이 없습니다.</div>'
     : phHits.map((x, i) => {
@@ -17996,29 +18092,21 @@ function phOpenFind() { phFit(); phFindL.hidden = false; phOpenSet(); phq.value 
 function phCloseFind() { phFindL.hidden = true; phOpenSet(); phq.blur(); }
 /* 표(연간 표 등)가 폰 폭보다 넓으면 표째로 줄여 한눈에 — 옆으로 밀지 않게. 그래프는 CSS 가 폭에 맞춘다. */
 const PH_TXT = 1.5;      // 폰에서 그래프 안 글씨 배율(회원님 11/28 "글자 크기만 더 키울 수 있나")
-function phFitWide(root) {
-  root = root || document.getElementById('mdFin');
+function phFitWide(roots) {
+  // 재는 일끼리, 고치는 일끼리 몬다(12/29) — 번갈아 하면 글자마다 창을 다시 앉혔다
+  const all = q => roots.flatMap(r => r.nodeType !== 1 ? [] : (r.matches(q) ? [r] : []).concat([...r.querySelectorAll(q)]));
   // 폰은 그래프를 폭에 맞춰 줄이므로 글씨가 깨알 — 글자마다 1.5배(원래 크기 차이는 그대로). 한 번만.
-  root.querySelectorAll('svg text:not([data-ph])').forEach(t => {
-    const fs = parseFloat(getComputedStyle(t).fontSize) || 12;
-    t.style.fontSize = (fs * PH_TXT).toFixed(1) + 'px';
-    t.dataset.ph = '1';
-  });
+  const tx = all('svg text:not([data-ph])'), fs = tx.map(t => parseFloat(getComputedStyle(t).fontSize) || 12);
+  tx.forEach((t, i) => { t.style.fontSize = (fs[i] * PH_TXT).toFixed(1) + 'px'; t.dataset.ph = '1'; });
   // 글씨를 키우면 세워 쓴 분기 이름(4Q26E 등)이 그림 아래로 넘쳐 잘린다(회원님 12/11) — 글씨가 다 들어가게 그림 높이를 늘린다
-  root.querySelectorAll('svg').forEach(s => {
-    const vb = s.viewBox && s.viewBox.baseVal;
-    if (!vb || !vb.height) return;
-    let b; try { b = s.getBBox(); } catch (e) { return; }
-    const bot = b.y + b.height + 4;
-    if (b.height && bot > vb.y + vb.height) s.setAttribute('viewBox', [vb.x, vb.y, vb.width, (bot - vb.y).toFixed(1)].join(' '));
-  });
-  root.querySelectorAll('.fcwrap').forEach(b => {
-    const t = b.firstElementChild;
-    if (!t) return;
-    t.style.zoom = '';                                    // transform 은 사파리에서 흐려진다 — zoom
-    const need = t.scrollWidth, have = b.parentElement.clientWidth;
-    if (need > have && have > 0) t.style.zoom = (have / need).toFixed(3);
-  });
+  const fc = all('.fcwrap').map(b => [b, b.firstElementChild]).filter(x => x[1]);
+  fc.forEach(x => { if (x[1].style.zoom) x[1].style.zoom = ''; });
+  const sv = all('svg').map(s => { const vb = s.viewBox && s.viewBox.baseVal; if (!vb || !vb.height) return 0;
+    try { const b = s.getBBox(), bot = b.y + b.height + 4; return b.height && bot > vb.y + vb.height && [s, [vb.x, vb.y, vb.width, (bot - vb.y).toFixed(1)].join(' ')]; } catch (e) { return 0; } });
+  const zm = fc.map(([b, t]) => { const need = t.scrollWidth, have = b.parentElement.clientWidth; return need > have && have > 0 && (have / need).toFixed(3); });
+  sv.forEach(x => x && x[0].setAttribute('viewBox', x[1]));
+  zm.forEach((z, i) => { if (z) fc[i][1].style.zoom = z; });      // transform 은 사파리에서 흐려진다 — zoom
+  roots.forEach(r => { r.phOk = 1; });                             // 아래 감시가 방금 맞춘 것을 또 재지 않게
 }
 if (PH) {
   document.body.classList.add('ph');
@@ -18032,16 +18120,23 @@ if (PH) {
   document.getElementById('phqX').onclick = phCloseFind;
   document.getElementById('mdX').onclick = () => closeModal();
   phq.oninput = phDraw;
-  phq.onkeydown = e => { if (e.key === 'Enter' && phHits.length) { e.preventDefault(); phCloseFind(); openHit(phHits[0]); } };
+  phq.onkeydown = e => { if (e.key === 'Enter' && phHits.length) { e.preventDefault(); openHit(phHits[0]); phCloseFind(); } };
   phRes.onclick = e => {
     const it = e.target.closest('.fqi');
-    if (it) { phCloseFind(); openHit(phHits[Number(it.dataset.i)]); }
+    if (it) { openHit(phHits[Number(it.dataset.i)]); phCloseFind(); }      // 창을 먼저 — 글자 자동 키우기를 껐다 켰다 하면 달력까지 다시 앉힌다
   };
   const mdFin = document.getElementById('mdFin');
-  let phT = 0;
-  new MutationObserver(() => { cancelAnimationFrame(phT); phT = requestAnimationFrame(() => phFitWide(mdFin)); })
-    .observe(mdFin, { childList: true, subtree: true });
-  new MutationObserver(() => { phOpenSet(); if (!document.getElementById('mdBack').hidden) { phFit(); document.querySelector('#mdBack .md').scrollTop = 0; } })
+  // 창 안이 바뀌면(범례·주가 그림·가이던스) 바뀐 곳만 맞춘다
+  let phT = 0, phR = new Set();
+  new MutationObserver(ms => {
+    for (const m of ms) { const s = m.target.closest('svg'); if (s) phR.add(s); else m.addedNodes.forEach(n => { if (n.nodeType === 1) phR.add(n); }); }
+    if (!phR.size) return;
+    cancelAnimationFrame(phT);
+    phT = requestAnimationFrame(() => { const r = [...phR].filter(n => mdFin.contains(n) && (!n.phOk || n.tagName === 'svg')); phR = new Set(); if (r.length) phFitWide(r); });
+  }).observe(mdFin, { childList: true, subtree: true });
+  // 글꼴이 늦게 오면 글자 폭이 달라진다 — 열린 창을 다시 맞춘다
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => { if (!document.getElementById('mdBack').hidden) phFitWide([...mdFin.children]); });
+  new MutationObserver(() => { phOpenSet(); if (!document.getElementById('mdBack').hidden) phFit(); })
     .observe(document.getElementById('mdBack'), { attributes: true, attributeFilter: ['hidden'] });
 }
 
@@ -18319,6 +18414,7 @@ function esFull(h) {
   renderMonthly(); bdDraw(); cmpDraw(); renderLow(); renderFoot();
   const q = RTQ; RTQ = [];
   if (q.length) rtTake(q);
+  setTimeout(() => { try { document.fonts.load('400 16px "42dot Sans"', MD_CH); } catch (e) {} coAll(); }, 400);
   if (esNav && esNav.scrollIntoView) esNav.scrollIntoView({ block: 'start' });
   else if (esNav != null) scrollTo(0, +esNav);
   esNav = null;

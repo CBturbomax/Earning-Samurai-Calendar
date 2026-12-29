@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'build.py'
+      - 'lite_page.py'
       - 'data/monthly_reviewed_jp.json'
       - 'data/monthly_ledger_jp.json'
       - 'data/holders.json'
