@@ -19,22 +19,35 @@ def due(p=0.125):
     return os.environ.get("RT_FULL") == "1" or random.random() < p
 
 
+def file_md5(path):
+    """파일의 md5(서버 ETag 와 같은 꼴). 없으면 ''."""
+    try:
+        with open(path, "rb") as f:
+            return hashlib.md5(f.read()).hexdigest()
+    except OSError:
+        return ""
+
+
 def get_json(url, timeout=30, have=None):
     """have = 지난번 받은 그대로 저장해 둔 파일. 서버 것과 같으면(ETag) 몸통 없이 304 → None 을 돌려준다(그 파일을 그대로 쓰면 된다)."""
+    return get_tagged(url, file_md5(have) if have else "", timeout)[0]
+
+
+def get_tagged(url, tag="", timeout=30):
+    """-> (JSON, 받은 바이트의 md5). tag(지난번 md5)가 서버 것과 같으면 (None, tag) — 받은 그대로가 아니라
+    **고쳐서** 저장하는 자료(guide_site.json)는 파일 md5 대신 이 md5 를 따로 적어 두었다가 넘긴다."""
     h = {"User-Agent": "es-build", "Accept-Encoding": "gzip"}
-    try:
-        h["If-None-Match"] = '"' + hashlib.md5(open(have, "rb").read()).hexdigest() + '"' if have else None
-    except OSError:
-        pass
-    req = urllib.request.Request(url, headers={k: v for k, v in h.items() if v})
+    if tag:
+        h["If-None-Match"] = f'"{tag}"'
+    req = urllib.request.Request(url, headers=h)
     try:
         r = urllib.request.urlopen(req, timeout=timeout)
     except urllib.error.HTTPError as e:
         if e.code == 304:
-            return None
+            return None, tag
         raise
     with r:
         b = r.read()
         if (r.headers.get("Content-Encoding") or "").lower() == "gzip":
             b = gzip.decompress(b)
-    return json.loads(b)
+    return json.loads(b), hashlib.md5(b).hexdigest()

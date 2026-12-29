@@ -2161,7 +2161,7 @@ def jp_old_fin():
     raw = {}
     if RT_URL and (rtget.due() or not path.exists()):              # 매번 받지 않는다 — 안 받으면 아래에서 지난 사본
         try:
-            raw = rtget.get_json(RT_URL + "/api/jpfinraw", timeout=30)
+            raw = rtget.get_json(RT_URL + "/api/jpfinraw", timeout=30, have=path)      # 서버 바이트 그대로 남긴 사본 — 같으면 304(None), 아래에서 그 사본(12/29)
             if raw:
                 path.write_text(json.dumps(raw, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         except Exception as e:                                    # noqa: BLE001
@@ -6097,18 +6097,30 @@ def write_guide_site():
     일본: data/guidance_hist_jp.json(결산단신 이력 스냅샷) + 서버가 결산단신마다 쌓은 것.
     미국: 서버가 실적 보도자료의 연간 전망을 읽어 쌓은 것. 값은 [매출, 영업이익, 순이익(일본)·EPS(미국)]."""
     out = {}
+    site, src = HERE / "data" / "guide_site.json", HERE / "data" / "guide_src.json"
+    if RT_URL and not rtget.due() and site.exists():
+        return                                                   # 매번 받지 않는다 — 지난번 guide_site.json 을 그대로 쓴다
+    # 서버 것이 지난번과 같으면 몸통 없이 304 → 지난번 guide_site.json 그대로(12/29 — 하루 몇 번 안 바뀌는데 하루 180번 · 230MB 를 받아 갔다).
+    # guide_site.json 은 받은 것을 고쳐 적은 것이라 받은 바이트의 md5(raw)를 guide_src.json 에 따로 적는다. 옛 스냅샷(seed)·만드는 규칙(v)이
+    # 바뀌었거나 guide_site.json 이 그때 그 파일이 아니면(out — 워크플로 병합이 한쪽만 집은 경우) 안 묻고 다 받아 다시 만든다.
+    key = {"v": 1, "seed": rtget.file_md5(HERE / "data" / "guidance_hist_jp.json")}      # 아래에서 만드는 법을 고치면 v 를 올린다
+    try:
+        was = json.loads(src.read_text(encoding="utf-8"))
+        tag = was["raw"] if {k: was.get(k) for k in key} == key and was.get("out") == rtget.file_md5(site) else ""
+    except (OSError, ValueError, KeyError, AttributeError):
+        tag = ""
     try:
         seed = json.loads((HERE / "data" / "guidance_hist_jp.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         seed = {}
     for code, v in seed.items():
         out["jp:" + code] = {fy: dict(st) for fy, st in v.items()}
-    srv = {}
-    if RT_URL and not rtget.due() and (HERE / "data" / "guide_site.json").exists():
-        return                                                   # 매번 받지 않는다 — 지난번 guide_site.json 을 그대로 쓴다
+    srv, got = {}, ""
     if RT_URL:
         try:
-            srv = rtget.get_json(RT_URL + "/api/guide", timeout=90)   # 2017년치부터 쌓여 커졌다 — 20초로는 못 받았다
+            srv, got = rtget.get_tagged(RT_URL + "/api/guide", tag, timeout=90)   # 2017년치부터 쌓여 커졌다 — 20초로는 못 받았다
+            if srv is None:
+                return                                           # 304 — 지난번에 만든 그대로다
         except Exception as e:                                    # noqa: BLE001
             print(f"  ! 실시간 서버 가이던스 받기 실패: {e} — 지난번 guide_site.json 을 그대로 둔다")
             if (HERE / "data" / "guide_site.json").exists():
@@ -6129,8 +6141,9 @@ def write_guide_site():
         return None if x is None else round(x, 2) if abs(x) < 1000 else int(round(x))
     out = {k: {fy: (st if fy in ("_q", "_r") else {s: [rnd(x) for x in (vals or [])] for s, vals in st.items()}) for fy, st in v.items()}
            for k, v in out.items() if v}
-    (HERE / "data" / "guide_site.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")),
-                                                   encoding="utf-8")
+    site.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    if got:                                                      # 서버에서 못 받아 옛 스냅샷만으로 만든 것은 적지 않는다
+        src.write_text(json.dumps({**key, "raw": got, "out": rtget.file_md5(site)}), encoding="utf-8")
     print(f"  가이던스 변천: 일본 {sum(k.startswith('jp:') for k in out)} · 미국 {sum(k.startswith('us:') for k in out)}")
 
 
