@@ -1,0 +1,1 @@
+const fs=require('fs'),c=require('./pxcmp.cjs'),E=process.argv;const [,,T,raw,small]=E;let n=0,bad=0;for(const f of fs.readdirSync(raw)){const a=JSON.parse(fs.readFileSync(raw+'/'+f)),b=JSON.parse(fs.readFileSync(small+'/'+f));if(!a.pts){if(!b.no)console.log(f,'없음 표시 다름');continue}n++;const r=c(a,b);if(r.length){bad++;console.log(f,r.join(', '))}}console.log('견줌',n,'다름',bad)
