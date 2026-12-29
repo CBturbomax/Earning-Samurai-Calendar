@@ -33,6 +33,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 import traceback
@@ -60,6 +61,8 @@ import pdftext                     # noqa: E402
 from markets import excluded, blocked, hk_too_small, unsplit, ETF_TITLE   # noqa: E402
 
 import brief                       # noqa: E402
+import keep                        # noqa: E402
+import kv                          # noqa: E402
 # charts(matplotlib, 약 47MB)는 브라우저 그림이 실패할 때만 쓰는 예비 — 그때 불러온다(11/28).
 import pack                        # noqa: E402
 import shot                        # noqa: E402
@@ -75,7 +78,8 @@ US_EVERY = float(os.environ.get("US_EVERY", "4"))
 JP_EVERY = float(os.environ.get("JP_EVERY", "3"))
 HK_EVERY = float(os.environ.get("HK_EVERY", "10"))
 OFF_EVERY = float(os.environ.get("OFF_EVERY", "30"))
-PACK_D = os.environ.get("PACK_D", "1") != "0"                # 사이트 payload 를 회사별 조각으로 들기(pack.py). 0 이면 예전처럼 통째로       # 공시가 거의 안 나오는 시간(밤·주말)의 확인 간격
+# 회사별 자료·장부는 메모리가 아니라 이 임시 파일에(kv.py, 12/29). 켤 때 새로 만든다
+DB = kv.DB(os.environ.get("KV_PATH") or os.path.join(tempfile.gettempdir(), f"samurai-{PORT}.db"))
 # 공시 창구가 여는 시간(현지, 평일). 그 밖에는 OFF_EVERY 로 느슨하게 본다 — 하루 3분의 2가 밤·주말인데도 2~4초마다
 # 묻고 있었다(11/28). 창 밖에 나온 공시도 놓치지 않는다 — 몇십 초 늦게 볼 뿐.
 OPEN_HOURS = {"us": (6, 22), "jp": (7, 22), "hk": (6, 24)}
@@ -114,7 +118,7 @@ brief.LOG = lambda *a: log(*a)
 # 무엇이 밖으로 나가나(12/02 — Railway Egress 하루 1.6GB 의 정체 찾기). 외부 요청 수·받은 양은 호스트별, 우리가 내보낸 양은 주소별.
 NET = collections.Counter()
 NET_T0 = time.time()
-_urlopen_raw = urllib.request.urlopen
+_urlopen_raw = keep.wrap(urllib.request.urlopen)                 # 자주 가는 곳은 연결을 이어 쓴다
 
 
 def _urlopen_counted(req, *a, **k):
@@ -146,19 +150,44 @@ def log(*a):
 
 def put_file(path, text):
     """장부 쓰기 — 옆에 다 쓴 뒤 이름을 바꾼다. 곧바로 덮어쓰면 디스크가 차거나(12/02) 쓰는 중에 꺼졌을 때 파일이 잘리고,
-    다음에 켤 때 말없이 빈 장부(보낸 기록·옛 결산 이력)로 시작한다(12/24). 못 써도 알림은 가야 하니 멈추지 않고 적어만 둔다."""
+    다음에 켤 때 말없이 빈 장부(보낸 기록·옛 결산 이력)로 시작한다(12/24). 못 써도 알림은 가야 하니 멈추지 않고 적어만 둔다.
+    text 는 글이거나, 조금씩 나오는 바이트(kv.chunks) — 큰 장부는 통째로 메모리에 올리지 않고 이어서 쓴다(12/29)."""
     tmp = path.with_name(f"{path.name}.{threading.get_ident()}.tmp")
     try:
-        tmp.write_text(text, encoding="utf-8")
+        with open(tmp, "wb") as f:
+            for b in [text.encode("utf-8")] if isinstance(text, str) else text:
+                f.write(b)
         os.replace(tmp, path)
         return True
     except OSError as e:
         log("장부 저장 실패", path.name, e)
-        try:
-            tmp.unlink()
-        except OSError:
-            pass
         return False
+    finally:
+        tmp.unlink(missing_ok=True)                              # 다 썼으면 이미 이름이 바뀌어 없다
+
+
+LATER, LATER_LOCK = {}, threading.Lock()
+
+
+def put_later(path, lock, make):
+    """큰 장부는 20초 묶음으로 쓴다 — 한 줄 고칠 때마다 6MB 를 통째로 다시 쓰던 것(12/29). 꺼질 때는 on_term 이 put_now() 로 바로 쓴다.
+    lock: 장부를 고칠 때 쥐는 잠금. make(): 그때의 내용(글이나 바이트 조각들)."""
+    with LATER_LOCK:
+        if path in LATER:
+            return
+        LATER[path] = (lock, make)
+    t = threading.Timer(20, put_now, (path,))
+    t.daemon = True
+    t.start()
+
+
+def put_now(path=None):
+    for p in [path] if path else list(LATER):
+        with LATER_LOCK:
+            job = LATER.pop(p, None)
+        if job:
+            with job[0]:
+                put_file(p, job[1]())
 
 
 # **SEC 는 IP 하나에 초당 10건을 넘으면 10분쯤 막는다.** 이 서버 안의 여러 일(8-K 피드 2초 · 6-K 확인 · 보도자료 받기 · 전년 수치 ·
@@ -214,104 +243,56 @@ class History:
 
     def __init__(self):
         self.lock = threading.Lock()
-        self.D = {"rows": [], "fin": {}, "seg": {}}
+        self.D = {"fin": {}, "seg": {}}
         self.rows_by_key = {}
         self.ind = {}
         self.ts = 0
-        self.html = None                                         # (앞, 뒤) — 화면 틀만(약 400KB). 36MB 통째로는 안 들고 있다
-        self.etag = {}                                           # 파일 -> ETag. 안 바뀐 파일은 다시 받지 않는다(304)
+        self.html = False                                        # 화면 틀을 받아 두었나 — 틀(약 400KB)은 page() 가 디스크에서 꺼낸다
+        self.groups = {}                                         # 묶음 이름 -> kv.Packed
+
+    def group(self, g):
+        if g not in self.groups:
+            self.groups[g] = kv.Packed(kv.Raw(DB, g))
+        return self.groups[g]
+
+    def page(self):
+        return tuple(DB.q("SELECT v FROM kv WHERE g='page' AND k=?", (k,))[0][0].decode("utf-8") for k in ("head", "tail"))
 
     def refresh(self):
-        newH = None
-        try:
-            where = str(ROOT) if os.environ.get("HISTORY_LOCAL") else SITE   # 회사별 조각(data/co/)을 받을 곳 — pack.unlite
-            if os.environ.get("HISTORY_LOCAL"):                 # 시험용 — 저장소의 index.html
-                t = (ROOT / "index.html").read_text(encoding="utf-8")
-            else:
-                t = http_get(SITE + "index.html?t=" + str(int(time.time())), ua="Mozilla/5.0", timeout=90)
-            if PACK_D:                                           # 회사별 조각으로(자식 프로세스에서 풀기) — pack.py
-                # 바뀐 종목만 받는다(pack_diff) — 지문을 넘기고, 안 바뀐 조각·열쇠·묶음은 예전 객체를 그대로 쓴다(12/02 메모리 불어남).
-                oldD = self.D if (self.ts and getattr(self, "_hash", None)) else {}
-                oldH = self._hash if oldD else {}
-                hb = pickle.dumps(oldH, protocol=4) if oldH else b""
-                r = subprocess.run([sys.executable, str(Path(__file__).with_name("pack.py")), "diff", where],
-                                   input=len(hb).to_bytes(8, "big") + hb + t.encode("utf-8"), capture_output=True, timeout=180)
-                if r.returncode:
-                    raise RuntimeError("pack.py " + r.stderr.decode("utf-8", "replace")[-300:])
-                D, newH = pack.apply_diff(r.stdout, oldD, oldH)     # 지문은 self.D 를 바꿀 때 같이 바꾼다(어긋나면 바뀐 것을 놓친다)
-                del r, hb, oldD, oldH
-            else:
-                D = pack.load_payload(t, pack.getter(where))
-            self.html = shot.split_html(t)
-            del t
-        except Exception as e:                                   # noqa: BLE001
-            log("이력: 사이트 payload 실패", e)
-            D = None
-        fin_new = False
-        for fn in (() if os.environ.get("HISTORY_LOCAL") else self.FILES):   # 기존 수집기 함수가 읽는 자리
+        """받기·풀기·견주기는 자식 프로세스가 하고(pack.child_refresh), 바뀐 회사만 디스크(kv.py)에 적는다. 여기로는 작은 것만 온다."""
+        local = bool(os.environ.get("HISTORY_LOCAL"))            # 시험용 — 저장소의 index.html
+        r = subprocess.run([sys.executable, str(Path(__file__).with_name("pack.py")), "refresh", DB.path, str(ROOT) if local else SITE, str(ROOT),
+                            "" if local else RAW, *self.FILES], capture_output=True, timeout=900)
+        if r.returncode:
+            raise RuntimeError("pack.py " + r.stderr.decode("utf-8", "replace")[-300:])
+        got = pickle.loads(r.stdout)
+        del r
+        for a in got["log"]:
+            log(*a)
+        NET.update(got["net"])
+        lu._FIN, lu._INTL, lu._META = self.group("FIN"), self.group("INTL")._raw, (self.group("SECT"), self.group("IND"))   # sec_prior · _skip 이 찾아보는 자리
+        self.ind = self.group("IND")
+        d = got["D"]
+        if d:
+            packed = set(d["packed"])
+            D = {k: self.group("D:" + k) if k in packed else d["plain"][k] for k in d["order"]}
             try:
-                hd = {"User-Agent": "Mozilla/5.0", "Accept-Encoding": "identity"}
-                if self.etag.get(fn) and (ROOT / "data" / fn).exists():
-                    hd["If-None-Match"] = self.etag[fn]
-                try:
-                    with urllib.request.urlopen(urllib.request.Request(RAW + fn, headers=hd), timeout=120) as r:
-                        b, et = r.read(), r.headers.get("ETag")
-                except urllib.error.HTTPError as e:
-                    if e.code == 304:                            # 그대로 — 받지도 풀지도 않는다
-                        continue
-                    raise
-                json.loads(b)
-                # 통째로 갈아끼운다(11/13 나카니시 7716: 이 파일을 쓰는 도중에 결산단신 처리 쪽이 읽어 '앞 분기 없음'이 됐고,
-                # 3분기 숫자를 못 만들어 속보가 보류됐다). 임시 파일에 쓰고 이름을 바꾸면 읽는 쪽은 늘 온전한 파일을 본다.
-                tmp_ = ROOT / "data" / (fn + ".part")
-                tmp_.write_bytes(b)
-                os.replace(tmp_, ROOT / "data" / fn)
-                if et:
-                    self.etag[fn] = et
-                fin_new = fin_new or fn == "financials.json"
-                if fn == "financials_intl.json":
-                    lu._INTL = None                              # 하루 한 번 바뀐다 — 다음에 쓸 때 새로 푼다
-            except Exception as e:                               # noqa: BLE001
-                log("이력:", fn, "실패", e)
-        # sec_prior 의 financials.json(17MB → 풀면 75MB) — 예전엔 10분마다 비워 알림 때마다 통째로 다시 풀었다(11/30 /api/memx 1등).
-        # PACK_D 면 종목별 조각으로 들고, 파일이 실제로 바뀌었을 때만 다시 만든다.
-        if PACK_D:
-            if fin_new or not isinstance(lu._FIN, pack.Packed):
-                try:
-                    r = subprocess.run([sys.executable, str(Path(__file__).with_name("pack.py")), "stocks",
-                                        str(ROOT / "data" / "financials.json")], capture_output=True, timeout=180)
-                    lu._FIN = pack.Packed(pickle.loads(r.stdout)) if r.returncode == 0 else None
-                except Exception:                                # noqa: BLE001
-                    lu._FIN = None
-        else:
-            lu._FIN = None                                      # sec_prior 캐시 비우기
-        try:
-            ind = json.loads((ROOT / "data" / "caps.json").read_text()).get("industries", {})
-        except (OSError, ValueError):
-            ind = {}
-        with self.lock:
-            prevD = self.D if self.rows_by_key else None          # 앞서 받은 것이 없으면(켤 때 실패) 견줄 것이 없다 — 지난 월차가 전부 '새 달'로 보인다
-        if D:
-            try:
-                site_mon_alerts(prevD, D)
+                site_mon_alerts(d["mon"], D)
             except Exception:                                    # noqa: BLE001
                 log("사이트 월차 알림 실패", traceback.format_exc(limit=1))
-        with self.lock:
-            if D:
-                self.D = D
-                self._hash = newH
-                by = {}
-                for r in D["rows"]:
-                    by.setdefault(f"{r[9]}:{r[1]}", []).append(r)
-                self.rows_by_key = by
-            self.ind = ind
-            self.ts = time.time()
-        shot.reload()
+            with self.lock:
+                self.D, self.html = D, True
+                self.rows_by_key = self.group("D:rows")
+        self.ts = time.time()
         import gc
         gc.collect()
         malloc_trim()
         drop_file_cache()
         log(f"이력 새로: 종목 {len(self.rows_by_key):,} · 실적 {len(self.D.get('fin', {})):,}")
+
+    def caps(self, mkt):
+        """{종목 열쇠: 시총(십억, 가장 큰 줄)} — 그 시장 전부. 부를 때 한 번 훑는다."""
+        return {k: max((r[11] or 0) for r in rs) for k, rs in self.rows_by_key.items() if k.startswith(mkt) and rs}
 
     def row(self, key, day=None):
         """그 종목의 캘린더 줄 — 날짜가 가장 가까운 것."""
@@ -336,47 +317,121 @@ H = History()
 
 
 # ── 사건(새 실적) 보관 · 방송 ─────────────────────────────────────────────
-def pre_id(ev):
-    """적시공시(결산단신 전 속보·예상 수정)의 사건 번호에 꼬리표와 문서 번호 — 같은 분에 나온 그 회사 결산단신이나 다른 수정 공시와
-    번호가 같아 뒤에 온 쪽이 '이미 다룬 것'으로 사라질 수 있었다(12/24)."""
-    if ev.get("preInfo") and "/pre/" not in ev["id"]:
-        ev["id"] += "/pre/" + Path(ev.get("url") or "").stem
-    return ev["id"]
+pre_id = kv.pre_id
 
 
 class Store:
+    """보낸 알림의 기록 — 최근 5천 건. 요 며칠 것만 객체로 들고, 지난 것은 디스크(kv.py 의 ev 표)에 글로 둔다(12/29 — 24MB 를 늘 쥐고 있었다).
+    파일(events.json)은 예전 모양 그대로다. **get() 이 돌려준 지난 알림은 사본이다** — 고쳤으면 update() 를 불러야 남는다."""
+
+    KEEP, DAYS, COOL = 5000, 5, 6 * 3600                         # 들고 있을 기간(날). /api/live 는 나흘치를 준다. 만진 지 여섯 시간 안의 것은 안 내린다
+
     def __init__(self):
         self.path = DATA / "events.json"
         self.lock = threading.Lock()
-        try:
-            self.events = json.loads(self.path.read_text())
-        except (OSError, ValueError):
-            self.events = []
-        for e in self.events:
-            pre_id(e)
+        self.live, self.used, self.ids = {}, {}, {}              # 차례 -> 객체 · 차례 -> 마지막으로 만진 때 · 번호 -> 차례
+        self.order = []                                          # 차례(오래된 것부터)
+        if self.path.exists():
+            r = subprocess.run([sys.executable, str(Path(__file__).with_name("pack.py")), "events", DB.path, str(self.path)],
+                               capture_output=True, timeout=180)
+            if r.returncode:
+                log("알림 기록을 못 읽음 — 빈 것으로 시작", r.stderr.decode("utf-8", "replace")[-200:])
+                keep_broken(self.path)
+            else:
+                cut = self._cut()
+                for n, eid, det in pickle.loads(r.stdout):
+                    self.order.append(n)
+                    self.ids[eid] = n
+                    if det >= cut:
+                        self._thaw(n)
+        self.next = self.order[-1] + 1 if self.order else 0
         self.subs = []                                          # SSE 손님들의 큐
-        self.seen = set(e["id"] for e in self.events)
+        self.seen = set(self.ids)
+
+    def __len__(self):
+        return len(self.order)
+
+    def reset(self, events=()):
+        """기록을 통째로 바꾼다(시험용)."""
+        with self.lock:
+            DB.w("DELETE FROM ev")
+            self.live, self.used, self.order = dict(enumerate(events)), {}, list(range(len(events)))
+            self.next, self.ids = len(events), {e["id"]: i for i, e in enumerate(events)}
+            self.seen = set(self.ids)
+
+    def _cut(self):
+        return (datetime.now(timezone.utc) - timedelta(days=self.DAYS)).isoformat()
+
+    def _cold(self, n):
+        return json.loads(DB.q("SELECT v FROM ev WHERE n=?", (n,))[0][0])
+
+    def _thaw(self, n):
+        self.live[n] = self._cold(n)
+        DB.w("DELETE FROM ev WHERE n=?", (n,))
+
+    def _freeze(self):
+        """지난 알림을 디스크로. 잠금 안에서 불린다."""
+        cut, idle, rows = self._cut(), time.time() - self.COOL, []
+        for n, e in self.live.items():
+            if (e.get("detected") or "") < cut and self.used.get(n, 0) < idle:
+                rows.append((n, e["id"], e.get("key"), json.dumps(e, ensure_ascii=False).encode()))
+        if rows:
+            DB.many("INSERT OR REPLACE INTO ev(n, id, key, v) VALUES(?, ?, ?, ?)", rows)
+            for r in rows:
+                self.live.pop(r[0]), self.used.pop(r[0], None)
 
     def add(self, ev):
         with self.lock:
             if ev["id"] in self.seen:
                 return False
             self.seen.add(ev["id"])
-            self.events.append(ev)
-            self.events = self.events[-5000:]            # 하루 수백 건 — 켤 때 다시 훑어도 보낸 것을 또 보내지 않게 넉넉히
+            n = self.next
+            self.next += 1
+            self.live[n], self.used[n], self.ids[ev["id"]] = ev, time.time(), n
+            self.order.append(n)
+            if len(self.order) > self.KEEP:                      # 하루 수백 건 — 켤 때 다시 훑어도 보낸 것을 또 보내지 않게 넉넉히
+                old, self.order = self.order[:-self.KEEP], self.order[-self.KEEP:]
+                gone = set(old)
+                self.ids = {i: x for i, x in self.ids.items() if x not in gone}
+                for x in old:
+                    self.live.pop(x, None), self.used.pop(x, None)
+                DB.w("DELETE FROM ev WHERE n<=?", (old[-1],))
             self._save()
         return True
 
     def get(self, eid):
         with self.lock:
-            return next((e for e in reversed(self.events) if e["id"] == eid), None)
+            n = self.ids.get(eid)
+            return None if n is None else self.live[n] if n in self.live else self._cold(n)
 
     def update(self, ev):
         with self.lock:
-            for i, e in enumerate(self.events):
-                if e["id"] == ev["id"]:
-                    self.events[i] = ev
+            n = self.ids.get(ev["id"])
+            if n is not None:
+                if n not in self.live:
+                    DB.w("DELETE FROM ev WHERE n=?", (n,))
+                self.live[n], self.used[n] = ev, time.time()
             self._save()
+
+    def last(self, k=None):
+        """최근 k 건을 새것부터 하나씩. self.lock 을 쥔 채로 부른다."""
+        ns = self.order[-k:] if k else self.order
+        for i in range(len(ns), 0, -200):
+            part = ns[max(0, i - 200):i]
+            cold = {n: v for n, v in DB.q("SELECT n, v FROM ev WHERE n BETWEEN ? AND ?", (part[0], part[-1]))}
+            for n in reversed(part):
+                if n in self.live:
+                    yield self.live[n]
+                elif n in cold:
+                    yield json.loads(cold[n])
+
+    def of(self, key, k=None):
+        """그 회사 알림을 새것부터(최근 k 건 안에서). self.lock 을 쥔 채로 부른다."""
+        lo = self.order[-k] if k and len(self.order) > k else -1
+        ns = [n for n, e in self.live.items() if e.get("key") == key and n >= lo]
+        cold = dict(DB.q("SELECT n, v FROM ev WHERE key=? AND n>=?", (key, lo)))
+        for n in sorted(set(ns) | set(cold), reverse=True):
+            yield self.live[n] if n in self.live else json.loads(cold[n])
 
     def _save(self):
         """모아서 20초에 한 번 쓴다 — 한 건마다 5천 건(약 10MB)을 통째로 다시 써서, 몰리는 시간엔 수백 번 10MB 글을 만들고
@@ -387,14 +442,24 @@ class Store:
             self._timer.daemon = True
             self._timer.start()
 
+    def _chunks(self):
+        sep = b"["
+        for i in range(0, len(self.order), 200):
+            part = self.order[i:i + 200]
+            cold = dict(DB.q("SELECT n, v FROM ev WHERE n BETWEEN ? AND ?", (part[0], part[-1])))
+            for n in part:
+                yield sep + (json.dumps(self.live[n], ensure_ascii=False).encode() if n in self.live else cold[n])
+                sep = b", "
+        yield b"[]" if sep == b"[" else b"]"
+
     def flush(self):
         with self.lock:
             self._timer = None
             if not getattr(self, "_dirty", False):
                 return
             self._dirty = False
-            body = json.dumps(self.events, ensure_ascii=False)
-        put_file(self.path, body)
+            self._freeze()
+            put_file(self.path, self._chunks())
 
     def broadcast(self, ev):
         msg = "data: " + json.dumps(ev, ensure_ascii=False) + "\n\n"
@@ -419,22 +484,24 @@ def stage_of(fy_end, published):
     return "최초" if m >= 10 else "1Q" if m >= 7 else "2Q" if m >= 4 else "3Q" if m >= 0 else None
 
 
-def load_map(path):
-    """{열쇠: 값} JSON 장부 읽기 — PACK_D 면 열쇠마다 조각(pack.PackedRW, 자식 프로세스에서 풀기). 없거나 깨졌으면 {}."""
+def keep_broken(path):
+    """못 읽은 장부 — 빈 것으로 시작하면 다음에 쓸 때 덮어쓴다. 고칠 수 있게 사본을 남긴다."""
     try:
-        if PACK_D and path.exists():
-            r = subprocess.run([sys.executable, str(Path(__file__).with_name("pack.py")), "file", str(path)],
-                               capture_output=True, timeout=180)
-            if r.returncode == 0:
-                return pack.PackedRW(pickle.loads(r.stdout))
-            log("장부 조각 실패 — 통째로 읽는다", path.name, r.stderr.decode("utf-8", "replace")[-200:])
-        return json.loads(path.read_text())
-    except (OSError, ValueError):
-        return {}
+        shutil.copyfile(path, path.with_name(path.name + ".broken"))
+    except OSError:
+        pass
 
 
-def dump_map(m, ensure_ascii=True):
-    return m.to_json() if isinstance(m, pack.PackedRW) else json.dumps(m, ensure_ascii=ensure_ascii)
+def load_map(path):
+    """{열쇠: 값} JSON 장부 -> 디스크 묶음(kv.PackedRW). 푸는 것은 자식 프로세스가. 없거나 깨졌으면 빈 장부."""
+    m = kv.PackedRW(kv.Raw(DB, path.name))
+    if path.exists():
+        r = subprocess.run([sys.executable, str(Path(__file__).with_name("pack.py")), "map", DB.path, str(path), path.name],
+                           capture_output=True, timeout=180)
+        if r.returncode:
+            log("장부를 못 읽음 — 빈 장부로 시작", path.name, r.stderr.decode("utf-8", "replace")[-200:])
+            keep_broken(path)
+    return m
 
 
 def fc_same(a, b):
@@ -453,7 +520,7 @@ class Guide:
         self.path, self.seed = DATA / name, seed
         self.lock = threading.Lock()
         self.own = load_map(self.path)
-        self._seed = None
+        self._seed = kv.Packed(kv.Raw(DB, seed)) if seed else {}
 
     def add(self, code, fc, published):
         if not fc or not fc.get("end") or all(fc.get(k) is None for k in ("rev", "opi", "ni")):
@@ -473,7 +540,7 @@ class Guide:
         cur = self.own.get(code) or {}                    # 꺼내 고쳐 다시 넣는다 — 조각(PackedRW)은 꺼낸 것이 사본이다
         cur.setdefault(fy, {})[st] = vals
         self.own[code] = cur
-        put_file(self.path, dump_map(self.own))
+        put_later(self.path, self.lock, lambda: kv.chunks(self.own))
 
     def add_rev(self, code, fc, published):
         """업적예상 수정 공시 — 결산단신 사이에 바뀐 연간 예상(연결만). {코드: {결산기: [[공시일, [매출, 영업이익, 순이익]], …]}}.
@@ -493,7 +560,7 @@ class Guide:
                 if any(a is None and b is not None for a, b in zip(lst[i][1], now)):      # AI 가 읽어 비었던 칸(거의 순이익)은 원문 값으로 채운다
                     lst[i][1] = [b if a is None else a for a, b in zip(lst[i][1], now)]
                     self.rev[code] = cur
-                    put_file(DATA / "guide_rev_jp.json", dump_map(self.rev))
+                    put_later(DATA / "guide_rev_jp.json", self.lock, lambda: kv.chunks(self.rev))
                 return {"stage": "수정", "prev": lst[i - 1][1] if i else self.last(code, fy), "now": lst[i][1], "end": fc["end"]}
             if i is not None or any(fc_same(now, k) for k in known[-2:]):
                 return None
@@ -501,7 +568,7 @@ class Guide:
             lst.append([published, now])
             lst.sort()
             self.rev[code] = cur
-            put_file(DATA / "guide_rev_jp.json", dump_map(self.rev))
+            put_later(DATA / "guide_rev_jp.json", self.lock, lambda: kv.chunks(self.rev))
         return {"stage": "수정", "prev": prev, "now": now, "end": fc["end"]}
 
     def last(self, code, fy):
@@ -532,13 +599,7 @@ class Guide:
         return {"stage": st, "prev": prev, "now": now, "end": g["fy_end"]}
 
     def get(self, code, ann=None):
-        # 옛 이력 스냅샷(1MB)은 한 번만 읽는다 — 부를 때마다 통째로 읽어 점검 한 번에 3천 번 풀었다(11/28).
-        if self._seed is None and self.seed:
-            try:
-                self._seed = json.loads((ROOT / "data" / self.seed).read_text())
-            except (OSError, ValueError):
-                self._seed = {}
-        seed = (self._seed or {}).get(code, {})
+        seed = self._seed.get(code) or {}                   # 옛 이력 스냅샷(저장소 파일) — 이력을 받을 때 같이 묶음으로 적어 둔다(pack.py)
         out = {fy: dict(v) for fy, v in seed.items()}
         for fy, v in (self.own.get(code) or {}).items():
             if fy != "none":                            # 연간 전망을 안 내는 회사 표시
@@ -575,7 +636,7 @@ class GuideQ:
             cur = self.own.get(code) or {}
             cur[rec["end"][:7]] = row
             self.own[code] = cur
-            put_file(self.path, dump_map(self.own, ensure_ascii=False))
+            put_later(self.path, self.lock, lambda: kv.chunks(self.own))
         return self.next_q(code, rec["end"][:7])
 
     def get(self, code):
@@ -1469,7 +1530,7 @@ def _tg_already(ev):
     if pre and _tgday_key(ev) in TGDAY:
         return True
     with S.lock:
-        near = [e for e in S.events[-3000:] if e.get("key") == ev["key"] and e.get("date") in days and e.get("t_tg")]
+        near = [e for e in S.of(ev["key"], 3000) if e.get("date") in days and e.get("t_tg")]
     if is_rev(ev) and ev.get("guide") and any(not e.get("preInfo") and (e.get("time") or "99") < ev["time"] for e in near):       # 같은 숫자면 guide 가 빈다
         return False
     return any(f"{ev['key']}|{x}" in TGDAY for x in days) or any(
@@ -1485,9 +1546,9 @@ def tg_resume():
     """켤 때 한 번 — 다시 보내기를 기다리거나 보내던 중에 서버가 꺼진 알림을 마저 보낸다. 겹침은 finish 의 보낸 기록이 막는다."""
     cut = (datetime.now(timezone.utc) - timedelta(hours=LATE_MAX_H)).isoformat()      # 숫자를 며칠 기다리다 풀린 것도 있다
     with S.lock:
-        left = [e for e in S.events[-3000:] if not e.get("t_tg") and e.get("detected", "") > cut
+        left = [e for e in S.last(3000) if not e.get("t_tg") and e.get("detected", "") > cut
                 and (e.get("tg") or (not e.get("tgWhy") and 0 < (e.get("tgTry") or 0) <= len(TG_AGAIN)))]
-    for e in left:
+    for e in reversed(left):
         log("못 보낸 채 꺼진 알림 — 마저 보낸다", e["key"], e.get("name"))
         p = e.get("point")
         POOL.submit(safe, finish, dict(e, _pend=True), dict(zip(("label", "rev", "opi", "ni", "eps"), p)) if p else None)
@@ -2136,12 +2197,7 @@ def guidefill_us(n, back=8):
         log("SEC 가 느림 — 옛 이력 메우기 쉰다", 'guidefill_us')
         return
     import scrape_pr_us as pr
-    with H.lock:
-        rows = dict(H.rows_by_key)
-    caps = {}
-    for k, rs in rows.items():
-        if k.startswith("us:") and rs:
-            caps[k] = max((r[11] or 0) for r in rs)
+    caps = H.caps("us:")
     rev_map = {v: k for k, v in cik_ticker().items()}
     todo = [k for k, c in sorted(caps.items(), key=lambda x: -x[1])
             if c * 1e9 * float(H.D.get("usdKrw") or 1400) >= MIN_KRW and not TG_OUT_IND.search(H.ind.get(k, "") or "")
@@ -2182,32 +2238,26 @@ def guidefill_us(n, back=8):
 
 
 JH_PATH = DATA / "jphist.json"
-try:
-    if PACK_D and JH_PATH.exists():                            # 옛 결산단신 누계(각 10MB 안팎)도 회사별 조각으로 — pack.py
-        _r = subprocess.run([sys.executable, str(Path(__file__).with_name("pack.py")), "jh", str(JH_PATH)],
-                            capture_output=True, timeout=300)
-        if _r.returncode:
-            raise ValueError(_r.stderr.decode("utf-8", "replace")[-300:])
-        JH = pack.load_jh(_r.stdout)
-        del _r
+JH = {"done": []}
+if JH_PATH.exists():                                           # 옛 결산단신 누계(각 10MB 안팎)는 회사별로 디스크에(kv.py). 나머지(다 본 목록)만 메모리에
+    _r = subprocess.run([sys.executable, str(Path(__file__).with_name("pack.py")), "jh", DB.path, str(JH_PATH)], capture_output=True, timeout=300)
+    if _r.returncode:
+        log("옛 결산 이력을 못 읽음 — 빈 것으로 시작", _r.stderr.decode("utf-8", "replace")[-300:])
+        keep_broken(JH_PATH)
     else:
-        JH = json.loads(JH_PATH.read_text())
-except (OSError, ValueError):
-    JH = {"done": [], "seg": {}, "fin": {}}
-JH.setdefault("fin", {})
-JH.setdefault("seg", {})
+        JH = pickle.loads(_r.stdout)
+    del _r
+JH["seg"], JH["fin"] = (kv.PackedRW(kv.Raw(DB, "JH:" + _g)) for _g in ("seg", "fin"))
 
 
 def jh_dump():
-    """JH -> JSON 글(조각은 풀지 않고 이어 붙인다)."""
-    return pack.dump_json(JH)
+    return kv.chunks(JH)
 
 
 def jh_merge(kind, key, upd):
-    if isinstance(JH[kind], pack.PackedRW):
-        JH[kind].merge(key, upd)
-    else:
-        JH[kind].setdefault(key, {}).update(upd)
+    JH[kind].merge(key, upd)
+
+
 JH_LOCK = threading.Lock()
 BROWSER_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36"
 _yano = {"t": 0.0, "lock": threading.Lock()}
@@ -2415,12 +2465,7 @@ def jphist(n, since="2017-01-01", only_rev=False, gp_only=False):
     """일본 옛 결산단신을 통째로 — 가이던스 변천(연간 예상)과 부문 누계(2024년부터 비던 3·4분기)를 같이 채운다.
     목록은 yanoshin TDnet API(2009년치부터, 문서번호·XBRL 이름), 파일은 JPX 공시 보관소(약 5~6년,
     www2.jpx.co.jp/disc/{코드}0/{파일}). TDnet 은 한 달만 남기고 InvestingWiki 는 하루 8천 건 한도라 직접 받는다."""
-    with H.lock:
-        rows = dict(H.rows_by_key)
-    caps = {}
-    for k, rs in rows.items():
-        if k.startswith("jp:") and rs:
-            caps[k[3:]] = max((r[11] or 0) for r in rs)
+    caps = {k[3:]: c for k, c in H.caps("jp:").items()}
     # gp_only(12/21): 이미 다 읽은 옛 결산단신을 매출총이익(첨부 손익계산서)만 보태러 다시 읽는다 — 가이던스·부문은 안 건드린다
     dk, wk = ("done_gp", "want_gp") if gp_only else ("done_rev", "want_rev") if only_rev else ("done", "want")
     done = set(JH.get(dk) or [])
@@ -2506,10 +2551,9 @@ def jphist(n, since="2017-01-01", only_rev=False, gp_only=False):
 def irhist(since="2018-01-01"):
     """결산단신엔 전망이 없고 설명자료(IR 덱)에만 다음 분기 전망을 싣는 회사(르네사스형) — 옛 덱까지 읽어 분기 가이던스 이력을.
     대상은 'NOG'(연간 전망 없음)이면서 시총 1조 원 이상. 덱 한 장에 AI 한 번이라 대상은 좁게, 본 덱은 JH["done_ir"] 로 건너뛴다."""
-    with H.lock:
-        rows = dict(H.rows_by_key)
+    rows = H.rows_by_key
     fx = float(H.D.get("usdKrw") or 1400)
-    caps = {k[3:]: max((r[11] or 0) for r in rs) for k, rs in rows.items() if k.startswith("jp:") and rs}
+    caps = {k[3:]: c for k, c in H.caps("jp:").items()}
     todo = sorted((c for c in NOG if caps.get(c, 0) * 1e9 * fx >= 1e12), key=lambda c: -caps.get(c, 0))
     done = set(JH.get("done_ir") or [])
     log("IR 덱 옛 전망 시작", len(todo), "종목")
@@ -2586,7 +2630,7 @@ def sf_mark(keys, label):
 def segfill_jp(n):
     """이번 시즌 이미 발표했는데 부문이 없는 일본 회사 — TDnet(한 달 보관)의 결산단신·설명자료를 다시 읽는다."""
     with H.lock:
-        fin, segs, rows = H.D.get("fin", {}), H.D.get("seg", {}), dict(H.rows_by_key)
+        fin, segs, rows = H.D.get("fin", {}), H.D.get("seg", {}), H.rows_by_key
     import collections
     newest = {k: f["points"][-1] for k, f in fin.items() if k.startswith("jp:") and f.get("points")}
     cnt = collections.Counter(p[0] for p in newest.values())
@@ -2775,11 +2819,10 @@ def biz_loop():
     while True:
         with H.lock:
             desc, dko = H.D.get("desc") or {}, H.D.get("descKo") or {}
-            caps = {k: max((r[11] or 0) for r in rs) for k, rs in H.rows_by_key.items() if rs}
-            names = {k: rs[-1][2] or rs[-1][7] for k, rs in H.rows_by_key.items() if rs}
+            caps, rows = H.caps(""), H.rows_by_key
         keys = [k for k in sorted(set(desc) | set(dko), key=lambda k: -caps.get(k, 0)) if k not in BIZ][:600]
         for i in range(0, len(keys), 30):
-            items = {k: f"{names.get(k, k)} | {(dko.get(k) or desc.get(k) or '')[:300]}" for k in keys[i:i + 30]}
+            items = {k: f"{(lambda rs: rs[-1][2] or rs[-1][7] if rs else k)(rows.get(k))} | {(dko.get(k) or desc.get(k) or '')[:300]}" for k in keys[i:i + 30]}
             got = brief.biz_lines(items)
             if got:
                 BIZ.update(got)
@@ -3167,10 +3210,15 @@ def _pr_norm(s):
     return re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
 
 
+_PR_CAND = [None, []]
+
+
 def pr_candidates():
     """오늘·어제·내일(동부) 캘린더의 미국 회사 -> [(정규화한 이름, 열쇠, 코드, 원문 이름)]."""
     today = datetime.now(ET).date()
-    out = []
+    if _PR_CAND[0] == (H.ts, today):                             # 15초마다 부른다 — 이력을 새로 받거나 날이 바뀌었을 때만 다시 훑는다
+        return _PR_CAND[1]
+    ts, out = H.ts, []
     with H.lock:
         for key, rs in H.rows_by_key.items():
             if not key.startswith("us:"):
@@ -3184,6 +3232,7 @@ def pr_candidates():
             nm = _pr_norm(r[7] if len(r) > 7 else "")
             if len(nm) >= 4:
                 out.append((nm, key, key[3:], r[7]))
+    _PR_CAND[:] = [(ts, today), out]
     return out
 
 
@@ -3375,8 +3424,8 @@ def jp_seg_now(key, blob, now, seg):
     if not seg or not seg.get("pts"):
         return None
     try:
-        raw = json.loads((ROOT / "data" / "segments_jp.json").read_text()).get("raw", {}).get(key, {})
-    except (OSError, ValueError):
+        raw = H.group("SEGRAW").get(key) or {}                   # segments_jp.json 의 raw(pack.FILE_GROUPS)
+    except ValueError:
         raw = {}
     pts = {}
     for span, row in raw.items():
@@ -3832,7 +3881,7 @@ def jp_pre_process(row, day, replay=False, _try=0):
     ev["replay"] = replay
     if not ev["sector"]:                                         # 결산을 낸 뒤 달력 줄에 업종이 비는 회사가 73곳 — 앞서 본 같은 회사 사건에서(4465 가 화학인데 지나갔다)
         with S.lock:
-            ev["sector"] = next((e["sector"] for e in reversed(S.events) if e["key"] == ev["key"] and e.get("sector")), "")
+            ev["sector"] = next((e["sector"] for e in S.of(ev["key"]) if e.get("sector")), "")
     text, recs, lost = "", [], False
     try:
         text = brief.pdf_text(http_get(url, ua=BROWSER_UA, timeout=30, binary=True), 6)
@@ -3942,7 +3991,7 @@ def guide_told(ev):
     if told(ev["date"]) and all(d != ev["date"] for d, _ in got):        # 결산단신을 먼저 읽은 날은 수정이 '같은 값'이라 장부에 없다 — 알린 글의 숫자로
         fy = f"{g['end'][:4]}년 {int(g['end'][5:7])}월기 연간"                             # 본결산 날 같이 낸 '막 끝난 해'의 수정과는 안 견준다
         with S.lock:
-            p = next((e["preInfo"] for e in reversed(S.events) if e.get("key") == k and e.get("date") == ev["date"] and e.get("t_tg") and is_rev(e)
+            p = next((e["preInfo"] for e in S.of(k) if e.get("date") == ev["date"] and e.get("t_tg") and is_rev(e)
                       and e["preInfo"].get("period") == fy), None)
         if p:
             now = {r["n"]: r["now"] for r in p["rows"]}
@@ -4063,12 +4112,16 @@ def mon_send(ev, replay=False, _try=0):
 def site_mon_alerts(old, new):
     """**TDnet 에 안 내는 회사**(유니클로·니토리·세븐&아이처럼 회사 IR·기사로만 나오는 월차) — 사이트 자료를 20분마다 새로 받을 때
     새 달이 생긴 회사를 같은 규칙으로 텔레그램에 보낸다(11/22). TDnet 월차는 jp_mon_process 가 3초 감시로 이미 보낸다."""
+    # old: 이번에 값이 바뀐 회사의 옛 값 {코드: 값 또는 None}(pack.child_refresh). 켜고 처음 받은 것이면 None
     if not old:
         return                                                    # 켜자마자 지난 것을 한꺼번에 쏘지 않는다
-    o_num, n_num = old.get("monthlyNum") or {}, new.get("monthlyNum") or {}
+    o_num, n_num = old, new.get("monthlyNum") or {}
     cut = (datetime.now(JST) - timedelta(days=70)).strftime("%Y-%m")
     names = {r[2]: (r[3] or r[4]) for r in (new.get("monthly") or []) if len(r) > 4}
-    for code, v in n_num.items():
+    for code in old:
+        v = n_num.get(code)
+        if not v:
+            continue
         src = (v.get("src") or "") + " " + (v.get("historySrc") or "")
         if "TDnet" in (v.get("src") or "") or not v.get("m"):
             continue
@@ -4297,6 +4350,10 @@ def on_term(*_):
     try:
         with JH_LOCK:
             put_file(JH_PATH, jh_dump())
+    except Exception:                                            # noqa: BLE001
+        pass
+    try:
+        put_now()                                                # 가이던스 장부(20초 묶음)
     except Exception:                                            # noqa: BLE001
         pass
     try:
@@ -4716,8 +4773,8 @@ def mem_detail():
                 stack.extend(x.keys()); stack.extend(x.values())
             elif isinstance(x, (list, tuple, set, frozenset)):
                 stack.extend(x)
-            elif isinstance(x, pack.Packed):
-                stack.append(x._raw)
+            elif isinstance(x, (kv.Packed, kv.Raw, kv.DB)):       # 디스크에 있다
+                continue
             elif hasattr(x, "__dict__") and not isinstance(x, type) and not callable(x) and type(x).__module__ not in ("builtins",):
                 stack.append(vars(x))
         return tot
@@ -4766,7 +4823,7 @@ def mem_detail():
     hrs = max(0.01, (time.time() - NET_T0) / 3600)
     net = {k: round(v / 1e6 / hrs * 24, 1) for k, v in NET.most_common(25) if not k.startswith("req ")}
     reqs = {k: round(v / hrs * 24) for k, v in NET.items() if k.startswith("req ")}
-    return {"netMBperDay": net, "reqPerDay": dict(sorted(reqs.items(), key=lambda kv: -kv[1])[:12]), "netHours": round(hrs, 1),
+    return {"netMBperDay": net, "reqPerDay": dict(sorted(reqs.items(), key=lambda kv: -kv[1])[:12]), "netHours": round(hrs, 1), "keep": keep.STAT,
             "topMB": top, "cgMB": cg, "gcObjects": len(gc.get_objects()), "threads": threading.active_count(),
             "cachedMB": [[round(b / 1e6, 1), f] for b, f in cached[:15]], "cachedTotalMB": round(sum(b for b, _ in cached) / 1e6)}
 
@@ -4840,6 +4897,7 @@ def drop_file_cache():
                     os.close(fd)
             except OSError:
                 pass
+    DB.drop_cache()
 
 
 _GZ = {}                                                         # 주소 -> (몸통 해시, 압축본) — 같은 10MB 를 매번 다시 압축하지 않게
@@ -4853,6 +4911,33 @@ def gz_cached(path, body):
     z = gzip.compress(body, compresslevel=6)
     _GZ[path] = (h, z)
     return z
+
+
+# 큰 장부를 통째로 내주는 주소 — 빌드가 몇 분마다 받아 간다. 답은 압축해 임시 파일에 두고, 장부가 바뀌었을 때만 다시 만든다(12/29).
+# 전에는 부를 때마다 10MB 글을 새로 만들어 압축하고 버렸다. (바뀜 표, 내용을 조금씩 내는 함수)
+BIG = {"/api/jpsegraw": (lambda: JH["seg"]._raw.ver, lambda: JH["seg"].chunks()),        # 옛 결산단신 부문 누계 — numbers 수집기가 segments_jp.json raw 에 합친다
+       "/api/jpfinraw": (lambda: JH["fin"]._raw.ver, lambda: JH["fin"].chunks()),        # 옛 결산단신 실적 누계 — 빌드가 1Q18 부터의 분기로 되돌려 잇는다
+       "/api/guide": (lambda: (GD.revs(""), GD.own._raw.ver, GU.own._raw.ver, GQ.own._raw.ver, GD.rev._raw.ver),   # 사이트 상세창의 가이던스 변천
+                      lambda: kv.chunks({"jp": GD.own, "us": GU.own, "q": GQ.own, "r": GD.rev}))}
+_BIG, _BIG_LOCK = {}, threading.Lock()                           # 주소 -> (바뀜 표, ETag, 압축 파일, 풀었을 때 크기)
+
+
+def big_file(path):
+    ver, make = BIG[path]
+    with _BIG_LOCK:
+        v, got = ver(), _BIG.get(path)
+        if got and got[0] == v:
+            return got
+        f = Path(DB.path + path.replace("/", "-") + ".gz")
+        h, n = hashlib.md5(), 0
+        with open(f"{f}.tmp", "wb") as fh, gzip.GzipFile(fileobj=fh, mode="wb", compresslevel=6) as z:
+            for b in make():
+                h.update(b)
+                n += len(b)
+                z.write(b)
+        os.replace(f"{f}.tmp", f)
+        _BIG[path] = got = (v, '"' + h.hexdigest() + '"', f, n)
+        return got
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -4877,6 +4962,8 @@ class Handler(BaseHTTPRequestHandler):
         path = urllib.parse.urlparse(self.path).path
         if path == "/stream" or path.startswith("/chart/"):
             return self._get()
+        if path in BIG:
+            return self._big(path)
         real, self._buf, self._hdr = self.wfile, io.BytesIO(), None
         self.wfile = self._buf
         try:
@@ -4903,17 +4990,32 @@ class Handler(BaseHTTPRequestHandler):
         self.head(code, ctype, extra)
         real.write(buf)
 
+    def _big(self, path):
+        _, tag, f, n = big_file(path)
+        extra = {"ETag": tag, "Vary": "Accept-Encoding"}
+        if tag in (self.headers.get("If-None-Match") or ""):
+            NET["304 " + path] += 1
+            return self.head(304, extra=dict(extra, **{"Content-Length": "0"}))
+        gz = "gzip" in (self.headers.get("Accept-Encoding") or "")
+        with open(f, "rb") if gz else gzip.open(f, "rb") as fh:
+            size = os.fstat(fh.fileno()).st_size if gz else n
+            self.head(200, extra=dict(extra, **{"Content-Length": str(size)}, **({"Content-Encoding": "gzip"} if gz else {})))
+            NET["serve " + path] += size
+            shutil.copyfileobj(fh, self.wfile, 65536)
+
     def _get(self):
         path = urllib.parse.urlparse(self.path).path
         if path in ("/", "/health"):
             self.head()
-            self.wfile.write(json.dumps({"ok": True, "events": len(S.events), "subs": len(TG.subs),
+            self.wfile.write(json.dumps({"ok": True, "events": len(S), "subs": len(TG.subs),
                                          "history": int(time.time() - H.ts),
                                          "volume": os.path.ismount(str(DATA)), "guideRev": [len(getattr(GD, "rev", {})), sum(len(x) for v in getattr(GD, "rev", {}).values() for x in v.values())], "doneRev": len(JH.get("done_rev") or []), "doneIr": len(JH.get("done_ir") or []), "llm": LLM_TEST, "memMB": mem_report()}).encode())
         elif path == "/api/live":
             self.head()
             cut = (datetime.now(timezone.utc) - timedelta(days=4)).isoformat()
-            self.wfile.write(json.dumps({"ts": now_iso(), "events": [e for e in S.events if e.get("detected", "") >= cut]},
+            with S.lock:                                         # 나흘치는 늘 객체로 들고 있다(Store.DAYS)
+                evs = [S.live[n] for n in sorted(S.live) if S.live[n].get("detected", "") >= cut]
+            self.wfile.write(json.dumps({"ts": now_iso(), "events": evs},
                                         ensure_ascii=False).encode())
         elif path == "/api/test" and os.environ.get("TEST_INJECT"):
             qs = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
@@ -4938,12 +5040,8 @@ class Handler(BaseHTTPRequestHandler):
             self.head()
             with S.lock:
                 rows = [[e["key"], e.get("name"), e.get("kstTime"), bool(e.get("tg")), e.get("tgWhy"), e.get("t_tg"),
-                         bool(e.get("guide")), bool(e.get("guideQ"))] for e in S.events if e.get("kstDate") == day]
+                         bool(e.get("guide")), bool(e.get("guideQ"))] for e in S.last() if e.get("kstDate") == day][::-1]
             self.wfile.write(json.dumps({"day": day, "n": len(rows), "rows": rows}, ensure_ascii=False).encode())
-        elif path == "/api/jpsegraw":                            # 옛 결산단신 부문 누계 — numbers 수집기가 segments_jp.json raw 에 합친다
-            self.head()
-            with JH_LOCK:
-                self.wfile.write(pack.dump_json({"x": JH["seg"]})[5:-1].encode())
         elif path == "/api/px":                                  # 상세창 주가 차트 — 10년 일별 종가 + 실적 발표일(장전·장중·장후)
             key = (urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query).get("key") or [""])[0]
             out = px_hit(key) or {}
@@ -4975,14 +5073,6 @@ class Handler(BaseHTTPRequestHandler):
                 out["err"] = repr(e)[:100]
             self.head()
             self.wfile.write(json.dumps(out, ensure_ascii=False).encode())
-        elif path == "/api/jpfinraw":                            # 옛 결산단신 실적 누계 — 빌드가 1Q18 부터의 분기로 되돌려 잇는다
-            self.head()
-            with JH_LOCK:
-                self.wfile.write(pack.dump_json({"x": JH["fin"]})[5:-1].encode())
-        elif path == "/api/guide":                               # 빌드가 받아 사이트 상세창의 가이던스 변천으로
-            self.head()
-            GD.revs("")
-            self.wfile.write(pack.dump_json({"jp": GD.own, "us": GU.own, "q": GQ.own, "r": GD.rev}).encode())
         elif path == "/api/segko":
             self.head()
             self.wfile.write(json.dumps(SEGKO, ensure_ascii=False).encode())
@@ -5029,7 +5119,9 @@ class Handler(BaseHTTPRequestHandler):
 def stats():
     """소스별 지연(초): 공개 → 감지 → 텔레그램."""
     out = {}
-    for e in S.events[-300:]:
+    with S.lock:
+        evs = list(S.last(300))
+    for e in evs:
         try:
             p = datetime.fromisoformat(e["published"])
             d = datetime.fromisoformat(e["detected"])
@@ -5113,7 +5205,7 @@ def main():
     import signal
     signal.signal(signal.SIGTERM, on_term)
     log("시작 — 판", os.environ.get("RAILWAY_GIT_COMMIT_SHA", "")[:7], "· 텔레그램", "켜짐" if TG_TOKEN else "꺼짐(TG_BOT_TOKEN 없음)", "· 구독", len(TG.subs))
-    shot.start(lambda: (H.html, H.D))
+    shot.start(lambda: (H.page(), dict(H.D, rows=H.rows_by_key)))
     for fn in (TG.poll, llm_selftest, disk_loop, watch_all):     # 감시는 watch_all 이 — /health 는 이력을 기다리지 않고 바로 답한다
         threading.Thread(target=fn, daemon=True, name=fn.__name__).start()
     ThreadingHTTPServer(("0.0.0.0", PORT), Handler).serve_forever()
