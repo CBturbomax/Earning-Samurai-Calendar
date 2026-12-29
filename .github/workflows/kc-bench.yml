@@ -14,8 +14,12 @@ jobs:
         include:
           - {id: ph, run: "PN=폰 node bench/kc.mjs https://localhost:8443 after"}
           - {id: pc, run: "PN=PC node bench/kc.mjs https://localhost:8443 after"}
-          - {id: phb, run: "PN=폰 N=2 node bench/kc.mjs https://localhost:8443 before"}
-          - {id: prof, run: "node bench/kcprof.mjs https://localhost:8443 after"}
+          - {id: phb, run: "PN=폰 node bench/kc.mjs https://localhost:8443 before"}
+          - {id: pcb, run: "PN=PC node bench/kc.mjs https://localhost:8443 before"}
+          - {id: wk, eng: webkit, run: "ENG=webkit PN=폰 STEP=24 node bench/kcfull.mjs https://localhost:8443"}
+          - {id: pic-ph, run: "PIC=1 ONLY=1 PN=폰 node bench/kcfull.mjs https://localhost:8443"}
+          - {id: pic-pc, run: "PIC=1 ONLY=1 PN=PC node bench/kcfull.mjs https://localhost:8443"}
+          - {id: mid, run: "PN=중간 STEP=24 node bench/kcfull.mjs https://localhost:8443"}
           - {id: full-ph-0, run: "PN=폰 PART=0/2 node bench/kcfull.mjs https://localhost:8443"}
           - {id: full-ph-1, run: "PN=폰 PART=1/2 node bench/kcfull.mjs https://localhost:8443"}
           - {id: full-pc-0, run: "PN=PC PART=0/2 node bench/kcfull.mjs https://localhost:8443"}
@@ -27,6 +31,7 @@ jobs:
         run: |
           npm i --silent --no-save --prefix /tmp/pw playwright@1.63.0
           openssl req -x509 -newkey rsa:2048 -nodes -keyout /tmp/k.pem -out /tmp/c.pem -days 2 -subj /CN=localhost 2>/dev/null
+          if [ "${{ matrix.eng }}" = webkit ]; then env -u PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD /tmp/pw/node_modules/.bin/playwright install --with-deps webkit > /dev/null 2>&1; fi
           bash bench/setup.sh
       - name: 재기
         env: {NODE_PATH: /tmp/pw/node_modules}
