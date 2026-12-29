@@ -12,5 +12,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends poppler-data &&
 WORKDIR /app
 COPY . /app
 # 작업 줄(스레드)이 스무 개 넘게 돌아 glibc 가 줄마다 메모리 구역을 따로 잡으며 부풀었다 — 둘로 묶는다(11/28 요금 줄이기).
-ENV PYTHONUNBUFFERED=1 DATA_DIR=/data MALLOC_ARENA_MAX=2
+# 큰 덩어리(이력 20MB·사이트 5MB)를 풀고 버린 자리를 glibc 가 쥐고 있지 않게 — 두 값을 적으면 기준이 저절로 32MB 까지 커지는 것이 꺼진다(12/29).
+ENV PYTHONUNBUFFERED=1 DATA_DIR=/data MALLOC_ARENA_MAX=2 MALLOC_MMAP_THRESHOLD_=131072 MALLOC_TRIM_THRESHOLD_=131072
 CMD ["python", "-u", "realtime/app.py"]
