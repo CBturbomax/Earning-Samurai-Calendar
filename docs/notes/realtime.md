@@ -117,13 +117,13 @@ MRK·PFE…) · 홍콩 대형 6곳. 그대로 빼는 것 — 미국 413곳 · �
 ③ `/health` 의 `memMB` 가 프로세스 이름별 메모리를 보여 준다 — RAM 이 왜 평균 3.7GB 인지 여기서 본다.
 ④ 그림 브라우저는 알림 올 때만 띄우고 끈다(빈 크로미움도 늘 360MB · 띄워서 찍고 끄는 데 2.3초). 11/28 실측 memMB: python 850 · claude(AI) 613(일본 부문
 메우기 300곳 한 번) · chrome 356. Railway 단가(그 달 Usage 로 역산): RAM 10달러/GB·월 · CPU 20달러/vCPU·월 · Egress 0.05달러/GB.
-⑤ **사이트 payload 를 회사별 JSON 조각으로 든다(`realtime/pack.py` · `PACK_D`, 11/28).** 회사별 묶음(fin·seg·ann·geo… 14개)은 `Packed`
+⑤ (**12/29 부터 메모리 대신 디스크에 두고 `PACK_D` 는 없앴다 — ⑭**) **사이트 payload 를 회사별 JSON 조각으로 든다(`realtime/pack.py` · `PACK_D`, 11/28).** 회사별 묶음(fin·seg·ann·geo… 14개)은 `Packed`
 (읽기 전용, 꺼낼 때 그 회사만 푼다), 풀기는 자식 프로세스에서(파이썬이 잘게 푼 메모리를 OS 에 잘 안 돌려줘서). 시험: 값 전부·그림 페이지
 글자까지 같음, 메모리 271→135MB. **되돌리기: Railway 변수 `PACK_D=0`**(코드 그대로 예전 방식). H.D 는 받을 때마다 통째로 바뀌고
 고쳐지지 않는다 — 복사(dict(...)) 없이 읽기만 한다.
    옛 결산단신 누계(JH fin·seg, `/data/jphist.json`)도 같은 스위치로 조각(`pack.PackedRW`: 회사 하나씩 덧붙이기 `jh_merge`, 저장·`/api/jpfinraw`·`jpsegraw` 는
    풀지 않고 이어 붙이기 `pack.dump_json`). 시험: 읽기·API·덧붙이기·저장 모두 예전과 같음.
-⑥ 가이던스 장부(`guide_jp`·`guide_us`·`guide_q`·`guide_rev_jp`)도 `PACK_D` 면 회사별 조각(`load_map`/`dump_map`, 꺼내 고쳐 다시 넣기).
+⑥ (12/29 부터 이것도 디스크 — ⑭) 가이던스 장부(`guide_jp`·`guide_us`·`guide_q`·`guide_rev_jp`)도 `PACK_D` 면 회사별 조각(`load_map`/`dump_map`, 꺼내 고쳐 다시 넣기).
    옛 스냅샷 `guidance_hist_jp.json`(1MB)은 `Guide.get` 이 부를 때마다 통째로 읽던 것을 한 번만. 예비 그림 `charts`(matplotlib 47MB)는 쓸 때만 import.
    Dockerfile `MALLOC_ARENA_MAX=2`(스레드 스무 개 넘게 — glibc 메모리 구역이 부풀지 않게). 시험: 장부 읽기·쓰기·API·파일이 예전과 같음.
 ⑦ **2시간마다 과거 메우기(`fill_loop`)는 기본 꺼짐**(회원님 11/28: 발표 때 업데이트만, 원하는 회사만 그때). 켜기 `FILL_LOOP=1`. 회사 지정 명령은 그대로.
@@ -140,7 +140,7 @@ MRK·PFE…) · 홍콩 대형 6곳. 그대로 빼는 것 — 미국 413곳 · �
    이제 AI(claude·codex)가 끝날 때마다, 그림 크로미움이 끝날 때마다 그 폴더의 큰 파일을 `posix_fadvise(DONTNEED)`(`brief.drop_bin_cache`). 다음 호출은 디스크에서 다시 읽는다.
    알림 기록(events.json, 5천 건·약 10MB)은 한 건마다 통째로 다시 쓰던 것을 20초 묶음으로(`Store.flush`, 꺼질 때 on_term 이 바로 쓴다).
 ⑪ (12/02) Railway 메모리 = cgroup anon + file + slab(같은 시각 539+146+52=737MB ↔ Railway 0.733GB). python 이 하루 반 새 314→482MB 로
-   다시 불었다 — 10분마다 payload 를 통째로 새로 풀어 빈자리가 쌓인 것. 이제 `pack.py diff`: 부모가 종목별 지문(md5 8바이트)을 넘기면
+   다시 불었다 — 10분마다 payload 를 통째로 새로 풀어 빈자리가 쌓인 것. 이제 `pack.py diff`(12/29 에 조각 번호표 견주기로 바뀜 — ⑭): 부모가 종목별 지문(md5 8바이트)을 넘기면
    자식은 **바뀐 종목만** 돌려주고(`pack_diff`), 부모는 안 바뀐 조각·열쇠·묶음을 예전 객체 그대로 쓴다(`apply_diff`). 지문은 self.D 와 같이 바꾼다.
    시험: 바뀜·빠짐·새로·차례 바뀜·rows 바뀜 5단계가 처음부터 푼 것과 같음, 보내는 조각 61,551→21, 8번 받아도 RSS 117MB 그대로.
    그림 조종 프로그램(site-packages/playwright/driver, node 63MB)도 그림 뒤 캐시에서 내린다. `/api/memx` 의 `netMBperDay`·`reqPerDay` 가
@@ -156,6 +156,15 @@ MRK·PFE…) · 홍콩 대형 6곳. 그대로 빼는 것 — 미국 413곳 · �
    `guide` 는 고쳐서 저장하므로 받은 바이트의 md5 를 `data/guide_src.json` 에 따로 적어 `rtget.get_tagged` 로 넘긴다. **`write_guide_site` 의 만드는 법을 고치면
    그 안의 `v` 를 올릴 것**(안 올리면 서버 자료가 바뀔 때까지 옛 결과가 남는다). `jpsegraw`(하루 26MB)는 돈이 몇 센트라 그대로 둔다.
    메모리: Dockerfile 에 `MALLOC_MMAP_THRESHOLD_`·`MALLOC_TRIM_THRESHOLD_`(128KB). 가짜 사이트로 이력 9번 다시 받기 — python 219→183MB, CPU 비슷.
+⑭ (12/29 밤) **회사별 자료·장부·지난 알림을 메모리에서 디스크로** — 회원님 "한 달 1달러, 효율의 끝을 보고 싶어". 메모리가 요금의 대부분(GB·월당 10달러)이라
+   하루 종일 들고 있던 것을 `/tmp/samurai-{PORT}.db`(임시 SQLite, `realtime/kv.py`)에 두고 볼 때 그 회사 한 줄만 꺼낸다. 껐다 켜면 새로 만든다 — **진짜 장부는 예전처럼 /data 의 JSON**.
+   - `pack.py`: 받기·풀기·견주기는 자식 프로세스(`refresh`·`map`·`jh`·`events`)가 하고 바로 DB 에 넣는다. 사이트 조각(data/co/)은 번호표가 바뀐 것만 받는다. `PACK_D=0` 되돌리기는 없앴다.
+   - `Store`: 최근 5일치 알림만 객체로, 나머지는 DB. 목록을 통째로 바꿀 땐 `S.reset`, 마지막은 `S.last`(`S.events` 에 직접 넣지 말 것).
+   - 큰 답(`/api/jpfinraw`·`guide`·`jpsegraw`)은 장부가 바뀌었을 때만 자식이 다시 만들어 압축 파일로 내준다. 내용·ETag 는 예전과 같다.
+   - `keep.py`: 몇 초마다 두드리는 곳(SEC·야후·TDnet·HKEX·보도자료 두 곳)은 연결을 이어 쓴다 — 하루 9만여 번의 새 연결(TLS)이 CPU 와 전송량을 먹었다. 두드리는 간격은 그대로다.
+   - `lean.c`: 켤 때 한 번 읽고 안 쓰는 실행 파일 조각을 10분마다 메모리에서 내린다(`LD_PRELOAD`, 자식에는 안 붙는다). `lean_loop` 는 1분마다 임시 DB 의 파일 캐시와 풀어 둔 메모리를 돌려준다.
+   - 시험: 옛 판과 답·그림 페이지·월차 알림·장부 파일 95항목이 같음, 프로그램 메모리 205→33MB(시험 환경) · 운영 280→78MB(켠 직후).
+   - 볼 곳: `/api/memx` 의 `cgMB`(shmem 이 크면 /tmp 가 메모리 디스크라는 뜻 — Railway 변수 `KV_PATH` 로 옮긴다)·`keep`(new 보다 reuse 가 훨씬 커야 정상). **되돌리기: 레일웨이에서 12/29 21:45 배포(b995995)로.**
 
 **영원히 빼는 회사 — `markets.BLOCKED`(12/3).** 회원님: "알람이든 어닝사무라이에서든 영원히 없앨 회사도 좀 하자 — 얘네 다 없애 버려."
 랜즈엔드 LE · 제네스코 GCO · DSC 홀딩스 DSC · 캘러리스 CAL, 같은 날 둘째 묶음 10곳(C3 AI·틸리스·빈패스트·크래커배럴·홍콩 교육주 등 — 목록은 markets.py). 한 목록이 세 곳을 막는다: 빌드(`drop_banks_reits` — 캘린더·검색·상세창) ·

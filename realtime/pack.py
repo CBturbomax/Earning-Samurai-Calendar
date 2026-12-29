@@ -1,98 +1,20 @@
-"""사이트 payload 를 회사별 JSON 조각으로 들고 있기 — 서버 메모리 850MB → 수십 MB.
+"""사이트 payload(data/co 조각 포함)를 읽어 되돌리기 + 실시간 서버의 자식 프로세스.
 
-서버는 사이트 payload(약 32MB JSON)를 통째로 파이썬 객체로 풀어 늘 들고 있었다. 11/28 실측 python 850MB,
-Railway RAM 은 GB·월 10달러. 회사별 묶음(fin·seg·ann·geo…, 열쇠가 'us:'·'jp:'·'hk:')은 회사 하나씩 JSON 바이트로
-두고 그 회사가 필요할 때만 푼다(Packed). 풀기는 자식 프로세스에서 한다 — 파이썬은 잘게 쪼갠 객체 수백 MB 를
-풀어도 OS 에 잘 돌려주지 않는다. 자식이 끝나면 그 메모리는 통째로 돌아간다.
-
-되돌리기: Railway 변수 PACK_D=0 → 예전처럼 통째로 푼다(app.History.refresh).
+서버는 사이트 자료·장부를 회사별 조각으로 디스크(kv.py)에 두고 그 회사가 필요할 때만 꺼낸다(11/28 메모리 850MB → 12/29 수십 MB).
+큰 JSON 을 푸는 일은 여기 맨 아래의 자식 프로세스가 한다 — 파이썬은 잘게 쪼갠 객체 수백 MB 를 풀어도 OS 에 잘 돌려주지 않는데,
+자식이 끝나면 그 메모리는 통째로 돌아간다.
 """
 import json
 import pickle
 import re
 import sys
-from collections.abc import Mapping
 
 _MKT = re.compile(r"^(us|jp|hk|kr|eu):")
 TAG = '<script id="payload" type="application/json">'
 
 
-class Packed(Mapping):
-    """읽기 전용 {종목: 값}. 값은 꺼낼 때마다 JSON 바이트에서 새로 푼다 — 꺼낸 것을 고쳐도 원본은 그대로."""
-
-    __slots__ = ("_raw",)
-
-    def __init__(self, raw):
-        self._raw = raw
-
-    def __getitem__(self, k):
-        return json.loads(self._raw[k])
-
-    def get(self, k, default=None):
-        b = self._raw.get(k)
-        return default if b is None else json.loads(b)
-
-    def __contains__(self, k):
-        return k in self._raw
-
-    def __iter__(self):
-        return iter(self._raw)
-
-    def __len__(self):
-        return len(self._raw)
-
-    def keys(self):
-        return self._raw.keys()
-
-
-class PackedRW(Packed):
-    """고쳐 쓸 수 있는 조각 — 옛 결산단신 누계(JH fin·seg)처럼 회사 하나씩 덧붙이는 것. 통째 JSON 은 풀지 않고 이어 붙인다."""
-
-    __slots__ = ()
-
-    def __setitem__(self, k, v):
-        self._raw[k] = _enc(v)
-
-    def merge(self, k, upd):
-        cur = self.get(k) or {}
-        cur.update(upd)
-        self[k] = cur
-
-    def to_json(self):
-        return "{" + ",".join(json.dumps(k, ensure_ascii=False) + ":" + b.decode("utf-8") for k, b in self._raw.items()) + "}"
-
-
 def _enc(x):
     return json.dumps(x, ensure_ascii=False, separators=(",", ":")).encode()
-
-
-def dump_json(d):
-    """조각이 섞인 dict -> JSON 글. 조각은 풀지 않고 그대로 이어 붙인다."""
-    parts = []
-    for k, v in d.items():
-        parts.append(json.dumps(k, ensure_ascii=False) + ":" + (v.to_json() if isinstance(v, PackedRW) else json.dumps(v, ensure_ascii=False)))
-    return "{" + ",".join(parts) + "}"
-
-
-def load_file_child(path):
-    """{열쇠: 값} JSON 파일 -> {열쇠: 바이트} (가이던스 장부 guide_jp·guide_us·guide_q·guide_rev_jp)"""
-    return {k: _enc(v) for k, v in json.loads(open(path, encoding="utf-8").read()).items()}
-
-
-def load_jh_child(path):
-    """jphist.json -> {"rest": 나머지, "fin": {종목: 바이트}, "seg": {...}}"""
-    d = json.loads(open(path, encoding="utf-8").read())
-    out = {"rest": {k: v for k, v in d.items() if k not in ("fin", "seg")}}
-    for k in ("fin", "seg"):
-        out[k] = {key: _enc(x) for key, x in (d.get(k) or {}).items()}
-    return out
-
-
-def load_jh(blob):
-    d = pickle.loads(blob)
-    jh = dict(d["rest"])
-    jh["fin"], jh["seg"] = PackedRW(d["fin"]), PackedRW(d["seg"])
-    return jh
 
 
 # ── 가벼운 페이지(12/24) ────────────────────────────────────────────────
@@ -204,92 +126,212 @@ def packable(v):
     return isinstance(v, dict) and len(v) > 50 and all(_MKT.match(str(x)) for x in list(v)[:50])
 
 
-def pack_payload(text, get=None):
-    """index.html 글 -> {"plain": 작은 것 그대로, "packed": {이름: {종목: JSON 바이트}}}"""
-    D = load_payload(text, get)
-    plain, packed = {}, {}
-    for k, v in D.items():
-        if packable(v):
-            packed[k] = {key: _enc(x) for key, x in v.items()}
+# ── 실시간 서버의 자식 프로세스 ─────────────────────────────────────────
+# 결과는 디스크(kv.py)에 바로 적고, 본 프로그램에는 작은 것만 표준출력(pickle)으로 돌려준다.
+def _get(url, ua="Mozilla/5.0", timeout=120, etag=None, net=None):
+    """-> (바이트, ETag). 304 면 (None, etag). net 에 받은 양을 적는다(본 프로그램의 /api/memx 셈에 더해진다)."""
+    import urllib.error
+    import urllib.parse
+    import urllib.request
+    hd = {"User-Agent": ua, "Accept-Encoding": "identity"}
+    if etag:
+        hd["If-None-Match"] = etag
+    host = urllib.parse.urlparse(url).hostname or "?"
+    if net is not None:
+        net["req " + host] = net.get("req " + host, 0) + 1
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=hd), timeout=timeout) as r:
+            b, et = r.read(), r.headers.get("ETag")
+    except urllib.error.HTTPError as e:
+        if e.code == 304:
+            return None, etag
+        raise
+    if net is not None:
+        net["in " + host] = net.get("in " + host, 0) + len(b)
+    return b, et
+
+
+def split_html(t):
+    """index.html -> (앞, 뒤). 가운데 payload 는 버리고 화면 틀(약 400KB)만."""
+    i = t.index(TAG)
+    i = t.index(">", i) + 1
+    return t[:i], t[t.index("</script>", i):]
+
+
+def read_site(c, where, net):
+    """사이트를 받아 바뀐 것만 고른다. -> (적을 것 [(묶음, {열쇠: (차례, 바이트)}, 지울 범위)], 차례, 작은 것 그대로, 조각 번호표, 화면 틀)
+    회사별 조각(data/co/)은 **번호표(v)가 바뀐 것만** 받는다 — 안 바뀐 조각은 지난번에 적은 그대로다."""
+    import time
+    import kv
+    if where.startswith("http"):
+        text = _get(where + "index.html?t=" + str(int(time.time())), timeout=90, net=net)[0].decode("utf-8", "replace")
+    else:
+        text = dir_get(where)("index.html")
+    P, page = payload_json(text), split_html(text)
+    del text
+    z, put, plain = P.get("lz"), [], {}
+    if z:
+        N, seen = len(z["v"]), kv.meta(c, "lz")
+        if not seen or len(seen["v"]) != N or seen["per"] != z["per"]:
+            seen = None
+        want = [i for i in range(N) if not seen or seen["v"][i] != z["v"][i]]
+        get, per = getter(where), {x: {} for x in z["per"]}
+        if want:
+            from concurrent.futures import ThreadPoolExecutor
+            with ThreadPoolExecutor(8) as ex:
+                for i, t in zip(want, ex.map(lambda i: get(f"{lz_name(i)}?v={z['v'][i]}"), want)):
+                    if net is not None:
+                        net["in co"] = net.get("in co", 0) + len(t)
+                    for j, (k, o) in enumerate(json.loads(t).items()):
+                        for x, v in o.items():
+                            per[x][k] = (i * 1000000 + j, _enc(v))
+        ws = set(want)
+        put = [(x, per[x], (lambda k: lz_no(k, N) in ws) if seen else None) for x in z["per"]]
+        order, rows, lz = z["ks"], rows_of(P["rowz"]) if "rowz" in P else P.get("rows"), {"v": z["v"], "per": z["per"]}
+    else:
+        order, rows, lz = list(P), P.get("rows"), None
+    names = {x for x, _, _ in put}
+    by = {}
+    for r in rows or []:                                         # 캘린더 줄은 회사별로 묶어 둔다
+        by.setdefault(f"{r[9]}:{r[1]}", []).append(r)
+    put.append(("rows", {k: (i, _enc(v)) for i, (k, v) in enumerate(by.items())}, None))
+    for k in order:
+        if k in names or k == "rows":
+            continue
+        v = P[k]
+        if packable(v) or k == "monthlyNum" and isinstance(v, dict):
+            put.append((k, {str(key): (i, _enc(x)) for i, (key, x) in enumerate(v.items())}, None))
         else:
             plain[k] = v
-    return {"plain": plain, "packed": packed, "order": list(D)}
+    return put, order, plain, lz, page
 
 
-def _h(b):
-    import hashlib
-    return hashlib.md5(b).digest()[:8]
+FILE_GROUPS = {"financials.json": (("FIN", "stocks"),), "caps.json": (("IND", "industries"), ("SECT", "sectors")),
+               "segments_jp.json": (("SEGRAW", "raw"),)}         # 서버가 회사 하나씩 찾아보는 파일은 풀어서 묶음으로도 둔다
+SEED = "guidance_hist_jp.json"
 
 
-def pack_diff(text, old, get=None):
-    """바뀐 것만 돌려준다(12/02). old = {"p": {이름: {종목: 지문}}, "q": {이름: 지문}} — 부모가 지금 가진 것의 지문.
-    10분마다 수만 개 조각을 통째로 새로 받아 부모 메모리에 빈자리가 쌓였다(314→482MB). 이제 바뀐 종목만 보내고,
-    종목 차례가 그대로면 차례도 안 보낸다(부모는 예전 열쇠·조각을 그대로 쓴다)."""
-    D = load_payload(text, get)
-    op, oq = old.get("p") or {}, old.get("q") or {}
-    out = {"order": list(D), "plain": {}, "same": [], "packed": {}}
-    for k, v in D.items():
-        if packable(v):
-            om = op.get(k) or {}
-            chg, hs = {}, {}
-            for key, x in v.items():
-                b = _enc(x)
-                h = _h(b)
-                if om.get(key) != h:
-                    chg[key], hs[key] = b, h
-            keys = None if list(om) == list(v) else list(v)
-            out["packed"][k] = {"keys": keys, "chg": chg, "h": hs}
-        else:
-            h = _h(_enc(v))
-            if oq.get(k) == h:
-                out["same"].append(k)
+def child_refresh(db, where, root, raw, files):
+    """서버의 '이력 새로 받기' 한 판 — 사이트와 저장소 data/ 파일들을 받아 바뀐 것만 적는다."""
+    import os
+    from pathlib import Path
+    import kv
+    c, net, log, out = kv.connect(db, 2048), {}, [], {"D": None, "changed": []}
+    try:
+        put, order, plain, lz, page = read_site(c, where, net)
+        first = not kv.meta(c, "site")
+        c.execute("BEGIN IMMEDIATE")
+        mon = {}
+        for g, new, scope in put:
+            ch = kv.sync(c, "D:" + g, new, scope)
+            if g == "monthlyNum" and not first:                  # 새 달이 나왔나 견주려면 바뀐 회사의 옛 값이 필요하다(site_mon_alerts)
+                mon = {k: json.loads(b) if b else None for k, b in ch.items()}
+        kv.sync(c, "page", {"head": (0, page[0].encode("utf-8")), "tail": (1, page[1].encode("utf-8"))})
+        kv.set_meta(c, "lz", lz)
+        kv.set_meta(c, "site", 1)
+        c.execute("COMMIT")
+        out["D"] = {"order": order, "plain": plain, "packed": [g for g, _, _ in put], "mon": None if first else mon}
+        del put, page
+    except Exception as e:                                       # noqa: BLE001
+        if c.in_transaction:
+            c.execute("ROLLBACK")
+        log.append(("이력: 사이트 payload 실패", repr(e)[:300]))
+    data = Path(root) / "data"
+    for fn in files:
+        try:
+            b = None
+            if raw:
+                b, et = _get(raw + fn, etag=kv.meta(c, "etag:" + fn) if (data / fn).exists() else None, net=net)
+            if b is not None:
+                j = json.loads(b)
+                # 통째로 갈아끼운다(11/13 나카니시 7716: 이 파일을 쓰는 도중에 결산단신 처리 쪽이 읽어 '앞 분기 없음'이 됐고,
+                # 3분기 숫자를 못 만들어 속보가 보류됐다). 임시 파일에 쓰고 이름을 바꾸면 읽는 쪽은 늘 온전한 파일을 본다.
+                tmp = data / (fn + ".part")
+                tmp.write_bytes(b)
+                os.replace(tmp, data / fn)
+                if et:
+                    kv.set_meta(c, "etag:" + fn, et)
+                out["changed"].append(fn)
+            elif (fn in FILE_GROUPS or fn == SEED) and not kv.meta(c, "file:" + fn):   # 켤 때 못 받았으면 이미지에 든 것으로
+                j = json.loads((data / fn).read_bytes())
             else:
-                out["plain"][k] = {"v": v, "h": h}
+                continue
+            for g, k in FILE_GROUPS.get(fn, ()) if fn != SEED else ((fn, None),):
+                d = j.get(k) or {} if k else j
+                c.execute("BEGIN IMMEDIATE")
+                kv.sync(c, g, {key: (i, _enc(v)) for i, (key, v) in enumerate(d.items())})
+                kv.set_meta(c, "file:" + fn, 1)
+                c.execute("COMMIT")
+            del j, b
+        except Exception as e:                                   # noqa: BLE001
+            if c.in_transaction:
+                c.execute("ROLLBACK")
+            log.append(("이력:", fn, "실패", repr(e)[:200]))
+    try:                                                         # 미국 회사의 stockanalysis 분기(scrape_live_us.sec_prior 가 쓴다) — 미국·분기·달러만
+        if {"financials_intl.json", "financials_intl_new.json"} & set(out["changed"]) or not kv.meta(c, "file:INTL"):
+            sys.path.insert(0, str(root))
+            from scrape_fin_intl import stocks_of
+            pts = {k[3:]: r["points"] for k, r in stocks_of(data / "financials_intl.json").items()
+                   if k[:3] == "us:" and r.get("points") and r.get("freq") == "Q" and (r.get("cur") or "USD") == "USD"}
+            c.execute("BEGIN IMMEDIATE")
+            kv.sync(c, "INTL", {k: (i, _enc(v)) for i, (k, v) in enumerate(pts.items())})
+            kv.set_meta(c, "file:INTL", 1)
+            c.execute("COMMIT")
+    except Exception as e:                                       # noqa: BLE001
+        if c.in_transaction:
+            c.execute("ROLLBACK")
+        log.append(("이력: 해외 분기 묶음 실패", repr(e)[:200]))
+    kv.done(c)
+    return dict(out, log=log, net=net)
+
+
+def child_map(db, path, g):
+    """{열쇠: 값} JSON 장부 -> 묶음 g"""
+    import kv
+    c = kv.connect(db, 2048)
+    d = json.loads(open(path, encoding="utf-8").read())
+    c.execute("BEGIN IMMEDIATE")
+    kv.sync(c, g, {k: (i, _enc(v)) for i, (k, v) in enumerate(d.items())})
+    c.execute("COMMIT")
+    kv.done(c)
+    return len(d)
+
+
+def child_events(db, path):
+    """events.json -> ev 표. 한 줄 = 알림 하나(파일에 적는 모양 그대로의 글). 돌려주는 것은 [(차례, 번호, 감지한 때)]"""
+    import kv
+    c, out = kv.connect(db, 2048), []
+    c.execute("BEGIN IMMEDIATE")
+    for n, e in enumerate(json.loads(open(path, encoding="utf-8").read())):
+        kv.pre_id(e)
+        c.execute("INSERT INTO ev(n, id, key, v) VALUES(?, ?, ?, ?)", (n, e["id"], e.get("key"), json.dumps(e, ensure_ascii=False).encode()))
+        out.append((n, e["id"], e.get("detected") or ""))
+    c.execute("COMMIT")
+    kv.done(c)
     return out
 
 
-def apply_diff(blob, oldD, oldH):
-    """pack_diff 결과 + 지금 가진 것 -> (새 D, 새 지문). 안 바뀐 조각·열쇠·작은 묶음은 예전 객체를 그대로 쓴다."""
-    d = pickle.loads(blob)
-    D, H = {}, {"p": {}, "q": {}}
-    op, oq = oldH.get("p") or {}, oldH.get("q") or {}
-    for k in d["order"]:
-        if k in d["packed"]:
-            info = d["packed"][k]
-            o = oldD.get(k)
-            oraw = o._raw if isinstance(o, Packed) else {}
-            om = op.get(k) or {}
-            keys = info["keys"] if info["keys"] is not None else list(om)
-            chg, hs = info["chg"], info["h"]
-            D[k] = Packed({kk: chg[kk] if kk in chg else oraw[kk] for kk in keys})
-            H["p"][k] = {kk: hs[kk] if kk in hs else om[kk] for kk in keys}
-        elif k in d["plain"]:
-            D[k] = d["plain"][k]["v"]
-            H["q"][k] = d["plain"][k]["h"]
-        else:                                                    # same
-            D[k] = oldD[k]
-            H["q"][k] = oq[k]
-    return D, H
-
-
-def unpickle(blob):
-    d = pickle.loads(blob)
-    return {k: Packed(d["packed"][k]) if k in d["packed"] else d["plain"][k] for k in d["order"]}   # 원래 차례 그대로
+def child_jh(db, path):
+    """jphist.json -> 묶음 JH:fin · JH:seg, 나머지는 돌려준다"""
+    import kv
+    c = kv.connect(db, 2048)
+    d = json.loads(open(path, encoding="utf-8").read())
+    c.execute("BEGIN IMMEDIATE")
+    for g in ("fin", "seg"):
+        kv.sync(c, "JH:" + g, {k: (i, _enc(v)) for i, (k, v) in enumerate((d.get(g) or {}).items())})
+    c.execute("COMMIT")
+    kv.done(c)
+    return {k: v for k, v in d.items() if k not in ("fin", "seg")}
 
 
 if __name__ == "__main__":                                      # 자식 프로세스 — 결과를 표준출력에 pickle 로
-    if sys.argv[1:2] == ["jh"]:                                  # pack.py jh <jphist.json>
-        sys.stdout.buffer.write(pickle.dumps(load_jh_child(sys.argv[2]), protocol=4))
-    elif sys.argv[1:2] == ["stocks"]:                            # pack.py stocks <financials.json> — "stocks" 만 종목별로
-        d = json.loads(open(sys.argv[2], encoding="utf-8").read()).get("stocks") or {}
-        sys.stdout.buffer.write(pickle.dumps({k: _enc(v) for k, v in d.items()}, protocol=4))
-    elif sys.argv[1:2] == ["file"]:                              # pack.py file <장부.json>
-        sys.stdout.buffer.write(pickle.dumps(load_file_child(sys.argv[2]), protocol=4))
-    elif sys.argv[1:2] == ["diff"]:                              # pack.py diff [사이트 주소] · 표준입력: [8바이트 길이][지문 pickle][index.html]
-        raw = sys.stdin.buffer.read()
-        n = int.from_bytes(raw[:8], "big")
-        old = pickle.loads(raw[8:8 + n]) if n else {}
-        sys.stdout.buffer.write(pickle.dumps(pack_diff(raw[8 + n:].decode("utf-8"), old,
-                                                       getter(sys.argv[2]) if len(sys.argv) > 2 else None), protocol=4))
-    else:                                                        # 표준입력 index.html
-        sys.stdout.buffer.write(pickle.dumps(pack_payload(sys.stdin.buffer.read().decode("utf-8")), protocol=4))
+    w, a = sys.argv[1], sys.argv[2:]
+    if w == "refresh":                                           # refresh <db> <사이트 주소나 폴더> <저장소 폴더> <raw 주소 또는 ''> <파일…>
+        r = child_refresh(a[0], a[1], a[2], a[3], a[4:])
+    elif w == "map":                                             # map <db> <장부.json> <묶음>
+        r = child_map(*a)
+    elif w == "events":                                          # events <db> <events.json>
+        r = child_events(*a)
+    elif w == "jh":                                              # jh <db> <jphist.json>
+        r = child_jh(*a)
+    sys.stdout.buffer.write(pickle.dumps(r, protocol=4))

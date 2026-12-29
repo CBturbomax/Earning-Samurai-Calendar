@@ -202,26 +202,16 @@ window.tgBuild = function (ev, gh) {
 
 
 _MKT = re.compile(r"^(us|jp|hk|kr|eu):")
-PAYLOAD_TAG = '<script id="payload" type="application/json">'
-
-
-def split_html(t):
-    """index.html -> (앞, 뒤). 가운데 payload(약 32MB)는 버리고 화면 틀(약 400KB)만 둔다."""
-    i = t.index(PAYLOAD_TAG)
-    i = t.index(">", i) + 1
-    return t[:i], t[t.index("</script>", i):]
-
-
 def slim(D, key):
     """그 회사 하나만 남긴 payload. 회사별 묶음(fin·seg·ann·geo…)은 그 회사 칸만, 캘린더 줄도 그 회사 것만.
     사이트 전체(36MB)를 띄운 탭은 메모리 750MB · 띄우기 6초였다(11/27) — 그림 한 장 찍는 데 3천 곳을 다 띄울 까닭이 없다."""
     code = key.split(":", 1)[1]
     out = {}
     for k, v in D.items():
-        if k == "rows":
-            out[k] = [r for r in v if f"{r[9]}:{r[1]}" == key]
-        elif k == "monthlyNum" and isinstance(v, dict):
-            out[k] = {c: x for c, x in v.items() if c == code}
+        if k == "rows":                                           # {종목: [캘린더 줄]}
+            out[k] = v.get(key) or []
+        elif k == "monthlyNum":
+            out[k] = {code: v[code]} if code in v else {}
         elif isinstance(v, Mapping) and not isinstance(v, dict) or \
                 isinstance(v, dict) and len(v) > 50 and all(_MKT.match(str(x)) for x in list(v)[:50]):
             out[k] = {key: v[key]} if key in v else {}             # 조각(pack.Packed)이든 dict 든 그 회사 칸만
@@ -295,7 +285,7 @@ def _worker(get_src):
 
 
 def start(get_src):
-    """get_src() -> ((앞, 뒤), payload dict) — split_html 의 화면 틀과 사이트 payload."""
+    """get_src() -> ((앞, 뒤), payload) — 화면 틀(pack.split_html)과 사이트 자료."""
     threading.Thread(target=_worker, args=(get_src,), daemon=True, name="shot").start()
 
 
