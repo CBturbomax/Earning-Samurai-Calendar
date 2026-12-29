@@ -1654,6 +1654,21 @@
      "src": "AI 판독: 실적 공고 외부 고객 매출 · https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0827/2026082700557.pdf"
     }
    ]
+  },
+  "hk:01611": {
+   "periods": [
+    {
+     "end": "2026-09-30",
+     "months": 6,
+     "v": {
+      "암호화폐 거래": 4108.476,
+      "암호화폐 거래소": 6.524,
+      "자산운용": 8.67,
+      "기타 서비스": 2.393
+     },
+     "src": "AI 판독: 실적 공고 외부 고객 매출 (연간 − 상반기) · https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1229/2026122901313.pdf"
+    }
+   ]
   }
  },
  "asked": {
@@ -2244,9 +2259,16 @@
    "ok": false,
    "why": "전년 같은 기간 손값 없음 (2025-06-30)",
    "n": 2
+  },
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1229/2026122901313.pdf": {
+   "key": "hk:01611",
+   "at": "2026-12-29",
+   "ok": true,
+   "why": "",
+   "n": 1
   }
  },
- "ts": "2026-12-29T08:24",
+ "ts": "2026-12-29T17:20",
  "back": {
   "hk:02359": {
    "names": [
