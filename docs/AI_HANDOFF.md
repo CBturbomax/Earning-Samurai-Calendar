@@ -174,7 +174,7 @@
 - **회원님 결정: 서버는 과거 데이터를 더 뒤지지 않는다 — 발표 때 업데이트만. 원하는 회사를 말하면 그때 콕 집어 찾는다.**
   `fill_loop`(2시간마다 부문·가이던스·IR 메우기)는 기본 꺼짐(`FILL_LOOP=1` 이면 켬). 회사 지정 명령(replay.txt: `segfill INTC,AMD` · `segfilljp N` · `jphist` · `guideaudit` · `irhist`)은 그대로.
   GitHub 쪽(무료) 빈칸 메우기는 손대지 않았다.
-- 서버에서 받아 가는 새 주소는 반드시 `rtget.get_json`(gzip). 새 장부·큰 데이터는 `pack` 조각으로. 되돌리기 `PACK_D=0`.
+- 서버에서 받아 가는 새 주소는 반드시 `rtget.get_json`(gzip). 새 장부·큰 데이터는 메모리에 들지 말고 `kv.py`(임시 SQLite)로 — `docs/notes/realtime.md` ⑭.
 
 ## 11/28 — 간판 주소 https://earning-samurai.github.io (되돌리지 말 것)
 - 회원님 단체 계정 `Earning-Samurai` 의 저장소 `earning-samurai.github.io` = `index.html`(실제 사이트를 iframe 으로 화면 가득) + `logo.jpg`. 주소 뒤 `?…#…` 은 그대로 넘긴다.
