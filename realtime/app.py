@@ -5187,6 +5187,14 @@ def disk_loop():
         time.sleep(6 * 3600)
 
 
+def lean_loop():
+    """1분마다: 임시 DB(/tmp) 를 읽고 남은 파일 캐시와 풀어 둔 메모리를 돌려준다 — 이력을 받을 때(10분~)만 비우니 그 사이 60MB 가 남아 있었다(12/29)."""
+    while True:
+        time.sleep(60)
+        safe(DB.drop_cache)
+        malloc_trim()
+
+
 def watch_all():
     """이력을 받고 감시를 시작한다. 이력 없이 시작하면 모든 회사가 「시총 모름」으로 적혀 이력이 돌아온 뒤에도 안 나간다(12/24) — 받을 때까지
     미룬다. 늦게 시작해도 켤 때 훑기가 12시간 치를 줍는다."""
@@ -5206,7 +5214,7 @@ def main():
     signal.signal(signal.SIGTERM, on_term)
     log("시작 — 판", os.environ.get("RAILWAY_GIT_COMMIT_SHA", "")[:7], "· 텔레그램", "켜짐" if TG_TOKEN else "꺼짐(TG_BOT_TOKEN 없음)", "· 구독", len(TG.subs))
     shot.start(lambda: (H.page(), dict(H.D, rows=H.rows_by_key)))
-    for fn in (TG.poll, llm_selftest, disk_loop, watch_all):     # 감시는 watch_all 이 — /health 는 이력을 기다리지 않고 바로 답한다
+    for fn in (TG.poll, llm_selftest, disk_loop, lean_loop, watch_all):     # 감시는 watch_all 이 — /health 는 이력을 기다리지 않고 바로 답한다
         threading.Thread(target=fn, daemon=True, name=fn.__name__).start()
     ThreadingHTTPServer(("0.0.0.0", PORT), Handler).serve_forever()
 
