@@ -1,0 +1,6 @@
+// 주가를 어디서 받으면 얼마나 걸리나: 서버 첫 번째·두 번째, 야후 바로
+import zlib from 'zlib';const S='https://earning-samurai-calendar-production.up.railway.app/api/px?key=',Y='https://query1.finance.yahoo.com/v8/finance/chart/',UA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
+const get=async(u,h)=>{const t=performance.now();try{const r=await fetch(u,{headers:h,signal:AbortSignal.timeout(40000)}),b=await r.text();return{s:r.status,t:((performance.now()-t)/1000).toFixed(2),b}}catch(e){return{s:String(e).slice(0,40),t:((performance.now()-t)/1000).toFixed(2),b:''}}};
+for(const k of process.argv[2].split(',')){const a=await get(S+k),c=await get(S+k),[m,q]=k.split(':'),s={us:q,jp:q+'.T',hk:q.replace(/^0+/,'').padStart(4,'0')+'.HK',tw:q+'.TW',se:q+'.ST'}[m],y=await get(Y+s+'?range=10y&interval=1d&events=div%2Csplits',{'User-Agent':UA});let d={};try{d=JSON.parse(a.b)}catch{}
+ console.log(`받기 ${k}: 서버 처음 ${a.t} (${a.s}, ${a.b.length}B, 압축 ${zlib.gzipSync(a.b).length}B, 날 ${d.pts?.length} 발표 ${d.ev?.length} 첫 ${d.pts?.[0]?.[0]} 끝 ${JSON.stringify(d.pts?.at(-1))}) 두 번째 ${c.t} | 야후 바로 ${y.t} (${y.s}, ${y.b.length}B)`);
+ if(process.env.DUMP?.split(',').includes(k))console.log('덩이 '+k+' '+zlib.gzipSync(a.b,{level:9}).toString('base64'));await new Promise(r=>setTimeout(r,1500))}
