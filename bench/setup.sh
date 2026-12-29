@@ -1,6 +1,5 @@
 set -e
 mkdir -p /tmp/w /tmp/out
-c(){ git clone -q --depth 1 -b $1 https://github.com/Shogun-CB/shogun-cb.github.io /tmp/w/$2; }
-c main before
-if git ls-remote --exit-code https://github.com/Shogun-CB/shogun-cb.github.io refs/heads/claude/keychart-faster-qfczci >/dev/null; then c claude/keychart-faster-qfczci after; fi
-ls /tmp/w
+git clone -q --depth 2 -b claude/keychart-faster-qfczci https://github.com/Shogun-CB/shogun-cb.github.io /tmp/w/after
+cp -r /tmp/w/after /tmp/w/before; cd /tmp/w/before; rm -rf keychart-samurai/co keychart-samurai/img/s; git show HEAD~1:keychart-samurai/index.html > keychart-samurai/index.html   # 같은 자료로 만든 고치기 전 화면
+wc -c /tmp/w/*/keychart-samurai/index.html
