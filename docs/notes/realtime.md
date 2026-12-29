@@ -151,6 +151,11 @@ MRK·PFE…) · 홍콩 대형 6곳. 그대로 빼는 것 — 미국 413곳 · �
    이제 `disk_loop` 가 6시간마다 10일 넘은 그림·남은 .tmp 를 지우고 「디스크」 줄(남은 양·큰 파일)을 남긴다. 그림 저장이 실패해도 알림은 간다.
    전송량: 빌드가 몇 분마다 받던 /api/segko·segs(하루 630MB)는 ETag — 저장소 사본(data/seg_ko_extra.json·segments_ai.json, 서버 바이트 그대로)
    의 md5 를 If-None-Match 로 보내 같으면 304(`rtget.get_json(have=)`, fresh.yml curl 도). 텔레그램 사진은 첫 방에만 올리고 다음 방은 file_id.
+⑬ (12/29) 하루 0.9GB 나가던 것의 3분의 2가 또 빌드의 `/api/jpfinraw`(170번 · 330MB, 12/23 뒤로 한 번도 안 바뀜)·`/api/guide`(180번 · 230MB)였다 —
+   `rtget.due` 로 여덟 번에 한 번만 받아도 받을 때마다 통째였다. 이제 둘 다 같으면 304: `jpfinraw` 는 `have=financials_jp_old.json`(서버 바이트 그대로),
+   `guide` 는 고쳐서 저장하므로 받은 바이트의 md5 를 `data/guide_src.json` 에 따로 적어 `rtget.get_tagged` 로 넘긴다. **`write_guide_site` 의 만드는 법을 고치면
+   그 안의 `v` 를 올릴 것**(안 올리면 서버 자료가 바뀔 때까지 옛 결과가 남는다). `jpsegraw`(하루 26MB)는 돈이 몇 센트라 그대로 둔다.
+   메모리: Dockerfile 에 `MALLOC_MMAP_THRESHOLD_`·`MALLOC_TRIM_THRESHOLD_`(128KB). 가짜 사이트로 이력 9번 다시 받기 — python 219→183MB, CPU 비슷.
 
 **영원히 빼는 회사 — `markets.BLOCKED`(12/3).** 회원님: "알람이든 어닝사무라이에서든 영원히 없앨 회사도 좀 하자 — 얘네 다 없애 버려."
 랜즈엔드 LE · 제네스코 GCO · DSC 홀딩스 DSC · 캘러리스 CAL, 같은 날 둘째 묶음 10곳(C3 AI·틸리스·빈패스트·크래커배럴·홍콩 교육주 등 — 목록은 markets.py). 한 목록이 세 곳을 막는다: 빌드(`drop_banks_reits` — 캘린더·검색·상세창) ·
