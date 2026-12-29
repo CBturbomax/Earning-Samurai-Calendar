@@ -4824,7 +4824,7 @@ def mem_detail():
     net = {k: round(v / 1e6 / hrs * 24, 1) for k, v in NET.most_common(25) if not k.startswith("req ")}
     reqs = {k: round(v / hrs * 24) for k, v in NET.items() if k.startswith("req ")}
     return {"netMBperDay": net, "reqPerDay": dict(sorted(reqs.items(), key=lambda kv: -kv[1])[:12]), "netHours": round(hrs, 1), "keep": keep.STAT,
-            "topMB": top, "cgMB": cg, "gcObjects": len(gc.get_objects()), "threads": threading.active_count(),
+            "topMB": top, "cgMB": cg, "anonMB": anon_map(), "gcObjects": len(gc.get_objects()), "threads": threading.active_count(),
             "cachedMB": [[round(b / 1e6, 1), f] for b, f in cached[:15]], "cachedTotalMB": round(sum(b for b, _ in cached) / 1e6)}
 
 
@@ -4872,6 +4872,29 @@ def malloc_trim():
         pass
 
 
+def cg_mb(k):
+    """서버 전체(cgroup) 메모리의 갈래 하나(MB). 못 읽으면 0."""
+    try:
+        return next(int(ln.split()[1]) >> 20 for ln in Path("/sys/fs/cgroup/memory.stat").read_text().splitlines() if ln.split()[0] == k)
+    except (OSError, StopIteration, ValueError, IndexError):
+        return 0
+
+
+def anon_map():
+    """진단: 이 프로그램이 쥔 메모리(anon, MB)가 어디인지 — [heap](작은 조각), mmap(파이썬 객체·큰 덩어리), stack, lib."""
+    out, name = collections.Counter(), ""
+    try:
+        for ln in open("/proc/self/smaps"):
+            h = re.match(r"[0-9a-f]+-[0-9a-f]+ \S+ \S+ \S+ \S+\s*(.*)", ln)
+            if h:
+                name = h[1] if h[1].startswith("[") else "lib" if h[1] else "mmap"
+            elif ln.startswith("Anonymous:"):
+                out[name] += int(ln.split()[1])
+    except OSError:
+        pass
+    return dict({k: v >> 10 for k, v in out.items() if v > 1024}, blocks=sys.getallocatedblocks(), modules=len(sys.modules))
+
+
 def drop_file_cache():
     """데이터 폴더 파일의 페이지 캐시를 놓아준다. Railway 는 파일 캐시도 메모리로 센다 — 11/30 /api/memx: file 157~260MB.
     서버가 알림 기록·장부를 자주 다시 써서 쌓인다. 파일 내용은 그대로(디스크에 있다), 다음에 읽을 때 디스크에서 다시 읽을 뿐."""
@@ -4880,12 +4903,13 @@ def drop_file_cache():
     # 크로미움·AI 요약(node) 프로그램 파일도 — 알림 때 띄우면 읽힌 채 캐시에 남는다(11/30: file 240MB 중 inactive 203MB 가 데이터 폴더가 아니었다).
     # 프로그램 폴더는 수천 개라 1MB 넘는 파일만.
     roots = [(DATA, 0), (ROOT / "data", 0), (Path.home() / ".cache" / "ms-playwright", 1 << 20),
-             (Path("/usr/local/lib/node_modules"), 1 << 20), (Path("/usr/lib/node_modules"), 1 << 20)]
+             (Path("/usr/local/lib/node_modules"), 1 << 20), (Path("/usr/lib/node_modules"), 1 << 20),
+             (ROOT / "index.html", 1 << 20), (Path("/usr/lib/x86_64-linux-gnu"), 1 << 20)]        # codex 가 띄우는 node(libnode·icu 80MB)·이미지에 든 index.html 43MB(12/29)
     for root, min_size in roots:
         if not root.exists():
             continue
         try:
-            files = [f for f in root.rglob("*") if f.is_file() and (not min_size or f.stat().st_size >= min_size)]
+            files = [root] if root.is_file() else [f for f in root.rglob("*") if f.is_file() and (not min_size or f.stat().st_size >= min_size)]
         except OSError:
             continue
         for f in files:
@@ -5191,7 +5215,7 @@ def lean_loop():
     """1분마다: 임시 DB(/tmp) 를 읽고 남은 파일 캐시와 풀어 둔 메모리를 돌려준다 — 이력을 받을 때(10분~)만 비우니 그 사이 60MB 가 남아 있었다(12/29)."""
     while True:
         time.sleep(60)
-        safe(DB.drop_cache)
+        safe(drop_file_cache if cg_mb("file") > 60 else DB.drop_cache)
         malloc_trim()
 
 
