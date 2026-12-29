@@ -29,6 +29,7 @@ for(const [pn,p] of Object.entries(P))if(!process.env.PN||process.env.PN==pn)for
    await act(pg,'뒤로','list',()=>tap(pg,'.nav a'),900);}
   await pg.close();pg=await open('');await info(pg,'다시 열기');const k0=CO[0];await act(pg,'다시 열고 '+k0,k0,()=>tap(pg,`.hm a[href="#${k0}"]`));
   const nx=await pg.evaluate(()=>document.querySelectorAll('.nav span a')[1].getAttribute('href').slice(1));await act(pg,'다음 회사',nx,()=>tap(pg,'.nav span a:nth-child(2)'));await pg.close();
+  await ctx.clearCookies();pg=await open('');await act(pg,'열자마자 us-ROIV','us-ROIV',()=>tap(pg,'.hm a[href="#us-ROIV"]'));await pg.close();
   pg=await open('#'+k0);await info(pg,'주소로 '+k0);await pg.close();await ctx.close();}
  R[pn+' '+v]=S;for(const k in S){const m=f=>med(S[k].map(x=>x[f]));console.log(`잼 ${pn} ${v} ${k}: `+(k.includes('열기')||k.startsWith('주소로')?`보임 ${z(m('vis'))} 첫그림 ${z(m('fcp'))} | 그때까지 ${m('kb0')}KB 모두 ${m('kb')}KB 힙 ${m('heap')}MB`:`보임 ${z(m('vis'))} 차트 ${z(m('ch'))} 주가 ${z(m('px'))} 다그림 ${z(m('all'))} 멈춘시간 ${z(m('lt'))}`)+' | '+S[k].map(x=>z(x.vis)).join(' '))}
  const all=Object.keys(S).filter(k=>/^누르기/.test(k)).flatMap(k=>S[k].map(x=>x.vis));console.log(`★ ${pn} ${v} 누르기 가운데 ${z(med(all))} 가장 느림 ${z(Math.max(...all))} 오류 ${[...errs].join('|')||'없음'}`)}
