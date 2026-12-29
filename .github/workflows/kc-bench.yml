@@ -15,6 +15,10 @@ jobs:
           - {id: ph, run: "PN=폰 node bench/kc.mjs https://localhost:8443 before after"}
           - {id: pc, run: "PN=PC node bench/kc.mjs https://localhost:8443 before after"}
           - {id: prof, run: "node bench/kcprof.mjs https://localhost:8443 after"}
+          - {id: full-ph-0, run: "PN=폰 PART=0/2 node bench/kcfull.mjs https://localhost:8443"}
+          - {id: full-ph-1, run: "PN=폰 PART=1/2 node bench/kcfull.mjs https://localhost:8443"}
+          - {id: full-pc-0, run: "PN=PC PART=0/2 node bench/kcfull.mjs https://localhost:8443"}
+          - {id: full-pc-1, run: "PN=PC PART=1/2 node bench/kcfull.mjs https://localhost:8443"}
     steps:
       - uses: actions/checkout@v4
       - name: 준비
