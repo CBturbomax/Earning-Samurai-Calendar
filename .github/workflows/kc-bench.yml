@@ -13,19 +13,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {id: ph-before, run: "PN=폰 node bench/kc.mjs https://localhost:8443 before"}
-          - {id: ph-after, run: "PN=폰 node bench/kc.mjs https://localhost:8443 after"}
-          - {id: pc-before, run: "PN=PC node bench/kc.mjs https://localhost:8443 before"}
-          - {id: pc-after, run: "PN=PC node bench/kc.mjs https://localhost:8443 after"}
-          - {id: px-ph-after, run: "PN=폰 WAIT=1500 node bench/pxpress.mjs https://localhost:8443/after/keychart-samurai/ 후 jp-7747,us-CRWD,jp-9983,hk-02359,us-ABNB,us-COST"}
-          - {id: px-pc-after, run: "PN=PC WAIT=1500 node bench/pxpress.mjs https://localhost:8443/after/keychart-samurai/ 후 jp-7747,us-SHOP,jp-4180,hk-09633,us-SN,us-GOOG"}
-          - {id: wk, eng: webkit, run: "ENG=webkit PN=폰 STEP=24 node bench/kcfull.mjs https://localhost:8443"}
-          - {id: full-ph-0, run: "PN=폰 PART=0/3 node bench/kcfull.mjs https://localhost:8443"}
-          - {id: full-ph-1, run: "PN=폰 PART=1/3 node bench/kcfull.mjs https://localhost:8443"}
-          - {id: full-ph-2, run: "PN=폰 PART=2/3 node bench/kcfull.mjs https://localhost:8443"}
-          - {id: full-pc-0, run: "PN=PC PART=0/3 node bench/kcfull.mjs https://localhost:8443"}
-          - {id: full-pc-1, run: "PN=PC PART=1/3 node bench/kcfull.mjs https://localhost:8443"}
-          - {id: full-pc-2, run: "PN=PC PART=2/3 node bench/kcfull.mjs https://localhost:8443"}
+          - {id: px-ph, run: "PN=폰 WAIT=1200 node bench/pxpress.mjs https://shogun-cb.github.io/keychart-samurai/ 실제 jp-7747,jp-7453,us-CRWD,jp-9983,hk-02359,us-ABNB,jp-6501,us-COST,jp-4194"}
+          - {id: px-pc, run: "PN=PC WAIT=1200 node bench/pxpress.mjs https://shogun-cb.github.io/keychart-samurai/ 실제 jp-7747,jp-8050,us-SHOP,jp-4180,hk-09633,us-SN,jp-7936,us-GOOG,jp-6098"}
+          - {id: all-390-0, run: "W=390 node bench/live.mjs https://shogun-cb.github.io/keychart-samurai/ 0/3"}
+          - {id: all-390-1, run: "W=390 node bench/live.mjs https://shogun-cb.github.io/keychart-samurai/ 1/3"}
+          - {id: all-390-2, run: "W=390 node bench/live.mjs https://shogun-cb.github.io/keychart-samurai/ 2/3"}
+          - {id: all-1280-0, run: "W=1280 node bench/live.mjs https://shogun-cb.github.io/keychart-samurai/ 0/3"}
+          - {id: all-1280-1, run: "W=1280 node bench/live.mjs https://shogun-cb.github.io/keychart-samurai/ 1/3"}
+          - {id: all-1280-2, run: "W=1280 node bench/live.mjs https://shogun-cb.github.io/keychart-samurai/ 2/3"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
