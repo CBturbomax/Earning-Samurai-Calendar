@@ -7,7 +7,7 @@ function sum(p,t0){const N=new Map(p.nodes.map(n=>[n.id,n])),par=new Map();for(c
  const top=(o,n)=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,n);return {inc:top(inc,45).map(([k,v])=>`${k} ${Math.round(v)}ms [${first[k]}~${last[k]}]`),self:top(self,22).map(([k,v])=>`${k} ${Math.round(v)}ms`)}}
 for(const j of jobs){const i=j.indexOf(':'),vs=j.slice(0,i),url=j.slice(i+1),s=S[vs.split('/')[1]];
  const ctx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:3,isMobile:true,hasTouch:true,ignoreHTTPSErrors:true,locale:'ko-KR',timezoneId:'Asia/Seoul'});await ctx.route(/railway\.app/,r=>r.abort());
- const pg=await ctx.newPage(),c=await ctx.newCDPSession(pg);await c.send('Network.enable');await c.send('Network.emulateNetworkConditions',{offline:false,latency:80,downloadThroughput:2.5e6,uploadThroughput:1.25e6});await c.send('Emulation.setCPUThrottlingRate',{rate:4});
+ const pg=await ctx.newPage();await pg.addInitScript(()=>Object.defineProperty(navigator,'webdriver',{get:()=>false}));const c=await ctx.newCDPSession(pg);await c.send('Network.enable');await c.send('Network.emulateNetworkConditions',{offline:false,latency:80,downloadThroughput:2.5e6,uploadThroughput:1.25e6});await c.send('Emulation.setCPUThrottlingRate',{rate:4});
  const net=[];let n0=Date.now();c.on('Network.requestWillBeSent',e=>net.push([Date.now()-n0,'→',e.request.url.slice(-46)]));c.on('Network.loadingFinished',e=>net.push([Date.now()-n0,'✓',e.requestId,Math.round(e.encodedDataLength/1024)+'KB']));
  await c.send('Profiler.enable');await c.send('Profiler.setSamplingInterval',{interval:500});await c.send('Profiler.start');n0=Date.now();
  await pg.goto(base+url,{waitUntil:'commit'});await pg.waitForTimeout(6000);

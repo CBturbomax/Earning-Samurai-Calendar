@@ -7,24 +7,23 @@ permissions:
 jobs:
   bench:
     runs-on: ubuntu-latest
-    timeout-minutes: 14
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
         include:
-          - {id: earn-last, tool: run, prof: "", runs: 4, jobs: "before/earn:/before/earn/ after/earn:/after/earn/"}
-          - {id: look-earn, tool: look, prof: "", runs: 1, vv: "before,after", jobs: "earn"}
-          - {id: bot, tool: bot, prof: "", runs: 1, jobs: ""}
+          - {id: livebot, tool: livebot, prof: "", jobs: ""}
     steps:
       - uses: actions/checkout@v4
       - name: 준비
         env: {PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"}
         run: |
           npm i --silent --no-save --prefix /tmp/pw playwright@1.63.0
+          if [ "${{ matrix.eng }}" = webkit ]; then env -u PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD /tmp/pw/node_modules/.bin/playwright install --with-deps webkit > /dev/null 2>&1; fi
           openssl req -x509 -newkey rsa:2048 -nodes -keyout /tmp/k.pem -out /tmp/c.pem -days 2 -subj /CN=localhost 2>/dev/null
           bash bench/setup.sh > /dev/null
       - name: 재기
-        env: {NODE_PATH: /tmp/pw/node_modules, NAME: "${{ matrix.id }}", TOOL: "${{ matrix.tool }}", PROF: "${{ matrix.prof }}", N: "${{ matrix.runs }}", JOBS: "${{ matrix.jobs }}", VV: "${{ matrix.vv }}"}
+        env: {NODE_PATH: /tmp/pw/node_modules, NAME: "${{ matrix.id }}", TOOL: "${{ matrix.tool }}", PROF: "${{ matrix.prof }}", N: "${{ matrix.runs }}", JOBS: "${{ matrix.jobs }}", VV: "${{ matrix.vv }}", ENG: "${{ matrix.eng }}"}
         run: bash bench/go.sh
       - uses: actions/upload-artifact@v4
         if: always()
