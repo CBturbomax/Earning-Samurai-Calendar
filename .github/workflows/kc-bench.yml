@@ -5,40 +5,31 @@ on:
 permissions:
   contents: read
 jobs:
-  seed:
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@v4
-      - run: |
-          git clone -q --depth 1 -b claude/keychart-faster-qfczci https://github.com/Shogun-CB/shogun-cb.github.io /tmp/s
-          python3 -u bench/seed.py /tmp/s/keychart-samurai
-          node bench/allcmp.cjs /tmp/s/keychart-samurai /tmp/seed/raw /tmp/seed/px | sed 's/^/★줄임 /'
-          tar -C /tmp/seed -cJf /tmp/px.txz px; ls -la /tmp/px.txz; base64 -w 60000 /tmp/px.txz | awk '{print "덩이 px "NR" "$0}'
-      - uses: actions/upload-artifact@v4
-        with: {name: seed, path: /tmp/seed, retention-days: 3}
   bench:
-    needs: seed
     runs-on: ubuntu-latest
     timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
         include:
-          - {id: ph, run: "PN=폰 node bench/kc.mjs https://localhost:8443 before after"}
-          - {id: pc, run: "PN=PC node bench/kc.mjs https://localhost:8443 before after"}
-          - {id: px-ph, run: "PN=폰 WAIT=2500 node bench/pxpress.mjs https://localhost:8443/after/keychart-samurai/ 후 jp-7747,jp-7453,us-CRWD,jp-9983,hk-02359,us-ABNB,jp-6501,us-COST,jp-4194"}
-          - {id: px-pc, run: "PN=PC WAIT=2500 node bench/pxpress.mjs https://localhost:8443/after/keychart-samurai/ 후 jp-7747,jp-8050,us-SHOP,jp-4180,hk-09633,us-SN,jp-7936,us-GOOG,jp-6098"}
-          - {id: wk, eng: webkit, run: "ENG=webkit PN=폰 STEP=24 node bench/kcfull.mjs https://localhost:8443"}
-          - {id: mid, run: "PN=중간 STEP=24 node bench/kcfull.mjs https://localhost:8443"}
+          - {id: ph, run: "PN=폰 node bench/kc.mjs https://localhost:8443 after"}
+          - {id: pc, run: "PN=PC node bench/kc.mjs https://localhost:8443 after"}
           - {id: full-ph-0, run: "PN=폰 PART=0/2 node bench/kcfull.mjs https://localhost:8443"}
-          - {id: full-ph-1, run: "PN=폰 PART=1/2 node bench/kcfull.mjs https://localhost:8443"}
           - {id: full-pc-0, run: "PN=PC PART=0/2 node bench/kcfull.mjs https://localhost:8443"}
-          - {id: full-pc-1, run: "PN=PC PART=1/2 node bench/kcfull.mjs https://localhost:8443"}
+          - {id: st-pc-before-0, run: "PN=PC node bench/stuck.mjs https://localhost:8443 before 14"}
+          - {id: st-pc-before-1, run: "PN=PC node bench/stuck.mjs https://localhost:8443 before 14"}
+          - {id: st-pc-before-2, run: "PN=PC node bench/stuck.mjs https://localhost:8443 before 14"}
+          - {id: st-pc-after-0, run: "PN=PC node bench/stuck.mjs https://localhost:8443 after 14"}
+          - {id: st-pc-after-1, run: "PN=PC node bench/stuck.mjs https://localhost:8443 after 14"}
+          - {id: st-pc-after-2, run: "PN=PC node bench/stuck.mjs https://localhost:8443 after 14"}
+          - {id: st-ph-before-0, run: "PN=폰 node bench/stuck.mjs https://localhost:8443 before 14"}
+          - {id: st-ph-before-1, run: "PN=폰 node bench/stuck.mjs https://localhost:8443 before 14"}
+          - {id: st-ph-before-2, run: "PN=폰 node bench/stuck.mjs https://localhost:8443 before 14"}
+          - {id: st-ph-after-0, run: "PN=폰 node bench/stuck.mjs https://localhost:8443 after 14"}
+          - {id: st-ph-after-1, run: "PN=폰 node bench/stuck.mjs https://localhost:8443 after 14"}
+          - {id: st-ph-after-2, run: "PN=폰 node bench/stuck.mjs https://localhost:8443 after 14"}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with: {name: seed, path: /tmp/seed}
       - name: 준비
         env: {PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"}
         run: |
