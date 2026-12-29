@@ -1,0 +1,32 @@
+name: 키차트 속도 재기 (임시 가지)
+on:
+  push:
+    branches: ['claude/keychart-faster-qfczci']
+permissions:
+  contents: read
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {id: time, run: "node bench/kc.mjs https://localhost:8443 before"}
+          - {id: prof, run: "node bench/kcprof.mjs https://localhost:8443 before"}
+    steps:
+      - uses: actions/checkout@v4
+      - name: 준비
+        env: {PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"}
+        run: |
+          npm i --silent --no-save --prefix /tmp/pw playwright@1.63.0
+          openssl req -x509 -newkey rsa:2048 -nodes -keyout /tmp/k.pem -out /tmp/c.pem -days 2 -subj /CN=localhost 2>/dev/null
+          bash bench/setup.sh
+      - name: 재기
+        env: {NODE_PATH: /tmp/pw/node_modules}
+        run: |
+          MAXAGE=0 node bench/server.mjs /tmp/w 8443 & sleep 1
+          ${{ matrix.run }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "out-${{ matrix.id }}", path: /tmp/out, retention-days: 7, if-no-files-found: ignore}
