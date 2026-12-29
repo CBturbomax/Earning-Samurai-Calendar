@@ -12,18 +12,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {id: ph, run: "PN=폰 node bench/kc.mjs https://localhost:8443 after"}
-          - {id: pc, run: "PN=PC node bench/kc.mjs https://localhost:8443 after"}
-          - {id: phb, run: "PN=폰 node bench/kc.mjs https://localhost:8443 before"}
-          - {id: pcb, run: "PN=PC node bench/kc.mjs https://localhost:8443 before"}
-          - {id: wk, eng: webkit, run: "ENG=webkit PN=폰 STEP=24 node bench/kcfull.mjs https://localhost:8443"}
-          - {id: pic-ph, run: "PIC=1 ONLY=1 PN=폰 node bench/kcfull.mjs https://localhost:8443"}
-          - {id: pic-pc, run: "PIC=1 ONLY=1 PN=PC node bench/kcfull.mjs https://localhost:8443"}
-          - {id: mid, run: "PN=중간 STEP=24 node bench/kcfull.mjs https://localhost:8443"}
-          - {id: full-ph-0, run: "PN=폰 PART=0/2 node bench/kcfull.mjs https://localhost:8443"}
-          - {id: full-ph-1, run: "PN=폰 PART=1/2 node bench/kcfull.mjs https://localhost:8443"}
-          - {id: full-pc-0, run: "PN=PC PART=0/2 node bench/kcfull.mjs https://localhost:8443"}
-          - {id: full-pc-1, run: "PN=PC PART=1/2 node bench/kcfull.mjs https://localhost:8443"}
+          - {id: live-ph, run: "PN=폰 node bench/kc.mjs https://localhost:8443 https://shogun-cb.github.io/keychart-samurai/"}
+          - {id: live-pc, run: "PN=PC node bench/kc.mjs https://localhost:8443 https://shogun-cb.github.io/keychart-samurai/"}
+          - {id: all-390-0, run: "W=390 node bench/live.mjs https://shogun-cb.github.io/keychart-samurai/ 0/3"}
+          - {id: all-390-1, run: "W=390 node bench/live.mjs https://shogun-cb.github.io/keychart-samurai/ 1/3"}
+          - {id: all-390-2, run: "W=390 node bench/live.mjs https://shogun-cb.github.io/keychart-samurai/ 2/3"}
+          - {id: all-1280-0, run: "W=1280 node bench/live.mjs https://shogun-cb.github.io/keychart-samurai/ 0/3"}
+          - {id: all-1280-1, run: "W=1280 node bench/live.mjs https://shogun-cb.github.io/keychart-samurai/ 1/3"}
+          - {id: all-1280-2, run: "W=1280 node bench/live.mjs https://shogun-cb.github.io/keychart-samurai/ 2/3"}
     steps:
       - uses: actions/checkout@v4
       - name: 준비
