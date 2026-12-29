@@ -1,4 +1,4 @@
-// 회사를 눌러 '주가와 사건' 칸이 화면에 보일 때까지.  PN=폰|PC node pxpress.mjs <주소> <이름> <회사,회사...>   (서버를 흉내 내지 않고 실제 서버에 묻는다)
+// 회사를 눌러 '주가와 사건' 칸이 화면에 보일 때까지.  PN=폰|PC node pxpress.mjs <주소> <이름> <회사,회사...>   (서버를 흉내 내지 않고 실제 서버에 묻는다) (차례 바꾼 판)
 import {createRequire} from 'module';const {chromium}=createRequire(import.meta.url)('playwright');
 const [,,U,nm,list]=process.argv,PN=process.env.PN||'폰',p={폰:{vp:{width:390,height:844},dsf:3,mobile:true,cpu:4,down:20,lat:80},PC:{vp:{width:1440,height:900},dsf:1,mobile:false,cpu:1,down:50,lat:40}}[PN];
 const med=a=>{a=a.slice().sort((x,y)=>x-y);return a[a.length>>1]},z=x=>x==null?'-':(x/1000).toFixed(2);
