@@ -6122,6 +6122,96 @@
    "kind": "잠정실적",
    "rcept_no": "20261029900465",
    "upcoming": false
+  },
+  {
+   "code": "018260",
+   "q": "3Q25",
+   "date": "2025-10-30",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20251030800099",
+   "upcoming": false
+  },
+  {
+   "code": "018260",
+   "q": "4Q25",
+   "date": "2026-01-22",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20260122800108",
+   "upcoming": false
+  },
+  {
+   "code": "018260",
+   "q": "1Q26",
+   "date": "2026-04-23",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20260423800121",
+   "upcoming": false
+  },
+  {
+   "code": "018260",
+   "q": "2Q26",
+   "date": "2026-07-30",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20260730800152",
+   "upcoming": false
+  },
+  {
+   "code": "018260",
+   "q": "3Q26",
+   "date": "2026-10-29",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20261029800090",
+   "upcoming": false
+  },
+  {
+   "code": "064400",
+   "q": "3Q25",
+   "date": "2025-10-30",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20251030800074",
+   "upcoming": false
+  },
+  {
+   "code": "064400",
+   "q": "4Q25",
+   "date": "2026-01-27",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20260127800088",
+   "upcoming": false
+  },
+  {
+   "code": "064400",
+   "q": "1Q26",
+   "date": "2026-04-30",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20260430800132",
+   "upcoming": false
+  },
+  {
+   "code": "064400",
+   "q": "2Q26",
+   "date": "2026-07-31",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20260731800155",
+   "upcoming": false
+  },
+  {
+   "code": "064400",
+   "q": "3Q26",
+   "date": "2026-10-30",
+   "time": null,
+   "kind": "잠정실적",
+   "rcept_no": "20261030800194",
+   "upcoming": false
   }
  ]
 }
