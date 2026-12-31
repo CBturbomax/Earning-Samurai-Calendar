@@ -1,6 +1,6 @@
 {
  "source": "stockanalysis.com 개요 페이지의 다음 발표일 (scrape_eu.py)",
- "ts": "2026-12-31T13:30",
+ "ts": "2026-12-31T22:52",
  "companies": {
   "OR": {
    "name": "로레알",
@@ -112,7 +112,7 @@
    "en": "BE Semiconductor",
    "sector": "반도체",
    "cur": "EUR",
-   "cap": 11345230874.0
+   "cap": 11345231681.0
   },
   "IFX": {
    "name": "인피니언",
@@ -126,7 +126,7 @@
    "en": "STMicroelectronics",
    "sector": "반도체",
    "cur": "USD",
-   "cap": 37399957915.0
+   "cap": 37399957914.0
   },
   "ATS": {
    "name": "AT&S",
