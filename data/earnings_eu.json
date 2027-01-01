@@ -1,6 +1,6 @@
 {
  "source": "stockanalysis.com 개요 페이지의 다음 발표일 (scrape_eu.py)",
- "ts": "2026-12-31T22:52",
+ "ts": "2027-01-01T13:58",
  "companies": {
   "OR": {
    "name": "로레알",
@@ -28,14 +28,14 @@
    "en": "Interparfums",
    "sector": "화장품·미용",
    "cur": "EUR",
-   "cap": 3000972246.0
+   "cap": 3000972247.0
   },
   "PUIG": {
    "name": "푸이그",
    "en": "Puig Brands",
    "sector": "화장품·미용",
    "cur": "EUR",
-   "cap": 11998122049.0
+   "cap": 11998122050.0
   },
   "MC": {
    "name": "LVMH",
@@ -98,7 +98,7 @@
    "en": "ASML",
    "sector": "반도체",
    "cur": "EUR",
-   "cap": 491439810717.0
+   "cap": 491439810718.0
   },
   "ASM": {
    "name": "ASMI",
@@ -450,6 +450,14 @@
    "code": "PRY",
    "name": "Prysmian",
    "sector": "전력기기·전선",
+   "upcoming": true,
+   "est": false
+  },
+  {
+   "date": "2027-03-10",
+   "code": "ITX",
+   "name": "Inditex",
+   "sector": "명품·의류",
    "upcoming": true,
    "est": false
   },
