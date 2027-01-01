@@ -295,7 +295,7 @@ def main():
 
     today = date.today().isoformat()
     stocks = dict(old)
-    got, streak = 0, 0
+    got, streak, kept = 0, 0, 0
     for i, code in enumerate(todo):
         rec = None
         try:
@@ -311,6 +311,11 @@ def main():
             continue                          # 막힌 종목은 기록을 건드리지 않는다
         if rec:
             got += 1
+        elif (old.get(code) or {}).get("names"):
+            # 전에 받아 둔 회사인데 이번엔 빈손 — 저쪽 페이지가 바뀌거나 닫힌 것이다. 옛 분기를 지우지 않는다
+            # (12/30 에 남아 있던 33곳이 한꺼번에 지워져 테크사무라이 클라우드 차트 갱신까지 멈췄다)
+            rec = dict(old[code])
+            kept += 1
         else:
             rec = {}                          # 부문을 안 나누는 회사
         rec["v"] = SEG_VER
@@ -322,6 +327,8 @@ def main():
                            encoding="utf-8")
         time.sleep(PAUSE)
 
+    if kept:
+        print(f"  이번엔 빈손이라 옛 기록을 그대로 둔 종목 {kept}")
     have = {k: v for k, v in stocks.items() if v.get("names")}
     payload = {
         "source": "stockanalysis.com (사업부별 매출)",
