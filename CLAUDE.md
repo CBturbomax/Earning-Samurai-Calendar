@@ -64,7 +64,7 @@ scrape_desc.py    ─> desc.json            ┘
 | 어느 파일을 고쳐야 하는지 모를 때 | `docs/notes/where-to-edit.md` |
 | 수집기·빌드를 손으로 돌려 볼 때(명령 모음) | `docs/notes/commands.md` |
 | 세 시장 공통 규칙(행 형식 · 은행·리츠 제외 · 조용한 0건 · 수집 구멍 · 휴장) | `docs/notes/general.md` |
-| 화면(`build.py` 의 TEMPLATE — CSS·필터·배지·피드·검색·YoY 축·폰 화면) | `docs/notes/screen.md` |
+| 화면(`motion.js` · `build.py` 의 TEMPLATE — CSS·필터·배지·피드·검색·YoY 축·폰 화면) | `docs/notes/screen.md` |
 | 회사 한글명·음차(`translit.py` · `companies*.py`) | `docs/notes/names.md` |
 | 미국 일정·8-K 속보·보도자료 숫자(`scrape_us.py` · `scrape_live_us.py` · `pr_table.py` · `scrape_us_fpi.py`) | `docs/notes/us.md` |
 | 일본 일정·시각(`scrape.py` · `scrape_jp_sched.py` · `scrape_jp_tdnet.py` · `scrape_jp_time.py`) | `docs/notes/jp.md` |

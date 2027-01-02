@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths: &watched
       - '*.py'
+      - 'motion.js'
       - 'realtime/**'
       - 'us-trade/**'
       - 'japan-exports/**'
