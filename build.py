@@ -11809,6 +11809,7 @@ input[type=search]:focus { outline:2px solid var(--a1); border-color:var(--a1); 
 /* 상세창 보기 단추(회원님 12/12) — 실적 그림 **위, 그림 칸 밖** 오른쪽. 캡처할 때 그림 안에 안 들어오게 따로 한 줄 */
 .fintools { display:flex; justify-content:flex-end; gap:6px; margin:10px 0 4px; }
 .fintools .cmpb { padding:5px 11px; font-size:14px; }
+.segtools { margin:26px 0 10px; }
 .cmpcards { display:flex; flex-direction:column; gap:10px; margin:10px 0; }
 .cmpcard { border:1px solid var(--line); border-radius:10px; background:var(--panel); padding:10px 14px; }
 .cmphd { display:flex; align-items:center; gap:8px; font-size:19px; margin-bottom:6px; }
@@ -15511,7 +15512,7 @@ function* finGen(m, code) {
   yield bizLine(m, code);
   yield hb ? '<div class="fcrow">' + ft + hb + '</div>' : ft;
   yield pxSlot(key);
-  const tools = finTools(cur0, !!(D.seg[key] || (D.geo && D.geo[key])));
+  const tools = finTools(cur0);
   // 실적 수치가 없어도 부문은 있을 수 있다. 그때 통화를 'USD' 로 박아 두면
   // 일본 회사의 엔화 막대에 '단위: bil USD' 라고 적히는 거짓말이 된다.
   const MKT_CUR = { jp: 'JPY', hk: 'HKD', kr: 'KRW' };
@@ -16511,7 +16512,10 @@ function segRender(id) {
   const leg = (o, k) => '<div class="finlegend">' + names.map((nm, j) => !has(j) ? '' :
     '<span class="lg seglg' + (o.has(j) ? ' off' : '') + '" data-sid="' + id + '" data-k="' + k + '" data-j="' + j + '" style="--c:' +
     (colors ? colors[j] : SEG_COLORS[j % SEG_COLORS.length]) + '">' + esc(nm) + '</span>').join('') + '</div>';
-  return '<div class="finhead sub">' + ttl + (tag ? ' <span class="now">' + esc(tag) + '</span>' : '') +
+  // 누적 막대 단추 — 사업부·지역 매출 그림마다 제목 바로 위, 그림 밖 따로 한 줄(회원님 1/2: 캡처에 안 들어오게, 모든 회사). 켜면 두 그림·모든 회사에 같이 켜진다.
+  const stkB = sg.ax === '수주' || sg.kpi || sg.fy || sg.pctv || names.filter((_, j) => has(j)).length < 2 ? '' :
+    '<div class="fintools segtools"><button type="button" class="cmpb' + (SEGSTK ? ' on' : '') + '" data-ft="stk">' + (SEGSTK ? '꺾은선으로 보기' : '누적 막대로 보기') + '</button></div>';
+  return stkB + '<div class="finhead sub">' + ttl + (tag ? ' <span class="now">' + esc(tag) + '</span>' : '') +
     (sg.noUnit ? '</div>' : '<span class="dim">(단위: ' + esc(U.ko) + (sg.unitNote ? ' · ' + esc(sg.unitNote) : '') +
     (sg.cov ? ' · 총매출의 ' + sg.cov + '%' + (sg.cov > 105 ? ' — 부문끼리 주고받은 것 포함' : '') : '') + ')</span></div>') +   // noUnit: 제목에 YoY 라고 적힌 그림(메타 광고, 12/23)
     top + leg(off, '') + zoom +
@@ -16882,17 +16886,22 @@ const usdSeg = (sg, cur) => { if (!sg || !FINUSD || !usdOk(cur)) return sg;
   const o = Object.assign({}, sg, { usd: 1, pts: usdPts(sg.pts, cur) });
   if (sg.yoyo) { o.yoyo = {}; Object.keys(sg.yoyo).forEach(nm => { o.yoyo[nm] = usdYo(sg.yoyo[nm], cur); }); }
   return o; };
-function finTools(cur, hasSeg) {
+function finTools(cur) {
+  if (!usdOk(cur)) return '';
   return '<div class="fintools">' +
     (usdOk(cur) ? '<button type="button" class="cmpb' + (FINUSD ? ' on' : '') + '" data-ft="usd" title="그 분기 평균 환율로 달러 환산 — YoY 도 달러 기준">mil USD' + (FINUSD ? ' ✓' : '') + '</button>' : '') +
-    (hasSeg ? '<button type="button" class="cmpb' + (SEGSTK ? ' on' : '') + '" data-ft="stk" title="사업부·지역 매출을 쌓은 막대로">누적 막대' + (SEGSTK ? ' ✓' : '') + '</button>' : '') +
     '</div>';
 }
 document.addEventListener('click', e => {
   const t = e.target.closest && e.target.closest('.fintools [data-ft]');
   if (!t) return;
+  const all = () => [...document.querySelectorAll('.fintools [data-ft]')], k = all().indexOf(t), y0 = t.getBoundingClientRect().top;
   if (t.dataset.ft === 'usd') FINUSD = !FINUSD; else SEGSTK = !SEGSTK;
   finRgSet(FINRG);
+  // 다시 그린 뒤에도 누른 단추가 그 자리에 있게(폰에서 위 그림 높이가 달라져 800px 밀렸다, 1/2)
+  const fix = () => { const b = all()[k]; if (!b) return;
+    for (let p = b.parentElement; p; p = p.parentElement) { const d = b.getBoundingClientRect().top - y0; if (Math.abs(d) < 1) break; if (p.scrollHeight > p.clientHeight) p.scrollTop += d; } };
+  fix(); requestAnimationFrame(fix); setTimeout(fix, 120);
 });
 /* 차트 밑 분기 글씨 줄을 끌어서 기간 고르기(회원님 12/12: "밑에 1Q18 글씨를 건드려서 기간 조정 — 그 글씨는 그대로").
    글씨 위에 안 보이는 칸(axhit)만 얹는다 — 모양은 하나도 안 바뀐다. 끌면 옅은 띠로 고른 칸을 보여 주고, 놓으면
