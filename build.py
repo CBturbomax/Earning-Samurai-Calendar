@@ -16922,7 +16922,7 @@ function qBand(base) { return '<rect class="qband" x="0" y="0" width="0" height=
     grp.querySelectorAll('.qon').forEach(x => x.classList.remove('qon'));
     grp.querySelectorAll('g.qtop').forEach(x => x.remove());
     grp.querySelectorAll('.qhide').forEach(x => x.classList.remove('qhide'));
-    grp.querySelectorAll('rect.qband').forEach(b => b.setAttribute('width', 0));
+    grp.querySelectorAll('rect.qband').forEach(b => { b.classList.remove('mv'); b.setAttribute('width', 0); });
     grp = cur = null;
   };
   const at = e => {
@@ -16940,12 +16940,14 @@ function qBand(base) { return '<rect class="qband" x="0" y="0" width="0" height=
     if (!h) { if (e.type !== 'pointermove' || e.pointerType === 'mouse') clear(); return; }
     const g = h.svg.closest('.segwrap') || h.svg.closest('.finwrap') || h.svg.parentNode;
     if (g === grp && h.q === cur) return;
+    const mv = g === grp;                                   // 같은 그림 안에서 옮길 때만 띠가 미끄러진다(motion.js)
     clear(); grp = g; cur = h.q;
     g.querySelectorAll('svg.finsvg[data-qlabs]').forEach(svg => {
       const labs = svg.dataset.qlabs.split(','), i = labs.indexOf(cur), b = svg.querySelector('rect.qband');
       if (i < 0 || !b) return;
       const st = +svg.dataset.qs;
       b.setAttribute('x', (+svg.dataset.ql + st * i).toFixed(1)); b.setAttribute('width', st.toFixed(1));
+      b.classList.toggle('mv', mv);
     });
     g.querySelectorAll('[data-q="' + CSS.escape(cur) + '"]').forEach(x => x.classList.add('qon'));
     if (g.classList.contains('segwrap')) g.querySelectorAll('svg.finsvg[data-qlabs]').forEach(lay);
