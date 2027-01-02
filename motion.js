@@ -4,8 +4,11 @@
 (() => {
   const nav_ = navigator, weak = (nav_.hardwareConcurrency || 8) <= 2 || (nav_.deviceMemory || 8) <= 2;
   let ON = !nav_.webdriver && !weak && !matchMedia('(prefers-reduced-motion:reduce)').matches && !!Element.prototype.animate;
-  if (/[?&]mo=1/.test(location.search)) ON = true;                 // 점검용 — 자동 브라우저에서도 켠다
+  const force = /[?&]mo=1/.test(location.search);
+  if (force) ON = true;                 // 점검용 — 자동 브라우저에서도 켠다
   if (nav_.webdriver && !ON) return;
+  const root = document.documentElement;
+  root.classList.toggle('mo', ON);                                  // 아래 CSS 가운데 '움직임이 켜졌을 때만' 것은 .mo 를 본다
   const E = 'cubic-bezier(.2,.8,.2,1)', $ = id => document.getElementById(id), back = $('mdBack'), md = back.querySelector('.md'), fin = $('mdFin');
 
   /* 느린 기기 알아보기 — 움직이는 0.35초 동안 장면 간격의 가운데 값이 40ms(초당 25장)를 넘는 일이 두 번이면 그 뒤로 끈다 */
@@ -21,7 +24,7 @@
       timing = 0;
       if (document.hidden) return;
       d.sort((a, b) => a - b);
-      if (d[d.length >> 1] > 40 && ++slow > 1) ON = false;
+      if (d[d.length >> 1] > 40 && ++slow > 1 && !force) { ON = false; root.classList.remove('mo'); }
     });
   }
 
@@ -161,7 +164,7 @@
   const pool = () => [...(back.hidden ? document.querySelectorAll('#cmpOut svg') : fin.querySelectorAll('svg'))];
   addEventListener('pointerdown', e => {
     shots = new Map(); clearTimeout(later);
-    if (!ON || !e.target.closest || !e.target.closest('.axhit,button,.finlegend,.lg,[data-sid]')) return;
+    if (!ON || !e.target.closest || e.target.closest('.seglg') || !e.target.closest('.axhit,button,.finlegend,.lg,[data-sid]')) return;   // 사업부 범례는 아래 「제자리」가 맡는다
     for (const s of pool()) {
       if (shots.size > 5) break;
       const r = s.getBoundingClientRect();
@@ -233,6 +236,189 @@
   addEventListener('click', e => { if (held) { held = 0; e.preventDefault(); e.stopImmediatePropagation(); } hide(); }, true);
   addEventListener('scroll', hide, { passive: true, capture: true });
 
+  /* ══ 1/2 회원님이 시안 3탄에서 고르신 것 ("가 로 하고 나머지 기능들 다 넣어봐") ══ */
+  const calE = $('cal'), lab = $('wLabel'), mk = (tag, id) => { const e = document.createElement(tag); e.id = id; return e; };
+
+  /* ── 주 넘기기 「가」: 표는 가만히 있고 안의 내용만 바뀐다. 아래 화면이 들썩이지 않게 짧은 주로 가도 자리를 지키다가 단추에서 손을 떼면 줄인다 ── */
+  let week0 = lab.textContent, calH = calE.offsetHeight, rest = 0;
+  new ResizeObserver(() => { calH = calE.offsetHeight; }).observe(calE);
+  const settle = () => {
+    if (!calE.style.minHeight) return;
+    const h = calE.offsetHeight;
+    calE.style.minHeight = '';
+    const n = calE.offsetHeight;
+    if (ON && h > n + 4) calE.animate([{ minHeight: h + 'px' }, { minHeight: n + 'px' }], { duration: 260, easing: E });
+  };
+  new MutationObserver(() => {
+    if (lab.textContent === week0) return;
+    week0 = lab.textContent;
+    light.classList.remove('on');
+    if (!ON) return;
+    const h0 = calH;
+    clearTimeout(rest);
+    calE.getAnimations().forEach(a => a.cancel());
+    calE.style.minHeight = '';
+    if (!PH && innerWidth > 900) {
+      const h1 = calE.offsetHeight;
+      if (h1 > h0 + 4) {
+        calE.style.overflow = 'hidden';
+        const a = calE.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: 220, easing: E });
+        a.onfinish = a.oncancel = () => { calE.style.overflow = ''; };
+      } else if (h1 < h0 - 4) {
+        calE.style.minHeight = h0 + 'px';
+        rest = setTimeout(function wait() { document.querySelector('.weeknav:hover') ? rest = setTimeout(wait, 400) : settle(); }, 1500);
+      }
+    }
+    calE.querySelectorAll('.dnum,.dcnt,.dbody').forEach(x => x.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' }));
+    watch();
+  }).observe(lab, { childList: true, characterData: true, subtree: true });
+
+  /* ── 따라오는 불빛: 캘린더에서 밝은 칸이 마우스를 따라 미끄러진다 ── */
+  const light = mk('div', 'calHl');
+  document.addEventListener('pointerover', e => {
+    if (!ON || e.pointerType !== 'mouse' || !e.target.closest) return;
+    const c = e.target.closest('#cal .chip, #cal .more');
+    if (!c) return light.classList.remove('on');
+    if (light.parentNode !== calE) calE.append(light);
+    const r = c.getBoundingClientRect(), b = calE.getBoundingClientRect(), first = !light.classList.contains('on');
+    light.classList.toggle('jump', first);                          // 처음 나타날 때는 미끄러지지 않고 그 자리에서
+    light.style.width = r.width + 'px'; light.style.height = r.height + 'px';
+    light.style.transform = `translate(${r.left - b.left - calE.clientLeft}px,${r.top - b.top - calE.clientTop}px)`;
+    if (first) light.offsetWidth;
+    light.classList.add('on');
+  });
+
+  /* ── 숨은 목차: 회사 창 왼쪽의 짧은 금. 마우스를 대면 이름이 나오고 누르면 그 차트로 간다 ── */
+  const toc = mk('div', 'mdToc');
+  back.after(toc);
+  let items = [], fly = 0, tocT = 0;
+  function spy() {
+    if (fly || !items.length) return;
+    let k = 0;
+    const end = md.scrollTop + md.clientHeight > md.scrollHeight - 4;
+    items.forEach((x, i) => { if (x.c.isConnected && (end || x.c.getBoundingClientRect().top < innerHeight * .42)) k = i; });
+    [...toc.children].forEach((a, i) => a.classList.toggle('on', i === k));
+  }
+  function tocDraw() {
+    if (back.hidden || PH) return;
+    const r = md.getBoundingClientRect(), N = [], seen = new Set();
+    for (const c of fin.children) {
+      if (!c.offsetHeight) continue;
+      const h = c.querySelector('.finhead');
+      const t = c.classList.contains('pxslot') ? '주가' : c.classList.contains('fcrow') ? '시총·PER'
+        : h ? [...h.childNodes].filter(x => x.nodeType === 3).map(x => x.textContent).join('').trim() : '';
+      if (t && !seen.has(t)) { seen.add(t); N.push({ t, c }); }
+    }
+    items = r.left < 34 || N.length < 3 ? [] : N;                    // 옆에 자리가 없으면 띄우지 않는다
+    const key = items.map(x => x.t).join('\n');
+    if (key !== toc.dataset.s) {
+      toc.dataset.s = key;
+      toc.innerHTML = items.map((x, i) => '<a data-i="' + i + '"><span style="transition-delay:' + i * 12 + 'ms">' + esc(x.t) + '</span></a>').join('');
+    }
+    const near = r.left < 218, H = Math.min(38, (innerHeight - 120) / Math.max(1, items.length));
+    toc.classList.toggle('near', near);                              // 옆이 좁은 화면: 금은 왼쪽 끝, 이름은 창 위로 겹쳐 나온다
+    toc.style.left = (near ? 0 : r.left - 218) + 'px';
+    toc.style.setProperty('--h', H + 'px');
+    toc.style.top = Math.max(50, innerHeight / 2 - items.length * H / 2 - 14) + 'px';
+    spy();
+  }
+  toc.onclick = e => {
+    const a = e.target.closest('a'), x = a && items[+a.dataset.i];
+    if (!x) return;
+    const me = ++fly, T = md.scrollTop, head = md.querySelector('.mdhd');
+    const to = Math.max(0, Math.min(md.scrollHeight - md.clientHeight, T + x.c.getBoundingClientRect().top - md.getBoundingClientRect().top - (head ? head.offsetHeight : 78) - 18));
+    [...toc.children].forEach(b => b.classList.toggle('on', b === a));
+    if (!ON) { md.scrollTop = to; fly = 0; return; }
+    const t0 = performance.now();
+    (function go(n) {
+      if (me !== fly) return;
+      const q = Math.min(1, Math.max(0, (n - t0) / 420)), z = q < .5 ? 4 * q * q * q : 1 - Math.pow(2 - 2 * q, 3) / 2;
+      md.scrollTop = T + (to - T) * z;
+      if (q < 1) requestAnimationFrame(go); else setTimeout(() => { if (me === fly) fly = 0; }, 60);
+    })(t0);
+  };
+  md.addEventListener('wheel', () => { fly = 0; }, { passive: true });  // 직접 굴리면 그만둔다
+  md.addEventListener('scroll', spy, { passive: true });
+  const tocSoon = () => { clearTimeout(tocT); tocT = setTimeout(tocDraw, 80); };
+  new MutationObserver(tocSoon).observe(fin, { childList: true, attributes: true, attributeFilter: ['hidden'] });
+  new ResizeObserver(tocSoon).observe(fin);
+  addEventListener('resize', tocSoon);
+
+  /* ── 선이 제자리로: 범례를 끄고 켜면 남은 선이 새 눈금 자리로 옮겨 간다 ── */
+  const PATH = window.CSS && CSS.supports && CSS.supports('d', 'path("M0 0")'), shape = d => d.replace(/[-\d.,\s]+/g, ''), nums = d => (d.match(/-?[\d.]+/g) || []).length;
+  const solid = e => { const c = getComputedStyle(e); return c.fill === 'none' && c.stroke !== 'none' && c.strokeDasharray === 'none' ? c.stroke : null; };
+  const dots = s => [...s.querySelectorAll('circle,text[data-q]')].map(e => ({ e, k: e.tagName + getComputedStyle(e).fill + (e.dataset.q || e.getAttribute('cx')), y: +(e.getAttribute('cy') || e.getAttribute('y')) }));
+  function snap(s) {
+    const L = {}, T = {};
+    s.querySelectorAll('path').forEach(p => { const k = solid(p), d = p.getAttribute('d'); if (k && !(L[k] && L[k].length >= d.length)) L[k] = d; });
+    dots(s).forEach(o => { T[o.k] = o.y; });
+    return { L, T, o: shot(s) };
+  }
+  function regrid(s, old) {
+    if (old.o.b.ok) return morph(s, old.o);                          // 막대 그림은 막대끼리 잇는 길로
+    const Z = { duration: 400, easing: E }, todo = [], fade = e => todo.push(() => e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260 }));
+    s.querySelectorAll('path').forEach(p => {
+      const k = solid(p), d = p.getAttribute('d'), q = old.L[k];
+      if (!k || q === d) return;
+      if (!q || !PATH || shape(q) !== shape(d) || nums(q) !== nums(d)) return fade(p);
+      todo.push(() => p.animate([{ d: `path("${q}")` }, { d: `path("${d}")` }], Z));
+    });
+    dots(s).forEach(({ e, k, y }) => {
+      if (old.T[k] == null) fade(e);
+      else if (Math.abs(old.T[k] - y) > .5) todo.push(() => e.animate([{ translate: `0px ${old.T[k] - y}px` }, { translate: '0px 0px' }], Z));
+    });
+    todo.forEach(f => f());
+    watch();
+  }
+  addEventListener('click', e => {
+    const l = ON && e.target.closest && e.target.closest('.seglg'), w = l && document.querySelector('.segwrap[data-sid="' + l.dataset.sid + '"]');
+    if (!w) return;
+    const A = [...w.querySelectorAll('svg')].map(s => s.querySelectorAll('*').length < 1400 ? snap(s) : null);
+    setTimeout(() => { try { if (w.isConnected) w.querySelectorAll('svg').forEach((s, i) => { if (A[i]) regrid(s, A[i]); }); } catch (_) {} }, 0);
+  }, true);
+
+  /* ── 실적 ↔ 컨콜: 노란 줄이 미끄러지고 내용이 그쪽에서 들어온다 ── */
+  const tabs = $('mdTabs'), bar = mk('i', 'mdTabBar');
+  tabs.append(bar);
+  function slide(jump) {
+    const b = tabs.querySelector('button.on');
+    if (!b || !b.offsetWidth) return;
+    bar.style.transition = jump ? 'none' : '';
+    bar.style.width = b.offsetWidth + 'px'; bar.style.transform = 'translateX(' + b.offsetLeft + 'px)';
+    if (jump) { bar.offsetWidth; bar.style.transition = ''; }
+  }
+  new MutationObserver(M => slide(M.some(m => m.target === tabs))).observe(tabs, { attributes: true, subtree: true, attributeFilter: ['class', 'hidden'] });
+  new ResizeObserver(() => slide(1)).observe(tabs);
+  tabs.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!ON || !b || b.classList.contains('on')) return;
+    const d = (b.dataset.p === 'cc' ? 1 : -1) * (PH ? 10 : 22);
+    setTimeout(() => [$('mdCC'), fin, $('mdList')].forEach(x => { if (x && x.offsetHeight) x.animate([{ opacity: 0, transform: `translateX(${d}px)` }, { opacity: 1, transform: 'none' }], { duration: 280, easing: E }); }), 0);
+    watch();
+  });
+
+  /* ── 검색 집중: 뒤가 어두워지고 결과가 차례로 나오며, 고른 줄의 불빛이 미끄러진다 ── */
+  const dim = mk('div', 'fqDim'), fq_ = $('fq'), fl = $('fqList'), glow = mk('div', 'fqHl');
+  document.body.append(dim);
+  const focus = on => document.body.classList.toggle('fqon', on && ON && !PH && back.hidden);
+  fq_.addEventListener('focus', () => focus(true));
+  fq_.addEventListener('input', () => focus(true));
+  fq_.addEventListener('blur', () => focus(false));
+  new MutationObserver(() => { if (!back.hidden) focus(false); slide(1); tocSoon(); }).observe(back, { attributes: true, attributeFilter: ['hidden'] });
+  const glowTo = o => { if (o) { glow.style.height = o.offsetHeight + 'px'; glow.style.transform = 'translateY(' + o.offsetTop + 'px)'; } };
+  let open = false;
+  new MutationObserver(() => {
+    if (fl.hidden || !ON) { open = false; return; }
+    const L = [...fl.querySelectorAll('.fqi')];
+    if (!L.length) { open = false; return; }
+    if (glow.parentNode !== fl) { fl.append(glow); glow.offsetWidth; }
+    glowTo(fl.querySelector('.fqi.on') || L[0]);
+    if (!open) L.forEach((x, i) => x.animate([{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'none' }], { duration: 200, delay: i * 18, easing: E, fill: 'backwards' }));
+    open = true;
+  }).observe(fl, { childList: true, attributes: true, attributeFilter: ['hidden'] });
+  fl.addEventListener('pointerover', e => glowTo(e.target.closest('.fqi')));
+  fl.addEventListener('pointerleave', () => glowTo(fl.querySelector('.fqi.on')));
+
   const st = document.createElement('style');
   st.textContent = `.mdback.mdout { display:flex; pointer-events:none; }
 @media (hover:hover) { .chip[data-key]:hover, .fd[data-key]:hover { box-shadow:inset 3px 0 var(--a3); } }
@@ -243,8 +429,28 @@
 #pkCard dl { display:flex; gap:20px; margin:0 0 10px; } #pkCard dt { font-size:15px; font-weight:600; color:#c3ced7; } #pkCard dd { margin:0; font-size:23px; font-weight:800; white-space:nowrap; } #pkCard dd small { margin-left:4px; font-size:14px; font-weight:600; }
 #pkCard ul { display:flex; gap:5px; margin:0; padding:0; list-style:none; } #pkCard li { flex:1; display:flex; flex-direction:column; justify-content:flex-end; height:98px; text-align:center; }
 #pkCard li i { display:block; background:#5B9BD5; transform-origin:50% 100%; animation:pkUp .3s ${E} backwards; } #pkCard li i.l { background:#FFCB05; } #pkCard li span { margin-top:4px; font-size:13px; font-weight:700; }
+#cal { position:relative; }
+#calHl { position:absolute; z-index:3; left:0; top:0; pointer-events:none; background:#ffffff12; box-shadow:inset 3px 0 var(--a3); opacity:0; transition:transform .2s ${E}, width .2s ${E}, height .2s ${E}, opacity .15s; }
+#calHl.on { opacity:1; } #calHl.jump { transition:opacity .15s; }
+@media (hover:hover) { .mo #cal .chip:hover, .mo #cal .more:hover { background:none; box-shadow:none; } }
+#fqHl { position:absolute; left:0; right:0; top:0; pointer-events:none; background:#ffffff12; box-shadow:inset 3px 0 var(--a3); transition:transform .18s ${E}, height .18s; }
+.mo #fqList .fqi.on, .mo #fqList .fqi:hover { background:none; } html:not(.mo) #fqHl { display:none; }
+#fqDim { position:fixed; inset:0; z-index:43; background:#05080bb0; opacity:0; pointer-events:none; transition:opacity .2s; } .fqon #fqDim { opacity:1; }
+.mo .mdhd .mdtabs { position:relative; } .mo .mdhd .mdtabs button.on { box-shadow:none; } .mo .mdtabs button { transition:color .2s; }
+#mdTabBar { display:none; position:absolute; left:0; bottom:0; height:4px; background:var(--a3); transition:transform .3s ${E}, width .3s ${E}; } .mo .mdhd #mdTabBar { display:block; }
+.mo .finsvg .qband.mv { transition:x .14s ${E}, width .14s ${E}; }
+#mdToc { position:fixed; z-index:52; width:216px; padding:14px 0; box-sizing:border-box; pointer-events:none; opacity:0; visibility:hidden; letter-spacing:-.02em; }
+.mdback:not([hidden]) ~ #mdToc { opacity:1; visibility:visible; transition:opacity .2s .2s; }
+#mdToc a { position:relative; display:block; box-sizing:border-box; width:44px; height:var(--h); margin-left:auto; padding-right:46px; line-height:var(--h); text-align:right; font-size:17px; font-weight:700; color:#c3ced7;
+  white-space:nowrap; overflow:hidden; pointer-events:auto; cursor:pointer; }
+#mdToc a::after { content:""; position:absolute; right:12px; top:calc(50% - 1.5px); width:14px; height:3px; background:#5d6b78; transition:width .25s ${E}, background .2s; }
+#mdToc a span { display:block; overflow:hidden; text-overflow:ellipsis; opacity:0; transform:translateX(14px); transition:transform .26s ${E}, opacity .16s; }
+#mdToc a.on { color:var(--a3); } #mdToc a.on::after { width:26px; background:var(--a3); }
+#mdToc:hover { background:linear-gradient(90deg, #0f141900, #0f1419 30%); } #mdToc:hover a { width:100%; } #mdToc:hover a span { opacity:1; transform:none; } #mdToc a:hover { color:#fff; }
+#mdToc.near a { margin:0 auto 0 0; padding:0 0 0 46px; text-align:left; } #mdToc.near a::after { left:8px; right:auto; } #mdToc.near a span { transform:translateX(-14px); } #mdToc.near:hover a span { transform:none; }
+#mdToc.near:hover { background:#0f1419; box-shadow:0 0 0 1px #2a3540; }
 @keyframes pkUp { from { transform:scaleY(0); } }
-@media (prefers-reduced-motion:reduce) { #pkCard, #pkCard li i { transition:none; animation:none; } }`;
+@media (prefers-reduced-motion:reduce) { #pkCard, #pkCard li i, #mdToc, #mdToc * , #fqDim { transition:none !important; animation:none; } }`;
   document.head.append(st);
   window.esMotion = () => ({ on: ON, slow });                       // 점검용
 })();
