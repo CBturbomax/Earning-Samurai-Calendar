@@ -6074,6 +6074,22 @@ LATE_KEYS = ("fin", "seg", "sop", "geo", "ann", "sur", "holders", "desc", "descK
              "qa", "conf", "acq", "segNone", "geo2", "geoy", "kpi", "gpKr")
 
 
+def write_find(p):
+    """검색이 제품·상표로도 찾게 하는 글(1/2 회원님 "무인양품이나 무지라고 쳐도 나오게") — data/co/find.json {종목: [상표·별칭, 무엇을 파는 회사인가]}.
+    페이지에는 안 싣고 검색칸에 손이 갈 때만 받는다. 상표·별칭은 사람이 data/find_words.json 에 쓴다."""
+    words = json.loads((HERE / "data" / "find_words.json").read_text(encoding="utf-8"))
+    ko, en = p.get("descKo") or {}, p.get("desc") or {}
+    out = {}
+    for k in sorted({*words, *ko, *en}):
+        d = " ".join((ko.get(k) or en.get(k, "")[:160]).split())
+        out[k] = [words.get(k, ""), d]
+    txt = json.dumps(out, ensure_ascii=False, separators=(",", ":"))
+    f = HERE / "data" / "co" / "find.json"
+    if not f.exists() or f.read_text(encoding="utf-8") != txt:
+        f.write_text(txt, encoding="utf-8")
+    return hashlib.md5(txt.encode("utf-8")).hexdigest()[:8]
+
+
 def split_payload(p):
     """차례만 바꾼다: 캘린더·검색에 쓰는 것 → "split":1 → LATE_KEYS. 내용은 그대로라 서버(realtime)·es_chart 는 예전처럼 읽는다.
     fin0 = 오늘 앞뒤 2주 회사의 「발표됨」 표시(doneInfo·haveNumbers)에 쓰는 두 칸만."""
@@ -11401,7 +11417,7 @@ def build():
     else:
         print("  ! 가벼운 판이 원본과 달라 통짜로 싣는다 — lite_page.py 를 볼 것")
         lite = full
-    html = html.replace("__DATA__", lite_page.dumps(lite))
+    html = html.replace("__DATA__", lite_page.dumps(lite)).replace("__FINDV__", write_find(full))
     write_guide_site()
     OUT.write_text(html, encoding="utf-8")
     VERSION.write_text(build_ver + "\n", encoding="utf-8")
@@ -11792,7 +11808,9 @@ input[type=search]:focus { outline:2px solid var(--a1); border-color:var(--a1); 
 .fqi:last-child { border-bottom:0; }
 .fqi.on, .fqi:hover { background:#1b2530; }
 .fqi .fqn { font-weight:700; }
-.fqi .fqc { color:var(--mute); font-size:17px; }
+.fqi .fqc { color:var(--mute); font-size:17px; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.fqi .fqc b { color:#fff; font-weight:600; }
+.fqi .fqn { flex:none; }
 .fqi .fqd { margin-left:auto; color:var(--mute); font-size:17px; white-space:nowrap; }
 .fqnone { padding:12px 16px; color:var(--mute); font-size:18px; }
 /* ── 실적 비교(회원님 12/8) — 검색칸·고르기 단추는 맨 위 검색과 같은 꼴 ── */
@@ -12409,6 +12427,7 @@ body.ph .phlayer.phfind[hidden], .phlayer[hidden] { display:none; }
 .phres .fqi { display:flex; flex-wrap:wrap; gap:4px 8px; align-items:baseline; padding:14px 6px;
   border-bottom:1px solid var(--line); font-size:17px; }
 .phres .fqc, .phres .fqd { font-size:14px; color:var(--mute); }
+.phres .fqc { white-space:normal; }
 .phres .fqnone { padding:18px 6px; color:var(--mute); font-size:15px; }
 .phx { display:none; }
 body.ph .mdback { inset:auto; left:var(--phx); top:var(--phy); width:var(--phvw); height:var(--phvh);
@@ -17591,8 +17610,46 @@ function renderFoot() {
 
    한 종목이 여러 날에 걸릴 수 있으므로(분기마다 한 줄) 종목당 한 줄만 보이고,
    **오늘에 가장 가까운 발표**를 대표로 쓴다 — 지금 궁금한 건 대개 그것이다. */
-/* 초성(1/2 회원님) — 'ㅁㅇㅋ' 만 쳐도 마이크로소프트. 한글이 아닌 글자는 그대로 둔다. */
-const choOf = s => s.replace(/[\s()·.,&-]/g, '').replace(/[가-힣]/g, c => 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'[(c.charCodeAt(0) - 44032) / 588 | 0]);
+/* 치는 도중에도 찾는다(1/2 회원님 — '래ㅇ' 에 "맞는 회사 없음"이 뜨면 안 된다). 친 글자를 정규식으로 바꾼다:
+   홀로 선 자음 = 그 초성으로 시작하는 글자('ㅁㅇㅋ' → 마이크로소프트), 마지막 글자는 받침이 더 붙거나('라' → 랄프)
+   그 받침이 다음 글자의 첫소리일 수 있다('코낟' → 코나듀). ㅐ·ㅔ 와 ㅙ·ㅚ·ㅞ 는 소리가 같아 서로 통하게.
+   키차트(shogun-cb)·스크리닝 저장소에도 같은 함수가 있다 — 고치면 셋 다 고친다. */
+const hgUnits = q => {
+  const CH = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ', JO = ['', 'ㄱ', 'ㄲ', 'ㄱㅅ', 'ㄴ', 'ㄴㅈ', 'ㄴㅎ', 'ㄷ', 'ㄹ', 'ㄹㄱ', 'ㄹㅁ', 'ㄹㅂ', 'ㄹㅅ', 'ㄹㅌ', 'ㄹㅍ', 'ㄹㅎ', 'ㅁ', 'ㅂ', 'ㅂㅅ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
+  const at = n => String.fromCharCode(44032 + n), ini = c => { const i = CH.indexOf(c) * 588; return '[' + c + at(i) + '-' + at(i + 587) + ']'; };
+  const A = [...q];
+  return A.map((c, i) => {
+    if (CH.includes(c)) return ini(c);
+    const u = c.charCodeAt(0) - 44032;
+    if (!(u >= 0 && u < 11172)) return c.replace(/[.*+?^${}()|[\]\\\/-]/g, '\\$&');
+    const v = (u / 28 | 0) % 21, t = u % 28, last = i === A.length - 1;
+    const tw = [[1, 5], [3, 7], [10, 11, 15]].find(g => g.includes(v)) || [v];
+    return '(?:' + tw.map(w => {
+      const b = (u / 588 | 0) * 588 + w * 28;
+      if (!last) return at(b + t);
+      if (!t) return '[' + at(b) + '-' + at(b + 27) + ']';
+      const j = JO[t], nx = j.slice(-1);
+      return at(b + t) + '|' + at(b + (j.length > 1 ? JO.indexOf(j[0]) : 0)) + ini(nx);
+    }).join('|') + ')';
+  });
+};
+/* n: 띄어쓰기 없는 이름에서, w: 글 속 낱말의 첫머리에서(띄어 쓴 것도 잡는다) */
+let hgLast = {};
+const hgRe = q => {
+  if (hgLast.q === q) return hgLast;
+  const U = hgUnits(q);
+  return hgLast = { q, cho: /^[ㄱ-ㅎ]+$/.test(q), n: new RegExp(U.join('')), w: new RegExp('(^|[^0-9a-z가-힣ㄱ-ㅎ])(' + U.join("[\\s·.,&'()-]*") + ')', 'i') };
+};
+/* 제품·상표·회사 설명(data/co/find.json, build.py 의 write_find) — 검색칸에 손이 갈 때 한 번만 받는다 */
+let FW = null, fwAsk = 0;
+const fwLoad = () => {
+  if (fwAsk) return; fwAsk = 1;
+  fetch('./data/co/find.json?v=__FINDV__').then(r => r.ok ? r.json() : Promise.reject()).then(j => {
+    FW = j;
+    const a = document.activeElement;                                   // 치고 있던 말이 있으면 다시 찾는다
+    if (a && a.tagName === 'INPUT' && a.value.trim() && ['fq', 'phq', 'cmpQ'].includes(a.id)) a.dispatchEvent(new Event('input'));
+  }).catch(() => { fwAsk = 0; });
+};
 const FIND = (() => {
   const best = new Map();
   for (const r of ROWS) {
@@ -17610,8 +17667,7 @@ const FIND = (() => {
              code: r[1].toLowerCase(), name: (r[2] || '').toLowerCase(),
              // 띄어쓰기를 뺀 것 — '비원메디슨' 으로 쳐도 '비원 메디슨' 이 나와야 한다(회원님 12/18)
              hayNs: (r[1] + r[2] + (r[7] || '') + (nt ? nt[1] : '')).toLowerCase().replace(/\s+/g, ''),
-             nameNs: (r[2] || '').toLowerCase().replace(/\s+/g, ''),
-             cho: choOf(r[2] || '') };
+             nameNs: (r[2] || '').toLowerCase().replace(/[\s·.,&'()-]+/g, '') };
   });
 })();
 
@@ -17659,19 +17715,36 @@ let fqHits = [], fqAt = -1;
 /* 코드가 딱 맞는 것 -> 이름이 그 말로 시작하는 것 -> 그냥 들어 있는 것.
    같은 등급이면 시총 큰 쪽. '소니' 를 쳤을 때 소니그룹이 먼저 와야 한다. */
 function fqRank(x, q) {
+  x.why = '';
   if (x.code === q) return 0;
   if (x.code.startsWith(q)) return 1;
   if (x.name.startsWith(q)) return 2;
-  if (x.hay.includes(q)) return 3;
-  const qn = q.replace(/\s+/g, '');
+  const qn = q.replace(/[\s·.,&'()-]+/g, '');
   if (!qn) return -1;
-  if (/^[ㄱ-ㅎ]+$/.test(qn)) { const i = x.cho.indexOf(qn); return i < 0 ? -1 : i ? 3 : 2; }
-  if (x.nameNs.startsWith(qn)) return 2;
-  return x.hayNs.includes(qn) ? 3 : -1;
+  const R = hgRe(qn), i = x.nameNs.search(R.n);
+  if (i === 0) return 2;
+  const f = !R.cho && FW && FW[x.k];
+  if (f && f[0]) {                                            // 상표·별칭 — '무지' → 양품계획
+    const m = R.w.exec(f[0]);
+    if (m) {
+      const a = m.index + m[1].length, e = f[0].indexOf(' ', a + m[2].length);
+      x.why = f[0].slice(a, e < 0 ? undefined : e);
+      if (x.why.toLowerCase().replace(/\s+/g, '') !== qn) return 2.5;
+      x.why = f[1] || x.why;                                  // 다 친 말을 되풀이하지 말고 무엇을 파는 회사인지
+      return 2;
+    }
+  }
+  if (i > 0 || x.hay.includes(q)) return 3;
+  if (x.hayNs.includes(qn)) return 3;
+  if (f && f[1] && qn.length > 1 && R.w.test(f[1])) { x.why = f[1]; return 4; }      // 무엇을 파는 회사인가
+  return -1;
 }
+/* 줄에 적는 것 — 제품으로 찾았으면 무엇 때문에 나왔는지 */
+const fqSub = x => esc(x.r[1]) + (x.why ? ' · <b>' + esc(x.why) + '</b>' : x.r[7] && x.r[7] !== x.r[2] ? ' · ' + esc(x.r[7]) : '');
 function fqSearch(q) {
   q = q.trim().toLowerCase();
   if (q.length < 1) return [];
+  fwLoad();
   const out = [];
   for (const x of FIND) {
     const g = fqRank(x, q);
@@ -17693,8 +17766,7 @@ function fqDraw() {
     return '<div class="fqi' + (i === fqAt ? ' on' : '') + '" data-i="' + i + '">' +
       FL(r[9]) +
       '<span class="fqn">' + esc(r[2]) + '</span>' +
-      '<span class="fqc">' + esc(r[1]) +
-        (r[7] && r[7] !== r[2] ? ' · ' + esc(r[7]) : '') + '</span>' +
+      '<span class="fqc">' + fqSub(x) + '</span>' +
       '<span class="fqd">' + (!r[0] ? '발표일 미정' : r[0] +
         (dd === 0 ? ' · 오늘' : dd > 0 ? ' · D-' + dd : ' · ' + (-dd) + '일 전')) +
       '</span></div>';
@@ -18041,8 +18113,7 @@ function cmpAddCo(k, it) {
   const draw = () => {
     hits = fqSearch(q.value).filter(x => D.fin && D.fin[x.k]);
     list.innerHTML = hits.length ? hits.map((x, i) => '<div class="fqi" data-i="' + i + '">' + FL(x.r[9]) +
-      '<span class="fqn">' + esc(x.r[2]) + '</span><span class="fqc">' + esc(x.r[1]) +
-      (x.r[7] && x.r[7] !== x.r[2] ? ' · ' + esc(x.r[7]) : '') + '</span></div>').join('')
+      '<span class="fqn">' + esc(x.r[2]) + '</span><span class="fqc">' + fqSub(x) + '</span></div>').join('')
       : (q.value.trim() ? '<div class="fqnone">실적이 실린 회사 중에 없습니다.</div>' : '');
     list.hidden = !q.value.trim();
   };
@@ -18120,7 +18191,7 @@ function phDraw() {
         const r = x.r, dd = Math.round((parse(r[0]) - parse(D.today)) / 86400000);
         return '<div class="fqi" data-i="' + i + '">' + FL(r[9]) +
           '<span class="fqn">' + esc(r[2]) + '</span>' +
-          '<span class="fqc">' + esc(r[1]) + (r[7] && r[7] !== r[2] ? ' · ' + esc(r[7]) : '') + '</span>' +
+          '<span class="fqc">' + fqSub(x) + '</span>' +
           '<span class="fqd">' + (!r[0] ? '발표일 미정' : r[0] + (dd === 0 ? ' · 오늘' : dd > 0 ? ' · D-' + dd : ' · ' + (-dd) + '일 전')) + '</span></div>';
       }).join('');
 }
@@ -18128,7 +18199,7 @@ function phOpenSet() {     // 폰 층(검색·상세창)이 하나라도 열려 
   const open = !phFindL.hidden || !document.getElementById('mdBack').hidden;
   document.documentElement.classList.toggle('phopen', PH && open);
 }
-function phOpenFind() { phFit(); phFindL.hidden = false; phOpenSet(); phq.value = ''; phDraw(); phq.focus(); }
+function phOpenFind() { fwLoad(); phFit(); phFindL.hidden = false; phOpenSet(); phq.value = ''; phDraw(); phq.focus(); }
 function phCloseFind() { phFindL.hidden = true; phOpenSet(); phq.blur(); }
 /* 표(연간 표 등)가 폰 폭보다 넓으면 표째로 줄여 한눈에 — 옆으로 밀지 않게. 그래프는 CSS 가 폭에 맞춘다. */
 const PH_TXT = 1.5;      // 폰에서 그래프 안 글씨 배율(회원님 11/28 "글자 크기만 더 키울 수 있나")
@@ -18192,7 +18263,7 @@ if (LZ) {
   document.addEventListener('pointerover', e => { clearTimeout(wait); const k = at(e); if (k && e.pointerType !== 'touch') wait = setTimeout(coHint, 90, k); }, { passive: true });
   document.addEventListener('pointerdown', e => coHint(at(e)), { passive: true });
 }
-fq.onfocus = () => { if (fq.value.trim()) { fqHits = fqSearch(fq.value); fqDraw(); } };
+fq.onfocus = () => { fwLoad(); if (fq.value.trim()) { fqHits = fqSearch(fq.value); fqDraw(); } };
 fq.onkeydown = e => {
   if (e.key === 'Escape') { fq.value = ''; fqClose(); fq.blur(); return; }
   if (!fqHits.length) return;
