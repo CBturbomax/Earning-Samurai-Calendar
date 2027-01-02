@@ -186,7 +186,7 @@
   const card = document.createElement('div');
   card.id = 'pkCard'; document.body.append(card);
   let tm = 0, cur = null, held = 0;
-  const SEL = '.chip[data-key],.fdcard[data-key],.grow[data-key]', hide = () => { clearTimeout(tm); cur = null; card.classList.remove('on'); };
+  const SEL = '.chip[data-key],.fd[data-key],.grow[data-key]', hide = () => { clearTimeout(tm); cur = null; card.classList.remove('on'); };
   const num = x => Math.abs(x) >= 10 ? Math.round(x).toLocaleString() : (Math.round(x * 10) / 10).toString(), pct = x => x == null || !isFinite(x) ? '–' : Math.round(x * 100) + '%';
   function show(a) {
     const k = a.dataset.key;
@@ -235,7 +235,7 @@
 
   const st = document.createElement('style');
   st.textContent = `.mdback.mdout { display:flex; pointer-events:none; }
-@media (hover:hover) { .chip[data-key]:hover, .fdcard[data-key]:hover { box-shadow:inset 3px 0 var(--a3); } }
+@media (hover:hover) { .chip[data-key]:hover, .fd[data-key]:hover { box-shadow:inset 3px 0 var(--a3); } }
 #pkCard { position:fixed; z-index:45; left:0; top:0; width:344px; box-sizing:border-box; padding:14px 18px 12px; background:#1b232c; border:1px solid #43525f; box-shadow:0 18px 50px #000b; color:#fff;
   letter-spacing:-.02em; opacity:0; visibility:hidden; transform:translateY(8px); pointer-events:none; transition:opacity .14s, transform .24s ${E}, visibility 0s .14s; }
 #pkCard.on { opacity:1; visibility:visible; transform:none; transition:opacity .14s, transform .24s ${E}; }
