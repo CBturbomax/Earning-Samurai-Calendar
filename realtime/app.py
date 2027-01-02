@@ -31,6 +31,7 @@ import pickle
 import queue
 import re
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -4895,32 +4896,51 @@ def anon_map():
     return dict({k: v >> 10 for k, v in out.items() if v > 1024}, blocks=sys.getallocatedblocks(), modules=len(sys.modules))
 
 
+_IMG = {"t": 0.0, "files": []}                                    # 이미지에 든 큰 파일 목록 — 서버가 도는 동안 안 바뀌니 하루 한 번만 훑는다
+
+
+def _img_files():
+    """이미지에 든 파일 가운데 크로미움·AI 요약·그림이 읽는 큰 것(256KB↑). 작은 것까지 1분마다 훑으면 CPU 요금이 더 든다."""
+    if not _IMG["files"] or time.time() - _IMG["t"] > 86400:
+        # 글꼴(noto-cjk 90MB)과 그림 조종 프로그램(playwright/driver 의 node)은 그림을 한 번 찍고 나면 캐시에 남았는데 목록에 없었다 —
+        # 12/31 22:18 알림 하나 뒤로 아홉 시간 가까이 165MB 가 더 잡혀 있었다(1/2).
+        roots = [Path.home() / ".cache" / "ms-playwright", Path("/usr/local/lib"), Path("/usr/lib/node_modules"), Path("/usr/lib/x86_64-linux-gnu"),
+                 Path("/usr/share"), Path("/var/cache/fontconfig"), ROOT]
+        out = []
+        for root in roots:
+            for d, _, fs in os.walk(root):
+                for f in fs:
+                    try:
+                        st = os.lstat(os.path.join(d, f))
+                        if stat.S_ISREG(st.st_mode) and st.st_size >= 256 << 10:
+                            out.append(os.path.join(d, f))
+                    except OSError:
+                        pass
+        _IMG.update(t=time.time(), files=out)
+    return _IMG["files"]
+
+
+def _drop(files):
+    for f in files:
+        try:
+            fd = os.open(f, os.O_RDONLY)
+            try:
+                os.posix_fadvise(fd, 0, 0, os.POSIX_FADV_DONTNEED)
+            finally:
+                os.close(fd)
+        except OSError:
+            pass
+
+
 def drop_file_cache():
-    """데이터 폴더 파일의 페이지 캐시를 놓아준다. Railway 는 파일 캐시도 메모리로 센다 — 11/30 /api/memx: file 157~260MB.
-    서버가 알림 기록·장부를 자주 다시 써서 쌓인다. 파일 내용은 그대로(디스크에 있다), 다음에 읽을 때 디스크에서 다시 읽을 뿐."""
+    """읽고 남은 파일(페이지 캐시)을 놓아준다. Railway 는 파일 캐시도 메모리로 센다 — 11/30 /api/memx: file 157~260MB.
+    서버가 알림 기록·장부를 자주 다시 써서 쌓이고, 크로미움·AI 요약(node)을 띄우면 그 프로그램 파일도 남는다.
+    파일 내용은 그대로(디스크에 있다), 다음에 읽을 때 디스크에서 다시 읽을 뿐. 지금 돌고 있는 프로그램이 쓰는 부분은 안 내려간다."""
     if not hasattr(os, "posix_fadvise"):
         return
-    # 크로미움·AI 요약(node) 프로그램 파일도 — 알림 때 띄우면 읽힌 채 캐시에 남는다(11/30: file 240MB 중 inactive 203MB 가 데이터 폴더가 아니었다).
-    # 프로그램 폴더는 수천 개라 1MB 넘는 파일만.
-    roots = [(DATA, 0), (ROOT / "data", 0), (Path.home() / ".cache" / "ms-playwright", 1 << 20),
-             (Path("/usr/local/lib/node_modules"), 1 << 20), (Path("/usr/lib/node_modules"), 1 << 20),
-             (ROOT / "index.html", 1 << 20), (Path("/usr/lib/x86_64-linux-gnu"), 1 << 20)]        # codex 가 띄우는 node(libnode·icu 80MB)·이미지에 든 index.html 43MB(12/29)
-    for root, min_size in roots:
-        if not root.exists():
-            continue
-        try:
-            files = [root] if root.is_file() else [f for f in root.rglob("*") if f.is_file() and (not min_size or f.stat().st_size >= min_size)]
-        except OSError:
-            continue
-        for f in files:
-            try:
-                fd = os.open(f, os.O_RDONLY)
-                try:
-                    os.posix_fadvise(fd, 0, 0, os.POSIX_FADV_DONTNEED)
-                finally:
-                    os.close(fd)
-            except OSError:
-                pass
+    _drop(_img_files())
+    _drop(f for f in DATA.rglob("*") if f.is_file())
+    _drop([ROOT / "data" / f for f in H.FILES] + [Path(DB.path + p.replace("/", "-") + ".gz") for p in BIG])   # DB 파일 자체는 여기서 열지 않는다(닫으면 잠금이 풀린다 — kv.py)
     DB.drop_cache()
 
 
@@ -5211,12 +5231,22 @@ def disk_loop():
         time.sleep(6 * 3600)
 
 
+FILE_MB = int(os.environ.get("FILE_CACHE_MB", "16"))               # 이만큼까지만 남겨 둔다(1/2, 전에는 60)
+
+
 def lean_loop():
-    """1분마다: 임시 DB(/tmp) 를 읽고 남은 파일 캐시와 풀어 둔 메모리를 돌려준다 — 이력을 받을 때(10분~)만 비우니 그 사이 60MB 가 남아 있었다(12/29)."""
+    """1분마다: 임시 DB(/tmp) 를 읽고 남은 파일 캐시와 풀어 둔 메모리를 돌려준다 — 이력을 받을 때(10분~)만 비우니 그 사이 60MB 가 남아 있었다(12/29).
+    한 시간마다 메모리 갈래를 로그에 한 줄 남긴다 — 레일웨이 로그만 보고도 무엇이 늘었는지 알게(1/2)."""
+    n = 0
     while True:
         time.sleep(60)
-        safe(drop_file_cache if cg_mb("file") > 60 else DB.drop_cache)
+        n += 1
+        if n == 3:                                               # 켤 때 읽은 파이썬 모듈(작은 파일 수천 개)은 한 번만
+            safe(lambda: _drop(f for r in (Path(os.__file__).parent, ROOT / "realtime") for f in r.rglob("*") if f.is_file()))
+        safe(drop_file_cache if cg_mb("file") - cg_mb("file_mapped") > FILE_MB else DB.drop_cache)
         malloc_trim()
+        if n % 60 == 5:
+            log("메모리(MB)", " · ".join(f"{k} {cg_mb(k)}" for k in ("anon", "file", "file_mapped", "slab")))
 
 
 def watch_all():
