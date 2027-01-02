@@ -46,7 +46,7 @@
   "2695": {
    "page": "https://www.kurasushi.co.jp/company/ir/library/monthly_reports.html",
    "found": "2026-10-13",
-   "parse_miss": "2027-01-01T23:54:39+00:00"
+   "parse_miss": "2027-01-02T01:52:41+00:00"
   },
   "7606": {
    "page": "https://www.tabaya-holdings.co.jp/ir/monthly/",
@@ -280,7 +280,7 @@
   },
   "2678": {
    "page": "https://www.askul.co.jp/corp/investor/finance/",
-   "fetch_failed": "2027-01-01T23:54:39+00:00"
+   "fetch_failed": "2027-01-02T01:52:41+00:00"
   },
   "2681": {
    "miss": "2027-01-02"
@@ -630,7 +630,7 @@
   "9039": {
    "page": "https://www.hikkoshi-sakai.co.jp",
    "found": "2026-10-13",
-   "parse_miss": "2027-01-01T23:54:39+00:00"
+   "parse_miss": "2027-01-02T01:52:41+00:00"
   },
   "9166": {
    "page": "https://genda.jp/2026/09/16/monthly-report-2609/",
@@ -639,7 +639,7 @@
   },
   "3612": {
    "page": "https://corp.world.co.jp/ir/library/monthly/",
-   "parse_miss": "2027-01-01T23:54:39+00:00"
+   "parse_miss": "2027-01-02T01:52:41+00:00"
   },
   "8153": {
    "page": "https://www.mos.co.jp/company/ir/library/monthly_info/",
@@ -654,7 +654,7 @@
   },
   "7513": {
    "page": "https://www.kojima.net/corporation/ir/bulletin.html",
-   "parse_miss": "2027-01-01T23:54:39+00:00"
+   "parse_miss": "2027-01-02T01:52:41+00:00"
   },
   "8255": {
    "page": "https://www.axial-r.com/ir/monthlysalestrends/",
@@ -1151,7 +1151,7 @@
   },
   "7512": {
    "page": "https://www.aeon-hokkaido.jp/corporation/month/",
-   "parse_miss": "2027-01-01T23:54:39+00:00"
+   "parse_miss": "2027-01-02T01:52:41+00:00"
   },
   "9842": {
    "page": "https://www.arclands.co.jp/ja/ir/library/getsuji.html",
@@ -28882,7 +28882,7 @@
      "doc": "https://www.onward-hd.co.jp/ir/finance/monthly.html"
     }
    },
-   "ts": "2027-01-01T23:54:39+00:00"
+   "ts": "2027-01-02T01:52:41+00:00"
   },
   "9948": {
    "name": "アークス",
@@ -41259,7 +41259,7 @@
      "doc": "https://www.axial-r.com/ir/monthlysalestrends/"
     }
    },
-   "ts": "2027-01-01T23:54:39+00:00"
+   "ts": "2027-01-02T01:52:41+00:00"
   },
   "9900": {
    "name": "サガミホールディングス",
@@ -44830,8 +44830,8 @@
    "name": "Ｊｏｓｈｉｎ",
    "page": "https://www.joshin.co.jp",
    "months": {},
-   "ts": "2027-01-01T23:54:39+00:00",
-   "pdf_ts": "2027-01-01T00:13:03+00:00",
+   "ts": "2027-01-02T01:52:41+00:00",
+   "pdf_ts": "2027-01-02T01:52:41+00:00",
    "pdf": {
     "2026-04": {
      "doc": "https://www.joshin.co.jp/ja/ir/news/news319663520690322902/main/0/link/20261204%20Joshin%20Monthly%20sale%20report.pdf",
@@ -71509,7 +71509,7 @@
      "doc": "https://www.heiwado.jp/ir/sales/monthly"
     }
    },
-   "ts": "2027-01-01T23:54:39+00:00"
+   "ts": "2027-01-02T01:52:41+00:00"
   },
   "8153": {
    "name": "モスフードサービス",
@@ -82711,8 +82711,8 @@
    "name": "オートバックス",
    "page": "https://www.autobacs.co.jp/ja/ir/finance/monthly_report.html",
    "months": {},
-   "ts": "2027-01-01T23:54:39+00:00",
-   "pdf_ts": "2027-01-01T00:53:26+00:00",
+   "ts": "2027-01-02T01:52:41+00:00",
+   "pdf_ts": "2027-01-02T01:52:41+00:00",
    "pdf": {
     "2026-04": {
      "doc": "https://www.autobacs.co.jp/ja/ir/finance/monthly_report/main/0/teaserItems1/03/linkList/0/link/monthlyAUTOBACS2611.pdf",
@@ -84486,8 +84486,8 @@
    "name": "アークランズ",
    "page": "https://www.arclands.co.jp/ja/ir/library/getsuji.html",
    "months": {},
-   "ts": "2027-01-01T23:54:39+00:00",
-   "pdf_ts": "2027-01-01T00:13:03+00:00",
+   "ts": "2027-01-02T01:52:41+00:00",
+   "pdf_ts": "2027-01-02T01:52:41+00:00",
    "pdf": {
     "2025-03": {
      "doc": "https://www.arclands.co.jp/ja/ir/library/getsuji/main/00/teaserItems1/03/linkList/00/link/202512getsujivf%20_alshd.pdf",
@@ -85710,46 +85710,46 @@
      "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-9.pdf"
     }
    },
-   "ts": "2027-01-01T23:54:39+00:00",
-   "pdf_ts": "2027-01-01T00:13:03+00:00",
+   "ts": "2027-01-02T01:52:41+00:00",
+   "pdf_ts": "2027-01-02T01:52:41+00:00",
    "pdf": {
     "2026-03": {
-     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-10.pdf",
+     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-7.pdf",
      "yoy": 107.4,
      "metric": "売上高"
     },
     "2026-04": {
-     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-10.pdf",
+     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-7.pdf",
      "yoy": 104.5,
      "metric": "売上高"
     },
     "2026-05": {
-     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-10.pdf",
+     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-7.pdf",
      "yoy": 107.1,
      "metric": "売上高"
     },
     "2026-06": {
-     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-10.pdf",
+     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-7.pdf",
      "yoy": 104.9,
      "metric": "売上高"
     },
     "2025-03": {
-     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-8.pdf",
+     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-5.pdf",
      "yoy": 102.2,
      "metric": "売上高"
     },
     "2025-04": {
-     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-8.pdf",
+     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-5.pdf",
      "yoy": 103.3,
      "metric": "売上高"
     },
     "2025-05": {
-     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-8.pdf",
+     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-5.pdf",
      "yoy": 103.0,
      "metric": "売上高"
     },
     "2025-06": {
-     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-8.pdf",
+     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-6.pdf",
      "yoy": 105.1,
      "metric": "売上高"
     },
@@ -85764,32 +85764,32 @@
      "metric": "売上高"
     },
     "2024-03": {
-     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-6.pdf",
+     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-4.pdf",
      "yoy": 100.7,
      "metric": "売上高"
     },
     "2024-04": {
-     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-6.pdf",
+     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-4.pdf",
      "yoy": 111.1,
      "metric": "売上高"
     },
     "2024-05": {
-     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-6.pdf",
+     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-1.pdf",
      "yoy": 105.6,
      "metric": "売上高"
     },
     "2024-06": {
-     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-6.pdf",
+     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-1.pdf",
      "yoy": 101.8,
      "metric": "売上高"
     },
     "2024-07": {
-     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-7.pdf",
+     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-1.pdf",
      "yoy": 105.2,
      "metric": "売上高"
     },
     "2024-08": {
-     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-8.pdf",
+     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-1.pdf",
      "yoy": 109.0,
      "metric": "売上高"
     },
@@ -85884,12 +85884,12 @@
      "metric": "売上高"
     },
     "2026-07": {
-     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-10.pdf",
+     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-7.pdf",
      "yoy": 103.0,
      "metric": "売上高"
     },
     "2026-08": {
-     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-10.pdf",
+     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-8.pdf",
      "yoy": 105.9,
      "metric": "売上高"
     },
@@ -86079,17 +86079,17 @@
      "metric": "월매출 전년비"
     },
     "2026-09": {
-     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-10.pdf",
+     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-12.pdf",
      "yoy": 115.2,
      "metric": "売上高"
     },
     "2026-10": {
-     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-10.pdf",
+     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-12.pdf",
      "yoy": 96.9,
      "metric": "売上高"
     },
     "2026-11": {
-     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-11.pdf",
+     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-12.pdf",
      "yoy": 98.7,
      "metric": "売上高"
     },
@@ -86119,22 +86119,22 @@
      "metric": "売上高"
     },
     "2024-09": {
-     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-10.pdf",
+     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-1.pdf",
      "yoy": 106.7,
      "metric": "売上高"
     },
     "2024-10": {
-     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-10.pdf",
+     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-1.pdf",
      "yoy": 98.1,
      "metric": "売上高"
     },
     "2024-11": {
-     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-11.pdf",
+     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-1.pdf",
      "yoy": 103.0,
      "metric": "売上高"
     },
     "2024-12": {
-     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-12.pdf",
+     "doc": "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-1.pdf",
      "yoy": 112.1,
      "metric": "売上高"
     },
@@ -86163,52 +86163,52 @@
     "売上高": {
      "2026-03": [
       107.4,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-10.pdf",
-      "2027-01-01"
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-7.pdf",
+      "2027-01-02"
      ],
      "2026-04": [
       104.5,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-10.pdf",
-      "2027-01-01"
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-7.pdf",
+      "2027-01-02"
      ],
      "2026-05": [
       107.1,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-10.pdf",
-      "2027-01-01"
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-7.pdf",
+      "2027-01-02"
      ],
      "2026-06": [
       104.9,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-10.pdf",
-      "2027-01-01"
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-7.pdf",
+      "2027-01-02"
      ],
      "2026-07": [
       103.0,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-10.pdf",
-      "2027-01-01"
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-7.pdf",
+      "2027-01-02"
      ],
      "2026-08": [
       105.9,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-10.pdf",
-      "2027-01-01"
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-8.pdf",
+      "2027-01-02"
      ],
      "2025-03": [
       102.2,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-8.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-5.pdf",
       "2026-03-01"
      ],
      "2025-04": [
       103.3,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-8.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-5.pdf",
       "2026-03-01"
      ],
      "2025-05": [
       103.0,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-8.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-5.pdf",
       "2026-03-01"
      ],
      "2025-06": [
       105.1,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-8.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-6.pdf",
       "2026-03-01"
      ],
      "2025-07": [
@@ -86223,32 +86223,32 @@
      ],
      "2024-03": [
       100.7,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-6.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-4.pdf",
       "2025-03-01"
      ],
      "2024-04": [
       111.1,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-6.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-4.pdf",
       "2025-03-01"
      ],
      "2024-05": [
       105.6,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-6.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-1.pdf",
       "2025-03-01"
      ],
      "2024-06": [
       101.8,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-6.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-1.pdf",
       "2025-03-01"
      ],
      "2024-07": [
       105.2,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-7.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-1.pdf",
       "2025-03-01"
      ],
      "2024-08": [
       109.0,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-8.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-1.pdf",
       "2025-03-01"
      ],
      "2019-03": [
@@ -86345,52 +86345,52 @@
     "客数": {
      "2026-03": [
       109.1,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-10.pdf",
-      "2027-01-01"
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-7.pdf",
+      "2027-01-02"
      ],
      "2026-04": [
       106.6,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-10.pdf",
-      "2027-01-01"
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-7.pdf",
+      "2027-01-02"
      ],
      "2026-05": [
       108.9,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-10.pdf",
-      "2027-01-01"
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-7.pdf",
+      "2027-01-02"
      ],
      "2026-06": [
       107.4,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-10.pdf",
-      "2027-01-01"
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-7.pdf",
+      "2027-01-02"
      ],
      "2026-07": [
       105.6,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-10.pdf",
-      "2027-01-01"
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-7.pdf",
+      "2027-01-02"
      ],
      "2026-08": [
       106.6,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-10.pdf",
-      "2027-01-01"
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-8.pdf",
+      "2027-01-02"
      ],
      "2025-03": [
       99.6,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-8.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-5.pdf",
       "2026-03-01"
      ],
      "2025-04": [
       101.6,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-8.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-5.pdf",
       "2026-03-01"
      ],
      "2025-05": [
       100.2,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-8.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-5.pdf",
       "2026-03-01"
      ],
      "2025-06": [
       102.0,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-8.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-6.pdf",
       "2026-03-01"
      ],
      "2025-07": [
@@ -86405,32 +86405,32 @@
      ],
      "2024-03": [
       100.2,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-6.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-4.pdf",
       "2025-03-01"
      ],
      "2024-04": [
       105.8,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-6.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-4.pdf",
       "2025-03-01"
      ],
      "2024-05": [
       103.5,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-6.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-1.pdf",
       "2025-03-01"
      ],
      "2024-06": [
       100.5,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-6.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-1.pdf",
       "2025-03-01"
      ],
      "2024-07": [
       102.1,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-7.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-1.pdf",
       "2025-03-01"
      ],
      "2024-08": [
       103.6,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-8.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-1.pdf",
       "2025-03-01"
      ],
      "2019-03": [
@@ -86527,52 +86527,52 @@
     "客単価": {
      "2026-03": [
       98.4,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-10.pdf",
-      "2027-01-01"
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-7.pdf",
+      "2027-01-02"
      ],
      "2026-04": [
       98.0,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-10.pdf",
-      "2027-01-01"
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-7.pdf",
+      "2027-01-02"
      ],
      "2026-05": [
       98.4,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-10.pdf",
-      "2027-01-01"
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-7.pdf",
+      "2027-01-02"
      ],
      "2026-06": [
       97.6,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-10.pdf",
-      "2027-01-01"
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-7.pdf",
+      "2027-01-02"
      ],
      "2026-07": [
       97.6,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-10.pdf",
-      "2027-01-01"
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-7.pdf",
+      "2027-01-02"
      ],
      "2026-08": [
       99.3,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-10.pdf",
-      "2027-01-01"
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-8.pdf",
+      "2027-01-02"
      ],
      "2025-03": [
       102.6,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-8.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-5.pdf",
       "2026-03-01"
      ],
      "2025-04": [
       101.6,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-8.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-5.pdf",
       "2026-03-01"
      ],
      "2025-05": [
       102.9,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-8.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-5.pdf",
       "2026-03-01"
      ],
      "2025-06": [
       103.0,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-8.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-6.pdf",
       "2026-03-01"
      ],
      "2025-07": [
@@ -86587,32 +86587,32 @@
      ],
      "2024-03": [
       100.5,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-6.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-4.pdf",
       "2025-03-01"
      ],
      "2024-04": [
       105.1,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-6.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-4.pdf",
       "2025-03-01"
      ],
      "2024-05": [
       102.0,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-6.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-1.pdf",
       "2025-03-01"
      ],
      "2024-06": [
       101.3,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-6.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-1.pdf",
       "2025-03-01"
      ],
      "2024-07": [
       103.0,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-7.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-1.pdf",
       "2025-03-01"
      ],
      "2024-08": [
       105.3,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-8.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-1.pdf",
       "2025-03-01"
      ],
      "2019-03": [
@@ -86709,52 +86709,52 @@
     "売上高#2": {
      "2026-03": [
       103.5,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-10.pdf",
-      "2027-01-01"
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-7.pdf",
+      "2027-01-02"
      ],
      "2026-04": [
       101.0,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-10.pdf",
-      "2027-01-01"
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-7.pdf",
+      "2027-01-02"
      ],
      "2026-05": [
       103.8,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-10.pdf",
-      "2027-01-01"
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-7.pdf",
+      "2027-01-02"
      ],
      "2026-06": [
       101.4,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-10.pdf",
-      "2027-01-01"
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-7.pdf",
+      "2027-01-02"
      ],
      "2026-07": [
       99.1,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-10.pdf",
-      "2027-01-01"
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-7.pdf",
+      "2027-01-02"
      ],
      "2026-08": [
       102.6,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-10.pdf",
-      "2027-01-01"
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-8.pdf",
+      "2027-01-02"
      ],
      "2025-03": [
       98.9,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-8.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-5.pdf",
       "2026-03-01"
      ],
      "2025-04": [
       100.0,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-8.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-5.pdf",
       "2026-03-01"
      ],
      "2025-05": [
       99.4,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-8.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-5.pdf",
       "2026-03-01"
      ],
      "2025-06": [
       101.2,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-8.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-6.pdf",
       "2026-03-01"
      ],
      "2025-07": [
@@ -86769,32 +86769,32 @@
      ],
      "2024-03": [
       97.1,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-6.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-4.pdf",
       "2025-03-01"
      ],
      "2024-04": [
       107.8,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-6.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-4.pdf",
       "2025-03-01"
      ],
      "2024-05": [
       102.3,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-6.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-1.pdf",
       "2025-03-01"
      ],
      "2024-06": [
       99.2,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-6.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-1.pdf",
       "2025-03-01"
      ],
      "2024-07": [
       102.9,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-7.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-1.pdf",
       "2025-03-01"
      ],
      "2024-08": [
       106.3,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-8.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-1.pdf",
       "2025-03-01"
      ],
      "2019-03": [
@@ -86831,52 +86831,52 @@
     "存客数": {
      "2026-03": [
       105.1,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-10.pdf",
-      "2027-01-01"
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-7.pdf",
+      "2027-01-02"
      ],
      "2026-04": [
       102.8,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-10.pdf",
-      "2027-01-01"
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-7.pdf",
+      "2027-01-02"
      ],
      "2026-05": [
       105.4,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-10.pdf",
-      "2027-01-01"
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-7.pdf",
+      "2027-01-02"
      ],
      "2026-06": [
       103.1,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-10.pdf",
-      "2027-01-01"
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-7.pdf",
+      "2027-01-02"
      ],
      "2026-07": [
       100.8,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-10.pdf",
-      "2027-01-01"
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-7.pdf",
+      "2027-01-02"
      ],
      "2026-08": [
       102.4,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-10.pdf",
-      "2027-01-01"
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-8.pdf",
+      "2027-01-02"
      ],
      "2025-03": [
       96.0,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-8.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-5.pdf",
       "2026-03-01"
      ],
      "2025-04": [
       98.2,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-8.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-5.pdf",
       "2026-03-01"
      ],
      "2025-05": [
       96.6,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-8.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-5.pdf",
       "2026-03-01"
      ],
      "2025-06": [
       98.3,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-8.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-6.pdf",
       "2026-03-01"
      ],
      "2025-07": [
@@ -86891,32 +86891,32 @@
      ],
      "2024-03": [
       96.7,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-6.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-4.pdf",
       "2025-03-01"
      ],
      "2024-04": [
       102.2,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-6.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-4.pdf",
       "2025-03-01"
      ],
      "2024-05": [
       100.0,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-6.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-1.pdf",
       "2025-03-01"
      ],
      "2024-06": [
       97.6,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-6.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-1.pdf",
       "2025-03-01"
      ],
      "2024-07": [
       99.3,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-7.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-1.pdf",
       "2025-03-01"
      ],
      "2024-08": [
       100.5,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-8.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-1.pdf",
       "2025-03-01"
      ],
      "2019-03": [
@@ -86953,52 +86953,52 @@
     "客単価#2": {
      "2026-03": [
       98.5,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-10.pdf",
-      "2027-01-01"
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-7.pdf",
+      "2027-01-02"
      ],
      "2026-04": [
       98.2,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-10.pdf",
-      "2027-01-01"
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-7.pdf",
+      "2027-01-02"
      ],
      "2026-05": [
       98.5,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-10.pdf",
-      "2027-01-01"
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-7.pdf",
+      "2027-01-02"
      ],
      "2026-06": [
       98.3,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-10.pdf",
-      "2027-01-01"
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-7.pdf",
+      "2027-01-02"
      ],
      "2026-07": [
       98.3,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-10.pdf",
-      "2027-01-01"
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-7.pdf",
+      "2027-01-02"
      ],
      "2026-08": [
       100.1,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-10.pdf",
-      "2027-01-01"
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-8.pdf",
+      "2027-01-02"
      ],
      "2025-03": [
       103.0,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-8.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-5.pdf",
       "2026-03-01"
      ],
      "2025-04": [
       101.9,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-8.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-5.pdf",
       "2026-03-01"
      ],
      "2025-05": [
       102.9,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-8.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-5.pdf",
       "2026-03-01"
      ],
      "2025-06": [
       103.0,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-8.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-6.pdf",
       "2026-03-01"
      ],
      "2025-07": [
@@ -87013,32 +87013,32 @@
      ],
      "2024-03": [
       100.4,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-6.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-4.pdf",
       "2025-03-01"
      ],
      "2024-04": [
       105.4,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-6.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-4.pdf",
       "2025-03-01"
      ],
      "2024-05": [
       102.3,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-6.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-1.pdf",
       "2025-03-01"
      ],
      "2024-06": [
       101.6,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-6.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-1.pdf",
       "2025-03-01"
      ],
      "2024-07": [
       103.6,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-7.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-1.pdf",
       "2025-03-01"
      ],
      "2024-08": [
       105.7,
-      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-8.pdf",
+      "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-1.pdf",
       "2025-03-01"
      ],
      "2019-03": [
@@ -115141,8 +115141,8 @@
      "doc": "https://www.release.tdnet.info/inbs/140120261005546082.pdf"
     }
    },
-   "ts": "2027-01-01T23:54:39+00:00",
-   "pdf_ts": "2027-01-01T04:53:13+00:00",
+   "ts": "2027-01-02T01:52:41+00:00",
+   "pdf_ts": "2027-01-02T01:52:41+00:00",
    "pdf": {
     "2025-01": {
      "doc": "https://contents.xj-storage.jp/xcontents/AS02676/4329d4e6/37aa/455b/b9d8/89fd9055214c/140120260805510399.pdf",
@@ -116189,8 +116189,8 @@
      "doc": "https://www.release.tdnet.info/inbs/140120261008547779.pdf"
     }
    },
-   "ts": "2027-01-01T23:54:39+00:00",
-   "pdf_ts": "2027-01-01T00:32:32+00:00",
+   "ts": "2027-01-02T01:52:41+00:00",
+   "pdf_ts": "2027-01-02T01:52:41+00:00",
    "pdf": {
     "2025-09": {
      "doc": "https://www.mv-tokai.co.jp/wp/wp-content/uploads/2026/10/c0ea3489e1551f98124d352b727c6cf8.pdf",
@@ -116258,199 +116258,199 @@
      "2025-02": [
       57.7,
       "https://www.mv-tokai.co.jp/wp/wp-content/uploads/2026/10/c0ea3489e1551f98124d352b727c6cf8.pdf",
-      "2027-01-01"
+      "2027-01-02"
      ],
      "2026-02": [
       60.3,
       "https://www.mv-tokai.co.jp/wp/wp-content/uploads/2026/10/c0ea3489e1551f98124d352b727c6cf8.pdf",
-      "2027-01-01"
+      "2027-01-02"
      ]
     },
     "売上高": {
      "2025-09": [
       102.9,
       "https://www.mv-tokai.co.jp/wp/wp-content/uploads/2026/10/c0ea3489e1551f98124d352b727c6cf8.pdf",
-      "2027-01-01"
+      "2027-01-02"
      ],
      "2025-10": [
       102.4,
       "https://www.mv-tokai.co.jp/wp/wp-content/uploads/2026/10/c0ea3489e1551f98124d352b727c6cf8.pdf",
-      "2027-01-01"
+      "2027-01-02"
      ],
      "2025-11": [
       103.8,
       "https://www.mv-tokai.co.jp/wp/wp-content/uploads/2026/10/c0ea3489e1551f98124d352b727c6cf8.pdf",
-      "2027-01-01"
+      "2027-01-02"
      ],
      "2025-12": [
       100.8,
       "https://www.mv-tokai.co.jp/wp/wp-content/uploads/2026/10/c0ea3489e1551f98124d352b727c6cf8.pdf",
-      "2027-01-01"
+      "2027-01-02"
      ],
      "2026-01": [
       101.9,
       "https://www.mv-tokai.co.jp/wp/wp-content/uploads/2026/10/c0ea3489e1551f98124d352b727c6cf8.pdf",
-      "2027-01-01"
+      "2027-01-02"
      ],
      "2026-02": [
       100.4,
       "https://www.mv-tokai.co.jp/wp/wp-content/uploads/2026/10/c0ea3489e1551f98124d352b727c6cf8.pdf",
-      "2027-01-01"
+      "2027-01-02"
      ]
     },
     "客数": {
      "2025-09": [
       101.2,
       "https://www.mv-tokai.co.jp/wp/wp-content/uploads/2026/10/c0ea3489e1551f98124d352b727c6cf8.pdf",
-      "2027-01-01"
+      "2027-01-02"
      ],
      "2025-10": [
       100.7,
       "https://www.mv-tokai.co.jp/wp/wp-content/uploads/2026/10/c0ea3489e1551f98124d352b727c6cf8.pdf",
-      "2027-01-01"
+      "2027-01-02"
      ],
      "2025-11": [
       101.2,
       "https://www.mv-tokai.co.jp/wp/wp-content/uploads/2026/10/c0ea3489e1551f98124d352b727c6cf8.pdf",
-      "2027-01-01"
+      "2027-01-02"
      ],
      "2025-12": [
       100.4,
       "https://www.mv-tokai.co.jp/wp/wp-content/uploads/2026/10/c0ea3489e1551f98124d352b727c6cf8.pdf",
-      "2027-01-01"
+      "2027-01-02"
      ],
      "2026-01": [
       100.5,
       "https://www.mv-tokai.co.jp/wp/wp-content/uploads/2026/10/c0ea3489e1551f98124d352b727c6cf8.pdf",
-      "2027-01-01"
+      "2027-01-02"
      ],
      "2026-02": [
       100.4,
       "https://www.mv-tokai.co.jp/wp/wp-content/uploads/2026/10/c0ea3489e1551f98124d352b727c6cf8.pdf",
-      "2027-01-01"
+      "2027-01-02"
      ],
      "2025-02": [
       101.7,
       "https://www.mv-tokai.co.jp/wp/wp-content/uploads/2026/10/74873fed6def9ce7ef39787b62e9b97a.pdf",
-      "2026-12-30"
+      "2027-01-02"
      ]
     },
     "客単価": {
      "2025-09": [
       101.7,
       "https://www.mv-tokai.co.jp/wp/wp-content/uploads/2026/10/c0ea3489e1551f98124d352b727c6cf8.pdf",
-      "2027-01-01"
+      "2027-01-02"
      ],
      "2025-10": [
       101.8,
       "https://www.mv-tokai.co.jp/wp/wp-content/uploads/2026/10/c0ea3489e1551f98124d352b727c6cf8.pdf",
-      "2027-01-01"
+      "2027-01-02"
      ],
      "2025-11": [
       102.6,
       "https://www.mv-tokai.co.jp/wp/wp-content/uploads/2026/10/c0ea3489e1551f98124d352b727c6cf8.pdf",
-      "2027-01-01"
+      "2027-01-02"
      ],
      "2025-12": [
       100.4,
       "https://www.mv-tokai.co.jp/wp/wp-content/uploads/2026/10/c0ea3489e1551f98124d352b727c6cf8.pdf",
-      "2027-01-01"
+      "2027-01-02"
      ],
      "2026-01": [
       101.4,
       "https://www.mv-tokai.co.jp/wp/wp-content/uploads/2026/10/c0ea3489e1551f98124d352b727c6cf8.pdf",
-      "2027-01-01"
+      "2027-01-02"
      ],
      "2026-02": [
       100.1,
       "https://www.mv-tokai.co.jp/wp/wp-content/uploads/2026/10/c0ea3489e1551f98124d352b727c6cf8.pdf",
-      "2027-01-01"
+      "2027-01-02"
      ],
      "2025-02": [
       101.0,
       "https://www.mv-tokai.co.jp/wp/wp-content/uploads/2026/10/74873fed6def9ce7ef39787b62e9b97a.pdf",
-      "2026-12-30"
+      "2027-01-02"
      ]
     },
     "1品単価": {
      "2025-09": [
       102.7,
       "https://www.mv-tokai.co.jp/wp/wp-content/uploads/2026/10/c0ea3489e1551f98124d352b727c6cf8.pdf",
-      "2027-01-01"
+      "2027-01-02"
      ],
      "2025-10": [
       104.7,
       "https://www.mv-tokai.co.jp/wp/wp-content/uploads/2026/10/c0ea3489e1551f98124d352b727c6cf8.pdf",
-      "2027-01-01"
+      "2027-01-02"
      ],
      "2025-11": [
       104.8,
       "https://www.mv-tokai.co.jp/wp/wp-content/uploads/2026/10/c0ea3489e1551f98124d352b727c6cf8.pdf",
-      "2027-01-01"
+      "2027-01-02"
      ],
      "2025-12": [
       102.6,
       "https://www.mv-tokai.co.jp/wp/wp-content/uploads/2026/10/c0ea3489e1551f98124d352b727c6cf8.pdf",
-      "2027-01-01"
+      "2027-01-02"
      ],
      "2026-01": [
       102.8,
       "https://www.mv-tokai.co.jp/wp/wp-content/uploads/2026/10/c0ea3489e1551f98124d352b727c6cf8.pdf",
-      "2027-01-01"
+      "2027-01-02"
      ],
      "2026-02": [
       102.9,
       "https://www.mv-tokai.co.jp/wp/wp-content/uploads/2026/10/c0ea3489e1551f98124d352b727c6cf8.pdf",
-      "2027-01-01"
+      "2027-01-02"
      ]
     },
     "買上点数": {
      "2025-09": [
       99.0,
       "https://www.mv-tokai.co.jp/wp/wp-content/uploads/2026/10/c0ea3489e1551f98124d352b727c6cf8.pdf",
-      "2027-01-01"
+      "2027-01-02"
      ],
      "2025-10": [
       97.2,
       "https://www.mv-tokai.co.jp/wp/wp-content/uploads/2026/10/c0ea3489e1551f98124d352b727c6cf8.pdf",
-      "2027-01-01"
+      "2027-01-02"
      ],
      "2025-11": [
       97.9,
       "https://www.mv-tokai.co.jp/wp/wp-content/uploads/2026/10/c0ea3489e1551f98124d352b727c6cf8.pdf",
-      "2027-01-01"
+      "2027-01-02"
      ],
      "2025-12": [
       97.8,
       "https://www.mv-tokai.co.jp/wp/wp-content/uploads/2026/10/c0ea3489e1551f98124d352b727c6cf8.pdf",
-      "2027-01-01"
+      "2027-01-02"
      ],
      "2026-01": [
       98.6,
       "https://www.mv-tokai.co.jp/wp/wp-content/uploads/2026/10/c0ea3489e1551f98124d352b727c6cf8.pdf",
-      "2027-01-01"
+      "2027-01-02"
      ],
      "2026-02": [
       97.2,
       "https://www.mv-tokai.co.jp/wp/wp-content/uploads/2026/10/c0ea3489e1551f98124d352b727c6cf8.pdf",
-      "2027-01-01"
+      "2027-01-02"
      ],
      "2025-02": [
       97.7,
       "https://www.mv-tokai.co.jp/wp/wp-content/uploads/2026/10/74873fed6def9ce7ef39787b62e9b97a.pdf",
-      "2026-12-30"
+      "2027-01-02"
      ]
     },
     "売上": {
      "2025-02": [
       102.7,
       "https://www.mv-tokai.co.jp/wp/wp-content/uploads/2026/10/74873fed6def9ce7ef39787b62e9b97a.pdf",
-      "2026-12-30"
+      "2027-01-02"
      ],
      "2026-02": [
       101.7,
       "https://www.mv-tokai.co.jp/wp/wp-content/uploads/2026/10/74873fed6def9ce7ef39787b62e9b97a.pdf",
-      "2026-12-30"
+      "2027-01-02"
      ]
     }
    }
@@ -116484,7 +116484,7 @@
      "doc": "https://www.hikkoshi-sakai.co.jp/ir/news/2026/ou63ua0000001561-att/20261005_202609_sokuhou.pdf"
     }
    },
-   "ts": "2027-01-01T23:54:39+00:00",
+   "ts": "2027-01-02T01:52:41+00:00",
    "pdf_ts": "2026-12-24T00:03:24+00:00",
    "series": {
     "その他": {
@@ -130023,7 +130023,7 @@
      "doc": "https://japanir.jp/wp-content/uploads/2026/10/8267-20261013-05.pdf"
     }
    },
-   "ts": "2027-01-01T23:54:39+00:00"
+   "ts": "2027-01-02T01:52:41+00:00"
   },
   "7604": {
    "name": "梅の花グループ",
@@ -130333,8 +130333,8 @@
      "doc": "https://www.kurasushi.co.jp/company/ir/upload_file/m005-m005_05/1005month.pdf"
     }
    },
-   "ts": "2027-01-01T23:54:39+00:00",
-   "pdf_ts": "2026-12-30T03:27:13+00:00"
+   "ts": "2027-01-02T01:52:41+00:00",
+   "pdf_ts": "2027-01-02T01:52:41+00:00"
   },
   "8142": {
    "name": "トーホー",
@@ -130411,7 +130411,7 @@
      "doc": "https://ssl4.eir-parts.net/doc/3612/tdnet/2891535/00.pdf"
     }
    },
-   "ts": "2027-01-01T23:54:39+00:00"
+   "ts": "2027-01-02T01:52:41+00:00"
   },
   "2311": {
    "name": "エプコ",
@@ -130865,7 +130865,7 @@
      "doc": "https://www.kojima.net/corporation/ir/pdf/bulletin_20261005.pdf"
     }
    },
-   "ts": "2027-01-01T23:54:39+00:00"
+   "ts": "2027-01-02T01:52:41+00:00"
   },
   "7610": {
    "name": "テイツー",
@@ -152590,7 +152590,7 @@
  "note": "회사가 제 사이트에 올린 월차 표에서 읽는다. 값은 전년동월비(%)뿐이고 금액은 없다. 회계연도가 적힌 표는 그 해로 읽으므로 옛 회계연도 표를 함께 싣는 회사는 이력이 길다.",
  "companies": 185,
  "months": 3724,
- "ts": "2027-01-02T01:44:42+00:00",
+ "ts": "2027-01-02T02:03:25+00:00",
  "done": [
   "https://amiyakitei.co.jp/prd/wordpress/wp-content/uploads/2025/04/●連結開示-202503.pdf",
   "https://amiyakitei.co.jp/prd/wordpress/wp-content/uploads/2026/04/monthly_newsflash1097.pdf",
@@ -155910,23 +155910,23 @@
   },
   "https://www.kurasushi.co.jp/company/ir/upload_file/m005-m005_05/1121month.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://www.kurasushi.co.jp/company/ir/upload_file/m005-m005_05/2210month.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://www.kurasushi.co.jp/company/ir/upload_file/m005-m005_05/2110month.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://www.kurasushi.co.jp/company/ir/upload_file/m005-m005_05/ir2020month.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://www.kurasushi.co.jp/company/ir/upload_file/m005-m005_05/ir2019month.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://genda.jp/wp-content/uploads/2026/09/【適時開示】GENDA-売上進捗レポート発行に関するお知らせ【2026-年９月】.pdf": {
    "reason": "표없음",
@@ -155938,99 +155938,99 @@
   },
   "https://www.arclands.co.jp/ja/ir/library/getsuji/main/00/teaserItems1/01/linkList/05/link/202202_getsuji_arcland.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://www.arclands.co.jp/ja/ir/library/getsuji/main/00/teaserItems1/0/linkList/00/link/202202_getsuji_vivahome.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://www.arclands.co.jp/ja/ir/library/library4749980645414618713/main/0116/teaserItems2/02/linkList/07/link/20214Qsetsumeikai.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://www.arclands.co.jp/ja/ir/library/library4749980645414618713/main/0116/teaserItems2/02/linkList/08/link/20212Qsetsumeikai.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://www.arclands.co.jp/ja/ir/library/library4749980645414618713/main/0117/teaserItems2/02/linkList/07/link/20204Qsetsumeikai.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://www.arclands.co.jp/ja/ir/library/library4749980645414618713/main/0117/teaserItems2/02/linkList/08/link/20202Qsetsumeikai.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://www.arclands.co.jp/ja/ir/library/library4749980645414618713/main/0118/teaserItems2/02/linkList/07/link/20194Qsetsumeikai.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://www.arclands.co.jp/ja/ir/library/library4749980645414618713/main/0118/teaserItems2/02/linkList/08/link/20192Qsetsumeikai.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://www.arclands.co.jp/ja/ir/library/library4749980645414618713/main/0119/teaserItems2/02/linkList/07/link/20184Qsetsumeikai.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://www.arclands.co.jp/ja/ir/library/library4749980645414618713/main/0119/teaserItems2/02/linkList/08/link/20182Qsetsumeikai.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://www.arclands.co.jp/ja/ir/library/library4749980645414618713/main/01110/teaserItems2/02/linkList/07/link/20174Qsetsumeikai.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://www.arclands.co.jp/ja/ir/library/library4749980645414618713/main/01110/teaserItems2/02/linkList/08/link/20172Qsetsumeikai.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://www.arclands.co.jp/ja/ir/library/library4749980645414618713/main/01111/teaserItems2/02/linkList/07/link/20164Qsetsumeikai.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://www.arclands.co.jp/ja/ir/library/library4749980645414618713/main/01111/teaserItems2/02/linkList/08/link/20162Qsetsumeikai.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://www.arclands.co.jp/ja/ir/library/library4749980645414618713/main/01112/teaserItems2/02/linkList/07/link/20154Qseitsumeikai.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://www.arclands.co.jp/ja/ir/library/library4749980645414618713/main/01112/teaserItems2/02/linkList/08/link/20152Qsetsumeikai.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://www.arclands.co.jp/ja/ir/library/library4749980645414618713/main/01113/teaserItems2/02/linkList/07/link/20144Qsetsumeikai.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://www.arclands.co.jp/ja/ir/library/library4749980645414618713/main/01113/teaserItems2/02/linkList/08/link/20142Qsetsumeikai.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://www.arclands.co.jp/ja/ir/library/library4749980645414618713/main/01114/teaserItems2/02/linkList/07/link/20134Qsetsumeikai.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://www.arclands.co.jp/ja/ir/library/library4749980645414618713/main/01114/teaserItems2/02/linkList/08/link/20132Qsetsumeikai.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://www.arclands.co.jp/ja/ir/library/library4749980645414618713/main/01115/teaserItems2/02/linkList/07/link/20124Qsetsumeikai.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://www.arclands.co.jp/ja/ir/library/library4749980645414618713/main/01115/teaserItems2/02/linkList/08/link/20122Qsetsumeikai.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/kessanshiryo2027-2-2q.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/kessanshiryo2026-2_v2.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://www.joshin.co.jp/ja/pickup/pickup-20251211/main/0/link/20251211%20Joshin%20Denki%20is%20Selected%20by%20CDP%20as%20an%20A%20List%20Company,%20the%20Highest%20Rating,%20in%20the%20Climate%20Change%20Category%20for%20Three%20Years%20in%20a%20Row%20.pdf": {
    "reason": "표없음",
@@ -156058,83 +156058,83 @@
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/5ccaef27/5130/4813/aac2/1888b9243338/140120261005546170.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/2099e235/3753/4d49/bc07/63b2ec84dcc3/140120260903531320.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/87eaf0c4/6c87/4c26/a367/e2aa2991a57a/140120260805510406.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/3f4c7ca8/29c2/4e44/bdc5/a955c42248b0/140120260703587841.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/dc2a8485/2cc1/45ca/8f97/eabe95738b94/140120260603561903.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/15ff58d9/a9c8/4312/a56d/34834577d3f8/140120260508520095.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/b1035aa4/6952/4ea4/bec5/67f4e5a600a8/140120260403598304.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/a37b0be8/2065/480c/b237/75e4b3caedbe/140120260304575806.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/f40ad4c0/862f/4842/bc5d/779c5e1f7664/140120260204547221.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/429c6723/538c/44d4/9b3e/04c4b5116111/140120260107530281.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/96d430cb/d7c2/4235/93fa/5db258ac44fb/140120251203514213.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/f78352d7/acab/41de/aa0a/9783b0eacbd3/140120251106590156.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/a50a6a91/4a93/44b0/a584/859bbfeb328d/140120251003568208.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/70696db9/a4e9/407a/840e/c350442886c6/140120250904553549.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/6bc1dff1/004b/459c/93dc/0f7885dab68f/140120250903552869.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/63c6f2a7/b39c/4bb7/8a47/0b0d8519a663/140120250903552936.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/da6517db/f1ca/4234/a227/691fd1fd3658/140120250805530896.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/20f5d604/6af1/49b0/8628/d232449a877c/140120250703507807.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/169d4e3e/20b9/485e/bbd6/36628785543b/140120250604581299.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://www.mv-tokai.co.jp/wp/wp-content/uploads/2026/10/74873fed6def9ce7ef39787b62e9b97a.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://www.aeon-kyushu.info/files/optionallink/00000744_file.pdf": {
    "reason": "표없음",
@@ -158449,8 +158449,8 @@
    "day": "2026-12-31"
   },
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2023-3.pdf": {
-   "reason": "표없음",
-   "day": "2026-12-30"
+   "reason": "fetch_failed",
+   "day": "2027-01-02"
   },
   "https://www.joshin.co.jp/ja/news/info/info-20261017/main/0/link/20261017Notice%20and%20Apology%20Regarding%20System%20Disruption%20Caused%20by%20Unauthorized%20Access.pdf": {
    "reason": "표없음",
@@ -158458,19 +158458,19 @@
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/03fef114/2b09/40f1/be13/00fe6209cb99/140120250507532153.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/a184b11e/4df2/4517/84bb/8144a89939ad/140120250507532159.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/c081a8ae/bd79/487f/8112/4b687afc5d54/140120250403508412.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/daa36aae/2a09/4f13/aadb/9a4eabf75512/140120250403508432.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/22bb6160/01c2/4bec/9a5a/acd47f0fea94/140120250403508555.pdf": {
    "reason": "표없음",
@@ -160498,7 +160498,7 @@
   },
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2020-5-2.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://www.joshin.co.jp/ja/news/info/info20261023/main/0/link/20261023%20Joshin%20The%20eSports%20corner%20at%20the%20Kishiwada%20store%20has%20been%20completely%20renovated.pdf": {
    "reason": "표없음",
@@ -161366,7 +161366,7 @@
   },
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsujih30-3.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://ssl4.eir-parts.net/doc/9278/tdnet/2221522/00.pdf": {
    "reason": "표없음",
@@ -182986,7 +182986,7 @@
   },
   "https://contents.xj-storage.jp/xcontents/AS02676/896c7364/5102/4205/882d/d558b0777ad6/140120261203591460.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://www.fgarden.co.jp/common/sysfile/irs/ID00000171binary1.pdf?1796282426": {
    "reason": "표없음",
@@ -193214,11 +193214,11 @@
   },
   "https://www.joshin.co.jp/ja/ir/news/auto_20261224502276/pdfFile.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://www.joshin.co.jp/ja/ir/news/auto_20261222500557/pdfFile.pdf": {
    "reason": "표없음",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://www.fgarden.co.jp/common/sysfile/irs/ID00000173binary1.pdf?1798097234": {
    "reason": "표없음",
@@ -195560,77 +195560,45 @@
    "reason": "표없음",
    "day": "2026-12-29"
   },
-  "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-9.pdf": {
-   "reason": "fetch_failed",
-   "day": "2026-12-30"
-  },
-  "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-8.pdf": {
-   "reason": "fetch_failed",
-   "day": "2026-12-30"
-  },
-  "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-7.pdf": {
-   "reason": "fetch_failed",
-   "day": "2026-12-30"
-  },
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-6.pdf": {
    "reason": "fetch_failed",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-5.pdf": {
    "reason": "fetch_failed",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-4.pdf": {
    "reason": "fetch_failed",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-3.pdf": {
    "reason": "fetch_failed",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-2.pdf": {
    "reason": "fetch_failed",
-   "day": "2026-12-30"
-  },
-  "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-6.pdf": {
-   "reason": "fetch_failed",
-   "day": "2026-12-30"
-  },
-  "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-5.pdf": {
-   "reason": "fetch_failed",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-4.pdf": {
    "reason": "fetch_failed",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-3.pdf": {
    "reason": "fetch_failed",
-   "day": "2026-12-30"
-  },
-  "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-2.pdf": {
-   "reason": "fetch_failed",
-   "day": "2026-12-30"
-  },
-  "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-1.pdf": {
-   "reason": "fetch_failed",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-12.pdf": {
    "reason": "fetch_failed",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-5.pdf": {
    "reason": "fetch_failed",
-   "day": "2026-12-30"
-  },
-  "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-4.pdf": {
-   "reason": "fetch_failed",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-3.pdf": {
    "reason": "fetch_failed",
-   "day": "2026-12-30"
+   "day": "2027-01-02"
   },
   "https://www.fgarden.co.jp/common/sysfile/irs/ID00000173binary1.pdf?1798603810": {
    "reason": "표없음",
@@ -196651,6 +196619,14 @@
   "https://www.fgarden.co.jp/common/sysfile/irs/ID00000166binary1.pdf?1798852464": {
    "reason": "표없음",
    "day": "2027-01-02"
+  },
+  "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-11.pdf": {
+   "reason": "fetch_failed",
+   "day": "2027-01-02"
+  },
+  "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-10.pdf": {
+   "reason": "fetch_failed",
+   "day": "2027-01-02"
   }
  },
  "pdf_months": 4378,
@@ -197136,30 +197112,30 @@
   "3046": "2027-01-02T00:15:56+00:00",
   "7177": "2027-01-02T01:31:41+00:00",
   "3087": "2027-01-02T01:31:41+00:00",
-  "2695": "2027-01-01T23:54:39+00:00",
+  "2695": "2027-01-02T01:52:41+00:00",
   "7516": "2027-01-02T01:31:41+00:00",
   "3543": "2027-01-02T01:31:41+00:00",
   "8179": "2027-01-02T01:31:41+00:00",
   "9974": "2027-01-02T01:31:41+00:00",
-  "8276": "2027-01-01T23:54:39+00:00",
+  "8276": "2027-01-02T01:52:41+00:00",
   "9166": "2027-01-02T00:15:56+00:00",
   "8153": "2027-01-02T01:31:41+00:00",
-  "9039": "2027-01-01T23:54:39+00:00",
-  "9832": "2027-01-01T23:54:39+00:00",
-  "3612": "2027-01-01T23:54:39+00:00",
-  "9842": "2027-01-01T23:54:39+00:00",
-  "7545": "2027-01-01T23:54:39+00:00",
-  "7512": "2027-01-01T23:54:39+00:00",
-  "7513": "2027-01-01T23:54:39+00:00",
+  "9039": "2027-01-02T01:52:41+00:00",
+  "9832": "2027-01-02T01:52:41+00:00",
+  "3612": "2027-01-02T01:52:41+00:00",
+  "9842": "2027-01-02T01:52:41+00:00",
+  "7545": "2027-01-02T01:52:41+00:00",
+  "7512": "2027-01-02T01:52:41+00:00",
+  "7513": "2027-01-02T01:52:41+00:00",
   "9887": "2027-01-02T00:15:56+00:00",
-  "8255": "2027-01-01T23:54:39+00:00",
+  "8255": "2027-01-02T01:52:41+00:00",
   "7611": "2027-01-02T00:15:56+00:00",
-  "8173": "2027-01-01T23:54:39+00:00",
-  "2678": "2027-01-01T23:54:39+00:00",
-  "8016": "2027-01-01T23:54:39+00:00",
+  "8173": "2027-01-02T01:52:41+00:00",
+  "2678": "2027-01-02T01:52:41+00:00",
+  "8016": "2027-01-02T01:52:41+00:00",
   "9997": "2027-01-02T00:15:56+00:00",
-  "6036": "2027-01-01T23:54:39+00:00",
-  "8198": "2027-01-01T23:54:39+00:00",
+  "6036": "2027-01-02T01:52:41+00:00",
+  "8198": "2027-01-02T01:52:41+00:00",
   "6627": "2027-01-02T00:15:56+00:00",
   "2653": "2026-12-31T00:10:01+00:00",
   "9279": "2027-01-01T23:54:39+00:00",
@@ -197474,30 +197450,30 @@
   "3046": "2027-01-02T00:15:56+00:00",
   "7177": "2027-01-02T01:31:41+00:00",
   "3087": "2027-01-02T01:31:41+00:00",
-  "2695": "2027-01-01T23:54:39+00:00",
+  "2695": "2027-01-02T01:52:41+00:00",
   "7516": "2027-01-02T01:31:41+00:00",
   "3543": "2027-01-02T01:31:41+00:00",
   "8179": "2027-01-02T01:31:41+00:00",
   "9974": "2027-01-02T01:31:41+00:00",
-  "8276": "2027-01-01T23:54:39+00:00",
+  "8276": "2027-01-02T01:52:41+00:00",
   "9166": "2027-01-02T00:15:56+00:00",
   "8153": "2027-01-02T01:31:41+00:00",
-  "9039": "2027-01-01T23:54:39+00:00",
-  "9832": "2027-01-01T23:54:39+00:00",
-  "3612": "2027-01-01T23:54:39+00:00",
-  "9842": "2027-01-01T23:54:39+00:00",
-  "7545": "2027-01-01T23:54:39+00:00",
-  "7512": "2027-01-01T23:54:39+00:00",
-  "7513": "2027-01-01T23:54:39+00:00",
+  "9039": "2027-01-02T01:52:41+00:00",
+  "9832": "2027-01-02T01:52:41+00:00",
+  "3612": "2027-01-02T01:52:41+00:00",
+  "9842": "2027-01-02T01:52:41+00:00",
+  "7545": "2027-01-02T01:52:41+00:00",
+  "7512": "2027-01-02T01:52:41+00:00",
+  "7513": "2027-01-02T01:52:41+00:00",
   "9887": "2027-01-02T00:15:56+00:00",
-  "8255": "2027-01-01T23:54:39+00:00",
+  "8255": "2027-01-02T01:52:41+00:00",
   "7611": "2027-01-02T00:15:56+00:00",
-  "8173": "2027-01-01T23:54:39+00:00",
-  "2678": "2027-01-01T23:54:39+00:00",
-  "8016": "2027-01-01T23:54:39+00:00",
+  "8173": "2027-01-02T01:52:41+00:00",
+  "2678": "2027-01-02T01:52:41+00:00",
+  "8016": "2027-01-02T01:52:41+00:00",
   "9997": "2027-01-02T00:15:56+00:00",
-  "6036": "2027-01-01T23:54:39+00:00",
-  "8198": "2027-01-01T23:54:39+00:00",
+  "6036": "2027-01-02T01:52:41+00:00",
+  "8198": "2027-01-02T01:52:41+00:00",
   "6627": "2027-01-02T00:15:56+00:00",
   "2653": "2026-12-31T00:10:01+00:00",
   "9279": "2027-01-01T23:54:39+00:00",
@@ -197721,17 +197697,17 @@
   "https://contents.xj-storage.jp/xcontents/AS93479/afb8f3eb/2250/4f2d/a0d0/60faf551d009/140120260128540324.pdf": "2027-01-01",
   "https://www.hc-kohnan.com/files/corporate/ir/monthly-report/monthly-report_48th.pdf": "2026-12-31",
   "https://www.autobacs.co.jp/ja/ir/finance/monthly_report/main/0/teaserItems1/03/linkList/0/link/monthlyAUTOBACS2609.pdf": "2026-11-09",
-  "https://www.autobacs.co.jp/ja/ir/finance/monthly_report/main/0/teaserItems1/07/linkList/0/link/monthlyAUTOBACS2603_MM.pdf": "2027-01-01",
+  "https://www.autobacs.co.jp/ja/ir/finance/monthly_report/main/0/teaserItems1/07/linkList/0/link/monthlyAUTOBACS2603_MM.pdf": "2027-01-02",
   "https://www.autobacs.co.jp/ja/ir/finance/monthly_report/main/0/teaserItems1/06/linkList/0/link/02_monthlyAUTOBACS2503.pdf": "2026-12-31",
-  "https://www.arclands.co.jp/ja/ir/library/getsuji/main/00/teaserItems1/00/linkList/0/link/2026getsujivf.pdf": "2027-01-01",
+  "https://www.arclands.co.jp/ja/ir/library/getsuji/main/00/teaserItems1/00/linkList/0/link/2026getsujivf.pdf": "2027-01-02",
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-6.pdf": "2026-12-29",
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-5.pdf": "2026-12-29",
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-4.pdf": "2026-12-29",
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-12.pdf": "2026-12-30",
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-11.pdf": "2026-12-30",
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-10.pdf": "2026-12-31",
-  "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-6.pdf": "2026-12-29",
-  "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-5.pdf": "2026-12-29",
+  "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-6.pdf": "2027-01-02",
+  "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-5.pdf": "2027-01-02",
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-4.pdf": "2026-12-29",
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-12.pdf": "2026-12-29",
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-11.pdf": "2026-12-30",
@@ -197740,22 +197716,22 @@
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-5.pdf": "2026-12-29",
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2024-12.pdf": "2026-10-17",
   "https://www.joshin.co.jp/ja/ir/news/news7384531283439261596/main/0/link/2609monngontsuika.pdf": "2026-11-05",
-  "https://contents.xj-storage.jp/xcontents/AS02676/c38b3cd1/6736/4cd0/9c90/caf6661481ce/140120261005546082.pdf": "2027-01-01",
-  "https://contents.xj-storage.jp/xcontents/AS02676/ca48fcae/f2f6/4973/ab2d/276621555792/140120260903531318.pdf": "2027-01-01",
-  "https://contents.xj-storage.jp/xcontents/AS02676/4329d4e6/37aa/455b/b9d8/89fd9055214c/140120260805510399.pdf": "2027-01-01",
-  "https://contents.xj-storage.jp/xcontents/AS02676/36012a9e/3ad1/4705/b3ec/ecb188eb63bc/140120260703587798.pdf": "2027-01-01",
-  "https://contents.xj-storage.jp/xcontents/AS02676/54610819/48bd/4c50/93a1/a5a92e417d13/140120260603561887.pdf": "2027-01-01",
-  "https://contents.xj-storage.jp/xcontents/AS02676/909ca37b/afd8/4033/8fe6/a41e1ed18b7e/140120260508520355.pdf": "2027-01-01",
-  "https://contents.xj-storage.jp/xcontents/AS02676/9404c0e3/2aa8/4c83/a260/0760b7dd0d2d/140120260403598280.pdf": "2027-01-01",
-  "https://contents.xj-storage.jp/xcontents/AS02676/03743f42/f980/499a/916d/1d5c06e71d49/140120260304575802.pdf": "2027-01-01",
-  "https://contents.xj-storage.jp/xcontents/AS02676/f05f6d6a/b0eb/49ef/9d40/57b4f2c387fd/140120260204547196.pdf": "2027-01-01",
-  "https://contents.xj-storage.jp/xcontents/AS02676/f8dd69fa/c898/454b/860d/1b773ef68d70/140120260107530192.pdf": "2027-01-01",
+  "https://contents.xj-storage.jp/xcontents/AS02676/c38b3cd1/6736/4cd0/9c90/caf6661481ce/140120261005546082.pdf": "2027-01-02",
+  "https://contents.xj-storage.jp/xcontents/AS02676/ca48fcae/f2f6/4973/ab2d/276621555792/140120260903531318.pdf": "2027-01-02",
+  "https://contents.xj-storage.jp/xcontents/AS02676/4329d4e6/37aa/455b/b9d8/89fd9055214c/140120260805510399.pdf": "2027-01-02",
+  "https://contents.xj-storage.jp/xcontents/AS02676/36012a9e/3ad1/4705/b3ec/ecb188eb63bc/140120260703587798.pdf": "2027-01-02",
+  "https://contents.xj-storage.jp/xcontents/AS02676/54610819/48bd/4c50/93a1/a5a92e417d13/140120260603561887.pdf": "2027-01-02",
+  "https://contents.xj-storage.jp/xcontents/AS02676/909ca37b/afd8/4033/8fe6/a41e1ed18b7e/140120260508520355.pdf": "2027-01-02",
+  "https://contents.xj-storage.jp/xcontents/AS02676/9404c0e3/2aa8/4c83/a260/0760b7dd0d2d/140120260403598280.pdf": "2027-01-02",
+  "https://contents.xj-storage.jp/xcontents/AS02676/03743f42/f980/499a/916d/1d5c06e71d49/140120260304575802.pdf": "2027-01-02",
+  "https://contents.xj-storage.jp/xcontents/AS02676/f05f6d6a/b0eb/49ef/9d40/57b4f2c387fd/140120260204547196.pdf": "2027-01-02",
+  "https://contents.xj-storage.jp/xcontents/AS02676/f8dd69fa/c898/454b/860d/1b773ef68d70/140120260107530192.pdf": "2027-01-02",
   "https://contents.xj-storage.jp/xcontents/AS02676/4ed3761c/9652/4d84/82ae/05c1f1368ca5/140120251203514210.pdf": "2026-12-31",
   "https://contents.xj-storage.jp/xcontents/AS02676/3872ceb4/152b/4dac/b37b/6b4f1137569d/140120251106590069.pdf": "2026-12-31",
   "https://contents.xj-storage.jp/xcontents/AS02676/5fcdcd36/afee/4786/9d4f/df7f1be7f50a/140120251003568205.pdf": "2026-12-31",
   "https://contents.xj-storage.jp/xcontents/AS02676/7486df46/b1a4/414b/831d/6732aa884139/140120250904553473.pdf": "2026-12-31",
   "https://contents.xj-storage.jp/xcontents/AS02676/0efa4b6b/0a13/47fb/b567/d8e9dfd25f32/140120250805530882.pdf": "2026-12-31",
-  "https://www.mv-tokai.co.jp/wp/wp-content/uploads/2026/10/c0ea3489e1551f98124d352b727c6cf8.pdf": "2027-01-01",
+  "https://www.mv-tokai.co.jp/wp/wp-content/uploads/2026/10/c0ea3489e1551f98124d352b727c6cf8.pdf": "2027-01-02",
   "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/10/sokuho202609.pdf": "2026-11-04",
   "https://www.tabaya-holdings.co.jp/wp-content/uploads/2026/04/sokuho202603_確定.pdf": "2027-01-02",
   "https://www.tabaya-holdings.co.jp/wp-content/uploads/2025/05/sokuho202503.pdf": "2026-12-31",
@@ -198078,12 +198054,12 @@
   "https://www.takashimaya.co.jp/base/corp/topics/251001a.pdf": "2026-12-31",
   "https://www.takashimaya.co.jp/base/corp/topics/250901a.pdf": "2026-12-31",
   "https://contents.xj-storage.jp/xcontents/AS93479/7ad637e4/56aa/4ba3/97f4/9f874f611e40/140120250515553281.pdf": "2026-12-31",
-  "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-7.pdf": "2026-12-29",
+  "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-7.pdf": "2027-01-02",
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-1.pdf": "2026-12-31",
-  "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-9.pdf": "2027-01-01",
+  "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-9.pdf": "2027-01-02",
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-3.pdf": "2026-12-29",
-  "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-2.pdf": "2026-12-29",
-  "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-1.pdf": "2026-12-29",
+  "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-2.pdf": "2027-01-02",
+  "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-1.pdf": "2027-01-02",
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-8.pdf": "2026-12-30",
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-3.pdf": "2026-12-29",
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2024-2.pdf": "2026-10-21",
@@ -198327,11 +198303,11 @@
   "https://www.fujitacorp.co.jp/files/200910DATA.pdf": "2026-10-24",
   "https://contents.xj-storage.jp/xcontents/AS93479/cdef6ed7/d3a0/4500/9837/d780a706273b/140120250305588846.pdf": "2026-12-31",
   "https://palemo.co.jp/wp-content/uploads/2026/10/月次売上高前年比情報に関するお知らせ202610.pdf": "2027-01-02",
-  "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-8.pdf": "2026-12-29",
+  "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-8.pdf": "2027-01-02",
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-2.pdf": "2026-12-29",
-  "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-8.pdf": "2027-01-01",
+  "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2026-8.pdf": "2027-01-02",
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-6.pdf": "2026-12-31",
-  "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-4.pdf": "2026-12-29",
+  "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2025-4.pdf": "2027-01-02",
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2024-10.pdf": "2026-10-28",
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2023-11.pdf": "2026-10-28",
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2022-7.pdf": "2026-10-28",
@@ -198808,8 +198784,8 @@
   "https://www.pepper-fs.co.jp/_img/news/pdf/2015/20150313.pdf": "2026-11-05",
   "https://contents.xj-storage.jp/xcontents/AS93479/4cdeda0b/2a61/4c13/b2d5/3a0566f47384/140120261105565862.pdf": "2027-01-02",
   "https://www.chiyodagrp.co.jp/ir/data/202610_getsuji_soku.pdf": "2027-01-02",
-  "https://contents.xj-storage.jp/xcontents/AS02676/67dc7193/0d08/4bed/b478/5936fca6e4c9/140120261105566135.pdf": "2027-01-01",
-  "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-9.pdf": "2026-12-29",
+  "https://contents.xj-storage.jp/xcontents/AS02676/67dc7193/0d08/4bed/b478/5936fca6e4c9/140120261105566135.pdf": "2027-01-02",
+  "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-9.pdf": "2027-01-02",
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2022-4.pdf": "2026-11-06",
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsujih29-12.pdf": "2026-11-06",
   "https://ssl4.eir-parts.net/doc/9278/tdnet/2906758/00.pdf": "2027-01-02",
@@ -199084,7 +199060,7 @@
   "https://www.hc-kohnan.com/files/corporate/ir/monthly-report/monthly-report_43th.pdf": "2026-11-24",
   "https://www.arclands.co.jp/ja/ir/library/getsuji/main/00/teaserItems1/01/linkList/0/link/getsuji2021.2.pdf": "2026-11-24",
   "https://www.arclands.co.jp/ja/ir/library/getsuji/main/00/teaserItems1/0/linkList/0/link/getsuji_viva_2021.3.pdf": "2026-11-24",
-  "https://www.arclands.co.jp/ja/ir/library/getsuji/main/00/teaserItems1/03/linkList/00/link/202512getsujivf%20_alshd.pdf": "2027-01-01",
+  "https://www.arclands.co.jp/ja/ir/library/getsuji/main/00/teaserItems1/03/linkList/00/link/202512getsujivf%20_alshd.pdf": "2027-01-02",
   "https://www.arclands.co.jp/ja/ir/library/library4749980645414618713/main/0115/teaserItems2/02/linkList/07/link/20224Qsetsumeikai.pdf": "2026-11-24",
   "https://www.arclands.co.jp/ja/ir/library/library4749980645414618713/main/0115/teaserItems2/02/linkList/08/link/20222Qsetsumeikai.pdf": "2026-11-24",
   "https://www.autobacs.co.jp/ja/ir/finance/monthly_report/main/09/teaserItems1/0/linkList/0/link/m62-0903jpn-n.pdf": "2026-11-24",
@@ -199512,13 +199488,13 @@
   "https://ssl4.eir-parts.net/doc/3083/ir_material2/291668/00.pdf": "2026-12-22",
   "https://amiyakitei.co.jp/prd/wordpress/wp-content/uploads/2026/12/連結月次売上前年比較推移表_202611.pdf": "2027-01-02",
   "https://www.chiyodagrp.co.jp/ir/data/202611_getsuji_soku.pdf": "2027-01-02",
-  "https://contents.xj-storage.jp/xcontents/AS02676/89b73964/5beb/4766/9fed/c638e46b07d1/140120261203591458.pdf": "2027-01-01",
+  "https://contents.xj-storage.jp/xcontents/AS02676/89b73964/5beb/4766/9fed/c638e46b07d1/140120261203591458.pdf": "2027-01-02",
   "https://contents.xj-storage.jp/xcontents/AS93479/56f301e0/3638/43b4/bf9a/4a43a9f0159c/140120261203591163.pdf": "2027-01-02",
   "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsujih29-10.pdf": "2026-12-04",
   "https://contents.xj-storage.jp/xcontents/AS98629/e4e95d35/3c59/4bbc/b048/303bdb34a5d0/140120261204591754.pdf": "2026-12-11",
   "https://ssl4.eir-parts.net/doc/9278/tdnet/2926325/00.pdf": "2027-01-02",
-  "https://www.joshin.co.jp/ja/ir/news/news319663520690322902/main/0/link/20261204%20Joshin%20Monthly%20sale%20report.pdf": "2027-01-01",
-  "https://www.autobacs.co.jp/ja/ir/finance/monthly_report/main/0/teaserItems1/03/linkList/0/link/monthlyAUTOBACS2611.pdf": "2027-01-01",
+  "https://www.joshin.co.jp/ja/ir/news/news319663520690322902/main/0/link/20261204%20Joshin%20Monthly%20sale%20report.pdf": "2027-01-02",
+  "https://www.autobacs.co.jp/ja/ir/finance/monthly_report/main/0/teaserItems1/03/linkList/0/link/monthlyAUTOBACS2611.pdf": "2027-01-02",
   "https://www.mrmaxhd.co.jp/ir/ir-library/monthly/upload/month_202611.pdf": "2027-01-02",
   "https://contents.xj-storage.jp/xcontents/60730/a8c45d2a/b9ad/47ce/b0ec/82bc6ee9e991/140120261112577354.pdf": "2027-01-02",
   "https://contents.xj-storage.jp/xcontents/AS81590/8790c3aa/b17d/467d/8a30/a94105c75254/140120261208592925.pdf": "2027-01-02",
@@ -199561,7 +199537,7 @@
   "https://www.fujitacorp.co.jp/files/202104DATA.pdf": "2026-12-18",
   "https://www.fujitacorp.co.jp/files/202004DATA.pdf": "2026-12-18",
   "https://www.fujitacorp.co.jp/files/201904DATA.pdf": "2026-12-18",
-  "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-12.pdf": "2027-01-01",
+  "https://www.24028.jp/ir/wp-content/uploads/sites/3/getsuji2027-12.pdf": "2027-01-02",
   "https://www.horiifood.co.jp/ir/library/prospectus.cgi?mode=download&id=27&file_id=1": "2027-01-01",
   "https://www.taiyo-bussan.co.jp/wp-content/uploads/2026/12/20261217gyouseki.pdf": "2027-01-02",
   "https://ssl4.eir-parts.net/doc/2311/tdnet/2934457/00.pdf": "2027-01-02",
