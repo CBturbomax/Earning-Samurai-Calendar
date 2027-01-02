@@ -11389,6 +11389,7 @@ def build():
                    .replace("__HEAD__", head) \
                    .replace("__TLNOTE__", tl_note) \
                    .replace("__MKTCSS__", mkt_css) \
+                   .replace("__MOTION__", (HERE / "motion.js").read_text(encoding="utf-8")) \
                    .replace("__BUILDVER__", build_ver)
     # 가벼운 판(12/24, lite_page.py) — 회사별 자료는 data/co/ 조각으로. 되돌려 견줘서 다르면 예전처럼 통짜로 싣는다.
     full = split_payload(payload)
@@ -12922,6 +12923,12 @@ h2 .meta { font-size:18px; letter-spacing:0; line-height:1.5; color:var(--sub); 
 .sg:empty { display:none; }
 @media (max-width:1600px) { #cmpSec.on { grid-template-columns:470px minmax(0,1fr); gap:0 24px; } .cmpr { grid-template-columns:18px minmax(0,1fr) 44px 46px 80px 76px; font-size:16.5px; }
   .cmprt .cmpb, .cmprt .cmppair .cmpb + .cmpb { font-size:16px; padding:0 4px; } }
+/* ── 기다리는 창의 윤곽 · 서버 끊김 한 줄(1/2) ── */
+.mdwait #mdFin { min-height:620px; margin-top:20px; background:linear-gradient(#1b232c,#1b232c) 0 0/100% 56px no-repeat, linear-gradient(#1b232c,#1b232c) 0 84px/49% 210px no-repeat,
+  linear-gradient(#1b232c,#1b232c) 100% 84px/49% 210px no-repeat, linear-gradient(#1b232c,#1b232c) 0 330px/220px 30px no-repeat, linear-gradient(#1b232c,#1b232c) 0 380px/100% 240px no-repeat; }
+#rtDown { position:fixed; z-index:60; left:0; right:0; bottom:0; padding:9px; background:#3a2414; border-top:1px solid #ED7D31; color:#fff; text-align:center; font-size:17px; font-weight:700;
+  transform:translateY(102%); visibility:hidden; transition:transform .3s, visibility 0s .3s; }
+#rtDown.on { transform:none; visibility:visible; transition:transform .3s; }
 </style>
 </head>
 <body>
@@ -14785,6 +14792,7 @@ function mdStep(P) {
     t.innerHTML = h;
     c = [h, out = [...t.content.childNodes]];
     P.at ? P.at.after(...out) : el.prepend(...out);
+    if (!o || o[1].some(n => n.esNew)) out.forEach(n => { n.esNew = 1; });      // 아직 안 보여 준 그림 — motion.js 가 처음 보일 때 한 번 움직인다
     if (o) o[1].forEach(n => n.remove());
   } else o[1].forEach(n => n.classList && n.classList.contains('ghslot') && delete n.dataset.done);      // 가이던스는 서버에서 새로 왔을 수 있다 — ghFill 이 다시 본다
   P.p.push(c);
@@ -14868,6 +14876,7 @@ function openModal(k, dt) {
       mdHead(r[9], r[2], r[1], '불러오는 중…');
       mdClear();
       document.getElementById('mdTabs').hidden = true;
+      document.getElementById('mdBack').classList.add('mdwait');      // 내용이 들어올 자리의 윤곽(1/2 회원님)
       document.getElementById('mdBack').hidden = false;
     };
     // 닫힌 창에 남은 앞 회사 그림은 먼저 비운다 — 텔레그램 그림을 찍는 서버가 앞 회사 것을 찍지 않게
@@ -14875,10 +14884,12 @@ function openModal(k, dt) {
     if (D_FULL) setTimeout(shell, 150); else shell();      // 조각은 대개 이 안에 온다 — 빈 창을 먼저 그렸다 다시 그리면 두 번 일이다
     coNeed(k).then(mdGo, () => {
       shell();
+      document.getElementById('mdBack').classList.remove('mdwait');
       if (mdWait && mdWait[0] === k && mdKey === k) document.getElementById('mdFin').innerHTML = '<p class="finnote">자료를 못 불러왔습니다. 창을 닫고 다시 눌러 주세요.</p>';
     });
     return;
   }
+  document.getElementById('mdBack').classList.remove('mdwait');
   try { coLoad(k); } catch (e) {}
   const nt = NOTE[k], m = r[9], code = r[1];
   mdHead(m, r[2], code, altOf(r).concat(r[8] === 0 ? ['한글 표기는 기계 변환'] : []).join(' · '));
@@ -17322,6 +17333,7 @@ function finChart(f, rg) {
 }
 function closeModal() {
   document.getElementById('mdBack').hidden = true; mdKey = mdTop = null;
+  document.getElementById('mdBack').classList.remove('mdwait');
   if (MDP) { MDP.it = null; const f = MDP.end; MDP.end = null; if (f) f(); }      // 덜 그린 것은 그만두고, 미뤄 둔 달력 옮기기만 지금
 }
 document.getElementById('mdClose').onclick = closeModal;
@@ -17568,6 +17580,8 @@ function renderFoot() {
 
    한 종목이 여러 날에 걸릴 수 있으므로(분기마다 한 줄) 종목당 한 줄만 보이고,
    **오늘에 가장 가까운 발표**를 대표로 쓴다 — 지금 궁금한 건 대개 그것이다. */
+/* 초성(1/2 회원님) — 'ㅁㅇㅋ' 만 쳐도 마이크로소프트. 한글이 아닌 글자는 그대로 둔다. */
+const choOf = s => s.replace(/[\s()·.,&-]/g, '').replace(/[가-힣]/g, c => 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'[(c.charCodeAt(0) - 44032) / 588 | 0]);
 const FIND = (() => {
   const best = new Map();
   for (const r of ROWS) {
@@ -17585,7 +17599,8 @@ const FIND = (() => {
              code: r[1].toLowerCase(), name: (r[2] || '').toLowerCase(),
              // 띄어쓰기를 뺀 것 — '비원메디슨' 으로 쳐도 '비원 메디슨' 이 나와야 한다(회원님 12/18)
              hayNs: (r[1] + r[2] + (r[7] || '') + (nt ? nt[1] : '')).toLowerCase().replace(/\s+/g, ''),
-             nameNs: (r[2] || '').toLowerCase().replace(/\s+/g, '') };
+             nameNs: (r[2] || '').toLowerCase().replace(/\s+/g, ''),
+             cho: choOf(r[2] || '') };
   });
 })();
 
@@ -17639,6 +17654,7 @@ function fqRank(x, q) {
   if (x.hay.includes(q)) return 3;
   const qn = q.replace(/\s+/g, '');
   if (!qn) return -1;
+  if (/^[ㄱ-ㅎ]+$/.test(qn)) { const i = x.cho.indexOf(qn); return i < 0 ? -1 : i ? 3 : 2; }
   if (x.nameNs.startsWith(qn)) return 2;
   return x.hayNs.includes(qn) ? 3 : -1;
 }
@@ -18399,10 +18415,36 @@ if (RT) {
   fetch(RT + '/api/live', { cache: 'no-store' }).then(r => r.json()).then(j => {
     rtTake(j.events || []);
   }).catch(() => {});
-  try {
-    const es = new EventSource(RT + '/stream');
-    es.onmessage = m => { try { const e = JSON.parse(m.data); rtTake([e], e.key); } catch (_) {} };
-  } catch (_) {}
+  /* 서버가 끊기면(1/2 회원님 「고장 대비」): 화면의 숫자는 그대로 두고, 25초 넘게 안 붙을 때만 아래에 한 줄. 다시 붙으면 그동안 온 것을 받고 지운다.
+     잠깐 끊김(배포·와이파이 바뀜)은 브라우저가 스스로 다시 붙으므로 알리지 않는다. */
+  let down = 0, told = false, es = null;
+  const tell = on => {
+    if (on === told) return;
+    told = on;
+    let d = document.getElementById('rtDown');
+    if (!d) { d = document.createElement('div'); d.id = 'rtDown'; d.setAttribute('role', 'status'); d.textContent = '실시간 연결 끊김 · 마지막으로 받은 숫자 표시 중'; document.body.append(d); }
+    const vv = window.visualViewport;
+    d.style.zoom = PH && vv ? Math.max(1, vv.width / Math.min(screen.width, screen.height)) : 1;
+    d.classList.toggle('on', on);
+  };
+  const join = () => {
+    try {
+      es = new EventSource(RT + '/stream');
+      es.onopen = () => {
+        down = 0;
+        if (told) fetch(RT + '/api/live', { cache: 'no-store' }).then(r => r.json()).then(j => rtTake(j.events || [])).catch(() => {});
+        tell(false);
+      };
+      es.onerror = () => { down = down || Date.now(); };
+      es.onmessage = m => { try { const e = JSON.parse(m.data); rtTake([e], e.key); } catch (_) {} };
+    } catch (_) {}
+  };
+  join();
+  if (!navigator.webdriver || /[?&]mo=1/.test(location.search)) setInterval(() => {
+    if (!down || document.hidden) return;
+    if (Date.now() - down > 25000) tell(true);
+    if (es && es.readyState === 2) join();      // 브라우저가 포기한 연결은 우리가 다시 건다
+  }, 15000);
 }
 
 /* 주·나라를 바꾸거나 회사를 찾을 때마다 부른다. 캘린더만 바로 그리고 아래쪽은 그다음에 — 월매출 표는 주·나라와
@@ -18453,6 +18495,9 @@ document.querySelectorAll('.samurai-nav a[href^="#"]').forEach(a => a.addEventLi
   }
   if (y != null) esNav = +y;                  // 아래쪽이 다 채워진 뒤에 보던 자리로(esFull)
 })();
+try {
+__MOTION__
+} catch (e) { setTimeout(() => { throw e; }); }      // 움직임이 틀려도 화면은 그대로 돈다
 </script>
 <script>
 /* ── 빨리 열기(12/24 회원님 "사이트 켤 때 느려진 거 같다") — 까닭은 docs/notes/screen.md 「빨리 열기」 ──

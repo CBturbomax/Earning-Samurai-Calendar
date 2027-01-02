@@ -10,6 +10,7 @@
 | 주목종목을 넣고 뺀다 | 해당 시장 `companies*.py`의 `NOTABLE` |
 | 테마 그룹을 바꾼다 | 해당 시장 `companies*.py`의 `GROUP_ORDER` |
 | 화면·기능·CSS | `build.py`의 `TEMPLATE` (HTML/CSS/JS가 전부 여기 있다) |
+| 움직임(팝업·차트 등장·기간 끌기·미리보기 카드) | `motion.js` — 까닭은 `docs/notes/screen.md` 「움직임」 |
 | 종목 검색(맨 위) | `build.py`의 `FIND` / `fqSearch` / `fqOpen` — 아래 표의 `#q` 와 다른 것이다 |
 | **📊 실적 비교** 탭(여러 회사·사업부·지역 줄을 mil USD 로 겹쳐 그림 — 12/8) | 화면 `build.py` 의 `cmpSeries`/`cmpCard`/`cmpDraw`/`cmpAx`(기간)/`cmpInit`(그림은 `segLines` 재사용) · GP 는 `scrape_fin_intl.py` 의 `write_gp` → `data/gp_q.json`(화면이 따로 받음), 상세창 「비교에 더하기」는 `openModal`. 환율 `scrape_fx.py` → `data/fx_q.json`(collect.yml 담당) → `load_fx` → `D.fx`. 의도 `docs/intent/compare.md` |
 | **상장은 했는데 실적 발표일이 없는 미국 회사**(신규 상장 — 검색·상세창에만) | 고르기 `markets.py` 의 `us_listed_only`(제외 규칙 `_LISTED_NOT_CO`/`_LISTED_IND_OUT`) · 싣기 `build.py` 의 `nodate` → `D.nodate` · 화면 `NODATE`/`rowOfKey` |
